@@ -23,8 +23,10 @@ import {
 } from "@/services/lead-tracker";
 import { flagConversationAsGolden } from "@/services/chat-harvester";
 
-export const PROMPTPAY_ID = "0835399340";
+export const PROMPTPAY_ID = "0987262942";
 export const PROMPTPAY_NAME = "นายจิรวัฒน์ เดชเส้ง (ครูอ้น AiAon Tech)";
+export const SCB_ACCOUNT_NO = "850-290019-4";
+export const SCB_ACCOUNT_NAME = "นายจิรวัฒน์ เดชเส้ง";
 
 // Telegram Copilot Notification Bridge (@AiAonhub_bot -> Kru Aon)
 const TELEGRAM_BOT_TOKEN =
@@ -246,7 +248,7 @@ async function auditSlipWithGeminiVision(
 
     const prompt = `คุณคือผู้เชี่ยวชาญการตรวจสอบสลิปโอนเงินธนาคารไทย (Bank Slip Fraud Auditor)
 หน้าที่ของคุณคือตรวจสอบรูปสลิปนี้อย่างเข้มงวดที่สุด เพื่อป้องกันการโกงและสลิปปลอม:
-- บัญชีผู้รับที่ถูกต้อง: "นายจิรวัฒน์ เดชเส้ง" หรือ "จิรวัฒน์ เดชเส้ง" หรือ "JIRAWAT DECHSENG" หรือ พร้อมเพย์ "083-539-9340"
+- บัญชีผู้รับที่ถูกต้อง: "นายจิรวัฒน์ เดชเส้ง" หรือ "จิรวัฒน์ เดชเส้ง" หรือ "JIRAWAT DECHSENG" หรือ พร้อมเพย์ "098-726-2942" (หรือเลขบัญชีไทยพาณิชย์ 850-290019-4 / 8502900194)
 - ยอดเงินที่คาดหวัง: ${expectedAmount} บาท (หรือยอดรวมค่าบริการติดตั้ง VIP Setup: ${expectedAmount + 190}, ${expectedAmount + 350}, หรือ ${expectedAmount + 690} บาท)
 - วันที่ปัจจุบัน: ${todayBangkok}
 
@@ -513,7 +515,7 @@ export async function executeSlipVerification(params: {
         replyText:
           `❌ ชื่อบัญชีผู้รับเงินในสลิปไม่ตรงกับบัญชีของครูอ้นครับ\n` +
           `• ในสลิปโอนไปยัง: "${geminiAudit.detectedReceiverName}"\n` +
-          `• บัญชีที่ถูกต้อง: "${PROMPTPAY_NAME}" (พร้อมเพย์ 083-539-9340)\n\n` +
+          `• บัญชีที่ถูกต้อง: "${PROMPTPAY_NAME}" (พร้อมเพย์ 098-726-2942 / ธ.ไทยพาณิชย์ 850-290019-4)\n\n` +
           `กรุณาตรวจสอบบัญชีปลายทางและทำรายการโอนใหม่อีกครั้งนะครับ 🙏`,
       };
     }

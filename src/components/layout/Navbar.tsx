@@ -123,14 +123,24 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
   // Single-open Mobile Accordion state (opening one collapses others)
   const [openMobilePillar, setOpenMobilePillar] = useState<string | null>("products");
 
-  // Resolve Supabase auth state client-side
+  // Resolve Supabase auth state client-side (gracefully clear expired refresh tokens)
   useEffect(() => {
     const supabase = createBrowserSupabase();
     let active = true;
 
-    supabase.auth.getUser().then(({ data }) => {
-      if (active) setUser(data.user ?? null);
-    });
+    supabase.auth
+      .getSession()
+      .then(({ data, error }) => {
+        if (error) {
+          supabase.auth.signOut({ scope: "local" }).catch(() => {});
+          if (active) setUser(null);
+          return;
+        }
+        if (active) setUser(data.session?.user ?? null);
+      })
+      .catch(() => {
+        if (active) setUser(null);
+      });
 
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
       if (active) setUser(session?.user ?? null);

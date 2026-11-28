@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1.0, changeFrequency: "daily" },
     { path: "/edu", priority: 1.0, changeFrequency: "daily" },
     { path: "/digital-vault", priority: 0.9, changeFrequency: "daily" },
+    { path: "/playbook", priority: 0.95, changeFrequency: "weekly" },
     { path: "/freebies", priority: 0.9, changeFrequency: "daily" },
     { path: "/line-stickers", priority: 0.9, changeFrequency: "weekly" },
     { path: "/ebooks", priority: 0.9, changeFrequency: "weekly" },

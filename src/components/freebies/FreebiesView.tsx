@@ -146,7 +146,7 @@ function LineUnlockModal({
 
   if (!freebie) return null;
 
-  const VALID_PASSCODES = ["FREE69", "AIAON2026", "AIAONTECH"];
+  const VALID_PASSCODES = ["AIAON100", "FREE69", "AIAON2026", "AIAONTECH", "KRUAON"];
   const freebieLineMsg = `สวัสดีครับครูอ้น ขอรับรหัสปลดล็อกและไฟล์แจกฟรี:\n🎁 "${freebie.title}"\n📌 หมวด: ${freebie.tag}\nขอบคุณครับ 🙏`;
   const freebieLineUrl = getLineOrderUrl(freebieLineMsg);
 
@@ -509,15 +509,25 @@ function FreebieCard({
             <span>รายละเอียด</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => onUnlockPrompt(freebie)}
-            className="col-span-7 h-9 px-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98] cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5 shrink-0" />
-            <span>โหลดฟรี (0฿)</span>
-            <ArrowRight className="w-3 h-3 shrink-0" />
-          </button>
+          {freebie.id === "freebie-teacher-ai-prompts" ? (
+            <Link
+              href="/playbook"
+              className="col-span-7 h-9 px-2.5 rounded-xl bg-[#0E7490] hover:bg-[#0F766E] text-white font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98]"
+            >
+              <span>เปิดอ่านสด (0฿)</span>
+              <ArrowRight className="w-3 h-3 shrink-0" />
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onUnlockPrompt(freebie)}
+              className="col-span-7 h-9 px-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98] cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5 shrink-0" />
+              <span>โหลดฟรี (0฿)</span>
+              <ArrowRight className="w-3 h-3 shrink-0" />
+            </button>
+          )}
         </div>
       </div>
     </motion.div>
@@ -680,6 +690,73 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
                     </div>
                   </div>
                 </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* ── FLAGSHIP LIVING BOOK SHOWCASE BANNER (/playbook) ──────── */}
+          <section className="mb-6 rounded-3xl bg-[#FFFDF7] border-2 border-[#0E7490]/25 p-5 sm:p-7 shadow-[0_8px_22px_rgba(15,23,42,0.04)] relative overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-4 flex items-center justify-center">
+                <Link href="/playbook" className="block group">
+                  <img
+                    src="/images/ebooks/ai_teacher_playbook_3d.png"
+                    alt="THE AI TEACHER PLAYBOOK — 100 คำสั่งลับเสกงานครูใน 5 นาที"
+                    className="w-full max-w-[290px] h-auto object-contain drop-shadow-lg group-hover:scale-[1.03] transition-transform duration-300"
+                  />
+                </Link>
+              </div>
+              <div className="lg:col-span-8 space-y-3 text-left">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <img
+                    src="/brand/svg/aiaon-tech_lockup_horizontal_fullcolor-on-light.svg"
+                    alt="AiAon Tech"
+                    className="h-6 w-auto object-contain"
+                  />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFEFF] border border-[#A5F3FC] text-[#0E7490] text-xs font-prompt font-extrabold">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>NEW! INTERACTIVE LIVING E-BOOK • แจกฟรีครูไทย 0 บาท</span>
+                  </span>
+                  <span className="text-xs font-mono font-bold text-[#475569] bg-white border border-[#E2E8F0] px-2.5 py-0.5 rounded-lg">
+                    5 บท • 100 Prompts • พิมพ์ PDF A4 ได้
+                  </span>
+                </div>
+
+                <h2 className="font-prompt text-xl sm:text-3xl font-extrabold text-[#0F172A] leading-snug">
+                  THE AI TEACHER PLAYBOOK:{" "}
+                  <span className="text-[#0E7490]">
+                    100 คำสั่งลับ &amp; ทางลัดเสกงานครูใน 5 นาที
+                  </span>
+                </h2>
+
+                <p className="text-xs sm:text-sm text-[#475569] font-prompt leading-relaxed">
+                  เปิดอ่านสดบนเว็บแบบถนอมสายตา ค้นหาคำสั่ง Real-time กดก๊อปปี้ไปวางใน ChatGPT/Gemini ในคลิกเดียว ครบทั้ง{" "}
+                  <strong className="text-[#0F172A]">
+                    แผน Active Learning • ข้อสอบ Bloom • ประเด็นท้าทาย ว.PA 15 ตัวชี้วัด • วิจัย 5 บท &amp; PLC • โค้ดธุรการโรงเรียน 0 บาท
+                  </strong>{" "}
+                  พร้อมปุ่มเซฟเป็นไฟล์ PDF ขนาด A4 สำหรับจดใน iPad / GoodNotes!
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <Link
+                    href="/playbook"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#0E7490] hover:bg-[#0F766E] text-white font-prompt font-extrabold text-xs sm:text-sm shadow-xs transition hover:-translate-y-0.5"
+                  >
+                    <span>📖 เปิดอ่าน Living Book ทันที (ฟรี 0฿)</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <a
+                    href={getLineOrderUrl(
+                      'สวัสดีครับครูอ้น ขอรับรหัสปลดล็อกคู่มือครู "THE AI TEACHER PLAYBOOK (100 Prompts)" ฟรี 0 บาทครับ 📘🙏'
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt font-extrabold text-xs sm:text-sm transition"
+                  >
+                    <RiLineLine className="w-4 h-4" />
+                    <span>รับลิงก์ปลดล็อกครบ 100 ข้อทาง LINE</span>
+                  </a>
+                </div>
               </div>
             </div>
           </section>

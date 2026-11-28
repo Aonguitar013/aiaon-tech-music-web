@@ -199,6 +199,48 @@ async function buildSmartAutoReply(
     ];
   }
 
+  // ── 1A. FLAGSHIP LIVING BOOK: THE AI TEACHER PLAYBOOK (100 PROMPTS) ──
+  if (
+    text.includes("THE AI TEACHER PLAYBOOK") ||
+    lower.includes("100 prompts") ||
+    text.includes("คู่มือครู") ||
+    lower.includes("playbook") ||
+    lower === "aiaon100"
+  ) {
+    const customerName = await getLineUserDisplayName(userId, lineAccessToken);
+    if (userId) {
+      recordLeadInteraction({
+        userId,
+        displayName: customerName,
+        userText: text,
+        assistantReply: "ส่ง Magic Link & รหัส AIAON100 ปลดล็อก THE AI TEACHER PLAYBOOK (100 Prompts)",
+        status: "inquiry",
+        item: "THE AI TEACHER PLAYBOOK (100 Prompts Freebie)",
+        amount: 0,
+      });
+    }
+
+    notifyKruAonTelegram(
+      `📘 [มีคุณครูขอปลดล็อก Living Book 100 Prompts ใน LINE OA]\n` +
+        `👤 ชื่อ LINE: ${customerName}\n` +
+        `🔑 ระบบส่ง Magic Link (?unlock=AIAON100) ให้เรียบร้อยอัตโนมัติ!`
+    );
+
+    return [
+      {
+        type: "text",
+        text:
+          `📘 ยินดีต้อนรับสู่ "THE AI TEACHER PLAYBOOK: 100 คำสั่งลับเสกงานครูใน 5 นาที" ครับ!\n\n` +
+          `✨ วิธีที่ 1 (คลิกเดียวปลดล็อกอัตโนมัติ ไม่ต้องกรอกรหัส):\n` +
+          `👉 https://www.aiaon.tech/playbook?unlock=AIAON100\n\n` +
+          `🔑 วิธีที่ 2 (หากเปิดอ่านอยู่บนจอคอมพิวเตอร์ นำรหัสนี้ไปกรอกได้เลยครับ):\n` +
+          `👉 AIAON100\n\n` +
+          `🖨️ เมื่อปลดล็อกแล้ว คุณครูสามารถกดก๊อปปี้คำสั่งได้ครบทั้ง 100 ข้อ และกดปุ่ม "เซฟ PDF (A4)" บนมุมขวาบนเพื่อเก็บลง iPad / GoodNotes ได้ทันทีครับ!\n` +
+          `— ครูอ้น (AiAon Tech) 🙏✨`,
+      },
+    ];
+  }
+
   // ── 1. FREEBIES: User already unlocked with FREE69 and clicked a specific LINE download item ──
   if (text.includes("ปลดล็อกรหัสสำเร็จแล้ว") || text.includes("ขอรับลิงก์ดาวน์โหลดไฟล์ฟรี")) {
     const itemTitle = extractQuotedTitle(text) || "ทรัพยากรแจกฟรีจากคลัง AiAon Tech";
@@ -297,7 +339,7 @@ async function buildSmartAutoReply(
           `━━━━━━━━━━━━━━━\n` +
           `💵 ยอดชำระสุทธิ: ${totalAmount.toLocaleString()} บาท\n` +
           `━━━━━━━━━━━━━━━\n` +
-          `🏦 พร้อมเพย์: 083-539-9340\n` +
+          `🏦 พร้อมเพย์: 098-726-2942 (ธ.ไทยพาณิชย์ 850-290019-4)\n` +
           `👤 ชื่อบัญชี: ${PROMPTPAY_NAME}\n\n` +
           `📲 สแกน QR Code ด้านล่างนี้ (ระบุยอด ${totalAmount.toLocaleString()} บาทไว้ให้แล้ว) แล้วส่ง "รูปสลิปโอนเงิน" เข้ามาในแชตนี้ได้เลยครับ ระบบ AI จะตรวจสลิปและส่งมอบระบบให้ทันทีครับ! ⚡`,
       },
@@ -362,7 +404,7 @@ async function buildSmartAutoReply(
           `🛠️ ทางเลือกที่ 2 (ให้ครูอ้นติดตั้งให้พร้อมใช้ 100% VIP Setup):\n` +
           `💵 ยอดโอนรวม: ${totalWithVip.toLocaleString()} บาท (ค่าตัวระบบ ${basePrice.toLocaleString()} + ค่าติดตั้ง ${vipAddon.toLocaleString()} ฿)\n` +
           `━━━━━━━━━━━━━━━\n` +
-          `🏦 พร้อมเพย์: 083-539-9340\n` +
+          `🏦 พร้อมเพย์: 098-726-2942 (ธ.ไทยพาณิชย์ 850-290019-4)\n` +
           `👤 ชื่อบัญชี: ${PROMPTPAY_NAME}\n\n` +
           `📲 สแกน QR Code ด้านล่างเพื่อชำระยอด ${basePrice.toLocaleString()} บาท แล้วส่ง "รูปสลิปโอนเงิน" เข้ามาในแชตนี้ได้เลยครับ ระบบ AI จะตรวจสลิปและส่งลิงก์ไฟล์ให้ทันทีครับ! ⚡`,
       },
@@ -434,7 +476,7 @@ async function buildSmartAutoReply(
           `📦 รายการ: ${itemTitle}\n` +
           `💵 ยอดชำระ: ${amount.toLocaleString()} บาท\n` +
           `━━━━━━━━━━━━━━━\n` +
-          `🏦 พร้อมเพย์: 083-539-9340\n` +
+          `🏦 พร้อมเพย์: 098-726-2942 (ธ.ไทยพาณิชย์ 850-290019-4)\n` +
           `👤 ชื่อบัญชี: ${PROMPTPAY_NAME}\n\n` +
           `📲 สแกน QR Code พร้อมเพย์ด้านล่าง (ระบุยอด ${amount.toLocaleString()} บาทไว้ให้แล้ว) แล้วส่ง "รูปสลิปโอนเงิน" เข้ามาในแชตนี้ได้เลยครับ ระบบ AI จะตรวจสลิปและส่งมอบสิทธิ์ให้ทันทีครับ! ⚡`,
       },

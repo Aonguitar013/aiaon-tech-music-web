@@ -1,0 +1,192 @@
+/* ============================================================================
+   📘 THE AI TEACHER PLAYBOOK — Warm Editorial Reader & A4 Print Engine
+   Brand Bible V2.0: Warm Bookstore / Stripe Press Aesthetic
+   Zero Cyberpunk Neon • Mobile 375px Safe • iPad GoodNotes Print-Ready
+   ============================================================================ */
+
+[data-playbook-reader="light"] {
+  color-scheme: light;
+  --pb-canvas: #FAF8F5;
+  --pb-page: #FFFDF7;
+  --pb-card: #FFFFFF;
+  --pb-subtle: #F8FAFC;
+  --pb-code-bg: #F8FAFC;
+  --pb-border: #E2E8F0;
+  --pb-border-strong: #CBD5E1;
+  --pb-heading: #0F172A;
+  --pb-body: #1E293B;
+  --pb-muted: #475569;
+  --pb-teal: #0E7490;
+  --pb-teal-soft: #ECFEFF;
+  --pb-teal-border: #A5F3FC;
+  --pb-amber: #D97706;
+  --pb-amber-soft: #FEF3C7;
+  --pb-amber-border: #FDE68A;
+  --pb-var-bg: #FEF3C7;
+  --pb-var-fg: #78350F;
+  --pb-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+  background-color: var(--pb-canvas);
+  color: var(--pb-body);
+}
+
+[data-playbook-reader="dark"] {
+  color-scheme: dark;
+  --pb-canvas: #0B1120;
+  --pb-page: #0F172A;
+  --pb-card: #1E293B;
+  --pb-subtle: #162033;
+  --pb-code-bg: #0B1324;
+  --pb-border: #334155;
+  --pb-border-strong: #475569;
+  --pb-heading: #F8FAFC;
+  --pb-body: #E2E8F0;
+  --pb-muted: #94A3B8;
+  --pb-teal: #38BDF8;
+  --pb-teal-soft: rgba(14, 116, 144, 0.22);
+  --pb-teal-border: rgba(56, 189, 248, 0.35);
+  --pb-amber: #FBBF24;
+  --pb-amber-soft: rgba(245, 158, 11, 0.16);
+  --pb-amber-border: rgba(251, 191, 36, 0.35);
+  --pb-var-bg: rgba(251, 191, 36, 0.22);
+  --pb-var-fg: #FDE68A;
+  --pb-shadow: 0 12px 30px rgba(2, 6, 23, 0.45);
+  background-color: var(--pb-canvas);
+  color: var(--pb-body);
+}
+
+/* Typography Helpers */
+.pb-body-font {
+  font-family: var(--font-sarabun), var(--font-prompt), sans-serif;
+}
+
+.pb-mono-font {
+  font-family: var(--font-jetbrains-mono), var(--font-sarabun), monospace;
+}
+
+/* 3-Step Font Scale Switcher (A- / A / A+) */
+[data-pb-scale="sm"] {
+  --pb-body-size: 0.95rem;
+  --pb-body-lh: 1.8;
+  --pb-code-size: 0.84rem;
+  --pb-code-lh: 1.75;
+}
+
+[data-pb-scale="md"] {
+  --pb-body-size: 1.0625rem;
+  --pb-body-lh: 1.85;
+  --pb-code-size: 0.92rem;
+  --pb-code-lh: 1.8;
+}
+
+[data-pb-scale="lg"] {
+  --pb-body-size: 1.1875rem;
+  --pb-body-lh: 1.9;
+  --pb-code-size: 1.02rem;
+  --pb-code-lh: 1.85;
+}
+
+.pb-prose-text {
+  font-family: var(--font-sarabun), var(--font-prompt), sans-serif;
+  font-size: var(--pb-body-size, 1.0625rem);
+  line-height: var(--pb-body-lh, 1.85);
+}
+
+.pb-prompt-pre {
+  font-family: var(--font-jetbrains-mono), var(--font-sarabun), monospace;
+  font-size: var(--pb-code-size, 0.92rem);
+  line-height: var(--pb-code-lh, 1.8);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ============================================================================
+   🖨️ HYBRID DELIVERY: A4 PRINT ENGINE (iPad / GoodNotes / Paper Ready)
+   ============================================================================ */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 13mm 14mm 15mm 14mm;
+  }
+
+  html,
+  body,
+  [data-aiaon-shell],
+  [data-playbook-reader] {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    font-size: 11pt !important;
+    overflow: visible !important;
+  }
+
+  /* Hide global site chrome & interactive controls when printing */
+  body > div > nav,
+  body > div > header,
+  body > div > footer,
+  nav,
+  footer,
+  .pb-no-print,
+  [aria-label="ติดต่อทาง LINE"],
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+
+  /* Force light editorial colors regardless of Dark Mode toggle */
+  [data-playbook-reader="dark"],
+  [data-playbook-reader="light"] {
+    --pb-canvas: #FFFFFF !important;
+    --pb-page: #FFFFFF !important;
+    --pb-card: #FFFFFF !important;
+    --pb-subtle: #F8FAFC !important;
+    --pb-code-bg: #F8FAFC !important;
+    --pb-border: #CBD5E1 !important;
+    --pb-border-strong: #94A3B8 !important;
+    --pb-heading: #0F172A !important;
+    --pb-body: #1E293B !important;
+    --pb-muted: #475569 !important;
+    --pb-teal: #0E7490 !important;
+    --pb-teal-soft: #F0F9FF !important;
+    --pb-teal-border: #BAE6FD !important;
+    --pb-amber: #B45309 !important;
+    --pb-amber-soft: #FFFBEB !important;
+    --pb-amber-border: #FDE68A !important;
+    --pb-var-bg: #FEF3C7 !important;
+    --pb-var-fg: #78350F !important;
+    --pb-shadow: none !important;
+  }
+
+  .pb-reader-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  .pb-reading-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .pb-print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .pb-chapter-break {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  .pb-prompt-pre {
+    font-size: 9.5pt !important;
+    line-height: 1.55 !important;
+    background: #F8FAFC !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #0F172A !important;
+  }
+
+  .pb-print-only {
+    display: block !important;
+  }
+}

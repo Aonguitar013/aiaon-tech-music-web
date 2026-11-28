@@ -19,6 +19,24 @@ export const metadata: Metadata = {
 
 const REAL_BUILTIN_FREEBIES: Freebie[] = [
   {
+    id: "freebie-teacher-ai-prompts",
+    title: "THE AI TEACHER PLAYBOOK: 100 คำสั่งลับ & ทางลัดเสกงานครูใน 5 นาที",
+    description:
+      "อีบุ๊กมีชีวิต (Living Book) ฉบับครูไทย: แผน Active Learning 5E, ข้อสอบ Bloom/PISA, ประเด็นท้าทาย ว.PA 15 ตัวชี้วัด, วิจัย 5 บท & PLC และโค้ดธุรการ 0 บาท ก๊อปปี้ใน 1 คลิก + พิมพ์ PDF A4",
+    category: "tech",
+    icon_name: "BookOpen",
+    color_from: "from-[#0E7490]",
+    color_to: "to-[#0F766E]",
+    glow_color: "rgba(14,116,144,0.3)",
+    border_color: "border-cyan-500/30",
+    text_color: "text-teal-400",
+    bg_color: "bg-teal-500/10",
+    tag: "FLAGSHIP LIVING BOOK • 100 AI PROMPTS",
+    file_size: "64 หน้า A4",
+    file_type: "Living Book & PDF",
+    download_url: "/playbook?unlock=AIAON100",
+  },
+  {
     id: "freebie-gas-sar-aona07",
     title: "ระบบจัดการเอกสารประเมินตนเอง SAR & ว.PA 15 ตัวชี้วัด อัตโนมัติ (AONA07)",
     description: "ระบบ Web App สรุปความก้าวหน้า 15 ตัวชี้วัด, คลังหลักฐานเชื่อม Google Drive, สร้างเล่มรายงานดิจิทัลจัดพิมพ์ A4, ส่งออก Google Docs อัตโนมัติ พร้อมระบบลงนามรับรองผลโดยกรรมการด้วยรหัส PIN",
@@ -107,25 +125,6 @@ const REAL_BUILTIN_FREEBIES: Freebie[] = [
     file_type: "Google Sheet",
     download_url: getLineOrderUrl(
       'สวัสดีครับครูอ้น ปลดล็อกรหัสสำเร็จแล้ว ขอรับลิงก์ดาวน์โหลดไฟล์ฟรี:\n🎁 "เทมเพลต Google Sheets คำนวณคะแนน & ตัดเกรดอัตโนมัติ" ครับ 🙏'
-    ),
-  },
-  {
-    id: "freebie-teacher-ai-prompts",
-    title: "คัมภีร์ 20 AI Prompts สำหรับครูไทย ยุคใหม่",
-    description: "รวมชุดคำสั่ง AI Prompts ภาษาไทย ช่วยคุณครูเขียนแผนการจัดการเรียนรู้, ออกข้อสอบกากบาทพร้อมเฉลย และเขียนรายงานสรุปผลงาน ว.PA ใน 3 นาที",
-    category: "tech",
-    icon_name: "Sparkles",
-    color_from: "from-amber-500",
-    color_to: "to-orange-600",
-    glow_color: "rgba(245,158,11,0.3)",
-    border_color: "border-amber-500/30",
-    text_color: "text-amber-400",
-    bg_color: "bg-amber-500/10",
-    tag: "AI Teacher Mastery",
-    file_size: "2.4 MB",
-    file_type: "PDF & Prompts",
-    download_url: getLineOrderUrl(
-      'สวัสดีครับครูอ้น ปลดล็อกรหัสสำเร็จแล้ว ขอรับลิงก์ดาวน์โหลดไฟล์ฟรี:\n🎁 "คัมภีร์ 20 AI Prompts สำหรับครูไทย ยุคใหม่" ครับ 🙏'
     ),
   },
   {

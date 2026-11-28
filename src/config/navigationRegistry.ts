@@ -118,6 +118,15 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
         icon: "paw-print",
       },
       {
+        id: "playbook",
+        label: "AI Teacher Playbook (100 ข้อ)",
+        description: "Living Book เสกงานครูใน 5 นาที ก๊อปปี้สด & เซฟ PDF A4 ฟรี!",
+        href: "/playbook",
+        badge: "อ่านฟรี 0฿",
+        badgeTone: "teal",
+        icon: "scroll-text",
+      },
+      {
         id: "ebooks",
         label: "E-Books & Research",
         description: "คู่มือ ว.PA ผ่านฉลุย, 100 AI Prompts, วิจัย 5 บท",
