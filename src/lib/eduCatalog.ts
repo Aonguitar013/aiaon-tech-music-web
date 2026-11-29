@@ -434,6 +434,33 @@ export const EDU_CATALOG: EduSkuItem[] = [
     badgeTh: "NEW 48 การ์ด • กดฟังเสียง TH/EN!",
     badgeEn: "NEW 48 Cards • Audio Deck & Quiz",
   },
+  {
+    sku: "EDU-TR01",
+    slug: "tr01",
+    status: "live",
+    accent: "teal",
+    characterNameTh: "แก๊ง 6 แมวครบทีม (Tracing 40 หน้า)",
+    characterNameEn: "All 6 Cats Squad (40-Page Tracing)",
+    titleTh: "สมุดคัดลายมือเส้นประแก๊ง 6 แมว: ก–ฮ, A–Z & 0–20 — 40 หน้า",
+    titleEn: "The 6 Cats Gentle Heart Tracing & Handwriting Workbook — 40 Pages",
+    subtitleTh:
+      "ลากเส้นพื้นฐาน 4 หน้า + คัด ก–ฮ ครบ 44 ตัว + A–Z + เลขอารบิก & เลขไทย 0–10 + ใบประกาศฯ + กระดานฝึกเขียนนิ้วบนจอฟรี!",
+    subtitleEn:
+      "Pre-Writing Lines + Full-Page A–Z (26 Letters!) + Numbers 0–20 with Counting Stars + Certificate + Interactive Finger-Tracing Studio!",
+    ageRangeTh: "อายุ 3–6 ปี • คัดลายมือ 40 หน้า",
+    ageRangeEn: "Ages 3–6 • 40-Page Handwriting Book",
+    pages: 40,
+    heroImage: "/edu/salmon-3d.webp",
+    coverImage: "/edu/tr01/mockup-01-cover.webp",
+    freebieThUrl: "/edu/tr01/EDU-TR01_Freebie_5Pages_TH.pdf",
+    freebieEnUrl: "/edu/tr01/EDU-TR01_Freebie_5Pages_EN.pdf",
+    priceHomeThb: 59,
+    priceHomeUsd: "$3.99",
+    priceClassThb: 119,
+    priceClassUsd: "$6.99",
+    badgeTh: "NEW 40 หน้า • กระดานเขียนนิ้วฟรี!",
+    badgeEn: "NEW 40 Pages • Finger-Tracing Studio",
+  },
 ];
 
 export type EduOrderEdition =
