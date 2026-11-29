@@ -503,7 +503,7 @@ function FreebieCard({
           <button
             type="button"
             onClick={() => onViewDetails(freebie)}
-            className="col-span-5 h-9 px-2 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#BFDBFE] text-[#0F172A] hover:text-[#1D4ED8] font-bold font-prompt text-xs flex items-center justify-center gap-1 transition cursor-pointer"
+            className="col-span-5 min-h-[44px] px-2 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#BFDBFE] text-[#0F172A] hover:text-[#1D4ED8] font-bold font-prompt text-xs flex items-center justify-center gap-1 transition cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5 shrink-0" />
             <span>รายละเอียด</span>
@@ -512,7 +512,7 @@ function FreebieCard({
           {freebie.id === "freebie-teacher-ai-prompts" ? (
             <Link
               href="/playbook"
-              className="col-span-7 h-9 px-2.5 rounded-xl bg-[#0E7490] hover:bg-[#0F766E] text-white font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98]"
+              className="col-span-7 min-h-[44px] px-2.5 rounded-xl bg-[#0E7490] hover:bg-[#0F766E] text-white font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98]"
             >
               <span>เปิดอ่านสด (0฿)</span>
               <ArrowRight className="w-3 h-3 shrink-0" />
@@ -522,7 +522,7 @@ function FreebieCard({
               href={freebie.download_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="col-span-7 h-9 px-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98]"
+              className="col-span-7 min-h-[44px] px-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98]"
             >
               <Download className="w-3.5 h-3.5 shrink-0" />
               <span>โหลดตรงทันที (0฿)</span>
@@ -533,7 +533,7 @@ function FreebieCard({
               href={freebie.download_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="col-span-7 h-9 px-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98]"
+              className="col-span-7 min-h-[44px] px-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98]"
             >
               <Download className="w-3.5 h-3.5 shrink-0" />
               <span>รับไฟล์ทาง LINE (0฿)</span>
@@ -543,7 +543,7 @@ function FreebieCard({
             <button
               type="button"
               onClick={() => onUnlockPrompt(freebie)}
-              className="col-span-7 h-9 px-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98] cursor-pointer"
+              className="col-span-7 min-h-[44px] px-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98] cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 shrink-0" />
               <span>โหลดฟรี (0฿)</span>
@@ -724,7 +724,7 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
                   <img
                     src="/images/ebooks/ai_teacher_playbook_3d.png"
                     alt="THE AI TEACHER PLAYBOOK — 100 คำสั่งลับเสกงานครูใน 5 นาที"
-                    className="w-full max-w-[290px] h-auto object-contain drop-shadow-lg group-hover:scale-[1.03] transition-transform duration-300"
+                    className="w-full max-w-[180px] sm:max-w-[260px] h-auto object-contain drop-shadow-lg group-hover:scale-[1.03] transition-transform duration-300"
                   />
                 </Link>
               </div>
@@ -813,6 +813,10 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
               พบ <strong className="text-[#0F172A]">{filtered.length}</strong> รายการแจกฟรี
             </span>
           </div>
+
+          <p className="mb-4 px-1 text-xs font-prompt font-medium text-[#475569]">
+            ⚡ ไฟล์ขนาดใหญ่บางรายการจะส่งลิงก์ดาวน์โหลดอัตโนมัติผ่าน LINE OA ใน 1 วินาที
+          </p>
 
           {/* ── Compact 3-Column Cards Grid ──────────────────────── */}
           <AnimatePresence mode="wait">

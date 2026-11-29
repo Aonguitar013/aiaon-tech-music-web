@@ -118,7 +118,7 @@ export const EXTRA_FLAGSHIP_VAULT_PRODUCTS: ProductLike[] = [
     id: "aona09-smart-repair-facility",
     title: "AONA09: ระบบแจ้งซ่อม & อาคารสถานที่อัจฉริยะ (เชื่อม Telegram 2 ทาง + QR ประจำห้อง)",
     description:
-      "ระบบแจ้งซ่อมบำรุงและงานอาคารสถานที่ครบวงจร สแกน QR หน้าห้องแจ้งซ่อมพร้อมรูปถ่าย แจ้งเตือนช่าง/แม่บ้านกดรับ-ปิดงานผ่าน Telegram 2 ทาง + แดชบอร์ดสถิติผู้บริหารและคลังวัสดุ (ปรับสีธีมโรงเรียนได้เอง)",
+      "ใช้ได้ทั้งโรงเรียน & ร้านค้า/องค์กร SME — ระบบแจ้งซ่อมบำรุงและงานอาคารสถานที่ครบวงจร สแกน QR หน้าห้องแจ้งซ่อมพร้อมรูปถ่าย แจ้งเตือนช่าง/แม่บ้านกดรับ-ปิดงานผ่าน Telegram 2 ทาง + แดชบอร์ดสถิติผู้บริหารและคลังวัสดุ (ปรับสีธีมได้เอง)",
     price: "690 THB",
     category: "GoogleScript",
     image_url: "/images/mockups/aona09_repair_telegram_mockup.jpg",
@@ -128,7 +128,7 @@ export const EXTRA_FLAGSHIP_VAULT_PRODUCTS: ProductLike[] = [
     id: "aona10-school-hygiene-matrix",
     title: "AONA10: ระบบตรวจสุขาภิบาล & รายงานงานแม่บ้าน 3 เวลา (QR Matrix + แจ้งเตือน Telegram)",
     description:
-      "ระบบตรวจความสะอาดห้องน้ำและอาคารเรียน เช้า/เที่ยง/เย็น แม่บ้านสแกน QR ถ่ายรูป Before-After ขึ้น Live Matrix Heatmap อัตโนมัติ พร้อมแจ้งเตือนจุดค้างตรวจเข้า Telegram และพิมพ์รายงาน PDF 1 คลิก",
+      "ใช้ได้ทั้งโรงเรียน & ร้านค้า/องค์กร SME — ระบบตรวจความสะอาดห้องน้ำและอาคารเรียน เช้า/เที่ยง/เย็น แม่บ้านสแกน QR ถ่ายรูป Before-After ขึ้น Live Matrix Heatmap อัตโนมัติ พร้อมแจ้งเตือนจุดค้างตรวจเข้า Telegram และพิมพ์รายงาน PDF 1 คลิก",
     price: "590 THB",
     category: "GoogleScript",
     image_url: "/images/mockups/aona10_hygiene_matrix_mockup.jpg",

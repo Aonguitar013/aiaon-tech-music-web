@@ -167,7 +167,12 @@ export function BundlesView() {
         {/* =================================================================
             2. 3-COLUMN PRICING TIER CARDS
         ================================================================= */}
-        <section id="bundle-tiers" className="scroll-mt-20">
+        <section id="bundle-tiers" className="scroll-mt-20 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-[#FEF9EF] border border-[#FDE68A] text-[#92400E] text-xs sm:text-sm font-extrabold shadow-2xs">
+              <span>🧾 ออกใบเสร็จรับเงิน / ใบเสนอราคาเบิกงบโรงเรียน &amp; SME ได้</span>
+            </span>
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
             {BUNDLE_PACKAGES.map((bundle, idx) => (
               <motion.article
@@ -254,18 +259,18 @@ export function BundlesView() {
                         key={sIdx}
                         className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"
                       >
-                        <div className="flex items-center justify-between gap-2 mb-0.5">
+                        <div className="flex items-center justify-between gap-2 mb-1">
                           <span className="text-xs sm:text-sm font-bold text-[#0F172A] flex items-center gap-1.5">
-                            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-blue-50 text-[#1D4ED8] border border-blue-200">
+                            <span className="px-2 py-0.5 rounded text-xs font-mono bg-blue-50 text-[#1D4ED8] border border-blue-200 shrink-0">
                               {sys.code}
                             </span>
-                            {sys.name}
+                            <span>{sys.name}</span>
                           </span>
-                          <span className="text-[11px] text-[#94A3B8] line-through shrink-0">
+                          <span className="text-xs text-[#94A3B8] line-through shrink-0">
                             {sys.originalPrice} ฿
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#475569] leading-relaxed">
+                        <p className="text-xs text-[#475569] leading-relaxed">
                           {sys.description}
                         </p>
                       </div>

@@ -209,34 +209,32 @@ export function EduHubClient() {
               </p>
 
               {/* Dual-Path Audience Buttons (Home vs Class) */}
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => handleSelectAudience("home")}
-                  className={`inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm sm:text-base font-bold transition-all cursor-pointer shadow-md ${
+                  className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 sm:px-5 min-h-[44px] py-3 text-sm sm:text-base font-bold transition-all cursor-pointer shadow-md whitespace-nowrap ${
                     audience === "home"
                       ? "bg-rose-600 hover:bg-rose-700 text-white shadow-rose-500/20"
                       : "bg-white hover:bg-rose-50 text-slate-900 border-2 border-rose-300"
                   }`}
                 >
-                  <Home className="w-4 h-4 shrink-0" />
                   <span>
-                    {t("สำหรับคุณพ่อคุณแม่ (Home • เริ่ม 49฿)", "For Parents (Home • From $2.99)")}
+                    {t("🏠 พ่อแม่ (Home • เริ่ม 49฿)", "🏠 Parents (Home • From $2.99)")}
                   </span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleSelectAudience("class")}
-                  className={`inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm sm:text-base font-bold transition-all cursor-pointer shadow-sm ${
+                  className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 sm:px-5 min-h-[44px] py-3 text-sm sm:text-base font-bold transition-all cursor-pointer shadow-sm whitespace-nowrap ${
                     audience === "class"
                       ? "bg-sky-700 hover:bg-sky-800 text-white shadow-sky-500/20"
                       : "bg-white hover:bg-sky-50 text-slate-900 border-2 border-sky-300"
                   }`}
                 >
-                  <School className="w-4 h-4 shrink-0" />
                   <span>
-                    {t("สำหรับคุณครูอนุบาล (Class • ปริ้นท์ไม่อั้น)", "For Teachers (Class • Unlimited Prints)")}
+                    {t("🏫 ครูอนุบาล (Class • ปริ้นต์ไม่อั้น)", "🏫 Teachers (Class • Unlimited)")}
                   </span>
                 </button>
               </div>
@@ -294,7 +292,7 @@ export function EduHubClient() {
               </div>
               <div>
                 <h2 className="text-base sm:text-lg font-extrabold text-[#1E293B]">
-                  ออกแบบโดยครูตัวจริง • มาตรฐาน Zero AI-Slop 100% • ขอบเจาะรู 20mm • การ์ดติดป้ายเลขหน้า
+                  ออกแบบโดยครูตัวจริง • ตรวจโจทย์และภาพทุกหน้าโดยครูจริง • ขอบเจาะรู 20mm • การ์ดติดป้ายเลขหน้า
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600">
                   พัฒนาโดย <strong>ครูอ้น (จิรวัฒน์ เดชเส้ง)</strong> ครู ค.ศ.2 — ตรวจคำตอบทางคณิตศาสตร์ &amp; พัฒนาการเด็กเล็กครบทุกหน้า ไม่มีภาพเพี้ยนหรือโจทย์มั่ว
@@ -318,7 +316,7 @@ export function EduHubClient() {
               {
                 icon: ShieldCheck,
                 accent: "bg-amber-50 text-amber-800 border-amber-200",
-                title: "Zero AI-Slop 100%",
+                title: "ตรวจโจทย์และภาพทุกหน้าโดยครูจริง",
                 desc: "เขาวงกต ซูโดกุ การ์ดตีนตุ๊กแก 45 ชิ้น และโน้ตดนตรีตรวจถูกต้องทุกหน้าพร้อมเฉลย",
               },
               {

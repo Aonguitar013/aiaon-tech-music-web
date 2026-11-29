@@ -83,15 +83,6 @@ const SLIDE_DURATION_MS = 6500;
 export function HomeBrandHeroSlider() {
   const { t } = useSiteLang();
   const [activeIdx, setActiveIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(() => {
-      setActiveIdx((i) => (i + 1) % SLIDES.length);
-    }, SLIDE_DURATION_MS);
-    return () => clearInterval(timer);
-  }, [paused, activeIdx]);
 
   const current = SLIDES[activeIdx];
 
@@ -100,16 +91,14 @@ export function HomeBrandHeroSlider() {
 
   return (
     <section
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      className={`relative pt-6 pb-10 sm:pt-8 sm:pb-14 border-b border-[#E2E8F0] bg-linear-to-br ${current.bgGradient} transition-colors duration-700`}
+      className={`relative pt-3.5 pb-8 sm:pt-8 sm:pb-14 border-b border-[#E2E8F0] bg-linear-to-br ${current.bgGradient} transition-colors duration-700`}
     >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-6">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-3.5 sm:space-y-6">
         {/* ============================================================
             TOP INTERACTIVE SUB-BRAND LOGO DOCK (4 REAL BRAND LOGOS!)
         ============================================================ */}
         <div className="flex items-center justify-between gap-3">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 flex-1">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2.5 flex-1">
             {SLIDES.map((s, idx) => {
               const isActive = idx === activeIdx;
               return (
@@ -117,7 +106,7 @@ export function HomeBrandHeroSlider() {
                   key={s.id}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`relative overflow-hidden rounded-2xl border-2 px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-center transition-all cursor-pointer ${
+                  className={`relative overflow-hidden rounded-xl sm:rounded-2xl border-2 px-2 py-1.5 sm:px-4 sm:py-3 flex items-center justify-center transition-all cursor-pointer ${
                     isActive
                       ? `${s.tabRing} shadow-md scale-[1.01]`
                       : "border-[#E2E8F0] bg-white/85 hover:bg-white hover:border-slate-300 opacity-75 hover:opacity-100"
@@ -126,19 +115,11 @@ export function HomeBrandHeroSlider() {
                   <img
                     src={s.logo}
                     alt={s.logoAlt}
-                    className="h-6 sm:h-7 w-auto object-contain"
+                    className="h-5 sm:h-7 w-auto object-contain"
                   />
-                  {/* Auto-Play Progress Line at Bottom of Active Tab */}
                   {isActive && (
-                    <motion.div
-                      key={`bar-${s.id}-${paused ? "p" : "r"}`}
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: paused ? 1 : 1 }}
-                      transition={{
-                        duration: paused ? 0.2 : SLIDE_DURATION_MS / 1000,
-                        ease: "linear",
-                      }}
-                      className={`absolute bottom-0 left-0 right-0 h-1 origin-left ${s.progressBar}`}
+                    <div
+                      className={`absolute bottom-0 left-0 right-0 h-1 ${s.progressBar}`}
                     />
                   )}
                 </button>
@@ -180,7 +161,7 @@ export function HomeBrandHeroSlider() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.32, ease: "easeOut" }}
-              className="p-6 sm:p-9 lg:p-11"
+              className="p-4 sm:p-9 lg:p-11"
             >
               {/* ------------------------------------------------------
                   SLIDE 1: AIAON TECH (Cobalt Blue + Dashboard Card)
@@ -249,6 +230,20 @@ export function HomeBrandHeroSlider() {
                         className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-slate-50 border-2 border-slate-200 px-5 sm:px-6 py-3 text-sm font-bold text-[#0F172A] transition-colors"
                       >
                         <span>{t("🎁 โหลดของฟรีไปลองใช้ก่อน", "🎁 Try Freebies First")}</span>
+                      </Link>
+                    </div>
+
+                    <div className="pt-0.5">
+                      <Link
+                        href="/student-vault"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#475569] hover:text-[#1D4ED8] underline underline-offset-4 transition-colors"
+                      >
+                        <span>
+                          {t(
+                            "🎓 นักเรียน ม.6 ทำพอร์ต TCAS ➔ คลิกที่นี่",
+                            "🎓 High School TCAS Portfolio Kits ➔ Click here"
+                          )}
+                        </span>
                       </Link>
                     </div>
                   </div>

@@ -262,12 +262,12 @@ export function ProductCard({ product }: ProductCardProps) {
       <div className="p-5 flex flex-col flex-1 z-10">
         {/* Category & Zero-Monthly Micro Row */}
         <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="inline-flex items-center gap-1 text-[11px] font-prompt font-bold text-[#2563EB] truncate">
-            <Sparkles className="w-3 h-3 shrink-0" />
+          <span className="inline-flex items-center gap-1 text-xs font-prompt font-bold text-[#2563EB] truncate">
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">{coverTheme.categoryName}</span>
           </span>
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-prompt font-bold text-emerald-700 shrink-0">
-            <ShieldCheck className="w-3 h-3 text-emerald-600" />
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-prompt font-bold text-emerald-700 shrink-0">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
             <span>0฿/เดือน</span>
           </span>
         </div>
@@ -297,7 +297,7 @@ export function ProductCard({ product }: ProductCardProps) {
             {featurePills.map((pill) => (
               <span
                 key={pill}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[10.5px] font-prompt font-semibold text-[#334155]"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-prompt font-semibold text-[#334155]"
               >
                 <Check className="w-3 h-3 text-[#2563EB] shrink-0" />
                 <span>{pill}</span>
@@ -311,7 +311,7 @@ export function ProductCard({ product }: ProductCardProps) {
           {/* Price + VIP Inline Row */}
           <div className="flex items-end justify-between gap-2">
             <div>
-              <div className="text-[10px] font-prompt text-[#64748B] font-medium">
+              <div className="text-xs font-prompt text-[#64748B] font-medium">
                 {isFree ? "🎁 ดาวน์โหลดฟรีตลอดชีพ" : "⚡ ซื้อครั้งเดียว ใช้ตลอดชีพ"}
               </div>
               <div className="flex items-baseline gap-1.5 whitespace-nowrap">
@@ -341,7 +341,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 data-line-price={`${cleanPrice} + ${vipPrice}`}
                 data-line-code={coverTheme.code}
                 title="คลิกเพื่อสั่งซื้อพร้อมบริการให้ครูอ้นติดตั้งให้พร้อมใช้ (VIP Setup)"
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] text-[10.5px] font-prompt font-bold text-[#92400E] whitespace-nowrap transition cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] text-xs font-prompt font-medium text-[#92400E] whitespace-nowrap transition cursor-pointer"
               >
                 <span>🛠️ ให้ครูติดตั้ง {vipPrice}</span>
               </a>
@@ -352,7 +352,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="grid grid-cols-12 gap-2">
             <Link
               href={detailHref}
-              className="col-span-5 h-10 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#BFDBFE] text-[#0F172A] hover:text-[#1D4ED8] font-prompt text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
+              className="col-span-5 min-h-[44px] px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#BFDBFE] text-[#0F172A] hover:text-[#1D4ED8] font-prompt text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
             >
               <Eye className="w-3.5 h-3.5 shrink-0" />
               <span>ดูหน้าจอจริง</span>
@@ -367,7 +367,7 @@ export function ProductCard({ product }: ProductCardProps) {
               data-line-price={cleanPrice}
               data-line-code={coverTheme.code}
               title="คลิกเพื่อสั่งซื้อผ่าน LINE OA ทันที"
-              className="col-span-7 h-10 px-3 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap"
+              className="col-span-7 min-h-[44px] px-3 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap"
             >
               {isFree ? (
                 <Gift className="w-3.5 h-3.5 shrink-0" />
