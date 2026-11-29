@@ -109,7 +109,7 @@ export function BundleDetailSection({
         <div className="relative my-8 p-6 sm:p-8 rounded-3xl bg-[#FAF8F5] border border-[#E2E8F0] shadow-xs flex flex-col items-center justify-center">
           <div className="text-[11px] font-mono font-bold tracking-widest text-[#475569] uppercase mb-4 flex items-center gap-2">
             <Sparkles className="w-3.5 h-3.5 text-amber-700" />
-            <span>3D CYBER VAULT CRATE (เอาเมาส์ชี้เพื่อเปิดฝาหีบและพวยพุ่งแสงโฮโลแกรม)</span>
+            <span>แพ็กเกจรวมระบบครบชุด (ALL-IN-ONE SCHOOL VAULT)</span>
           </div>
 
           <CyberVaultCrateMockup

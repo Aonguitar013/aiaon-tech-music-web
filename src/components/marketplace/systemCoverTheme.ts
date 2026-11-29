@@ -52,7 +52,10 @@ export function getSystemCoverTheme(title: string, category: string): SystemCove
   }
 
   // 1. AONA Series (Administration & School Ops)
-  if (upper.includes("AONA01") || upper.includes("ทะเบียน") || upper.includes("รับ-ส่ง")) {
+  if (
+    upper.includes("AONA01") ||
+    (!upper.includes("AONE") && (upper.includes("ทะเบียน") || upper.includes("รับ-ส่ง")))
+  ) {
     return {
       code: "AONA01",
       categoryName: "บริหาร & ธุรการ",

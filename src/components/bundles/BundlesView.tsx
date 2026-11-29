@@ -21,6 +21,7 @@ import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
 import { BUNDLE_PACKAGES_DATA, BundleItem } from "@/components/bundles/bundleDataHelper";
 import { CyberVaultCrateMockup } from "@/components/bundles/CyberVaultCrateMockup";
 import { BundleDetailSection } from "@/components/bundles/BundleDetailSection";
+import { TrustGuaranteeBox } from "@/components/ui/TrustGuaranteeBox";
 import { getLineOrderUrl } from "@/lib/line";
 import { HIDDEN_BUNDLE_IDS } from "@/config/catalogVisibility";
 
@@ -81,8 +82,8 @@ export function BundlesView() {
               </h1>
 
               <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-2xl">
-                ปลดล็อกชุดระบบ Google Apps Script ระดับมาตรฐานโรงเรียนใหญ่แบบยกเซ็ต ประหยัดกว่าซื้อแยกสูงสุดกว่า{" "}
-                <strong className="text-[#0F172A]">5,200 ฿</strong> ข้อมูลเก็บใน Google Drive ของโรงเรียนเอง 100% ไร้ค่ารายเดือนตลอดชีพ
+                ปลดล็อกชุดระบบ Google Apps Script ระดับมาตรฐานโรงเรียนใหญ่แบบยกเซ็ต ประหยัดกว่าซื้อแยกสูงสุด{" "}
+                <strong className="text-[#0F172A]">5,110 ฿</strong> ข้อมูลเก็บใน Google Drive ของโรงเรียนเอง 100% ไร้ค่ารายเดือนตลอดชีพ
               </p>
 
               {/* 3 Value Metrics */}
@@ -144,7 +145,7 @@ export function BundlesView() {
                     <div className="text-xs font-bold text-[#92400E]">เหมาครบ 20 ระบบ + อัปเดตฟรีตลอดชีพ</div>
                     <div className="flex items-baseline gap-2 mt-0.5">
                       <span className="text-2xl font-black text-[#0F172A]">4,990 ฿</span>
-                      <span className="text-xs text-[#94A3B8] line-through">10,190 ฿</span>
+                      <span className="text-xs text-[#94A3B8] line-through">10,100 ฿</span>
                     </div>
                   </div>
                   <a
@@ -160,7 +161,9 @@ export function BundlesView() {
         </div>
       </section>
 
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-12 sm:pt-16 space-y-16">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-12 sm:pt-16 space-y-12">
+        <TrustGuaranteeBox variant="school" />
+
         {/* =================================================================
             2. 3-COLUMN PRICING TIER CARDS
         ================================================================= */}
@@ -181,7 +184,7 @@ export function BundlesView() {
                 {bundle.isFeatured && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#0F172A] text-amber-300 text-xs font-bold shadow-sm flex items-center gap-1.5 whitespace-nowrap">
                     <Crown className="w-3.5 h-3.5 text-amber-400" />
-                    <span>คุ้มที่สุด — ประหยัดกว่า 5,200 ฿</span>
+                    <span>คุ้มที่สุด — ประหยัด 5,110 ฿</span>
                   </div>
                 )}
 

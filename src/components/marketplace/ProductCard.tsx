@@ -60,7 +60,15 @@ export function ProductCard({ product }: ProductCardProps) {
     priceStr === "";
 
   const numericPrice = parseInt(priceStr.replace(/[^0-9]/g, ""), 10) || 0;
-  const originalAnchorPrice = numericPrice > 0 ? Math.round(numericPrice * 1.6 + 100) : 590;
+  const originalAnchorPrice = (() => {
+    if (numericPrice <= 0) return 590;
+    if (numericPrice === 390) return 690;
+    if (numericPrice === 490) return 890;
+    if (numericPrice === 590) return 990;
+    if (numericPrice === 690) return 1290;
+    if (numericPrice === 990) return 1690;
+    return Math.ceil((numericPrice * 1.6) / 100) * 100 - 10;
+  })();
 
   // Dynamic bespoke theme & setup tier
   const coverTheme = getSystemCoverTheme(product.title, product.category);

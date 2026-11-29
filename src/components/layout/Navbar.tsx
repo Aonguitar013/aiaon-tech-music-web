@@ -233,17 +233,17 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
         isScrolled && "shadow-[0_8px_24px_rgba(15,23,42,0.07)] bg-[#F8FAFC]/98"
       )}
     >
-      <div className="max-w-[1240px] mx-auto flex h-[66px] lg:h-[74px] items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="max-w-[1240px] mx-auto flex h-[62px] lg:h-[74px] items-center justify-between gap-1.5 sm:gap-3 px-2.5 sm:px-6">
         {/* Master Brand Logo (Official Outlined SVG — AiAon Brand Kit V2.0) */}
         <Link
           href="/"
           aria-label="AiAon Tech — หน้าแรก"
-          className="shrink-0 inline-flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-xl py-1 pr-2"
+          className="shrink-0 inline-flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-xl py-1 pr-0 sm:pr-2"
         >
           <img
             src="/brand/svg/aiaon-tech_lockup_horizontal_fullcolor-on-light.svg"
             alt="AiAon Tech"
-            className="h-8 sm:h-9 w-auto transition-transform duration-200 group-hover:scale-[1.02]"
+            className="h-6 sm:h-9 w-auto max-w-[132px] sm:max-w-none object-contain transition-transform duration-200 group-hover:scale-[1.02]"
           />
         </Link>
 
@@ -380,12 +380,12 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
         </div>
 
         {/* Mobile Actions (< 1024px) */}
-        <div className="flex lg:hidden items-center gap-1.5">
+        <div className="flex lg:hidden items-center gap-1 sm:gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => setLang(lang === "th" ? "en" : "th")}
             aria-label="Switch Language"
-            className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white border border-[#E2E8F0] text-[#0F172A] text-xs font-extrabold cursor-pointer"
+            className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-white border border-[#E2E8F0] text-[#0F172A] text-[11px] sm:text-xs font-extrabold cursor-pointer"
           >
             <Globe className="w-3.5 h-3.5 text-[#2563EB]" />
             <span>{lang.toUpperCase()}</span>
@@ -395,14 +395,14 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
             type="button"
             onClick={openCommandMenu}
             aria-label={t("ค้นหาด่วน (Ctrl+K)", "Quick Search")}
-            className="p-2.5 rounded-xl bg-white border border-[#E2E8F0] text-[#0F172A] hover:bg-[#FFFFFF] transition-colors cursor-pointer"
+            className="p-2 sm:p-2.5 rounded-xl bg-white border border-[#E2E8F0] text-[#0F172A] hover:bg-[#FFFFFF] transition-colors cursor-pointer"
           >
             <Search className="h-4 w-4 text-[#2563EB]" />
           </button>
 
           <Link
             href="/freebies"
-            className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#FEF3C7] text-[#78350F] border border-[#FDE68A] text-xs font-prompt font-semibold whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#FEF3C7] text-[#78350F] border border-[#FDE68A] text-[11px] sm:text-xs font-prompt font-semibold whitespace-nowrap"
           >
             <Gift className="w-3.5 h-3.5" />
             <span>{t("ฟรี", "Free")}</span>
@@ -411,7 +411,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger
               aria-label="เปิดเมนูหลัก"
-              className="p-2.5 rounded-xl bg-white border border-[#E2E8F0] text-[#0F172A] hover:bg-[#FFFFFF] transition-colors cursor-pointer"
+              className="p-2 sm:p-2.5 rounded-xl bg-white border border-[#E2E8F0] text-[#0F172A] hover:bg-[#FFFFFF] transition-colors cursor-pointer"
             >
               <Menu className="h-5 w-5" />
             </SheetTrigger>

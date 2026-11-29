@@ -1692,12 +1692,30 @@ export function LineStickersView() {
               <div className="p-6 rounded-2xl bg-[#FAF8F5] border border-[#E2E8F0] space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h4 className="font-prompt text-base font-extrabold text-[#B45309] flex items-center gap-2">
-                      <FileText className="w-5 h-5" />
-                      <span>
-                        ส่วนที่ 3: กำหนดคำพูดบนสติกเกอร์ทั้ง {selectedPkg.count} รูป
-                      </span>
-                    </h4>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h4 className="font-prompt text-base font-extrabold text-[#B45309] flex items-center gap-2">
+                        <FileText className="w-5 h-5" />
+                        <span>
+                          ส่วนที่ 3: กำหนดคำพูดบนสติกเกอร์ทั้ง {selectedPkg.count} รูป
+                        </span>
+                      </h4>
+                      <div className="inline-flex items-center gap-1 rounded-xl bg-white border border-[#E2E8F0] p-0.5">
+                        {STICKER_PACKAGES.map((pkg) => (
+                          <button
+                            key={`step3-pkg-${pkg.id}`}
+                            type="button"
+                            onClick={() => setSelectedPkgId(pkg.id)}
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                              selectedPkgId === pkg.id
+                                ? "bg-[#0F172A] text-white"
+                                : "text-[#475569] hover:text-[#0F172A]"
+                            }`}
+                          >
+                            {pkg.count} รูป
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                     <p className="font-prompt text-xs text-[#475569] mt-0.5 leading-relaxed">
                       💡 <strong className="text-[#0F172A]">ไม่ต้องคิดท่าทางเอง!</strong> ครูอ้นและระบบ AI จะออกแบบท่าทางและอารมณ์ให้เข้ากับคำพูดแต่ละข้อโดยอัตโนมัติ (คลิกปุ่มโพยด้านล่างเพื่อเติมคำใน 1 คลิก หรือพิมพ์แก้คำที่ต้องการได้เลย แนะนำไม่เกิน 12–15 ตัวอักษรเพื่อความคมชัดสูงสุด)
                     </p>

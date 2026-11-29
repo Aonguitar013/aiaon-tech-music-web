@@ -148,7 +148,7 @@ export function MobileStickyActionBar() {
         >
           <Database className="w-5 h-5" />
           <span className="text-[10px] mt-0.5 font-medium">
-            {isEdu ? "13 เล่ม" : "20 ระบบ"}
+            {isEdu ? "15 เล่ม" : "20 ระบบ"}
           </span>
         </Link>
 

@@ -188,28 +188,26 @@ export function HomeBrandHeroSlider() {
               {current.id === "tech" && (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                   <div className="lg:col-span-7 space-y-5">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <img
-                        src="/brand/svg/aiaon-tech_lockup_horizontal_fullcolor-on-light.svg"
-                        alt="AiAon Tech"
-                        className="h-9 sm:h-11 w-auto"
-                      />
-                      <span className="rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-mono font-bold text-blue-700">
-                        DIGITAL VAULT • 20+ SYSTEMS
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold text-blue-800">
+                        {t(
+                          "ไอทีง่ายๆ สไตล์ iAon • สร้างและใช้จริงโดยครูอ้น (รร.หาดใหญ่วิทยาลัย)",
+                          "Simple IT by iAon • Built & Field-Tested by Kru Aon (Hatyaiwittayalai School)"
+                        )}
                       </span>
                     </div>
 
-                    <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[#0F172A] leading-[1.16] tracking-tight">
-                      {t("คลังระบบโรงเรียนอัตโนมัติ", "Automated School Systems")}{" "}
+                    <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#0F172A] leading-[1.18] tracking-tight">
+                      {t("ลดงานเอกสารให้คอมทำแทน", "Let Automation Handle Paperwork")}{" "}
                       <span className="text-[#2563EB]">
-                        {t("พร้อมติดตั้งใน 3 นาที", "Ready in 3 Minutes")}
+                        {t("แล้วเอาเวลาไปใช้ชีวิตครับ", "Reclaim Your Time")}
                       </span>
                     </h1>
 
                     <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-2xl">
                       {t(
-                        "รวบรวมซอร์สโค้ด Google Apps Script ที่ผ่านสนามจริงกับนักเรียนกว่า 4,000 คน รันบน Google Workspace ของโรงเรียนเอง 100% ปลอดภัยตาม PDPA และไม่มีค่ารายเดือนตลอดชีพ",
-                        "Field-tested Google Apps Script systems used by 4,000+ students. Runs 100% on your own Google Workspace — PDPA-safe with zero monthly fees."
+                        "รวมระบบช่วยงานครู (ไม่มีรายเดือน) และสื่อกิจกรรมไร้จอสำหรับเด็กที่ผมสร้างและใช้จริง โอนผ่าน LINE รับไฟล์อัตโนมัติทันทีตลอด 24 ชม.",
+                        "Field-tested school automation systems (zero monthly fees) and screen-free kids learning kits. Pay via LINE and receive instant 24/7 automated delivery."
                       )}
                     </p>
 
@@ -217,7 +215,7 @@ export function HomeBrandHeroSlider() {
                       {[
                         { icon: Clock, text: t("ลดภาระงาน 20+ ชม./เดือน", "Save 20+ hrs/mo"), color: "text-blue-600" },
                         { icon: ShieldCheck, text: t("ข้อมูลอยู่บน Drive ตัวเอง", "100% On Your Drive"), color: "text-emerald-600" },
-                        { icon: Zap, text: t("จ่ายครั้งเดียว ใช้ตลอดชีพ", "One-Time Lifetime Fee"), color: "text-amber-600" },
+                        { icon: Zap, text: t("รับไฟล์อัตโนมัติ 24 ชม.", "24/7 Auto Delivery"), color: "text-amber-600" },
                       ].map((pill) => {
                         const Icon = pill.icon;
                         return (
@@ -232,20 +230,25 @@ export function HomeBrandHeroSlider() {
                       })}
                     </div>
 
-                    <div className="flex flex-wrap gap-3 pt-1">
+                    <div className="flex flex-wrap gap-2.5 pt-1">
                       <Link
                         href="/digital-vault"
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1D4ED8] hover:bg-[#1E40AF] px-7 py-3.5 text-sm sm:text-base font-bold text-white shadow-md shadow-blue-500/20 transition-all hover:scale-[1.01]"
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1D4ED8] hover:bg-[#1E40AF] px-5 sm:px-6 py-3 text-sm font-bold text-white shadow-md shadow-blue-500/20 transition-all hover:scale-[1.01]"
                       >
-                        <span>{t("เลือกดูระบบทั้งหมด (20+)", "Explore All 20+ Systems")}</span>
+                        <span>{t("🏫 สำหรับคุณครู & โรงเรียน", "🏫 For Teachers & Schools")}</span>
                         <ArrowRight className="w-4 h-4" />
                       </Link>
                       <Link
-                        href="/bundles"
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-amber-50 border-2 border-amber-200 px-6 py-3.5 text-sm sm:text-base font-bold text-[#0F172A] transition-colors"
+                        href="/edu"
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-500 px-5 sm:px-6 py-3 text-sm font-bold text-slate-950 shadow-sm transition-all hover:scale-[1.01]"
                       >
-                        <Sparkles className="w-4 h-4 text-amber-500" />
-                        <span>{t("เหมา 20 ระบบตลอดชีพ (4,990 ฿)", "All-20 Lifetime Bundle")}</span>
+                        <span>{t("🧸 สำหรับพ่อแม่ (สื่อเด็ก 3–8 ขวบ)", "🧸 For Parents (Ages 3–8)")}</span>
+                      </Link>
+                      <Link
+                        href="/freebies"
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-slate-50 border-2 border-slate-200 px-5 sm:px-6 py-3 text-sm font-bold text-[#0F172A] transition-colors"
+                      >
+                        <span>{t("🎁 โหลดของฟรีไปลองใช้ก่อน", "🎁 Try Freebies First")}</span>
                       </Link>
                     </div>
                   </div>

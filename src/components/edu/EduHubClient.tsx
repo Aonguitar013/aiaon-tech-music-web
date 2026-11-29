@@ -23,6 +23,7 @@ import {
 import { FaLine } from "react-icons/fa6";
 import { EDU_CATALOG, getEduOrderLineUrl } from "@/lib/eduCatalog";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
+import { TrustGuaranteeBox } from "@/components/ui/TrustGuaranteeBox";
 
 type AudienceMode = "home" | "class";
 type GoalFilterId =
@@ -790,6 +791,8 @@ export function EduHubClient() {
               ))}
             </div>
           </div>
+
+          <TrustGuaranteeBox variant="edu" />
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {/* Option 0: Season 1 Complete 6-Book Storybook Boxset (349 THB — Save 125 THB!) */}

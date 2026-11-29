@@ -24,6 +24,7 @@ import { motion } from "framer-motion";
 import { ProductCard } from "@/components/marketplace/ProductCard";
 import { NoBrainerBundles } from "@/components/marketplace/NoBrainerBundles";
 import { StudentVaultPromotionSection } from "@/components/student-vault/StudentVaultPromotionSection";
+import { TrustGuaranteeBox } from "@/components/ui/TrustGuaranteeBox";
 import { getProductSetupTier, SetupTier } from "@/components/marketplace/setupTierHelper";
 import { cn } from "@/lib/utils";
 
@@ -341,7 +342,7 @@ export function DigitalVaultView({ initialProducts }: { initialProducts: Product
                   className="h-8 sm:h-9 w-auto"
                 />
                 <span className="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#1D4ED8] text-xs font-mono font-bold">
-                  DIGITAL VAULT • {initialProducts.length} SYSTEMS
+                  DIGITAL VAULT • {initialProducts.length} ระบบเรือธง (ในคลัง 20 ระบบ)
                 </span>
               </div>
 
@@ -375,7 +376,7 @@ export function DigitalVaultView({ initialProducts }: { initialProducts: Product
                   href="#vault-catalog"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold text-sm shadow-sm transition-all"
                 >
-                  <span>เลือกดูระบบทั้งหมด ({initialProducts.length})</span>
+                  <span>เลือกดู {initialProducts.length} ระบบเรือธง</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <Link
@@ -383,7 +384,7 @@ export function DigitalVaultView({ initialProducts }: { initialProducts: Product
                   className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-blue-50 text-[#0F172A] border border-[#CBD5E1] font-bold text-sm transition-all"
                 >
                   <Sparkles className="w-4 h-4 text-amber-600" />
-                  <span>เหมา 20 ระบบตลอดชีพ (4,990 ฿)</span>
+                  <span>เหมาครบคลัง 20 ระบบตลอดชีพ (4,990 ฿)</span>
                 </Link>
               </div>
             </motion.div>
@@ -429,6 +430,8 @@ export function DigitalVaultView({ initialProducts }: { initialProducts: Product
           2. UNIFIED PRECISION COMMAND BAR + PRODUCT CATALOG
       ================================================================= */}
       <section id="vault-catalog" className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-10 sm:pt-12 scroll-mt-20">
+        <TrustGuaranteeBox variant="school" className="mb-8" />
+
         {/* Sleek Linear-Style Filter Toolbar */}
         <div className="rounded-3xl bg-white border border-[#E2E8F0] p-4 sm:p-5 shadow-2xs mb-8 space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center gap-3.5">

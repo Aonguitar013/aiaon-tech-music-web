@@ -393,7 +393,7 @@ export function MusicStoreView() {
                     isThisPlaying ? "bg-[#FFF7ED]" : "hover:bg-[#F8FAFC]"
                   }`}
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
                     <span className="text-xs font-mono text-[#94A3B8] w-5 shrink-0 hidden sm:inline">
                       0{idx + 1}
                     </span>
@@ -413,11 +413,11 @@ export function MusicStoreView() {
                         <Play className="w-4 h-4 fill-current ml-0.5" />
                       )}
                     </button>
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1 overflow-hidden">
                       <button
                         type="button"
                         onClick={() => setSelectedProduct(item)}
-                        className="text-sm font-bold text-[#0F172A] hover:text-[#EA580C] truncate block text-left cursor-pointer"
+                        className="w-full text-sm font-bold text-[#0F172A] hover:text-[#EA580C] truncate block text-left cursor-pointer"
                       >
                         {item.title}
                       </button>
@@ -427,17 +427,17 @@ export function MusicStoreView() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span className="hidden md:inline text-xs font-mono text-[#64748B]">
+                  <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <span className="hidden md:inline text-xs font-mono text-[#64748B] shrink-0">
                       {item.bpm} • {item.duration}
                     </span>
-                    <span className="text-sm font-extrabold text-[#0F172A] font-mono">
+                    <span className="text-sm font-extrabold text-[#0F172A] font-mono shrink-0 whitespace-nowrap">
                       ฿{item.price.toLocaleString()}
                     </span>
                     <button
                       type="button"
                       onClick={() => toggleCartItem(item)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                      className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer shrink-0 whitespace-nowrap ${
                         inCart
                           ? "bg-emerald-50 border-emerald-300 text-emerald-800"
                           : "bg-white border-[#E2E8F0] text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A]"
@@ -639,7 +639,7 @@ export function MusicStoreView() {
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] max-w-3xl mx-auto leading-tight">
             เหมารวมเพลงช่วยจำ + BGM คลิป ว.PA ปลอดลิขสิทธิ์ทั้งหมด{" "}
-            <span className="text-[#EA580C]">เพียง 590 ฿</span> (ปกติ 1,468 ฿)
+            <span className="text-[#EA580C]">เพียง 590 ฿</span> (ปกติ 1,470 ฿)
           </h2>
           <p className="text-xs sm:text-sm text-[#475569] max-w-2xl mx-auto leading-relaxed">
             ได้ครบทั้งอัลบั้มเพลงช่วยจำสอบครู 10 เพลง + เพลงบรรเลง Acoustic &amp; Lo-Fi BGM 27 แทร็กพร้อมใบรับรองลิขสิทธิ์ + Backing Track ดาวน์โหลดเก็บใช้ได้ตลอดชีพ
@@ -669,7 +669,7 @@ export function MusicStoreView() {
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
-            className="fixed bottom-4 left-4 right-4 z-40 max-w-5xl mx-auto rounded-2xl bg-white/95 backdrop-blur-xl border border-[#E2E8F0] p-4 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4 font-prompt"
+            className="fixed bottom-24 lg:bottom-4 left-4 right-4 z-50 max-w-5xl mx-auto rounded-2xl bg-white/95 backdrop-blur-xl border border-[#E2E8F0] p-4 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4 font-prompt"
           >
             {playingTrack && isPlaying ? (
               <div className="flex items-center gap-3.5 min-w-0">

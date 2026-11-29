@@ -517,6 +517,28 @@ function FreebieCard({
               <span>เปิดอ่านสด (0฿)</span>
               <ArrowRight className="w-3 h-3 shrink-0" />
             </Link>
+          ) : freebie.download_url?.startsWith("https://1drv.ms/") ? (
+            <a
+              href={freebie.download_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="col-span-7 h-9 px-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98]"
+            >
+              <Download className="w-3.5 h-3.5 shrink-0" />
+              <span>โหลดตรงทันที (0฿)</span>
+              <ArrowRight className="w-3 h-3 shrink-0" />
+            </a>
+          ) : freebie.download_url?.startsWith("https://line.me/") ? (
+            <a
+              href={freebie.download_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="col-span-7 h-9 px-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98]"
+            >
+              <Download className="w-3.5 h-3.5 shrink-0" />
+              <span>รับไฟล์ทาง LINE (0฿)</span>
+              <ArrowRight className="w-3 h-3 shrink-0" />
+            </a>
           ) : (
             <button
               type="button"

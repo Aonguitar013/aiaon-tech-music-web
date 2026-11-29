@@ -48,29 +48,10 @@ export function CountUpMetric({
   suffix?: string;
   label: string;
 }) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [val, setVal] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    let raf = 0;
-    const duration = 1100;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setVal(Math.round(target * eased));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, target]);
-
   return (
-    <div ref={ref} className="min-w-0">
+    <div className="min-w-0">
       <div className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight tabular-nums">
-        {val.toLocaleString()}
+        {target.toLocaleString()}
         {suffix}
       </div>
       <div className="text-xs text-[#475569] mt-0.5">{label}</div>
@@ -171,8 +152,8 @@ export function LiveShowcaseMarquee() {
       pillarClass: "bg-blue-600 text-white",
       titleTh: "ระบบแจ้งซ่อม & Telegram 2 ทาง",
       titleEn: "Smart Repair & 2-Way Telegram",
-      priceThb: "490฿",
-      priceUsd: "$14.99",
+      priceThb: "690฿",
+      priceUsd: "$19.99",
       href: "/digital-vault",
       image: "/images/mockups/aona09_repair_telegram_mockup.jpg",
     },
@@ -210,8 +191,8 @@ export function LiveShowcaseMarquee() {
       pillarClass: "bg-violet-600 text-white",
       titleTh: "ปั้นสติกเกอร์ LINE 3D จากรูปจริง",
       titleEn: "Custom 3D LINE Stickers",
-      priceThb: "390฿",
-      priceUsd: "$11.99",
+      priceThb: "เริ่ม 990฿",
+      priceUsd: "From $29",
       href: "/line-stickers",
       image: "/images/stickers/set2/main.png",
       imageBg: "bg-[#FAF8FF]",
@@ -224,8 +205,8 @@ export function LiveShowcaseMarquee() {
       pillarClass: "bg-blue-600 text-white",
       titleTh: "ระบบตรวจสุขาภิบาล 3 เวลา",
       titleEn: "3-Time Hygiene QR Matrix",
-      priceThb: "490฿",
-      priceUsd: "$14.99",
+      priceThb: "590฿",
+      priceUsd: "$16.99",
       href: "/digital-vault",
       image: "/images/mockups/aona10_hygiene_matrix_mockup.jpg",
     },

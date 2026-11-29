@@ -124,7 +124,7 @@ const FEATURED_FLAGSHIPS = [
     title: "AiAon Edu-Verse (เริ่ม 49฿ • แพ็กเหมา 449฿)",
     subtitle: "ใบงาน 7 เล่ม + นิทานภาพ 6 เล่ม + สมุดระบายสี 40 หน้า + แฟลชการ์ด 48 ใบ + เว็บ QR ฟรี!",
     price: "เริ่ม 49 ฿",
-    oldPrice: "All-6 449 ฿",
+    oldPrice: "",
     image: "/edu/cb01/mockup-01-cover.webp",
     href: "/edu",
     cta: "ดูครบ 15 เล่ม & โหลดฟรี 75 หน้า",
@@ -372,9 +372,11 @@ export function HomeView() {
                       <span className="text-2xl font-black text-[#0F172A]">
                         {item.price}
                       </span>
-                      <span className="text-sm text-[#64748B] line-through">
-                        {item.oldPrice}
-                      </span>
+                      {item.oldPrice && (
+                        <span className="text-sm text-[#64748B] line-through">
+                          {item.oldPrice}
+                        </span>
+                      )}
                     </div>
                     <Link
                       href={item.href}
