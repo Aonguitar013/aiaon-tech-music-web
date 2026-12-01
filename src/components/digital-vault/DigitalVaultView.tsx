@@ -15,9 +15,6 @@ import {
   CheckCircle2,
   Cpu,
   ArrowRight,
-  Zap,
-  ShieldCheck,
-  Clock,
   SlidersHorizontal,
 } from "lucide-react";
 import { motion } from "framer-motion";
@@ -25,6 +22,7 @@ import { ProductCard } from "@/components/marketplace/ProductCard";
 import { NoBrainerBundles } from "@/components/marketplace/NoBrainerBundles";
 import { StudentVaultPromotionSection } from "@/components/student-vault/StudentVaultPromotionSection";
 import { TrustGuaranteeBox } from "@/components/ui/TrustGuaranteeBox";
+import { TechStudioDeskShowcase } from "@/components/ui/TechStudioDeskShowcase";
 import { getProductSetupTier, SetupTier } from "@/components/marketplace/setupTierHelper";
 import { cn } from "@/lib/utils";
 
@@ -317,17 +315,25 @@ export function DigitalVaultView({ initialProducts }: { initialProducts: Product
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#1E293B] font-prompt overflow-x-hidden pb-20">
       {/* =================================================================
-          1. PRECISION PRODUCT STUDIO HERO (LINEAR + STRIPE PERSONALITY)
+          1. PRECISION PRODUCT STUDIO HERO (BRAND BIBLE V2.0 — WARM EDITORIAL)
       ================================================================= */}
-      <section className="relative pt-8 pb-14 sm:pt-12 sm:pb-16 border-b border-[#E2E8F0] bg-[#FFFFFF]">
-        {/* Subtle Precision Blueprint Grid */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-35 pointer-events-none"
-        />
+      <section className="relative pt-8 pb-14 sm:pt-12 sm:pb-16 border-b border-[#E2E8F0] bg-[#FFFFFF] overflow-hidden">
+        {/* Brand V2.0 Official 16:9 Tech Hero Banner Background (TECH_V2_BANNER_16x9_01) */}
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+          <Image
+            src="/images/v2/tech-banner-16x9-01.webp"
+            alt=""
+            fill
+            priority
+            fetchPriority="high"
+            className="object-cover object-right opacity-90"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/92 to-white/45 lg:to-transparent" />
+        </div>
 
         <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Copy */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -341,7 +347,7 @@ export function DigitalVaultView({ initialProducts }: { initialProducts: Product
                   alt="AiAon Tech"
                   className="h-8 sm:h-9 w-auto"
                 />
-                <span className="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#1D4ED8] text-xs font-mono font-bold">
+                <span className="px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-mono font-bold">
                   DIGITAL VAULT • {initialProducts.length} ระบบเรือธง (ในคลัง 20 ระบบ)
                 </span>
               </div>
@@ -355,18 +361,36 @@ export function DigitalVaultView({ initialProducts }: { initialProducts: Product
                 รวบรวมซอร์สโค้ด Google Apps Script ที่ผ่านสนามจริงกับนักเรียนกว่า 4,000 คน รันบน Google Workspace ของโรงเรียนเอง 100% ปลอดภัยตาม PDPA และไม่มีค่ารายเดือนตลอดชีพ
               </p>
 
-              {/* Technical Spec Strip */}
+              {/* Technical Spec Strip with Cropped V2 3D Icons */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xs">
-                  <Clock className="w-4 h-4 text-[#2563EB] shrink-0" />
+                <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 border border-[#E2E8F0] shadow-2xs">
+                  <img
+                    src="/images/v2/icons/tech-icon-instant.webp"
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="w-7 h-7 object-contain shrink-0"
+                  />
                   <span className="text-xs font-semibold text-[#0F172A]">ลดภาระงาน 20+ ชม./เดือน</span>
                 </div>
-                <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xs">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 border border-[#E2E8F0] shadow-2xs">
+                  <img
+                    src="/images/v2/icons/tech-icon-pdpa-shield.webp"
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="w-7 h-7 object-contain shrink-0"
+                  />
                   <span className="text-xs font-semibold text-[#0F172A]">ข้อมูลอยู่บน Drive ตัวเอง</span>
                 </div>
-                <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xs">
-                  <Zap className="w-4 h-4 text-amber-600 shrink-0" />
+                <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 border border-[#E2E8F0] shadow-2xs">
+                  <img
+                    src="/images/v2/icons/tech-icon-vault-cube.webp"
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="w-7 h-7 object-contain shrink-0"
+                  />
                   <span className="text-xs font-semibold text-[#0F172A]">จ่ายครั้งเดียว ใช้ตลอดชีพ</span>
                 </div>
               </div>
@@ -374,14 +398,14 @@ export function DigitalVaultView({ initialProducts }: { initialProducts: Product
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href="#vault-catalog"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold text-sm shadow-sm transition-all"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold text-sm shadow-sm transition-all"
                 >
                   <span>เลือกดู {initialProducts.length} ระบบเรือธง</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <Link
                   href="/bundles"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-blue-50 text-[#0F172A] border border-[#CBD5E1] font-bold text-sm transition-all"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 rounded-xl bg-white hover:bg-[#EFF6FF] text-[#0F172A] border border-[#CBD5E1] font-bold text-sm transition-all"
                 >
                   <Sparkles className="w-4 h-4 text-amber-600" />
                   <span>เหมาครบคลัง 20 ระบบตลอดชีพ (4,990 ฿)</span>
@@ -389,38 +413,14 @@ export function DigitalVaultView({ initialProducts }: { initialProducts: Product
               </div>
             </motion.div>
 
-            {/* Right: Crisp Product Preview Frame */}
+            {/* Right: Interactive Studio Desk Mockup (TECH_V2_MOCKUP_DESK_01) */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.08 }}
               className="lg:col-span-5"
             >
-              <div className="rounded-3xl bg-white border border-[#E2E8F0] p-3 shadow-md space-y-3">
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#F8FAFC] border border-[#E2E8F0]">
-                  <Image
-                    src="/brand/visuals/hero_aiaon_tech.webp"
-                    alt="AiAon Tech — ระบบโรงเรียนอัตโนมัติ"
-                    fill
-                    priority
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 480px"
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-3 px-2 py-1">
-                  <div>
-                    <div className="text-[11px] font-mono font-bold text-[#2563EB]">
-                      FIELD-TESTED ARCHITECTURE
-                    </div>
-                    <div className="text-xs sm:text-sm font-bold text-[#0F172A]">
-                      Web App + Google Sheets + Telegram 2 ทาง
-                    </div>
-                  </div>
-                  <span className="shrink-0 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
-                    0 ฿/เดือน
-                  </span>
-                </div>
-              </div>
+              <TechStudioDeskShowcase mode="vault" priority />
             </motion.div>
           </div>
         </div>

@@ -21,6 +21,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { FreebieDetailSection } from "./FreebieDetailSection";
 import { getFreebieDetail } from "./freebieDataHelper";
 import { FreebieUpsellSection, InstantUpsellModal } from "./FreebieUpsellSection";
+import { EduWorksheetFlatlayShowcase } from "@/components/edu/EduWorksheetFlatlayShowcase";
 
 /* ─────────────────────────────────────────────────────────────
    DATA
@@ -686,27 +687,37 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
                 </p>
               </div>
 
-              {/* Right: Compact Edu-Verse 75-Page Free Mega Pack Card */}
+              {/* Right: Compact Edu-Verse Free Mega Pack Card with EDU_V2_MOCKUP_FLATLAY_01 */}
               <div className="lg:col-span-5">
                 <Link
                   href="/edu"
                   className="group flex items-center gap-3.5 rounded-2xl border border-amber-200 bg-[#FEF9EF] hover:border-amber-400 p-3 shadow-2xs hover:shadow-md transition-all"
                 >
-                  <div className="w-24 sm:w-28 aspect-[4/3] rounded-xl overflow-hidden border border-amber-200/80 shrink-0 bg-white">
+                  <div className="relative w-24 sm:w-28 aspect-[16/10] rounded-xl overflow-hidden border border-amber-200/80 shrink-0 bg-white">
                     <img
-                      src="/edu/hero-banner-6cats.webp"
-                      alt="แจกฟรีสื่อเด็กเล็ก 75 หน้า ครบ 15 เล่ม"
+                      src="/images/v2/edu-mockup-flatlay-01.webp"
+                      alt="แจกฟรีสื่อเด็กเล็ก 80 หน้า ครบ 16 เล่ม"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <img
+                      src="/edu/ef01/mockup-01-cover.webp"
+                      alt=""
+                      className="absolute left-[19%] top-[11%] w-[32%] h-[79%] object-cover rounded-[1px]"
+                    />
+                    <img
+                      src="/edu/salmon-3d.webp"
+                      alt=""
+                      className="absolute left-[67%] top-[28%] w-[17%] aspect-square rounded-full object-cover border border-amber-300 bg-white"
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="inline-block px-2 py-0.5 rounded-full bg-amber-400 text-[#0F172A] text-[10px] font-extrabold mb-1">
-                      🎁 ฟรี 75 หน้า (15 เล่ม!)
+                    <span className="inline-block px-2 py-0.5 rounded-full bg-amber-400 text-[#020617] text-[10px] font-extrabold mb-1">
+                      🎁 ฟรี 80 หน้า (16 เล่ม!)
                     </span>
                     <div className="text-xs sm:text-sm font-extrabold text-[#0F172A] leading-snug">
-                      สื่อเด็กเล็ก AiAon Edu-Verse
+                      ใบงานเด็กเล็ก A4 + แอป QR
                     </div>
-                    <div className="text-[11px] text-[#64748B] mt-0.5 inline-flex items-center gap-1 group-hover:text-[#B45309] font-semibold">
+                    <div className="text-xs text-[#64748B] mt-0.5 inline-flex items-center gap-1 group-hover:text-[#B45309] font-semibold">
                       <span>กดไปโหลดฟรีทันที (0฿)</span>
                       <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                     </div>
@@ -715,6 +726,11 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
               </div>
             </div>
           </section>
+
+          {/* ── INTERACTIVE EDU-VERSE FLATLAY FREEBIE SAMPLER (EDU_V2_MOCKUP_FLATLAY_01) ── */}
+          <div className="mb-6">
+            <EduWorksheetFlatlayShowcase variant="freebies" />
+          </div>
 
           {/* ── FLAGSHIP LIVING BOOK SHOWCASE BANNER (/playbook) ──────── */}
           <section className="mb-6 rounded-3xl bg-[#FFFDF7] border-2 border-[#0E7490]/25 p-5 sm:p-7 shadow-[0_8px_22px_rgba(15,23,42,0.04)] relative overflow-hidden">
@@ -762,7 +778,7 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <Link
                     href="/playbook"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#0E7490] hover:bg-[#0F766E] text-white font-prompt font-extrabold text-xs sm:text-sm shadow-xs transition hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-xl bg-[#0E7490] hover:bg-[#0F766E] text-white font-prompt font-extrabold text-xs sm:text-sm shadow-xs transition hover:-translate-y-0.5"
                   >
                     <span>📖 เปิดอ่าน Living Book ทันที (ฟรี 0฿)</span>
                     <ArrowRight className="w-4 h-4" />
@@ -773,7 +789,7 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt font-extrabold text-xs sm:text-sm transition"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-4 py-3 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt font-extrabold text-xs sm:text-sm transition"
                   >
                     <RiLineLine className="w-4 h-4" />
                     <span>รับลิงก์ปลดล็อกครบ 100 ข้อทาง LINE</span>
@@ -865,7 +881,7 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt font-extrabold text-xs sm:text-sm transition shadow-xs"
+              className="shrink-0 w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt font-extrabold text-xs sm:text-sm transition shadow-xs"
             >
               <RiLineLine className="w-4 h-4 shrink-0" />
               <span>เพิ่มเพื่อน LINE OA @deu6776s</span>

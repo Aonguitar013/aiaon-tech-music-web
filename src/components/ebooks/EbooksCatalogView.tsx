@@ -28,6 +28,7 @@ import {
 import rawEbooks from "@/data/ebooks-catalog.json";
 import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
 import { Book3DMockup } from "@/components/ebooks/Book3DMockup";
+import { MasterySeriesShowcase } from "@/components/ebooks/MasterySeriesShowcase";
 import { findEbookByCode, EbookMetadata } from "@/components/ebooks/ebookDataHelper";
 import { EbookDetailSection } from "@/components/ebooks/EbookDetailSection";
 import { PillarThemeWrapper } from "@/components/layout/PillarThemeWrapper";
@@ -278,18 +279,18 @@ export function EbooksCatalogView() {
                 {/* Primary Hero CTAs */}
                 <div className="flex flex-wrap items-center gap-3 mb-7">
                   <a
-                    href="#bookstore-shelf"
+                    href="#mastery-series"
                     className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-sm font-bold transition shadow-xs"
                   >
-                    <BookOpen className="w-4 h-4" />
-                    <span>เลือกดู 10 เล่มขายดี</span>
+                    <Sparkles className="w-4 h-4 text-amber-400" />
+                    <span>ใหม่! ซีรีส์ AI Mastery (Vol. 1–5)</span>
                   </a>
                   <a
-                    href="#bundle-sets"
+                    href="#bookstore-shelf"
                     className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#78350F] text-sm font-bold transition border border-[#FDE68A]"
                   >
-                    <Sparkles className="w-4 h-4 text-[#B45309]" />
-                    <span>ดู 3 ชุดเซตประหยัดสูงสุด 62%</span>
+                    <BookOpen className="w-4 h-4 text-[#B45309]" />
+                    <span>เลือกดูคลัง 30 เล่ม</span>
                   </a>
                 </div>
 
@@ -333,10 +334,10 @@ export function EbooksCatalogView() {
                           <Icon className="w-4 h-4" />
                         </div>
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-[#0F172A] truncate">
+                          <div className="text-xs font-bold text-[#0F172A] leading-tight">
                             {item.label}
                           </div>
-                          <div className="text-[11px] text-[#64748B] truncate">
+                          <div className="text-[11px] text-[#64748B] leading-tight mt-0.5">
                             {item.sub}
                           </div>
                         </div>
@@ -395,6 +396,11 @@ export function EbooksCatalogView() {
             </div>
           </div>
         </section>
+
+        {/* ══════════════════════════════════════════════════════
+            1.5 NEW FLAGSHIP SERIES: THE AI TEACHER MASTERY SERIES (VOL. 1-5)
+        ══════════════════════════════════════════════════════ */}
+        <MasterySeriesShowcase />
 
         {/* ══════════════════════════════════════════════════════
             2. CURATED E-BOOK BUNDLE SETS (3 ชุดเซตยอดนิยม)

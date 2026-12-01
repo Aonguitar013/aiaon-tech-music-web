@@ -24,6 +24,7 @@ import {
   Volume2,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
 import { getLineOrderUrl } from "@/lib/line";
 import {
@@ -189,11 +190,22 @@ export function MusicStoreView() {
   return (
     <div className="w-full min-h-screen bg-[#F5FAF9] text-[#1E293B] font-prompt overflow-x-hidden pb-36">
       {/* =================================================================
-          1. BOUTIQUE VINYL & RECORDING STUDIO HERO (NOW-PLAYING DECK)
+          1. BOUTIQUE VINYL & RECORDING STUDIO HERO (AUDIO_V2_BANNER_16x9_01)
       ================================================================= */}
-      <section className="relative pt-8 pb-14 sm:pt-12 sm:pb-16 border-b border-[#E2E8F0] bg-[#FFFFFF]">
-        <div className="absolute top-0 right-0 w-[440px] h-[440px] bg-[#EA580C]/[0.05] blur-3xl rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[360px] h-[360px] bg-[#0D9488]/[0.05] blur-3xl rounded-full pointer-events-none" />
+      <section className="relative pt-8 pb-14 sm:pt-12 sm:pb-16 border-b border-[#99F6E4]/70 bg-[#F5FAF9] overflow-hidden">
+        {/* Official Brand V2.0 Audio Boutique Hero Background (AUDIO_V2_BANNER_16x9_01) */}
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+          <Image
+            src="/images/v2/audio-banner-16x9-01.webp"
+            alt=""
+            fill
+            priority
+            fetchPriority="high"
+            className="object-cover object-right opacity-95"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F5FAF9] via-[#F5FAF9]/92 to-[#F5FAF9]/35 lg:to-transparent" />
+        </div>
 
         <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -271,7 +283,25 @@ export function MusicStoreView() {
                 transition={{ duration: 0.5, delay: 0.08 }}
                 className="lg:col-span-5"
               >
-                <div className="rounded-3xl bg-white border border-[#E2E8F0] p-5 shadow-md space-y-4">
+                <div className="rounded-3xl bg-white/90 backdrop-blur-md border border-[#99F6E4] p-5 shadow-[0_8px_22px_rgba(15,23,42,0.05)] space-y-4">
+                  {/* Studio Artwork Preview Strip on Mobile/Tablet so 3D Teal Vinyl + Headphones art is visible everywhere */}
+                  <div className="relative h-28 sm:h-32 rounded-2xl overflow-hidden border border-[#E2E8F0] bg-[#F5FAF9] lg:hidden">
+                    <Image
+                      src="/images/v2/audio-banner-16x9-01.webp"
+                      alt="AiAon Audio Boutique — 3D Vinyl & Studio Headphones"
+                      fill
+                      className="object-cover object-right"
+                      sizes="(max-width: 1024px) 100vw, 420px"
+                    />
+                    <div className="absolute inset-y-0 left-0 px-3.5 flex flex-col justify-center bg-gradient-to-r from-[#F5FAF9] via-[#F5FAF9]/85 to-transparent">
+                      <span className="text-[10px] font-mono font-bold text-[#0F766E]">
+                        AIAON AUDIO BOUTIQUE
+                      </span>
+                      <span className="text-xs font-extrabold text-[#0F172A]">
+                        100% Royalty-Free Studio Master
+                      </span>
+                    </div>
+                  </div>
                   {/* Deck Top Bar */}
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="inline-flex items-center gap-2 font-mono font-bold text-[#0F172A]">

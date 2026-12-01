@@ -11,9 +11,11 @@ import {
   Eye
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { CyberBlueprintMockup } from "./CyberBlueprintMockup";
 import { CustomDevDetailSection } from "./CustomDevDetailSection";
 import { CUSTOM_DEV_TIERS_DATA, CustomDevTierItem } from "./customDevDataHelper";
+import { TechStudioDeskShowcase } from "@/components/ui/TechStudioDeskShowcase";
 import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
 import { getLineOrderUrl } from "@/lib/line";
 
@@ -22,6 +24,7 @@ interface SystemTypeOption {
   name: string;
   price: number;
   icon: React.ElementType;
+  iconSrc: string;
   description: string;
 }
 
@@ -31,6 +34,7 @@ const SYSTEM_TYPES: SystemTypeOption[] = [
     name: "ระบบงานนักเรียน & เช็คชื่อ (Attendance)",
     price: 2900,
     icon: Users,
+    iconSrc: "/images/v2/icons/tech-icon-attendance.webp",
     description: "เช็คชื่อเข้าแถว/รายคาบ, ตรวจเครื่องแต่งกาย, พฤติกรรม",
   },
   {
@@ -38,6 +42,7 @@ const SYSTEM_TYPES: SystemTypeOption[] = [
     name: "ระบบงานบริหาร / พัสดุ / ยานพาหนะ",
     price: 3500,
     icon: Building2,
+    iconSrc: "/images/v2/icons/tech-icon-school.webp",
     description: "คุมรถโรงเรียน, บันทึกการลา, ยืม-คืนพัสดุอุปกรณ์",
   },
   {
@@ -45,6 +50,7 @@ const SYSTEM_TYPES: SystemTypeOption[] = [
     name: "ระบบออกเอกสาร & เกียรติบัตร QR อัตโนมัติ",
     price: 2900,
     icon: Award,
+    iconSrc: "/images/v2/icons/tech-icon-certificate.webp",
     description: "ออกเกียรติบัตร PDF จาก Slides + หน้าเว็บตรวจ QR ป้องกันปลอม",
   },
   {
@@ -52,6 +58,7 @@ const SYSTEM_TYPES: SystemTypeOption[] = [
     name: "ระบบเฉพาะทางตามโจทย์ของโรงเรียน (Full Custom)",
     price: 4900,
     icon: Cpu,
+    iconSrc: "/images/v2/icons/tech-icon-custom-dev.webp",
     description: "ออกแบบกระบวนการทำงานใหม่ตั้งแต่ต้นตามแบบฟอร์มเฉพาะ",
   },
 ];
@@ -128,68 +135,124 @@ export function ServicesView() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#1E293B] overflow-hidden relative pb-28 font-prompt">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 relative z-10">
-
-        {/* --- HERO SECTION --- */}
-        <div className="text-center max-w-4xl mx-auto mb-16 space-y-6">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8] font-prompt text-xs sm:text-sm font-semibold tracking-wide"
-          >
-            <Sparkles className="w-4 h-4 text-[#2563EB]" />
-            <span>BESPOKE CUSTOM DEVELOPMENT &amp; SCHOOL AUTOMATION</span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="font-prompt text-4xl sm:text-6xl font-extrabold tracking-tight text-[#0F172A] leading-tight"
-          >
-            รับออกแบบ &amp; พัฒนาระบบตามสั่ง{" "}
-            <span className="text-[#2563EB]">
-              เสกงานเอกสารโรงเรียน
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="font-prompt text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl mx-auto"
-          >
-            ปรับแต่งให้ตรงตามบริบทและแบบฟอร์มของโรงเรียนคุณ 100% รันบน Google Workspace ตัวเอง ปลอดภัยตาม พ.ร.บ. คุ้มครองข้อมูล ไม่มีค่าบริการรายเดือน
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="flex flex-wrap items-center justify-center gap-4 pt-2"
-          >
-            <a
-              href={getLineOrderUrl(
-                "สวัสดีครับครูอ้น สนใจบริการรับพัฒนาระบบตามสั่ง ขอรายละเอียดและราคาครับ 🙏"
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-4 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt font-extrabold text-base flex items-center gap-2.5 shadow-sm transition-all duration-300 hover:scale-105"
-            >
-              <MessageCircle className="w-5 h-5" />
-              <span>ทักคุย Requirement &amp; ประเมินราคาฟรีผ่าน LINE</span>
-            </a>
-
-            <a
-              href="#calculator"
-              className="px-8 py-4 rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EFF6FF] text-[#0F172A] font-prompt font-semibold text-base flex items-center gap-2 transition-all shadow-2xs"
-            >
-              <Calculator className="w-5 h-5 text-[#2563EB]" />
-              <span>ลองคำนวณราคาประเมินเบื้องต้น</span>
-            </a>
-          </motion.div>
+    <div className="min-h-screen bg-[#F8FAFC] text-[#1E293B] overflow-x-hidden relative pb-28 font-prompt">
+      {/* --- HERO SECTION (BRAND BIBLE V2.0 — TECH_V2_BANNER + DESK MOCKUP) --- */}
+      <section className="relative pt-8 pb-14 sm:pt-12 sm:pb-16 mb-12 border-b border-[#E2E8F0] bg-white overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+          <Image
+            src="/images/v2/tech-banner-16x9-01.webp"
+            alt=""
+            fill
+            priority
+            fetchPriority="high"
+            className="object-cover object-right opacity-90"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/92 to-white/45 lg:to-transparent" />
         </div>
+
+        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-7 space-y-5 text-left">
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8] font-prompt text-xs font-semibold tracking-wide"
+              >
+                <Sparkles className="w-4 h-4 text-[#2563EB] shrink-0" />
+                <span>BESPOKE CUSTOM DEVELOPMENT &amp; SCHOOL AUTOMATION</span>
+              </motion.div>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.08 }}
+                className="font-prompt text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-[1.15]"
+              >
+                รับออกแบบ &amp; พัฒนาระบบตามสั่ง{" "}
+                <span className="text-[#2563EB]">
+                  เสกงานเอกสารโรงเรียน
+                </span>
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.14 }}
+                className="font-prompt text-sm sm:text-base text-[#475569] leading-relaxed max-w-2xl"
+              >
+                ปรับแต่งให้ตรงตามบริบทและแบบฟอร์มของโรงเรียนคุณ 100% รันบน Google Workspace ตัวเอง ปลอดภัยตาม พ.ร.บ. คุ้มครองข้อมูล ไม่มีค่าบริการรายเดือนตลอดชีพ
+              </motion.p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                <div className="flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-white/95 border border-[#E2E8F0] shadow-2xs">
+                  <img
+                    src="/images/v2/icons/tech-icon-custom-dev.webp"
+                    alt=""
+                    width={26}
+                    height={26}
+                    className="w-6 h-6 object-contain shrink-0"
+                  />
+                  <span className="text-xs font-semibold text-[#0F172A]">ตรงบริบทโรงเรียน 100%</span>
+                </div>
+                <div className="flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-white/95 border border-[#E2E8F0] shadow-2xs">
+                  <img
+                    src="/images/v2/icons/tech-icon-pdpa-shield.webp"
+                    alt=""
+                    width={26}
+                    height={26}
+                    className="w-6 h-6 object-contain shrink-0"
+                  />
+                  <span className="text-xs font-semibold text-[#0F172A]">บน Google Drive ตัวเอง</span>
+                </div>
+                <div className="flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-white/95 border border-[#E2E8F0] shadow-2xs">
+                  <img
+                    src="/images/v2/icons/tech-icon-certificate.webp"
+                    alt=""
+                    width={26}
+                    height={26}
+                    className="w-6 h-6 object-contain shrink-0"
+                  />
+                  <span className="text-xs font-semibold text-[#0F172A]">ออกใบเสนอราคาเบิกงบได้</span>
+                </div>
+              </div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="flex flex-wrap items-center gap-3 pt-2"
+              >
+                <a
+                  href={getLineOrderUrl(
+                    "สวัสดีครับครูอ้น สนใจบริการรับพัฒนาระบบตามสั่ง ขอรายละเอียดและราคาครับ 🙏"
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] px-6 py-3.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt font-extrabold text-sm sm:text-base flex items-center gap-2.5 shadow-sm transition-all duration-300"
+                >
+                  <MessageCircle className="w-5 h-5 shrink-0" />
+                  <span>ทักคุย Requirement &amp; ประเมินราคาฟรี</span>
+                </a>
+
+                <a
+                  href="#calculator"
+                  className="min-h-[44px] px-6 py-3.5 rounded-xl bg-white border border-[#CBD5E1] hover:border-[#2563EB] hover:bg-[#EFF6FF] text-[#0F172A] font-prompt font-bold text-sm sm:text-base flex items-center gap-2 transition-all shadow-2xs"
+                >
+                  <Calculator className="w-5 h-5 text-[#2563EB] shrink-0" />
+                  <span>คำนวณราคาประเมินเบื้องต้น</span>
+                </a>
+              </motion.div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <TechStudioDeskShowcase mode="services" priority />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 relative z-10">
 
         {/* --- AI CARETAKER MONTHLY RETAINER BANNER --- */}
         <div className="mb-12 rounded-3xl p-7 sm:p-10 border border-emerald-200 bg-white shadow-sm">
@@ -335,7 +398,6 @@ export function ServicesView() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {SYSTEM_TYPES.map((type) => {
                   const isSelected = selectedType === type.id;
-                  const IconComp = type.icon;
                   return (
                     <button
                       key={type.id}
@@ -344,13 +406,20 @@ export function ServicesView() {
                       className={`p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-start gap-3.5 ${
                         isSelected
                           ? "border-[#2563EB] bg-[#EFF6FF] ring-1 ring-[#2563EB]"
-                          : "border-[#E2E8F0] bg-[#FAF8F5] hover:border-[#CBD5E1] hover:bg-white"
+                          : "border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#CBD5E1] hover:bg-white"
                       }`}
                     >
-                      <div className={`p-2.5 rounded-xl shrink-0 ${isSelected ? "bg-[#2563EB] text-white" : "bg-white border border-[#E2E8F0] text-[#475569]"}`}>
-                        <IconComp className="w-5 h-5" />
+                      <div className={`w-11 h-11 p-1.5 rounded-xl shrink-0 flex items-center justify-center bg-white border ${isSelected ? "border-[#93C5FD] shadow-2xs" : "border-[#E2E8F0]"}`}>
+                        <img
+                          src={type.iconSrc}
+                          alt=""
+                          width={32}
+                          height={32}
+                          className="w-8 h-8 object-contain"
+                          loading="lazy"
+                        />
                       </div>
-                      <div className="flex-1">
+                      <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2 mb-1">
                           <p className="font-prompt text-sm font-bold text-[#0F172A]">{type.name}</p>
                           <span className="font-prompt text-xs font-bold text-[#1D4ED8] shrink-0">
@@ -544,7 +613,7 @@ export function ServicesView() {
                     <button
                       type="button"
                       onClick={() => setSelectedTier(tier)}
-                      className="w-full py-3 px-3 rounded-xl font-prompt font-bold text-xs flex items-center justify-center gap-1.5 bg-[#FAF8F5] hover:bg-[#F1ECE4] text-[#0F172A] border border-[#E2E8F0] transition-all active:scale-95 cursor-pointer"
+                      className="w-full min-h-[44px] py-3 px-3 rounded-xl font-prompt font-bold text-xs flex items-center justify-center gap-1.5 bg-[#FAF8F5] hover:bg-[#F1ECE4] text-[#0F172A] border border-[#E2E8F0] transition-all active:scale-95 cursor-pointer"
                     >
                       <Eye className="w-4 h-4 text-[#2563EB]" />
                       <span>เจาะลึก 7 ข้อ</span>
@@ -555,7 +624,7 @@ export function ServicesView() {
                       onClick={(e) => handleTierLineClick(e, tier)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full py-3 px-3 rounded-xl font-prompt font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all hover:scale-[1.02] active:scale-95 bg-[#06C755] hover:bg-[#05b34c] text-[#052E16]"
+                      className="w-full min-h-[44px] py-3 px-3 rounded-xl font-prompt font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all hover:scale-[1.02] active:scale-95 bg-[#06C755] hover:bg-[#05b34c] text-[#052E16]"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>จองคิว LINE</span>

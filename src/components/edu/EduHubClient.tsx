@@ -24,6 +24,7 @@ import { FaLine } from "react-icons/fa6";
 import { EDU_CATALOG, getEduOrderLineUrl } from "@/lib/eduCatalog";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
 import { TrustGuaranteeBox } from "@/components/ui/TrustGuaranteeBox";
+import { EduWorksheetFlatlayShowcase } from "@/components/edu/EduWorksheetFlatlayShowcase";
 
 type AudienceMode = "home" | "class";
 type GoalFilterId =
@@ -710,8 +711,10 @@ export function EduHubClient() {
         </section>
 
         {/* ============================================================
-            BLOCK 5: HOW IT WORKS IN 3 EASY STEPS
+            BLOCK 5: REAL WORKSHEET + IPAD FLATLAY SHOWCASE & HOW IT WORKS
         ============================================================ */}
+        <EduWorksheetFlatlayShowcase variant="edu" />
+
         <section
           id="how-it-works"
           className="rounded-3xl border border-amber-200/90 bg-[#FEF9EF] p-6 sm:p-8 shadow-sm space-y-6"

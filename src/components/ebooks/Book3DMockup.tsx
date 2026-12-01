@@ -12,6 +12,12 @@ interface Book3DMockupProps {
   rank?: number;
   earlyBirdPrice?: number;
   coverImage?: string | null;
+  /** Optional Stripe Press editorial typography overlay in upper cream zone of V2 covers */
+  coverHeader?: {
+    eyebrow: string;
+    title: string;
+    subtitle?: string;
+  };
   previewSnippet?: string;
   size?: "sm" | "md" | "lg";
   isInteractive?: boolean;
@@ -30,6 +36,7 @@ export function Book3DMockup({
   themeColor = "amber",
   rank = 1,
   coverImage = null,
+  coverHeader,
   previewSnippet,
   size = "md",
   isInteractive = true,
@@ -378,12 +385,46 @@ export function Book3DMockup({
             }}
           >
             {coverImage ? (
-              <img
-                src={coverImage}
-                alt={`ปกหนังสือ ${title}`}
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
+              <div className="relative w-full h-full">
+                <img
+                  src={coverImage}
+                  alt={`ปกหนังสือ ${title}`}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                {coverHeader && (
+                  <div className="absolute inset-x-0 top-0 p-2 sm:p-2.5 flex flex-col gap-0.5 pointer-events-none text-left">
+                    <div className="flex items-center justify-between gap-1 border-b border-[#0F172A]/15 pb-0.5">
+                      <span
+                        className="font-mono text-[5.5px] sm:text-[6.5px] font-extrabold uppercase tracking-wider"
+                        style={{ color: theme.accent }}
+                      >
+                        {coverHeader.eyebrow}
+                      </span>
+                      <span className="font-mono text-[5px] sm:text-[6px] font-bold text-[#64748B]">
+                        AiAon Press
+                      </span>
+                    </div>
+                    <div
+                      className={cn(
+                        "font-extrabold text-[#0F172A] leading-[1.16] line-clamp-3 mt-0.5",
+                        size === "sm"
+                          ? "text-[7.5px]"
+                          : size === "lg"
+                            ? "text-[12px]"
+                            : "text-[9px]"
+                      )}
+                    >
+                      {coverHeader.title}
+                    </div>
+                    {coverHeader.subtitle && size !== "sm" && (
+                      <div className="text-[6px] sm:text-[6.5px] font-medium text-[#475569] truncate">
+                        {coverHeader.subtitle}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
             ) : (
               renderEditorialCover()
             )}
