@@ -250,26 +250,33 @@ export function Mu01HubView() {
 
   // Load saved stars, ?lang=en, and #t01..#t06 QR hash deep-link
   useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const qLang = params.get("lang")?.toLowerCase();
-      if (qLang === "en" || qLang === "th") setLang(qLang);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get("lang")?.toLowerCase();
+        if (qLang === "en" || qLang === "th") setLang(qLang);
 
-      const hash = window.location.hash.replace("#", "").toLowerCase();
-      if (["t01", "t02", "t03", "t04", "t05", "t06"].includes(hash)) {
-        setActiveTrack(hash as TrackId);
-      }
-
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          setCompletedTracks(parsed.filter((id) => typeof id === "string") as TrackId[]);
+        const hash = window.location.hash.replace("#", "").toLowerCase();
+        if (["t01", "t02", "t03", "t04", "t05", "t06"].includes(hash)) {
+          setActiveTrack(hash as TrackId);
         }
+
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            setCompletedTracks(parsed.filter((id) => typeof id === "string") as TrackId[]);
+          }
+        }
+      } catch {
+        // Ignore private browsing storage errors
       }
-    } catch {
-      // Ignore private browsing storage errors
-    }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Keyboard navigation for Lightbox

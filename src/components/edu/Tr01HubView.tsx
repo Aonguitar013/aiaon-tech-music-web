@@ -102,12 +102,19 @@ export function Tr01HubView() {
   const itemsForTab = tab === "th" ? TH_ITEMS : tab === "en" ? EN_ITEMS : NUM_ITEMS;
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) setEarnedIds(JSON.parse(saved));
-    } catch {
-      // ignore storage errors
-    }
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) setEarnedIds(JSON.parse(saved));
+      } catch {
+        // ignore storage errors
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const clearCanvas = () => {

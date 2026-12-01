@@ -402,30 +402,35 @@ export function Sn01HubView() {
 
   // Init language from query & load saved OMR answers
   useEffect(() => {
-    try {
-      if (typeof window !== "undefined") {
-        setSpeechSupported("speechSynthesis" in window);
-        const params = new URLSearchParams(window.location.search);
-        const qLang = params.get("lang")?.toLowerCase();
-        if (qLang === "en" || qLang === "th") setLang(qLang);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        if (typeof window !== "undefined") {
+          setSpeechSupported("speechSynthesis" in window);
+          const params = new URLSearchParams(window.location.search);
+          const qLang = params.get("lang")?.toLowerCase();
+          if (qLang === "en" || qLang === "th") setLang(qLang);
 
-        const raw = window.localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw) as Record<string, number>;
-          const clean: Record<number, 0 | 1 | 2> = {};
-          for (const [k, v] of Object.entries(parsed)) {
-            const qNo = Number(k);
-            if (qNo >= 1 && qNo <= 20 && (v === 0 || v === 1 || v === 2)) {
-              clean[qNo] = v;
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw) as Record<string, number>;
+            const clean: Record<number, 0 | 1 | 2> = {};
+            for (const [k, v] of Object.entries(parsed)) {
+              const qNo = Number(k);
+              if (qNo >= 1 && qNo <= 20 && (v === 0 || v === 1 || v === 2)) {
+                clean[qNo] = v;
+              }
             }
+            setAnswers(clean);
           }
-          setAnswers(clean);
         }
+      } catch {
+        // ignore storage errors
       }
-    } catch {
-      // ignore storage errors
-    }
+    });
     return () => {
+      cancelled = true;
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         try {
           window.speechSynthesis.cancel();

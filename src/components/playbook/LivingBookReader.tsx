@@ -86,65 +86,74 @@ export function LivingBookReader() {
 
   // Hydrate saved reader preferences, bookmarks, resume state & Magic Link ?unlock=AIAON100
   useEffect(() => {
-    try {
-      const savedTheme = localStorage.getItem(STORAGE_THEME_KEY) as ReaderThemeMode | null;
-      if (savedTheme === "light" || savedTheme === "dark") {
-        setThemeMode(savedTheme);
-      }
-      const savedScale = localStorage.getItem(STORAGE_SCALE_KEY) as ReaderFontScale | null;
-      if (savedScale === "sm" || savedScale === "md" || savedScale === "lg") {
-        setFontScale(savedScale);
-      }
-      const savedUnlock = localStorage.getItem(STORAGE_UNLOCK_KEY);
-      if (savedUnlock === "true") {
-        setIsUnlocked(true);
-      }
-      const savedCtx = localStorage.getItem(STORAGE_CTX_KEY);
-      if (savedCtx) {
-        setTeacherContext(JSON.parse(savedCtx) as TeacherProfileContext);
-      }
-      const savedBm = localStorage.getItem(STORAGE_BOOKMARKS_KEY);
-      if (savedBm) {
-        setBookmarkedCodes(JSON.parse(savedBm) as string[]);
-      }
-      const savedLast = localStorage.getItem(STORAGE_LAST_READ_KEY);
-      if (savedLast) {
-        const parsed = JSON.parse(savedLast) as LastReadRecord;
-        if (parsed?.code && parsed.code !== "001") {
-          setLastRead(parsed);
-          setShowResumeBanner(true);
-        }
-      }
-    } catch {
-      // ignore storage errors in private mode
-    }
-
-    const urlCode = (
-      searchParams.get("unlock") ||
-      searchParams.get("code") ||
-      ""
-    )
-      .trim()
-      .toUpperCase();
-
-    if (urlCode && PLAYBOOK_META.unlockCodes.includes(urlCode)) {
-      setIsUnlocked(true);
+    let cancelled = false;
+    let anchorTimer: ReturnType<typeof setTimeout> | null = null;
+    queueMicrotask(() => {
+      if (cancelled) return;
       try {
-        localStorage.setItem(STORAGE_UNLOCK_KEY, "true");
+        const savedTheme = localStorage.getItem(STORAGE_THEME_KEY) as ReaderThemeMode | null;
+        if (savedTheme === "light" || savedTheme === "dark") {
+          setThemeMode(savedTheme);
+        }
+        const savedScale = localStorage.getItem(STORAGE_SCALE_KEY) as ReaderFontScale | null;
+        if (savedScale === "sm" || savedScale === "md" || savedScale === "lg") {
+          setFontScale(savedScale);
+        }
+        const savedUnlock = localStorage.getItem(STORAGE_UNLOCK_KEY);
+        if (savedUnlock === "true") {
+          setIsUnlocked(true);
+        }
+        const savedCtx = localStorage.getItem(STORAGE_CTX_KEY);
+        if (savedCtx) {
+          setTeacherContext(JSON.parse(savedCtx) as TeacherProfileContext);
+        }
+        const savedBm = localStorage.getItem(STORAGE_BOOKMARKS_KEY);
+        if (savedBm) {
+          setBookmarkedCodes(JSON.parse(savedBm) as string[]);
+        }
+        const savedLast = localStorage.getItem(STORAGE_LAST_READ_KEY);
+        if (savedLast) {
+          const parsed = JSON.parse(savedLast) as LastReadRecord;
+          if (parsed?.code && parsed.code !== "001") {
+            setLastRead(parsed);
+            setShowResumeBanner(true);
+          }
+        }
       } catch {
-        // ignore
+        // ignore storage errors in private mode
       }
-      triggerToast("🎉 ปลดล็อกคู่มือครบทั้ง 100 คำสั่ง + ปุ่มเซฟ PDF A4 สำเร็จแล้ว!");
-    }
 
-    // Handle shared #prompt-XXX anchor jump smoothly
-    if (typeof window !== "undefined" && window.location.hash.startsWith("#prompt-")) {
-      const targetId = window.location.hash.slice(1);
-      setTimeout(() => {
-        const el = document.getElementById(targetId);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 350);
-    }
+      const urlCode = (
+        searchParams.get("unlock") ||
+        searchParams.get("code") ||
+        ""
+      )
+        .trim()
+        .toUpperCase();
+
+      if (urlCode && PLAYBOOK_META.unlockCodes.includes(urlCode)) {
+        setIsUnlocked(true);
+        try {
+          localStorage.setItem(STORAGE_UNLOCK_KEY, "true");
+        } catch {
+          // ignore
+        }
+        triggerToast("🎉 ปลดล็อกคู่มือครบทั้ง 100 คำสั่ง + ปุ่มเซฟ PDF A4 สำเร็จแล้ว!");
+      }
+
+      // Handle shared #prompt-XXX anchor jump smoothly
+      if (typeof window !== "undefined" && window.location.hash.startsWith("#prompt-")) {
+        const targetId = window.location.hash.slice(1);
+        anchorTimer = setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 350);
+      }
+    });
+    return () => {
+      cancelled = true;
+      if (anchorTimer) clearTimeout(anchorTimer);
+    };
   }, [searchParams]);
 
   // Reading Progress & Active Section Scroll Spy

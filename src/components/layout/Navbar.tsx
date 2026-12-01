@@ -164,8 +164,15 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
 
   // Close menus on route change
   useEffect(() => {
-    setActivePillarId(null);
-    setMobileOpen(false);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      setActivePillarId(null);
+      setMobileOpen(false);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [pathname]);
 
   // Scroll shadow effect

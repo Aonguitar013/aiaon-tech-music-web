@@ -123,21 +123,28 @@ export function Ac01HubView() {
   };
 
   useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const qLang = params.get("lang")?.toLowerCase();
-      if (qLang === "en" || qLang === "th") setLang(qLang);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get("lang")?.toLowerCase();
+        if (qLang === "en" || qLang === "th") setLang(qLang);
 
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          setCompletedStages(parsed.filter((x) => typeof x === "string"));
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            setCompletedStages(parsed.filter((x) => typeof x === "string"));
+          }
         }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
-    }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // 4-4-4 Breathing Timer Loop

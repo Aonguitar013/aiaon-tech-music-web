@@ -268,7 +268,7 @@ export async function POST(req: NextRequest) {
       channel: "tiktok",
     });
 
-    let replyPayloadText = brainResult.replyText;
+    const replyPayloadText = brainResult.replyText;
     let qrUrl = "";
 
     // If PromptPay QR suggested, create pending order and attach QR

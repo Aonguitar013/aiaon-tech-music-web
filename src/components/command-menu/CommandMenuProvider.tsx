@@ -102,7 +102,13 @@ export function CommandMenuProvider({ children }: { children: React.ReactNode })
 
   // Reset selected index when query or category changes
   useEffect(() => {
-    setSelectedIndex(0);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (!cancelled) setSelectedIndex(0);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [query, activeCategory]);
 
   // Keyboard navigation inside list

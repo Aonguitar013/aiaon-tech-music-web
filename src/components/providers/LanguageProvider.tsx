@@ -24,23 +24,30 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<SiteLang>("th");
 
   useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const q = params.get("lang")?.toLowerCase();
-      if (q === "en" || q === "th") {
-        setLangState(q);
-        window.localStorage.setItem(STORAGE_KEY, q);
-        document.documentElement.lang = q;
-        return;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get("lang")?.toLowerCase();
+        if (q === "en" || q === "th") {
+          setLangState(q);
+          window.localStorage.setItem(STORAGE_KEY, q);
+          document.documentElement.lang = q;
+          return;
+        }
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved === "en" || saved === "th") {
+          setLangState(saved);
+          document.documentElement.lang = saved;
+        }
+      } catch {
+        // ignore
       }
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "en" || saved === "th") {
-        setLangState(saved);
-        document.documentElement.lang = saved;
-      }
-    } catch {
-      // ignore
-    }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const setLang = (next: SiteLang) => {

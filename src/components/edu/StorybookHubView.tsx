@@ -82,20 +82,25 @@ export function StorybookHubView({ book, renderWidget }: StorybookHubViewProps) 
   };
 
   useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const qLang = params.get("lang")?.toLowerCase();
-      if (qLang === "en" || qLang === "th") setLang(qLang);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get("lang")?.toLowerCase();
+        if (qLang === "en" || qLang === "th") setLang(qLang);
 
-      const saved = window.localStorage.getItem(storageKey);
-      if (saved) {
-        const parsed = parseInt(saved, 10);
-        if (!Number.isNaN(parsed) && parsed > 0) setNightsRead(parsed);
+        const saved = window.localStorage.getItem(storageKey);
+        if (saved) {
+          const parsed = parseInt(saved, 10);
+          if (!Number.isNaN(parsed) && parsed > 0) setNightsRead(parsed);
+        }
+      } catch {
+        // ignore storage errors
       }
-    } catch {
-      // ignore storage errors
-    }
+    });
     return () => {
+      cancelled = true;
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         try {
           window.speechSynthesis.cancel();

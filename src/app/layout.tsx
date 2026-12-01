@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Inter, Prompt, Geist } from "next/font/google";
 import "./globals.css";
 import React from "react";
@@ -158,13 +159,13 @@ export default function RootLayout({
                 <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-4 gap-10 text-left relative z-10 w-full">
                   {/* Brand */}
                   <div className="space-y-3.5 md:col-span-1">
-                    <a href="/" aria-label="AiAon Tech" className="inline-block">
+                    <Link href="/" aria-label="AiAon Tech" className="inline-block">
                       <img
                         src="/brand/svg/aiaon-tech_lockup_tagline_fullcolor-on-light.svg"
                         alt="AiAon Tech — Intelligent Technology. More Human Life."
                         className="h-11 w-auto"
                       />
-                    </a>
+                    </Link>
                     <p className="text-[#475569] text-sm font-prompt leading-relaxed">
                       สตูดิโอนวัตกรรม สื่อการสอน และงานดนตรี โดย ครูอ้น (Teacher · Musician · Maker)
                     </p>
@@ -176,12 +177,12 @@ export default function RootLayout({
                       Ecosystem Pillars
                     </h3>
                     <ul className="space-y-2 text-[#475569] text-sm font-prompt">
-                      <li><a href="/digital-vault" className="hover:text-[#2563EB] transition-colors">01 คลังระบบโรงเรียน (Digital Vault)</a></li>
-                      <li><a href="/krurank" className="hover:text-[#2563EB] transition-colors">01 ทำเนียบครูผู้ช่วย (KruRank AI)</a></li>
-                      <li><a href="/edu" className="hover:text-[#92400E] font-medium text-[#0F172A] transition-colors">02 สื่อเด็กเล็ก Hybrid QR (AiAon Edu-Verse)</a></li>
-                      <li><a href="/ebooks" className="hover:text-[#92400E] transition-colors">02 คลัง E-Book ครูไทย &amp; ติวสอบ</a></li>
-                      <li><a href="/line-stickers" className="hover:text-[#6D28D9] transition-colors">03 สติกเกอร์ LINE 3D &amp; อิโมจิ (AiAon Studio)</a></li>
-                      <li><a href="/music-store" className="hover:text-[#0F766E] transition-colors">03 ร้านเพลงช่วยจำ &amp; BGM (AiAon Audio)</a></li>
+                      <li><Link href="/digital-vault" className="hover:text-[#2563EB] transition-colors">01 คลังระบบโรงเรียน (Digital Vault)</Link></li>
+                      <li><Link href="/krurank" className="hover:text-[#2563EB] transition-colors">01 ทำเนียบครูผู้ช่วย (KruRank AI)</Link></li>
+                      <li><Link href="/edu" className="hover:text-[#92400E] font-medium text-[#0F172A] transition-colors">02 สื่อเด็กเล็ก Hybrid QR (AiAon Edu-Verse)</Link></li>
+                      <li><Link href="/ebooks" className="hover:text-[#92400E] transition-colors">02 คลัง E-Book ครูไทย &amp; ติวสอบ</Link></li>
+                      <li><Link href="/line-stickers" className="hover:text-[#6D28D9] transition-colors">03 สติกเกอร์ LINE 3D &amp; อิโมจิ (AiAon Studio)</Link></li>
+                      <li><Link href="/music-store" className="hover:text-[#0F766E] transition-colors">03 ร้านเพลงช่วยจำ &amp; BGM (AiAon Audio)</Link></li>
                     </ul>
                   </div>
 
@@ -191,13 +192,13 @@ export default function RootLayout({
                       คลัง &amp; นโยบาย
                     </h3>
                     <ul className="space-y-2 text-[#475569] text-sm font-prompt">
-                      <li><a href="/bundles" className="hover:text-[#2563EB] transition-colors">แพ็กเกจเหมาสุดคุ้ม (Bundles)</a></li>
-                      <li><a href="/freebies" className="hover:text-[#92400E] transition-colors">ของแจกฟรี (Freebies)</a></li>
-                      <li><a href="/about" className="hover:text-[#0F172A] transition-colors">เกี่ยวกับครูอ้น (About AiAon)</a></li>
+                      <li><Link href="/bundles" className="hover:text-[#2563EB] transition-colors">แพ็กเกจเหมาสุดคุ้ม (Bundles)</Link></li>
+                      <li><Link href="/freebies" className="hover:text-[#92400E] transition-colors">ของแจกฟรี (Freebies)</Link></li>
+                      <li><Link href="/about" className="hover:text-[#0F172A] transition-colors">เกี่ยวกับครูอ้น (About AiAon)</Link></li>
                       <li><a href="/brand/AiAon_Brand_Kit_v2.0.zip" download className="hover:text-[#2563EB] transition-colors">ดาวน์โหลด Brand Kit V2.0 (.ZIP)</a></li>
-                      <li><a href="/terms" className="hover:text-[#0F172A] transition-colors">เงื่อนไขการใช้งาน (Terms)</a></li>
-                      <li><a href="/privacy" className="hover:text-[#0F172A] transition-colors">นโยบายความเป็นส่วนตัว (PDPA)</a></li>
-                      <li><a href="/refund" className="hover:text-[#0F172A] transition-colors">นโยบายการคืนเงิน (Refund)</a></li>
+                      <li><Link href="/terms" className="hover:text-[#0F172A] transition-colors">เงื่อนไขการใช้งาน (Terms)</Link></li>
+                      <li><Link href="/privacy" className="hover:text-[#0F172A] transition-colors">นโยบายความเป็นส่วนตัว (PDPA)</Link></li>
+                      <li><Link href="/refund" className="hover:text-[#0F172A] transition-colors">นโยบายการคืนเงิน (Refund)</Link></li>
                     </ul>
                   </div>
 

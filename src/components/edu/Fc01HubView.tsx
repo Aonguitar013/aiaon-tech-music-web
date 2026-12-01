@@ -141,7 +141,13 @@ export function Fc01HubView() {
   };
 
   useEffect(() => {
-    setupNewQuizRound();
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (!cancelled) setupNewQuizRound();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleQuizAnswer = (chosenIdx: number) => {

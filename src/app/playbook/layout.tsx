@@ -11,7 +11,6 @@ const sarabun = Sarabun({
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  weight: ["400", "500", "600"],
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
   display: "swap",

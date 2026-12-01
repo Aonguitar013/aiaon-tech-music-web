@@ -30,7 +30,23 @@ export async function updateSession(request: NextRequest) {
   // Fetch user checks if token needs refreshing
   const {
     data: { user },
+    error,
   } = await supabase.auth.getUser()
+
+  // Self-heal expired/invalid refresh tokens on server requests by purging stale sb-* cookies
+  if (
+    error &&
+    (error.code === 'refresh_token_not_found' ||
+      error.code === 'invalid_refresh_token' ||
+      error.message?.includes('Invalid Refresh Token') ||
+      error.message?.includes('Refresh Token Not Found'))
+  ) {
+    request.cookies.getAll().forEach(({ name }) => {
+      if (name.startsWith('sb-')) {
+        supabaseResponse.cookies.set(name, '', { maxAge: 0, path: '/' })
+      }
+    })
+  }
 
   // Protect /academy and /dashboard paths (except /dashboard/marketplace which is public catalog)
   const isPublicMarketplace = request.nextUrl.pathname.startsWith('/dashboard/marketplace')
