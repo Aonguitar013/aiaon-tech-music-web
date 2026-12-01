@@ -11,6 +11,38 @@ function getContextLineConfig(pathname: string): {
   label: string;
   message: string;
 } {
+  if (pathname.startsWith("/edu")) {
+    return {
+      badge: "AiAon Edu-Verse สื่อเด็กเล็ก",
+      label: "ปรึกษา / สั่งสื่อเด็กไร้จอ & นิทาน",
+      message:
+        "สวัสดีครับครูอ้น สนใจสื่อกิจกรรมไร้จอ & นิทานภาพแก๊ง 6 แมว AiAon Edu-Verse ครับ รบกวนแนะนำชุดที่เหมาะกับวัยลูกด้วยครับ 🐾🙏",
+    };
+  }
+  if (pathname.startsWith("/playbook")) {
+    return {
+      badge: "AI Teacher Playbook 100 Prompts",
+      label: "ขอ Magic Link ปลดล็อกคู่มือครู",
+      message:
+        "สวัสดีครับครูอ้น ขอรับ Magic Link ปลดล็อกคู่มือครู THE AI TEACHER PLAYBOOK (100 Prompts) ครับ 📘🙏",
+    };
+  }
+  if (pathname.startsWith("/ebooks")) {
+    return {
+      badge: "AiAon E-Books (Vol. 1–5)",
+      label: "สั่งซื้อ E-Book / Boxset ครู AI",
+      message:
+        "สวัสดีครับครูอ้น สนใจสั่งซื้อ E-Book ซีรีส์ THE AI TEACHER MASTERY SERIES (Vol. 1–5) / คลัง E-Book ครูไทยครับ รบกวนขอรายละเอียดและวิธีสั่งซื้อด้วยครับ 📘🙏",
+    };
+  }
+  if (pathname.startsWith("/line-stickers")) {
+    return {
+      badge: "AiAon Studio สติกเกอร์ 3D",
+      label: "สั่งทำสติกเกอร์ LINE / อิโมจิ 3D",
+      message:
+        "สวัสดีครับครูอ้น สนใจสั่งทำสติกเกอร์ LINE 3D / LINE Emoji คาแรกเตอร์ส่วนตัวครับ รบกวนขอรายละเอียดแพ็กเกจด้วยครับ 🎨🙏",
+    };
+  }
   if (pathname.startsWith("/ai-caretaker")) {
     return {
       badge: "AI Caretaker VIP",
@@ -118,19 +150,20 @@ export function FloatingLINEButton() {
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-          {/* Tooltip text */}
+          {/* Tooltip text — Brand Bible V2.0 Warm Editorial */}
           <AnimatePresence>
             {isHovered && (
               <motion.div
-                initial={{ opacity: 0, x: 15 }}
+                initial={{ opacity: 0, x: 12 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 15 }}
-                className="bg-black/85 backdrop-blur-md text-white border border-green-500/35 px-3.5 py-2 rounded-xl text-xs font-prompt shadow-[0_4px_16px_rgba(0,0,0,0.6)] select-none flex flex-col gap-0.5"
+                exit={{ opacity: 0, x: 12 }}
+                className="bg-white/95 backdrop-blur-md text-[#0F172A] border border-[#E2E8F0] px-4 py-2.5 rounded-2xl text-xs font-prompt shadow-[0_10px_28px_rgba(15,23,42,0.12)] select-none flex flex-col gap-0.5"
               >
-                <span className="font-bold text-green-400 text-[11px] uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 font-bold text-[#059669] text-xs tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-[#06C755] shrink-0" />
                   {badge}
                 </span>
-                <span>{label}</span>
+                <span className="text-[#334155] font-medium">{label}</span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -142,13 +175,12 @@ export function FloatingLINEButton() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#06C755] hover:bg-[#05b34c] text-white transition-all duration-300 hover:scale-110 active:scale-95 shadow-[0_0_24px_rgba(6,199,85,0.45)] cursor-pointer"
+            className="relative flex items-center justify-center w-14 h-14 min-h-[44px] rounded-full bg-[#06C755] hover:bg-[#05b34c] text-white border-2 border-white transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_8px_24px_rgba(6,199,85,0.34)] cursor-pointer"
           >
-            {/* Pulsing ring animation */}
-            <span className="absolute -inset-1.5 rounded-full bg-[#06C755] opacity-25 animate-ping pointer-events-none" />
-            <span className="absolute -inset-3 rounded-full bg-[#06C755] opacity-10 animate-pulse pointer-events-none" />
+            {/* Subtle status ring */}
+            <span className="absolute -inset-1 rounded-full bg-[#06C755] opacity-20 animate-pulse pointer-events-none" />
 
-            <FaLine className="w-8.5 h-8.5 text-white filter drop-shadow-[0_1px_2px_rgba(0,0,0,0.15)]" />
+            <FaLine className="w-8 h-8 text-white drop-shadow-xs" />
           </a>
         </motion.div>
       )}
