@@ -139,6 +139,7 @@ interface FlagshipMarqueeItem {
 
 export function LiveShowcaseMarquee() {
   const { lang, t } = useSiteLang();
+  const [isPaused, setIsPaused] = useState(false);
 
   const eduBySlug = (slug: string) =>
     EDU_CATALOG.find((item) => item.slug === slug);
@@ -312,15 +313,18 @@ export function LiveShowcaseMarquee() {
     >
       <style>{`
         @keyframes aiaon-marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
+          0% { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-50%, 0, 0); }
         }
         .aiaon-marquee-track {
           display: flex;
           width: max-content;
-          animation: aiaon-marquee 40s linear infinite;
+          will-change: transform;
+          animation: aiaon-marquee 85s linear infinite;
         }
-        .aiaon-marquee-track:hover {
+        .aiaon-marquee-track:hover,
+        .aiaon-marquee-track:focus-within,
+        .aiaon-marquee-track[data-paused="true"] {
           animation-play-state: paused;
         }
       `}</style>
@@ -336,6 +340,23 @@ export function LiveShowcaseMarquee() {
           </span>
         </div>
         <div className="flex items-center gap-3 text-xs font-bold">
+          <button
+            type="button"
+            onClick={() => setIsPaused((p) => !p)}
+            className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] inline-flex items-center gap-1 cursor-pointer transition"
+          >
+            {isPaused ? (
+              <>
+                <Play className="w-3 h-3 fill-current" />
+                <span>{t("เลื่อนต่อ", "Play")}</span>
+              </>
+            ) : (
+              <>
+                <Square className="w-2.5 h-2.5 fill-current" />
+                <span>{t("หยุดดู", "Pause")}</span>
+              </>
+            )}
+          </button>
           <Link
             href="/digital-vault"
             className="text-[#1D4ED8] hover:underline inline-flex items-center gap-1"
@@ -358,7 +379,11 @@ export function LiveShowcaseMarquee() {
         <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-linear-to-r from-white to-transparent z-10" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-linear-to-l from-white to-transparent z-10" />
 
-        <div className="aiaon-marquee-track gap-3.5 px-2">
+        <div
+          data-gentle-marquee="true"
+          data-paused={isPaused ? "true" : "false"}
+          className="aiaon-marquee-track gap-3.5 px-2"
+        >
           {items.map((item, idx) => (
             <Link
               key={`${item.id}-${idx}`}
