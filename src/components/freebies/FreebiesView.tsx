@@ -22,6 +22,7 @@ import { FreebieDetailSection } from "./FreebieDetailSection";
 import { getFreebieDetail } from "./freebieDataHelper";
 import { FreebieUpsellSection, InstantUpsellModal } from "./FreebieUpsellSection";
 import { EduWorksheetFlatlayShowcase } from "@/components/edu/EduWorksheetFlatlayShowcase";
+import { useSiteLang } from "@/components/providers/LanguageProvider";
 
 /* ─────────────────────────────────────────────────────────────
    DATA
@@ -438,6 +439,7 @@ function FreebieCard({
   onUnlockPrompt: (freebie: Freebie) => void;
   onViewDetails: (freebie: Freebie) => void;
 }) {
+  const { t: tr } = useSiteLang();
   const Icon = (Icons as unknown as Record<string, React.ElementType>)[freebie.icon_name || "Gift"] || Icons.Gift;
   const freebieDetail = getFreebieDetail(freebie);
   const t = toneFor(freebie);
@@ -467,7 +469,7 @@ function FreebieCard({
             {freebie.file_size}
           </span>
           <span className="text-[10px] font-prompt font-extrabold px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-300 text-emerald-700">
-            ฟรี 0฿
+            {tr("ฟรี 0฿", "FREE $0")}
           </span>
         </div>
       </div>
@@ -493,10 +495,10 @@ function FreebieCard({
       <div className="mt-auto pt-3 border-t border-[#F1F5F9] space-y-2.5">
         <div className="flex items-center justify-between text-xs">
           <span className="text-[11px] font-prompt text-[#94A3B8] line-through">
-            มูลค่า ฿{freebieDetail.originalPrice.toLocaleString()}
+            {tr(`มูลค่า ฿${freebieDetail.originalPrice.toLocaleString()}`, `Value ฿${freebieDetail.originalPrice.toLocaleString()}`)}
           </span>
           <span className="font-prompt text-sm font-black text-emerald-700">
-            แจกฟรี 0 บาท
+            {tr("แจกฟรี 0 บาท", "Free ($0)")}
           </span>
         </div>
 
@@ -507,7 +509,7 @@ function FreebieCard({
             className="col-span-5 min-h-[44px] px-2 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#BFDBFE] text-[#0F172A] hover:text-[#1D4ED8] font-bold font-prompt text-xs flex items-center justify-center gap-1 transition cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5 shrink-0" />
-            <span>รายละเอียด</span>
+            <span>{tr("รายละเอียด", "Details")}</span>
           </button>
 
           {freebie.id === "freebie-teacher-ai-prompts" ? (
@@ -515,7 +517,7 @@ function FreebieCard({
               href="/playbook"
               className="col-span-7 min-h-[44px] px-2.5 rounded-xl bg-[#0E7490] hover:bg-[#0F766E] text-white font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98]"
             >
-              <span>เปิดอ่านสด (0฿)</span>
+              <span>{tr("เปิดอ่านสด (0฿)", "Read Live ($0)")}</span>
               <ArrowRight className="w-3 h-3 shrink-0" />
             </Link>
           ) : freebie.download_url?.startsWith("https://1drv.ms/") ? (
@@ -526,7 +528,7 @@ function FreebieCard({
               className="col-span-7 min-h-[44px] px-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98]"
             >
               <Download className="w-3.5 h-3.5 shrink-0" />
-              <span>โหลดตรงทันที (0฿)</span>
+              <span>{tr("โหลดตรงทันที (0฿)", "Direct Download")}</span>
               <ArrowRight className="w-3 h-3 shrink-0" />
             </a>
           ) : freebie.download_url?.startsWith("https://line.me/") ? (
@@ -537,7 +539,7 @@ function FreebieCard({
               className="col-span-7 min-h-[44px] px-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98]"
             >
               <Download className="w-3.5 h-3.5 shrink-0" />
-              <span>รับไฟล์ทาง LINE (0฿)</span>
+              <span>{tr("รับไฟล์ทาง LINE (0฿)", "Get via LINE ($0)")}</span>
               <ArrowRight className="w-3 h-3 shrink-0" />
             </a>
           ) : (
@@ -547,7 +549,7 @@ function FreebieCard({
               className="col-span-7 min-h-[44px] px-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold font-prompt text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-[0.98] cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 shrink-0" />
-              <span>โหลดฟรี (0฿)</span>
+              <span>{tr("โหลดฟรี (0฿)", "Download Free")}</span>
               <ArrowRight className="w-3 h-3 shrink-0" />
             </button>
           )}
@@ -565,13 +567,14 @@ interface FreebiesViewProps {
   initialFreebies: Freebie[];
 }
 
-const TABS: { label: string; value: Category; icon: React.ElementType }[] = [
-  { label: "ทั้งหมด",      value: "all",   icon: Sparkles },
-  { label: "เทคโนโลยี",    value: "tech",  icon: Code2 },
-  { label: "ดนตรี",        value: "music", icon: Music },
+const TABS: { labelTh: string; labelEn: string; value: Category; icon: React.ElementType }[] = [
+  { labelTh: "ทั้งหมด", labelEn: "All", value: "all", icon: Sparkles },
+  { labelTh: "เทคโนโลยี", labelEn: "Tech & AI", value: "tech", icon: Code2 },
+  { labelTh: "ดนตรี", labelEn: "Audio & Music", value: "music", icon: Music },
 ];
 
 export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
+  const { lang, t } = useSiteLang();
   const [activeTab, setActiveTab] = useState<Category>("all");
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [selectedFreebieForUnlock, setSelectedFreebieForUnlock] = useState<Freebie | null>(null);
@@ -668,22 +671,34 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] text-xs font-prompt font-bold">
                     <Gift className="w-3.5 h-3.5 text-[#D97706]" />
-                    <span>0-BAHT GIFT HUB • แจกฟรี 100%</span>
+                    <span>{t("0-BAHT GIFT HUB • แจกฟรี 100%", "0-BAHT GIFT HUB • 100% FREE")}</span>
                   </span>
                   <span className="text-xs font-mono font-bold text-[#64748B]">
-                    {initialFreebies.length}+ ไฟล์ระบบ &amp; เพลง • ฟรี 75 หน้า Edu-Verse
+                    {t(
+                      `${initialFreebies.length}+ ไฟล์ระบบ & เพลง • ฟรี 80 หน้า Edu-Verse`,
+                      `${initialFreebies.length}+ Systems & Tracks • 80 Free Edu-Verse Pages`
+                    )}
                   </span>
                 </div>
 
                 <h1 className="font-prompt text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] leading-tight">
-                  คลังของแจกฟรี{" "}
+                  {t("คลังของแจกฟรี", "Free Resource Vault")}{" "}
                   <span className="text-transparent bg-clip-text bg-linear-to-r from-[#D97706] via-[#EA580C] to-[#E11D48]">
-                    หยิบไปใช้ได้จริง 0 ฿
+                    {t("หยิบไปใช้ได้จริง 0 ฿", "100% Real Tools — $0")}
                   </span>
                 </h1>
 
                 <p className="text-xs sm:text-sm text-[#475569] font-prompt leading-relaxed max-w-2xl">
-                  ลองของจริงก่อนตัดสินใจซื้อ! แจกฟรีครบทั้งซอร์สโค้ด Google Apps Script, ชุดคำสั่ง AI, เพลง BGM ปลอดลิขสิทธิ์ และสื่อเด็กเล็ก <strong className="text-[#0F172A]">AiAon Edu-Verse ฟรี 75 หน้า (ครบ 15 เล่ม)</strong>
+                  {lang === "en" ? (
+                    <>
+                      Try real production tools before buying! Free Google Apps Script templates, AI teacher prompts, royalty-free BGM tracks, and{" "}
+                      <strong className="text-[#0F172A]">80 free printable pages across all 16 AiAon Edu-Verse kits</strong>.
+                    </>
+                  ) : (
+                    <>
+                      ลองของจริงก่อนตัดสินใจซื้อ! แจกฟรีครบทั้งซอร์สโค้ด Google Apps Script, ชุดคำสั่ง AI, เพลง BGM ปลอดลิขสิทธิ์ และสื่อเด็กเล็ก <strong className="text-[#0F172A]">AiAon Edu-Verse ฟรี 80 หน้า (ครบ 16 เล่ม)</strong>
+                    </>
+                  )}
                 </p>
               </div>
 
@@ -712,13 +727,13 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
                   </div>
                   <div className="min-w-0 flex-1">
                     <span className="inline-block px-2 py-0.5 rounded-full bg-amber-400 text-[#020617] text-[10px] font-extrabold mb-1">
-                      🎁 ฟรี 80 หน้า (16 เล่ม!)
+                      {t("🎁 ฟรี 80 หน้า (16 เล่ม!)", "🎁 80 Free Pages (16 Kits!)")}
                     </span>
                     <div className="text-xs sm:text-sm font-extrabold text-[#0F172A] leading-snug">
-                      ใบงานเด็กเล็ก A4 + แอป QR
+                      {t("ใบงานเด็กเล็ก A4 + แอป QR", "A4 Kids Printables + QR Apps")}
                     </div>
                     <div className="text-xs text-[#64748B] mt-0.5 inline-flex items-center gap-1 group-hover:text-[#B45309] font-semibold">
-                      <span>กดไปโหลดฟรีทันที (0฿)</span>
+                      <span>{t("กดไปโหลดฟรีทันที (0฿)", "Download Free Now ($0)")}</span>
                       <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                     </div>
                   </div>
@@ -753,26 +768,38 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
                   />
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFEFF] border border-[#A5F3FC] text-[#0E7490] text-xs font-prompt font-extrabold">
                     <Sparkles className="w-3.5 h-3.5" />
-                    <span>NEW! INTERACTIVE LIVING E-BOOK • แจกฟรีครูไทย 0 บาท</span>
+                    <span>{t("NEW! INTERACTIVE LIVING E-BOOK • แจกฟรีครูไทย 0 บาท", "NEW! INTERACTIVE LIVING E-BOOK • FREE $0")}</span>
                   </span>
                   <span className="text-xs font-mono font-bold text-[#475569] bg-white border border-[#E2E8F0] px-2.5 py-0.5 rounded-lg">
-                    5 บท • 100 Prompts • พิมพ์ PDF A4 ได้
+                    {t("5 บท • 100 Prompts • พิมพ์ PDF A4 ได้", "5 Chapters • 100 Prompts • Printable A4 PDF")}
                   </span>
                 </div>
 
                 <h2 className="font-prompt text-xl sm:text-3xl font-extrabold text-[#0F172A] leading-snug">
                   THE AI TEACHER PLAYBOOK:{" "}
                   <span className="text-[#0E7490]">
-                    100 คำสั่งลับ &amp; ทางลัดเสกงานครูใน 5 นาที
+                    {t("100 คำสั่งลับ & ทางลัดเสกงานครูใน 5 นาที", "100 Secret AI Prompts for Teachers in 5 Mins")}
                   </span>
                 </h2>
 
                 <p className="text-xs sm:text-sm text-[#475569] font-prompt leading-relaxed">
-                  เปิดอ่านสดบนเว็บแบบถนอมสายตา ค้นหาคำสั่ง Real-time กดก๊อปปี้ไปวางใน ChatGPT/Gemini ในคลิกเดียว ครบทั้ง{" "}
-                  <strong className="text-[#0F172A]">
-                    แผน Active Learning • ข้อสอบ Bloom • ประเด็นท้าทาย ว.PA 15 ตัวชี้วัด • วิจัย 5 บท &amp; PLC • โค้ดธุรการโรงเรียน 0 บาท
-                  </strong>{" "}
-                  พร้อมปุ่มเซฟเป็นไฟล์ PDF ขนาด A4 สำหรับจดใน iPad / GoodNotes!
+                  {lang === "en" ? (
+                    <>
+                      Read live in your browser with eye-friendly Warm Editorial mode, real-time search, 1-click copy to ChatGPT/Gemini — covering{" "}
+                      <strong className="text-[#0F172A]">
+                        Active Learning Plans • Bloom/PISA Exams • Evaluation Rubrics • Classroom Research &amp; PLC • 0-Baht School Automation
+                      </strong>{" "}
+                      plus A4 PDF export for iPad / GoodNotes!
+                    </>
+                  ) : (
+                    <>
+                      เปิดอ่านสดบนเว็บแบบถนอมสายตา ค้นหาคำสั่ง Real-time กดก๊อปปี้ไปวางใน ChatGPT/Gemini ในคลิกเดียว ครบทั้ง{" "}
+                      <strong className="text-[#0F172A]">
+                        แผน Active Learning • ข้อสอบ Bloom • ประเด็นท้าทาย ว.PA 15 ตัวชี้วัด • วิจัย 5 บท &amp; PLC • โค้ดธุรการโรงเรียน 0 บาท
+                      </strong>{" "}
+                      พร้อมปุ่มเซฟเป็นไฟล์ PDF ขนาด A4 สำหรับจดใน iPad / GoodNotes!
+                    </>
+                  )}
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -780,7 +807,7 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
                     href="/playbook"
                     className="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-xl bg-[#0E7490] hover:bg-[#0F766E] text-white font-prompt font-extrabold text-xs sm:text-sm shadow-xs transition hover:-translate-y-0.5"
                   >
-                    <span>📖 เปิดอ่าน Living Book ทันที (ฟรี 0฿)</span>
+                    <span>{t("📖 เปิดอ่าน Living Book ทันที (ฟรี 0฿)", "📖 Read Living Book Now ($0)")}</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <a
@@ -792,7 +819,7 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
                     className="inline-flex items-center gap-2 min-h-[44px] px-4 py-3 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt font-extrabold text-xs sm:text-sm transition"
                   >
                     <RiLineLine className="w-4 h-4" />
-                    <span>รับลิงก์ปลดล็อกครบ 100 ข้อทาง LINE</span>
+                    <span>{t("รับลิงก์ปลดล็อกครบ 100 ข้อทาง LINE", "Get 100-Prompt Magic Link via LINE")}</span>
                   </a>
                 </div>
               </div>
@@ -804,7 +831,7 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="inline-flex items-center gap-1 text-xs font-bold text-[#64748B] mr-1">
                 <Filter className="w-3.5 h-3.5" />
-                <span>หมวด:</span>
+                <span>{t("หมวด:", "Category:")}</span>
               </span>
               {TABS.map((tab) => {
                 const TabIcon = tab.icon;
@@ -820,18 +847,29 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
                     }`}
                   >
                     <TabIcon className="w-3.5 h-3.5" />
-                    {tab.label}
+                    {lang === "en" ? tab.labelEn : tab.labelTh}
                   </button>
                 );
               })}
             </div>
             <span className="text-xs font-mono text-[#64748B]">
-              พบ <strong className="text-[#0F172A]">{filtered.length}</strong> รายการแจกฟรี
+              {lang === "en" ? (
+                <>
+                  Showing <strong className="text-[#0F172A]">{filtered.length}</strong> free items
+                </>
+              ) : (
+                <>
+                  พบ <strong className="text-[#0F172A]">{filtered.length}</strong> รายการแจกฟรี
+                </>
+              )}
             </span>
           </div>
 
           <p className="mb-4 px-1 text-xs font-prompt font-medium text-[#475569]">
-            ⚡ ไฟล์ขนาดใหญ่บางรายการจะส่งลิงก์ดาวน์โหลดอัตโนมัติผ่าน LINE OA ใน 1 วินาที
+            {t(
+              "⚡ ไฟล์ขนาดใหญ่บางรายการจะส่งลิงก์ดาวน์โหลดอัตโนมัติผ่าน LINE OA ใน 1 วินาที",
+              "⚡ Selected large bundles deliver instant download links automatically via LINE OA in 1 second."
+            )}
           </p>
 
           {/* ── Compact 3-Column Cards Grid ──────────────────────── */}
@@ -868,10 +906,13 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
               />
               <div>
                 <h3 className="font-prompt text-base sm:text-lg font-extrabold text-[#0F172A]">
-                  แอด LINE OA @deu6776s รับโค้ดฟรีอัปเดตทุกสัปดาห์
+                  {t("แอด LINE OA @deu6776s รับโค้ดฟรีอัปเดตทุกสัปดาห์", "Add LINE OA @deu6776s for Weekly Free Releases")}
                 </h3>
                 <p className="text-[#64748B] font-prompt text-xs">
-                  รับแจ้งเตือนสคริปต์ใหม่ ใบงานฟรีรายเดือน และรหัสปลดล็อกไฟล์ทั้งหมด
+                  {t(
+                    "รับแจ้งเตือนสคริปต์ใหม่ ใบงานฟรีรายเดือน และรหัสปลดล็อกไฟล์ทั้งหมด",
+                    "Get notified about new scripts, monthly free printables, and instant unlock codes"
+                  )}
                 </p>
               </div>
             </div>
@@ -884,7 +925,7 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
               className="shrink-0 w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt font-extrabold text-xs sm:text-sm transition shadow-xs"
             >
               <RiLineLine className="w-4 h-4 shrink-0" />
-              <span>เพิ่มเพื่อน LINE OA @deu6776s</span>
+              <span>{t("เพิ่มเพื่อน LINE OA @deu6776s", "Add LINE OA @deu6776s")}</span>
             </a>
           </div>
 

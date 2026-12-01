@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
 import { getLineOrderUrl } from "@/lib/line";
+import { useSiteLang } from "@/components/providers/LanguageProvider";
 
 interface StickerPackage {
   id: string;
@@ -731,6 +732,7 @@ const PUBLISH_MODES = [
 ];
 
 export function LineStickersView() {
+  const { lang, t } = useSiteLang();
   const [activePortfolioTab, setActivePortfolioTab] = useState<PortfolioSetId>("set4_yadom");
   const [selectedPkgId, setSelectedPkgId] = useState<string>("pro-16");
   const [selectedOutfit, setSelectedOutfit] = useState<string>("office-smart");
@@ -1011,24 +1013,34 @@ export function LineStickersView() {
                 transition={{ duration: 0.45 }}
                 className="font-prompt text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-[1.15]"
               >
-                เปลี่ยนรูปถ่ายของคุณ เป็น{" "}
+                {t("เปลี่ยนรูปถ่ายของคุณ เป็น", "Turn Your Photo Into")}{" "}
                 <span className="text-transparent bg-clip-text bg-linear-to-r from-[#7C3AED] to-[#DB2777]">
-                  สติกเกอร์ LINE 3D สุดน่ารัก
+                  {t("สติกเกอร์ LINE 3D สุดน่ารัก", "Custom 3D LINE Stickers")}
                 </span>
               </motion.h1>
 
               <p className="font-prompt text-sm sm:text-base text-[#475569] leading-relaxed max-w-2xl">
-                ปั้นคาแรกเตอร์ 3D จากรูปถ่ายจริง รองรับทุกสายอาชีพ ทั้ง{" "}
-                <strong className="text-[#0F172A]">คุณครู • ออฟฟิศ • ร้านค้า • คู่รัก • ลูกน้อย • สัตว์เลี้ยง</strong>{" "}
-                ดูแลครบจนอนุมัติขึ้น LINE STORE พร้อมแถมไฟล์ PNG พื้นใสแต่งปกร้านฟรี!
+                {lang === "en" ? (
+                  <>
+                    Sculpted 3D characters from your real photo for{" "}
+                    <strong className="text-[#0F172A]">Teachers • Office • Shops • Couples • Kids • Pets</strong>.
+                    End-to-end submission through LINE STORE approval + free high-res transparent PNGs!
+                  </>
+                ) : (
+                  <>
+                    ปั้นคาแรกเตอร์ 3D จากรูปถ่ายจริง รองรับทุกสายอาชีพ ทั้ง{" "}
+                    <strong className="text-[#0F172A]">คุณครู • ออฟฟิศ • ร้านค้า • คู่รัก • ลูกน้อย • สัตว์เลี้ยง</strong>{" "}
+                    ดูแลครบจนอนุมัติขึ้น LINE STORE พร้อมแถมไฟล์ PNG พื้นใสแต่งปกร้านฟรี!
+                  </>
+                )}
               </p>
 
               {/* 3-Step Playful Order Journey */}
               <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1">
                 {[
-                  { step: "01", title: "ส่งรูปถ่าย 1 ใบ", bg: "bg-[#FAF5FF] border-[#DDD6FE] text-[#6D28D9]" },
-                  { step: "02", title: "จิ้มโพยคำพูดฮิต", bg: "bg-[#FDF2F8] border-[#FBCFE8] text-[#BE185D]" },
-                  { step: "03", title: "รอรับ Gift ใน LINE", bg: "bg-emerald-50 border-emerald-200 text-emerald-800" },
+                  { step: "01", title: t("ส่งรูปถ่าย 1 ใบ", "Send 1 Photo"), bg: "bg-[#FAF5FF] border-[#DDD6FE] text-[#6D28D9]" },
+                  { step: "02", title: t("จิ้มโพยคำพูดฮิต", "Pick Phrases"), bg: "bg-[#FDF2F8] border-[#FBCFE8] text-[#BE185D]" },
+                  { step: "03", title: t("รอรับ Gift ใน LINE", "Get LINE Gift"), bg: "bg-emerald-50 border-emerald-200 text-emerald-800" },
                 ].map((s) => (
                   <div key={s.step} className={`rounded-2xl border p-3 text-center ${s.bg}`}>
                     <div className="text-[10px] font-mono font-black opacity-75">STEP {s.step}</div>
@@ -1043,7 +1055,7 @@ export function LineStickersView() {
                   className="px-7 py-4 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt font-black text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition-all hover:scale-[1.02]"
                 >
                   <Wand2 className="w-5 h-5" />
-                  <span>กรอกบรีฟสั่งทำทันที (เริ่ม 990 ฿)</span>
+                  <span>{t("กรอกบรีฟสั่งทำทันที (เริ่ม 990 ฿)", "Order Your 3D Set Now (From 990 ฿)")}</span>
                 </a>
 
                 <a
@@ -1053,7 +1065,7 @@ export function LineStickersView() {
                   className="px-6 py-4 rounded-2xl bg-[#FAF8F5] border border-[#E2E8F0] hover:border-[#7C3AED] hover:bg-[#FAF5FF] text-[#0F172A] font-prompt font-bold text-sm flex items-center justify-center gap-2 transition-all"
                 >
                   <ExternalLink className="w-4 h-4 text-[#6D28D9]" />
-                  <span>ดูของจริงบน LINE STORE</span>
+                  <span>{t("ดูของจริงบน LINE STORE", "View Live on LINE STORE")}</span>
                 </a>
               </div>
             </div>
@@ -1095,13 +1107,16 @@ export function LineStickersView() {
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-prompt font-bold mb-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                <span>REAL PRODUCTION GALLERY • ผลงานจริงที่ผ่านระบบ LINE Creators Market</span>
+                <span>{t("REAL PRODUCTION GALLERY • ผลงานจริงที่ผ่านระบบ LINE Creators Market", "REAL PRODUCTION GALLERY • APPROVED ON LINE CREATORS MARKET")}</span>
               </div>
               <h2 className="font-prompt text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
-                ตัวอย่างผลงานจริง 5 สไตล์ (คนจริง • สัตว์เลี้ยง • มาสคอต 3D)
+                {t("ตัวอย่างผลงานจริง 5 สไตล์ (คนจริง • สัตว์เลี้ยง • มาสคอต 3D)", "5 Live Production Styles (People • Pets • 3D Mascots)")}
               </h2>
               <p className="font-prompt text-xs sm:text-sm text-[#475569] mt-1">
-                คลิกสลับดูตัวอย่างครบทุกแนว: คมชัดทุกคำ • ไดคัทเนี้ยบทุกรูป • รองรับทั้ง 16 และ 24 แอ็กชัน
+                {t(
+                  "คลิกสลับดูตัวอย่างครบทุกแนว: คมชัดทุกคำ • ไดคัทเนี้ยบทุกรูป • รองรับทั้ง 16 และ 24 แอ็กชัน",
+                  "Switch tabs to inspect real approved sets: crisp typography • clean transparent cutouts • 8 / 16 / 24 poses"
+                )}
               </p>
             </div>
 
@@ -1159,7 +1174,11 @@ export function LineStickersView() {
               rel="noopener noreferrer"
               className="px-4 py-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt text-xs font-extrabold flex items-center gap-2 transition-all shrink-0 shadow-xs"
             >
-              <span>{activePortfolio.isLive ? "เปิดดูชุดนี้บน LINE STORE" : "เปิดดูร้าน iAon Tech บน LINE STORE"}</span>
+              <span>
+                {activePortfolio.isLive
+                  ? t("เปิดดูชุดนี้บน LINE STORE", "View Set on LINE STORE")
+                  : t("เปิดดูร้าน iAon Tech บน LINE STORE", "Visit iAon Tech on LINE STORE")}
+              </span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -1205,16 +1224,19 @@ export function LineStickersView() {
           <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-prompt font-bold">
               <Award className="w-4 h-4 text-emerald-600" />
-              <span>SPECIAL LAUNCH PRICING • โปรโมชันเปิดตัวสุดคุ้มสำหรับทุกสายอาชีพ</span>
+              <span>{t("SPECIAL LAUNCH PRICING • โปรโมชันเปิดตัวสุดคุ้มสำหรับทุกสายอาชีพ", "SPECIAL LAUNCH PRICING • ALL-INCLUSIVE PACKAGES")}</span>
             </div>
             <h2 className="font-prompt text-2xl sm:text-4xl font-extrabold text-[#0F172A]">
-              เลือกแพ็กเกจสติกเกอร์ LINE 3D{" "}
+              {t("เลือกแพ็กเกจสติกเกอร์ LINE 3D", "Choose Your 3D LINE Sticker Pack")}{" "}
               <span className="text-[#059669]">
-                ที่เหมาะกับสไตล์และธุรกิจของคุณ
+                {t("ที่เหมาะกับสไตล์และธุรกิจของคุณ", "Built for Your Brand & Style")}
               </span>
             </h2>
             <p className="font-prompt text-sm text-[#475569]">
-              ราคาเดียวจบครบวงจร ไม่มีบวกเพิ่ม ได้ทั้งสติกเกอร์ภาพนิ่ง 3D ขึ้น LINE STORE และไฟล์ภาพ PNG ความละเอียดสูง (ต้องการชุดใหญ่ 32–40 รูป หรือออกใบเสนอราคาองค์กร ทัก LINE ได้เลยครับ)
+              {t(
+                "ราคาเดียวจบครบวงจร ไม่มีบวกเพิ่ม ได้ทั้งสติกเกอร์ภาพนิ่ง 3D ขึ้น LINE STORE และไฟล์ภาพ PNG ความละเอียดสูง (ต้องการชุดใหญ่ 32–40 รูป หรือออกใบเสนอราคาองค์กร ทัก LINE ได้เลยครับ)",
+                "One all-inclusive price with zero hidden fees — includes LINE STORE submission plus high-resolution transparent PNG files."
+              )}
             </p>
           </div>
 
@@ -1259,7 +1281,7 @@ export function LineStickersView() {
                       </span>
                     </div>
                     <p className="font-prompt text-xs text-[#0E7490] font-medium mt-1">
-                      ⏱️ ระยะเวลาผลิตภาพ: {pkg.deliveryDays}
+                      ⏱️ {t("ระยะเวลาผลิตภาพ:", "Turnaround:")} {pkg.deliveryDays}
                     </p>
                   </div>
 
@@ -1269,7 +1291,7 @@ export function LineStickersView() {
 
                   <div className="space-y-2.5 mb-8 border-t border-[#F1F5F9] pt-5">
                     <p className="font-prompt text-xs font-bold text-[#64748B] uppercase tracking-wider mb-2">
-                      สิ่งที่คุณจะได้รับครบชุด:
+                      {t("สิ่งที่คุณจะได้รับครบชุด:", "What's Included:")}
                     </p>
                     {pkg.features.map((feat, fIdx) => (
                       <div
@@ -1290,7 +1312,7 @@ export function LineStickersView() {
                     className={`w-full py-3.5 px-4 rounded-2xl font-prompt font-black text-sm flex items-center justify-center gap-2 shadow-xs transition-all hover:scale-[1.02] active:scale-95 bg-linear-to-r ${pkg.btnGradient}`}
                   >
                     <Wand2 className="w-4 h-4" />
-                    <span>เลือกชุดนี้ &amp; กรอกบรีฟด้านล่าง ({pkg.price})</span>
+                    <span>{t(`เลือกชุดนี้ & กรอกบรีฟด้านล่าง (${pkg.price})`, `Select Pack & Fill Brief (${pkg.price})`)}</span>
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
@@ -1307,13 +1329,16 @@ export function LineStickersView() {
           <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-prompt font-bold">
               <Wand2 className="w-3.5 h-3.5 text-emerald-600" />
-              <span>DIRECT AI STUDIO BRIEF FORM • ส่งบรีฟตรงเข้าห้องผลิตสติกเกอร์ครูอ้น</span>
+              <span>{t("DIRECT AI STUDIO BRIEF FORM • ส่งบรีฟตรงเข้าห้องผลิตสติกเกอร์ครูอ้น", "DIRECT AI STUDIO BRIEF FORM • STRAIGHT TO PRODUCTION")}</span>
             </div>
             <h3 className="font-prompt text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
-              แบบฟอร์มส่งบรีฟ &amp; อัปโหลดรูปถ่ายต้นแบบ
+              {t("แบบฟอร์มส่งบรีฟ & อัปโหลดรูปถ่ายต้นแบบ", "Order Brief & Reference Photo Upload")}
             </h3>
             <p className="font-prompt text-xs sm:text-sm text-[#475569]">
-              กรอกข้อมูลด้านล่างให้ครบ ระบบจะส่งรูปถ่ายและคำพูดทั้ง {selectedPkg.count} คำตรงไปที่ระบบ AI ของครูอ้นเพื่อปั้นคาแรกเตอร์ต้นแบบให้ตรวจทันที!
+              {t(
+                `กรอกข้อมูลด้านล่างให้ครบ ระบบจะส่งรูปถ่ายและคำพูดทั้ง ${selectedPkg.count} คำตรงไปที่ระบบ AI ของครูอ้นเพื่อปั้นคาแรกเตอร์ต้นแบบให้ตรวจทันที!`,
+                `Fill out your details below — your photo and all ${selectedPkg.count} phrases go directly to Teacher Aon's 3D studio for your first character preview!`
+              )}
             </p>
           </div>
 
@@ -1383,7 +1408,12 @@ export function LineStickersView() {
               <div className="p-6 rounded-2xl bg-[#FAF8F5] border border-[#E2E8F0] space-y-5">
                 <h4 className="font-prompt text-base font-extrabold text-[#059669] flex items-center gap-2">
                   <Camera className="w-5 h-5" />
-                  <span>ส่วนที่ 1: ข้อมูลผู้สั่งทำ &amp; รูปถ่ายต้นแบบ (รองรับทุกอาชีพ / ร้านค้า / คู่รัก / สัตว์เลี้ยง)</span>
+                  <span>
+                    {t(
+                      "ส่วนที่ 1: ข้อมูลผู้สั่งทำ & รูปถ่ายต้นแบบ (รองรับทุกอาชีพ / ร้านค้า / คู่รัก / สัตว์เลี้ยง)",
+                      "Step 1: Your Details & Reference Photo (Any Profession / Shop / Couple / Pet)"
+                    )}
+                  </span>
                 </h4>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1569,7 +1599,12 @@ export function LineStickersView() {
               <div className="p-6 rounded-2xl bg-[#FAF8F5] border border-[#E2E8F0] space-y-6">
                 <h4 className="font-prompt text-base font-extrabold text-[#1D4ED8] flex items-center gap-2">
                   <Palette className="w-5 h-5" />
-                  <span>ส่วนที่ 2: เลือกขนาดแพ็กเกจ, ชุดแต่งกาย และการวางขาย</span>
+                  <span>
+                    {t(
+                      "ส่วนที่ 2: เลือกขนาดแพ็กเกจ, ชุดแต่งกาย และการวางขาย",
+                      "Step 2: Choose Pack Size, Outfit Style & Publishing Mode"
+                    )}
+                  </span>
                 </h4>
 
                 {/* Package Size */}
@@ -1696,7 +1731,10 @@ export function LineStickersView() {
                       <h4 className="font-prompt text-base font-extrabold text-[#B45309] flex items-center gap-2">
                         <FileText className="w-5 h-5" />
                         <span>
-                          ส่วนที่ 3: กำหนดคำพูดบนสติกเกอร์ทั้ง {selectedPkg.count} รูป
+                          {t(
+                            `ส่วนที่ 3: กำหนดคำพูดบนสติกเกอร์ทั้ง ${selectedPkg.count} รูป`,
+                            `Step 3: Customize All ${selectedPkg.count} Sticker Captions`
+                          )}
                         </span>
                       </h4>
                       <div className="inline-flex items-center gap-1 rounded-xl bg-white border border-[#E2E8F0] p-0.5">
@@ -1841,9 +1879,9 @@ export function LineStickersView() {
               <div className="p-6 rounded-2xl bg-[#FAF8F5] border border-emerald-300 flex flex-col sm:flex-row items-center justify-between gap-5">
                 <div>
                   <p className="font-prompt text-xs text-[#475569]">
-                    แพ็กเกจที่เลือก:{" "}
+                    {t("แพ็กเกจที่เลือก:", "Selected Package:")}{" "}
                     <strong className="text-[#0F172A]">
-                      [{selectedPkg.code}] {selectedPkg.name} ({selectedPkg.count} รูป)
+                      [{selectedPkg.code}] {selectedPkg.name} ({selectedPkg.count} {t("รูป", "stickers")})
                     </strong>
                   </p>
                   <div className="flex items-baseline gap-2 mt-1">
@@ -1851,7 +1889,10 @@ export function LineStickersView() {
                       {selectedPkg.price}
                     </span>
                     <span className="font-prompt text-xs text-[#64748B]">
-                      (ส่งบรีฟตรงเข้าเครื่องครูอ้น + ปั้นรูปต้นแบบให้ตรวจก่อนทำครบเซ็ต)
+                      {t(
+                        "(ส่งบรีฟตรงเข้าเครื่องครูอ้น + ปั้นรูปต้นแบบให้ตรวจก่อนทำครบเซ็ต)",
+                        "(Sent directly to our studio + 1st character preview before full set)"
+                      )}
                     </span>
                   </div>
                 </div>
@@ -1864,12 +1905,12 @@ export function LineStickersView() {
                   {isSubmittingBrief ? (
                     <>
                       <Loader2 className="w-5 h-5 animate-spin" />
-                      <span>กำลังส่งบรีฟและรูปถ่ายให้ครูอ้น...</span>
+                      <span>{t("กำลังส่งบรีฟและรูปถ่ายให้ครูอ้น...", "Sending brief & photo...")}</span>
                     </>
                   ) : (
                     <>
                       <Send className="w-5 h-5" />
-                      <span>🚀 ส่งบรีฟ &amp; รูปถ่ายเข้าห้องผลิตครูอ้นทันที</span>
+                      <span>{t("🚀 ส่งบรีฟ & รูปถ่ายเข้าห้องผลิตครูอ้นทันที", "🚀 Submit Brief & Photo Now")}</span>
                     </>
                   )}
                 </button>
@@ -1883,20 +1924,29 @@ export function LineStickersView() {
           {[
             {
               icon: Palette,
-              title: "1. คาแรกเตอร์ 3D เอกลักษณ์เฉพาะตัวคุณ",
-              desc: "ปั้นจากใบหน้าและบุคลิกจริงของคุณ เลือกใส่ชุดสูทออฟฟิศ ชุดแม่ค้าออนไลน์ ชุดหมอ-พยาบาล ชุดคู่รัก หรือชุดคุณครู พร้อมระบุสีแบรนด์ (CI) และโลโก้บนอกเสื้อได้ตามสั่ง",
+              title: t("1. คาแรกเตอร์ 3D เอกลักษณ์เฉพาะตัวคุณ", "1. One-of-a-Kind 3D Character"),
+              desc: t(
+                "ปั้นจากใบหน้าและบุคลิกจริงของคุณ เลือกใส่ชุดสูทออฟฟิศ ชุดแม่ค้าออนไลน์ ชุดหมอ-พยาบาล ชุดคู่รัก หรือชุดคุณครู พร้อมระบุสีแบรนด์ (CI) และโลโก้บนอกเสื้อได้ตามสั่ง",
+                "Crafted from your real face and personality — choose office, shop owner, medical, couple, or teacher outfits with custom brand colors and logos."
+              ),
               iconClass: "bg-[#FAF5FF] border-[#DDD6FE] text-[#6D28D9]",
             },
             {
               icon: ShieldCheck,
-              title: "2. ดูแลส่งตรวจ LINE STORE จนผ่าน 100%",
-              desc: "ไม่ต้องปวดหัวกับกฎรูปตกขอบ พื้นหลังไม่ใส หรือการตั้งค่าภาษาอังกฤษใน LINE Creators Market ครูอ้นจัดการแพ็กไฟล์และส่งตรวจให้ครบวงจร (เลือกเปิดสาธารณะหรือซ่อนลิงก์ส่วนตัวได้)",
+              title: t("2. ดูแลส่งตรวจ LINE STORE จนผ่าน 100%", "2. 100% LINE STORE Approval Handling"),
+              desc: t(
+                "ไม่ต้องปวดหัวกับกฎรูปตกขอบ พื้นหลังไม่ใส หรือการตั้งค่าภาษาอังกฤษใน LINE Creators Market ครูอ้นจัดการแพ็กไฟล์และส่งตรวจให้ครบวงจร (เลือกเปิดสาธารณะหรือซ่อนลิงก์ส่วนตัวได้)",
+                "Zero headaches with LINE Creators Market guidelines, sizing, or metadata — we package and handle submission until approved (public or private link)."
+              ),
               iconClass: "bg-emerald-50 border-emerald-200 text-emerald-700",
             },
             {
               icon: Gift,
-              title: "3. ได้ทั้งสติกเกอร์ LINE + คลังภาพ PNG คมชัดสูง",
-              desc: "นอกจากได้สติกเกอร์ไว้กดส่งในแชทแล้ว ยังได้รับไฟล์ภาพ PNG พื้นหลังใสความละเอียดสูงครบทุกท่า เอาไปทำปกร้านค้า ป้ายโฆษณา สไลด์นำเสนอ หรือทำคลิป TikTok เชิงพาณิชย์ได้ทันที",
+              title: t("3. ได้ทั้งสติกเกอร์ LINE + คลังภาพ PNG คมชัดสูง", "3. LINE Stickers + High-Res PNG Pack"),
+              desc: t(
+                "นอกจากได้สติกเกอร์ไว้กดส่งในแชทแล้ว ยังได้รับไฟล์ภาพ PNG พื้นหลังใสความละเอียดสูงครบทุกท่า เอาไปทำปกร้านค้า ป้ายโฆษณา สไลด์นำเสนอ หรือทำคลิป TikTok เชิงพาณิชย์ได้ทันที",
+                "Along with your live LINE sticker set, receive full transparent PNG files of every pose ready for banners, slides, ads, and TikTok videos."
+              ),
               iconClass: "bg-[#FEF9EF] border-[#FDE68A] text-[#92400E]",
             },
           ].map((item, i) => {
@@ -1926,31 +1976,61 @@ export function LineStickersView() {
         <div className="max-w-3xl mx-auto mb-12">
           <div className="text-center mb-8">
             <h3 className="font-prompt text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
-              คำถามที่พบบ่อย (FAQ)
+              {t("คำถามที่พบบ่อย (FAQ)", "Frequently Asked Questions (FAQ)")}
             </h3>
           </div>
 
           <div className="space-y-3">
             {[
               {
-                q: "ต้องสมัครบัญชี LINE Creators Market หรือกรอกเอกสารภาษีเองไหม?",
-                a: "ไม่ต้องเลยครับ! คุณสามารถเลือกแบบ 'ฝากวางขายบนร้าน iAon Tech' ได้เลย ครูอ้นจัดการอัปโหลดและส่งตรวจให้ทั้งหมด พออนุมัติปุ๊บ ครูอ้นกดส่งสติกเกอร์ชุดนั้นเป็นของขวัญ (Gift) เข้า LINE ให้คุณใช้งานฟรี 1 ชุดทันที และเพื่อนๆ หรือลูกค้าก็กดดาวน์โหลดจากลิงก์ได้ตามปกติครับ",
+                q: t(
+                  "ต้องสมัครบัญชี LINE Creators Market หรือกรอกเอกสารภาษีเองไหม?",
+                  "Do I need my own LINE Creators Market account?"
+                ),
+                a: t(
+                  "ไม่ต้องเลยครับ! คุณสามารถเลือกแบบ 'ฝากวางขายบนร้าน iAon Tech' ได้เลย ครูอ้นจัดการอัปโหลดและส่งตรวจให้ทั้งหมด พออนุมัติปุ๊บ ครูอ้นกดส่งสติกเกอร์ชุดนั้นเป็นของขวัญ (Gift) เข้า LINE ให้คุณใช้งานฟรี 1 ชุดทันที และเพื่อนๆ หรือลูกค้าก็กดดาวน์โหลดจากลิงก์ได้ตามปกติครับ",
+                  "Not at all! Choose our hosted publishing option — we handle upload and review, then gift the approved sticker pack directly to your LINE account."
+                ),
               },
               {
-                q: "ใช้เวลาผลิตและรอ LINE ตรวจอนุมัตินานแค่ไหน? (สำหรับคนรีบใช้งาน / ส่งเป็นของขวัญ)",
-                a: "ครูอ้นปั้นภาพคาแรกเตอร์ต้นแบบรูปที่ 1 ให้คุณตรวจภายใน 24 ชม. หลังยืนยันออเดอร์ เมื่อคุณอนุมัติต้นแบบแล้ว จะผลิตครบทั้ง 8/16/24 รูปและส่งตรวจขึ้นระบบ LINE ทันที โดยปกติทีมงาน LINE ใช้เวลาตรวจอนุมัติเพียง 1–3 วันทำการเท่านั้นครับ!",
+                q: t(
+                  "ใช้เวลาผลิตและรอ LINE ตรวจอนุมัตินานแค่ไหน? (สำหรับคนรีบใช้งาน / ส่งเป็นของขวัญ)",
+                  "How long does production and LINE review take?"
+                ),
+                a: t(
+                  "ครูอ้นปั้นภาพคาแรกเตอร์ต้นแบบรูปที่ 1 ให้คุณตรวจภายใน 24 ชม. หลังยืนยันออเดอร์ เมื่อคุณอนุมัติต้นแบบแล้ว จะผลิตครบทั้ง 8/16/24 รูปและส่งตรวจขึ้นระบบ LINE ทันที โดยปกติทีมงาน LINE ใช้เวลาตรวจอนุมัติเพียง 1–3 วันทำการเท่านั้นครับ!",
+                  "You'll receive your first 3D character preview within 24 hours. Once approved, we finish all 8/16/24 stickers and submit immediately — LINE review usually takes 1–3 business days."
+                ),
               },
               {
-                q: "ไม่อยากให้คนแปลกหน้าค้นเจอรูปเราบน LINE STORE ตั้งเป็นแบบส่วนตัวได้ไหม?",
-                a: "ทำได้ 100% ครับ! ในฟอร์มส่วนที่ 2 คุณสามารถเลือก '🔒 ฝากอัปโหลดแบบส่วนตัว (ซ่อนจากหน้าร้าน)' ได้เลย สติกเกอร์ของคุณจะไม่แสดงในระบบค้นหาสาธารณะของ LINE STORE เฉพาะครอบครัว เพื่อน หรือคนที่คุณส่งลิงก์ให้เท่านั้นถึงจะมองเห็นและดาวน์โหลดได้ครับ",
+                q: t(
+                  "ไม่อยากให้คนแปลกหน้าค้นเจอรูปเราบน LINE STORE ตั้งเป็นแบบส่วนตัวได้ไหม?",
+                  "Can I keep my sticker set private so strangers can't search it?"
+                ),
+                a: t(
+                  "ทำได้ 100% ครับ! ในฟอร์มส่วนที่ 2 คุณสามารถเลือก '🔒 ฝากอัปโหลดแบบส่วนตัว (ซ่อนจากหน้าร้าน)' ได้เลย สติกเกอร์ของคุณจะไม่แสดงในระบบค้นหาสาธารณะของ LINE STORE เฉพาะครอบครัว เพื่อน หรือคนที่คุณส่งลิงก์ให้เท่านั้นถึงจะมองเห็นและดาวน์โหลดได้ครับ",
+                  "Yes, 100%! Select the private unlisted mode in Step 2 — only people with your direct link can see or download the stickers."
+                ),
               },
               {
-                q: "สั่งทำในนามบริษัท / แบรนด์ร้านค้า ออกใบเสนอราคาและใบเสร็จรับเงินได้ไหม? และใครเป็นเจ้าของลิขสิทธิ์ภาพ?",
-                a: "ออกเอกสารใบเสนอราคาและใบเสร็จรับเงินให้ได้ครบถ้วนครับ! และไฟล์ภาพ PNG พื้นหลังใสความละเอียดสูงทั้งหมดที่แถมให้ ลูกค้าสามารถนำไปใช้งานเชิงพาณิชย์ โพสต์โปรโมตร้านค้า ติดป้ายโฆษณา พิมพ์สติกเกอร์ หรือแต่งสไลด์ได้โดยไม่ติดลิขสิทธิ์ 100% ครับ",
+                q: t(
+                  "สั่งทำในนามบริษัท / แบรนด์ร้านค้า ออกใบเสนอราคาและใบเสร็จรับเงินได้ไหม? และใครเป็นเจ้าของลิขสิทธิ์ภาพ?",
+                  "Can you issue official quotes/receipts and commercial PNG rights?"
+                ),
+                a: t(
+                  "ออกเอกสารใบเสนอราคาและใบเสร็จรับเงินให้ได้ครบถ้วนครับ! และไฟล์ภาพ PNG พื้นหลังใสความละเอียดสูงทั้งหมดที่แถมให้ ลูกค้าสามารถนำไปใช้งานเชิงพาณิชย์ โพสต์โปรโมตร้านค้า ติดป้ายโฆษณา พิมพ์สติกเกอร์ หรือแต่งสไลด์ได้โดยไม่ติดลิขสิทธิ์ 100% ครับ",
+                  "Yes! We provide official quotes and receipts, and all high-resolution transparent PNG files include full commercial usage rights for your brand."
+                ),
               },
               {
-                q: "อยากทำสติกเกอร์คู่รัก 2 คน, รูปลูกน้อย, สัตว์เลี้ยง หรือชุดใหญ่ 32–40 รูป รับทำไหม?",
-                a: "รับทำทั้งหมดครับ! คุณสามารถติ๊กเลือกรูปแบบ 'คู่รัก / เด็ก / สัตว์เลี้ยง / มาสคอต' ในฟอร์มส่วนที่ 1 ได้เลย ส่วนถ้าต้องการชุดใหญ่พิเศษ 32 หรือ 40 รูป หรือต้องการส่งรูปถ่ายหลายมุม สามารถกดส่งบรีฟเบื้องต้นแล้วส่งรูปเพิ่มเติมใน LINE OA ได้ทันทีครับ",
+                q: t(
+                  "อยากทำสติกเกอร์คู่รัก 2 คน, รูปลูกน้อย, สัตว์เลี้ยง หรือชุดใหญ่ 32–40 รูป รับทำไหม?",
+                  "Do you make couple, kids, pet, or custom 32–40 sticker sets?"
+                ),
+                a: t(
+                  "รับทำทั้งหมดครับ! คุณสามารถติ๊กเลือกรูปแบบ 'คู่รัก / เด็ก / สัตว์เลี้ยง / มาสคอต' ในฟอร์มส่วนที่ 1 ได้เลย ส่วนถ้าต้องการชุดใหญ่พิเศษ 32 หรือ 40 รูป หรือต้องการส่งรูปถ่ายหลายมุม สามารถกดส่งบรีฟเบื้องต้นแล้วส่งรูปเพิ่มเติมใน LINE OA ได้ทันทีครับ",
+                  "Absolutely! Pick Couples, Kids, Pets, or Mascots in Step 1, or message us on LINE OA for custom 32–40 sticker sets."
+                ),
               },
             ].map((faq, idx) => {
               const isOpen = openFaqIdx === idx;
