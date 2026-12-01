@@ -1,9 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   Sparkles,
@@ -11,441 +11,804 @@ import {
   MessageSquare,
   Download,
   Award,
+  Layers,
 } from "lucide-react";
 import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
 import { getLineOrderUrl } from "@/lib/line";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
 import {
   ScrollProgressBar,
-  SpotlightTiltCard,
   LiveShowcaseMarquee,
   LiveTryItPlayground,
 } from "@/components/home/HomeInteractiveWidgets";
 import {
-  GuidedConciergeBar,
   BeforeAfterComparisonSlider,
   FloatingAmbientPlayer,
 } from "@/components/home/HomeFuturisticAddons";
-import { HomeBrandHeroSlider } from "@/components/home/HomeBrandHeroSlider";
+import {
+  HomeBrandHeroSlider,
+  type HomePillarId,
+} from "@/components/home/HomeBrandHeroSlider";
 
-const PILLARS = [
-  {
+interface PillarProductCard {
+  tag: string;
+  tagColor: string;
+  cardAccent: string;
+  ctaAccent: string;
+  title: string;
+  subtitle: string;
+  price: string;
+  oldPrice?: string;
+  image: string;
+  imageFit?: "cover" | "contain";
+  imageBg?: string;
+  href: string;
+  cta: string;
+}
+
+interface PillarWorldConfig {
+  id: HomePillarId;
+  number: string;
+  name: string;
+  shortDesc: string;
+  logo: string;
+  logoAlt: string;
+  pageBg: string;
+  sectionBorder: string;
+  kickerColor: string;
+  kickerLabel: string;
+  flagshipTitle: string;
+  flagshipSubtitle: string;
+  exploreAllHref: string;
+  exploreAllLabel: string;
+  quickLinks: { label: string; href: string }[];
+  products: PillarProductCard[];
+  freebie: {
+    boxStyle: string;
+    badgeStyle: string;
+    badgeText: string;
+    title: string;
+    desc: string;
+    primaryCta: { label: string; href: string; style: string };
+    secondaryCta: { label: string; href: string; style: string };
+  };
+  finalCta: {
+    title: string;
+    desc: string;
+    lineButtonLabel: string;
+    lineModalTitle: string;
+    lineMessage: string;
+    secondaryCta: { label: string; href: string };
+  };
+  switcherCard: {
+    pillBg: string;
+    borderHover: string;
+    audience: string;
+  };
+}
+
+const PILLAR_WORLDS: Record<HomePillarId, PillarWorldConfig> = {
+  tech: {
     id: "tech",
     number: "01",
+    name: "AiAon Tech",
+    shortDesc: "คลัง 20+ ระบบโรงเรียน GAS, E-Book ครู AI & AI Caretaker",
     logo: "/brand/svg/aiaon-tech_lockup_horizontal_fullcolor-on-light.svg",
     logoAlt: "AiAon Tech",
-    audience: "สำหรับครู โรงเรียน & องค์กร",
-    title: "ระบบอัตโนมัติโรงเรียน & AI ติวเตอร์",
-    desc: "รวม 20+ ระบบ Google Apps Script ใช้งานจริงในโรงเรียนใหญ่ (แจ้งซ่อม QR, สุขาภิบาล, เช็กชื่อ, ห้องเรียนสีขาว) พร้อม KruRank AI และรับพัฒนาเว็บแอป",
-    image: "/brand/visuals/hero_aiaon_tech.webp",
-    accentBorder: "hover:border-[#2563EB]/50",
-    glowColor: "rgba(37, 99, 235, 0.13)",
-    pillBg: "bg-blue-50 text-[#1D4ED8] border-blue-200",
-    ctaBg: "bg-[#1D4ED8] hover:bg-[#1E40AF] text-white",
-    href: "/digital-vault",
-    ctaText: "เข้าคลังระบบ AiAon Tech",
+    pageBg: "bg-[#F8FAFC]",
+    sectionBorder: "border-blue-200/80",
+    kickerColor: "text-[#2563EB]",
+    kickerLabel: "AIAON TECH • ระบบโรงเรียน & นวัตกรรม AI ครูไทย",
+    flagshipTitle: "3 โซลูชันตัวท็อปสำหรับครู โรงเรียน และองค์กร",
+    flagshipSubtitle:
+      "สร้างและใช้งานจริงในโรงเรียนใหญ่ จ่ายครั้งเดียวไม่มีค่ารายเดือน ข้อมูลอยู่บน Google Drive ของคุณ 100%",
+    exploreAllHref: "/digital-vault",
+    exploreAllLabel: "ดูระบบทั้งหมดใน Digital Vault",
     quickLinks: [
       { label: "Digital Vault (20+ ระบบ)", href: "/digital-vault" },
+      { label: "E-Book ครู AI (Vol. 1–5)", href: "/ebooks" },
       { label: "แพ็กเหมา Bundles", href: "/bundles" },
       { label: "รับทำระบบตามสั่ง", href: "/services" },
     ],
+    products: [
+      {
+        tag: "TEACHER FAVORITE • จ่ายครั้งเดียว",
+        tagColor: "bg-blue-100 text-blue-900 border border-blue-200",
+        cardAccent: "border-blue-200 hover:border-blue-400",
+        ctaAccent: "bg-[#1D4ED8] hover:bg-[#1E40AF] text-white",
+        title: "Digital Vault คลัง 20+ ระบบโรงเรียน",
+        subtitle:
+          "แจ้งซ่อม QR Telegram, สุขาภิบาล 3 เวลา, เช็กชื่อ, ห้องเรียนสีขาว 37 หน้า พร้อมคู่มือติดตั้ง",
+        price: "เริ่ม 390 ฿",
+        oldPrice: "990 ฿",
+        image: "/images/v2/tech-mockup-desk-01.webp",
+        href: "/digital-vault",
+        cta: "เลือกชมระบบทั้งหมด",
+      },
+      {
+        tag: "MASTER SERIES • VOL. 1–5",
+        tagColor: "bg-indigo-100 text-indigo-900 border border-indigo-200",
+        cardAccent: "border-indigo-200 hover:border-indigo-400",
+        ctaAccent: "bg-[#4F46E5] hover:bg-[#4338CA] text-white",
+        title: "THE AI TEACHER MASTERY SERIES",
+        subtitle:
+          "ซีรีส์ E-Book ครู AI 5 เล่มเจาะลึก: แผนสอน, ข้อสอบ HOTS, ว.PA, วิจัย PLC และ GAS 0 บาท",
+        price: "Boxset 590 ฿",
+        oldPrice: "875 ฿",
+        image: "/images/v2/ebook-vol3-vpa-mastery.webp",
+        href: "/ebooks",
+        cta: "ดูซีรีส์ E-Book Vol. 1–5",
+      },
+      {
+        tag: "SCHOOL & SME • ออกใบเสนอราคาได้",
+        tagColor: "bg-sky-100 text-sky-900 border border-sky-200",
+        cardAccent: "border-sky-200 hover:border-sky-400",
+        ctaAccent: "bg-[#0284C7] hover:bg-[#0369A1] text-white",
+        title: "VIP Bundles & AI Caretaker 24 ชม.",
+        subtitle:
+          "แพ็กเหมาสุดคุ้มเบิกงบโรงเรียน/SME หรือติดตั้ง AI เลขาตอบแชต + ตรวจสลิปอัตโนมัติ",
+        price: "เริ่ม 990 ฿",
+        oldPrice: "2,490 ฿",
+        image: "/images/v2/tech-banner-16x9-01.webp",
+        href: "/bundles",
+        cta: "ดูแพ็กเกจเหมาสุดคุ้ม",
+      },
+    ],
+    freebie: {
+      boxStyle: "bg-[#EFF6FF] border-blue-200",
+      badgeStyle: "bg-blue-100 text-blue-900",
+      badgeText: "TRY AIAON TECH FREE • 0 BAHT",
+      title: "ยังไม่แน่ใจ? ลองใช้ “100 คำสั่งลับครู AI” และระบบ GAS ฟรีก่อนได้เลย 0 ฿",
+      desc: "เปิดอ่าน Web Living Book 100 Prompts (/playbook) พร้อมก๊อปคำสั่ง + เซฟ PDF A4 ลง GoodNotes และโหลดระบบ Google Apps Script ตัวอย่างไปทดสอบบน Drive ตัวเองฟรี!",
+      primaryCta: {
+        label: "เปิดอ่าน /playbook ฟรี 100 Prompts",
+        href: "/playbook",
+        style: "bg-[#1D4ED8] hover:bg-[#1E40AF] text-white",
+      },
+      secondaryCta: {
+        label: "เปิดคลังของแจกฟรีทั้งหมด",
+        href: "/freebies",
+        style: "bg-white hover:bg-blue-50 text-[#0F172A] border border-blue-300",
+      },
+    },
+    finalCta: {
+      title: "พร้อมลดภาระงานเอกสารโรงเรียนให้คอมทำแทนวันนี้แล้วหรือยัง?",
+      desc: "ทักปรึกษาเลือกระบบ GAS, ขอใบเสนอราคาเบิกงบโรงเรียน หรือจ้างพัฒนาเว็บแอปเฉพาะทางได้โดยตรงที่ LINE OA",
+      lineButtonLabel: "ปรึกษาระบบ AiAon Tech (@deu6776s)",
+      lineModalTitle: "ติดต่อปรึกษาระบบโรงเรียน & AI (AiAon Tech)",
+      lineMessage:
+        "สวัสดีครับครูอ้น สนใจปรึกษาระบบอัตโนมัติโรงเรียน (Digital Vault / E-Book / บริการ AI) จากหน้าแรก www.aiaon.tech ครับ 🙏",
+      secondaryCta: { label: "ประเมินราคาสั่งทำระบบเฉพาะทาง", href: "/services" },
+    },
+    switcherCard: {
+      pillBg: "bg-blue-50 text-[#1D4ED8] border-blue-200",
+      borderHover: "hover:border-[#2563EB]/60",
+      audience: "ครู โรงเรียน & องค์กร",
+    },
   },
-  {
+
+  edu: {
     id: "edu",
     number: "02",
+    name: "AiAon Edu-Verse",
+    shortDesc: "สื่อกิจกรรมเด็กเล็กไร้จอ 16 เล่ม + นิทาน 6 แมว + ฟรี 80 หน้า",
     logo: "/brand/svg/aiaon-edu_lockup_horizontal_fullcolor-on-light.svg",
     logoAlt: "AiAon Edu-Verse by AiAon Tech",
-    audience: "สำหรับพ่อแม่ & ครูอนุบาล (วัย 3–7 ปี)",
-    title: "สื่อกิจกรรมเด็กเล็กไร้จอ + นิทาน & ระบายสี Hybrid QR",
-    desc: "ครบ 15 เล่ม Live โดยแก๊ง 6 แมว: ใบงาน Level 1–2 (ป.1) 7 เล่ม + นิทานสีน้ำ 6 เล่ม + สมุดระบายสี 40 หน้า + แฟลชการ์ด 48 ใบ โหลดทดลองฟรีรวม 75 หน้า!",
-    image: "/brand/visuals/hero_aiaon_edu.webp",
-    accentBorder: "hover:border-[#F59E0B]/60",
-    glowColor: "rgba(245, 158, 11, 0.15)",
-    pillBg: "bg-amber-50 text-[#92400E] border-amber-200",
-    ctaBg: "bg-[#92400E] hover:bg-[#78350F] text-white",
-    href: "/edu",
-    ctaText: "เข้าจักรวาล AiAon Edu-Verse (15 เล่ม)",
+    pageBg: "bg-[#FFFDF7]",
+    sectionBorder: "border-amber-200/90",
+    kickerColor: "text-[#92400E]",
+    kickerLabel: "AIAON EDU-VERSE • สื่อเด็กเล็กไร้จอวัย 3–7 ปี (16 เล่ม LIVE)",
+    flagshipTitle: "3 ชุดยอดฮิตที่พ่อแม่ & ครูอนุบาลเลือกให้เจ้าตัวเล็ก",
+    flagshipSubtitle:
+      "ตรวจโจทย์และภาพทุกหน้าโดยครูจริง ปริ้นท์เล่นไร้จอคู่เว็บแอป QR ไร้โฆษณา พร้อมชุดทดลองฟรี 80 หน้า",
+    exploreAllHref: "/edu",
+    exploreAllLabel: "ดูครบทั้ง 16 เล่มใน Edu-Verse",
     quickLinks: [
-      { label: "ครบ 15 เล่ม (ฟรี 75 หน้า)", href: "/edu" },
+      { label: "ครบ 16 เล่ม (ฟรี 80 หน้า)", href: "/edu" },
+      { label: "คัดลายมือ TR01 + เขียนนิ้ว", href: "/edu/tr01" },
       { label: "สมุดระบายสี 40 หน้า (49฿)", href: "/edu/cb01" },
       { label: "แฟลชการ์ดเสียง 48 ใบ (59฿)", href: "/edu/fc01" },
     ],
+    products: [
+      {
+        tag: "BEST SELLER • 16 เล่ม LIVE!",
+        tagColor: "bg-amber-100 text-amber-950 border border-amber-300",
+        cardAccent: "border-amber-200 hover:border-amber-400",
+        ctaAccent: "bg-amber-400 hover:bg-amber-500 text-slate-950",
+        title: "ชุดสื่อกิจกรรม & นิทานแก๊ง 6 แมว",
+        subtitle:
+          "ใบงาน EF/กิจวัตร/ป.1 + นิทานสีน้ำ 6 เล่ม + เว็บแอป QR จับเวลาและเกมฝึกคิดไร้โฆษณา",
+        price: "เริ่ม 49 ฿",
+        image: "/images/v2/edu-mockup-flatlay-01.webp",
+        href: "/edu",
+        cta: "ดูครบ 16 เล่ม & โหลดฟรี 80 หน้า",
+      },
+      {
+        tag: "NEW RELEASE • 40 หน้า + กระดานนิ้ว",
+        tagColor: "bg-rose-100 text-rose-900 border border-rose-200",
+        cardAccent: "border-rose-200 hover:border-rose-400",
+        ctaAccent: "bg-[#E11D48] hover:bg-[#BE123C] text-white",
+        title: "สมุดคัดลายมือเส้นประ TR01 (ก–ฮ, A–Z)",
+        subtitle:
+          "ฝึกกล้ามเนื้อมัดเล็ก 40 หน้า TH/EN พร้อมเว็บกระดานฝึกเขียนนิ้ว + เสียงอ่านฟรีตลอดชีพ",
+        price: "59 ฿",
+        oldPrice: "99 ฿",
+        image: "/edu/tr01/mockup-01-cover.webp",
+        href: "/edu/tr01",
+        cta: "ลองกระดานเขียนนิ้ว & โหลดฟรี",
+      },
+      {
+        tag: "PARENT FAVORITE • ระบายสี & การ์ดเสียง",
+        tagColor: "bg-pink-100 text-pink-900 border border-pink-200",
+        cardAccent: "border-pink-200 hover:border-pink-400",
+        ctaAccent: "bg-[#DB2777] hover:bg-[#BE185D] text-white",
+        title: "สมุดระบายสี 40 หน้า & แฟลชการ์ด 48 คำ",
+        subtitle:
+          "เส้นหนาขอบชัดสำหรับวัย 3–6 ปี คู่เว็บระบายสีออนไลน์และแฟลชการ์ดกดฟังเสียง TH/EN",
+        price: "เริ่ม 49 ฿",
+        image: "/edu/cb01/mockup-01-cover.webp",
+        href: "/edu/cb01",
+        cta: "เปิดดูสมุดระบายสี CB01",
+      },
+    ],
+    freebie: {
+      boxStyle: "bg-[#FEF9EF] border-amber-200",
+      badgeStyle: "bg-amber-100 text-amber-950",
+      badgeText: "TRY EDU-VERSE FREE • 80 FREE PAGES",
+      title: "ลองปริ้นท์ให้ลูกเล่นฟรีก่อนได้เลย 80 หน้า (ครบทั้ง 16 เล่ม) 0 ฿",
+      desc: "พ่อแม่และครูอนุบาลโหลดใบงาน นิทานภาพ สมุดระบายสี และแบบฝึกคัดลายมือแก๊ง 6 แมวไปลองใช้จริงฟรีไม่มีเงื่อนไข พร้อมเปิดเว็บแอปไร้โฆษณาให้ลูกเล่นได้ทันที!",
+      primaryCta: {
+        label: "โหลดสื่อเด็กฟรี 80 หน้า (16 เล่ม)",
+        href: "/edu",
+        style: "bg-amber-400 hover:bg-amber-500 text-slate-950",
+      },
+      secondaryCta: {
+        label: "ลองกระดานฝึกเขียนนิ้ว TR01",
+        href: "/edu/tr01",
+        style: "bg-white hover:bg-amber-50 text-[#0F172A] border border-amber-300",
+      },
+    },
+    finalCta: {
+      title: "อยากให้ครูอ้นช่วยแนะนำชุดสื่อที่เหมาะกับวัยลูกหรือห้องเรียนอนุบาล?",
+      desc: "ทักแชตสอบถามชุด Home / Classroom License หรือสั่งซื้อแพ็กเหมาทั้ง 16 เล่มได้ทันทีที่ LINE OA",
+      lineButtonLabel: "ปรึกษาชุดสื่อ Edu-Verse (@deu6776s)",
+      lineModalTitle: "สอบถามสื่อเด็กเล็กไร้จอ & นิทาน (AiAon Edu-Verse)",
+      lineMessage:
+        "สวัสดีครับครูอ้น สนใจสื่อกิจกรรมไร้จอ & นิทานภาพแก๊ง 6 แมว AiAon Edu-Verse ครับ รบกวนแนะนำชุดที่เหมาะกับวัยลูกด้วยครับ 🐾🙏",
+      secondaryCta: { label: "ดูครบทั้ง 16 เล่มใน Edu-Verse", href: "/edu" },
+    },
+    switcherCard: {
+      pillBg: "bg-amber-50 text-[#92400E] border-amber-200",
+      borderHover: "hover:border-[#F59E0B]/70",
+      audience: "พ่อแม่ & ครูอนุบาล (3–7 ปี)",
+    },
   },
-  {
+
+  audio: {
     id: "audio",
     number: "03",
+    name: "AiAon Audio",
+    shortDesc: "เพลงช่วยจำสอบครู, BGM ว.PA ปลอดลิขสิทธิ์ & เทมเพลตดนตรี",
     logo: "/brand/svg/aiaon-audio_lockup_horizontal_fullcolor-on-light.svg",
     logoAlt: "AiAon Audio by AiAon Tech",
-    audience: "สำหรับผู้สอบครู นักดนตรี & ครีเอเตอร์",
-    title: "เพลงช่วยจำสอบครู & BGM ปลอดลิขสิทธิ์",
-    desc: "เพลงช่วยจำกฎหมายการศึกษา, ดนตรีประกอบคลิป ว.PA ปลอดลิขสิทธิ์ 100%, Backing Track วงดนตรี และเทมเพลตสตูดิโอ Cubase ระดับมืออาชีพ",
-    image: "/brand/visuals/hero_aiaon_audio.webp",
-    accentBorder: "hover:border-[#EA580C]/50",
-    glowColor: "rgba(15, 118, 110, 0.13)",
-    pillBg: "bg-orange-50 text-[#C2410C] border-orange-200",
-    ctaBg: "bg-[#0F766E] hover:bg-[#115E59] text-white",
-    href: "/music-store",
-    ctaText: "เปิดร้าน AiAon Audio",
+    pageBg: "bg-[#FFFBF5]",
+    sectionBorder: "border-orange-200/90",
+    kickerColor: "text-[#C2410C]",
+    kickerLabel: "AIAON AUDIO • ดนตรีเพื่อการศึกษา & BGM ปลอดลิขสิทธิ์ 100%",
+    flagshipTitle: "3 คลังเสียงระดับสตูดิโอโดยครูดนตรีสากลตัวจริง",
+    flagshipSubtitle:
+      "ใช้ประกอบคลิปการสอน ว.PA 60 นาที, เปิดฟังติวสอบครูผู้ช่วย หรือใช้ซ้อมวงดนตรีได้อย่างมั่นใจไม่ติดลิขสิทธิ์",
+    exploreAllHref: "/music-store",
+    exploreAllLabel: "เปิดร้านเพลง AiAon Audio ทั้งหมด",
     quickLinks: [
       { label: "ร้านเพลง & BGM ว.PA", href: "/music-store" },
-      { label: "เทมเพลตทำเพลง", href: "/music-templates" },
-      { label: "Band Grooving", href: "/band-grooving" },
+      { label: "เทมเพลตทำเพลง Cubase", href: "/music-templates" },
+      { label: "Band Grooving วงดนตรี", href: "/band-grooving" },
+      { label: "ติวสอบครูผู้ช่วย", href: "/teacher-prep" },
     ],
+    products: [
+      {
+        tag: "ROYALTY-FREE 100% • คลิป ว.PA",
+        tagColor: "bg-orange-100 text-orange-900 border border-orange-200",
+        cardAccent: "border-orange-200 hover:border-orange-400",
+        ctaAccent: "bg-[#EA580C] hover:bg-[#C2410C] text-white",
+        title: "คลัง BGM ปลอดลิขสิทธิ์สำหรับคลิปการสอน",
+        subtitle:
+          "ดนตรีอบอุ่นฟังสบายระดับสตูดิโอ ใส่คลิป ว.PA / YouTube / TikTok ได้ตลอดชีพไม่โดนเคลม",
+        price: "เริ่ม 199 ฿",
+        oldPrice: "390 ฿",
+        image: "/images/v2/audio-banner-16x9-01.webp",
+        href: "/music-store",
+        cta: "ฟังตัวอย่าง & เลือกเพลง",
+      },
+      {
+        tag: "EXAM MEMORY • สอบครูผู้ช่วย",
+        tagColor: "bg-teal-100 text-teal-900 border border-teal-200",
+        cardAccent: "border-teal-200 hover:border-teal-400",
+        ctaAccent: "bg-[#0F766E] hover:bg-[#115E59] text-white",
+        title: "เพลงช่วยจำกฎหมายการศึกษา & เพลงเด็ก",
+        subtitle:
+          "เปลี่ยนเนื้อหายากให้เป็นเมโลดี้ติดหู ฟังวนระหว่างขับรถหรือเปิดประกอบกิจกรรมในห้องเรียน",
+        price: "เริ่ม 199 ฿",
+        image: "/images/mockups/indie_folk_guitar_cover.png",
+        href: "/music-store",
+        cta: "เปิดคลังเพลงช่วยจำ",
+      },
+      {
+        tag: "STUDIO PRO • CUBASE & BAND",
+        tagColor: "bg-amber-100 text-amber-900 border border-amber-200",
+        cardAccent: "border-amber-200 hover:border-amber-400",
+        ctaAccent: "bg-[#0F172A] hover:bg-slate-800 text-white",
+        title: "เทมเพลตสตูดิโอ & Band Grooving",
+        subtitle:
+          "เทมเพลตมิกซ์เสียง Cubase, Backing Track ซ้อมวง และรับทำเพลงประจำโรงเรียน/องค์กร",
+        price: "เริ่ม 390 ฿",
+        image: "/brand/visuals/hero_aiaon_audio.webp",
+        href: "/music-templates",
+        cta: "ดูเทมเพลต & งานวงดนตรี",
+      },
+    ],
+    freebie: {
+      boxStyle: "bg-[#FFF7ED] border-orange-200",
+      badgeStyle: "bg-orange-100 text-orange-900",
+      badgeText: "TRY AIAON AUDIO FREE • 0 BAHT",
+      title: "ทดลองฟังและโหลดแทร็ก BGM ปลอดลิขสิทธิ์ไปลองใส่คลิปฟรีก่อนได้เลย 0 ฿",
+      desc: "พิสูจน์คุณภาพเสียงสตูดิโอจากครูอ้นก่อนสั่งซื้อชุดเต็ม พร้อมรับคำแนะนำการเลือกเพลงให้เหมาะกับคลิปสอน ว.PA หรือสั่งแต่งเพลงประจำโรงเรียนเฉพาะทาง",
+      primaryCta: {
+        label: "เปิดร้านเพลง & ฟังตัวอย่างฟรี",
+        href: "/music-store",
+        style: "bg-[#0F766E] hover:bg-[#115E59] text-white",
+      },
+      secondaryCta: {
+        label: "โหลดไฟล์ฟรีในคลัง Freebies",
+        href: "/freebies",
+        style: "bg-white hover:bg-orange-50 text-[#0F172A] border border-orange-300",
+      },
+    },
+    finalCta: {
+      title: "มองหา BGM ปลอดลิขสิทธิ์ หรืออยากสั่งแต่งเพลงประจำโรงเรียน/องค์กร?",
+      desc: "ทักคุยโจทย์สไตล์เพลง ฟังตัวอย่าง หรือสั่งซื้อชุดเพลงพร้อมใบรับรองการใช้งานได้ที่ LINE OA",
+      lineButtonLabel: "สอบถามเพลง / สั่งทำเพลง (@deu6776s)",
+      lineModalTitle: "สั่งซื้อเพลง & จ้างทำเพลง (AiAon Audio)",
+      lineMessage:
+        "สวัสดีครับครูอ้น สนใจสั่งซื้อเพลงลิขสิทธิ์ BGM ว.PA / เพลงช่วยจำ / สอบถามเรทสั่งทำเพลงประจำโรงเรียนครับ 🎵🙏",
+      secondaryCta: { label: "ดูเทมเพลตทำเพลง & งานวงดนตรี", href: "/music-templates" },
+    },
+    switcherCard: {
+      pillBg: "bg-orange-50 text-[#C2410C] border-orange-200",
+      borderHover: "hover:border-[#EA580C]/60",
+      audience: "ผู้สอบครู นักดนตรี & ครีเอเตอร์",
+    },
   },
-  {
+
+  studio: {
     id: "studio",
     number: "04",
+    name: "AiAon Studio",
+    shortDesc: "รับทำสติกเกอร์ LINE 3D จากรูปจริง, อิโมจิ & พอร์ต TCAS 3D",
     logo: "/brand/svg/aiaon-studio_lockup_horizontal_fullcolor-on-light.svg",
     logoAlt: "AiAon Studio by AiAon Tech",
-    audience: "สำหรับร้านค้า องค์กร ครู & บุคคลทั่วไป",
-    title: "รับทำสติกเกอร์ LINE 3D & คาแรกเตอร์ส่วนตัว",
-    desc: "ปั้นสติกเกอร์ 3D จากรูปถ่ายจริง ดูแลครบวงจรจนอนุมัติขึ้น LINE STORE พร้อมพอร์ตผลงานจริงกว่า 30+ ชุด On Sale และไฟล์ PNG พื้นใสแต่งปกร้าน",
-    image: "/brand/visuals/hero_aiaon_studio.webp",
-    accentBorder: "hover:border-[#7C3AED]/50",
-    glowColor: "rgba(124, 58, 237, 0.13)",
-    pillBg: "bg-purple-50 text-[#6D28D9] border-purple-200",
-    ctaBg: "bg-[#6D28D9] hover:bg-[#5B21B6] text-white",
-    href: "/line-stickers",
-    ctaText: "เข้าสตูดิโอ AiAon Studio",
+    pageBg: "bg-[#FCFAFF]",
+    sectionBorder: "border-purple-200/90",
+    kickerColor: "text-[#6D28D9]",
+    kickerLabel: "AIAON STUDIO • สติกเกอร์ LINE 3D & งานครีเอทีฟส่วนตัว",
+    flagshipTitle: "3 บริการครีเอทีฟ 3D ที่ทำให้แบรนด์และตัวตนของคุณโดดเด่น",
+    flagshipSubtitle:
+      "ส่งรูปถ่ายจริงรูปเดียวจบ ดูแลครบวงจรจนอนุมัติขายจริงบน LINE STORE การันตีด้วยพอร์ตผลงานจริง 30+ ชุด On Sale",
+    exploreAllHref: "/line-stickers",
+    exploreAllLabel: "เข้าสตูดิโอสติกเกอร์ LINE 3D",
     quickLinks: [
       { label: "สั่งทำสติกเกอร์ LINE 3D", href: "/line-stickers" },
-      { label: "พอร์ตนักเรียน TCAS", href: "/student-vault" },
-      { label: "สินค้าที่ระลึก", href: "/merch" },
+      { label: "พอร์ตนักเรียน TCAS 3D", href: "/student-vault" },
+      { label: "สินค้าที่ระลึก Merch", href: "/merch" },
     ],
+    products: [
+      {
+        tag: "POPULAR SERVICE • 30+ ON SALE",
+        tagColor: "bg-purple-100 text-purple-900 border border-purple-200",
+        cardAccent: "border-purple-200 hover:border-purple-400",
+        ctaAccent: "bg-[#6D28D9] hover:bg-[#5B21B6] text-white",
+        title: "รับทำสติกเกอร์ LINE 3D จากรูปจริง",
+        subtitle:
+          "เลือกจำนวน 8 / 16 / 24 รูป พร้อมโพยคำฮิตบนเว็บ หน้าเป๊ะทุกท่า ดูแลจนขึ้น LINE STORE",
+        price: "เริ่ม 990 ฿",
+        oldPrice: "1,590 ฿",
+        image: "/brand/visuals/hero_aiaon_studio.webp",
+        href: "/line-stickers",
+        cta: "ดูตัวอย่าง & เลือกแพ็กเกจ",
+      },
+      {
+        tag: "2-IN-1 COMBO • สติกเกอร์ + อิโมจิ",
+        tagColor: "bg-pink-100 text-pink-900 border border-pink-200",
+        cardAccent: "border-pink-200 hover:border-pink-400",
+        ctaAccent: "bg-[#DB2777] hover:bg-[#BE185D] text-white",
+        title: "แพ็กคู่สติกเกอร์ 3D + LINE Emoji",
+        subtitle:
+          "ต่อยอดคาแรกเตอร์เดียวกันเป็น LINE Emoji 24 ตัว + ไฟล์ PNG พื้นใสแต่งปกร้านและแชต",
+        price: "+590 ฿",
+        image: "/images/stickers/set2/main.png",
+        imageFit: "contain",
+        imageBg: "bg-[#FAF5FF]",
+        href: "/line-stickers",
+        cta: "ดูรายละเอียดแพ็กคู่",
+      },
+      {
+        tag: "STUDENT CREATIVE • ม.6 TCAS",
+        tagColor: "bg-indigo-100 text-indigo-900 border border-indigo-200",
+        cardAccent: "border-indigo-200 hover:border-indigo-400",
+        ctaAccent: "bg-[#4F46E5] hover:bg-[#4338CA] text-white",
+        title: "เว็บพอร์ตฟอลิโอ TCAS 3D & คลังนักเรียน",
+        subtitle:
+          "สร้างเว็บพอร์ตฟอลิโออินเทอร์แอกทีฟและสแกน QR ดูผลงานได้จริง เพิ่มความโดดเด่นรอบพอร์ต",
+        price: "ดูรายละเอียด",
+        image: "/images/v2/tech-banner-16x9-01.webp",
+        href: "/student-vault",
+        cta: "เข้าคลังนักเรียน Student Vault",
+      },
+    ],
+    freebie: {
+      boxStyle: "bg-[#FAF5FF] border-purple-200",
+      badgeStyle: "bg-purple-100 text-purple-900",
+      badgeText: "TRY AIAON STUDIO • เลือกโพยคำฮิตฟรีบนเว็บ",
+      title: "ยังไม่รู้จะใส่คำพูดอะไร? ลองจิ้มเลือก “โพยคำฮิต 8–24 คำ” บนเว็บก่อนได้เลย!",
+      desc: "มีโพยคำพูดติดปากแยกตามอาชีพ (ครู, แม่ค้าออนไลน์, คู่รัก, ครอบครัว, สัตว์เลี้ยง) พร้อมดูพอร์ตงานจริง 30+ ชุดที่อนุมัติขายจริงบน LINE STORE แล้ว!",
+      primaryCta: {
+        label: "เปิดหน้าเลือกโพยคำ & ดูพอร์ต 30+ ชุด",
+        href: "/line-stickers",
+        style: "bg-[#6D28D9] hover:bg-[#5B21B6] text-white",
+      },
+      secondaryCta: {
+        label: "ดูคลังพอร์ต TCAS นักเรียน",
+        href: "/student-vault",
+        style: "bg-white hover:bg-purple-50 text-[#0F172A] border border-purple-300",
+      },
+    },
+    finalCta: {
+      title: "พร้อมเปลี่ยนรูปถ่ายของคุณ เป็นสติกเกอร์ LINE 3D สุดน่ารักแล้วหรือยัง?",
+      desc: "ส่งรูปถ่ายมาปรึกษาสไตล์หรือจองคิวปั้นคาแรกเตอร์ 3D กับครูอ้นได้โดยตรงทาง LINE OA",
+      lineButtonLabel: "ส่งรูปปรึกษาทำสติกเกอร์ 3D (@deu6776s)",
+      lineModalTitle: "สั่งทำสติกเกอร์ LINE 3D & อิโมจิ (AiAon Studio)",
+      lineMessage:
+        "สวัสดีครับครูอ้น สนใจสั่งทำสติกเกอร์ LINE 3D / LINE Emoji คาแรกเตอร์ส่วนตัวจากหน้าแรก www.aiaon.tech ครับ 🎨🙏",
+      secondaryCta: { label: "เลือกโพยคำ & ดูเรทราคาบนเว็บ", href: "/line-stickers" },
+    },
+    switcherCard: {
+      pillBg: "bg-purple-50 text-[#6D28D9] border-purple-200",
+      borderHover: "hover:border-[#7C3AED]/60",
+      audience: "ร้านค้า ครู & บุคคลทั่วไป",
+    },
   },
-];
+};
 
-const FEATURED_FLAGSHIPS = [
-  {
-    tag: "BEST SELLER • 15 เล่ม Live!",
-    tagColor: "bg-amber-100 text-amber-900 border border-amber-300",
-    cardAccent: "border-amber-200 hover:border-amber-400",
-    ctaAccent: "bg-amber-400 hover:bg-amber-500 text-slate-950",
-    title: "AiAon Edu-Verse (เริ่ม 49฿ • แพ็กเหมา 449฿)",
-    subtitle: "ใบงาน 7 เล่ม + นิทานภาพ 6 เล่ม + สมุดระบายสี 40 หน้า + แฟลชการ์ด 48 ใบ + เว็บ QR ฟรี!",
-    price: "เริ่ม 49 ฿",
-    oldPrice: "",
-    image: "/edu/cb01/mockup-01-cover.webp",
-    href: "/edu",
-    cta: "ดูครบ 15 เล่ม & โหลดฟรี 75 หน้า",
-  },
-  {
-    tag: "POPULAR SERVICE • 30+ ON SALE",
-    tagColor: "bg-purple-100 text-purple-900 border border-purple-200",
-    cardAccent: "border-purple-200 hover:border-purple-400",
-    ctaAccent: "bg-purple-600 hover:bg-purple-700 text-white",
-    title: "รับทำสติกเกอร์ LINE 3D จากรูปจริง",
-    subtitle: "เลือกโพยคำพูดฮิตบนเว็บ ส่งรูปเดียวจบ ดูแลจนขึ้น LINE STORE",
-    price: "เริ่ม 990 ฿",
-    oldPrice: "1,590 ฿",
-    image: "/brand/visuals/hero_aiaon_studio.webp",
-    href: "/line-stickers",
-    cta: "ดูตัวอย่าง & เลือกแพ็กเกจ",
-  },
-  {
-    tag: "TEACHER FAVORITE • จ่ายครั้งเดียว",
-    tagColor: "bg-blue-100 text-blue-900 border border-blue-200",
-    cardAccent: "border-blue-200 hover:border-blue-400",
-    ctaAccent: "bg-[#1D4ED8] hover:bg-[#1E40AF] text-white",
-    title: "Digital Vault คลัง 20+ ระบบโรงเรียน",
-    subtitle: "แจ้งซ่อม QR Telegram, สุขาภิบาล, เช็กชื่อ, ห้องเรียนสีขาว 37 หน้า",
-    price: "เริ่ม 390 ฿",
-    oldPrice: "990 ฿",
-    image: "/images/mockups/aona10_hygiene_matrix_mockup.jpg",
-    href: "/digital-vault",
-    cta: "เลือกชมระบบทั้งหมด",
-  },
-];
+const PILLAR_ORDER: HomePillarId[] = ["tech", "edu", "audio", "studio"];
 
 export function HomeView() {
   const { openLineModal } = useLineModal();
   const { t } = useSiteLang();
+  const [activePillar, setActivePillar] = useState<HomePillarId>("tech");
+
+  // Support deep-linking via /?pillar=edu|tech|audio|studio without Suspense boundary issues
+  useEffect(() => {
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled || typeof window === "undefined") return;
+      const param = new URLSearchParams(window.location.search).get("pillar");
+      if (param === "tech" || param === "edu" || param === "audio" || param === "studio") {
+        setActivePillar(param);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleSelectPillar = (pillar: HomePillarId, scrollToTop = false) => {
+    setActivePillar(pillar);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (pillar === "tech") {
+        url.searchParams.delete("pillar");
+      } else {
+        url.searchParams.set("pillar", pillar);
+      }
+      window.history.replaceState({}, "", url.toString());
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+  };
+
+  const world = PILLAR_WORLDS[activePillar];
+  const otherWorlds = PILLAR_ORDER.filter((id) => id !== activePillar).map(
+    (id) => PILLAR_WORLDS[id]
+  );
 
   const handleLineClick = (e: React.MouseEvent) => {
-    const msg =
-      "สวัสดีครับครูอ้น สนใจสอบถามข้อมูลสินค้า/บริการจากเว็บไซต์ www.aiaon.tech ครับ 🙏";
     if (!isMobileDevice()) {
       e.preventDefault();
       openLineModal({
-        title: "ติดต่อปรึกษาและสั่งซื้อกับครูอ้น (AiAon Tech)",
-        message: msg,
+        title: world.finalCta.lineModalTitle,
+        message: world.finalCta.lineMessage,
       });
     }
   };
 
   return (
-    <div className="w-full bg-[#F8FAFC] text-[#1E293B] font-prompt overflow-x-hidden">
+    <div
+      className={`w-full ${world.pageBg} text-[#1E293B] font-prompt overflow-x-hidden transition-colors duration-500`}
+    >
       {/* Top Scroll Progress Line */}
       <ScrollProgressBar />
 
       {/* =================================================================
-          BLOCK 1: 4-SUB-BRAND CINEMA HERO SLIDER (OFFICIAL BRAND KIT V2.0)
+          BLOCK 1: 4-SUB-BRAND CINEMA HERO SLIDER (CONTROLS ENTIRE PAGE WORLD)
       ================================================================= */}
-      <HomeBrandHeroSlider />
+      <HomeBrandHeroSlider
+        activePillar={activePillar}
+        onSelectPillar={(p) => handleSelectPillar(p, false)}
+      />
 
       {/* =================================================================
-          NEW BLOCK 1.5: INFINITE 15-BOOK LIVE SHOWCASE MARQUEE
+          BLOCK 1.5: INFINITE FLAGSHIP SHOWCASE (ALWAYS SHOWS ALL 4 PILLARS)
       ================================================================= */}
       <LiveShowcaseMarquee />
 
       {/* =================================================================
-          NEW BLOCK 1.6: SMART CONCIERGE BAR ("คุณคือใคร?")
+          DYNAMIC PILLAR WORLD CONTENT (100% TAILORED TO SELECTED PILLAR)
       ================================================================= */}
-      <GuidedConciergeBar />
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activePillar}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.28, ease: "easeOut" }}
+        >
+          {/* =============================================================
+              BLOCK 2: PILLAR-EXCLUSIVE FLAGSHIPS (3 ตัวท็อปเฉพาะหมวดนี้)
+          ============================================================= */}
+          <section className="py-14 sm:py-20 bg-white border-b border-[#E2E8F0]">
+            <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <img
+                      src={world.logo}
+                      alt={world.logoAlt}
+                      className="h-7 w-auto object-contain"
+                    />
+                    <span
+                      className={`text-xs font-mono font-bold tracking-wider uppercase ${world.kickerColor}`}
+                    >
+                      {world.kickerLabel}
+                    </span>
+                  </div>
+                  <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+                    {world.flagshipTitle}
+                  </h2>
+                  <p className="text-sm sm:text-base text-[#475569]">
+                    {world.flagshipSubtitle}
+                  </p>
+                </div>
+
+                <Link
+                  href={world.exploreAllHref}
+                  className={`inline-flex items-center gap-1.5 text-sm font-bold ${world.kickerColor} hover:underline shrink-0`}
+                >
+                  <span>{world.exploreAllLabel}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+
+              {/* Quick Sub-Links Bar for Current Pillar */}
+              <div className="flex flex-wrap gap-2">
+                {world.quickLinks.map((ql) => (
+                  <Link
+                    key={ql.href + ql.label}
+                    href={ql.href}
+                    className="min-h-[38px] inline-flex items-center text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] text-[#0F172A] transition-colors"
+                  >
+                    {ql.label}
+                  </Link>
+                ))}
+              </div>
+
+              {/* 3 Pillar-Specific Product Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {world.products.map((item) => (
+                  <article
+                    key={item.title}
+                    className={`group rounded-3xl bg-white border-2 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all overflow-hidden flex flex-col ${item.cardAccent}`}
+                  >
+                    <Link
+                      href={item.href}
+                      className={`relative aspect-[16/10] ${item.imageBg || "bg-[#F8FAFC]"} overflow-hidden border-b border-[#E2E8F0] block`}
+                    >
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        className={`${
+                          item.imageFit === "contain"
+                            ? "object-contain p-4"
+                            : "object-cover"
+                        } group-hover:scale-[1.04] transition-transform duration-500`}
+                        sizes="(max-width: 768px) 100vw, 400px"
+                      />
+                    </Link>
+                    <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                      <div className="space-y-2.5">
+                        <span
+                          className={`inline-block text-xs font-extrabold px-2.5 py-1 rounded-full ${item.tagColor}`}
+                        >
+                          {item.tag}
+                        </span>
+                        <h3 className="text-lg font-extrabold text-[#0F172A] leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                          {item.subtitle}
+                        </p>
+                      </div>
+
+                      <div className="pt-4 border-t border-[#E2E8F0] space-y-3">
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-2xl font-black text-[#0F172A]">
+                            {item.price}
+                          </span>
+                          {item.oldPrice && (
+                            <span className="text-sm text-[#64748B] line-through">
+                              {item.oldPrice}
+                            </span>
+                          )}
+                        </div>
+                        <Link
+                          href={item.href}
+                          className={`w-full min-h-[44px] py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-2xs ${item.ctaAccent}`}
+                        >
+                          <span>{item.cta}</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* =============================================================
+              BLOCK 3: PILLAR-SPECIFIC BEFORE / AFTER SLIDER
+          ============================================================= */}
+          <BeforeAfterComparisonSlider activePillar={activePillar} />
+
+          {/* =============================================================
+              BLOCK 4: PILLAR-SPECIFIC INTERACTIVE PLAYGROUND
+          ============================================================= */}
+          <LiveTryItPlayground activePillar={activePillar} />
+
+          {/* =============================================================
+              BLOCK 5: PILLAR-SPECIFIC 0-BAHT FREEBIE / STARTER MAGNET
+          ============================================================= */}
+          <section className="py-14 sm:py-18">
+            <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+              <div
+                className={`rounded-3xl border p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-2xs ${world.freebie.boxStyle}`}
+              >
+                <div className="space-y-3 max-w-2xl">
+                  <div
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold ${world.freebie.badgeStyle}`}
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>{world.freebie.badgeText}</span>
+                  </div>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+                    {world.freebie.title}
+                  </h2>
+                  <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+                    {world.freebie.desc}
+                  </p>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
+                  <Link
+                    href={world.freebie.primaryCta.href}
+                    className={`min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl font-bold text-sm shadow-sm transition-all ${world.freebie.primaryCta.style}`}
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>{world.freebie.primaryCta.label}</span>
+                  </Link>
+                  <Link
+                    href={world.freebie.secondaryCta.href}
+                    className={`min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-sm transition-all ${world.freebie.secondaryCta.style}`}
+                  >
+                    <span>{world.freebie.secondaryCta.label}</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        </motion.div>
+      </AnimatePresence>
 
       {/* =================================================================
-          NEW BLOCK 1.7: BEFORE / AFTER INTERACTIVE COMPARISON SLIDER
+          BLOCK 6: COMPACT "EXPLORE OTHER 3 WORLDS" ECOSYSTEM SWITCHER
       ================================================================= */}
-      <BeforeAfterComparisonSlider />
-
-      {/* =================================================================
-          NEW BLOCK 1.8: LIVE "TRY-IT-NOW" 3-IN-1 INTERACTIVE PLAYGROUND
-      ================================================================= */}
-      <LiveTryItPlayground />
-
-      {/* =================================================================
-          BLOCK 2: 4-PILLAR GRAND GATEWAYS (3D TILT + CURSOR SPOTLIGHT)
-      ================================================================= */}
-      <section id="pillars" className="py-16 sm:py-24 scroll-mt-20">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <span className="text-xs font-mono font-bold tracking-widest uppercase text-[#2563EB]">
-                4-PILLAR ECOSYSTEM
+      <section className="pb-14 sm:pb-20">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div className="space-y-1">
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest text-[#475569]">
+                <Layers className="w-3.5 h-3.5" />
+                <span>ONE UNIVERSE, DIFFERENT WORLDS</span>
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-                เลือกโลกที่คุณกำลังมองหา
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                สลับไปสำรวจอีก 3 โลกในจักรวาล AiAon
               </h2>
-              <p className="text-sm sm:text-base text-[#475569]">
-                ทุกผลงานจัดหมวดหมู่ชัดเจนใน 4 เสาหลัก เพื่อให้คุณเข้าถึงโซลูชันที่ตรงจุดที่สุดในคลิกเดียว
-              </p>
             </div>
             <Link
               href="/about"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F172A] hover:text-[#2563EB] transition-colors shrink-0"
+              className="text-xs sm:text-sm font-bold text-[#2563EB] hover:underline inline-flex items-center gap-1"
             >
-              <span>ดูภาพรวมจักรวาล AiAon ทั้งหมด</span>
+              <span>ดูภาพรวมจักรวาลทั้งหมด</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {PILLARS.map((p, idx) => (
-              <motion.div
-                key={p.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {otherWorlds.map((ow) => (
+              <div
+                key={ow.id}
+                className={`rounded-2xl bg-white border border-[#E2E8F0] ${ow.switcherCard.borderHover} p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between gap-4`}
               >
-                <SpotlightTiltCard glowColor={p.glowColor} className="h-full">
-                  <article
-                    className={`h-full group rounded-3xl bg-white border border-[#E2E8F0] ${p.accentBorder} shadow-2xs hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col`}
-                  >
-                    {/* Top Visual Preview */}
-                    <Link
-                      href={p.href}
-                      className="relative aspect-[16/9] w-full bg-[#F8FAFC] overflow-hidden border-b border-[#E2E8F0] block"
-                    >
-                      <Image
-                        src={p.image}
-                        alt={p.title}
-                        fill
-                        className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                        sizes="(max-width: 768px) 100vw, 600px"
-                      />
-                      <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-[#E2E8F0] text-xs font-mono font-bold text-[#0F172A] shadow-2xs">
-                        {p.number}
-                      </span>
-                    </Link>
-
-                    {/* Card Body */}
-                    <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5 relative z-20">
-                      <div className="space-y-3.5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <img
-                            src={p.logo}
-                            alt={p.logoAlt}
-                            className="h-8 sm:h-9 w-auto"
-                          />
-                          <span
-                            className={`text-[11px] font-bold px-2.5 py-1 rounded-full border ${p.pillBg}`}
-                          >
-                            {p.audience}
-                          </span>
-                        </div>
-
-                        <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-snug">
-                          {p.title}
-                        </h3>
-
-                        <p className="text-sm text-[#475569] leading-relaxed">
-                          {p.desc}
-                        </p>
-
-                        {/* Quick Sub-Links */}
-                        <div className="flex flex-wrap gap-2 pt-1">
-                          {p.quickLinks.map((ql) => (
-                            <Link
-                              key={ql.href}
-                              href={ql.href}
-                              className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] text-[#1E293B] transition-colors"
-                            >
-                              {ql.label}
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-
-                      <Link
-                        href={p.href}
-                        className={`w-full py-3.5 px-5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${p.ctaBg}`}
-                      >
-                        <span>{p.ctaText}</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </Link>
-                    </div>
-                  </article>
-                </SpotlightTiltCard>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =================================================================
-          BLOCK 3: FEATURED FLAGSHIPS (3 ตัวท็อปขายดี)
-      ================================================================= */}
-      <section className="py-16 sm:py-20 bg-[#FFFFFF] border-y border-[#E2E8F0]">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-10">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-mono font-bold tracking-widest uppercase text-[#92400E]">
-              FEATURED FLAGSHIPS
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">
-              3 ผลงานยอดนิยมที่คนเลือกใช้มากที่สุด
-            </h2>
-            <p className="text-sm sm:text-base text-[#475569]">
-              คัดเฉพาะตัวท็อปที่แก้ปัญหาได้ทันที จ่ายครั้งเดียว ไม่มีค่ารายเดือน
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {FEATURED_FLAGSHIPS.map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className={`group rounded-3xl bg-white border-2 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all overflow-hidden flex flex-col ${item.cardAccent}`}
-              >
-                <Link
-                  href={item.href}
-                  className="relative aspect-[16/10] bg-[#F8FAFC] overflow-hidden border-b border-[#E2E8F0] block"
-                >
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="object-cover group-hover:scale-[1.04] transition-transform duration-500"
-                    sizes="(max-width: 768px) 100vw, 400px"
-                  />
-                </Link>
-                <div className="p-6 flex-1 flex flex-col justify-between gap-4">
-                  <div className="space-y-2.5">
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <img
+                      src={ow.logo}
+                      alt={ow.logoAlt}
+                      className="h-6 w-auto object-contain"
+                    />
                     <span
-                      className={`inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-full ${item.tagColor}`}
+                      className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${ow.switcherCard.pillBg}`}
                     >
-                      {item.tag}
+                      {ow.number}
                     </span>
-                    <h3 className="text-lg font-extrabold text-[#0F172A] leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                      {item.subtitle}
-                    </p>
                   </div>
-
-                  <div className="pt-4 border-t border-[#E2E8F0] space-y-3">
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-2xl font-black text-[#0F172A]">
-                        {item.price}
-                      </span>
-                      {item.oldPrice && (
-                        <span className="text-sm text-[#64748B] line-through">
-                          {item.oldPrice}
-                        </span>
-                      )}
-                    </div>
-                    <Link
-                      href={item.href}
-                      className={`w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-2xs ${item.ctaAccent}`}
-                    >
-                      <span>{item.cta}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
+                  <div className="text-xs font-bold text-[#475569]">
+                    {ow.switcherCard.audience}
                   </div>
+                  <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                    {ow.shortDesc}
+                  </p>
                 </div>
-              </motion.div>
+
+                <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                  <button
+                    type="button"
+                    onClick={() => handleSelectPillar(ow.id, true)}
+                    className="flex-1 min-h-[40px] rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold px-3 py-2 cursor-pointer transition-colors"
+                  >
+                    สลับดูโลก {ow.name}
+                  </button>
+                  <Link
+                    href={ow.exploreAllHref}
+                    className="min-h-[40px] inline-flex items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-slate-100 text-[#0F172A] text-xs font-bold px-3 py-2 transition-colors"
+                  >
+                    เข้าหน้าร้าน →
+                  </Link>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* =================================================================
-          BLOCK 4: 0-BAHT FREEBIES MAGNET STRIP
-      ================================================================= */}
-      <section className="py-16 sm:py-20">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="rounded-3xl bg-[#FEF9EF] border border-amber-200 p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-2xs">
-            <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">
-                <Sparkles className="w-3.5 h-3.5 text-amber-700" />
-                <span>TRY BEFORE YOU BUY • 0 BAHT</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
-                ยังไม่แน่ใจ? ลองโหลดของจริงไปใช้ฟรีก่อนได้เลย 0 ฿
-              </h2>
-              <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-                ครูอ้นเตรียมชุดทดลองใช้งานจริงให้ฟรีไม่มีเงื่อนไข ทั้ง{" "}
-                <strong className="text-[#0F172A]">สื่อเด็กเล็ก &amp; นิทานฟรี 75 หน้า (ครบ 15 เล่ม)</strong>,{" "}
-                <strong className="text-[#0F172A]">ระบบครู Google Apps Script แจกฟรี</strong> และ{" "}
-                <strong className="text-[#0F172A]">แทร็กเพลง BGM ปลอดลิขสิทธิ์</strong>
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
-              <Link
-                href="/freebies"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition-all"
-              >
-                <Download className="w-4 h-4" />
-                <span>เปิดคลังของแจกฟรี</span>
-              </Link>
-              <Link
-                href="/edu"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white hover:bg-amber-50 text-[#0F172A] border border-amber-300 font-bold text-sm transition-all"
-              >
-                <span>โหลดสื่อเด็กฟรี 75 หน้า</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =================================================================
-          BLOCK 5: FOUNDER EDITORIAL STORY (KINFOLK / MAGAZINE GRADE)
+          BLOCK 7: FOUNDER EDITORIAL STORY (KINFOLK / MAGAZINE GRADE)
       ================================================================= */}
       <section className="pb-16 sm:pb-24">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5 }}
-            className="relative rounded-3xl border-2 border-amber-200/80 bg-linear-to-br from-[#FFFDF9] via-white to-[#EFF6FF]/75 shadow-lg shadow-slate-900/5 overflow-hidden"
-          >
+          <div className="relative rounded-3xl border-2 border-amber-200/80 bg-linear-to-br from-[#FFFDF9] via-white to-[#EFF6FF]/75 shadow-lg shadow-slate-900/5 overflow-hidden">
             {/* Top Editorial Accent Ribbon */}
             <div className="h-1.5 w-full bg-linear-to-r from-[#2563EB] via-[#F59E0B] to-[#0D9488]" />
 
@@ -453,7 +816,6 @@ export function HomeView() {
               {/* Left: Warm Studio Founder Portrait + Badges */}
               <div className="lg:col-span-4 flex flex-col items-center">
                 <div className="relative">
-                  {/* Soft ambient glow behind portrait */}
                   <div className="absolute -inset-3 rounded-[2rem] bg-linear-to-tr from-blue-200/40 via-amber-200/40 to-teal-200/40 blur-xl pointer-events-none" />
                   <div className="relative w-60 h-60 sm:w-72 sm:h-72 rounded-[2rem] overflow-hidden border-4 border-white shadow-xl bg-[#F0ECE4] ring-1 ring-amber-200/80">
                     <Image
@@ -464,22 +826,20 @@ export function HomeView() {
                       sizes="288px"
                     />
                   </div>
-                  {/* Floating Verified Educator Pill */}
                   <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-[#0F172A] text-white px-4 py-1.5 text-xs font-extrabold shadow-lg border-2 border-white">
                     <span className="w-2 h-2 rounded-full bg-[#06C755]" />
                     <span>{t("ครู ค.ศ.2 • รร.หาดใหญ่วิทยาลัย", "Music Educator • Thailand")}</span>
                   </div>
                 </div>
 
-                {/* 3 Colorful Role Pills */}
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-2">
-                  <span className="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-[11px] font-extrabold text-blue-800">
+                  <span className="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-extrabold text-blue-800">
                     🎓 Teacher
                   </span>
-                  <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-extrabold text-orange-800">
+                  <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-extrabold text-orange-800">
                     🎸 Musician
                   </span>
-                  <span className="rounded-full bg-amber-50 border border-amber-300 px-3 py-1 text-[11px] font-extrabold text-amber-900">
+                  <span className="rounded-full bg-amber-50 border border-amber-300 px-3 py-1 text-xs font-extrabold text-amber-900">
                     ⚡ Maker
                   </span>
                 </div>
@@ -515,16 +875,15 @@ export function HomeView() {
                   )}
                 </p>
 
-                {/* Mini Proof Chips */}
                 <div className="grid grid-cols-3 gap-2.5 pt-1">
                   {[
                     { num: "4,000+", lbl: t("นักเรียนใช้งานจริง", "Real Students"), bg: "bg-blue-50/70 border-blue-200/80 text-blue-900" },
-                    { num: "15 เล่ม", lbl: t("สื่อ Edu-Verse Live", "Edu-Verse Live"), bg: "bg-amber-50/80 border-amber-200/80 text-amber-950" },
+                    { num: "16 เล่ม", lbl: t("สื่อ Edu-Verse Live", "Edu-Verse Live"), bg: "bg-amber-50/80 border-amber-200/80 text-amber-950" },
                     { num: "100%", lbl: t("ตอบแชตดูแลเองทุกเคส", "Direct Support"), bg: "bg-emerald-50/80 border-emerald-200/80 text-emerald-900" },
                   ].map((chip) => (
                     <div key={chip.lbl} className={`rounded-2xl border p-3 text-center ${chip.bg}`}>
                       <div className="text-base sm:text-lg font-black">{chip.num}</div>
-                      <div className="text-[11px] font-bold opacity-85">{chip.lbl}</div>
+                      <div className="text-xs font-bold opacity-85">{chip.lbl}</div>
                     </div>
                   ))}
                 </div>
@@ -543,7 +902,7 @@ export function HomeView() {
 
                   <Link
                     href="/about"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs transition-colors"
+                    className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs transition-colors"
                   >
                     <span>{t("อ่านเรื่องราวครูอ้นเพิ่มเติม", "Read Full Story")}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -551,52 +910,50 @@ export function HomeView() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* =================================================================
-          BLOCK 6: CLEAN FINAL CTA (LINE OA & CUSTOM SERVICES)
+          BLOCK 8: CONTEXT-AWARE FINAL CTA (LINE OA MATCHING ACTIVE PILLAR)
       ================================================================= */}
       <section className="pb-12 sm:pb-16">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="rounded-3xl bg-white border border-[#E2E8F0] p-8 sm:p-14 text-center space-y-6 shadow-sm">
+          <div className={`rounded-3xl bg-white border-2 ${world.sectionBorder} p-8 sm:p-14 text-center space-y-6 shadow-sm`}>
             <div className="flex justify-center">
               <img
-                src="/brand/svg/aiaon-tech_lockup_tagline_fullcolor-on-light.svg"
-                alt="AiAon Tech — Intelligent Technology. More Human Life."
-                className="h-12 sm:h-14 w-auto"
+                src={world.logo}
+                alt={world.logoAlt}
+                className="h-10 sm:h-12 w-auto object-contain"
               />
             </div>
 
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] max-w-2xl mx-auto leading-tight">
-              พร้อมลดภาระงานและเริ่มใช้งานระบบจริงวันนี้แล้วหรือยัง?
+              {world.finalCta.title}
             </h2>
 
             <p className="text-sm sm:text-base text-[#475569] max-w-xl mx-auto">
-              ทักคุยปรึกษา สั่งซื้อสินค้า หรือสอบถามงานพัฒนาเว็บแอปเฉพาะองค์กรได้โดยตรงทาง LINE Official Account{" "}
+              {world.finalCta.desc}{" "}
               <span className="font-mono font-bold text-[#0F172A]">@deu6776s</span>
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <a
-                href={getLineOrderUrl(
-                  "สวัสดีครับครูอ้น สนใจสอบถามข้อมูลสินค้า/บริการจากเว็บไซต์ www.aiaon.tech ครับ 🙏"
-                )}
+                href={getLineOrderUrl(world.finalCta.lineMessage)}
                 onClick={handleLineClick}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold text-sm sm:text-base shadow-sm transition-all hover:scale-[1.01]"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold text-sm sm:text-base shadow-sm transition-all hover:scale-[1.01]"
               >
                 <MessageSquare className="w-5 h-5" />
-                <span>ทักแชต LINE OA ครูอ้น (@deu6776s)</span>
+                <span>{world.finalCta.lineButtonLabel}</span>
               </a>
 
               <Link
-                href="/services"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-[#F8FAFC] hover:bg-slate-100 text-[#0F172A] border border-[#E2E8F0] font-bold text-sm sm:text-base transition-all"
+                href={world.finalCta.secondaryCta.href}
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-[#F8FAFC] hover:bg-slate-100 text-[#0F172A] border border-[#E2E8F0] font-bold text-sm sm:text-base transition-all"
               >
-                <span>ประเมินราคาสั่งทำระบบเฉพาะทาง</span>
+                <span>{world.finalCta.secondaryCta.label}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -604,7 +961,7 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* Floating Glassmorphism Ambient Focus Lo-Fi Player (Off by default) */}
+      {/* Ambient Lo-Fi Focus Player (Off by default, optional studio audio) */}
       <FloatingAmbientPlayer />
     </div>
   );

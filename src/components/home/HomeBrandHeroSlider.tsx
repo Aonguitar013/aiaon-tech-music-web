@@ -24,8 +24,10 @@ import {
 import { useSiteLang } from "@/components/providers/LanguageProvider";
 import { CountUpMetric } from "@/components/home/HomeInteractiveWidgets";
 
+export type HomePillarId = "tech" | "edu" | "audio" | "studio";
+
 interface BrandSlideMeta {
-  id: "tech" | "edu" | "audio" | "studio";
+  id: HomePillarId;
   logo: string;
   logoAlt: string;
   shortName: string;
@@ -78,16 +80,35 @@ const SLIDES: BrandSlideMeta[] = [
   },
 ];
 
-const SLIDE_DURATION_MS = 6500;
+interface HomeBrandHeroSliderProps {
+  activePillar?: HomePillarId;
+  onSelectPillar?: (pillar: HomePillarId) => void;
+}
 
-export function HomeBrandHeroSlider() {
+export function HomeBrandHeroSlider({
+  activePillar,
+  onSelectPillar,
+}: HomeBrandHeroSliderProps = {}) {
   const { t } = useSiteLang();
-  const [activeIdx, setActiveIdx] = useState(0);
+  const [internalIdx, setInternalIdx] = useState(0);
+
+  const controlledIdx = activePillar
+    ? SLIDES.findIndex((s) => s.id === activePillar)
+    : -1;
+  const activeIdx = controlledIdx >= 0 ? controlledIdx : internalIdx;
+
+  const setActiveIdx = (nextIdx: number) => {
+    const safeIdx = ((nextIdx % SLIDES.length) + SLIDES.length) % SLIDES.length;
+    setInternalIdx(safeIdx);
+    if (onSelectPillar) {
+      onSelectPillar(SLIDES[safeIdx].id);
+    }
+  };
 
   const current = SLIDES[activeIdx];
 
-  const goPrev = () => setActiveIdx((i) => (i - 1 + SLIDES.length) % SLIDES.length);
-  const goNext = () => setActiveIdx((i) => (i + 1) % SLIDES.length);
+  const goPrev = () => setActiveIdx(activeIdx - 1);
+  const goNext = () => setActiveIdx(activeIdx + 1);
 
   return (
     <section

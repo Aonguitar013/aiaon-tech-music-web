@@ -24,6 +24,7 @@ import {
   Briefcase,
 } from "lucide-react";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
+import type { HomePillarId } from "@/components/home/HomeBrandHeroSlider";
 
 // =========================================================================
 // 1. GUIDED CONCIERGE BAR ("คุณคือใคร?" — Apple Store Guided Style + Editorial Color)
@@ -366,44 +367,74 @@ export function GuidedConciergeBar() {
 }
 
 // =========================================================================
-// 2. BEFORE / AFTER INTERACTIVE COMPARISON SLIDER (Bilingual TH/EN)
+// 2. BEFORE / AFTER INTERACTIVE COMPARISON SLIDER (4-PILLAR CONTEXT AWARE)
 // =========================================================================
-const SCENARIOS = [
+interface BeforeAfterScenario {
+  id: HomePillarId;
+  tabTh: string;
+  tabEn: string;
+  sectionBg: string;
+  kickerColor: string;
+  borderAccent: string;
+  activeBg: string;
+  headingTh: string;
+  headingEn: string;
+  beforeTitleTh: string;
+  beforeTitleEn: string;
+  beforePointsTh: string[];
+  beforePointsEn: string[];
+  afterTitleTh: string;
+  afterTitleEn: string;
+  afterPointsTh: string[];
+  afterPointsEn: string[];
+}
+
+const SCENARIOS: BeforeAfterScenario[] = [
   {
-    id: "school",
-    tabTh: "🏫 งานครู & โรงเรียน",
-    tabEn: "🏫 Schools & Teachers",
+    id: "tech",
+    tabTh: "⚡ งานครู & โรงเรียน",
+    tabEn: "⚡ Schools & Teachers",
+    sectionBg: "bg-[#F8FAFF]",
+    kickerColor: "text-[#2563EB]",
+    borderAccent: "border-blue-200/90",
     activeBg: "bg-linear-to-r from-[#1D4ED8] to-[#0EA5E9] text-white",
+    headingTh: "เห็นความต่างของ “Creative Laziness” ในงานโรงเรียน",
+    headingEn: "See the “Creative Laziness” Difference in Schools",
     beforeTitleTh: "ก่อนใช้ระบบ AiAon Tech",
     beforeTitleEn: "Before AiAon Automation",
     beforePointsTh: [
       "จดแจ้งซ่อมในแชตไลน์ หล่นหาย ตามงานไม่เจอ",
       "นั่งรวมคะแนน/เช็กชื่อทีละชีต เสียเวลา 6–10 ชม./สัปดาห์",
-      "ทำรายงานสรุปผู้บริหารด้วยมือทุกสิ้นเดือน",
+      "ทำรายงานสรุปผู้บริหารและเขียนแผน ว.PA ด้วยมือทุกสิ้นเดือน",
     ],
     beforePointsEn: [
       "Maintenance requests buried in endless group chats",
       "Manual spreadsheets eating 6–10 hours every single week",
       "Formatting monthly executive reports by hand",
     ],
-    afterTitleTh: "หลังใช้ระบบอัตโนมัติ AiAon",
+    afterTitleTh: "หลังใช้ระบบอัตโนมัติ AiAon Tech",
     afterTitleEn: "After AiAon Automation",
     afterPointsTh: [
       "สแกน QR แจ้งซ่อม เด้งเข้า Telegram พร้อมปุ่มกดปิดงานทันที",
-      "แดชบอร์ดสรุปสถานะเรียลไทม์ + คลัง 20+ ระบบพร้อมใช้",
+      "แดชบอร์ดสรุปสถานะเรียลไทม์ + คลัง 20+ ระบบ GAS ไม่มีรายเดือน",
       "กดปุ่มเดียวออกรายงาน PDF ระดับผู้บริหาร คืนเวลา +180 ชม./ปี",
     ],
     afterPointsEn: [
       "QR ticket scan alerts Telegram with 1-tap completion",
-      "Real-time visual dashboard + 20+ ready-to-deploy school apps",
+      "Real-time visual dashboard + 20+ zero-subscription school apps",
       "1-Click executive PDF reports reclaiming +180 hours/year",
     ],
   },
   {
-    id: "family",
-    tabTh: "🐾 พ่อแม่ & ลูกวัย 3–6 ปี",
-    tabEn: "🐾 Parents & Kids (Ages 3–6)",
+    id: "edu",
+    tabTh: "🐾 พ่อแม่ & ลูกวัย 3–7 ปี",
+    tabEn: "🐾 Parents & Kids (Ages 3–7)",
+    sectionBg: "bg-[#FFFDF7]",
+    kickerColor: "text-[#92400E]",
+    borderAccent: "border-amber-200/90",
     activeBg: "bg-linear-to-r from-[#E11D48] to-[#F59E0B] text-white",
+    headingTh: "เปลี่ยนเวลาหน้าจอ เป็นความสุขไร้จอที่ลูกหยิบเล่นเอง",
+    headingEn: "Turn Screen-Time Battles Into Joyful Screen-Free Play",
     beforeTitleTh: "ก่อนใช้สื่อ AiAon Edu-Verse",
     beforeTitleEn: "Before AiAon Edu-Verse",
     beforePointsTh: [
@@ -420,59 +451,138 @@ const SCENARIOS = [
     afterTitleEn: "After AiAon Hybrid QR Kits",
     afterPointsTh: [
       "ลูกหยิบตารางดาว & นาฬิกา QR จับเวลาแปรงฟันเล่นเองอย่างสนุก",
-      "15 เล่มมาตรฐานครูตัวจริง (ใบงาน + นิทาน 6 เล่ม + ระบายสี + การ์ดเสียง)",
-      "มีเว็บแอปไร้โฆษณาคู่กระดาษ + แจกฟรี 75 หน้าให้ลองก่อนซื้อ!",
+      "16 เล่มตรวจโดยครูจริง (ใบงาน + นิทาน 6 เล่ม + คัดลายมือ + ระบายสี + การ์ดเสียง)",
+      "มีเว็บแอปไร้โฆษณาคู่กระดาษ + แจกฟรี 80 หน้าให้ลองก่อนซื้อ!",
     ],
     afterPointsEn: [
       "Kids love checking off star jars & racing the 2-min QR brush timer",
-      "15 teacher-crafted kits (Workbooks, 6 Storybooks, Coloring & Flashcards)",
-      "Ad-free companion web apps + 75 free sample pages to try first!",
+      "16 teacher-crafted kits (Workbooks, Storybooks, Tracing, Coloring & Flashcards)",
+      "Ad-free companion web apps + 80 free sample pages to try first!",
+    ],
+  },
+  {
+    id: "audio",
+    tabTh: "🎵 คลิป ว.PA & เพลงช่วยจำ",
+    tabEn: "🎵 Classroom BGM & Study Songs",
+    sectionBg: "bg-[#FFFBF5]",
+    kickerColor: "text-[#C2410C]",
+    borderAccent: "border-orange-200/90",
+    activeBg: "bg-linear-to-r from-[#EA580C] to-[#0D9488] text-white",
+    headingTh: "จบปัญหาคลิปเงียบ โดนเคลมลิขสิทธิ์ และอ่านสอบไม่จำ",
+    headingEn: "No More Copyright Strikes or Boring Study Sessions",
+    beforeTitleTh: "ก่อนใช้คลังเสียง AiAon Audio",
+    beforeTitleEn: "Before AiAon Audio",
+    beforePointsTh: [
+      "ใส่เพลงทั่วไปในคลิปการสอน ว.PA / YouTube แล้วโดนเคลมลิขสิทธิ์",
+      "ท่องกฎหมายการศึกษาหรือ พ.ร.บ. ซ้ำๆ อ่านกี่รอบก็ง่วงและลืม",
+      "หาวงดนตรีหรือ Backing Track ซ้อมสอนนักเรียนเสียงไม่ชัด ไม่ตรงคีย์",
+    ],
+    beforePointsEn: [
+      "Copyright strikes muting your teaching videos on YouTube & TikTok",
+      "Dry text-only memorization that fades before exam day",
+      "Low-quality backing tracks that don't fit school performances",
+    ],
+    afterTitleTh: "หลังใช้เพลง & BGM จาก AiAon Audio",
+    afterTitleEn: "After AiAon Audio",
+    afterPointsTh: [
+      "ดนตรี BGM ปลอดลิขสิทธิ์ 100% ใส่คลิป ว.PA / YouTube / TikTok ได้ตลอดชีพ",
+      "เพลงช่วยจำสอบครูผู้ช่วย & เพลงเด็กท่าทาง ฮัมตามได้ จำแม่นไม่เครียด",
+      "มาสเตอร์คมชัด -14 LUFS พร้อม Backing Track & เทมเพลต Cubase มืออาชีพ",
+    ],
+    afterPointsEn: [
+      "100% copyright-safe BGM licensed for educational & creator videos",
+      "Catchy exam-prep songs & kids action tracks engineered for recall",
+      "Broadcast-ready -14 LUFS masters, backing tracks & Cubase templates",
+    ],
+  },
+  {
+    id: "studio",
+    tabTh: "🎨 สติกเกอร์ 3D & แบรนด์",
+    tabEn: "🎨 3D Stickers & Personal Brand",
+    sectionBg: "bg-[#FCFAFF]",
+    kickerColor: "text-[#6D28D9]",
+    borderAccent: "border-purple-200/90",
+    activeBg: "bg-linear-to-r from-[#7C3AED] to-[#EC4899] text-white",
+    headingTh: "เปลี่ยนรูปถ่ายธรรมดา เป็นคาแรกเตอร์ 3D ที่ลูกค้าจำแม่น",
+    headingEn: "Turn One Everyday Photo Into a Memorable 3D Brand Mascot",
+    beforeTitleTh: "ก่อนใช้บริการ AiAon Studio",
+    beforeTitleEn: "Before AiAon Studio",
+    beforePointsTh: [
+      "อยากมีสติกเกอร์ LINE หน้าตัวเอง/ร้านค้า แต่ทำเองแล้วหน้าเพี้ยนไม่เหมือน",
+      "ส่งขึ้น LINE Creators Market ไม่ผ่าน โดนตีกลับเรื่องขนาด ขอบขาว หรือคำ",
+      "แชตตอบลูกค้าหรือทำปกโพสต์ดูจืด ไม่มีเอกลักษณ์ให้คนจดจำ",
+    ],
+    beforePointsEn: [
+      "DIY AI stickers end up with inconsistent faces across poses",
+      "Frustrating LINE Creators Market rejections over sizing & guidelines",
+      "Generic chat replies and store banners that blend into the crowd",
+    ],
+    afterTitleTh: "หลังสั่งปั้นกับ AiAon Studio",
+    afterTitleEn: "After AiAon Studio",
+    afterPointsTh: [
+      "ส่งรูปถ่ายจริงแค่ 1 รูป ได้คาแรกเตอร์ 3D หน้าเป๊ะทุกท่า (8 / 16 / 24 รูป)",
+      "เลือกโพยคำฮิตบนเว็บได้ทันที พร้อมบริการดูแลส่งตรวจจนอนุมัติขายจริง",
+      "ต่อยอดทำ LINE Emoji + ไฟล์ PNG พื้นใสไปแต่งปกร้านและคลิปได้ครบ!",
+    ],
+    afterPointsEn: [
+      "Send just 1 photo for a consistent 3D character across 8 / 16 / 24 poses",
+      "Pick viral Thai/EN phrases online with end-to-end LINE Store submission",
+      "Bonus transparent PNGs & optional LINE Emoji pack for your brand!",
     ],
   },
 ];
 
-export function BeforeAfterComparisonSlider() {
+export function BeforeAfterComparisonSlider({
+  activePillar,
+}: {
+  activePillar?: HomePillarId;
+} = {}) {
   const { lang, t } = useSiteLang();
   const [scenarioIdx, setScenarioIdx] = useState(0);
   const [sliderPos, setSliderPos] = useState(52);
-  const active = SCENARIOS[scenarioIdx];
+
+  const active = activePillar
+    ? SCENARIOS.find((s) => s.id === activePillar) ?? SCENARIOS[0]
+    : SCENARIOS[scenarioIdx];
   const beforePoints = lang === "en" ? active.beforePointsEn : active.beforePointsTh;
   const afterPoints = lang === "en" ? active.afterPointsEn : active.afterPointsTh;
 
   return (
-    <section className="py-14 sm:py-18 bg-[#FAF8F5] border-b border-[#E2E8F0]">
+    <section className={`py-14 sm:py-18 ${active.sectionBg} border-b border-[#E2E8F0] transition-colors duration-500`}>
       <div className="max-w-[1040px] mx-auto px-4 sm:px-6 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest text-[#92400E]">
+            <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest ${active.kickerColor}`}>
               <MoveHorizontal className="w-3.5 h-3.5" />
               <span>{t("BEFORE & AFTER • ลองรูดเส้นเปรียบเทียบ", "BEFORE & AFTER • DRAG TO COMPARE")}</span>
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
-              {t("เห็นความต่างของ “Creative Laziness” ใน 2 วินาที", "See the “Creative Laziness” Difference in 2 Seconds")}
+              {lang === "en" ? active.headingEn : active.headingTh}
             </h2>
           </div>
 
-          <div className="inline-flex rounded-xl bg-white border border-[#E2E8F0] p-1 text-xs font-bold shrink-0 shadow-2xs">
-            {SCENARIOS.map((s, idx) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setScenarioIdx(idx)}
-                className={`px-3.5 py-2 rounded-lg cursor-pointer transition-all ${
-                  idx === scenarioIdx
-                    ? s.activeBg
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                {lang === "en" ? s.tabEn : s.tabTh}
-              </button>
-            ))}
-          </div>
+          {!activePillar && (
+            <div className="inline-flex flex-wrap rounded-xl bg-white border border-[#E2E8F0] p-1 text-xs font-bold shrink-0 shadow-2xs">
+              {SCENARIOS.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setScenarioIdx(idx)}
+                  className={`px-3 py-2 rounded-lg cursor-pointer transition-all ${
+                    idx === scenarioIdx
+                      ? s.activeBg
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  {lang === "en" ? s.tabEn : s.tabTh}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Interactive Split Comparison Box */}
-        <div className="relative rounded-3xl border-2 border-amber-200/80 bg-white shadow-md overflow-hidden select-none min-h-[290px] sm:min-h-[260px]">
+        <div className={`relative rounded-3xl border-2 ${active.borderAccent} bg-white shadow-md overflow-hidden select-none min-h-[290px] sm:min-h-[260px]`}>
           {/* AFTER LAYER (Full Background — Crisp Modern Emerald/Sky) */}
           <div className="p-6 sm:p-9 bg-linear-to-br from-[#ECFDF5] via-white to-[#EFF6FF] min-h-[290px] sm:min-h-[260px] flex flex-col justify-center">
             <div className="max-w-xl ml-auto space-y-3 text-right">

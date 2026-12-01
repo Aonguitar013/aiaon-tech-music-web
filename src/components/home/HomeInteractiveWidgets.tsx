@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { EDU_CATALOG } from "@/lib/eduCatalog";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
+import type { HomePillarId } from "@/components/home/HomeBrandHeroSlider";
 
 // =========================================================================
 // 1. TOP SCROLL PROGRESS BAR
@@ -433,7 +434,17 @@ const MINI_CATS = [
   { id: "md", name: "น้องดำ", emoji: "🎨", word: "Gentle • อ่อนโยน!", aff: "ความอ่อนโยนคือพลังวิเศษของหนู!", speak: "Gentle", badge: "bg-indigo-100 text-indigo-900 border-indigo-200" },
 ];
 
-export function LiveTryItPlayground() {
+const STICKER_PACK_OPTIONS = [
+  { count: 8, price: 990, labelTh: "8 รูป (เริ่มต้น)", labelEn: "8 Stickers (Starter)", days: "2–3 วัน" },
+  { count: 16, price: 1690, labelTh: "16 รูป (ยอดนิยม)", labelEn: "16 Stickers (Popular)", days: "3–4 วัน" },
+  { count: 24, price: 2290, labelTh: "24 รูป (จัดเต็ม)", labelEn: "24 Stickers (Full Set)", days: "4–5 วัน" },
+];
+
+export function LiveTryItPlayground({
+  activePillar,
+}: {
+  activePillar?: HomePillarId;
+} = {}) {
   const { t } = useSiteLang();
   // Widget A: Web Audio Live Groove Synthesizer
   const [playing, setPlaying] = useState(false);
@@ -446,6 +457,10 @@ export function LiveTryItPlayground() {
 
   // Widget C: Creative Laziness ROI Slider
   const [hoursPerWeek, setHoursPerWeek] = useState(6);
+
+  // Widget D: Studio 3D Sticker Pack Estimator
+  const [packIdx, setPackIdx] = useState(1);
+  const [includeEmoji, setIncludeEmoji] = useState(false);
 
   const stopGroove = () => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -530,6 +545,441 @@ export function LiveTryItPlayground() {
   const activeCat = MINI_CATS[catIdx];
   const savedHoursPerYear = Math.round(hoursPerWeek * 0.75 * 40);
   const savedWorkDays = Math.round(savedHoursPerYear / 8);
+  const activePack = STICKER_PACK_OPTIONS[packIdx];
+  const studioTotalPrice = activePack.price + (includeEmoji ? 590 : 0);
+
+  const playgroundMeta: Record<
+    HomePillarId,
+    {
+      sectionBg: string;
+      kickerColor: string;
+      kickerTh: string;
+      kickerEn: string;
+      titleTh: string;
+      titleEn: string;
+      descTh: string;
+      descEn: string;
+    }
+  > = {
+    tech: {
+      sectionBg: "bg-[#F8FAFF]",
+      kickerColor: "text-[#2563EB]",
+      kickerTh: "AIAON TECH • คำนวณเวลาที่คืนให้ชีวิตครู",
+      kickerEn: "AIAON TECH • LIVE TIME ROI CALCULATOR",
+      titleTh: "ลองคำนวณดูว่า ระบบอัตโนมัติคืนเวลาให้คุณกี่วันต่อปี",
+      titleEn: "Calculate How Many Work Days Automation Gives Back",
+      descTh: "เลื่อนแถบด้านล่างเพื่อดูผลลัพธ์ทันที — ทุกแพ็กเกจจ่ายครั้งเดียว ไม่มีค่ารายเดือน ข้อมูลอยู่บน Google Drive ของคุณ 100%",
+      descEn: "Drag the slider below — one-time fee, zero subscriptions, 100% hosted on your own Google Drive.",
+    },
+    edu: {
+      sectionBg: "bg-[#FFFDF7]",
+      kickerColor: "text-[#92400E]",
+      kickerTh: "AIAON EDU-VERSE • ทดลองเล่นเสียง 2 ภาษาแก๊ง 6 แมว",
+      kickerEn: "AIAON EDU-VERSE • LIVE BILINGUAL 6-CAT DEMO",
+      titleTh: "จิ้มชื่อแก๊ง 6 แมว ฟังเสียงอังกฤษ & ประโยคพลังใจสดๆ",
+      titleEn: "Tap the 6 Cats Squad for Live Bilingual Audio",
+      descTh: "ตัวอย่างเว็บแอปไร้โฆษณาที่แถมฟรีคู่กับใบงานและนิทานทุกเล่ม — ลองกดฟังเสียงหรือเข้าไปลองระบายสี/ฝึกเขียนนิ้วฟรีได้เลย!",
+      descEn: "A live taste of the ad-free companion web apps bundled with our 16 printable kits.",
+    },
+    audio: {
+      sectionBg: "bg-[#FFFBF5]",
+      kickerColor: "text-[#0D9488]",
+      kickerTh: "AIAON AUDIO • ทดลองฟังจังหวะ & คลื่นเสียงสด",
+      kickerEn: "AIAON AUDIO • LIVE WEB AUDIO GROOVE LAB",
+      titleTh: "กดเล่นจังหวะ 95 BPM สดบนเบราว์เซอร์ได้ทันที",
+      titleEn: "Play a Live 95 BPM Groove Right in Your Browser",
+      descTh: "สังเคราะห์เสียงจริงด้วย Web Audio API — สัมผัสมาตรฐานงานดนตรีของครูอ้น ทั้ง BGM ว.PA ปลอดลิขสิทธิ์และเพลงช่วยจำ",
+      descEn: "Real-time Web Audio synthesis showcasing our royalty-free BGM and educational tracks.",
+    },
+    studio: {
+      sectionBg: "bg-[#FCFAFF]",
+      kickerColor: "text-[#6D28D9]",
+      kickerTh: "AIAON STUDIO • ประเมินแพ็กเกจสติกเกอร์ 3D ทันที",
+      kickerEn: "AIAON STUDIO • LIVE 3D STICKER ESTIMATOR",
+      titleTh: "ลองเลือกจำนวนรูปสติกเกอร์ 3D + อิโมจิ ดูราคาและระยะเวลาสดๆ",
+      titleEn: "Configure Your 3D LINE Sticker & Emoji Pack",
+      descTh: "ส่งรูปถ่ายจริงแค่ 1 รูป เลือกคำพูดฮิตบนเว็บได้ทันที พร้อมบริการดูแลส่งตรวจจนอนุมัติขึ้น LINE STORE 100%",
+      descEn: "Send just 1 real photo, pick your phrases online, and we handle everything through LINE Store approval.",
+    },
+  };
+
+  if (activePillar) {
+    const meta = playgroundMeta[activePillar];
+    return (
+      <section className={`py-14 sm:py-18 ${meta.sectionBg} border-b border-[#E2E8F0] transition-colors duration-500`}>
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div className="space-y-1.5">
+              <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest ${meta.kickerColor}`}>
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{t(meta.kickerTh, meta.kickerEn)}</span>
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight">
+                {t(meta.titleTh, meta.titleEn)}
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-[#475569] max-w-md">
+              {t(meta.descTh, meta.descEn)}
+            </p>
+          </div>
+
+          {activePillar === "tech" && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-7 rounded-3xl bg-white border-2 border-blue-200 overflow-hidden shadow-sm">
+                <div className="h-1.5 w-full bg-linear-to-r from-[#2563EB] to-[#0EA5E9]" />
+                <div className="p-6 sm:p-8 space-y-6">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 border border-blue-200 px-3 py-1 text-xs font-extrabold text-blue-900">
+                      <Sliders className="w-3.5 h-3.5" />
+                      <span>AiAon Tech • Time ROI Calculator</span>
+                    </span>
+                    <Clock className="w-4 h-4 text-blue-600" />
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-sm font-bold text-slate-700">
+                      <span>{t("งานเอกสาร / เช็กชื่อ / รายงานซ้ำๆ ต่อสัปดาห์", "Repetitive school tasks / week")}</span>
+                      <span className="text-[#1D4ED8] font-mono text-base font-black">
+                        {hoursPerWeek} {t("ชม./สัปดาห์", "hrs/wk")}
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={2}
+                      max={20}
+                      step={1}
+                      value={hoursPerWeek}
+                      onChange={(e) => setHoursPerWeek(Number(e.target.value))}
+                      aria-label={t("ชั่วโมงงานเอกสารต่อสัปดาห์", "Weekly repetitive hours")}
+                      className="w-full accent-[#2563EB] cursor-pointer"
+                    />
+                    <div className="flex justify-between text-xs text-slate-400 font-mono">
+                      <span>2 ชม.</span>
+                      <span>10 ชม.</span>
+                      <span>20 ชม.</span>
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl bg-blue-50/90 border border-blue-200 p-5 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <div className="text-xs font-bold text-blue-900">
+                        {t("ระบบอัตโนมัติช่วยคืนเวลาให้ชีวิตคุณ", "Automation gives back")}
+                      </div>
+                      <div className="text-3xl sm:text-4xl font-black text-[#1D4ED8] tabular-nums">
+                        +{savedHoursPerYear} {t("ชม./ปี", "hrs/yr")}
+                      </div>
+                    </div>
+                    <div className="rounded-2xl bg-white border border-blue-200 px-4 py-2.5 text-center shadow-2xs">
+                      <div className="text-xs text-slate-500 font-semibold">{t("เทียบเท่า", "Equals")}</div>
+                      <div className="text-lg font-black text-[#0F172A]">
+                        ≈ {savedWorkDays} {t("วันทำงานเต็ม!", "work days!")}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 rounded-3xl bg-white border-2 border-slate-200 p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-sm">
+                <div className="space-y-3">
+                  <span className="inline-block rounded-full bg-slate-100 border border-slate-200 px-3 py-1 text-xs font-extrabold text-slate-800">
+                    ทางลัดเริ่มใช้งานวันนี้
+                  </span>
+                  <h3 className="text-xl font-extrabold text-[#0F172A]">
+                    เลือกจุดเริ่มต้นที่เหมาะกับงานของคุณ
+                  </h3>
+                  <ul className="space-y-2.5 text-sm text-[#475569]">
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#2563EB] font-black">01</span>
+                      <span>ลองใช้ฟรี 100 คำสั่ง AI ครูไทยใน <strong className="text-[#0F172A]">/playbook</strong></span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#2563EB] font-black">02</span>
+                      <span>เลือกระบบ GAS พร้อมใช้ (แจ้งซ่อม, สุขาภิบาล, เช็กชื่อ) ใน <strong className="text-[#0F172A]">Digital Vault</strong></span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#2563EB] font-black">03</span>
+                      <span>เหมาครบชุดพร้อมออกใบเสนอราคาเบิกงบโรงเรียนได้ที่ <strong className="text-[#0F172A]">Bundles</strong></span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <Link
+                    href="/digital-vault"
+                    className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors"
+                  >
+                    <span>เปิดคลัง 20+ ระบบ</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href="/playbook"
+                    className="min-h-[44px] inline-flex items-center justify-center rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 px-4 py-2.5 text-xs sm:text-sm font-bold text-blue-900 transition-colors"
+                  >
+                    อ่าน 100 Prompts ฟรี
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activePillar === "edu" && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-7 rounded-3xl bg-white border-2 border-amber-200 overflow-hidden shadow-sm">
+                <div className="h-1.5 w-full bg-linear-to-r from-[#F59E0B] to-[#E11D48]" />
+                <div className="p-6 sm:p-8 space-y-5">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-extrabold text-amber-950">
+                      <Palette className="w-3.5 h-3.5" />
+                      <span>AiAon Edu-Verse • 16 เล่ม Live</span>
+                    </span>
+                    <Volume2 className="w-4 h-4 text-amber-600" />
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    {MINI_CATS.map((c, idx) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => handlePickCat(idx)}
+                        className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs sm:text-sm font-bold cursor-pointer transition-all ${
+                          idx === catIdx
+                            ? "border-amber-500 bg-amber-200/80 text-slate-950 shadow-2xs"
+                            : "border-amber-200/80 bg-[#FFFDF7] text-slate-700 hover:border-amber-400"
+                        }`}
+                      >
+                        {c.emoji} {c.name}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className={`rounded-2xl border p-4 text-center space-y-1 ${activeCat.badge}`}>
+                    <div className="text-base sm:text-lg font-extrabold">{activeCat.word}</div>
+                    <div className="text-xs sm:text-sm font-semibold opacity-90">“{activeCat.aff}”</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 rounded-3xl bg-white border-2 border-rose-200/80 p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-sm">
+                <div className="space-y-3">
+                  <span className="inline-block rounded-full bg-rose-50 border border-rose-200 px-3 py-1 text-xs font-extrabold text-rose-900">
+                    เว็บแอปไร้โฆษณา เล่นฟรีบนเว็บได้เลย!
+                  </span>
+                  <h3 className="text-xl font-extrabold text-[#0F172A]">
+                    ลองพาเจ้าตัวเล็กเล่น 3 กิจกรรมยอดฮิตฟรี
+                  </h3>
+                  <div className="grid grid-cols-1 gap-2">
+                    <Link
+                      href="/edu/tr01"
+                      className="flex items-center justify-between rounded-xl border border-amber-200 bg-[#FFFDF7] hover:bg-amber-50 px-4 py-3 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors"
+                    >
+                      <span>✏️ กระดานฝึกเขียนนิ้ว ก–ฮ / A–Z (TR01)</span>
+                      <ArrowRight className="w-4 h-4 text-amber-700" />
+                    </Link>
+                    <Link
+                      href="/edu/cb01"
+                      className="flex items-center justify-between rounded-xl border border-pink-200 bg-[#FFFDF7] hover:bg-pink-50 px-4 py-3 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors"
+                    >
+                      <span>🎨 สตูดิโอระบายสีแก๊ง 6 แมวออนไลน์ (CB01)</span>
+                      <ArrowRight className="w-4 h-4 text-pink-700" />
+                    </Link>
+                    <Link
+                      href="/edu/fc01"
+                      className="flex items-center justify-between rounded-xl border border-teal-200 bg-[#FFFDF7] hover:bg-teal-50 px-4 py-3 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors"
+                    >
+                      <span>🔊 แฟลชการ์ดพลิกฟังเสียง 2 ภาษา 48 คำ (FC01)</span>
+                      <ArrowRight className="w-4 h-4 text-teal-700" />
+                    </Link>
+                  </div>
+                </div>
+
+                <Link
+                  href="/edu"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-slate-950 transition-colors"
+                >
+                  <span>ดูครบ 16 เล่ม &amp; โหลดฟรี 80 หน้า</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          )}
+
+          {activePillar === "audio" && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-7 rounded-3xl bg-white border-2 border-teal-200 overflow-hidden shadow-sm">
+                <div className="h-1.5 w-full bg-linear-to-r from-[#EA580C] to-[#0D9488]" />
+                <div className="p-6 sm:p-8 space-y-5">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-100 border border-teal-200 px-3 py-1 text-xs font-extrabold text-teal-900">
+                      <Music className="w-3.5 h-3.5" />
+                      <span>AiAon Audio • Live Synth</span>
+                    </span>
+                    <span className="text-xs font-mono font-bold text-teal-700">95 BPM • STEREO</span>
+                  </div>
+
+                  <div className="h-24 rounded-2xl bg-teal-50/70 border border-teal-200/80 px-4 flex items-center justify-center gap-2">
+                    {Array.from({ length: 16 }).map((_, i) => {
+                      const h = playing
+                        ? 22 + ((i * 19 + beatStep * 23) % 52)
+                        : 12 + (i % 4) * 7;
+                      return (
+                        <span
+                          key={i}
+                          style={{ height: `${h}px` }}
+                          className={`w-2.5 rounded-full transition-all duration-150 ${
+                            playing ? "bg-linear-to-t from-teal-600 to-orange-400" : "bg-teal-300/70"
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={toggleGroove}
+                      className={`flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold cursor-pointer transition-colors ${
+                        playing
+                          ? "bg-rose-600 hover:bg-rose-700 text-white"
+                          : "bg-[#0F766E] hover:bg-[#115E59] text-white"
+                      }`}
+                    >
+                      {playing ? <Square className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                      <span>{playing ? t("หยุดจังหวะ", "Stop Beat") : t("กดฟังจังหวะสด", "Play Live Beat")}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 rounded-3xl bg-white border-2 border-orange-200/80 p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-sm">
+                <div className="space-y-3">
+                  <span className="inline-block rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-extrabold text-orange-900">
+                    คลังเสียงมาตรฐานสตูดิโอครูอ้น
+                  </span>
+                  <h3 className="text-xl font-extrabold text-[#0F172A]">
+                    ครบทั้ง BGM ว.PA, เพลงช่วยจำ &amp; งานวงดนตรี
+                  </h3>
+                  <ul className="space-y-2 text-sm text-[#475569]">
+                    <li>• ดนตรีประกอบคลิปการสอน ว.PA ปลอดลิขสิทธิ์ 100%</li>
+                    <li>• เพลงช่วยจำกฎหมายการศึกษา ติวสอบครูผู้ช่วย</li>
+                    <li>• เทมเพลต Cubase &amp; Backing Track ซ้อมวงดนตรี</li>
+                  </ul>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <Link
+                    href="/music-store"
+                    className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors"
+                  >
+                    <span>เปิดร้าน AiAon Audio</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href="/music-templates"
+                    className="min-h-[44px] inline-flex items-center justify-center rounded-xl border border-orange-200 bg-orange-50 hover:bg-orange-100 px-4 py-2.5 text-xs sm:text-sm font-bold text-orange-900 transition-colors"
+                  >
+                    เทมเพลตทำเพลง
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activePillar === "studio" && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-7 rounded-3xl bg-white border-2 border-purple-200 overflow-hidden shadow-sm">
+                <div className="h-1.5 w-full bg-linear-to-r from-[#7C3AED] to-[#EC4899]" />
+                <div className="p-6 sm:p-8 space-y-5">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 border border-purple-200 px-3 py-1 text-xs font-extrabold text-purple-900">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>AiAon Studio • 3D Sticker Estimator</span>
+                    </span>
+                    <span className="text-xs font-bold text-purple-700">ส่งงานไว {activePack.days}</span>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2">
+                    {STICKER_PACK_OPTIONS.map((opt, idx) => (
+                      <button
+                        key={opt.count}
+                        type="button"
+                        onClick={() => setPackIdx(idx)}
+                        className={`min-h-[44px] rounded-xl border p-2.5 text-center cursor-pointer transition-all ${
+                          idx === packIdx
+                            ? "border-purple-500 bg-purple-100/80 text-purple-950 font-extrabold shadow-2xs"
+                            : "border-purple-200/80 bg-[#FCFAFF] text-slate-700 font-bold hover:border-purple-400"
+                        }`}
+                      >
+                        <div className="text-sm">{opt.count} รูป</div>
+                        <div className="text-xs opacity-80">{opt.price.toLocaleString()}฿</div>
+                      </button>
+                    ))}
+                  </div>
+
+                  <label className="flex items-center justify-between gap-3 rounded-2xl border border-purple-200 bg-purple-50/50 px-4 py-3 cursor-pointer">
+                    <span className="text-xs sm:text-sm font-bold text-[#0F172A]">
+                      + เพิ่มชุด LINE Emoji 3D คาแรกเตอร์เดียวกัน (+590 ฿)
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={includeEmoji}
+                      onChange={(e) => setIncludeEmoji(e.target.checked)}
+                      className="w-5 h-5 accent-[#7C3AED] cursor-pointer"
+                    />
+                  </label>
+
+                  <div className="rounded-2xl bg-purple-50 border border-purple-200 p-4 flex items-center justify-between gap-4">
+                    <div>
+                      <div className="text-xs font-bold text-purple-900">
+                        งบประมาณโดยประมาณ ({activePack.count} รูป{includeEmoji ? " + Emoji" : ""})
+                      </div>
+                      <div className="text-3xl font-black text-[#6D28D9] tabular-nums">
+                        {studioTotalPrice.toLocaleString()} ฿
+                      </div>
+                    </div>
+                    <span className="rounded-xl bg-white border border-purple-200 px-3 py-1.5 text-xs font-extrabold text-slate-800">
+                      ดูแลจนขึ้น LINE STORE
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 rounded-3xl bg-white border-2 border-pink-200/80 p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-sm">
+                <div className="space-y-3">
+                  <span className="inline-block rounded-full bg-pink-50 border border-pink-200 px-3 py-1 text-xs font-extrabold text-pink-900">
+                    พอร์ตผลงานจริง 30+ ชุด On Sale
+                  </span>
+                  <h3 className="text-xl font-extrabold text-[#0F172A]">
+                    สั่งทำง่ายใน 3 ขั้นตอน ไม่ต้องวาดเอง
+                  </h3>
+                  <ul className="space-y-2 text-sm text-[#475569]">
+                    <li>• ส่งรูปถ่ายหน้าตรง 1 รูป (หรือรูปร้าน/สัตว์เลี้ยง)</li>
+                    <li>• เลือกโพยคำพูดฮิต 8 / 16 / 24 คำบนเว็บได้เลย</li>
+                    <li>• รับไฟล์ PNG พื้นใสไปแต่งปกร้านและคลิปได้ด้วย!</li>
+                  </ul>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <Link
+                    href="/line-stickers"
+                    className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors"
+                  >
+                    <span>เลือกโพยคำ &amp; สั่งทำ 3D</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href="/student-vault"
+                    className="min-h-[44px] inline-flex items-center justify-center rounded-xl border border-purple-200 bg-purple-50 hover:bg-purple-100 px-4 py-2.5 text-xs sm:text-sm font-bold text-purple-900 transition-colors"
+                  >
+                    พอร์ต TCAS 3D
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-14 sm:py-18 bg-[#FAF8F5] border-b border-[#E2E8F0]">
