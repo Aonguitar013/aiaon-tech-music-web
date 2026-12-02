@@ -1,9 +1,19 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Search, Gift, Database, MessageCircle } from "lucide-react";
+import {
+  Home,
+  Search,
+  Gift,
+  Database,
+  PawPrint,
+  X,
+  ChevronRight,
+  ExternalLink,
+  BookOpen,
+} from "lucide-react";
 import { FaLine } from "react-icons/fa6";
 import { useCommandMenu } from "@/components/command-menu/CommandMenuProvider";
 import { getLineOrderUrl } from "@/lib/line";
@@ -11,167 +21,292 @@ import { getLineOrderUrl } from "@/lib/line";
 export function MobileStickyActionBar() {
   const pathname = usePathname() || "/";
   const { open: openCommandMenu } = useCommandMenu();
+  const [showConcierge, setShowConcierge] = useState(false);
 
   // Dynamic context-aware LINE CTA button config
   const lineConfig = useMemo(() => {
     if (pathname.startsWith("/edu")) {
       return {
-        label: "สั่งสื่อเด็ก",
-        message: "สวัสดีครับครูอ้น สนใจสื่อกิจกรรมไร้จอ & นิทานภาพแก๊ง 6 แมว AiAon Edu-Verse ครับ รบกวนแนะนำชุดที่เหมาะกับวัยลูกด้วยครับ 🐾🙏",
+        label: "สั่งสื่อเด็ก / ปรึกษาครูอ้น",
+        badge: "AiAon Edu-Verse 🐾",
+        message:
+          "สวัสดีครับครูอ้น สนใจสื่อกิจกรรมไร้จอ & นิทานภาพแก๊ง 6 แมว AiAon Edu-Verse ครับ รบกวนแนะนำชุดที่เหมาะกับวัยลูกด้วยครับ 🐾🙏",
       };
     }
-    if (pathname.startsWith("/ebooks")) {
+    if (pathname.startsWith("/ebooks") || pathname.startsWith("/playbook")) {
       return {
-        label: "สั่ง E-Book",
-        message: "สวัสดีครับครูอ้น สนใจสั่งซื้อ E-Book สื่อการสอน AI ครับ รบกวนขอรายละเอียดและวิธีสั่งซื้อด้วยครับ 🙏",
+        label: "สั่ง E-Book / ขอ Magic Link",
+        badge: "AiAon E-Books 📚",
+        message:
+          "สวัสดีครับครูอ้น สนใจสั่งซื้อ E-Book สื่อการสอน AI ครับ รบกวนขอรายละเอียดและวิธีสั่งซื้อด้วยครับ 🙏",
       };
     }
     if (pathname.startsWith("/freebies")) {
       return {
-        label: "รับไฟล์ฟรี",
-        message: "สวัสดีครับครูอ้น ขอรับรหัสปลดล็อกและลิงก์ดาวน์โหลดคลังของแจกฟรี (Freebies) ครับ 🎁🙏",
+        label: "ขอรหัสปลดล็อกไฟล์ฟรี",
+        badge: "คลังของแจกฟรี 0฿ 🎁",
+        message:
+          "สวัสดีครับครูอ้น ขอรับรหัสปลดล็อกและลิงก์ดาวน์โหลดคลังของแจกฟรี (Freebies) ครับ 🎁🙏",
       };
     }
     if (pathname.startsWith("/bundles")) {
       return {
-        label: "สั่งแพ็กเกจ",
-        message: "สวัสดีครับครูอ้น สนใจโปรโมชัน VIP Bundle Deals อยากปรึกษาแพ็กเกจเหมาที่เหมาะกับโรงเรียนครับ 🙏",
+        label: "สั่งแพ็กเกจ / ขอใบเสนอราคา",
+        badge: "VIP Bundles 🧾",
+        message:
+          "สวัสดีครับครูอ้น สนใจโปรโมชัน VIP Bundle Deals อยากปรึกษาแพ็กเกจเหมาที่เหมาะกับโรงเรียนครับ 🙏",
       };
     }
     if (pathname.startsWith("/student-vault")) {
       return {
-        label: "สั่งทำพอร์ต",
-        message: "สวัสดีครับครูอ้น สนใจบริการสร้างเว็บพอร์ตฟอลิโอ 3D TCAS สำหรับนักเรียนครับ 🙏",
+        label: "สั่งทำพอร์ต TCAS 3D",
+        badge: "Student Vault 🎓",
+        message:
+          "สวัสดีครับครูอ้น สนใจบริการสร้างเว็บพอร์ตฟอลิโอ 3D TCAS สำหรับนักเรียนครับ 🙏",
       };
     }
-    if (pathname.startsWith("/music-store") || pathname.startsWith("/music-templates")) {
+    if (
+      pathname.startsWith("/music-store") ||
+      pathname.startsWith("/music-templates")
+    ) {
       return {
-        label: "สั่งเพลง AI",
-        message: "สวัสดีครับครูอ้น สนใจสั่งซื้อเพลงลิขสิทธิ์ / เพลงช่วยจำสอบครูผู้ช่วย Suno AI ครับ 🎵🙏",
+        label: "สั่งเพลงลิขสิทธิ์ / BGM",
+        badge: "AiAon Audio 🎵",
+        message:
+          "สวัสดีครับครูอ้น สนใจสั่งซื้อเพลงลิขสิทธิ์ / เพลงช่วยจำสอบครูผู้ช่วย Suno AI ครับ 🎵🙏",
+      };
+    }
+    if (pathname.startsWith("/line-stickers")) {
+      return {
+        label: "สั่งทำสติกเกอร์ LINE 3D",
+        badge: "AiAon Studio 🎨",
+        message:
+          "สวัสดีครับครูอ้น สนใจสั่งทำสติกเกอร์ LINE 3D / LINE Emoji คาแรกเตอร์ส่วนตัวครับ รบกวนขอรายละเอียดแพ็กเกจด้วยครับ 🎨🙏",
       };
     }
     if (pathname.startsWith("/teacher-prep")) {
       return {
-        label: "สมัครติวสอบ",
-        message: "สวัสดีครับครูอ้น สนใจสมัครเข้ากลุ่ม Telegram VIP ติวสอบครูผู้ช่วย AiAon Prep ครับ 🙏",
+        label: "สมัครติวสอบครูผู้ช่วย",
+        badge: "AiAon Prep 📘",
+        message:
+          "สวัสดีครับครูอ้น สนใจสมัครเข้ากลุ่ม Telegram VIP ติวสอบครูผู้ช่วย AiAon Prep ครับ 🙏",
       };
     }
     if (pathname.startsWith("/services") || pathname.startsWith("/ai-caretaker")) {
       return {
-        label: "จองคิว AI",
-        message: "สวัสดีครับครูอ้น สนใจบริการ AI Caretaker / จ้างพัฒนาระบบพิเศษ ปรึกษาคิวติดตั้งครับ 🙏",
+        label: "ปรึกษาระบบ / เชิญวิทยากร",
+        badge: "AiAon Services ⚡",
+        message:
+          "สวัสดีครับครูอ้น สนใจปรึกษาบริการพัฒนาระบบตามสั่ง / AI Caretaker จากเว็บไซต์ aiaon.tech ครับ 🙏",
       };
     }
     if (pathname.startsWith("/saas") || pathname.startsWith("/digital-vault")) {
       return {
-        label: "สั่งซื้อระบบ",
-        message: "สวัสดีครับครูอ้น สนใจสั่งซื้อระบบ Google Apps Script จากคลัง Digital Vault ครับ 🙏",
+        label: "สั่งซื้อระบบ / ขอใบเสร็จ",
+        badge: "Digital Vault 20 ระบบ 💻",
+        message:
+          "สวัสดีครับครูอ้น สนใจสั่งซื้อระบบ Google Apps Script จากคลัง Digital Vault ครับ 🙏",
       };
     }
 
     return {
-      label: "ทักแชต LINE",
-      message: "สวัสดีครับครูอ้น สนใจปรึกษาระบบอัตโนมัติ / นวัตกรรมโรงเรียน จากเว็บไซต์ aiaon.tech ครับ 🙏",
+      label: "ทักแชต LINE OA (@deu6776s)",
+      badge: "AiAon Tech ✨",
+      message:
+        "สวัสดีครับครูอ้น สนใจปรึกษาระบบอัตโนมัติ / สื่อการสอน จากเว็บไซต์ aiaon.tech ครับ 🙏",
     };
   }, [pathname]);
 
   const lineHref = getLineOrderUrl(lineConfig.message);
+  const isHome = pathname === "/";
+  const isFreebies =
+    pathname.startsWith("/freebies") || pathname.startsWith("/playbook");
   const isEdu = pathname.startsWith("/edu");
+  const isSystems =
+    pathname.startsWith("/digital-vault") ||
+    pathname.startsWith("/saas") ||
+    pathname.startsWith("/bundles") ||
+    pathname.startsWith("/services") ||
+    pathname.startsWith("/ebooks");
 
   if (pathname === "/go") {
     return null;
   }
 
   return (
-    <aside
-      aria-label="เมนูลัดบนมือถือ"
-      className={`lg:hidden fixed bottom-0 left-0 right-0 z-40 backdrop-blur-xl border-t px-3 py-2 shadow-[0_-6px_24px_rgba(15,23,42,0.08)] font-prompt print:hidden ${
-        isEdu
-          ? "bg-[#FFFDF7]/95 border-amber-200/90"
-          : "bg-[#FAF8F5]/95 border-slate-200/90"
-      }`}
-    >
-      <div className="max-w-md mx-auto flex items-center justify-between gap-1.5">
-        {/* 1. Home */}
-        <Link
-          href="/"
-          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all duration-200 active:scale-90 ${
-            pathname === "/"
-              ? "text-sky-700 font-bold bg-sky-100/80"
-              : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
-          }`}
-        >
-          <Home className="w-5 h-5" />
-          <span className="text-[10px] mt-0.5 font-medium">หน้าแรก</span>
-        </Link>
-
-        {/* 2. Quick Search (Command Menu Trigger) */}
-        <button
-          type="button"
-          onClick={openCommandMenu}
-          aria-label="ค้นหาด่วน (Ctrl+K)"
-          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 transition-all duration-200 active:scale-90 cursor-pointer"
-        >
-          <div className="relative">
-            <Search className="w-5 h-5 text-sky-600" />
-            <span className="absolute -top-0.5 -right-1 w-2 h-2 rounded-full bg-sky-500 animate-ping opacity-75" />
-          </div>
-          <span className="text-[10px] mt-0.5 text-sky-700 font-semibold">ค้นหา</span>
-        </button>
-
-        {/* 3. Freebies with FREE Badge */}
-        <Link
-          href="/freebies"
-          className={`relative flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all duration-200 active:scale-90 ${
-            pathname.startsWith("/freebies")
-              ? "text-rose-700 font-bold bg-rose-100/80"
-              : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
-          }`}
-        >
-          <div className="relative">
-            <Gift className="w-5 h-5 text-rose-600" />
-            <span className="absolute -top-1 -right-2.5 px-1 py-[0.5px] rounded-full text-[8px] font-black bg-rose-600 text-white shadow-xs">
-              FREE
-            </span>
-          </div>
-          <span className="text-[10px] mt-0.5 font-medium">แจกฟรี</span>
-        </Link>
-
-        {/* 4. Digital Vault / Edu Hub */}
-        <Link
-          href={isEdu ? "/edu" : "/digital-vault"}
-          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all duration-200 active:scale-90 ${
-            pathname.startsWith("/digital-vault") ||
-            pathname.startsWith("/saas") ||
+    <>
+      <aside
+        aria-label="เมนูลัดบนมือถือ"
+        className="lg:hidden fixed bottom-3 left-1/2 z-40 w-[calc(100%-24px)] max-w-[456px] -translate-x-1/2 font-prompt print:hidden"
+      >
+        <div
+          className={`relative flex items-center justify-between rounded-[28px] border px-2.5 py-2 backdrop-blur-xl ${
             isEdu
-              ? isEdu
-                ? "text-amber-800 font-bold bg-amber-100/80"
-                : "text-blue-700 font-bold bg-blue-100/80"
-              : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
+              ? "border-amber-100/95 bg-[#FFFDF9]/95 shadow-[0_14px_36px_-6px_rgba(217,119,6,0.18),0_4px_12px_rgba(15,23,42,0.06)]"
+              : "border-white/95 bg-white/95 shadow-[0_14px_36px_-6px_rgba(37,99,235,0.22),0_4px_12px_rgba(15,23,42,0.06)]"
           }`}
         >
-          <Database className="w-5 h-5" />
-          <span className="text-[10px] mt-0.5 font-medium">
-            {isEdu ? "15 เล่ม" : "20 ระบบ"}
-          </span>
-        </Link>
+          {/* Tab 1: Home (Auto Mobile Hub) */}
+          <Link
+            href="/"
+            className={`flex flex-1 flex-col items-center justify-center rounded-2xl py-1.5 transition active:scale-95 ${
+              isHome
+                ? "bg-[#E8F2FF] text-[#165DFC] font-bold"
+                : "text-[#64748B] hover:text-[#0F172A] font-semibold"
+            }`}
+          >
+            <Home className="h-5 w-5 stroke-[2]" />
+            <span className="mt-0.5 text-[11px]">หน้าแรก</span>
+          </Link>
 
-        {/* 5. High-Converting LINE OA CTA Button (Brand V2.0 WCAG AA) */}
-        <a
-          href={lineHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={lineConfig.label}
-          className="relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold text-xs shadow-sm shadow-emerald-600/20 active:scale-95 transition-all duration-200 shrink-0 select-none ml-1 cursor-pointer"
+          {/* Tab 2: Freebies */}
+          <Link
+            href="/freebies"
+            className={`flex flex-1 flex-col items-center justify-center rounded-2xl py-1.5 transition active:scale-95 ${
+              isFreebies
+                ? "bg-[#E8F2FF] text-[#165DFC] font-bold"
+                : "text-[#64748B] hover:text-[#0F172A] font-semibold"
+            }`}
+          >
+            <Gift className="h-5 w-5 stroke-[1.9]" />
+            <span className="mt-0.5 text-[11px]">แจกฟรี</span>
+          </Link>
+
+          {/* Center Pop-out 3D Chibi Kru Aon (Context-Aware Concierge & LINE OA Trigger) */}
+          <div className="relative flex w-20 shrink-0 justify-center">
+            <button
+              type="button"
+              onClick={() => setShowConcierge(true)}
+              aria-label="เปิดผู้ช่วยครูอ้น 3D และทัก LINE OA"
+              className="group absolute -top-11 flex flex-col items-center focus:outline-none cursor-pointer"
+            >
+              <img
+                src="/images/go/go-dock-bust.webp"
+                alt="ครูอ้น 3D ผู้ช่วย"
+                className="h-[74px] w-[74px] object-contain drop-shadow-[0_8px_14px_rgba(22,93,252,0.24)] transition duration-200 group-hover:-translate-y-1 group-active:scale-95"
+              />
+            </button>
+          </div>
+
+          {/* Tab 3: Edu-Verse */}
+          <Link
+            href="/edu"
+            className={`flex flex-1 flex-col items-center justify-center rounded-2xl py-1.5 transition active:scale-95 ${
+              isEdu
+                ? "bg-[#FEF3C7] text-[#B45309] font-bold"
+                : "text-[#64748B] hover:text-[#0F172A] font-semibold"
+            }`}
+          >
+            <PawPrint className="h-5 w-5 stroke-[1.9]" />
+            <span className="mt-0.5 text-[11px]">สื่อเด็ก</span>
+          </Link>
+
+          {/* Tab 4: School Systems */}
+          <Link
+            href="/digital-vault"
+            className={`flex flex-1 flex-col items-center justify-center rounded-2xl py-1.5 transition active:scale-95 ${
+              isSystems
+                ? "bg-[#E8F2FF] text-[#165DFC] font-bold"
+                : "text-[#64748B] hover:text-[#0F172A] font-semibold"
+            }`}
+          >
+            <Database className="h-5 w-5 stroke-[1.9]" />
+            <span className="mt-0.5 text-[11px]">ระบบ</span>
+          </Link>
+        </div>
+      </aside>
+
+      {/* Context-Aware Quick Concierge Sheet (Opens when tapping 3D Chibi Kru Aon) */}
+      {showConcierge && (
+        <div
+          className="lg:hidden fixed inset-0 z-50 flex items-end justify-center bg-[#0F172A]/40 p-3 backdrop-blur-xs font-prompt"
+          onClick={() => setShowConcierge(false)}
         >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#052E16] opacity-50" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#052E16]" />
-          </span>
-          <FaLine className="w-4 h-4 text-[#052E16]" />
-          <span className="whitespace-nowrap">{lineConfig.label}</span>
-        </a>
-      </div>
-    </aside>
+          <div
+            className="w-full max-w-[440px] rounded-[28px] border border-white bg-[#F8FBFF] p-5 shadow-[0_24px_60px_rgba(15,23,42,0.24)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#E8F2FF] p-1">
+                  <img
+                    src="/images/go/go-dock-bust.webp"
+                    alt="ครูอ้น 3D"
+                    className="h-12 w-12 object-contain"
+                  />
+                </div>
+                <div>
+                  <span className="inline-block rounded-full bg-[#E8F2FF] px-2.5 py-0.5 text-[10.5px] font-bold text-[#1D4ED8]">
+                    {lineConfig.badge}
+                  </span>
+                  <h3 className="mt-0.5 text-[15.5px] font-bold text-[#0F172A]">
+                    ให้ครูอ้นช่วยเรื่องไหนดีครับ? ♡
+                  </h3>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowConcierge(false)}
+                aria-label="ปิดหน้าต่าง"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#64748B] shadow-xs cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-2">
+              {/* Primary Context-Aware LINE OA Button */}
+              <a
+                href={lineHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setShowConcierge(false)}
+                className="flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-[#2570FF] to-[#165DFC] px-4 py-3 text-[13.5px] font-bold text-white shadow-[0_8px_20px_-4px_rgba(22,93,252,0.38)] active:scale-[0.98]"
+              >
+                <FaLine className="h-4 w-4" />
+                <span>{lineConfig.label}</span>
+                <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+              </a>
+
+              {/* Quick Search Trigger */}
+              <button
+                type="button"
+                onClick={() => {
+                  setShowConcierge(false);
+                  openCommandMenu();
+                }}
+                className="flex w-full items-center justify-between rounded-2xl border border-[#DBEAFE] bg-[#EFF5FF] px-4 py-3 text-[13px] font-bold text-[#1D4ED8] active:scale-[0.98] cursor-pointer"
+              >
+                <span className="flex items-center gap-2.5">
+                  <Search className="h-4 w-4" />
+                  ค้นหาด่วนทุกสินค้าทั้งเว็บ (75+ รายการ)
+                </span>
+                <ChevronRight className="h-4 w-4" />
+              </button>
+
+              <div className="grid grid-cols-2 gap-2 pt-0.5">
+                <Link
+                  href="/playbook"
+                  onClick={() => setShowConcierge(false)}
+                  className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#E4EEFA] bg-white px-3 py-2.5 text-[12.5px] font-bold text-[#0F172A]"
+                >
+                  <BookOpen className="h-4 w-4 text-[#7C3AED]" />
+                  <span>คู่มือ AI ฟรี</span>
+                </Link>
+                <Link
+                  href="/bundles"
+                  onClick={() => setShowConcierge(false)}
+                  className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#E4EEFA] bg-white px-3 py-2.5 text-[12.5px] font-bold text-[#0F172A]"
+                >
+                  <Gift className="h-4 w-4 text-[#2563EB]" />
+                  <span>แพ็กเกจเหมา</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
