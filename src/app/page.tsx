@@ -1,4 +1,4 @@
-import { HomeView } from "@/components/home/HomeView";
+import { ResponsiveHomeShell } from "@/components/home/ResponsiveHomeShell";
 import { PillarThemeWrapper } from "@/components/layout/PillarThemeWrapper";
 import type { Metadata } from "next";
 
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <PillarThemeWrapper pillar="tech">
-      <HomeView />
+      <ResponsiveHomeShell />
     </PillarThemeWrapper>
   );
 }

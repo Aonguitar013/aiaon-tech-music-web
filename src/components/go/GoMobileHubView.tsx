@@ -31,7 +31,15 @@ import { useCommandMenu } from "@/components/command-menu/CommandMenuProvider";
 import { COMMAND_MENU_ITEMS } from "@/components/command-menu/commandMenuData";
 import { getLineOrderUrl, LINE_OA_ID } from "@/lib/line";
 
-export function GoMobileHubView() {
+interface GoMobileHubViewProps {
+  embeddedOnHome?: boolean;
+  onRequestFullSite?: () => void;
+}
+
+export function GoMobileHubView({
+  embeddedOnHome = false,
+  onRequestFullSite,
+}: GoMobileHubViewProps = {}) {
   const { lang, toggleLang, t } = useSiteLang();
   const { open: openCommandMenu } = useCommandMenu();
 
@@ -40,8 +48,15 @@ export function GoMobileHubView() {
   const [showConciergeModal, setShowConciergeModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
 
-  // Hide global site footer & background grid while viewing standalone /go app hub
+  // Hide global site chrome: on /go always hide; on / hide only on mobile (<1024px) via CSS
   useEffect(() => {
+    if (embeddedOnHome) {
+      document.body.dataset.mobileHub = "true";
+      return () => {
+        delete document.body.dataset.mobileHub;
+      };
+    }
+
     const footer = document.getElementById("footer");
     const bgGrid = document.querySelector("[data-bg-grid]") as HTMLElement | null;
     const mainEl = document.querySelector("main") as HTMLElement | null;
@@ -58,7 +73,7 @@ export function GoMobileHubView() {
       if (bgGrid) bgGrid.style.display = prevBg || "";
       if (mainEl) mainEl.style.padding = prevMainPadding || "";
     };
-  }, []);
+  }, [embeddedOnHome]);
 
   const quickSearchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -377,13 +392,24 @@ export function GoMobileHubView() {
             <h2 className="text-[18px] font-bold tracking-tight text-[#0F172A]">
               {t("โลกทั้ง 4 ของ AiAon", "Explore 4 Worlds")}
             </h2>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
-            >
-              {t("ดูเว็บเต็ม", "Full Site")}
-              <ChevronRight className="h-4 w-4" />
-            </Link>
+            {onRequestFullSite ? (
+              <button
+                type="button"
+                onClick={onRequestFullSite}
+                className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-[#2563EB] hover:text-[#1D4ED8] cursor-pointer"
+              >
+                {t("ดูเว็บเต็ม", "Full Site")}
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            ) : (
+              <Link
+                href="/?full=1"
+                className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
+              >
+                {t("ดูเว็บเต็ม", "Full Site")}
+                <ChevronRight className="h-4 w-4" />
+              </Link>
+            )}
           </div>
 
           <div className="mt-3.5 grid grid-cols-2 gap-3">
@@ -525,13 +551,24 @@ export function GoMobileHubView() {
                 <span>{t("ทัก LINE OA", "Chat LINE OA")}</span>
               </a>
 
-              <Link
-                href="/"
-                className="flex min-h-[50px] items-center justify-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-3 py-3 text-[13px] font-bold text-[#0F172A] shadow-[0_2px_8px_rgba(15,23,42,0.03)] transition hover:bg-[#F8FAFC] active:scale-[0.98]"
-              >
-                <Globe className="h-4 w-4 text-[#64748B]" />
-                <span>{t("เข้าเว็บฉบับเต็ม", "Full Website")}</span>
-              </Link>
+              {onRequestFullSite ? (
+                <button
+                  type="button"
+                  onClick={onRequestFullSite}
+                  className="flex min-h-[50px] items-center justify-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-3 py-3 text-[13px] font-bold text-[#0F172A] shadow-[0_2px_8px_rgba(15,23,42,0.03)] transition hover:bg-[#F8FAFC] active:scale-[0.98] cursor-pointer"
+                >
+                  <Globe className="h-4 w-4 text-[#64748B]" />
+                  <span>{t("เข้าเว็บฉบับเต็ม", "Full Website")}</span>
+                </button>
+              ) : (
+                <Link
+                  href="/?full=1"
+                  className="flex min-h-[50px] items-center justify-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-3 py-3 text-[13px] font-bold text-[#0F172A] shadow-[0_2px_8px_rgba(15,23,42,0.03)] transition hover:bg-[#F8FAFC] active:scale-[0.98]"
+                >
+                  <Globe className="h-4 w-4 text-[#64748B]" />
+                  <span>{t("เข้าเว็บฉบับเต็ม", "Full Website")}</span>
+                </Link>
+              )}
             </div>
 
             {/* Status Micro-Strip */}
@@ -607,7 +644,7 @@ export function GoMobileHubView() {
           <div className="relative flex items-center justify-between rounded-[28px] border border-white/95 bg-white/95 px-2.5 py-2 shadow-[0_14px_36px_-6px_rgba(37,99,235,0.22),0_4px_12px_rgba(15,23,42,0.06)] backdrop-blur-xl">
             {/* Tab 1: Home (Active Pill) */}
             <Link
-              href="/go"
+              href={embeddedOnHome ? "/" : "/go"}
               className="flex flex-1 flex-col items-center justify-center rounded-2xl bg-[#E8F2FF] py-1.5 text-[#165DFC] transition active:scale-95"
             >
               <Home className="h-5 w-5 stroke-[2.2]" />

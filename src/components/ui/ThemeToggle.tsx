@@ -15,6 +15,7 @@ export function ThemeToggle() {
 
   return (
     <button
+      data-theme-toggle=""
       onClick={toggleTheme}
       className="fixed bottom-24 right-6 z-40 p-4 rounded-full shadow-2xl backdrop-blur-md border transition-all duration-500 overflow-hidden group hover:scale-110"
       style={{

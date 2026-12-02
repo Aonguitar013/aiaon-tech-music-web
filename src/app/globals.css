@@ -518,3 +518,17 @@ body {
     min-height: 44px;
   }
 }
+
+/* Auto Mobile Hub Mode on Homepage (< 1024px only; desktop >= 1024px untouched) */
+@media (max-width: 1023px) {
+  body[data-mobile-hub="true"] header[data-aiaon-shell],
+  body[data-mobile-hub="true"] aside[aria-label="เมนูลัดบนมือถือ"],
+  body[data-mobile-hub="true"] #footer,
+  body[data-mobile-hub="true"] [data-bg-grid],
+  body[data-mobile-hub="true"] [data-theme-toggle] {
+    display: none !important;
+  }
+  body[data-mobile-hub="true"] main {
+    padding: 0 !important;
+  }
+}
