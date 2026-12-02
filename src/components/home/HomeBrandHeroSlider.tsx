@@ -17,6 +17,7 @@ import {
   Download,
   Gift,
   Play,
+  Pause,
   Sliders,
   Headphones,
   ExternalLink,
@@ -85,12 +86,17 @@ interface HomeBrandHeroSliderProps {
   onSelectPillar?: (pillar: HomePillarId) => void;
 }
 
+const AUTO_SLIDE_MS = 6500; // Global UX standard (NN/g: 5–7s for text-rich hero slides)
+
 export function HomeBrandHeroSlider({
   activePillar,
   onSelectPillar,
 }: HomeBrandHeroSliderProps = {}) {
   const { t } = useSiteLang();
   const [internalIdx, setInternalIdx] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   const controlledIdx = activePillar
     ? SLIDES.findIndex((s) => s.id === activePillar)
@@ -100,10 +106,35 @@ export function HomeBrandHeroSlider({
   const setActiveIdx = (nextIdx: number) => {
     const safeIdx = ((nextIdx % SLIDES.length) + SLIDES.length) % SLIDES.length;
     setInternalIdx(safeIdx);
+    setProgress(0);
     if (onSelectPillar) {
       onSelectPillar(SLIDES[safeIdx].id);
     }
   };
+
+  // Auto-advance every 6.5s with smooth progress bar; pauses cleanly on hover or manual Pause
+  useEffect(() => {
+    if (isHovered || isPaused) return;
+
+    const tickMs = 65; // 100 steps = 6500ms
+    const step = (tickMs / AUTO_SLIDE_MS) * 100;
+
+    const timer = window.setInterval(() => {
+      setProgress((prev) => {
+        if (prev + step >= 100) {
+          const nextIdx = (activeIdx + 1) % SLIDES.length;
+          setInternalIdx(nextIdx);
+          if (onSelectPillar) {
+            onSelectPillar(SLIDES[nextIdx].id);
+          }
+          return 0;
+        }
+        return prev + step;
+      });
+    }, tickMs);
+
+    return () => window.clearInterval(timer);
+  }, [activeIdx, isHovered, isPaused, onSelectPillar]);
 
   const current = SLIDES[activeIdx];
 
@@ -112,6 +143,8 @@ export function HomeBrandHeroSlider({
 
   return (
     <section
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       className={`relative pt-3.5 pb-8 sm:pt-8 sm:pb-14 border-b border-[#E2E8F0] bg-linear-to-br ${current.bgGradient} transition-colors duration-700`}
     >
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-3.5 sm:space-y-6">
@@ -139,17 +172,33 @@ export function HomeBrandHeroSlider({
                     className="h-5 sm:h-7 w-auto object-contain"
                   />
                   {isActive && (
-                    <div
-                      className={`absolute bottom-0 left-0 right-0 h-1 ${s.progressBar}`}
-                    />
+                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-200/70">
+                      <div
+                        className={`h-full ${s.progressBar} transition-[width] duration-75 ease-linear`}
+                        style={{ width: `${Math.max(8, progress)}%` }}
+                      />
+                    </div>
                   )}
                 </button>
               );
             })}
           </div>
 
-          {/* Prev / Next Controls (Desktop) */}
+          {/* Play/Pause + Prev / Next Controls (Desktop) */}
           <div className="hidden sm:flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsPaused((p) => !p)}
+              aria-label={isPaused ? "Resume auto-slide" : "Pause auto-slide"}
+              title={isPaused ? "เล่นสไลด์อัตโนมัติ (6.5 วิ)" : "หยุดสไลด์ชั่วคราว"}
+              className="w-10 h-10 rounded-xl border border-[#E2E8F0] bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center shadow-2xs cursor-pointer transition-colors"
+            >
+              {isPaused ? (
+                <Play className="w-4 h-4 fill-slate-700" />
+              ) : (
+                <Pause className="w-4 h-4" />
+              )}
+            </button>
             <button
               type="button"
               onClick={goPrev}
@@ -608,7 +657,7 @@ export function HomeBrandHeroSlider({
         ============================================================ */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 rounded-2xl bg-white/85 backdrop-blur-xs border border-[#E2E8F0] px-5 py-4 shadow-2xs">
           <CountUpMetric target={20} suffix="+" label={t("ระบบโรงเรียน GAS", "School GAS Systems")} />
-          <CountUpMetric target={15} suffix={t(" เล่ม", " Kits")} label={t("Edu-Verse (ฟรี 75 หน้า)", "Edu-Verse (75 Free Pgs)")} />
+          <CountUpMetric target={16} suffix={t(" เล่ม", " Kits")} label={t("Edu-Verse (ฟรี 80 หน้า)", "Edu-Verse (80 Free Pgs)")} />
           <CountUpMetric target={30} suffix="+" label={t("LINE Store On Sale", "LINE Store Releases")} />
           <CountUpMetric target={4000} suffix="+" label={t("นร.ใช้งานจริง", "Active Students")} />
         </div>
