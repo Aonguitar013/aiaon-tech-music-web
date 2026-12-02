@@ -30,6 +30,12 @@ import { useSiteLang } from "@/components/providers/LanguageProvider";
 import { useCommandMenu } from "@/components/command-menu/CommandMenuProvider";
 import { COMMAND_MENU_ITEMS } from "@/components/command-menu/commandMenuData";
 import { getLineOrderUrl, LINE_OA_ID } from "@/lib/line";
+import {
+  HOME_ANNOUNCEMENT,
+  HOME_FLAGSHIP_PICKS,
+  HOME_PILLAR_COUNTS,
+  type FlagshipCategoryId,
+} from "@/data/homeFlagshipData";
 
 interface GoMobileHubViewProps {
   embeddedOnHome?: boolean;
@@ -44,9 +50,18 @@ export function GoMobileHubView({
   const { open: openCommandMenu } = useCommandMenu();
 
   const [searchQuery, setSearchQuery] = useState("");
+  const [activeFlagshipTab, setActiveFlagshipTab] =
+    useState<FlagshipCategoryId>("all");
   const [showNotifModal, setShowNotifModal] = useState(false);
   const [showConciergeModal, setShowConciergeModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+
+  const filteredFlagshipPicks = useMemo(() => {
+    if (activeFlagshipTab === "all") return HOME_FLAGSHIP_PICKS;
+    return HOME_FLAGSHIP_PICKS.filter(
+      (item) => item.category === activeFlagshipTab
+    );
+  }, [activeFlagshipTab]);
 
   // Hide global site chrome: on /go always hide; on / hide only on mobile (<1024px) via CSS
   useEffect(() => {
@@ -106,7 +121,7 @@ export function GoMobileHubView({
       href: "/digital-vault",
       title: t("ระบบโรงเรียน GAS", "School Systems"),
       subtitle: t("0฿/เดือน ใช้ฟรีตลอดชีพ", "0 THB/mo GAS Apps"),
-      count: t("20 ระบบ", "20 Apps"),
+      count: t(HOME_PILLAR_COUNTS.tech.th, HOME_PILLAR_COUNTS.tech.en),
       bg: "bg-[#EFF5FF]",
       iconBg: "bg-[#DBEAFE]",
       iconColor: "text-[#2563EB]",
@@ -118,7 +133,7 @@ export function GoMobileHubView({
       href: "/edu",
       title: t("สื่อเด็ก Edu-Verse", "Edu-Verse Kids"),
       subtitle: t("นิทาน ใบงาน เพลงเด็ก", "Books & Worksheets"),
-      count: t("16 เล่ม + 6 เพลง", "16 Books + 6 Songs"),
+      count: t(HOME_PILLAR_COUNTS.edu.th, HOME_PILLAR_COUNTS.edu.en),
       bg: "bg-[#FFF5EB]",
       iconBg: "bg-[#FDE6CE]",
       iconColor: "text-[#D97706]",
@@ -130,7 +145,7 @@ export function GoMobileHubView({
       href: "/ebooks",
       title: t("อีบุ๊ก & ว.PA", "E-Books & AI"),
       subtitle: t("คู่มือครูไทย & AI", "Teacher Mastery"),
-      count: t("30+ เล่ม", "30+ Books"),
+      count: t(HOME_PILLAR_COUNTS.ebooks.th, HOME_PILLAR_COUNTS.ebooks.en),
       bg: "bg-[#F6F2FF]",
       iconBg: "bg-[#E9DDFD]",
       iconColor: "text-[#7C3AED]",
@@ -142,7 +157,7 @@ export function GoMobileHubView({
       href: "/line-stickers",
       title: t("สติกเกอร์ & เพลง", "3D & Audio"),
       subtitle: t("รับทำ 3D & คลัง BGM", "Stickers & BGM"),
-      count: t("Audio & 3D", "Audio & 3D"),
+      count: t(HOME_PILLAR_COUNTS.studio.th, HOME_PILLAR_COUNTS.studio.en),
       bg: "bg-[#EEFBF7]",
       iconBg: "bg-[#CCFBF1]",
       iconColor: "text-[#0D9488]",
@@ -300,18 +315,13 @@ export function GoMobileHubView({
               )}
             </p>
 
-            {/* Translucent Sky-Blue Announcement Pill */}
+            {/* Translucent Sky-Blue Announcement Pill (SSOT) */}
             <Link
-              href="/freebies"
+              href={HOME_ANNOUNCEMENT.href}
               className="mt-3 inline-flex items-center gap-1.5 rounded-2xl border border-white/75 bg-[#CBE6FF]/90 px-3.5 py-2 text-[12px] font-semibold leading-snug text-[#0C4A6E] shadow-[0_6px_16px_rgba(37,99,235,0.10)] backdrop-blur-md transition hover:bg-[#BAE0FF] active:scale-[0.98]"
             >
               <span className="shrink-0">🎁</span>
-              <span>
-                {t(
-                  "แจกฟรี! ใบงาน 80 หน้า + คู่มือ AI",
-                  "Free! 80-Page Kit + AI Guide"
-                )}
-              </span>
+              <span>{t(HOME_ANNOUNCEMENT.th, HOME_ANNOUNCEMENT.en)}</span>
             </Link>
           </div>
         </section>
@@ -446,6 +456,103 @@ export function GoMobileHubView({
                 </Link>
               );
             })}
+          </div>
+        </section>
+
+        {/* ============================================================
+            3.5. FLAGSHIP BESTSELLERS (SINGLE SOURCE OF TRUTH WITH DESKTOP)
+        ============================================================ */}
+        <section className="mt-7 px-5">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-[18px] font-bold tracking-tight text-[#0F172A]">
+                {t("สินค้าตัวเด่นขายดี ✨", "Flagship Picks ✨")}
+              </h2>
+              <p className="text-[12px] font-medium text-[#64748B]">
+                {t(
+                  "คัดตัวท็อปทุกเสาหลัก • กดดูรายละเอียดหรือโหลดฟรีได้ทันที",
+                  "Top picks across all 4 worlds"
+                )}
+              </p>
+            </div>
+          </div>
+
+          {/* Filter Pills (TorraOS Soft Chip Style) */}
+          <div className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {(
+              [
+                { id: "all", label: t("ทั้งหมด", "All") },
+                { id: "tech", label: t("ระบบ GAS", "GAS Apps") },
+                { id: "edu", label: t("สื่อเด็ก", "Kids") },
+                { id: "ebooks", label: t("อีบุ๊ก", "E-Books") },
+                { id: "audio", label: t("เพลงเด็ก", "Music") },
+              ] as { id: FlagshipCategoryId; label: string }[]
+            ).map((tab) => {
+              const active = activeFlagshipTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveFlagshipTab(tab.id)}
+                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-bold transition active:scale-95 cursor-pointer ${
+                    active
+                      ? "bg-[#165DFC] text-white shadow-[0_6px_14px_-3px_rgba(22,93,252,0.40)]"
+                      : "border border-[#E4EEFA] bg-white text-[#475569] hover:bg-[#EFF5FF]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Flagship Product Cards List */}
+          <div className="mt-3 space-y-3">
+            {filteredFlagshipPicks.map((item) => (
+              <Link
+                key={item.id}
+                href={item.href}
+                className="group flex items-center gap-3.5 rounded-[24px] border border-[#E4EEFA] bg-white p-3 shadow-[0_10px_26px_-8px_rgba(37,99,235,0.09)] transition hover:-translate-y-0.5 active:scale-[0.99]"
+              >
+                <div className="relative h-[86px] w-[108px] shrink-0 overflow-hidden rounded-[18px] bg-[#F4F8FE] border border-[#EEF4FC]">
+                  <img
+                    src={item.image}
+                    alt={t(item.titleTh, item.titleEn)}
+                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                  />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <span
+                    className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-bold ${item.badgeClass}`}
+                  >
+                    {t(item.badgeTh, item.badgeEn)}
+                  </span>
+                  <h3 className="mt-1 line-clamp-1 text-[14px] font-bold text-[#0F172A]">
+                    {t(item.titleTh, item.titleEn)}
+                  </h3>
+                  <p className="mt-0.5 line-clamp-1 text-[11.5px] text-[#64748B]">
+                    {t(item.subtitleTh, item.subtitleEn)}
+                  </p>
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-[14px] font-extrabold text-[#165DFC] tabular-nums">
+                        {item.price}
+                      </span>
+                      {item.oldPrice && (
+                        <span className="text-[11px] font-medium text-[#94A3B8] line-through tabular-nums">
+                          {item.oldPrice}
+                        </span>
+                      )}
+                    </div>
+                    <span className="inline-flex items-center gap-0.5 rounded-full bg-[#EFF5FF] px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8] group-hover:bg-[#165DFC] group-hover:text-white transition">
+                      {t(item.ctaTh, item.ctaEn)}
+                      <ChevronRight className="h-3 w-3" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
 

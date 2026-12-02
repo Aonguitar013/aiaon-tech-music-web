@@ -29,6 +29,11 @@ import {
   HomeBrandHeroSlider,
   type HomePillarId,
 } from "@/components/home/HomeBrandHeroSlider";
+import { HOME_FLAGSHIP_PICKS } from "@/data/homeFlagshipData";
+
+const SSOT_BY_ID = Object.fromEntries(
+  HOME_FLAGSHIP_PICKS.map((p) => [p.id, p])
+);
 
 interface PillarProductCard {
   tag: string;
@@ -116,13 +121,13 @@ const PILLAR_WORLDS: Record<HomePillarId, PillarWorldConfig> = {
         tagColor: "bg-blue-100 text-blue-900 border border-blue-200",
         cardAccent: "border-blue-200 hover:border-blue-400",
         ctaAccent: "bg-[#1D4ED8] hover:bg-[#1E40AF] text-white",
-        title: "Digital Vault คลัง 20+ ระบบโรงเรียน",
+        title: SSOT_BY_ID["digital-vault"].titleTh,
         subtitle:
           "แจ้งซ่อม QR Telegram, สุขาภิบาล 3 เวลา, เช็กชื่อ, ห้องเรียนสีขาว 37 หน้า พร้อมคู่มือติดตั้ง",
-        price: "เริ่ม 390 ฿",
-        oldPrice: "990 ฿",
-        image: "/images/v2/tech-mockup-desk-01.webp",
-        href: "/digital-vault",
+        price: SSOT_BY_ID["digital-vault"].price,
+        oldPrice: SSOT_BY_ID["digital-vault"].oldPrice,
+        image: SSOT_BY_ID["digital-vault"].image,
+        href: SSOT_BY_ID["digital-vault"].href,
         cta: "เลือกชมระบบทั้งหมด",
       },
       {
@@ -130,13 +135,13 @@ const PILLAR_WORLDS: Record<HomePillarId, PillarWorldConfig> = {
         tagColor: "bg-indigo-100 text-indigo-900 border border-indigo-200",
         cardAccent: "border-indigo-200 hover:border-indigo-400",
         ctaAccent: "bg-[#4F46E5] hover:bg-[#4338CA] text-white",
-        title: "THE AI TEACHER MASTERY SERIES",
+        title: SSOT_BY_ID["ai-mastery-ebooks"].titleTh,
         subtitle:
           "ซีรีส์ E-Book ครู AI 5 เล่มเจาะลึก: แผนสอน, ข้อสอบ HOTS, ว.PA, วิจัย PLC และ GAS 0 บาท",
-        price: "Boxset 590 ฿",
-        oldPrice: "875 ฿",
-        image: "/images/v2/ebook-vol3-vpa-mastery.webp",
-        href: "/ebooks",
+        price: SSOT_BY_ID["ai-mastery-ebooks"].price,
+        oldPrice: SSOT_BY_ID["ai-mastery-ebooks"].oldPrice,
+        image: SSOT_BY_ID["ai-mastery-ebooks"].image,
+        href: SSOT_BY_ID["ai-mastery-ebooks"].href,
         cta: "ดูซีรีส์ E-Book Vol. 1–5",
       },
       {
@@ -144,13 +149,13 @@ const PILLAR_WORLDS: Record<HomePillarId, PillarWorldConfig> = {
         tagColor: "bg-sky-100 text-sky-900 border border-sky-200",
         cardAccent: "border-sky-200 hover:border-sky-400",
         ctaAccent: "bg-[#0284C7] hover:bg-[#0369A1] text-white",
-        title: "VIP Bundles & AI Caretaker 24 ชม.",
+        title: SSOT_BY_ID["vip-bundles"].titleTh,
         subtitle:
           "แพ็กเหมาสุดคุ้มเบิกงบโรงเรียน/SME หรือติดตั้ง AI เลขาตอบแชต + ตรวจสลิปอัตโนมัติ",
-        price: "เริ่ม 990 ฿",
-        oldPrice: "2,490 ฿",
-        image: "/images/v2/tech-banner-16x9-01.webp",
-        href: "/bundles",
+        price: SSOT_BY_ID["vip-bundles"].price,
+        oldPrice: SSOT_BY_ID["vip-bundles"].oldPrice,
+        image: SSOT_BY_ID["vip-bundles"].image,
+        href: SSOT_BY_ID["vip-bundles"].href,
         cta: "ดูแพ็กเกจเหมาสุดคุ้ม",
       },
     ],
