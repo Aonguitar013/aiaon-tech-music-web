@@ -78,6 +78,10 @@ export function MobileStickyActionBar() {
   const lineHref = getLineOrderUrl(lineConfig.message);
   const isEdu = pathname.startsWith("/edu");
 
+  if (pathname === "/go") {
+    return null;
+  }
+
   return (
     <aside
       aria-label="เมนูลัดบนมือถือ"

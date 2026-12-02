@@ -138,6 +138,10 @@ export function FloatingLINEButton() {
   const { badge, label, message } = getContextLineConfig(pathname);
   const lineHref = getLineOrderUrl(message);
 
+  if (pathname === "/go") {
+    return null;
+  }
+
   return (
     <AnimatePresence>
       {isVisible && (

@@ -231,6 +231,10 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
     (g) => g.id === activePillarId
   );
 
+  if (pathname === "/go") {
+    return null;
+  }
+
   return (
     <header
       ref={navRef}

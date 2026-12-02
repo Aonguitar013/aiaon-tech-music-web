@@ -1,11 +1,17 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useBrandTheme } from "@/components/providers/BrandThemeProvider";
 import { Laptop, Music, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function ThemeToggle() {
+  const pathname = usePathname() || "/";
   const { brandTheme, toggleTheme } = useBrandTheme();
+
+  if (pathname === "/go") {
+    return null;
+  }
 
   return (
     <button
