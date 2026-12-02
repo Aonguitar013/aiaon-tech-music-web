@@ -119,8 +119,9 @@ export function GoMobileHubView({
     {
       id: "tech",
       href: "/digital-vault",
+      audience: t("สำหรับครูข้าราชการ", "For Teachers"),
       title: t("ระบบโรงเรียน GAS", "School Systems"),
-      subtitle: t("0฿/เดือน ใช้ฟรีตลอดชีพ", "0 THB/mo GAS Apps"),
+      subtitle: t("20+ ระบบ 0฿/เดือน & ว.PA", "20+ Zero-Fee Apps"),
       count: t(HOME_PILLAR_COUNTS.tech.th, HOME_PILLAR_COUNTS.tech.en),
       bg: "bg-[#EFF5FF]",
       iconBg: "bg-[#DBEAFE]",
@@ -129,23 +130,12 @@ export function GoMobileHubView({
       Icon: Laptop,
     },
     {
-      id: "edu",
-      href: "/edu",
-      title: t("สื่อเด็ก Edu-Verse", "Edu-Verse Kids"),
-      subtitle: t("นิทาน ใบงาน เพลงเด็ก", "Books & Worksheets"),
-      count: t(HOME_PILLAR_COUNTS.edu.th, HOME_PILLAR_COUNTS.edu.en),
-      bg: "bg-[#FFF5EB]",
-      iconBg: "bg-[#FDE6CE]",
-      iconColor: "text-[#D97706]",
-      pillBg: "bg-[#FDE6CE]/80 text-[#B45309]",
-      Icon: PawPrint,
-    },
-    {
-      id: "ebooks",
-      href: "/ebooks",
-      title: t("อีบุ๊ก & ว.PA", "E-Books & AI"),
-      subtitle: t("คู่มือครูไทย & AI", "Teacher Mastery"),
-      count: t(HOME_PILLAR_COUNTS.ebooks.th, HOME_PILLAR_COUNTS.ebooks.en),
+      id: "prep",
+      href: "/teacher-prep",
+      audience: t("สำหรับครูกำลังสอบ", "For Exam Prep"),
+      title: t("KruRank & เพลงจำ", "KruRank & Songs"),
+      subtitle: t("ติวสอบครูผู้ช่วย & เพลงจำ", "Exam Prep & Songs"),
+      count: t("สอบครูผู้ช่วย", "Teacher Exam"),
       bg: "bg-[#F6F2FF]",
       iconBg: "bg-[#E9DDFD]",
       iconColor: "text-[#7C3AED]",
@@ -153,16 +143,30 @@ export function GoMobileHubView({
       Icon: BookOpen,
     },
     {
-      id: "studio",
-      href: "/line-stickers",
-      title: t("สติกเกอร์ & เพลง", "3D & Audio"),
-      subtitle: t("รับทำ 3D & คลัง BGM", "Stickers & BGM"),
-      count: t(HOME_PILLAR_COUNTS.studio.th, HOME_PILLAR_COUNTS.studio.en),
+      id: "student",
+      href: "/student-vault",
+      audience: t("สำหรับนักเรียน", "For Students"),
+      title: t("พอร์ต TCAS & สติกเกอร์", "TCAS & 3D Stickers"),
+      subtitle: t("เว็บพอร์ต 3D & สติกเกอร์", "Portfolio & 3D Art"),
+      count: t("Student & 3D", "Student & 3D"),
       bg: "bg-[#EEFBF7]",
       iconBg: "bg-[#CCFBF1]",
       iconColor: "text-[#0D9488]",
       pillBg: "bg-[#CCFBF1]/80 text-[#0F766E]",
       Icon: Palette,
+    },
+    {
+      id: "edu",
+      href: "/edu",
+      audience: t("สำหรับพ่อแม่", "For Parents"),
+      title: t("สื่อเด็ก Edu-Verse", "Edu-Verse Kids"),
+      subtitle: t("นิทาน ใบงานไร้จอ เพลงเด็ก", "Books & Kids Songs"),
+      count: t(HOME_PILLAR_COUNTS.edu.th, HOME_PILLAR_COUNTS.edu.en),
+      bg: "bg-[#FFF5EB]",
+      iconBg: "bg-[#FDE6CE]",
+      iconColor: "text-[#D97706]",
+      pillBg: "bg-[#FDE6CE]/80 text-[#B45309]",
+      Icon: PawPrint,
     },
   ];
 
@@ -432,15 +436,22 @@ export function GoMobileHubView({
                   className={`group flex flex-col justify-between rounded-[24px] ${card.bg} border border-white/95 p-4 shadow-[0_8px_22px_-6px_rgba(37,99,235,0.08)] transition duration-200 hover:-translate-y-0.5 active:scale-[0.98]`}
                 >
                   <div>
-                    <div
-                      className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${card.iconBg} ${card.iconColor} shadow-xs`}
-                    >
-                      <Icon className="h-5 w-5 stroke-[2.1]" />
+                    <div className="flex items-center justify-between gap-1.5">
+                      <div
+                        className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl ${card.iconBg} ${card.iconColor} shadow-xs`}
+                      >
+                        <Icon className="h-5 w-5 stroke-[2.1]" />
+                      </div>
+                      <span
+                        className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${card.pillBg}`}
+                      >
+                        {card.audience}
+                      </span>
                     </div>
-                    <h3 className="mt-3 text-[15px] font-bold leading-snug text-[#0F172A]">
+                    <h3 className="mt-2.5 text-[14.5px] font-bold leading-snug text-[#0F172A]">
                       {card.title}
                     </h3>
-                    <p className="mt-0.5 text-[12px] font-medium text-[#64748B]">
+                    <p className="mt-0.5 text-[11.5px] font-medium text-[#64748B]">
                       {card.subtitle}
                     </p>
                   </div>

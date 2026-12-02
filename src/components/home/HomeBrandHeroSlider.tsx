@@ -32,6 +32,8 @@ interface BrandSlideMeta {
   logo: string;
   logoAlt: string;
   shortName: string;
+  audienceTh: string;
+  audienceEn: string;
   bgGradient: string;
   borderTint: string;
   progressBar: string;
@@ -44,6 +46,8 @@ const SLIDES: BrandSlideMeta[] = [
     logo: "/brand/svg/aiaon-tech_lockup_horizontal_fullcolor-on-light.svg",
     logoAlt: "AiAon Tech",
     shortName: "AiAon Tech",
+    audienceTh: "สำหรับครูข้าราชการ",
+    audienceEn: "For Teachers & Schools",
     bgGradient: "from-[#F8FAFF] via-white to-[#EFF6FF]/90",
     borderTint: "border-blue-200/80",
     progressBar: "bg-linear-to-r from-[#2563EB] to-[#0EA5E9]",
@@ -54,6 +58,8 @@ const SLIDES: BrandSlideMeta[] = [
     logo: "/brand/svg/aiaon-edu_lockup_horizontal_fullcolor-on-light.svg",
     logoAlt: "AiAon Edu-Verse by AiAon Tech",
     shortName: "Edu-Verse",
+    audienceTh: "สำหรับพ่อแม่ & เด็กเล็ก",
+    audienceEn: "For Parents & Kids",
     bgGradient: "from-[#FEF9EF] via-white to-[#FFF1F2]/90",
     borderTint: "border-amber-200/90",
     progressBar: "bg-linear-to-r from-[#E11D48] to-[#F59E0B]",
@@ -64,6 +70,8 @@ const SLIDES: BrandSlideMeta[] = [
     logo: "/brand/svg/aiaon-audio_lockup_horizontal_fullcolor-on-light.svg",
     logoAlt: "AiAon Audio by AiAon Tech",
     shortName: "AiAon Audio",
+    audienceTh: "สำหรับครูกำลังสอบ & BGM",
+    audienceEn: "For Exam Prep & BGM",
     bgGradient: "from-[#FFF7ED] via-white to-[#FEF3C7]/70",
     borderTint: "border-orange-200/90",
     progressBar: "bg-linear-to-r from-[#EA580C] to-[#F59E0B]",
@@ -74,6 +82,8 @@ const SLIDES: BrandSlideMeta[] = [
     logo: "/brand/svg/aiaon-studio_lockup_horizontal_fullcolor-on-light.svg",
     logoAlt: "AiAon Studio by AiAon Tech",
     shortName: "AiAon Studio",
+    audienceTh: "สำหรับนักเรียน & 3D",
+    audienceEn: "For Students & 3D",
     bgGradient: "from-[#FAF5FF] via-white to-[#FDF2F8]/90",
     borderTint: "border-purple-200/90",
     progressBar: "bg-linear-to-r from-[#7C3AED] to-[#EC4899]",
@@ -160,7 +170,7 @@ export function HomeBrandHeroSlider({
                   key={s.id}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`relative overflow-hidden rounded-xl sm:rounded-2xl border-2 px-2 py-1.5 sm:px-4 sm:py-3 flex items-center justify-center transition-all cursor-pointer ${
+                  className={`relative overflow-hidden rounded-xl sm:rounded-2xl border-2 px-2 py-1.5 sm:px-4 sm:py-2.5 flex flex-col items-center justify-center gap-0.5 transition-all cursor-pointer ${
                     isActive
                       ? `${s.tabRing} shadow-md scale-[1.01]`
                       : "border-[#E2E8F0] bg-white/85 hover:bg-white hover:border-slate-300 opacity-75 hover:opacity-100"
@@ -169,8 +179,11 @@ export function HomeBrandHeroSlider({
                   <img
                     src={s.logo}
                     alt={s.logoAlt}
-                    className="h-5 sm:h-7 w-auto object-contain"
+                    className="h-5 sm:h-6 w-auto object-contain"
                   />
+                  <span className="text-[10.5px] sm:text-[11px] font-bold text-[#475569] leading-tight">
+                    {t(s.audienceTh, s.audienceEn)}
+                  </span>
                   {isActive && (
                     <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-200/70">
                       <div
