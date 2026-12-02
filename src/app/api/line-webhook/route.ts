@@ -61,11 +61,11 @@ function crc16(data: string): string {
 }
 
 /**
- * Pure TypeScript PromptPay EMVCo Payload Generator for 0835399340
+ * Pure TypeScript PromptPay EMVCo Payload Generator (Business PromptPay: 098-726-2942)
  */
 function generatePromptPayPayload(phone: string, amount?: number): string {
   const cleanPhone = phone.replace(/[^0-9]/g, "");
-  const formattedPhone = "0066" + cleanPhone.substring(1); // 0066835399340
+  const formattedPhone = "0066" + cleanPhone.substring(1); // e.g., 0066987262942
   const tag29Value = `0016A0000006770101110113${formattedPhone}`;
   const tag29 = `29${String(tag29Value.length).padStart(2, "0")}${tag29Value}`;
 
