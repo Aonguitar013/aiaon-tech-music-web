@@ -59,6 +59,32 @@ async function fetchExistingPinnedQueue(): Promise<StickerBriefPayload[]> {
       const parsed = JSON.parse(singleMatch[1]);
       if (parsed && parsed.orderId) return [parsed];
     }
+
+    // Fallback: if the pinned message itself is a JSON document (e.g., STK-..._brief.json)
+    const docFileId: string | undefined = pinned?.document?.file_id;
+    if (docFileId) {
+      const fileInfoRes = await fetch(
+        `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getFile?file_id=${encodeURIComponent(docFileId)}`,
+        { cache: "no-store" }
+      );
+      if (fileInfoRes.ok) {
+        const fileInfo = await fileInfoRes.json();
+        const filePath: string | undefined = fileInfo?.result?.file_path;
+        if (filePath) {
+          const dlRes = await fetch(
+            `https://api.telegram.org/file/bot${TELEGRAM_BOT_TOKEN}/${filePath}`,
+            { cache: "no-store" }
+          );
+          if (dlRes.ok) {
+            const docPayload = await dlRes.json();
+            if (docPayload && docPayload.orderId) {
+              docPayload.telegramJsonFileId = docPayload.telegramJsonFileId || docFileId;
+              return [docPayload];
+            }
+          }
+        }
+      }
+    }
   } catch (err) {
     console.error("[StickerBriefAPI] Error reading existing pinned queue:", err);
   }
@@ -158,6 +184,7 @@ export async function POST(req: NextRequest) {
 
     // 2. Upload full order.json as a Telegram Document to get permanent telegramJsonFileId
     let telegramJsonFileId = "";
+    let telegramDocMessageId: number | undefined;
     if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
       try {
         const jsonBytes = Buffer.from(JSON.stringify(orderPayload, null, 2), "utf-8");
@@ -183,6 +210,7 @@ export async function POST(req: NextRequest) {
         if (docRes.ok) {
           const docJson = await docRes.json();
           telegramJsonFileId = docJson?.result?.document?.file_id || "";
+          telegramDocMessageId = docJson?.result?.message_id;
           orderPayload.telegramJsonFileId = telegramJsonFileId;
         }
       } catch (err) {
@@ -191,8 +219,8 @@ export async function POST(req: NextRequest) {
     }
 
     // 3. Read existing pinned queue and prepend this new order (Rolling Queue of up to 15 orders)
-    //    Each item in the pinned queue stores compact metadata + telegramJsonFileId + telegramPhotoFileId
-    //    so even 15-20 concurrent orders easily fit inside Telegram's 4096-char message limit!
+    //    Guaranteed <= 3900 chars (Telegram hard limit is 4096) by storing compact pointers
+    //    and relying on permanent telegramJsonFileId for full hydration in pull_sticker_orders.py.
     const existingQueue = await fetchExistingPinnedQueue();
     const compactEntry: StickerBriefPayload = {
       orderId,
@@ -218,20 +246,11 @@ export async function POST(req: NextRequest) {
       ...existingQueue.filter((item) => item.orderId !== orderId),
     ].slice(0, 15);
 
-    // Ensure the serialized queue fits comfortably within 3000 chars; if very large, keep full captions on top 5 and rely on telegramJsonFileId for older ones
-    let queueJsonStr = JSON.stringify(mergedQueue);
-    if (queueJsonStr.length > 2800) {
-      const slimQueue = mergedQueue.map((item, idx) =>
-        idx < 4 ? item : { ...item, captions: [] }
-      );
-      queueJsonStr = JSON.stringify(slimQueue);
-    }
-
     const captionsFormatted = captions
       .map((c, idx) => `${String(idx + 1).padStart(2, "0")}. ${c}`)
       .join("\n");
 
-    const telegramText =
+    const buildTelegramText = (queueStr: string, captionsBlock: string) =>
       `🎨✨ [มีคุณครูส่งบรีฟสั่งทำสติกเกอร์ LINE ครบแล้ว!] (คิวสะสม ${mergedQueue.length} รายการ)\n` +
       `━━━━━━━━━━━━━━━\n` +
       `🆔 รหัสออเดอร์ล่าสุด: ${orderId}\n` +
@@ -243,12 +262,53 @@ export async function POST(req: NextRequest) {
       `🏷️ ชื่อชุด (TH/EN): ${stickerTitleTh} / ${stickerTitleEn}\n` +
       `🏪 การวางขาย: ${publishMode}\n` +
       `━━━━━━━━━━━━━━━\n` +
-      `💬 คำพูดทั้ง ${captions.length} แอ็กชัน:\n${captionsFormatted}\n` +
+      `💬 คำพูดทั้ง ${captions.length} แอ็กชัน:\n${captionsBlock}\n` +
       `━━━━━━━━━━━━━━━\n` +
       `🤖 สั่ง AI ใน Antigravity ได้ทันที เพียงพิมพ์ว่า:\n` +
       `"/sticker"\n\n` +
-      `[[STICKER_QUEUE_JSON:${queueJsonStr}]]`;
+      `[[STICKER_QUEUE_JSON:${queueStr}]]`;
 
+    const MAX_TELEGRAM_TEXT = 3900;
+
+    // Level 1: Strip captions from all items that already have telegramJsonFileId (or non-latest items)
+    let queueForPin: Partial<StickerBriefPayload>[] = mergedQueue.map((item, idx) =>
+      idx === 0 && !item.telegramJsonFileId ? item : { ...item, captions: [] }
+    );
+    let queueJsonStr = JSON.stringify(queueForPin);
+    let safeCaptionsBlock = captionsFormatted;
+    let telegramText = buildTelegramText(queueJsonStr, safeCaptionsBlock);
+
+    // Level 2: Ultra-compact pointer objects (full details live safely in telegramJsonFileId)
+    if (telegramText.length > MAX_TELEGRAM_TEXT) {
+      queueForPin = mergedQueue.map((item) => ({
+        orderId: item.orderId,
+        submittedAt: item.submittedAt,
+        teacherName: item.teacherName,
+        packageCode: item.packageCode,
+        stickerCount: item.stickerCount,
+        telegramPhotoFileId: item.telegramPhotoFileId,
+        telegramJsonFileId: item.telegramJsonFileId,
+      }));
+      queueJsonStr = JSON.stringify(queueForPin);
+      telegramText = buildTelegramText(queueJsonStr, safeCaptionsBlock);
+    }
+
+    // Level 3: Trim oldest queue entries until guaranteed <= MAX_TELEGRAM_TEXT
+    while (telegramText.length > MAX_TELEGRAM_TEXT && queueForPin.length > 1) {
+      queueForPin = queueForPin.slice(0, -1);
+      queueJsonStr = JSON.stringify(queueForPin);
+      telegramText = buildTelegramText(queueJsonStr, safeCaptionsBlock);
+    }
+
+    // Level 4: Final guard if even 1 item + long captions exceed limit
+    if (telegramText.length > MAX_TELEGRAM_TEXT) {
+      safeCaptionsBlock =
+        captions.slice(0, 6).map((c, idx) => `${String(idx + 1).padStart(2, "0")}. ${c}`).join("\n") +
+        `\n... (ดูครบ ${captions.length} คำในไฟล์ ${orderId}_brief.json)`;
+      telegramText = buildTelegramText(queueJsonStr, safeCaptionsBlock);
+    }
+
+    let telegramPinned = false;
     if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
       try {
         const msgRes = await fetch(
@@ -263,23 +323,34 @@ export async function POST(req: NextRequest) {
           }
         );
 
+        let messageIdToPin: number | undefined;
         if (msgRes.ok) {
           const msgJson = await msgRes.json();
-          const messageId = msgJson?.result?.message_id;
-          if (messageId) {
-            await fetch(
-              `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/pinChatMessage`,
-              {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  chat_id: TELEGRAM_CHAT_ID,
-                  message_id: messageId,
-                  disable_notification: true,
-                }),
-              }
-            );
-          }
+          messageIdToPin = msgJson?.result?.message_id;
+        } else {
+          const errText = await msgRes.text().catch(() => "");
+          console.error(
+            `[StickerBriefAPI] sendMessage failed (${msgRes.status}, len=${telegramText.length}):`,
+            errText
+          );
+          // Fallback: pin the uploaded JSON document directly so pull_sticker_orders.py still pulls it
+          messageIdToPin = telegramDocMessageId;
+        }
+
+        if (messageIdToPin) {
+          const pinRes = await fetch(
+            `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/pinChatMessage`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                chat_id: TELEGRAM_CHAT_ID,
+                message_id: messageIdToPin,
+                disable_notification: true,
+              }),
+            }
+          );
+          telegramPinned = pinRes.ok;
         }
       } catch (err) {
         console.error("[StickerBriefAPI] Telegram text/pin send failed:", err);
@@ -295,6 +366,8 @@ export async function POST(req: NextRequest) {
       queueSize: mergedQueue.length,
       telegramPhotoFileId,
       telegramJsonFileId,
+      telegramPinned,
+      telegramTextLength: telegramText.length,
       message: "บันทึกบรีฟเข้าคิวและส่งแจ้งเตือนถึงครูอ้นเรียบร้อยแล้วครับ!",
     });
   } catch (err) {
@@ -307,9 +380,16 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET() {
+  let orders: StickerBriefPayload[] = g.__stickerBriefOrders || [];
+  if (orders.length === 0) {
+    orders = await fetchExistingPinnedQueue();
+    if (orders.length > 0) {
+      g.__stickerBriefOrders = orders;
+    }
+  }
   return NextResponse.json({
     status: "success",
-    count: g.__stickerBriefOrders.length,
-    orders: g.__stickerBriefOrders,
+    count: orders.length,
+    orders,
   });
 }
