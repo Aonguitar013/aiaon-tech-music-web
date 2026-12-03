@@ -311,7 +311,7 @@ export function StudentDetailSection({
           <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-tr from-pink-500 via-purple-500 to-cyan-400 p-1 shadow-sm">
             <div className="w-full h-full rounded-[22px] bg-white overflow-hidden relative shadow-inner">
               <Image
-                src="/images/kru_aon_profile.png"
+                src="/images/kru_aon_profile.webp"
                 alt="ครูจิรวัฒน์ เดชเส้ง (ครูอ้น)"
                 fill
                 className="object-cover object-top"

@@ -17,7 +17,6 @@ import {
   Download,
   Scissors,
   HeartHandshake,
-  BookOpenCheck,
   Filter,
 } from "lucide-react";
 import { FaLine } from "react-icons/fa6";
@@ -295,10 +294,12 @@ export function EduHubClient() {
           className="rounded-3xl border border-amber-200/80 bg-white p-5 sm:p-6 shadow-sm space-y-5"
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-amber-100 border border-amber-200 flex items-center justify-center text-amber-800 shrink-0">
-                <BookOpenCheck className="w-5 h-5" />
-              </div>
+            <div className="flex items-center gap-3.5">
+              <img
+                src="/images/kru_aon_edu_chibi.webp"
+                alt="ครูอ้น & น้องแมว — AiAon Edu-Verse"
+                className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover object-top border-2 border-amber-200 bg-[#FFFDF7] shadow-sm shrink-0"
+              />
               <div>
                 <h2 className="text-base sm:text-lg font-extrabold text-[#1E293B]">
                   ออกแบบโดยครูตัวจริง • ตรวจโจทย์และภาพทุกหน้าโดยครูจริง • ขอบเจาะรู 20mm • การ์ดติดป้ายเลขหน้า
@@ -988,7 +989,7 @@ export function EduHubClient() {
             <div className="flex items-center gap-3.5 sm:gap-4">
               <div className="relative shrink-0">
                 <img
-                  src="/images/kru_aon_profile.png"
+                  src="/images/kru_aon_profile.webp"
                   alt={t("ครูอ้น จิรวัฒน์ เดชเส้ง — ผู้สร้างสื่อ AiAon Edu-Verse", "Teacher Aon — Creator of AiAon Edu-Verse")}
                   className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover object-top border-2 border-white ring-2 ring-emerald-300 shadow-sm bg-[#ECE9E2]"
                 />

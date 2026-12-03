@@ -612,7 +612,7 @@ export function AoneProductDetailSection({
         <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-cyan-400 to-indigo-600 p-1 shrink-0 shadow-lg">
           <div className="w-full h-full rounded-full bg-[#FAF8F5] overflow-hidden relative shadow-inner">
             <Image
-              src="/images/kru_aon_profile.png"
+              src="/images/kru_aon_profile.webp"
               alt="ครูจิรวัฒน์ เดชเส้ง (ครูอ้น)"
               fill
               className="object-cover object-top"

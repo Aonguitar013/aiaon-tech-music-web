@@ -824,7 +824,7 @@ export function HomeView() {
                   <div className="absolute -inset-3 rounded-[2rem] bg-linear-to-tr from-blue-200/40 via-amber-200/40 to-teal-200/40 blur-xl pointer-events-none" />
                   <div className="relative w-60 h-60 sm:w-72 sm:h-72 rounded-[2rem] overflow-hidden border-4 border-white shadow-xl bg-[#F0ECE4] ring-1 ring-amber-200/80">
                     <Image
-                      src="/images/kru_aon_profile.png"
+                      src="/images/kru_aon_profile.webp"
                       alt="ครูจิรวัฒน์ เดชเส้ง (ครูอ้น)"
                       fill
                       className="object-cover object-top"

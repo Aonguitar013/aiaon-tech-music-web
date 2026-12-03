@@ -502,7 +502,7 @@ export function ServicesView() {
               <div className="flex items-center gap-4">
                 <div className="relative shrink-0 hidden sm:block">
                   <img
-                    src="/images/kru_aon_profile.png"
+                    src="/images/kru_aon_profile.webp"
                     alt="ครูอ้น จิรวัฒน์ เดชเส้ง — สถาปนิกระบบ AiAon Tech"
                     className="w-16 h-16 rounded-2xl object-cover object-top border-2 border-white ring-2 ring-[#BFDBFE] shadow-sm bg-[#ECE9E2]"
                   />
@@ -667,7 +667,7 @@ export function ServicesView() {
             <div className="flex flex-col sm:flex-row items-center lg:items-start gap-6 text-center sm:text-left max-w-2xl">
               <div className="relative shrink-0">
                 <img
-                  src="/images/kru_aon_profile.png"
+                  src="/images/kru_aon_profile.webp"
                   alt="ครูอ้น จิรวัฒน์ เดชเส้ง — วิทยากร Generative AI เพื่อการศึกษา"
                   className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover object-top border-2 border-[#FDE68A] shadow-sm bg-[#ECE9E2]"
                 />

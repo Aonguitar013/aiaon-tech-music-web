@@ -55,7 +55,7 @@ export function PrologueVisualSection() {
         }}
       >
         <img
-          src="/images/kru_aon_profile.png"
+          src="/images/kru_aon_profile.webp"
           alt="ครูอ้น จิรวัฒน์ เดชเส้ง — โรงเรียนหาดใหญ่วิทยาลัย"
           className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover object-top border-2 border-[#0E7490]/30 shrink-0 bg-[#ECE9E2]"
         />

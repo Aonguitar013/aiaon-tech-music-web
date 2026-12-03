@@ -513,7 +513,7 @@ export function AboutMasterView() {
               <div className="lg:col-span-4 flex flex-col items-center">
                 <div className="relative w-56 h-64 sm:w-64 sm:h-72 rounded-3xl overflow-hidden border border-[#E2E8F0] bg-[#ECE9E2] shadow-sm">
                   <Image
-                    src="/images/kru_aon_profile.png"
+                    src="/images/kru_aon_profile.webp"
                     alt="ครูอ้น จิรวัฒน์ เดชเส้ง — ผู้ก่อตั้ง AiAon"
                     fill
                     className="object-cover object-top"

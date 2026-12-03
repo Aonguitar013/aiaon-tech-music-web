@@ -326,7 +326,7 @@ export function BundleDetailSection({
         <div className="flex flex-col md:flex-row items-center gap-8">
           <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden border-2 border-cyan-400/50 shadow-[0_0_30px_rgba(6,182,212,0.3)] flex-shrink-0 bg-[#FAF8F5]">
             <Image
-              src="/images/kru_aon_profile.png"
+              src="/images/kru_aon_profile.webp"
               alt="ครูจิรวัฒน์ เดชเส้ง (ครูอ้น)"
               fill
               className="object-cover object-top"

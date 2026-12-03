@@ -900,7 +900,7 @@ export function FreebiesView({ initialFreebies }: FreebiesViewProps) {
           <div className="mt-10 rounded-3xl bg-white shadow-2xs border border-[#E2E8F0] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 text-left">
               <img
-                src="/images/kru_aon_profile.png"
+                src="/images/kru_aon_profile.webp"
                 alt="ครูอ้น จิรวัฒน์ เดชเส้ง — LINE OA @deu6776s"
                 className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover object-top border-2 border-white ring-2 ring-[#06C755]/40 shrink-0 bg-[#ECE9E2]"
               />

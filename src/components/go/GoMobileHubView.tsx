@@ -718,9 +718,9 @@ export function GoMobileHubView({
           <div className="flex items-center justify-between rounded-[22px] border border-[#E4EEFA] bg-white/90 px-4 py-3 text-[12px] text-[#475569] shadow-[0_6px_18px_rgba(37,99,235,0.05)]">
             <div className="flex items-center gap-2.5 min-w-0">
               <img
-                src="/images/kru_aon_profile.png"
+                src="/images/kru_aon_profile.webp"
                 alt="ครูอ้น จิรวัฒน์ เดชเส้ง"
-                className="h-9 w-9 shrink-0 rounded-full border-2 border-[#DBEAFE] object-cover"
+                className="h-9 w-9 shrink-0 rounded-full border-2 border-[#DBEAFE] object-cover object-top"
               />
               <div className="min-w-0">
                 <p className="truncate font-bold text-[#0F172A]">

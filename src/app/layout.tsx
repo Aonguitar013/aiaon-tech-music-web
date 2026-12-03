@@ -69,12 +69,21 @@ export const metadata: Metadata = {
     siteName: "AiAon Tech Ecosystem",
     locale: "th_TH",
     type: "website",
+    images: [
+      {
+        url: "/brand/og-main.jpg",
+        width: 1200,
+        height: 630,
+        alt: "AiAon Tech — Intelligent Technology. More Human Life.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "AiAon Tech — คลังระบบ Google Apps Script & สื่อการสอน AI โดย ครูอ้น",
     description:
       "เสกงานเอกสารโรงเรียน & งานเรียนให้เสร็จในคลิกเดียว ด้วย 20 ระบบ Google Apps Script สำเร็จรูป, กลุ่มติวสอบครูผู้ช่วย และสื่อการสอน AI",
+    images: ["/brand/og-main.jpg"],
   },
   icons: {
     icon: [

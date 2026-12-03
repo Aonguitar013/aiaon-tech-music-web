@@ -301,7 +301,7 @@ export default function TermsPage() {
                 <div className="flex flex-col sm:flex-row items-center gap-4">
                   <div className="relative shrink-0">
                     <img
-                      src="/images/kru_aon_profile.png"
+                      src="/images/kru_aon_profile.webp"
                       alt="ครูอ้น จิรวัฒน์ เดชเส้ง — ผู้ก่อตั้ง AiAon"
                       className="w-16 h-16 rounded-2xl object-cover object-top border-2 border-white ring-2 ring-[#BFDBFE] shadow-sm bg-[#ECE9E2]"
                     />

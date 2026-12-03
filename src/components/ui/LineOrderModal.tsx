@@ -261,7 +261,7 @@ export function LineOrderModal({
               <div className="flex items-center gap-3.5">
                 <div className="relative shrink-0">
                   <img
-                    src="/images/kru_aon_profile.png"
+                    src="/images/kru_aon_profile.webp"
                     alt="ครูอ้น จิรวัฒน์ เดชเส้ง — LINE OA @deu6776s"
                     className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover object-top border-2 border-white ring-2 ring-[#06C755]/40 shadow-sm bg-[#ECE9E2]"
                   />

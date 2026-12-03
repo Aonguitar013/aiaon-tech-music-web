@@ -363,7 +363,7 @@ export function EbookDetailSection({
           <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-tr from-[#2563EB] via-[#0E7490] to-[#D97706] p-1 shadow-md">
             <div className="w-full h-full rounded-[22px] bg-[#FAF8F5] overflow-hidden relative">
               <Image
-                src="/images/kru_aon_profile.png"
+                src="/images/kru_aon_profile.webp"
                 alt="ครูจิรวัฒน์ เดชเส้ง (ครูอ้น)"
                 fill
                 className="object-cover object-top"
