@@ -69,7 +69,7 @@ const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     tagTh: "กิจกรรมไร้จอ • ขยับร่างกาย",
     tagEn: "Screen-Free Action Song",
     durationLabel: "0:35",
-    cover: "/edu/bb01/mockup-01-cover.webp",
+    cover: "/audio/kids-preview/covers/mus-ac02.webp",
     audioSrc: "/audio/kids-preview/mus-ac02.mp3?v=hook",
   },
   {
@@ -80,7 +80,7 @@ const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     tagTh: "กิจวัตรเช้า-ก่อนนอน • แก๊ง 6 แมว",
     tagEn: "Morning & Bedtime Routine • 6 Cats",
     durationLabel: "0:35",
-    cover: "/edu/rt01/mockup-01-cover.webp",
+    cover: "/audio/kids-preview/covers/mus-rt01.webp",
     audioSrc: "/audio/kids-preview/mus-rt01.mp3?v=hook",
   },
   {
@@ -91,7 +91,7 @@ const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     tagTh: "ดนตรี & จังหวะ • ข้าวต้ม",
     tagEn: "Music & Rhythm • KhaoTom",
     durationLabel: "0:35",
-    cover: "/edu/st04/01_cover.webp",
+    cover: "/audio/kids-preview/covers/mus-ac01.webp",
     audioSrc: "/audio/kids-preview/mus-ac01.mp3?v=hook",
   },
   {
@@ -102,7 +102,7 @@ const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     tagTh: "EF เปิดเทอม • น้องบ็อบ",
     tagEn: "Brave School Prep • Bob",
     durationLabel: "0:35",
-    cover: "/edu/st05/01_cover.webp",
+    cover: "/audio/kids-preview/covers/mus-ef01.webp",
     audioSrc: "/audio/kids-preview/mus-ef01.mp3?v=hook",
   },
   {
@@ -113,7 +113,7 @@ const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     tagTh: "สุขอนามัยก่อนกินข้าว",
     tagEn: "Hygiene & Handwashing",
     durationLabel: "0:35",
-    cover: "/edu/st02/01_cover.webp",
+    cover: "/audio/kids-preview/covers/mus-rt02.webp",
     audioSrc: "/audio/kids-preview/mus-rt02.mp3?v=hook",
   },
   {
@@ -124,7 +124,7 @@ const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     tagTh: "ฝึกวินัย & รับผิดชอบ",
     tagEn: "Clean-Up & Discipline",
     durationLabel: "0:35",
-    cover: "/edu/st03/01_cover.webp",
+    cover: "/audio/kids-preview/covers/mus-rt03.webp",
     audioSrc: "/audio/kids-preview/mus-rt03.mp3?v=hook",
   },
   {
@@ -135,7 +135,7 @@ const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     tagTh: "EF สมาธิ ป.1 • แซลมอน",
     tagEn: "Grade 1 EF Focus • Salmon",
     durationLabel: "0:35",
-    cover: "/edu/st06/01_cover.webp",
+    cover: "/audio/kids-preview/covers/mus-ef02.webp",
     audioSrc: "/audio/kids-preview/mus-ef02.mp3?v=hook",
   },
   {
@@ -146,7 +146,7 @@ const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     tagTh: "กิจวัตรตอนเช้า • ทำเองได้",
     tagEn: "Morning Independence Routine",
     durationLabel: "0:35",
-    cover: "/edu/ef01/mockup-01-cover.webp",
+    cover: "/audio/kids-preview/covers/mus-rt04.webp",
     audioSrc: "/audio/kids-preview/mus-rt04.mp3?v=hook",
   },
   {
@@ -157,7 +157,7 @@ const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     tagTh: "มารยาทไทย • น้องดำ & มามิ",
     tagEn: "Thai Manners & Family",
     durationLabel: "0:35",
-    cover: "/edu/sn01/mockup-01-cover.webp",
+    cover: "/audio/kids-preview/covers/mus-ed01.webp",
     audioSrc: "/audio/kids-preview/mus-ed01.mp3?v=hook",
   },
 ];
