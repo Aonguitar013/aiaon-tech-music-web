@@ -35,6 +35,7 @@ import { VinylRecordMockup } from "@/components/music-store/VinylRecordMockup";
 import { MusicDetailSection } from "@/components/music-store/MusicDetailSection";
 import { HIDDEN_MUSIC_STORE_CODES } from "@/config/catalogVisibility";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
+import { KidsMusicSpotifyPlayer } from "@/components/edu/KidsMusicSpotifyPlayer";
 
 type MusicCategory = "ALL" | "MNEMONIC" | "BGM_PA" | "BACKING_STUDIO" | "CUSTOM";
 
@@ -396,6 +397,15 @@ export function MusicStoreView() {
           2. QUICK-LISTEN ALBUM TRACKLIST + CATEGORY FILTER BAR
       ================================================================= */}
       <section id="tracklist" className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 space-y-10 scroll-mt-20">
+        {/* Featured Spotify-Style Real 9-Song Edu-Verse Kids Music Playlist */}
+        <KidsMusicSpotifyPlayer
+          id="kids-playlist"
+          variant="editorial"
+          ctaHref="/edu"
+          ctaLabelTh="ดูสื่อ & นิทาน 6 แมว"
+          ctaLabelEn="Explore Edu-Verse"
+        />
+
         {/* Clean Category Bar */}
         <div className="rounded-3xl bg-white border border-[#E2E8F0] p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">

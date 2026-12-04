@@ -24,6 +24,7 @@ import { EDU_CATALOG, getEduOrderLineUrl } from "@/lib/eduCatalog";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
 import { TrustGuaranteeBox } from "@/components/ui/TrustGuaranteeBox";
 import { EduWorksheetFlatlayShowcase } from "@/components/edu/EduWorksheetFlatlayShowcase";
+import { KidsMusicSpotifyPlayer } from "@/components/edu/KidsMusicSpotifyPlayer";
 
 type AudienceMode = "home" | "class";
 type GoalFilterId =
@@ -710,6 +711,17 @@ export function EduHubClient() {
             })}
           </div>
         </section>
+
+        {/* ============================================================
+            BLOCK 4.5: SPOTIFY-STYLE 9 REAL KIDS SONGS HOOK PLAYLIST
+        ============================================================ */}
+        <KidsMusicSpotifyPlayer
+          id="kids-playlist"
+          variant="editorial"
+          ctaHref="/music-store"
+          ctaLabelTh="ดูคลังเพลง & ชีตฟรี"
+          ctaLabelEn="Music Store & Sheets"
+        />
 
         {/* ============================================================
             BLOCK 5: REAL WORKSHEET + IPAD FLATLAY SHOWCASE & HOW IT WORKS

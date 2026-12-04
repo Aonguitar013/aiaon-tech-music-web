@@ -17,6 +17,7 @@ import {
 import { EDU_CATALOG } from "@/lib/eduCatalog";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
 import type { HomePillarId } from "@/components/home/HomeBrandHeroSlider";
+import { KidsMusicSpotifyPlayer } from "@/components/edu/KidsMusicSpotifyPlayer";
 
 // =========================================================================
 // 1. TOP SCROLL PROGRESS BAR
@@ -1001,6 +1002,14 @@ export function LiveTryItPlayground({
             )}
           </p>
         </div>
+
+        {/* Featured Spotify-Style Real 9-Song Kids Music Playlist on Desktop */}
+        <KidsMusicSpotifyPlayer
+          variant="editorial"
+          ctaHref="/music-store"
+          ctaLabelTh="ดูเพลงเต็ม + ชีตฟรี"
+          ctaLabelEn="Full Album & Sheets"
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* MINI APP 1: AIAON AUDIO LIVE GROOVE */}

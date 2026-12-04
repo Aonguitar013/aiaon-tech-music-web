@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Bell,
@@ -23,10 +23,6 @@ import {
   FileCheck2,
   Music,
   ExternalLink,
-  Play,
-  Pause,
-  SkipBack,
-  SkipForward,
   Volume2,
   Wrench,
   Palette,
@@ -42,131 +38,11 @@ import {
   HOME_PILLAR_COUNTS,
   type FlagshipCategoryId,
 } from "@/data/homeFlagshipData";
+import { KidsMusicSpotifyPlayer } from "@/components/edu/KidsMusicSpotifyPlayer";
 
 interface GoMobileHubViewProps {
   embeddedOnHome?: boolean;
   onRequestFullSite?: () => void;
-}
-
-interface KidsPlaylistTrack {
-  id: string;
-  code: string;
-  titleTh: string;
-  titleEn: string;
-  tagTh: string;
-  tagEn: string;
-  durationLabel: string;
-  cover: string;
-  audioSrc: string;
-}
-
-const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
-  {
-    id: "mus-ac02",
-    code: "MUS-AC02",
-    titleTh: "วางจอแล้วมาขยับตัว (ท่อนฮุค)",
-    titleEn: "Screen-Free Move & Groove (Hook)",
-    tagTh: "กิจกรรมไร้จอ • ขยับร่างกาย",
-    tagEn: "Screen-Free Action Song",
-    durationLabel: "0:35",
-    cover: "/audio/kids-preview/covers/mus-ac02.webp",
-    audioSrc: "/audio/kids-preview/mus-ac02.mp3?v=hook",
-  },
-  {
-    id: "mus-rt01",
-    code: "MUS-RT01",
-    titleTh: "แปรงฟันชึกๆ ชั่กๆ (ท่อนฮุค)",
-    titleEn: "Sparkly Toothbrushing Song (Hook)",
-    tagTh: "กิจวัตรเช้า-ก่อนนอน • แก๊ง 6 แมว",
-    tagEn: "Morning & Bedtime Routine • 6 Cats",
-    durationLabel: "0:35",
-    cover: "/audio/kids-preview/covers/mus-rt01.webp",
-    audioSrc: "/audio/kids-preview/mus-rt01.mp3?v=hook",
-  },
-  {
-    id: "mus-ac01",
-    code: "MUS-AC01",
-    titleTh: "กลองหัวใจตึกตัก (ท่อนฮุค)",
-    titleEn: "Heartbeat Drum Rhythm (Hook)",
-    tagTh: "ดนตรี & จังหวะ • ข้าวต้ม",
-    tagEn: "Music & Rhythm • KhaoTom",
-    durationLabel: "0:35",
-    cover: "/audio/kids-preview/covers/mus-ac01.webp",
-    audioSrc: "/audio/kids-preview/mus-ac01.mp3?v=hook",
-  },
-  {
-    id: "mus-ef01",
-    code: "MUS-EF01",
-    titleTh: "ไปโรงเรียนไม่ร้องไห้ (ท่อนฮุค)",
-    titleEn: "Brave First Day at School (Hook)",
-    tagTh: "EF เปิดเทอม • น้องบ็อบ",
-    tagEn: "Brave School Prep • Bob",
-    durationLabel: "0:35",
-    cover: "/audio/kids-preview/covers/mus-ef01.webp",
-    audioSrc: "/audio/kids-preview/mus-ef01.mp3?v=hook",
-  },
-  {
-    id: "mus-rt02",
-    code: "MUS-RT02",
-    titleTh: "ล้างมือฟองนุ่ม ปุ๊งๆ (ท่อนฮุค)",
-    titleEn: "7-Step Happy Handwashing (Hook)",
-    tagTh: "สุขอนามัยก่อนกินข้าว",
-    tagEn: "Hygiene & Handwashing",
-    durationLabel: "0:35",
-    cover: "/audio/kids-preview/covers/mus-rt02.webp",
-    audioSrc: "/audio/kids-preview/mus-rt02.mp3?v=hook",
-  },
-  {
-    id: "mus-rt03",
-    code: "MUS-RT03",
-    titleTh: "เก็บของเล่นเข้ากล่อง (ท่อนฮุค)",
-    titleEn: "Tidy Up Toys Together (Hook)",
-    tagTh: "ฝึกวินัย & รับผิดชอบ",
-    tagEn: "Clean-Up & Discipline",
-    durationLabel: "0:35",
-    cover: "/audio/kids-preview/covers/mus-rt03.webp",
-    audioSrc: "/audio/kids-preview/mus-rt03.mp3?v=hook",
-  },
-  {
-    id: "mus-ef02",
-    code: "MUS-EF02",
-    titleTh: "นักสืบจิ๋วส่องหาสมาธิ (ท่อนฮุค)",
-    titleEn: "Little Detective Focus Song (Hook)",
-    tagTh: "EF สมาธิ ป.1 • แซลมอน",
-    tagEn: "Grade 1 EF Focus • Salmon",
-    durationLabel: "0:35",
-    cover: "/audio/kids-preview/covers/mus-ef02.webp",
-    audioSrc: "/audio/kids-preview/mus-ef02.mp3?v=hook",
-  },
-  {
-    id: "mus-rt04",
-    code: "MUS-RT04",
-    titleTh: "ตื่นเช้าจัดกระเป๋าไปโรงเรียน (ท่อนฮุค)",
-    titleEn: "Morning Backpack Ready (Hook)",
-    tagTh: "กิจวัตรตอนเช้า • ทำเองได้",
-    tagEn: "Morning Independence Routine",
-    durationLabel: "0:35",
-    cover: "/audio/kids-preview/covers/mus-rt04.webp",
-    audioSrc: "/audio/kids-preview/mus-rt04.mp3?v=hook",
-  },
-  {
-    id: "mus-ed01",
-    code: "MUS-ED01",
-    titleTh: "สงกรานต์แสนดี (ท่อนฮุค)",
-    titleEn: "Sweet Songkran Manners (Hook)",
-    tagTh: "มารยาทไทย • น้องดำ & มามิ",
-    tagEn: "Thai Manners & Family",
-    durationLabel: "0:35",
-    cover: "/audio/kids-preview/covers/mus-ed01.webp",
-    audioSrc: "/audio/kids-preview/mus-ed01.mp3?v=hook",
-  },
-];
-
-function formatAudioTime(sec: number): string {
-  if (!Number.isFinite(sec) || sec < 0) return "0:00";
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
-  return `${m}:${s < 10 ? "0" : ""}${s}`;
 }
 
 export function GoMobileHubView({
@@ -183,107 +59,12 @@ export function GoMobileHubView({
   const [showConciergeModal, setShowConciergeModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
 
-  // Interactive WOW Studio states (Real Spotify-style Kids Music Playlist)
+  // Interactive WOW Studio states
   const [wowTab, setWowTab] = useState<"audio" | "gas">("audio");
-  const [currentTrackIdx, setCurrentTrackIdx] = useState(0);
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const [audioCurrentTime, setAudioCurrentTime] = useState(0);
-  const [audioDuration, setAudioDuration] = useState(35);
+  const [audioPauseSignal, setAudioPauseSignal] = useState(0);
   const [gasCompareMode, setGasCompareMode] = useState<"after" | "before">(
     "after"
   );
-
-  const audioElRef = useRef<HTMLAudioElement | null>(null);
-  const currentTrack = KIDS_PLAYLIST_TRACKS[currentTrackIdx];
-
-  const stopAudioPreview = () => {
-    const el = audioElRef.current;
-    if (el) {
-      el.pause();
-    }
-    setIsPlayingAudio(false);
-  };
-
-  const playTrackAtIndex = (index: number) => {
-    const safeIdx =
-      ((index % KIDS_PLAYLIST_TRACKS.length) + KIDS_PLAYLIST_TRACKS.length) %
-      KIDS_PLAYLIST_TRACKS.length;
-    const targetTrack = KIDS_PLAYLIST_TRACKS[safeIdx];
-    setCurrentTrackIdx(safeIdx);
-    setAudioCurrentTime(0);
-
-    const el = audioElRef.current;
-    if (!el) return;
-
-    const currentSrcAttr = el.getAttribute("src");
-    if (currentSrcAttr !== targetTrack.audioSrc) {
-      el.pause();
-      el.setAttribute("src", targetTrack.audioSrc);
-    }
-    el.currentTime = 0;
-
-    const playPromise = el.play();
-    if (playPromise !== undefined) {
-      playPromise
-        .then(() => setIsPlayingAudio(true))
-        .catch(() => {
-          // Fallback: if browser needs canplay before playing
-          const onReady = () => {
-            el.removeEventListener("canplay", onReady);
-            el.play()
-              .then(() => setIsPlayingAudio(true))
-              .catch(() => setIsPlayingAudio(false));
-          };
-          el.addEventListener("canplay", onReady, { once: true });
-        });
-    }
-  };
-
-  const handleToggleAudio = () => {
-    const el = audioElRef.current;
-    if (!el) return;
-
-    if (!el.paused) {
-      el.pause();
-      setIsPlayingAudio(false);
-    } else {
-      if (!el.getAttribute("src")) {
-        el.setAttribute("src", currentTrack.audioSrc);
-      }
-      el.play()
-        .then(() => setIsPlayingAudio(true))
-        .catch(() => setIsPlayingAudio(false));
-    }
-  };
-
-  const handleSelectTrackRow = (index: number) => {
-    if (index === currentTrackIdx) {
-      handleToggleAudio();
-    } else {
-      playTrackAtIndex(index);
-    }
-  };
-
-  const handleSeekAudio = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const nextTime = Number(e.target.value);
-    const el = audioElRef.current;
-    if (el && Number.isFinite(nextTime)) {
-      el.currentTime = nextTime;
-      setAudioCurrentTime(nextTime);
-    }
-  };
-
-  useEffect(() => {
-    const el = audioElRef.current;
-    if (el && !el.getAttribute("src")) {
-      el.setAttribute("src", KIDS_PLAYLIST_TRACKS[0].audioSrc);
-    }
-    return () => {
-      if (el) {
-        el.pause();
-      }
-    };
-  }, []);
 
   const filteredFlagshipPicks = useMemo(() => {
     if (activeFlagshipTab === "all") return HOME_FLAGSHIP_PICKS;
@@ -489,11 +270,6 @@ export function GoMobileHubView({
       href: "/bundles",
     },
   ];
-
-  const audioProgressPercent =
-    audioDuration > 0
-      ? Math.min(100, Math.round((audioCurrentTime / audioDuration) * 100))
-      : 0;
 
   return (
     <div className="min-h-screen w-full bg-[#EAF2FC] font-prompt text-[#0F172A] overflow-x-hidden selection:bg-[#2563EB]/20">
@@ -745,22 +521,6 @@ export function GoMobileHubView({
             BLOCK 3. INTERACTIVE WOW STUDIO (SPOTIFY-STYLE KIDS PLAYLIST + GAS)
         ============================================================ */}
         <section className="mt-7 px-5">
-          <audio
-            ref={audioElRef}
-            preload="metadata"
-            onPlay={() => setIsPlayingAudio(true)}
-            onPause={() => setIsPlayingAudio(false)}
-            onTimeUpdate={(e) =>
-              setAudioCurrentTime(e.currentTarget.currentTime)
-            }
-            onLoadedMetadata={(e) => {
-              if (Number.isFinite(e.currentTarget.duration)) {
-                setAudioDuration(e.currentTarget.duration);
-              }
-            }}
-            onEnded={() => playTrackAtIndex(currentTrackIdx + 1)}
-          />
-
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-[18px] font-bold tracking-tight text-[#0F172A]">
@@ -796,7 +556,7 @@ export function GoMobileHubView({
               <button
                 type="button"
                 onClick={() => {
-                  stopAudioPreview();
+                  setAudioPauseSignal((n) => n + 1);
                   setWowTab("gas");
                 }}
                 className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl text-[12.5px] font-bold transition cursor-pointer ${
@@ -812,206 +572,13 @@ export function GoMobileHubView({
 
             {wowTab === "audio" ? (
               <div className="mt-3.5">
-                {/* Spotify-Style Now Playing Deck (Warm Editorial) */}
-                <div className="rounded-2xl border border-[#CCFBF1] bg-gradient-to-br from-[#F0FDFA] via-[#FFFDF7] to-[#FFF7ED] p-3.5">
-                  <div className="flex items-center gap-3">
-                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 border-white bg-white shadow-md">
-                      <img
-                        src={currentTrack.cover}
-                        alt={t(currentTrack.titleTh, currentTrack.titleEn)}
-                        className="h-full w-full object-cover"
-                      />
-                      {isPlayingAudio && (
-                        <span className="absolute right-1 bottom-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#0F766E] text-white shadow-xs">
-                          <Music className="h-3 w-3 animate-pulse" />
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="inline-flex items-center rounded-full bg-[#CCFBF1] px-2 py-0.5 text-[10px] font-bold text-[#0F766E]">
-                          {isPlayingAudio
-                            ? t("กำลังเล่น • ท่อนฮุค 35 วิ", "PLAYING • 35s HOOK")
-                            : t("ท่อนฮุค 35 วิ • ครบ 9 เพลง", "35s HOOK • ALL 9 SONGS")}
-                        </span>
-                        <span className="text-[11px] font-bold text-[#64748B] tabular-nums">
-                          {currentTrackIdx + 1}/{KIDS_PLAYLIST_TRACKS.length}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-1 truncate text-[15px] font-extrabold text-[#0F172A]">
-                        {t(currentTrack.titleTh, currentTrack.titleEn)}
-                      </h3>
-                      <p className="truncate text-[12px] font-medium text-[#475569]">
-                        {t(currentTrack.tagTh, currentTrack.tagEn)} •{" "}
-                        {currentTrack.code}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Scrubbable Progress Bar */}
-                  <div className="mt-3">
-                    <input
-                      type="range"
-                      min={0}
-                      max={Math.max(1, Math.floor(audioDuration))}
-                      value={Math.min(
-                        Math.floor(audioDuration),
-                        Math.floor(audioCurrentTime)
-                      )}
-                      onChange={handleSeekAudio}
-                      aria-label={t("เลื่อนเวลาเพลง", "Seek audio position")}
-                      className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[#CCFBF1] accent-[#0F766E]"
-                      style={{
-                        background: `linear-gradient(to right, #0F766E ${audioProgressPercent}%, #CCFBF1 ${audioProgressPercent}%)`,
-                      }}
-                    />
-                    <div className="mt-1 flex items-center justify-between text-[11px] font-semibold text-[#64748B] tabular-nums">
-                      <span>{formatAudioTime(audioCurrentTime)}</span>
-                      <span>{formatAudioTime(audioDuration)}</span>
-                    </div>
-                  </div>
-
-                  {/* Spotify-Style Playback Bar */}
-                  <div className="mt-2.5 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => playTrackAtIndex(currentTrackIdx - 1)}
-                        aria-label={t("เพลงก่อนหน้า", "Previous track")}
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#CCFBF1] bg-white text-[#0F766E] transition hover:bg-[#F0FDFA] active:scale-95 cursor-pointer"
-                      >
-                        <SkipBack className="h-4 w-4 fill-current" />
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={handleToggleAudio}
-                        aria-label={
-                          isPlayingAudio
-                            ? t("หยุดชั่วคราว", "Pause")
-                            : t("เล่นเพลง", "Play")
-                        }
-                        className={`flex h-11 w-11 items-center justify-center rounded-full text-white shadow-[0_6px_16px_-3px_rgba(15,118,110,0.45)] transition active:scale-95 cursor-pointer ${
-                          isPlayingAudio
-                            ? "bg-[#E11D48] hover:bg-[#BE123C]"
-                            : "bg-[#0F766E] hover:bg-[#115E59]"
-                        }`}
-                      >
-                        {isPlayingAudio ? (
-                          <Pause className="h-5 w-5 fill-current" />
-                        ) : (
-                          <Play className="ml-0.5 h-5 w-5 fill-current" />
-                        )}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => playTrackAtIndex(currentTrackIdx + 1)}
-                        aria-label={t("เพลงถัดไป", "Next track")}
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#CCFBF1] bg-white text-[#0F766E] transition hover:bg-[#F0FDFA] active:scale-95 cursor-pointer"
-                      >
-                        <SkipForward className="h-4 w-4 fill-current" />
-                      </button>
-                    </div>
-
-                    <Link
-                      href="/music-store"
-                      className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-[#CCFBF1] bg-white px-3.5 text-[12px] font-bold text-[#0F766E] transition hover:bg-[#F0FDFA]"
-                    >
-                      <span>{t("ดูเพลงเต็ม + ชีตฟรี", "Full Album")}</span>
-                      <ChevronRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Spotify-Style Clickable Playlist Rows (All 9 Songs) */}
-                <div className="mt-3 max-h-[320px] overflow-y-auto divide-y divide-[#F1F5F9] rounded-2xl border border-[#E4EEFA] bg-[#FAFBFD] px-2 py-1">
-                  {KIDS_PLAYLIST_TRACKS.map((track, idx) => {
-                    const isActive = idx === currentTrackIdx;
-                    const isRowPlaying = isActive && isPlayingAudio;
-                    return (
-                      <button
-                        key={track.id}
-                        type="button"
-                        onClick={() => handleSelectTrackRow(idx)}
-                        className={`flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-left transition cursor-pointer ${
-                          isActive
-                            ? "bg-[#F0FDFA]"
-                            : "hover:bg-white active:scale-[0.99]"
-                        }`}
-                      >
-                        {/* Track Number or Active Pulse Bars */}
-                        <div className="flex w-5 shrink-0 items-center justify-center">
-                          {isRowPlaying ? (
-                            <span
-                              className="flex h-3.5 items-end gap-[2px]"
-                              aria-hidden="true"
-                            >
-                              <span className="w-[3px] h-2 animate-pulse rounded-full bg-[#0F766E]" />
-                              <span className="w-[3px] h-3.5 animate-pulse rounded-full bg-[#EA580C]" />
-                              <span className="w-[3px] h-2.5 animate-pulse rounded-full bg-[#0F766E]" />
-                            </span>
-                          ) : (
-                            <span
-                              className={`text-[11.5px] font-bold tabular-nums ${
-                                isActive ? "text-[#0F766E]" : "text-[#94A3B8]"
-                              }`}
-                            >
-                              {String(idx + 1).padStart(2, "0")}
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Mini Album Cover */}
-                        <div className="h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-white bg-white shadow-xs">
-                          <img
-                            src={track.cover}
-                            alt={t(track.titleTh, track.titleEn)}
-                            className="h-full w-full object-cover"
-                          />
-                        </div>
-
-                        {/* Track Info */}
-                        <div className="min-w-0 flex-1">
-                          <p
-                            className={`truncate text-[13px] font-bold ${
-                              isActive ? "text-[#0F766E]" : "text-[#0F172A]"
-                            }`}
-                          >
-                            {t(track.titleTh, track.titleEn)}
-                          </p>
-                          <p className="truncate text-[11.5px] text-[#64748B]">
-                            {t(track.tagTh, track.tagEn)}
-                          </p>
-                        </div>
-
-                        {/* Duration + Play Icon */}
-                        <div className="flex shrink-0 items-center gap-2">
-                          <span className="text-[11px] font-semibold text-[#94A3B8] tabular-nums">
-                            {track.durationLabel}
-                          </span>
-                          <span
-                            className={`flex h-7 w-7 items-center justify-center rounded-full ${
-                              isRowPlaying
-                                ? "bg-[#E11D48] text-white"
-                                : isActive
-                                  ? "bg-[#0F766E] text-white"
-                                  : "bg-white text-[#0F766E] border border-[#E2E8F0]"
-                            }`}
-                          >
-                            {isRowPlaying ? (
-                              <Pause className="h-3.5 w-3.5 fill-current" />
-                            ) : (
-                              <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
-                            )}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
+                <KidsMusicSpotifyPlayer
+                  variant="compact"
+                  pauseSignal={audioPauseSignal}
+                  ctaHref="/music-store"
+                  ctaLabelTh="ดูเพลงเต็ม + ชีตฟรี"
+                  ctaLabelEn="Full Album"
+                />
               </div>
             ) : (
               <div className="mt-3.5">
