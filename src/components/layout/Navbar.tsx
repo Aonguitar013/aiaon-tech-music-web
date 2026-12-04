@@ -248,7 +248,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
         {/* Master Brand Logo (Official Outlined SVG — AiAon Brand Kit V2.0) */}
         <Link
           href="/"
-          aria-label="AiAon Tech — หน้าแรก"
+          aria-label={t("AiAon Tech — หน้าแรก", "AiAon Tech — Home")}
           className="shrink-0 inline-flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-xl py-1 pr-0 sm:pr-2"
         >
           <img
@@ -260,7 +260,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
 
         {/* Desktop 4-Pillar Mega Navigation (>= 1024px) */}
         <nav
-          aria-label="เมนูหลัก 4 เสาหลัก"
+          aria-label={t("เมนูหลัก 4 เสาหลัก", "Main 4-pillar navigation")}
           className="hidden lg:flex items-center gap-1"
           onMouseLeave={scheduleCloseDesktopMenu}
         >
@@ -421,7 +421,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger
-              aria-label="เปิดเมนูหลัก"
+              aria-label={t("เปิดเมนูหลัก", "Open main menu")}
               className="p-2 sm:p-2.5 rounded-xl bg-white border border-[#E2E8F0] text-[#0F172A] hover:bg-[#FFFFFF] transition-colors cursor-pointer"
             >
               <Menu className="h-5 w-5" />
@@ -464,7 +464,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                               {group.label}
                             </div>
                             <div className="text-[11px] text-[#64748B]">
-                              {group.thaiLabel}
+                              {t(group.thaiLabel, group.enSubtitle)}
                             </div>
                           </div>
                         </div>
@@ -497,7 +497,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center justify-between gap-1.5">
                                     <span className="text-sm font-semibold text-[#0F172A] truncate">
-                                      {item.label}
+                                      {t(item.label, item.labelEn)}
                                     </span>
                                     {item.badge && (
                                       <span
@@ -506,12 +506,12 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                                           getBadgeStyles(item.badgeTone)
                                         )}
                                       >
-                                        {item.badge}
+                                        {t(item.badge, item.badgeEn ?? item.badge)}
                                       </span>
                                     )}
                                   </div>
                                   <p className="text-xs text-[#475569] line-clamp-1 mt-0.5">
-                                    {item.description}
+                                    {t(item.description, item.descriptionEn)}
                                   </p>
                                 </div>
                               </Link>
@@ -530,7 +530,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                 >
                   <span className="flex items-center gap-2">
                     <Gift className="w-4 h-4" />
-                    คลังของแจกฟรี (Freebies)
+                    {t("คลังของแจกฟรี (Freebies)", "Freebies Vault (0 THB)")}
                   </span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
@@ -542,7 +542,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                       className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#0F172A] text-white font-prompt text-sm font-semibold"
                     >
                       <LayoutDashboard className="w-4 h-4" />
-                      แผงควบคุมสมาชิก
+                      {t("แผงควบคุมสมาชิก", "Member Console")}
                     </Link>
                     <button
                       type="button"
@@ -550,7 +550,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                       className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#FFF1F2] text-[#BE123C] border border-[#FECDD3] font-prompt text-sm font-semibold cursor-pointer"
                     >
                       <LogOut className="w-4 h-4" />
-                      ออกจากระบบ
+                      {t("ออกจากระบบ", "Sign Out")}
                     </button>
                   </div>
                 ) : (
@@ -559,7 +559,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                     className="mt-2 flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#0F172A] text-white font-prompt text-sm font-semibold"
                   >
                     <LogIn className="w-4 h-4" />
-                    เข้าสู่ระบบ / คอนโซล
+                    {t("เข้าสู่ระบบ / คอนโซล", "Sign In / Console")}
                   </Link>
                 )}
               </div>
@@ -586,7 +586,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                   {activeGroup.label}
                 </span>
                 <span className="text-xs font-prompt text-[#64748B]">
-                  · {activeGroup.thaiLabel}
+                  · {t(activeGroup.thaiLabel, activeGroup.enSubtitle)}
                 </span>
               </div>
               <span className="text-[11px] font-prompt text-[#64748B]">
@@ -615,7 +615,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-prompt text-sm font-semibold text-[#0F172A] group-hover:text-[#2563EB] transition-colors truncate">
-                          {item.label}
+                          {t(item.label, item.labelEn)}
                         </span>
                         {item.badge && (
                           <span
@@ -624,12 +624,12 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                               getBadgeStyles(item.badgeTone)
                             )}
                           >
-                            {item.badge}
+                            {t(item.badge, item.badgeEn ?? item.badge)}
                           </span>
                         )}
                       </div>
                       <p className="font-prompt text-xs text-[#475569] line-clamp-1 mt-0.5">
-                        {item.description}
+                        {t(item.description, item.descriptionEn)}
                       </p>
                     </div>
                   </Link>

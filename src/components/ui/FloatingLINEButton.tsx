@@ -5,122 +5,138 @@ import { FaLine } from "react-icons/fa6";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { getLineOrderUrl } from "@/lib/line";
+import { useSiteLang, type SiteLang } from "@/components/providers/LanguageProvider";
 
-function getContextLineConfig(pathname: string): {
+function getContextLineConfig(pathname: string, lang: SiteLang): {
   badge: string;
   label: string;
   message: string;
 } {
+  const isEn = lang === "en";
   if (pathname.startsWith("/edu")) {
     return {
-      badge: "AiAon Edu-Verse สื่อเด็กเล็ก",
-      label: "ปรึกษา / สั่งสื่อเด็กไร้จอ & นิทาน",
-      message:
-        "สวัสดีครับครูอ้น สนใจสื่อกิจกรรมไร้จอ & นิทานภาพแก๊ง 6 แมว AiAon Edu-Verse ครับ รบกวนแนะนำชุดที่เหมาะกับวัยลูกด้วยครับ 🐾🙏",
+      badge: isEn ? "AiAon Edu-Verse · Kids Media" : "AiAon Edu-Verse สื่อเด็กเล็ก",
+      label: isEn ? "Consult / Order Kids Books & Stories" : "ปรึกษา / สั่งสื่อเด็กไร้จอ & นิทาน",
+      message: isEn
+        ? "Hi Kru Aon! I'm interested in AiAon Edu-Verse screen-free activity books & storybooks. Could you recommend a set for my child? 🐾🙏"
+        : "สวัสดีครับครูอ้น สนใจสื่อกิจกรรมไร้จอ & นิทานภาพแก๊ง 6 แมว AiAon Edu-Verse ครับ รบกวนแนะนำชุดที่เหมาะกับวัยลูกด้วยครับ 🐾🙏",
     };
   }
   if (pathname.startsWith("/playbook")) {
     return {
       badge: "AI Teacher Playbook 100 Prompts",
-      label: "ขอ Magic Link ปลดล็อกคู่มือครู",
-      message:
-        "สวัสดีครับครูอ้น ขอรับ Magic Link ปลดล็อกคู่มือครู THE AI TEACHER PLAYBOOK (100 Prompts) ครับ 📘🙏",
+      label: isEn ? "Get Magic Link to Unlock Playbook" : "ขอ Magic Link ปลดล็อกคู่มือครู",
+      message: isEn
+        ? "Hi Kru Aon! I'd like the Magic Link to unlock THE AI TEACHER PLAYBOOK (100 Prompts) 📘🙏"
+        : "สวัสดีครับครูอ้น ขอรับ Magic Link ปลดล็อกคู่มือครู THE AI TEACHER PLAYBOOK (100 Prompts) ครับ 📘🙏",
     };
   }
   if (pathname.startsWith("/ebooks")) {
     return {
       badge: "AiAon E-Books (Vol. 1–5)",
-      label: "สั่งซื้อ E-Book / Boxset ครู AI",
-      message:
-        "สวัสดีครับครูอ้น สนใจสั่งซื้อ E-Book ซีรีส์ THE AI TEACHER MASTERY SERIES (Vol. 1–5) / คลัง E-Book ครูไทยครับ รบกวนขอรายละเอียดและวิธีสั่งซื้อด้วยครับ 📘🙏",
+      label: isEn ? "Order E-Books / AI Teacher Boxset" : "สั่งซื้อ E-Book / Boxset ครู AI",
+      message: isEn
+        ? "Hi Kru Aon! I'm interested in ordering THE AI TEACHER MASTERY SERIES (Vol. 1–5) / E-Books 📘🙏"
+        : "สวัสดีครับครูอ้น สนใจสั่งซื้อ E-Book ซีรีส์ THE AI TEACHER MASTERY SERIES (Vol. 1–5) / คลัง E-Book ครูไทยครับ รบกวนขอรายละเอียดและวิธีสั่งซื้อด้วยครับ 📘🙏",
     };
   }
   if (pathname.startsWith("/line-stickers")) {
     return {
-      badge: "AiAon Studio สติกเกอร์ 3D",
-      label: "สั่งทำสติกเกอร์ LINE / อิโมจิ 3D",
-      message:
-        "สวัสดีครับครูอ้น สนใจสั่งทำสติกเกอร์ LINE 3D / LINE Emoji คาแรกเตอร์ส่วนตัวครับ รบกวนขอรายละเอียดแพ็กเกจด้วยครับ 🎨🙏",
+      badge: isEn ? "AiAon Studio · 3D Stickers" : "AiAon Studio สติกเกอร์ 3D",
+      label: isEn ? "Order Custom 3D LINE Stickers / Emoji" : "สั่งทำสติกเกอร์ LINE / อิโมจิ 3D",
+      message: isEn
+        ? "Hi Kru Aon! I'm interested in ordering custom 3D LINE Stickers / LINE Emoji from photos 🎨🙏"
+        : "สวัสดีครับครูอ้น สนใจสั่งทำสติกเกอร์ LINE 3D / LINE Emoji คาแรกเตอร์ส่วนตัวครับ รบกวนขอรายละเอียดแพ็กเกจด้วยครับ 🎨🙏",
     };
   }
   if (pathname.startsWith("/ai-caretaker")) {
     return {
       badge: "AI Caretaker VIP",
-      label: "จองคิวติดตั้ง AI เลขาส่วนตัว",
-      message:
-        "สวัสดีครับครูอ้น สนใจบริการติดตั้งระบบ AI ผู้ช่วยส่วนตัวดูแลเครื่อง 24 ชม. (AI Caretaker VIP) อยากปรึกษาสเปกคอมและแพ็กเกจที่เหมาะสมครับ 🙏",
+      label: isEn ? "Book 24/7 AI Assistant Setup" : "จองคิวติดตั้ง AI เลขาส่วนตัว",
+      message: isEn
+        ? "Hi Kru Aon! I'm interested in booking the AI Caretaker VIP 24/7 assistant setup 🙏"
+        : "สวัสดีครับครูอ้น สนใจบริการติดตั้งระบบ AI ผู้ช่วยส่วนตัวดูแลเครื่อง 24 ชม. (AI Caretaker VIP) อยากปรึกษาสเปกคอมและแพ็กเกจที่เหมาะสมครับ 🙏",
     };
   }
   if (pathname.startsWith("/teacher-prep")) {
     return {
-      badge: "AiAon Prep ครูผู้ช่วย",
-      label: "สมัคร VIP ติวสอบ / รับข้อสอบ",
-      message:
-        "สวัสดีครับครูอ้น สนใจเข้ากลุ่มติวสอบครูผู้ช่วย Telegram VIP และคลังข้อสอบของ AiAon Prep ครับ รบกวนขอรายละเอียดการสมัครด้วยครับ 🙏",
+      badge: isEn ? "AiAon Prep · Teacher Exam" : "AiAon Prep ครูผู้ช่วย",
+      label: isEn ? "Join VIP Exam Prep Group" : "สมัคร VIP ติวสอบ / รับข้อสอบ",
+      message: isEn
+        ? "Hi Kru Aon! I'm interested in joining the AiAon Prep Telegram VIP group 🙏"
+        : "สวัสดีครับครูอ้น สนใจเข้ากลุ่มติวสอบครูผู้ช่วย Telegram VIP และคลังข้อสอบของ AiAon Prep ครับ รบกวนขอรายละเอียดการสมัครด้วยครับ 🙏",
     };
   }
   if (pathname.startsWith("/music-store") || pathname.startsWith("/music-templates")) {
     return {
       badge: "AiAon Music Studio",
-      label: "สั่งซื้อเพลง / จ้างทำเพลงใหม่",
-      message:
-        "สวัสดีครับครูอ้น สนใจสั่งซื้อเพลงลิขสิทธิ์ (Commercial Audio) / สอบถามเรทสั่งทำเพลงประจำโรงเรียนและองค์กร (Custom Song) ครับ 🎵🙏",
+      label: isEn ? "Order BGM / Custom Song Production" : "สั่งซื้อเพลง / จ้างทำเพลงใหม่",
+      message: isEn
+        ? "Hi Kru Aon! I'm interested in royalty-free BGM or custom song production 🎵🙏"
+        : "สวัสดีครับครูอ้น สนใจสั่งซื้อเพลงลิขสิทธิ์ (Commercial Audio) / สอบถามเรทสั่งทำเพลงประจำโรงเรียนและองค์กร (Custom Song) ครับ 🎵🙏",
     };
   }
   if (pathname.startsWith("/bundles")) {
     return {
       badge: "VIP Bundle Deals",
-      label: "ปรึกษาแพ็กเกจเหมาสุดคุ้ม",
-      message:
-        "สวัสดีครับครูอ้น สนใจโปรโมชันมัดรวมระบบ (VIP Bundle Deals) อยากปรึกษาว่าควรเลือกแพ็กเกจไหนให้เหมาะกับโรงเรียนครับ 🙏",
+      label: isEn ? "Consult Value Bundle Packages" : "ปรึกษาแพ็กเกจเหมาสุดคุ้ม",
+      message: isEn
+        ? "Hi Kru Aon! I'd like to ask about VIP Bundle Deals for schools/teams 🙏"
+        : "สวัสดีครับครูอ้น สนใจโปรโมชันมัดรวมระบบ (VIP Bundle Deals) อยากปรึกษาว่าควรเลือกแพ็กเกจไหนให้เหมาะกับโรงเรียนครับ 🙏",
     };
   }
   if (pathname.startsWith("/digital-vault")) {
     return {
-      badge: "Digital Vault 20 ระบบ",
-      label: "สอบถาม / สั่งซื้อระบบครู",
-      message:
-        "สวัสดีครับครูอ้น กำลังดูคลังระบบอัตโนมัติ (Digital Vault 20 ระบบ) อยากปรึกษาการเลือกซื้อระบบและออปชันติดตั้งพร้อมใช้ (VIP Setup) ครับ 🙏",
+      badge: isEn ? "Digital Vault · 20 Systems" : "Digital Vault 20 ระบบ",
+      label: isEn ? "Consult / Order School Systems" : "สอบถาม / สั่งซื้อระบบครู",
+      message: isEn
+        ? "Hi Kru Aon! I'm browsing Digital Vault (20 Systems) and would like to inquire about ordering & VIP Setup 🙏"
+        : "สวัสดีครับครูอ้น กำลังดูคลังระบบอัตโนมัติ (Digital Vault 20 ระบบ) อยากปรึกษาการเลือกซื้อระบบและออปชันติดตั้งพร้อมใช้ (VIP Setup) ครับ 🙏",
     };
   }
   if (pathname.startsWith("/student-vault")) {
     return {
-      badge: "Student Hub คลังนักเรียน",
-      label: "สั่งซื้อเว็บพอร์ต / คัมภีร์ AI",
-      message:
-        "สวัสดีครับครูอ้น สนใจระบบในคลังนักเรียน (เว็บพอร์ตฟอลิโอ TCAS 3D / ระบบเช็คการบ้าน / คัมภีร์ AI) รบกวนขอคำแนะนำและวิธีสั่งซื้อครับ 🙏",
+      badge: isEn ? "Student Hub · 3D Portfolio" : "Student Hub คลังนักเรียน",
+      label: isEn ? "Order 3D Portfolio / AI Guide" : "สั่งซื้อเว็บพอร์ต / คัมภีร์ AI",
+      message: isEn
+        ? "Hi Kru Aon! I'm interested in the 3D Web Portfolio / Student Vault tools 🙏"
+        : "สวัสดีครับครูอ้น สนใจระบบในคลังนักเรียน (เว็บพอร์ตฟอลิโอ TCAS 3D / ระบบเช็คการบ้าน / คัมภีร์ AI) รบกวนขอคำแนะนำและวิธีสั่งซื้อครับ 🙏",
     };
   }
   if (pathname.startsWith("/services")) {
     return {
       badge: "Custom Dev & Speaker",
-      label: "จ้างพัฒนาระบบ / เชิญวิทยากร",
-      message:
-        "สวัสดีครับครูอ้น สนใจจ้างพัฒนาระบบ Web App ตามสั่ง / เชิญเป็นวิทยากรอบรม AI ให้กับหน่วยงาน รบกวนขอใบเสนอราคาและคิวว่างครับ 🙏",
+      label: isEn ? "Hire Custom Dev / Invite Speaker" : "จ้างพัฒนาระบบ / เชิญวิทยากร",
+      message: isEn
+        ? "Hi Kru Aon! I'd like to inquire about custom web app development or inviting you as an AI workshop speaker 🙏"
+        : "สวัสดีครับครูอ้น สนใจจ้างพัฒนาระบบ Web App ตามสั่ง / เชิญเป็นวิทยากรอบรม AI ให้กับหน่วยงาน รบกวนขอใบเสนอราคาและคิวว่างครับ 🙏",
     };
   }
   if (pathname.startsWith("/freebies")) {
     return {
-      badge: "คลังของแจกฟรี",
-      label: "ขอรหัสปลดล็อกไฟล์ฟรี",
-      message:
-        "สวัสดีครับครูอ้น ทักมาจากหน้าคลังของแจกฟรี (Freebies) รบกวนขอรหัสผ่านปลดล็อกและลิงก์ดาวน์โหลดโค้ดฟรีครับ 🎁🙏",
+      badge: isEn ? "Freebies Vault (0 THB)" : "คลังของแจกฟรี",
+      label: isEn ? "Get Freebies Unlock Code" : "ขอรหัสปลดล็อกไฟล์ฟรี",
+      message: isEn
+        ? "Hi Kru Aon! I'm reaching out from the Freebies page for the unlock code and download links 🎁🙏"
+        : "สวัสดีครับครูอ้น ทักมาจากหน้าคลังของแจกฟรี (Freebies) รบกวนขอรหัสผ่านปลดล็อกและลิงก์ดาวน์โหลดโค้ดฟรีครับ 🎁🙏",
     };
   }
   if (pathname.startsWith("/about")) {
     return {
-      badge: "ติดต่อครูอ้น",
-      label: "ทักทาย / สอบถามระบบ",
-      message:
-        "สวัสดีครับครูอ้น ติดตามผลงานจากหน้าเกี่ยวกับเรา สนใจปรึกษาเรื่องระบบดิจิทัล / งานรีวิวและวิทยากรครับ 🙏",
+      badge: isEn ? "Contact Kru Aon" : "ติดต่อครูอ้น",
+      label: isEn ? "Say Hi / Consult Projects" : "ทักทาย / สอบถามระบบ",
+      message: isEn
+        ? "Hi Kru Aon! I read your story on aiaon.tech and would like to connect regarding digital systems or collaborations 🙏"
+        : "สวัสดีครับครูอ้น ติดตามผลงานจากหน้าเกี่ยวกับเรา สนใจปรึกษาเรื่องระบบดิจิทัล / งานรีวิวและวิทยากรครับ 🙏",
     };
   }
 
   return {
     badge: "AiAon Tech (@deu6776s)",
-    label: "ปรึกษาระบบ / สอบถามฟรี",
-    message:
-      "สวัสดีครับครูอ้น เข้ามาชมเว็บไซต์ www.aiaon.tech สนใจปรึกษาเรื่องระบบอัตโนมัติสำหรับโรงเรียน / เพลงลิขสิทธิ์ / บริการ AI ครับ 🙏",
+    label: isEn ? "Free Consultation / Ask Kru Aon" : "ปรึกษาระบบ / สอบถามฟรี",
+    message: isEn
+      ? "Hi Kru Aon! I visited www.aiaon.tech and would like to ask about your school automation systems, audio, or AI services 🙏"
+      : "สวัสดีครับครูอ้น เข้ามาชมเว็บไซต์ www.aiaon.tech สนใจปรึกษาเรื่องระบบอัตโนมัติสำหรับโรงเรียน / เพลงลิขสิทธิ์ / บริการ AI ครับ 🙏",
   };
 }
 
@@ -128,6 +144,7 @@ export function FloatingLINEButton() {
   const [isVisible, setIsVisible] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const pathname = usePathname() || "/";
+  const { lang } = useSiteLang();
 
   // Show button after a short delay for better UX
   useEffect(() => {
@@ -135,7 +152,7 @@ export function FloatingLINEButton() {
     return () => clearTimeout(timer);
   }, []);
 
-  const { badge, label, message } = getContextLineConfig(pathname);
+  const { badge, label, message } = getContextLineConfig(pathname, lang);
   const lineHref = getLineOrderUrl(message);
 
   if (pathname === "/go") {

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Inter, Prompt, Geist } from "next/font/google";
 import "./globals.css";
 import React from "react";
 import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/layout/Navbar";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MouseGlowGrid } from "@/components/layout/MouseGlowGrid";
-import { FaYoutube, FaTiktok, FaFacebook, FaLine } from "react-icons/fa6";
 import { BrandThemeProvider } from "@/components/providers/BrandThemeProvider";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -16,7 +15,6 @@ import { MobileStickyActionBar } from "@/components/layout/MobileStickyActionBar
 import { LineModalProvider } from "@/components/ui/LineOrderModal";
 import Maintenance from "@/components/Maintenance";
 import { MarketingPixels } from "@/components/analytics/MarketingPixels";
-import { getLineOrderUrl } from "@/lib/line";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -158,125 +156,9 @@ export default function RootLayout({
               </main>
 
               {/* ============================================================
-                  FOOTER — Warm Premium Editorial V2.0
+                  FOOTER — Warm Premium Editorial V2.0 (TH | EN Bilingual)
               ============================================================ */}
-              <footer
-                id="footer"
-                data-aiaon-shell=""
-                className="border-t border-[#E2E8F0] bg-[#F8FAFC] text-[#1E293B] mt-24 py-14 relative overflow-hidden z-10"
-              >
-                <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-4 gap-10 text-left relative z-10 w-full">
-                  {/* Brand */}
-                  <div className="space-y-3.5 md:col-span-1">
-                    <Link href="/" aria-label="AiAon Tech" className="inline-block">
-                      <img
-                        src="/brand/svg/aiaon-tech_lockup_tagline_fullcolor-on-light.svg"
-                        alt="AiAon Tech — Intelligent Technology. More Human Life."
-                        className="h-11 w-auto"
-                      />
-                    </Link>
-                    <p className="text-[#475569] text-sm font-prompt leading-relaxed">
-                      สตูดิโอนวัตกรรม สื่อการสอน และงานดนตรี โดย ครูอ้น (Teacher · Musician · Maker)
-                    </p>
-                  </div>
-
-                  {/* 4-Pillar Quick Links */}
-                  <div className="space-y-3">
-                    <h3 className="text-[#0F172A] font-bold font-prompt text-sm uppercase tracking-wider">
-                      Ecosystem Pillars
-                    </h3>
-                    <ul className="space-y-2 text-[#475569] text-sm font-prompt">
-                      <li><Link href="/digital-vault" className="hover:text-[#2563EB] transition-colors">01 คลังระบบโรงเรียน (Digital Vault)</Link></li>
-                      <li><Link href="/krurank" className="hover:text-[#2563EB] transition-colors">01 ทำเนียบครูผู้ช่วย (KruRank AI)</Link></li>
-                      <li><Link href="/edu" className="hover:text-[#92400E] font-medium text-[#0F172A] transition-colors">02 สื่อเด็กเล็ก Hybrid QR (AiAon Edu-Verse)</Link></li>
-                      <li><Link href="/ebooks" className="hover:text-[#92400E] transition-colors">02 คลัง E-Book ครูไทย &amp; ติวสอบ</Link></li>
-                      <li><Link href="/line-stickers" className="hover:text-[#6D28D9] transition-colors">03 สติกเกอร์ LINE 3D &amp; อิโมจิ (AiAon Studio)</Link></li>
-                      <li><Link href="/music-store" className="hover:text-[#0F766E] transition-colors">03 ร้านเพลงช่วยจำ &amp; BGM (AiAon Audio)</Link></li>
-                    </ul>
-                  </div>
-
-                  {/* Resources & Legal */}
-                  <div className="space-y-3">
-                    <h3 className="text-[#0F172A] font-bold font-prompt text-sm uppercase tracking-wider">
-                      คลัง &amp; นโยบาย
-                    </h3>
-                    <ul className="space-y-2 text-[#475569] text-sm font-prompt">
-                      <li><Link href="/bundles" className="hover:text-[#2563EB] transition-colors">แพ็กเกจเหมาสุดคุ้ม (Bundles)</Link></li>
-                      <li><Link href="/freebies" className="hover:text-[#92400E] transition-colors">ของแจกฟรี (Freebies)</Link></li>
-                      <li><Link href="/about" className="hover:text-[#0F172A] transition-colors">เกี่ยวกับครูอ้น (About AiAon)</Link></li>
-                      <li><a href="/brand/AiAon_Brand_Kit_v2.0.zip" download className="hover:text-[#2563EB] transition-colors">ดาวน์โหลด Brand Kit V2.0 (.ZIP)</a></li>
-                      <li><Link href="/terms" className="hover:text-[#0F172A] transition-colors">เงื่อนไขการใช้งาน (Terms)</Link></li>
-                      <li><Link href="/privacy" className="hover:text-[#0F172A] transition-colors">นโยบายความเป็นส่วนตัว (PDPA)</Link></li>
-                      <li><Link href="/refund" className="hover:text-[#0F172A] transition-colors">นโยบายการคืนเงิน (Refund)</Link></li>
-                    </ul>
-                  </div>
-
-                  {/* Social */}
-                  <div className="space-y-3">
-                    <h3 className="text-[#0F172A] font-bold font-prompt text-sm uppercase tracking-wider">
-                      Connect With iAon
-                    </h3>
-                    <div className="flex gap-2.5">
-                      <a
-                        href="https://www.youtube.com/@aiaontech"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2.5 rounded-xl bg-white border border-[#E2E8F0] text-[#475569] hover:text-red-600 hover:border-red-200 transition-all shadow-2xs"
-                        title="YouTube"
-                        aria-label="YouTube"
-                      >
-                        <FaYoutube className="w-5 h-5" />
-                      </a>
-                      <a
-                        href="https://www.tiktok.com/@aiaontech"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2.5 rounded-xl bg-white border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] hover:border-slate-300 transition-all shadow-2xs"
-                        title="TikTok"
-                        aria-label="TikTok"
-                      >
-                        <FaTiktok className="w-5 h-5" />
-                      </a>
-                      <a
-                        href="https://www.facebook.com/iAontech"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2.5 rounded-xl bg-white border border-[#E2E8F0] text-[#475569] hover:text-[#2563EB] hover:border-blue-200 transition-all shadow-2xs"
-                        title="Facebook"
-                        aria-label="Facebook"
-                      >
-                        <FaFacebook className="w-5 h-5" />
-                      </a>
-                      <a
-                        href={getLineOrderUrl(
-                          "สวัสดีครับครูอ้น ติดต่อสอบถามข้อมูลระบบดิจิทัล / เพลงลิขสิทธิ์ / บริการ AI จากเว็บไซต์ www.aiaon.tech ครับ 🙏"
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2.5 rounded-xl bg-[#06C755] text-[#052E16] hover:bg-[#05b34c] transition-all shadow-2xs"
-                        title="LINE OA (@deu6776s)"
-                        aria-label="LINE OA (@deu6776s)"
-                      >
-                        <FaLine className="w-5 h-5" />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Copyright & Legal Links Bar */}
-                <div className="border-t border-[#E2E8F0] mt-10 pt-6 pb-20 pr-20 text-[#64748B] font-prompt text-xs relative z-10 flex flex-col md:flex-row items-center justify-between gap-4 max-w-[1240px] mx-auto px-4 sm:px-6">
-                  <p suppressHydrationWarning>
-                    © {new Date().getFullYear()} AiAon Tech Ecosystem · One Universe, Different Worlds.
-                  </p>
-                  <div className="flex items-center gap-5">
-                    <a href="/terms" className="hover:text-[#0F172A] transition-colors">เงื่อนไขการใช้งาน</a>
-                    <span>•</span>
-                    <a href="/privacy" className="hover:text-[#0F172A] transition-colors">PDPA</a>
-                    <span>•</span>
-                    <a href="/refund" className="hover:text-[#0F172A] transition-colors">นโยบายคืนเงิน</a>
-                  </div>
-                </div>
-              </footer>
+              <SiteFooter />
             </>
           )}
 

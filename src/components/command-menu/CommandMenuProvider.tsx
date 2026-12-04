@@ -8,6 +8,7 @@ import {
   ArrowRight, CornerDownLeft, Sparkles, Tag, ArrowUp, ArrowDown
 } from "lucide-react";
 import { COMMAND_MENU_ITEMS, CommandMenuItem } from "./commandMenuData";
+import { useSiteLang } from "@/components/providers/LanguageProvider";
 
 interface CommandMenuContextType {
   isOpen: boolean;
@@ -27,15 +28,16 @@ export const useCommandMenu = () => useContext(CommandMenuContext);
 
 type CategoryFilter = "all" | "systems" | "ebooks" | "freebies" | "bundles" | "pages";
 
-const CATEGORIES: { id: CategoryFilter; label: string; icon: React.ElementType }[] = [
-  { id: "all", label: "ทั้งหมด", icon: Compass },
-  { id: "systems", label: "ระบบ GAS", icon: Laptop },
-  { id: "ebooks", label: "E-Books", icon: BookOpen },
-  { id: "freebies", label: "แจกฟรี 🎁", icon: Gift },
-  { id: "bundles", label: "บันเดิล", icon: Layers },
+const CATEGORIES: { id: CategoryFilter; label: string; labelEn: string; icon: React.ElementType }[] = [
+  { id: "all", label: "ทั้งหมด", labelEn: "All", icon: Compass },
+  { id: "systems", label: "ระบบ GAS", labelEn: "GAS Systems", icon: Laptop },
+  { id: "ebooks", label: "E-Books", labelEn: "E-Books", icon: BookOpen },
+  { id: "freebies", label: "แจกฟรี 🎁", labelEn: "Freebies 🎁", icon: Gift },
+  { id: "bundles", label: "บันเดิล", labelEn: "Bundles", icon: Layers },
 ];
 
 export function CommandMenuProvider({ children }: { children: React.ReactNode }) {
+  const { t } = useSiteLang();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
@@ -187,7 +189,10 @@ export function CommandMenuProvider({ children }: { children: React.ReactNode })
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={handleInputKeyDown}
-                  placeholder="พิมพ์เพื่อค้นหานิทาน, ใบงาน, รหัส EDU/AONE, E-Book, ของแจกฟรี..."
+                  placeholder={t(
+                    "พิมพ์เพื่อค้นหานิทาน, ใบงาน, รหัส EDU/AONE, E-Book, ของแจกฟรี...",
+                    "Search storybooks, worksheets, codes (EDU/AONE), E-Books, freebies..."
+                  )}
                   className="flex-1 bg-transparent text-[#0F172A] placeholder-slate-400 text-sm sm:text-base outline-none font-prompt"
                 />
                 {query && (
@@ -221,12 +226,12 @@ export function CommandMenuProvider({ children }: { children: React.ReactNode })
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5" />
-                      <span>{cat.label}</span>
+                      <span>{t(cat.label, cat.labelEn)}</span>
                     </button>
                   );
                 })}
                 <span className="ml-auto text-[11px] text-slate-500 hidden sm:inline px-2 font-medium">
-                  พบ {filteredItems.length} รายการ
+                  {t(`พบ ${filteredItems.length} รายการ`, `${filteredItems.length} items found`)}
                 </span>
               </div>
 
@@ -238,9 +243,14 @@ export function CommandMenuProvider({ children }: { children: React.ReactNode })
                 {filteredItems.length === 0 ? (
                   <div className="py-12 text-center text-slate-500 space-y-2">
                     <Search className="w-8 h-8 mx-auto opacity-30" />
-                    <p className="text-sm font-medium text-slate-700">ไม่พบผลการค้นหาสำหรับ &ldquo;{query}&rdquo;</p>
+                    <p className="text-sm font-medium text-slate-700">
+                      {t(`ไม่พบผลการค้นหาสำหรับ “${query}”`, `No results found for “${query}”`)}
+                    </p>
                     <p className="text-xs text-slate-500">
-                      ลองค้นหาด้วยรหัส เช่น EDU-ST06, AONE01, EB01 หรือคำว่า &ldquo;นิทาน&rdquo;, &ldquo;แจกฟรี&rdquo;
+                      {t(
+                        "ลองค้นหาด้วยรหัส เช่น EDU-ST06, AONE01, EB01 หรือคำว่า “นิทาน”, “แจกฟรี”",
+                        "Try searching by code like EDU-ST06, AONE01, EB01 or keywords like “Storybook”, “Free”"
+                      )}
                     </p>
                   </div>
                 ) : (
@@ -311,15 +321,15 @@ export function CommandMenuProvider({ children }: { children: React.ReactNode })
                   <span className="flex items-center gap-1">
                     <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[10px] text-slate-600">↑</kbd>
                     <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[10px] text-slate-600">↓</kbd>
-                    <span className="hidden sm:inline">เลือก</span>
+                    <span className="hidden sm:inline">{t("เลือก", "Navigate")}</span>
                   </span>
                   <span className="flex items-center gap-1">
                     <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[10px] text-slate-600">↵</kbd>
-                    <span>เปิด</span>
+                    <span>{t("เปิด", "Open")}</span>
                   </span>
                   <span className="flex items-center gap-1 hidden sm:inline-flex">
                     <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[10px] text-slate-600">ESC</kbd>
-                    <span>ปิด</span>
+                    <span>{t("ปิด", "Close")}</span>
                   </span>
                 </div>
 

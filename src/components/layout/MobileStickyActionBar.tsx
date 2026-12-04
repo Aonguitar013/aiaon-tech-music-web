@@ -16,53 +16,61 @@ import {
 } from "lucide-react";
 import { FaLine } from "react-icons/fa6";
 import { useCommandMenu } from "@/components/command-menu/CommandMenuProvider";
+import { useSiteLang } from "@/components/providers/LanguageProvider";
 import { getLineOrderUrl } from "@/lib/line";
 
 export function MobileStickyActionBar() {
   const pathname = usePathname() || "/";
   const { open: openCommandMenu } = useCommandMenu();
+  const { lang, t } = useSiteLang();
   const [showConcierge, setShowConcierge] = useState(false);
 
   // Dynamic context-aware LINE CTA button config
   const lineConfig = useMemo(() => {
+    const isEn = lang === "en";
     if (pathname.startsWith("/edu")) {
       return {
-        label: "สั่งสื่อเด็ก / ปรึกษาครูอ้น",
+        label: isEn ? "Order Kids Books / Ask Kru Aon" : "สั่งสื่อเด็ก / ปรึกษาครูอ้น",
         badge: "AiAon Edu-Verse 🐾",
-        message:
-          "สวัสดีครับครูอ้น สนใจสื่อกิจกรรมไร้จอ & นิทานภาพแก๊ง 6 แมว AiAon Edu-Verse ครับ รบกวนแนะนำชุดที่เหมาะกับวัยลูกด้วยครับ 🐾🙏",
+        message: isEn
+          ? "Hi Kru Aon! I'm interested in AiAon Edu-Verse screen-free kids activity books & storybooks. Could you recommend a set for my child's age? 🐾🙏"
+          : "สวัสดีครับครูอ้น สนใจสื่อกิจกรรมไร้จอ & นิทานภาพแก๊ง 6 แมว AiAon Edu-Verse ครับ รบกวนแนะนำชุดที่เหมาะกับวัยลูกด้วยครับ 🐾🙏",
       };
     }
     if (pathname.startsWith("/ebooks") || pathname.startsWith("/playbook")) {
       return {
-        label: "สั่ง E-Book / ขอ Magic Link",
+        label: isEn ? "Order E-Books / Get Magic Link" : "สั่ง E-Book / ขอ Magic Link",
         badge: "AiAon E-Books 📚",
-        message:
-          "สวัสดีครับครูอ้น สนใจสั่งซื้อ E-Book สื่อการสอน AI ครับ รบกวนขอรายละเอียดและวิธีสั่งซื้อด้วยครับ 🙏",
+        message: isEn
+          ? "Hi Kru Aon! I'm interested in your AI Teacher E-Books / Playbook. Could you share details and how to unlock? 🙏"
+          : "สวัสดีครับครูอ้น สนใจสั่งซื้อ E-Book สื่อการสอน AI ครับ รบกวนขอรายละเอียดและวิธีสั่งซื้อด้วยครับ 🙏",
       };
     }
     if (pathname.startsWith("/freebies")) {
       return {
-        label: "ขอรหัสปลดล็อกไฟล์ฟรี",
-        badge: "คลังของแจกฟรี 0฿ 🎁",
-        message:
-          "สวัสดีครับครูอ้น ขอรับรหัสปลดล็อกและลิงก์ดาวน์โหลดคลังของแจกฟรี (Freebies) ครับ 🎁🙏",
+        label: isEn ? "Get Freebies Unlock Code" : "ขอรหัสปลดล็อกไฟล์ฟรี",
+        badge: isEn ? "Freebies Vault 0 THB 🎁" : "คลังของแจกฟรี 0฿ 🎁",
+        message: isEn
+          ? "Hi Kru Aon! I'd like to get the unlock code and download links for the Freebies Vault 🎁🙏"
+          : "สวัสดีครับครูอ้น ขอรับรหัสปลดล็อกและลิงก์ดาวน์โหลดคลังของแจกฟรี (Freebies) ครับ 🎁🙏",
       };
     }
     if (pathname.startsWith("/bundles")) {
       return {
-        label: "สั่งแพ็กเกจ / ขอใบเสนอราคา",
+        label: isEn ? "Order Bundle / Request Quote" : "สั่งแพ็กเกจ / ขอใบเสนอราคา",
         badge: "VIP Bundles 🧾",
-        message:
-          "สวัสดีครับครูอ้น สนใจโปรโมชัน VIP Bundle Deals อยากปรึกษาแพ็กเกจเหมาที่เหมาะกับโรงเรียนครับ 🙏",
+        message: isEn
+          ? "Hi Kru Aon! I'm interested in VIP Bundle Deals for my school/team. Could you recommend the best bundle? 🙏"
+          : "สวัสดีครับครูอ้น สนใจโปรโมชัน VIP Bundle Deals อยากปรึกษาแพ็กเกจเหมาที่เหมาะกับโรงเรียนครับ 🙏",
       };
     }
     if (pathname.startsWith("/student-vault")) {
       return {
-        label: "สั่งทำพอร์ต TCAS 3D",
+        label: isEn ? "Order 3D Student Portfolio" : "สั่งทำพอร์ต TCAS 3D",
         badge: "Student Vault 🎓",
-        message:
-          "สวัสดีครับครูอ้น สนใจบริการสร้างเว็บพอร์ตฟอลิโอ 3D TCAS สำหรับนักเรียนครับ 🙏",
+        message: isEn
+          ? "Hi Kru Aon! I'm interested in the 3D Web Portfolio service for students 🙏"
+          : "สวัสดีครับครูอ้น สนใจบริการสร้างเว็บพอร์ตฟอลิโอ 3D TCAS สำหรับนักเรียนครับ 🙏",
       };
     }
     if (
@@ -70,52 +78,58 @@ export function MobileStickyActionBar() {
       pathname.startsWith("/music-templates")
     ) {
       return {
-        label: "สั่งเพลงลิขสิทธิ์ / BGM",
+        label: isEn ? "Order Royalty-Free BGM / Songs" : "สั่งเพลงลิขสิทธิ์ / BGM",
         badge: "AiAon Audio 🎵",
-        message:
-          "สวัสดีครับครูอ้น สนใจสั่งซื้อเพลงลิขสิทธิ์ / เพลงช่วยจำสอบครูผู้ช่วย Suno AI ครับ 🎵🙏",
+        message: isEn
+          ? "Hi Kru Aon! I'm interested in royalty-free BGM / educational songs from AiAon Audio 🎵🙏"
+          : "สวัสดีครับครูอ้น สนใจสั่งซื้อเพลงลิขสิทธิ์ / เพลงช่วยจำสอบครูผู้ช่วย Suno AI ครับ 🎵🙏",
       };
     }
     if (pathname.startsWith("/line-stickers")) {
       return {
-        label: "สั่งทำสติกเกอร์ LINE 3D",
+        label: isEn ? "Order Custom 3D LINE Stickers" : "สั่งทำสติกเกอร์ LINE 3D",
         badge: "AiAon Studio 🎨",
-        message:
-          "สวัสดีครับครูอ้น สนใจสั่งทำสติกเกอร์ LINE 3D / LINE Emoji คาแรกเตอร์ส่วนตัวครับ รบกวนขอรายละเอียดแพ็กเกจด้วยครับ 🎨🙏",
+        message: isEn
+          ? "Hi Kru Aon! I'm interested in custom 3D LINE Stickers / LINE Emoji from photos. Could you share package details? 🎨🙏"
+          : "สวัสดีครับครูอ้น สนใจสั่งทำสติกเกอร์ LINE 3D / LINE Emoji คาแรกเตอร์ส่วนตัวครับ รบกวนขอรายละเอียดแพ็กเกจด้วยครับ 🎨🙏",
       };
     }
     if (pathname.startsWith("/teacher-prep")) {
       return {
-        label: "สมัครติวสอบครูผู้ช่วย",
+        label: isEn ? "Join Teacher Prep VIP" : "สมัครติวสอบครูผู้ช่วย",
         badge: "AiAon Prep 📘",
-        message:
-          "สวัสดีครับครูอ้น สนใจสมัครเข้ากลุ่ม Telegram VIP ติวสอบครูผู้ช่วย AiAon Prep ครับ 🙏",
+        message: isEn
+          ? "Hi Kru Aon! I'm interested in joining the AiAon Prep Telegram VIP study group 🙏"
+          : "สวัสดีครับครูอ้น สนใจสมัครเข้ากลุ่ม Telegram VIP ติวสอบครูผู้ช่วย AiAon Prep ครับ 🙏",
       };
     }
     if (pathname.startsWith("/services") || pathname.startsWith("/ai-caretaker")) {
       return {
-        label: "ปรึกษาระบบ / เชิญวิทยากร",
+        label: isEn ? "Consult System / Invite Speaker" : "ปรึกษาระบบ / เชิญวิทยากร",
         badge: "AiAon Services ⚡",
-        message:
-          "สวัสดีครับครูอ้น สนใจปรึกษาบริการพัฒนาระบบตามสั่ง / AI Caretaker จากเว็บไซต์ aiaon.tech ครับ 🙏",
+        message: isEn
+          ? "Hi Kru Aon! I'd like to inquire about custom web/AI development or AI Caretaker services from aiaon.tech 🙏"
+          : "สวัสดีครับครูอ้น สนใจปรึกษาบริการพัฒนาระบบตามสั่ง / AI Caretaker จากเว็บไซต์ aiaon.tech ครับ 🙏",
       };
     }
     if (pathname.startsWith("/saas") || pathname.startsWith("/digital-vault")) {
       return {
-        label: "สั่งซื้อระบบ / ขอใบเสร็จ",
-        badge: "Digital Vault 20 ระบบ 💻",
-        message:
-          "สวัสดีครับครูอ้น สนใจสั่งซื้อระบบ Google Apps Script จากคลัง Digital Vault ครับ 🙏",
+        label: isEn ? "Order System / Request Receipt" : "สั่งซื้อระบบ / ขอใบเสร็จ",
+        badge: isEn ? "Digital Vault · 20 Systems 💻" : "Digital Vault 20 ระบบ 💻",
+        message: isEn
+          ? "Hi Kru Aon! I'm interested in ordering Google Apps Script systems from the Digital Vault 🙏"
+          : "สวัสดีครับครูอ้น สนใจสั่งซื้อระบบ Google Apps Script จากคลัง Digital Vault ครับ 🙏",
       };
     }
 
     return {
-      label: "ทักแชต LINE OA (@deu6776s)",
+      label: isEn ? "Chat on LINE OA (@deu6776s)" : "ทักแชต LINE OA (@deu6776s)",
       badge: "AiAon Tech ✨",
-      message:
-        "สวัสดีครับครูอ้น สนใจปรึกษาระบบอัตโนมัติ / สื่อการสอน จากเว็บไซต์ aiaon.tech ครับ 🙏",
+      message: isEn
+        ? "Hi Kru Aon! I visited aiaon.tech and would like to ask about your automation systems & learning media 🙏"
+        : "สวัสดีครับครูอ้น สนใจปรึกษาระบบอัตโนมัติ / สื่อการสอน จากเว็บไซต์ aiaon.tech ครับ 🙏",
     };
-  }, [pathname]);
+  }, [pathname, lang]);
 
   const lineHref = getLineOrderUrl(lineConfig.message);
   const isHome = pathname === "/";
@@ -136,7 +150,7 @@ export function MobileStickyActionBar() {
   return (
     <>
       <aside
-        aria-label="เมนูลัดบนมือถือ"
+        aria-label={t("เมนูลัดบนมือถือ", "Mobile quick navigation")}
         className="lg:hidden fixed bottom-3 left-1/2 z-40 w-[calc(100%-24px)] max-w-[456px] -translate-x-1/2 font-prompt print:hidden"
       >
         <div
@@ -156,7 +170,7 @@ export function MobileStickyActionBar() {
             }`}
           >
             <Home className="h-5 w-5 stroke-[2]" />
-            <span className="mt-0.5 text-[11px]">หน้าแรก</span>
+            <span className="mt-0.5 text-[11px]">{t("หน้าแรก", "Home")}</span>
           </Link>
 
           {/* Tab 2: Freebies */}
@@ -169,7 +183,7 @@ export function MobileStickyActionBar() {
             }`}
           >
             <Gift className="h-5 w-5 stroke-[1.9]" />
-            <span className="mt-0.5 text-[11px]">แจกฟรี</span>
+            <span className="mt-0.5 text-[11px]">{t("แจกฟรี", "Free")}</span>
           </Link>
 
           {/* Center Pop-out 3D Chibi Kru Aon (Context-Aware Concierge & LINE OA Trigger) */}
@@ -177,12 +191,12 @@ export function MobileStickyActionBar() {
             <button
               type="button"
               onClick={() => setShowConcierge(true)}
-              aria-label="เปิดผู้ช่วยครูอ้น 3D และทัก LINE OA"
+              aria-label={t("เปิดผู้ช่วยครูอ้น 3D และทัก LINE OA", "Open Kru Aon 3D Concierge & LINE OA")}
               className="group absolute -top-11 flex flex-col items-center focus:outline-none cursor-pointer"
             >
               <img
                 src="/images/go/go-dock-bust.webp"
-                alt="ครูอ้น 3D ผู้ช่วย"
+                alt={t("ครูอ้น 3D ผู้ช่วย", "Kru Aon 3D Assistant")}
                 className="h-[74px] w-[74px] object-contain drop-shadow-[0_8px_14px_rgba(22,93,252,0.24)] transition duration-200 group-hover:-translate-y-1 group-active:scale-95"
               />
             </button>
@@ -198,7 +212,7 @@ export function MobileStickyActionBar() {
             }`}
           >
             <PawPrint className="h-5 w-5 stroke-[1.9]" />
-            <span className="mt-0.5 text-[11px]">สื่อเด็ก</span>
+            <span className="mt-0.5 text-[11px]">{t("สื่อเด็ก", "Kids")}</span>
           </Link>
 
           {/* Tab 4: School Systems */}
@@ -211,7 +225,7 @@ export function MobileStickyActionBar() {
             }`}
           >
             <Database className="h-5 w-5 stroke-[1.9]" />
-            <span className="mt-0.5 text-[11px]">ระบบ</span>
+            <span className="mt-0.5 text-[11px]">{t("ระบบ", "Systems")}</span>
           </Link>
         </div>
       </aside>
@@ -240,7 +254,7 @@ export function MobileStickyActionBar() {
                     {lineConfig.badge}
                   </span>
                   <h3 className="mt-0.5 text-[15.5px] font-bold text-[#0F172A]">
-                    ให้ครูอ้นช่วยเรื่องไหนดีครับ? ♡
+                    {t("ให้ครูอ้นช่วยเรื่องไหนดีครับ? ♡", "How can Kru Aon help you? ♡")}
                   </h3>
                 </div>
               </div>
@@ -248,7 +262,7 @@ export function MobileStickyActionBar() {
               <button
                 type="button"
                 onClick={() => setShowConcierge(false)}
-                aria-label="ปิดหน้าต่าง"
+                aria-label={t("ปิดหน้าต่าง", "Close modal")}
                 className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#64748B] shadow-xs cursor-pointer"
               >
                 <X className="h-4 w-4" />
@@ -280,7 +294,7 @@ export function MobileStickyActionBar() {
               >
                 <span className="flex items-center gap-2.5">
                   <Search className="h-4 w-4" />
-                  ค้นหาด่วนทุกสินค้าทั้งเว็บ (75+ รายการ)
+                  {t("ค้นหาด่วนทุกสินค้าทั้งเว็บ (75+ รายการ)", "Quick Search All Products (75+ items)")}
                 </span>
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -292,7 +306,7 @@ export function MobileStickyActionBar() {
                   className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#E4EEFA] bg-white px-3 py-2.5 text-[12.5px] font-bold text-[#0F172A]"
                 >
                   <BookOpen className="h-4 w-4 text-[#7C3AED]" />
-                  <span>คู่มือ AI ฟรี</span>
+                  <span>{t("คู่มือ AI ฟรี", "Free AI Guide")}</span>
                 </Link>
                 <Link
                   href="/bundles"
@@ -300,7 +314,7 @@ export function MobileStickyActionBar() {
                   className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#E4EEFA] bg-white px-3 py-2.5 text-[12.5px] font-bold text-[#0F172A]"
                 >
                   <Gift className="h-4 w-4 text-[#2563EB]" />
-                  <span>แพ็กเกจเหมา</span>
+                  <span>{t("แพ็กเกจเหมา", "Bundles")}</span>
                 </Link>
               </div>
             </div>
