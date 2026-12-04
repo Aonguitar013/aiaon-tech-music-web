@@ -23,6 +23,7 @@ import { NoBrainerBundles } from "@/components/marketplace/NoBrainerBundles";
 import { StudentVaultPromotionSection } from "@/components/student-vault/StudentVaultPromotionSection";
 import { TrustGuaranteeBox } from "@/components/ui/TrustGuaranteeBox";
 import { TechStudioDeskShowcase } from "@/components/ui/TechStudioDeskShowcase";
+import { DigitalVaultJourneyStudio } from "@/components/digital-vault/DigitalVaultJourneyStudio";
 import { getProductSetupTier, SetupTier } from "@/components/marketplace/setupTierHelper";
 import { cn } from "@/lib/utils";
 
@@ -425,6 +426,11 @@ export function DigitalVaultView({ initialProducts }: { initialProducts: Product
           </div>
         </div>
       </section>
+
+      {/* =================================================================
+          1.5. 3-STEP PROGRESSIVE REVEAL STUDIO (PAIN -> LIVE TELEGRAM -> ORDER)
+      ================================================================= */}
+      <DigitalVaultJourneyStudio products={initialProducts} />
 
       {/* =================================================================
           2. UNIFIED PRECISION COMMAND BAR + PRODUCT CATALOG
