@@ -11,6 +11,9 @@ import {
   ChevronRight,
   Sparkles,
   Volume2,
+  BookOpen,
+  Mic2,
+  Palette,
 } from "lucide-react";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
 import { KIDS_PLAYLIST_TRACKS } from "@/data/kidsPlaylistData";
@@ -291,6 +294,50 @@ export function KidsMusicSpotifyPlayer({
           <ChevronRight className="h-3.5 w-3.5" />
         </Link>
       </div>
+
+      {/* Real-Time Paired Companion Card (Storybook + Parent-Child Worksheet + Karaoke) */}
+      <div className="mt-3.5 rounded-xl border border-[#FDE68A]/90 bg-white/90 p-3 shadow-2xs">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#92400E]">
+            <span>🐾</span>
+            <span>
+              {t("ชุดเรียนรู้คู่กับเพลงนี้ (ครบ 3 ขา)", "Paired 3-in-1 Learning Set")}
+            </span>
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[10px] font-bold text-[#92400E]">
+            <Mic2 className="h-3 w-3" />
+            <span>{t("มีคาราโอเกะ", "+ Karaoke")}</span>
+          </span>
+        </div>
+
+        <div className="mt-2 space-y-1 text-[12px] text-[#334155]">
+          <p className="flex items-start gap-1.5 leading-snug">
+            <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D97706]" />
+            <span className="font-semibold">
+              {t(currentTrack.companionStoryTh, currentTrack.companionStoryEn)}
+            </span>
+          </p>
+          <p className="flex items-start gap-1.5 leading-snug">
+            <Palette className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F766E]" />
+            <span>
+              {t(
+                currentTrack.companionActivityTh,
+                currentTrack.companionActivityEn
+              )}
+            </span>
+          </p>
+        </div>
+
+        <Link
+          href={currentTrack.companionHref}
+          className="mt-2.5 inline-flex min-h-[36px] w-full items-center justify-center gap-1 rounded-xl bg-[#FEF3C7] px-3 py-1.5 text-[12px] font-bold text-[#78350F] transition hover:bg-[#FDE68A] active:scale-[0.99]"
+        >
+          <span>
+            {t("ดูนิทาน & ใบงานทำกับผู้ปกครองชุดนี้", "View Paired Storybook & Kit")}
+          </span>
+          <ChevronRight className="h-3.5 w-3.5" />
+        </Link>
+      </div>
     </div>
   );
 
@@ -386,10 +433,30 @@ export function KidsMusicSpotifyPlayer({
     </div>
   );
 
+  const ecosystemMicroStrip = (
+    <div className="flex flex-wrap gap-1.5">
+      <span className="inline-flex items-center gap-1 rounded-full border border-[#CCFBF1] bg-[#F0FDFA] px-2.5 py-1 text-[11px] font-bold text-[#0F766E]">
+        <Mic2 className="h-3 w-3 shrink-0" />
+        <span>
+          {t("ทุกเพลงมีคาราโอเกะ + ชีตเนื้อร้อง", "Karaoke + Lyric Sheet Included")}
+        </span>
+      </span>
+      <span className="inline-flex items-center gap-1 rounded-full border border-[#FDE68A] bg-[#FEF9EF] px-2.5 py-1 text-[11px] font-bold text-[#92400E]">
+        <BookOpen className="h-3 w-3 shrink-0" />
+        <span>{t("คู่นิทาน 2 ภาษาเรื่องเดียวกัน", "Paired Bilingual Storybook")}</span>
+      </span>
+      <span className="inline-flex items-center gap-1 rounded-full border border-[#FBCFE8] bg-[#FDF2F8] px-2.5 py-1 text-[11px] font-bold text-[#9D174D]">
+        <Palette className="h-3 w-3 shrink-0" />
+        <span>{t("มีใบงานทำร่วมกับผู้ปกครอง", "Parent-Child Worksheets")}</span>
+      </span>
+    </div>
+  );
+
   if (variant === "compact") {
     return (
-      <div>
+      <div className="space-y-3">
         {audioElement}
+        {ecosystemMicroStrip}
         {nowPlayingDeck}
         {tracklistRows}
       </div>
@@ -426,6 +493,8 @@ export function KidsMusicSpotifyPlayer({
           <span>{t("ครบ 9 เพลง • Fade-In/Out เนียน", "All 9 Tracks • Studio Audio")}</span>
         </span>
       </div>
+
+      {ecosystemMicroStrip}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <div className="lg:col-span-5">{nowPlayingDeck}</div>

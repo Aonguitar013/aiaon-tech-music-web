@@ -8,6 +8,11 @@ export interface KidsPlaylistTrack {
   durationLabel: string;
   cover: string;
   audioSrc: string;
+  companionStoryTh: string;
+  companionStoryEn: string;
+  companionActivityTh: string;
+  companionActivityEn: string;
+  companionHref: string;
 }
 
 /**
@@ -26,6 +31,11 @@ export const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     durationLabel: "0:35",
     cover: "/audio/kids-preview/covers/mus-ac02.webp",
     audioSrc: "/audio/kids-preview/mus-ac02.mp3?v=hook",
+    companionStoryTh: "นิทานวางจอมาขยับตัว (แก๊ง 6 แมว)",
+    companionStoryEn: "Screen-Free Move & Groove Storybook",
+    companionActivityTh: "ใบงานกิจกรรมไร้จอทำร่วมกับพ่อแม่ (BB01)",
+    companionActivityEn: "Parent-Child Screen-Free Activity Kit (BB01)",
+    companionHref: "/edu/bb01",
   },
   {
     id: "mus-rt01",
@@ -37,6 +47,11 @@ export const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     durationLabel: "0:35",
     cover: "/audio/kids-preview/covers/mus-rt01.webp",
     audioSrc: "/audio/kids-preview/mus-rt01.mp3?v=hook",
+    companionStoryTh: "นิทานกิจวัตรแปรงฟัน & สุขอนามัย",
+    companionStoryEn: "Toothbrushing & Hygiene Routine Story",
+    companionActivityTh: "ตารางกิจวัตร & ใบงานติดดาวทำคู่พ่อแม่ (RT01)",
+    companionActivityEn: "Daily Routine Chart & Sticker Kit (RT01)",
+    companionHref: "/edu/rt01",
   },
   {
     id: "mus-ac01",
@@ -48,6 +63,11 @@ export const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     durationLabel: "0:35",
     cover: "/audio/kids-preview/covers/mus-ac01.webp",
     audioSrc: "/audio/kids-preview/mus-ac01.mp3?v=hook",
+    companionStoryTh: "นิทาน 2 ภาษา กลองหัวใจน้องข้าวต้ม (ST04)",
+    companionStoryEn: "Bilingual Storybook: KhaoTom's Heartbeat Drum (ST04)",
+    companionActivityTh: "ใบงานฝึกจังหวะ & กิจกรรมดนตรีครอบครัว",
+    companionActivityEn: "Family Rhythm & Music Activity Sheets",
+    companionHref: "/edu/st04",
   },
   {
     id: "mus-ef01",
@@ -59,6 +79,11 @@ export const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     durationLabel: "0:35",
     cover: "/audio/kids-preview/covers/mus-ef01.webp",
     audioSrc: "/audio/kids-preview/mus-ef01.mp3?v=hook",
+    companionStoryTh: "นิทาน 2 ภาษา น้องบ็อบไปโรงเรียน (ST05)",
+    companionStoryEn: "Bilingual Storybook: Brave Bob's First Day (ST05)",
+    companionActivityTh: "ใบงานเตรียมความพร้อมเปิดเทอมคู่พ่อแม่",
+    companionActivityEn: "Parent-Child School Readiness Worksheets",
+    companionHref: "/edu/st05",
   },
   {
     id: "mus-rt02",
@@ -70,6 +95,11 @@ export const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     durationLabel: "0:35",
     cover: "/audio/kids-preview/covers/mus-rt02.webp",
     audioSrc: "/audio/kids-preview/mus-rt02.mp3?v=hook",
+    companionStoryTh: "นิทาน 2 ภาษา ฟองสบู่ 7 ขั้น (ST02)",
+    companionStoryEn: "Bilingual Storybook: 7-Step Soap Bubbles (ST02)",
+    companionActivityTh: "โปสเตอร์ & ใบงานฝึกสุขอนามัยในบ้าน",
+    companionActivityEn: "Home Hygiene Poster & Practice Sheets",
+    companionHref: "/edu/st02",
   },
   {
     id: "mus-rt03",
@@ -81,6 +111,11 @@ export const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     durationLabel: "0:35",
     cover: "/audio/kids-preview/covers/mus-rt03.webp",
     audioSrc: "/audio/kids-preview/mus-rt03.mp3?v=hook",
+    companionStoryTh: "นิทาน 2 ภาษา ภารกิจเก็บของเล่น (ST03)",
+    companionStoryEn: "Bilingual Storybook: Toy Tidy-Up Mission (ST03)",
+    companionActivityTh: "ใบงานฝึกวินัย & เกมจัดระเบียบคู่พ่อแม่",
+    companionActivityEn: "Parent-Child Tidy-Up & Discipline Kit",
+    companionHref: "/edu/st03",
   },
   {
     id: "mus-ef02",
@@ -92,6 +127,11 @@ export const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     durationLabel: "0:35",
     cover: "/audio/kids-preview/covers/mus-ef02.webp",
     audioSrc: "/audio/kids-preview/mus-ef02.mp3?v=hook",
+    companionStoryTh: "นิทาน 2 ภาษา นักสืบจิ๋วแซลมอน (ST06)",
+    companionStoryEn: "Bilingual Storybook: Detective Salmon (ST06)",
+    companionActivityTh: "ใบงานฝึกสมาธิ EF เตรียมพร้อมเข้า ป.1",
+    companionActivityEn: "Grade 1 EF Focus & Logic Worksheets",
+    companionHref: "/edu/st06",
   },
   {
     id: "mus-rt04",
@@ -103,6 +143,11 @@ export const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     durationLabel: "0:35",
     cover: "/audio/kids-preview/covers/mus-rt04.webp",
     audioSrc: "/audio/kids-preview/mus-rt04.mp3?v=hook",
+    companionStoryTh: "ชุดนิทาน & กิจวัตรเช้าทำเองได้",
+    companionStoryEn: "Morning Independence Story & Routine",
+    companionActivityTh: "ใบงานฝึก EF วางแผน & จัดกระเป๋า (EF01)",
+    companionActivityEn: "EF Planning & Morning Checklist Kit (EF01)",
+    companionHref: "/edu/ef01",
   },
   {
     id: "mus-ed01",
@@ -114,5 +159,10 @@ export const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     durationLabel: "0:35",
     cover: "/audio/kids-preview/covers/mus-ed01.webp",
     audioSrc: "/audio/kids-preview/mus-ed01.mp3?v=hook",
+    companionStoryTh: "นิทานสงกรานต์แสนดี & มารยาทไทย",
+    companionStoryEn: "Sweet Songkran & Thai Manners Story",
+    companionActivityTh: "ชุดใบงานเรียนรู้วัฒนธรรมคู่ผู้ปกครอง (SN01)",
+    companionActivityEn: "Family Culture & Learning Sheets (SN01)",
+    companionHref: "/edu/sn01",
   },
 ];
