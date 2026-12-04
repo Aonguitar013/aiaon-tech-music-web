@@ -21,6 +21,7 @@ export interface HomeFlagshipPick {
   price: string;
   oldPrice?: string;
   image: string;
+  imageClass?: string;
   href: string;
   ctaTh: string;
   ctaEn: string;
@@ -52,7 +53,8 @@ export const HOME_FLAGSHIP_PICKS: HomeFlagshipPick[] = [
     subtitleEn: "Attendance, QR repair, certificates • zero monthly fees",
     price: "เริ่ม 390 ฿",
     oldPrice: "990 ฿",
-    image: "/images/v2/tech-mockup-desk-01.webp",
+    image: "/brand/visuals/hero_aiaon_tech.webp",
+    imageClass: "object-[65%_center]",
     href: "/digital-vault",
     ctaTh: "ดูระบบทั้งหมด",
     ctaEn: "Explore Apps",
@@ -68,7 +70,8 @@ export const HOME_FLAGSHIP_PICKS: HomeFlagshipPick[] = [
     subtitleTh: "ใบงาน EF อนุบาล–ป.1 + นิทานเสียง TH/EN (Boxset 349–449฿)",
     subtitleEn: "EF worksheets + bilingual audio storybooks",
     price: "เริ่ม 49 ฿",
-    image: "/images/v2/edu-mockup-flatlay-01.webp",
+    image: "/edu/st05/01_cover.webp",
+    imageClass: "object-[50%_75%]",
     href: "/edu",
     ctaTh: "เข้า Edu-Verse",
     ctaEn: "Explore Edu",
@@ -85,7 +88,8 @@ export const HOME_FLAGSHIP_PICKS: HomeFlagshipPick[] = [
     subtitleEn: "Lesson plans, HOTS exams, V.PA & PLC mastery boxset",
     price: "Boxset 590 ฿",
     oldPrice: "875 ฿",
-    image: "/images/v2/ebook-vol3-vpa-mastery.webp",
+    image: "/images/v2/ebook-vol1-active-learning.webp",
+    imageClass: "object-[50%_88%] scale-[1.08]",
     href: "/ebooks",
     ctaTh: "ดูชุด E-Book",
     ctaEn: "View E-Books",
@@ -119,7 +123,8 @@ export const HOME_FLAGSHIP_PICKS: HomeFlagshipPick[] = [
     subtitleEn: "Action songs for kindergarten with free printable sheets",
     price: "เริ่ม 59 ฿",
     oldPrice: "199 ฿",
-    image: "/images/v2/audio-banner-16x9-01.webp",
+    image: "/edu/st04/01_cover.webp",
+    imageClass: "object-[50%_78%]",
     href: "/edu/music",
     ctaTh: "ลองฟังเพลง",
     ctaEn: "Listen Now",
@@ -136,7 +141,8 @@ export const HOME_FLAGSHIP_PICKS: HomeFlagshipPick[] = [
     subtitleEn: "All-in-one school bundles + automated slip & chat bot",
     price: "เริ่ม 990 ฿",
     oldPrice: "2,490 ฿",
-    image: "/images/v2/tech-banner-16x9-01.webp",
+    image: "/images/mockups/aona09_repair_telegram_mockup.jpg",
+    imageClass: "object-center",
     href: "/bundles",
     ctaTh: "ดูแพ็กเกจเหมา",
     ctaEn: "View Bundles",

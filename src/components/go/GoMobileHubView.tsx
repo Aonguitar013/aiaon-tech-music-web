@@ -530,7 +530,7 @@ export function GoMobileHubView({
                   <img
                     src={item.image}
                     alt={t(item.titleTh, item.titleEn)}
-                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                    className={`h-full w-full object-cover transition duration-300 group-hover:scale-105 ${item.imageClass ?? "object-center"}`}
                   />
                 </div>
 
