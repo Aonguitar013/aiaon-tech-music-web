@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Bell,
@@ -10,7 +10,6 @@ import {
   Laptop,
   PawPrint,
   BookOpen,
-  Palette,
   Gift,
   Zap,
   MessageCircle,
@@ -21,10 +20,15 @@ import {
   X,
   Check,
   Copy,
-  Clock,
   FileCheck2,
   Music,
   ExternalLink,
+  Play,
+  Square,
+  Volume2,
+  Wrench,
+  Palette,
+  Award,
 } from "lucide-react";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
 import { useCommandMenu } from "@/components/command-menu/CommandMenuProvider";
@@ -42,6 +46,50 @@ interface GoMobileHubViewProps {
   onRequestFullSite?: () => void;
 }
 
+type AudioPresetId = "exam" | "kids";
+
+const AUDIO_PRESETS: Record<
+  AudioPresetId,
+  {
+    titleTh: string;
+    titleEn: string;
+    subTh: string;
+    subEn: string;
+    bpmLabel: string;
+    tempoMs: number;
+    chords: number[][];
+  }
+> = {
+  exam: {
+    titleTh: "เพลงจำกฎหมายครู (Earworm)",
+    titleEn: "Teacher Exam Mnemonic Pop",
+    subTh: "วินัย 5 สถาน • Acoustic Pop ฟังเพลินจำแม่น",
+    subEn: "Catchy acoustic chord groove for exam recall",
+    bpmLabel: "110 BPM",
+    tempoMs: 420,
+    chords: [
+      [261.63, 329.63, 392.0, 523.25], // C Maj
+      [392.0, 493.88, 587.33, 783.99], // G Maj
+      [220.0, 261.63, 329.63, 440.0], // A Min
+      [349.23, 440.0, 523.25, 698.46], // F Maj
+    ],
+  },
+  kids: {
+    titleTh: "จังหวะเพลงเด็ก 6 แมว (Action)",
+    titleEn: "6-Cats Kids Action Groove",
+    subTh: "ทำนองสดใสฝึกจังหวะ & ท่าทางอนุบาล–ป.1",
+    subEn: "Bright playful melody for kindergarten rhythm",
+    bpmLabel: "124 BPM",
+    tempoMs: 360,
+    chords: [
+      [293.66, 369.99, 440.0, 587.33], // D Maj
+      [440.0, 554.37, 659.25, 880.0], // A Maj
+      [246.94, 293.66, 369.99, 493.88], // B Min
+      [392.0, 493.88, 587.33, 783.99], // G Maj
+    ],
+  },
+};
+
 export function GoMobileHubView({
   embeddedOnHome = false,
   onRequestFullSite,
@@ -55,6 +103,103 @@ export function GoMobileHubView({
   const [showNotifModal, setShowNotifModal] = useState(false);
   const [showConciergeModal, setShowConciergeModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+
+  // Interactive WOW Studio states
+  const [wowTab, setWowTab] = useState<"audio" | "gas">("audio");
+  const [audioPreset, setAudioPreset] = useState<AudioPresetId>("exam");
+  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const [activeBeatIndex, setActiveBeatIndex] = useState(0);
+  const [gasCompareMode, setGasCompareMode] = useState<"after" | "before">(
+    "after"
+  );
+
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const audioTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const stopAudioPreview = () => {
+    if (audioTimerRef.current) {
+      clearInterval(audioTimerRef.current);
+      audioTimerRef.current = null;
+    }
+    setIsPlayingAudio(false);
+  };
+
+  const playChordNote = (ctx: AudioContext, freqs: number[]) => {
+    const now = ctx.currentTime;
+    freqs.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = idx === 0 ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(
+        idx === 0 ? 0.08 : 0.045,
+        now + 0.025
+      );
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.36);
+    });
+  };
+
+  const startAudioPreview = (presetKey: AudioPresetId) => {
+    stopAudioPreview();
+    const AudioContextClass =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
+    if (!AudioContextClass) return;
+
+    if (!audioCtxRef.current) {
+      audioCtxRef.current = new AudioContextClass();
+    }
+    const ctx = audioCtxRef.current;
+    if (ctx.state === "suspended") {
+      ctx.resume().catch(() => {});
+    }
+
+    const preset = AUDIO_PRESETS[presetKey];
+    let step = 0;
+    setIsPlayingAudio(true);
+    setActiveBeatIndex(0);
+    playChordNote(ctx, preset.chords[0]);
+
+    audioTimerRef.current = setInterval(() => {
+      step = (step + 1) % preset.chords.length;
+      setActiveBeatIndex(step);
+      playChordNote(ctx, preset.chords[step]);
+    }, preset.tempoMs);
+  };
+
+  const handleToggleAudio = () => {
+    if (isPlayingAudio) {
+      stopAudioPreview();
+    } else {
+      startAudioPreview(audioPreset);
+    }
+  };
+
+  const handleSelectAudioPreset = (presetKey: AudioPresetId) => {
+    setAudioPreset(presetKey);
+    if (isPlayingAudio) {
+      startAudioPreview(presetKey);
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (audioTimerRef.current) {
+        clearInterval(audioTimerRef.current);
+      }
+      if (audioCtxRef.current) {
+        audioCtxRef.current.close().catch(() => {});
+      }
+    };
+  }, []);
 
   const filteredFlagshipPicks = useMemo(() => {
     if (activeFlagshipTab === "all") return HOME_FLAGSHIP_PICKS;
@@ -112,48 +257,56 @@ export function GoMobileHubView({
   };
 
   const lineChatHref = getLineOrderUrl(
-    "สวัสดีครับครูอ้น ทักมาจากหน้าศูนย์รวมลิงก์ aiaon.tech/go สนใจสอบถามสื่อการสอน / ระบบโรงเรียน / ของแจกฟรีครับ 🙏"
+    "สวัสดีครับครูอ้น ทักมาจากหน้าเว็บ aiaon.tech สนใจสอบถามระบบโรงเรียน / สื่อการสอน / จ้างทำระบบหรือสติกเกอร์ 3D ครับ 🙏"
   );
+
+  const lineHireHref = getLineOrderUrl(
+    "สวัสดีครับครูอ้น สนใจปรึกษาจ้างทำระบบโรงเรียน / บอทแจ้งเตือน / สติกเกอร์ 3D หรือเชิญบรรยายครับ 🙏"
+  );
+
+  const impactStats = [
+    { value: "20+", label: t("ระบบ GAS", "GAS Apps") },
+    { value: "30+", label: t("อีบุ๊กครู", "E-Books") },
+    { value: "16", label: t("สื่อเด็ก", "Kids Kits") },
+    { value: "6", label: t("เพลงเด็ก", "Songs") },
+  ];
 
   const pillarCards = [
     {
       id: "tech",
       href: "/digital-vault",
-      audience: t("สำหรับครูข้าราชการ", "For Teachers"),
-      title: t("ระบบโรงเรียน GAS", "School Systems"),
+      audience: t("สำหรับครู/รร.", "For Teachers"),
+      title: t("ระบบโรงเรียน GAS", "School GAS Apps"),
       subtitle: t("20+ ระบบ 0฿/เดือน & ว.PA", "20+ Zero-Fee Apps"),
       count: t(HOME_PILLAR_COUNTS.tech.th, HOME_PILLAR_COUNTS.tech.en),
+      thumb: "/images/mockups/aona09_repair_telegram_mockup.jpg",
+      thumbAlt: "ระบบแจ้งซ่อมและบริหารโรงเรียน GAS",
       bg: "bg-[#EFF5FF]",
-      iconBg: "bg-[#DBEAFE]",
-      iconColor: "text-[#2563EB]",
-      pillBg: "bg-[#DBEAFE]/80 text-[#1D4ED8]",
-      Icon: Laptop,
+      pillBg: "bg-[#DBEAFE] text-[#1D4ED8]",
     },
     {
       id: "prep",
       href: "/teacher-prep",
-      audience: t("สำหรับครูกำลังสอบ", "For Exam Prep"),
+      audience: t("สำหรับสอบครู", "For Exam Prep"),
       title: t("KruRank & เพลงจำ", "KruRank & Songs"),
-      subtitle: t("ติวสอบครูผู้ช่วย & เพลงจำ", "Exam Prep & Songs"),
+      subtitle: t("ติวสอบครูผู้ช่วย & อีบุ๊ก", "Exam Prep & Books"),
       count: t("สอบครูผู้ช่วย", "Teacher Exam"),
+      thumb: "/images/v2/ebook-vol1-active-learning.webp",
+      thumbAlt: "ชุดอีบุ๊กและเพลงช่วยจำสอบครูผู้ช่วย",
       bg: "bg-[#F6F2FF]",
-      iconBg: "bg-[#E9DDFD]",
-      iconColor: "text-[#7C3AED]",
-      pillBg: "bg-[#E9DDFD]/80 text-[#6D28D9]",
-      Icon: BookOpen,
+      pillBg: "bg-[#E9DDFD] text-[#6D28D9]",
     },
     {
       id: "student",
       href: "/student-vault",
       audience: t("สำหรับนักเรียน", "For Students"),
-      title: t("พอร์ต TCAS & สติกเกอร์", "TCAS & 3D Stickers"),
-      subtitle: t("เว็บพอร์ต 3D & สติกเกอร์", "Portfolio & 3D Art"),
+      title: t("พอร์ต & สติกเกอร์ 3D", "TCAS & 3D Art"),
+      subtitle: t("เว็บพอร์ต TCAS & สติกเกอร์", "Portfolio & Stickers"),
       count: t("Student & 3D", "Student & 3D"),
+      thumb: "/images/stickers/set3_khaotom/01.png",
+      thumbAlt: "ผลงานสติกเกอร์ LINE 3D และพอร์ต TCAS",
       bg: "bg-[#EEFBF7]",
-      iconBg: "bg-[#CCFBF1]",
-      iconColor: "text-[#0D9488]",
-      pillBg: "bg-[#CCFBF1]/80 text-[#0F766E]",
-      Icon: Palette,
+      pillBg: "bg-[#CCFBF1] text-[#0F766E]",
     },
     {
       id: "edu",
@@ -162,62 +315,49 @@ export function GoMobileHubView({
       title: t("สื่อเด็ก Edu-Verse", "Edu-Verse Kids"),
       subtitle: t("นิทาน ใบงานไร้จอ เพลงเด็ก", "Books & Kids Songs"),
       count: t(HOME_PILLAR_COUNTS.edu.th, HOME_PILLAR_COUNTS.edu.en),
+      thumb: "/edu/st05/01_cover.webp",
+      thumbAlt: "นิทานภาพสีน้ำและใบงานแก๊ง 6 แมว",
       bg: "bg-[#FFF5EB]",
-      iconBg: "bg-[#FDE6CE]",
-      iconColor: "text-[#D97706]",
-      pillBg: "bg-[#FDE6CE]/80 text-[#B45309]",
-      Icon: PawPrint,
+      pillBg: "bg-[#FDE6CE] text-[#B45309]",
     },
   ];
 
-  const promoBanners = [
+  const capabilities = [
     {
-      id: "freebies",
-      badge: "AiAon Freebies ✨",
-      headlineTop: t("โหลดฟรีได้เลย...", "Download Free..."),
-      headlineHighlight: t("ใบงาน 80 หน้า + คู่มือ AI", "80-Page Kit + AI Guide"),
-      sub: t("แจกฟรี 0฿ ไม่มีค่าใช้จ่ายแอบแฝง", "100% Free • Instant Access"),
-      ctaText: t("รับของแจกฟรี", "Get Freebies"),
-      href: "/freebies",
-      checklist: [
-        t("ใบงานเด็ก Edu-Verse 80 หน้า", "80-Page Kids Worksheets"),
-        t("คู่มือครู AI 100 คำสั่งลับ", "100 AI Teacher Prompts"),
-        t("ระบบโรงเรียนแจกฟรี 0฿", "Free School GAS Tools"),
-        t("ชีตเนื้อเพลงเด็ก 6 เพลง", "6 Kids Song Sheets"),
-      ],
-      accent: "from-[#DFF0FF] via-[#EEF6FF] to-[#FFFFFF]",
+      id: "cap-gas",
+      href: "/services",
+      title: t("สร้างระบบโรงเรียน & SME", "School & SME Systems"),
+      desc: t("เช็กชื่อ แจ้งซ่อม เกียรติบัตร QR • 0฿/เดือน", "Attendance, QR repair & bots • 0฿/mo"),
+      tag: t("รับทำ & พร้อมใช้", "Custom & Ready"),
+      iconBg: "bg-[#DBEAFE] text-[#1D4ED8]",
+      Icon: Wrench,
     },
     {
-      id: "edu-boxset",
-      badge: "Edu-Verse Best Seller 🐾",
-      headlineTop: t("ชุดสื่อไร้จอ 6 แมว", "6-Cats Screen-Free"),
-      headlineHighlight: t("ครบทั้งบ้านและห้องเรียน", "Home & Classroom Kit"),
-      sub: t("เริ่มเพียง 49฿ • Boxset 349฿–449฿", "Starts 49 THB • Full Boxset"),
-      ctaText: t("ดูชุด Edu-Verse", "Explore Edu-Verse"),
+      id: "cap-edu",
       href: "/edu",
-      checklist: [
-        t("นิทานภาพสีน้ำ + เสียงเล่านิทาน", "Storybooks + Audio App"),
-        t("ใบงานฝึก EF อนุบาล–ป.1", "EF & School Prep Sheets"),
-        t("เพลงเด็กพร้อมท่าทาง 6 เพลง", "6 Action Kids Songs"),
-        t("แถมโบนัสสติกเกอร์แก๊ง 6 แมว", "Bonus 6-Cats Stickers"),
-      ],
-      accent: "from-[#FFF3E3] via-[#FFF9F2] to-[#FFFFFF]",
+      title: t("สื่อเด็ก & คู่มือครู AI", "Kids Media & AI Books"),
+      desc: t("นิทาน 2 ภาษา ใบงาน EF คัมภีร์ ว.PA", "Bilingual books, EF sheets & E-Books"),
+      tag: t("ใช้ได้ทั้งบ้าน/รร.", "Home & Class"),
+      iconBg: "bg-[#FDE6CE] text-[#B45309]",
+      Icon: BookOpen,
     },
     {
-      id: "school-bundles",
-      badge: "School & SME Ready 🧾",
-      headlineTop: t("ลดงานเอกสารครู...", "Automate School..."),
-      headlineHighlight: t("ระบบ GAS 0฿/เดือน", "Zero-Fee GAS Suite"),
-      sub: t("ออกใบเสร็จ / ใบเสนอราคาเบิกงบได้", "Official Receipt Supported"),
-      ctaText: t("ดูแพ็กเกจเหมา", "View Bundles"),
-      href: "/bundles",
-      checklist: [
-        t("ระบบเช็กชื่อ & รายงานผู้ปกครอง", "Attendance & Parent Bot"),
-        t("ระบบเกียรติบัตร QR อัตโนมัติ", "Auto QR Certificates"),
-        t("บริการติดตั้งพร้อมใช้ VIP", "Optional VIP Setup"),
-        t("ไม่มีค่ารายเดือนตลอดชีพ", "Zero Monthly Subscription"),
-      ],
-      accent: "from-[#E8F1FF] via-[#F2F7FF] to-[#FFFFFF]",
+      id: "cap-music",
+      href: "/music-store",
+      title: t("แต่งเพลงเด็ก & เพลงจำ", "Kids & Mnemonic Music"),
+      desc: t("เพลงท่าทางอนุบาล เพลงกฎหมายครู BGM", "Action songs, exam songs & BGM"),
+      tag: t("ลิขสิทธิ์แท้", "Original Audio"),
+      iconBg: "bg-[#CCFBF1] text-[#0F766E]",
+      Icon: Music,
+    },
+    {
+      id: "cap-3d",
+      href: "/line-stickers",
+      title: t("สติกเกอร์ 3D & บอท AI", "3D Stickers & AI Bots"),
+      desc: t("ปั้นคาแรกเตอร์ 3D พอร์ต TCAS บอทตรวจสลิป", "3D LINE stickers, portfolios & bots"),
+      tag: t("ออกแบบเฉพาะคุณ", "Bespoke 3D"),
+      iconBg: "bg-[#E9DDFD] text-[#6D28D9]",
+      Icon: Palette,
     },
   ];
 
@@ -225,54 +365,73 @@ export function GoMobileHubView({
     {
       tag: t("ใหม่ล่าสุด", "NEW"),
       tagColor: "bg-[#DBEAFE] text-[#1D4ED8]",
-      title: t("เปิดตัว 6 เพลงเด็กเล็ก + ชีตเนื้อเพลงแจกฟรี!", "6 Kids Action Songs + Free Lyric Sheets!"),
-      desc: t("ฟังตัวอย่าง 30 วิ พร้อมดาวน์โหลดชีตและคลังเพลงลิขสิทธิ์", "Preview 30s audio & explore our music store."),
+      title: t(
+        "เปิดตัว 6 เพลงเด็กเล็ก + ชีตเนื้อเพลงแจกฟรี!",
+        "6 Kids Action Songs + Free Lyric Sheets!"
+      ),
+      desc: t(
+        "ฟังตัวอย่าง 30 วิ พร้อมดาวน์โหลดชีตและคลังเพลงลิขสิทธิ์",
+        "Preview 30s audio & explore our music store."
+      ),
       href: "/music-store",
     },
     {
       tag: t("แจกฟรี 0฿", "FREE"),
       tagColor: "bg-[#FEF3C7] text-[#B45309]",
-      title: t("คู่มือครู AI 100 คำสั่งลับ (Interactive Playbook)", "100 AI Teacher Prompts Interactive Playbook"),
-      desc: t("เปิดอ่าน ก๊อปปี้คำสั่ง และสั่งพิมพ์ A4 ลง GoodNotes ได้เลย", "Read online, 1-click copy prompts, or print A4."),
+      title: t(
+        "คู่มือครู AI 100 คำสั่งลับ (Interactive Playbook)",
+        "100 AI Teacher Prompts Interactive Playbook"
+      ),
+      desc: t(
+        "เปิดอ่าน ก๊อปปี้คำสั่ง และสั่งพิมพ์ A4 ลง GoodNotes ได้เลย",
+        "Read online, 1-click copy prompts, or print A4."
+      ),
       href: "/playbook",
     },
     {
       tag: t("เบิกงบได้", "SCHOOL"),
       tagColor: "bg-[#DCFCE7] text-[#15803D]",
-      title: t("ออกใบเสร็จรับเงิน / ใบเสนอราคาให้โรงเรียน & SME", "Official Receipts & Quotations for Schools"),
-      desc: t("รองรับชุดระบบ GAS 20 ระบบ และ Boxset ครู AI Vol. 1–5", "Available for all GAS systems & Mastery E-Books."),
+      title: t(
+        "ออกใบเสร็จรับเงิน / ใบเสนอราคาให้โรงเรียน & SME",
+        "Official Receipts & Quotations for Schools"
+      ),
+      desc: t(
+        "รองรับชุดระบบ GAS 20 ระบบ และ Boxset ครู AI Vol. 1–5",
+        "Available for all GAS systems & Mastery E-Books."
+      ),
       href: "/bundles",
     },
   ];
 
+  const currentAudioPreset = AUDIO_PRESETS[audioPreset];
+
   return (
     <div className="min-h-screen w-full bg-[#EAF2FC] font-prompt text-[#0F172A] overflow-x-hidden selection:bg-[#2563EB]/20">
-      {/* Centered Mobile-App Shell (Full-bleed on phones, sleek phone frame on desktop) */}
+      {/* Centered Mobile-App Shell */}
       <div className="relative mx-auto min-h-screen w-full max-w-[480px] bg-[#F4F8FE] shadow-[0_0_60px_rgba(37,99,235,0.10)] pb-32">
         {/* ============================================================
-            1. ATMOSPHERIC SUNLIT HERO + REAL KRU AON PORTRAIT
+            BLOCK 1. AUTHORITY SUNLIT HERO + REAL KRU AON PORTRAIT
         ============================================================ */}
-        <section className="relative overflow-hidden pt-4 pb-14 px-5 bg-gradient-to-b from-[#CBE5FF] via-[#E5F2FF] to-[#F4F8FE]">
-          {/* Real Kru Aon Sunlit Portrait on Right — positioned cleanly below top controls & clear of left greeting */}
-          <div className="pointer-events-none absolute top-7 bottom-0 -right-3 w-[60%] overflow-hidden">
+        <section className="relative overflow-hidden pt-4 pb-11 px-5 bg-gradient-to-b from-[#C7E3FF] via-[#E4F1FF] to-[#F4F8FE]">
+          {/* Real Kru Aon Portrait — crisp contrast, clear of top-right controls */}
+          <div className="pointer-events-none absolute top-11 bottom-0 -right-2 w-[54%] overflow-hidden">
             <img
               src="/images/kru_aon_profile.webp"
               alt="ครูอ้น จิรวัฒน์ เดชเส้ง — AiAon Tech"
               className="h-full w-full object-cover object-top"
             />
-            {/* Smooth atmospheric edge fades so portrait melts seamlessly into sunlit hero */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#DCF0FF] via-[#E3F2FF]/60 via-28% to-transparent" />
-            <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[#D2E9FF]/90 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F4F8FE] via-[#F4F8FE]/80 to-transparent" />
+            {/* Gentle edge blend without washing out portrait */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#DCEEFF] via-[#E4F1FF]/35 via-22% to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#F4F8FE] via-[#F4F8FE]/75 to-transparent" />
           </div>
 
-          {/* Top Bar: Brand Wordmark + Frosted Glass Controls */}
+          {/* Top Bar */}
           <div className="relative z-10 flex items-center justify-between">
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 rounded-full py-1 pr-2 focus:outline-none"
             >
-              <span className="text-[22px] font-bold tracking-tight text-[#0F172A]">
+              <span className="text-[21px] font-bold tracking-tight text-[#0F172A]">
                 AiAon<span className="text-[#165DFC]">Tech</span>
               </span>
               <Sparkles className="h-4 w-4 text-[#2563EB]" />
@@ -283,7 +442,7 @@ export function GoMobileHubView({
                 type="button"
                 onClick={toggleLang}
                 aria-label="สลับภาษา TH / EN"
-                className="flex h-10 items-center justify-center rounded-full border border-white/90 bg-white/75 px-3 text-xs font-bold text-[#1E3A8A] shadow-[0_6px_16px_rgba(30,64,175,0.08)] backdrop-blur-md transition active:scale-95 cursor-pointer"
+                className="flex h-10 items-center justify-center rounded-full border border-white/90 bg-white/80 px-3 text-xs font-bold text-[#1E3A8A] shadow-[0_6px_16px_rgba(30,64,175,0.08)] backdrop-blur-md transition active:scale-95 cursor-pointer"
               >
                 {lang === "th" ? "TH" : "EN"}
               </button>
@@ -292,7 +451,7 @@ export function GoMobileHubView({
                 type="button"
                 onClick={() => setShowNotifModal(true)}
                 aria-label="ประกาศและของใหม่"
-                className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/90 bg-white/75 text-[#0F172A] shadow-[0_6px_16px_rgba(30,64,175,0.08)] backdrop-blur-md transition active:scale-95 cursor-pointer"
+                className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/90 bg-white/80 text-[#0F172A] shadow-[0_6px_16px_rgba(30,64,175,0.08)] backdrop-blur-md transition active:scale-95 cursor-pointer"
               >
                 <Bell className="h-5 w-5" />
                 <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#EF4444] px-1 text-[10px] font-bold text-white shadow-sm">
@@ -302,28 +461,28 @@ export function GoMobileHubView({
             </div>
           </div>
 
-          {/* Greeting Block (Left side — leaves Chibi Kru Aon's full face & smile 100% clear on right) */}
-          <div className="relative z-10 mt-6 max-w-[60%]">
-            <div className="mb-2 inline-flex items-center gap-1 rounded-full border border-white/90 bg-white/80 px-2.5 py-1 text-[10.5px] font-bold text-[#1D4ED8] shadow-[0_4px_12px_rgba(30,64,175,0.08)] backdrop-blur-md">
+          {/* Authority Identity Block (Left 62%) */}
+          <div className="relative z-10 mt-5 max-w-[62%]">
+            <div className="inline-flex items-center gap-1 rounded-full border border-white/95 bg-white/85 px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8] shadow-[0_4px_12px_rgba(30,64,175,0.08)] backdrop-blur-md">
               <span>✨</span>
-              <span>{t("ดูแลครบ 4 เสาหลัก ♡", "All 4 Pillars in One ♡")}</span>
+              <span>{t("ครูจริง · Maker · นักแต่งเพลง", "Teacher · Maker · Musician")}</span>
             </div>
 
-            <h1 className="text-[28px] font-bold leading-tight tracking-tight text-[#0F172A]">
-              {t("สวัสดีครับ", "Hello!")}{" "}
-              <span className="text-[#6366F1] font-normal">♡</span>
+            <h1 className="mt-2.5 text-[24px] font-extrabold leading-[1.15] tracking-tight text-[#0F172A]">
+              {t("ครูอ้น AiAon", "Kru Aon • AiAon")}
             </h1>
-            <p className="mt-1 text-[13px] font-medium leading-snug text-[#334155]">
+
+            <p className="mt-1.5 text-[12.5px] font-medium leading-snug text-[#334155]">
               {t(
-                "วันนี้ให้ครูอ้นช่วยเรื่องอะไรดีครับ?",
-                "What can Kru Aon help you with today?"
+                "สร้างระบบโรงเรียน 0฿ · สื่อเด็ก 2 ภาษา · เพลง & งาน 3D ครบในที่เดียว",
+                "Zero-fee school apps · bilingual kids kits · music & 3D art"
               )}
             </p>
 
-            {/* Translucent Sky-Blue Announcement Pill (SSOT) */}
+            {/* Primary Freebie Hook Pill */}
             <Link
               href={HOME_ANNOUNCEMENT.href}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-2xl border border-white/75 bg-[#CBE6FF]/90 px-3.5 py-2 text-[12px] font-semibold leading-snug text-[#0C4A6E] shadow-[0_6px_16px_rgba(37,99,235,0.10)] backdrop-blur-md transition hover:bg-[#BAE0FF] active:scale-[0.98]"
+              className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl border border-[#FDE68A] bg-[#FEF3C7] px-3.5 py-2 text-[12px] font-bold leading-snug text-[#78350F] shadow-[0_6px_16px_rgba(245,158,11,0.16)] transition hover:bg-[#FDE68A] active:scale-[0.98]"
             >
               <span className="shrink-0">🎁</span>
               <span>{t(HOME_ANNOUNCEMENT.th, HOME_ANNOUNCEMENT.en)}</span>
@@ -332,11 +491,29 @@ export function GoMobileHubView({
         </section>
 
         {/* ============================================================
-            2. FLOATING PILL SEARCH BAR (Overlaps Hero Seam)
+            1.5 IMPACT PROOF STRIP + FLOATING SEARCH BAR
         ============================================================ */}
-        <div className="relative z-20 -mt-6 px-5">
-          <div className="relative flex items-center rounded-full border border-white bg-white px-4 py-3 shadow-[0_10px_28px_-6px_rgba(37,99,235,0.14)]">
-            <Search className="h-5 w-5 shrink-0 text-[#475569]" />
+        <div className="relative z-20 -mt-5 px-5 space-y-3">
+          {/* Proof Counter Strip */}
+          <div className="grid grid-cols-4 gap-1.5 rounded-[20px] border border-white bg-white/95 p-2.5 shadow-[0_10px_26px_-8px_rgba(37,99,235,0.12)] backdrop-blur-md">
+            {impactStats.map((stat, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col items-center justify-center rounded-xl bg-[#F8FBFF] py-1.5 px-1 text-center"
+              >
+                <span className="text-[15px] font-extrabold leading-none text-[#165DFC] tabular-nums">
+                  {stat.value}
+                </span>
+                <span className="mt-1 text-[10.5px] font-semibold leading-none text-[#475569]">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Search Pill */}
+          <div className="relative flex items-center rounded-full border border-white bg-white px-4 py-2.5 shadow-[0_10px_26px_-8px_rgba(37,99,235,0.12)]">
+            <Search className="h-4 w-4 shrink-0 text-[#475569]" />
             <input
               type="text"
               value={searchQuery}
@@ -345,7 +522,7 @@ export function GoMobileHubView({
                 "ค้นหา เช่น ใบงานเด็ก, เช็กชื่อ, ว.PA, เพลง...",
                 "Search worksheets, GAS apps, E-books..."
               )}
-              className="ml-3 w-full bg-transparent text-[13.5px] font-medium text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none"
+              className="ml-2.5 w-full bg-transparent text-[13px] font-medium text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none"
             />
             {searchQuery ? (
               <button
@@ -360,7 +537,7 @@ export function GoMobileHubView({
               <button
                 type="button"
                 onClick={openCommandMenu}
-                className="ml-2 shrink-0 rounded-full bg-[#EFF5FF] px-2.5 py-1 text-[11px] font-semibold text-[#1D4ED8] transition hover:bg-[#DBEAFE] cursor-pointer"
+                className="ml-2 shrink-0 rounded-full bg-[#EFF5FF] px-3 py-1 text-[11.5px] font-bold text-[#1D4ED8] transition hover:bg-[#DBEAFE] cursor-pointer"
               >
                 {t("ทั้งหมด", "All")}
               </button>
@@ -369,7 +546,7 @@ export function GoMobileHubView({
 
           {/* Live Inline Search Dropdown */}
           {searchQuery.trim().length > 0 && (
-            <div className="mt-2 rounded-[22px] border border-[#E4EEFA] bg-white p-2 shadow-[0_14px_34px_-8px_rgba(37,99,235,0.16)]">
+            <div className="rounded-[22px] border border-[#E4EEFA] bg-white p-2 shadow-[0_14px_34px_-8px_rgba(37,99,235,0.16)]">
               {quickSearchResults.length > 0 ? (
                 <div className="divide-y divide-slate-100">
                   {quickSearchResults.map((item) => (
@@ -382,7 +559,7 @@ export function GoMobileHubView({
                         <p className="truncate text-[13px] font-semibold text-[#0F172A]">
                           {item.title}
                         </p>
-                        <p className="truncate text-[11.5px] text-[#64748B]">
+                        <p className="truncate text-[12px] text-[#64748B]">
                           {item.description}
                         </p>
                       </div>
@@ -392,7 +569,10 @@ export function GoMobileHubView({
                 </div>
               ) : (
                 <div className="px-3 py-4 text-center text-xs text-[#64748B]">
-                  {t("ไม่พบรายการที่ตรงกัน — ลองกดค้นหาทั้งหมดดูนะครับ", "No matches found.")}
+                  {t(
+                    "ไม่พบรายการที่ตรงกัน — ลองกดค้นหาทั้งหมดดูนะครับ",
+                    "No matches found."
+                  )}
                 </div>
               )}
             </div>
@@ -400,9 +580,9 @@ export function GoMobileHubView({
         </div>
 
         {/* ============================================================
-            3. 4 PASTEL TINTED CATEGORY CARDS (4 PILLARS)
+            BLOCK 2. VISUAL BENTO 4 WORLDS (WITH REAL WORK THUMBNAILS)
         ============================================================ */}
-        <section className="mt-7 px-5">
+        <section className="mt-6 px-5">
           <div className="flex items-center justify-between">
             <h2 className="text-[18px] font-bold tracking-tight text-[#0F172A]">
               {t("โลกทั้ง 4 ของ AiAon", "Explore 4 Worlds")}
@@ -427,52 +607,400 @@ export function GoMobileHubView({
             )}
           </div>
 
-          <div className="mt-3.5 grid grid-cols-2 gap-3">
-            {pillarCards.map((card) => {
-              const Icon = card.Icon;
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {pillarCards.map((card) => (
+              <Link
+                key={card.id}
+                href={card.href}
+                className={`group flex flex-col justify-between rounded-[24px] ${card.bg} border border-white p-3.5 shadow-[0_8px_22px_-6px_rgba(37,99,235,0.09)] transition duration-200 hover:-translate-y-0.5 active:scale-[0.98]`}
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-2xl border-2 border-white bg-white shadow-sm">
+                      <img
+                        src={card.thumb}
+                        alt={card.thumbAlt}
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-110"
+                      />
+                    </div>
+                    <span
+                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10.5px] font-bold ${card.pillBg}`}
+                    >
+                      {card.audience}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-2.5 text-[14px] font-bold leading-snug text-[#0F172A]">
+                    {card.title}
+                  </h3>
+                  <p className="mt-0.5 text-[12px] font-medium leading-snug text-[#475569]">
+                    {card.subtitle}
+                  </p>
+                </div>
+
+                <div className="mt-3 flex items-center justify-between">
+                  <span
+                    className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold ${card.pillBg}`}
+                  >
+                    {card.count}
+                  </span>
+                  <ChevronRight className="h-4 w-4 text-[#64748B] transition group-hover:translate-x-0.5 group-hover:text-[#2563EB]" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* ============================================================
+            BLOCK 3. INTERACTIVE WOW STUDIO (LIVE AUDIO + GAS BEFORE/AFTER)
+        ============================================================ */}
+        <section className="mt-7 px-5">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-[18px] font-bold tracking-tight text-[#0F172A]">
+                {t("ลองสัมผัสของจริงตรงนี้ ✨", "Try It Live Right Here ✨")}
+              </h2>
+              <p className="text-[12px] font-medium text-[#64748B]">
+                {t(
+                  "กดฟังเสียงสังเคราะห์สด หรือเทียบผลลัพธ์ระบบโรงเรียน",
+                  "Tap to hear live music synth or compare school GAS speed"
+                )}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-3 rounded-[26px] border border-[#E4EEFA] bg-white p-4 shadow-[0_12px_30px_-8px_rgba(37,99,235,0.10)]">
+            {/* 2-Tab Segmented Control */}
+            <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-[#F1F6FD] p-1">
+              <button
+                type="button"
+                onClick={() => setWowTab("audio")}
+                className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl text-[12.5px] font-bold transition cursor-pointer ${
+                  wowTab === "audio"
+                    ? "bg-white text-[#0F766E] shadow-xs"
+                    : "text-[#64748B] hover:text-[#0F172A]"
+                }`}
+              >
+                <Volume2 className="h-4 w-4" />
+                <span>{t("ลองฟังเพลงสด", "Live Audio")}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  stopAudioPreview();
+                  setWowTab("gas");
+                }}
+                className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl text-[12.5px] font-bold transition cursor-pointer ${
+                  wowTab === "gas"
+                    ? "bg-white text-[#1D4ED8] shadow-xs"
+                    : "text-[#64748B] hover:text-[#0F172A]"
+                }`}
+              >
+                <Zap className="h-4 w-4" />
+                <span>{t("เทียบระบบ GAS", "Before / After")}</span>
+              </button>
+            </div>
+
+            {wowTab === "audio" ? (
+              <div className="mt-3.5">
+                {/* Preset Chips */}
+                <div className="flex gap-2">
+                  {(["exam", "kids"] as AudioPresetId[]).map((key) => {
+                    const active = audioPreset === key;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => handleSelectAudioPreset(key)}
+                        className={`flex-1 rounded-xl border px-3 py-2 text-left text-[12px] font-bold transition cursor-pointer ${
+                          active
+                            ? "border-[#99F6E4] bg-[#F0FDFA] text-[#0F766E]"
+                            : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]"
+                        }`}
+                      >
+                        {key === "exam"
+                          ? t("🎵 เพลงจำสอบครู", "🎵 Exam Song")
+                          : t("🐾 เพลงเด็ก 6 แมว", "🐾 Kids Song")}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Live Visualizer Card */}
+                <div className="mt-3 rounded-2xl border border-[#CCFBF1] bg-gradient-to-br from-[#F0FDFA] via-white to-[#FFF7ED] p-3.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="truncate text-[14px] font-bold text-[#0F172A]">
+                        {t(
+                          currentAudioPreset.titleTh,
+                          currentAudioPreset.titleEn
+                        )}
+                      </p>
+                      <p className="mt-0.5 text-[12px] text-[#475569]">
+                        {t(currentAudioPreset.subTh, currentAudioPreset.subEn)}
+                      </p>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#0F766E] border border-[#CCFBF1]">
+                      {currentAudioPreset.bpmLabel}
+                    </span>
+                  </div>
+
+                  {/* Animated 14-Bar Waveform */}
+                  <div
+                    className="mt-3 flex h-10 items-end justify-between gap-1 px-1"
+                    aria-hidden="true"
+                  >
+                    {[35, 65, 48, 85, 58, 95, 45, 80, 62, 90, 50, 75, 40, 68].map(
+                      (baseH, idx) => {
+                        const dynamicH = isPlayingAudio
+                          ? Math.max(
+                              22,
+                              ((baseH + activeBeatIndex * 23 + idx * 11) % 85) +
+                                15
+                            )
+                          : Math.round(baseH * 0.45);
+                        return (
+                          <span
+                            key={idx}
+                            style={{ height: `${dynamicH}%` }}
+                            className={`flex-1 rounded-full transition-all duration-200 ${
+                              isPlayingAudio
+                                ? "bg-gradient-to-t from-[#0D9488] to-[#F97316]"
+                                : "bg-[#99F6E4]"
+                            }`}
+                          />
+                        );
+                      }
+                    )}
+                  </div>
+
+                  {/* Controls */}
+                  <div className="mt-3 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleToggleAudio}
+                      className={`flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-4 text-[13px] font-bold text-white transition active:scale-[0.98] cursor-pointer ${
+                        isPlayingAudio
+                          ? "bg-[#E11D48] hover:bg-[#BE123C]"
+                          : "bg-[#0F766E] hover:bg-[#115E59]"
+                      }`}
+                    >
+                      {isPlayingAudio ? (
+                        <>
+                          <Square className="h-4 w-4 fill-current" />
+                          <span>{t("หยุดฟังเสียง", "Stop Audio")}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Play className="h-4 w-4 fill-current" />
+                          <span>{t("กดฟังจังหวะสด", "Play Live Groove")}</span>
+                        </>
+                      )}
+                    </button>
+
+                    <Link
+                      href="/music-store"
+                      className="flex min-h-[44px] items-center justify-center gap-1 rounded-xl border border-[#CCFBF1] bg-white px-3.5 text-[12px] font-bold text-[#0F766E] transition hover:bg-[#F0FDFA]"
+                    >
+                      <span>{t("คลังเพลง", "Store")}</span>
+                      <ChevronRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="mt-3.5">
+                {/* Before / After Toggle */}
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setGasCompareMode("before")}
+                    className={`flex-1 rounded-xl border px-3 py-2 text-[12px] font-bold transition cursor-pointer ${
+                      gasCompareMode === "before"
+                        ? "border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C]"
+                        : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]"
+                    }`}
+                  >
+                    {t("😓 งานเอกสารแบบเดิม", "😓 Manual Paperwork")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setGasCompareMode("after")}
+                    className={`flex-1 rounded-xl border px-3 py-2 text-[12px] font-bold transition cursor-pointer ${
+                      gasCompareMode === "after"
+                        ? "border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]"
+                        : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]"
+                    }`}
+                  >
+                    {t("🚀 ระบบ GAS ครูอ้น", "🚀 AiAon GAS Apps")}
+                  </button>
+                </div>
+
+                <div
+                  className={`mt-3 rounded-2xl border p-3.5 transition ${
+                    gasCompareMode === "after"
+                      ? "border-[#BFDBFE] bg-gradient-to-br from-[#EFF6FF] via-white to-[#F0F9FF]"
+                      : "border-[#FECDD3] bg-gradient-to-br from-[#FFF1F2] via-white to-[#FFF7ED]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                        gasCompareMode === "after"
+                          ? "bg-[#DBEAFE] text-[#1D4ED8]"
+                          : "bg-[#FFE4E6] text-[#BE123C]"
+                      }`}
+                    >
+                      {gasCompareMode === "after"
+                        ? t("ประหยัดเวลา 95%", "95% Time Saved")
+                        : t("ปัญหาครูไทยส่วนใหญ่", "Common School Bottleneck")}
+                    </span>
+                    <span className="text-[13px] font-extrabold text-[#0F172A] tabular-nums">
+                      {gasCompareMode === "after"
+                        ? t("0฿ / เดือน", "0 THB / mo")
+                        : t("3+ ชม. / สัปดาห์", "3+ hrs / wk")}
+                    </span>
+                  </div>
+
+                  <ul className="mt-3 space-y-2 text-[12.5px] font-medium text-[#1E293B]">
+                    {gasCompareMode === "after" ? (
+                      <>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
+                          <span>
+                            {t(
+                              "เช็กชื่อ-แจ้งซ่อมผ่านมือถือ แจ้งเตือน Telegram ทันทีใน 10 วิ",
+                              "Mobile attendance & repair alerts to Telegram in 10 sec"
+                            )}
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
+                          <span>
+                            {t(
+                              "ออกเกียรติบัตร QR + รายงาน PDF 1 คลิก เก็บเป็นผลงาน ว.PA ได้เลย",
+                              "1-click QR certificates & executive PDF reports"
+                            )}
+                          </span>
+                        </li>
+                      </>
+                    ) : (
+                      <>
+                        <li className="flex items-start gap-2">
+                          <X className="mt-0.5 h-4 w-4 shrink-0 text-[#E11D48]" />
+                          <span>
+                            {t(
+                              "จดกระดาษ ถ่ายรูปลงไลน์กลุ่ม ข้อมูลกระจัดกระจาย ตามงานยาก",
+                              "Scattered paper logs and buried group chat messages"
+                            )}
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <X className="mt-0.5 h-4 w-4 shrink-0 text-[#E11D48]" />
+                          <span>
+                            {t(
+                              "ต้องมานั่งพิมพ์เกียรติบัตรและสรุปรายงานทีละใบช่วงสิ้นเทอม",
+                              "Hours spent manually typing certificates & term reports"
+                            )}
+                          </span>
+                        </li>
+                      </>
+                    )}
+                  </ul>
+
+                  <Link
+                    href="/digital-vault"
+                    className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#1D4ED8] px-4 text-[13px] font-bold text-white shadow-[0_6px_16px_-3px_rgba(29,78,216,0.35)] transition hover:bg-[#1E40AF] active:scale-[0.98]"
+                  >
+                    <span>{t("ดูคลัง 20+ ระบบโรงเรียน GAS", "Explore 20+ School GAS Apps")}</span>
+                    <ChevronRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* ============================================================
+            BLOCK 4. WHAT I CAN BUILD FOR YOU (CAPABILITIES & SERVICES)
+        ============================================================ */}
+        <section className="mt-7 px-5">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-[18px] font-bold tracking-tight text-[#0F172A]">
+                {t("ครูอ้นทำอะไรได้บ้าง? 🛠️", "What I Can Build 🛠️")}
+              </h2>
+              <p className="text-[12px] font-medium text-[#64748B]">
+                {t(
+                  "มีทั้งระบบพร้อมใช้ และรับออกแบบเฉพาะโรงเรียน/ธุรกิจ",
+                  "Ready-to-use digital kits & custom builds for your team"
+                )}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-3 grid grid-cols-2 gap-2.5">
+            {capabilities.map((cap) => {
+              const Icon = cap.Icon;
               return (
                 <Link
-                  key={card.id}
-                  href={card.href}
-                  className={`group flex flex-col justify-between rounded-[24px] ${card.bg} border border-white/95 p-4 shadow-[0_8px_22px_-6px_rgba(37,99,235,0.08)] transition duration-200 hover:-translate-y-0.5 active:scale-[0.98]`}
+                  key={cap.id}
+                  href={cap.href}
+                  className="group flex flex-col justify-between rounded-[22px] border border-[#E4EEFA] bg-white p-3.5 shadow-[0_8px_22px_-8px_rgba(37,99,235,0.08)] transition hover:-translate-y-0.5 active:scale-[0.98]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-1.5">
-                      <div
-                        className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl ${card.iconBg} ${card.iconColor} shadow-xs`}
-                      >
-                        <Icon className="h-5 w-5 stroke-[2.1]" />
-                      </div>
                       <span
-                        className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${card.pillBg}`}
+                        className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${cap.iconBg}`}
                       >
-                        {card.audience}
+                        <Icon className="h-4 w-4 stroke-[2.2]" />
+                      </span>
+                      <span className="rounded-full bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-bold text-[#475569] border border-[#E2E8F0]">
+                        {cap.tag}
                       </span>
                     </div>
-                    <h3 className="mt-2.5 text-[14.5px] font-bold leading-snug text-[#0F172A]">
-                      {card.title}
+                    <h3 className="mt-2.5 text-[13.5px] font-bold leading-snug text-[#0F172A]">
+                      {cap.title}
                     </h3>
-                    <p className="mt-0.5 text-[11.5px] font-medium text-[#64748B]">
-                      {card.subtitle}
+                    <p className="mt-1 text-[12px] leading-snug text-[#64748B]">
+                      {cap.desc}
                     </p>
-                  </div>
-
-                  <div className="mt-3.5 flex items-center justify-between">
-                    <span
-                      className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold ${card.pillBg}`}
-                    >
-                      {card.count}
-                    </span>
-                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition group-hover:translate-x-0.5 group-hover:text-[#2563EB]" />
                   </div>
                 </Link>
               );
             })}
           </div>
+
+          {/* Direct Hire / Custom Consultation Strip */}
+          <a
+            href={lineHireHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 flex min-h-[48px] items-center justify-between gap-2 rounded-[20px] border border-[#BFDBFE] bg-gradient-to-r from-[#EFF6FF] to-[#FFFFFF] px-4 py-2.5 shadow-xs transition hover:border-[#93C5FD] active:scale-[0.99]"
+          >
+            <div className="min-w-0">
+              <p className="truncate text-[13px] font-bold text-[#0F172A]">
+                {t(
+                  "อยากสั่งทำระบบ · บอท · สติกเกอร์ 3D?",
+                  "Need a custom app, bot, or 3D set?"
+                )}
+              </p>
+              <p className="truncate text-[11.5px] text-[#475569]">
+                {t(
+                  "ทักปรึกษาครูอ้นตรงได้เลย ออกใบเสนอราคาได้",
+                  "Chat directly with Kru Aon • Official quotation ready"
+                )}
+              </p>
+            </div>
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#165DFC] px-3 py-1.5 text-[12px] font-bold text-white">
+              {t("ปรึกษาเลย", "Consult")}
+              <ChevronRight className="h-3.5 w-3.5" />
+            </span>
+          </a>
         </section>
 
         {/* ============================================================
-            3.5. FLAGSHIP BESTSELLERS (SINGLE SOURCE OF TRUTH WITH DESKTOP)
+            BLOCK 5. FLAGSHIP BESTSELLERS (SSOT)
         ============================================================ */}
         <section className="mt-7 px-5">
           <div className="flex items-center justify-between">
@@ -489,7 +1017,7 @@ export function GoMobileHubView({
             </div>
           </div>
 
-          {/* Filter Pills (TorraOS Soft Chip Style) */}
+          {/* Filter Pills */}
           <div className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {(
               [
@@ -536,14 +1064,14 @@ export function GoMobileHubView({
 
                 <div className="min-w-0 flex-1">
                   <span
-                    className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-bold ${item.badgeClass}`}
+                    className={`inline-block rounded-full px-2 py-0.5 text-[10.5px] font-bold ${item.badgeClass}`}
                   >
                     {t(item.badgeTh, item.badgeEn)}
                   </span>
                   <h3 className="mt-1 line-clamp-1 text-[14px] font-bold text-[#0F172A]">
                     {t(item.titleTh, item.titleEn)}
                   </h3>
-                  <p className="mt-0.5 line-clamp-1 text-[11.5px] text-[#64748B]">
+                  <p className="mt-0.5 line-clamp-1 text-[12px] text-[#64748B]">
                     {t(item.subtitleTh, item.subtitleEn)}
                   </p>
                   <div className="mt-2 flex items-center justify-between gap-2">
@@ -552,7 +1080,7 @@ export function GoMobileHubView({
                         {item.price}
                       </span>
                       {item.oldPrice && (
-                        <span className="text-[11px] font-medium text-[#94A3B8] line-through tabular-nums">
+                        <span className="text-[11.5px] font-medium text-[#94A3B8] line-through tabular-nums">
                           {item.oldPrice}
                         </span>
                       )}
@@ -569,192 +1097,124 @@ export function GoMobileHubView({
         </section>
 
         {/* ============================================================
-            4. "สำหรับคุณ" PROMO CAROUSEL BANNERS (Ref Image 1 Style)
+            BLOCK 6. CREATOR CREDIBILITY & ZERO-FRICTION CTA CARD
         ============================================================ */}
-        <section className="mt-7">
-          <div className="px-5">
-            <h2 className="text-[18px] font-bold tracking-tight text-[#0F172A]">
-              {t("แนะนำสำหรับคุณ", "Recommended for You")}
-            </h2>
-            <p className="text-[12px] font-medium text-[#64748B]">
-              {t("ปัดซ้าย-ขวา เพื่อดูไฮไลต์ยอดนิยม", "Swipe to explore highlights")}
-            </p>
-          </div>
-
-          <div className="mt-3 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {promoBanners.map((banner) => (
-              <div
-                key={banner.id}
-                className={`w-[88%] shrink-0 snap-center rounded-[26px] border border-white bg-gradient-to-br ${banner.accent} p-4 shadow-[0_12px_28px_-8px_rgba(37,99,235,0.12)]`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[12px] font-bold text-[#1D4ED8]">
-                    {banner.badge}
-                  </span>
-                  <span className="rounded-full bg-white/85 px-2.5 py-0.5 text-[11px] font-semibold text-[#475569] shadow-xs">
-                    AiAon V2
-                  </span>
-                </div>
-
-                <div className="mt-2.5 grid grid-cols-12 items-center gap-3">
-                  <div className="col-span-6">
-                    <p className="text-[13px] font-bold text-[#334155]">
-                      {banner.headlineTop}
-                    </p>
-                    <h3 className="mt-0.5 text-[18px] font-bold leading-snug text-[#165DFC]">
-                      {banner.headlineHighlight}
-                    </h3>
-                    <p className="mt-1 text-[11.5px] font-medium text-[#64748B]">
-                      {banner.sub}
-                    </p>
-                    <Link
-                      href={banner.href}
-                      className="mt-3 inline-flex min-h-[38px] items-center gap-1 rounded-full bg-gradient-to-b from-[#2570FF] to-[#165DFC] px-4 py-1.5 text-[12px] font-bold text-white shadow-[0_6px_16px_-3px_rgba(22,93,252,0.40)] transition active:scale-95"
-                    >
-                      {banner.ctaText}
-                      <ChevronRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-
-                  {/* Frosted Glass Checklist Card (Signature TorraOS Detail) */}
-                  <div className="col-span-6 rounded-2xl border border-white/95 bg-white/80 p-2.5 shadow-[0_6px_16px_rgba(30,64,175,0.06)] backdrop-blur-md">
-                    <ul className="space-y-1.5">
-                      {banner.checklist.map((item, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-1.5 text-[11px] font-semibold leading-tight text-[#1E293B]"
-                        >
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+        <section className="mt-7 px-5">
+          <div className="rounded-[26px] border border-[#E4EEFA] bg-white p-4 shadow-[0_12px_30px_-8px_rgba(37,99,235,0.09)]">
+            <div className="flex items-center gap-3">
+              <div className="relative h-12 w-12 shrink-0 rounded-full ring-2 ring-[#DBEAFE]">
+                <img
+                  src="/images/kru_aon_profile.webp"
+                  alt="ครูอ้น จิรวัฒน์ เดชเส้ง"
+                  className="h-full w-full rounded-full object-cover object-top"
+                />
+                <span className="absolute right-0 bottom-0 h-3 w-3 rounded-full bg-[#06C755] ring-2 ring-white" />
               </div>
-            ))}
-          </div>
-        </section>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5">
+                  <p className="truncate text-[14px] font-bold text-[#0F172A]">
+                    {t("ครูอ้น จิรวัฒน์ เดชเส้ง", "Kru Aon • Jirawat D.")}
+                  </p>
+                  <Award className="h-4 w-4 shrink-0 text-[#2563EB]" />
+                </div>
+                <p className="truncate text-[12px] text-[#64748B]">
+                  {t(
+                    "ครูตัวจริง รร.หาดใหญ่วิทยาลัย • ผู้ก่อตั้ง AiAon Tech",
+                    "Real Educator & Founder of AiAon Tech"
+                  )}
+                </p>
+              </div>
+            </div>
 
-        {/* ============================================================
-            5. 2x2 TACTILE ACTION GRID + STATUS STRIP (Ref Image 2 Style)
-        ============================================================ */}
-        <section className="mt-6 px-5">
-          <div className="rounded-[26px] border border-[#E4EEFA] bg-white p-4 shadow-[0_10px_30px_-8px_rgba(37,99,235,0.08)]">
-            <div className="grid grid-cols-2 gap-2.5">
-              {/* Primary Solid Hero CTA */}
+            {/* Trust Micro-Badges */}
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#EFF6FF] px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8]">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                {t("ใช้งานจริงในโรงเรียน", "School-Tested")}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#F0FDF4] px-2.5 py-1 text-[11px] font-bold text-[#15803D]">
+                <FileCheck2 className="h-3.5 w-3.5" />
+                {t("ออกใบเสร็จ/ใบเสนอราคาได้", "Official Receipt")}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF9C3] px-2.5 py-1 text-[11px] font-bold text-[#854D0E]">
+                <Zap className="h-3.5 w-3.5" />
+                {t("ส่งลิงก์อัตโนมัติ 24 ชม.", "24/7 Instant")}
+              </span>
+            </div>
+
+            {/* Dual Primary Action Buttons */}
+            <div className="mt-3.5 grid grid-cols-2 gap-2.5">
               <Link
                 href="/freebies"
-                className="flex min-h-[50px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-[#2570FF] to-[#165DFC] px-3 py-3 text-[13.5px] font-bold text-white shadow-[0_8px_20px_-4px_rgba(22,93,252,0.38)] transition hover:brightness-105 active:scale-[0.98]"
+                className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] px-3 text-[13px] font-bold text-[#78350F] transition hover:bg-[#FDE68A] active:scale-[0.98]"
               >
-                <Zap className="h-4 w-4 fill-amber-300 text-amber-300" />
-                <span>{t("รับของแจกฟรี 0฿", "Freebies 0 THB")}</span>
-              </Link>
-
-              {/* Secondary Tactile White Buttons */}
-              <Link
-                href="/playbook"
-                className="flex min-h-[50px] items-center justify-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-3 py-3 text-[13px] font-bold text-[#0F172A] shadow-[0_2px_8px_rgba(15,23,42,0.03)] transition hover:bg-[#F8FAFC] active:scale-[0.98]"
-              >
-                <BookOpen className="h-4 w-4 text-[#2563EB]" />
-                <span>{t("คู่มือ AI ครูฟรี", "AI Playbook")}</span>
+                <Gift className="h-4 w-4" />
+                <span>{t("รับของแจกฟรี 0฿", "Freebies 0฿")}</span>
               </Link>
 
               <a
                 href={lineChatHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[50px] items-center justify-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-3 py-3 text-[13px] font-bold text-[#0F172A] shadow-[0_2px_8px_rgba(15,23,42,0.03)] transition hover:bg-[#F0FDF4] active:scale-[0.98]"
+                className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-2xl bg-[#007A36] px-3 text-[13px] font-bold text-white shadow-[0_6px_16px_-3px_rgba(0,122,54,0.35)] transition hover:bg-[#00662D] active:scale-[0.98]"
               >
-                <MessageCircle className="h-4 w-4 text-[#06C755]" />
+                <MessageCircle className="h-4 w-4" />
                 <span>{t("ทัก LINE OA", "Chat LINE OA")}</span>
               </a>
+            </div>
+
+            {/* Compact Utility Strip */}
+            <div className="mt-3 flex items-center justify-between border-t border-[#F1F5F9] pt-3 text-[12px] font-semibold text-[#475569]">
+              <Link
+                href="/playbook"
+                className="inline-flex items-center gap-1 hover:text-[#165DFC]"
+              >
+                <BookOpen className="h-3.5 w-3.5 text-[#2563EB]" />
+                <span>{t("คู่มือ AI ฟรี", "AI Playbook")}</span>
+              </Link>
 
               {onRequestFullSite ? (
                 <button
                   type="button"
                   onClick={onRequestFullSite}
-                  className="flex min-h-[50px] items-center justify-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-3 py-3 text-[13px] font-bold text-[#0F172A] shadow-[0_2px_8px_rgba(15,23,42,0.03)] transition hover:bg-[#F8FAFC] active:scale-[0.98] cursor-pointer"
+                  className="inline-flex items-center gap-1 hover:text-[#165DFC] cursor-pointer"
                 >
-                  <Globe className="h-4 w-4 text-[#64748B]" />
-                  <span>{t("เข้าเว็บฉบับเต็ม", "Full Website")}</span>
+                  <Globe className="h-3.5 w-3.5 text-[#64748B]" />
+                  <span>{t("ดูเว็บเต็ม", "Full Site")}</span>
                 </button>
               ) : (
                 <Link
                   href="/?full=1"
-                  className="flex min-h-[50px] items-center justify-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-3 py-3 text-[13px] font-bold text-[#0F172A] shadow-[0_2px_8px_rgba(15,23,42,0.03)] transition hover:bg-[#F8FAFC] active:scale-[0.98]"
+                  className="inline-flex items-center gap-1 hover:text-[#165DFC]"
                 >
-                  <Globe className="h-4 w-4 text-[#64748B]" />
-                  <span>{t("เข้าเว็บฉบับเต็ม", "Full Website")}</span>
+                  <Globe className="h-3.5 w-3.5 text-[#64748B]" />
+                  <span>{t("ดูเว็บเต็ม", "Full Site")}</span>
                 </Link>
               )}
-            </div>
 
-            {/* Status Micro-Strip */}
-            <div className="mt-3 flex items-center justify-between gap-2 rounded-2xl border border-[#EEF4FC] bg-[#F8FBFF] px-3 py-2 text-[11.5px]">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="shrink-0 rounded-full bg-[#E8F2FF] px-2.5 py-0.5 font-bold text-[#1D4ED8]">
-                  {t("พร้อมบริการ", "Online")}
-                </span>
-                <span className="truncate text-[#64748B] flex items-center gap-1">
-                  <Clock className="h-3.5 w-3.5 shrink-0" />
-                  {t("ส่งลิงก์อัตโนมัติ 24 ชม.", "24/7 Instant Delivery")}
-                </span>
-              </div>
-              <Link
-                href="/bundles"
-                className="shrink-0 font-bold text-[#2563EB] flex items-center gap-0.5"
+              <button
+                type="button"
+                onClick={handleCopyGoLink}
+                className="inline-flex items-center gap-1 text-[#1D4ED8] cursor-pointer"
               >
-                <FileCheck2 className="h-3.5 w-3.5" />
-                {t("ใบเสร็จ", "Receipt")}
-              </Link>
+                {copiedLink ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-[#059669]" />
+                    <span>{t("คัดลอกแล้ว", "Copied")}</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    <span>{t("แชร์หน้านี้", "Share")}</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
         </section>
 
         {/* ============================================================
-            6. MINI TRUST & QUICK LINKS STRIP
-        ============================================================ */}
-        <section className="mt-5 px-5">
-          <div className="flex items-center justify-between rounded-[22px] border border-[#E4EEFA] bg-white/90 px-4 py-3 text-[12px] text-[#475569] shadow-[0_6px_18px_rgba(37,99,235,0.05)]">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <img
-                src="/images/kru_aon_profile.webp"
-                alt="ครูอ้น จิรวัฒน์ เดชเส้ง"
-                className="h-9 w-9 shrink-0 rounded-full border-2 border-[#DBEAFE] object-cover object-top"
-              />
-              <div className="min-w-0">
-                <p className="truncate font-bold text-[#0F172A]">
-                  {t("พัฒนาโดย ครูอ้น AiAon Tech", "Built by Kru Aon • AiAon Tech")}
-                </p>
-                <p className="truncate text-[11px] text-[#64748B]">
-                  LINE OA: {LINE_OA_ID} • www.aiaon.tech
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleCopyGoLink}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#EFF5FF] px-3 py-1.5 text-[11.5px] font-bold text-[#1D4ED8] transition hover:bg-[#DBEAFE] active:scale-95 cursor-pointer"
-            >
-              {copiedLink ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-[#059669]" />
-                  <span>{t("คัดลอกแล้ว", "Copied")}</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" />
-                  <span>{t("แชร์หน้านี้", "Share")}</span>
-                </>
-              )}
-            </button>
-          </div>
-        </section>
-
-        {/* ============================================================
-            7. FLOATING PILL BOTTOM DOCK + POP-OUT 3D CHIBI KRU AON
+            7. FLOATING PILL BOTTOM DOCK + POP-OUT REAL KRU AON AVATAR
         ============================================================ */}
         <nav
           aria-label="แถบเมนูล่าง AiAon Hub"
@@ -882,7 +1342,7 @@ export function GoMobileHubView({
         )}
 
         {/* ============================================================
-            MODAL B: CHIBI KRU AON QUICK CONCIERGE (Center Mascot Tap)
+            MODAL B: KRU AON QUICK CONCIERGE (Center Avatar Tap)
         ============================================================ */}
         {showConciergeModal && (
           <div
@@ -908,7 +1368,10 @@ export function GoMobileHubView({
                       {t("ให้ครูอ้นช่วยเลือกไหมครับ? ♡", "Need help choosing? ♡")}
                     </h3>
                     <p className="text-[12px] text-[#64748B]">
-                      {t("เลือกทางลัดที่ตรงกับสิ่งที่กำลังหาได้เลย", "Pick a quick shortcut below")}
+                      {t(
+                        "เลือกทางลัดที่ตรงกับสิ่งที่กำลังหาได้เลย",
+                        "Pick a quick shortcut below"
+                      )}
                     </p>
                   </div>
                 </div>
@@ -942,7 +1405,10 @@ export function GoMobileHubView({
                 >
                   <span className="flex items-center gap-2.5">
                     <Music className="h-4 w-4" />
-                    {t("หาเพลงเด็ก & ใบงานลูก 3–6 ขวบ", "Kids Songs & Worksheets (3–6 yrs)")}
+                    {t(
+                      "หาเพลงเด็ก & ใบงานลูก 3–6 ขวบ",
+                      "Kids Songs & Worksheets (3–6 yrs)"
+                    )}
                   </span>
                   <ChevronRight className="h-4 w-4" />
                 </Link>
@@ -954,7 +1420,10 @@ export function GoMobileHubView({
                 >
                   <span className="flex items-center gap-2.5">
                     <Laptop className="h-4 w-4 text-[#2563EB]" />
-                    {t("หาระบบโรงเรียน GAS / เบิกงบ", "School GAS Systems / Quotation")}
+                    {t(
+                      "หาระบบโรงเรียน GAS / เบิกงบ",
+                      "School GAS Systems / Quotation"
+                    )}
                   </span>
                   <ChevronRight className="h-4 w-4 text-[#94A3B8]" />
                 </Link>
@@ -966,7 +1435,12 @@ export function GoMobileHubView({
                   className="mt-1 flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-[#2570FF] to-[#165DFC] px-4 py-3 text-[14px] font-bold text-white shadow-[0_8px_20px_-4px_rgba(22,93,252,0.38)]"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  <span>{t("ทักแชต LINE OA (@deu6776s)", "Chat on LINE OA (@deu6776s)")}</span>
+                  <span>
+                    {t(
+                      `ทักแชต LINE OA (${LINE_OA_ID})`,
+                      `Chat on LINE OA (${LINE_OA_ID})`
+                    )}
+                  </span>
                   <ExternalLink className="h-3.5 w-3.5 opacity-80" />
                 </a>
               </div>
