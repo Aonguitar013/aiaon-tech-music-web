@@ -288,11 +288,14 @@ export function GoMobileHubView({
       id: "prep",
       href: "/teacher-prep",
       audience: t("สำหรับสอบครู", "For Exam Prep"),
-      title: t("KruRank & เพลงจำ", "KruRank & Songs"),
-      subtitle: t("ติวสอบครูผู้ช่วย & อีบุ๊ก", "Exam Prep & Books"),
+      title: t("ระบบช่วยครูเตรียมสอบ", "Teacher Exam System"),
+      subtitle: t(
+        "ติวสอบครูด้วยระบบฝึกทำข้อสอบอัจฉริยะ และเพลงจำ",
+        "Smart exam practice system & mnemonic songs"
+      ),
       count: t("สอบครูผู้ช่วย", "Teacher Exam"),
       thumb: "/images/v2/ebook-vol1-active-learning.webp",
-      thumbAlt: "ชุดอีบุ๊กและเพลงช่วยจำสอบครูผู้ช่วย",
+      thumbAlt: "ระบบช่วยครูเตรียมสอบและเพลงช่วยจำสอบครูผู้ช่วย",
       bg: "bg-[#F6F2FF]",
       pillBg: "bg-[#E9DDFD] text-[#6D28D9]",
     },
