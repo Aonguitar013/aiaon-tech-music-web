@@ -24,7 +24,9 @@ import {
   Music,
   ExternalLink,
   Play,
-  Square,
+  Pause,
+  SkipBack,
+  SkipForward,
   Volume2,
   Wrench,
   Palette,
@@ -46,49 +48,93 @@ interface GoMobileHubViewProps {
   onRequestFullSite?: () => void;
 }
 
-type AudioPresetId = "exam" | "kids";
+interface KidsPlaylistTrack {
+  id: string;
+  code: string;
+  titleTh: string;
+  titleEn: string;
+  tagTh: string;
+  tagEn: string;
+  durationLabel: string;
+  cover: string;
+  audioSrc: string;
+}
 
-const AUDIO_PRESETS: Record<
-  AudioPresetId,
+const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
   {
-    titleTh: string;
-    titleEn: string;
-    subTh: string;
-    subEn: string;
-    bpmLabel: string;
-    tempoMs: number;
-    chords: number[][];
-  }
-> = {
-  exam: {
-    titleTh: "เพลงจำกฎหมายครู (Earworm)",
-    titleEn: "Teacher Exam Mnemonic Pop",
-    subTh: "วินัย 5 สถาน • Acoustic Pop ฟังเพลินจำแม่น",
-    subEn: "Catchy acoustic chord groove for exam recall",
-    bpmLabel: "110 BPM",
-    tempoMs: 420,
-    chords: [
-      [261.63, 329.63, 392.0, 523.25], // C Maj
-      [392.0, 493.88, 587.33, 783.99], // G Maj
-      [220.0, 261.63, 329.63, 440.0], // A Min
-      [349.23, 440.0, 523.25, 698.46], // F Maj
-    ],
+    id: "mus-ef01",
+    code: "MUS-EF01",
+    titleTh: "ไปโรงเรียนไม่ร้องไห้",
+    titleEn: "Brave First Day at School",
+    tagTh: "EF เปิดเทอม • น้องบ็อบ",
+    tagEn: "Brave School Prep • Bob",
+    durationLabel: "0:35",
+    cover: "/edu/st05/01_cover.webp",
+    audioSrc: "/audio/kids-preview/mus-ef01.mp3",
   },
-  kids: {
-    titleTh: "จังหวะเพลงเด็ก 6 แมว (Action)",
-    titleEn: "6-Cats Kids Action Groove",
-    subTh: "ทำนองสดใสฝึกจังหวะ & ท่าทางอนุบาล–ป.1",
-    subEn: "Bright playful melody for kindergarten rhythm",
-    bpmLabel: "124 BPM",
-    tempoMs: 360,
-    chords: [
-      [293.66, 369.99, 440.0, 587.33], // D Maj
-      [440.0, 554.37, 659.25, 880.0], // A Maj
-      [246.94, 293.66, 369.99, 493.88], // B Min
-      [392.0, 493.88, 587.33, 783.99], // G Maj
-    ],
+  {
+    id: "mus-rt01",
+    code: "MUS-RT01",
+    titleTh: "ล้างมือ 7 ขั้น แสนสนุก",
+    titleEn: "7-Step Happy Handwashing",
+    tagTh: "สุขอนามัย • แก๊ง 6 แมว",
+    tagEn: "Hygiene Routine • 6 Cats",
+    durationLabel: "0:35",
+    cover: "/edu/rt01/mockup-01-cover.webp",
+    audioSrc: "/audio/kids-preview/mus-rt01.mp3",
   },
-};
+  {
+    id: "mus-rt02",
+    code: "MUS-RT02",
+    titleTh: "แปรงฟันวิบวับ ฟันแข็งแรง",
+    titleEn: "Sparkly Toothbrushing Song",
+    tagTh: "กิจวัตรเช้า-ก่อนนอน",
+    tagEn: "Morning & Bedtime Routine",
+    durationLabel: "0:35",
+    cover: "/edu/st02/01_cover.webp",
+    audioSrc: "/audio/kids-preview/mus-rt02.mp3",
+  },
+  {
+    id: "mus-rt03",
+    code: "MUS-RT03",
+    titleTh: "เก็บของเล่นเข้ากล่องกันเถอะ",
+    titleEn: "Tidy Up Toys Together",
+    tagTh: "ฝึกวินัย & รับผิดชอบ",
+    tagEn: "Clean-Up & Discipline",
+    durationLabel: "0:35",
+    cover: "/edu/st03/01_cover.webp",
+    audioSrc: "/audio/kids-preview/mus-rt03.mp3",
+  },
+  {
+    id: "mus-ac01",
+    code: "MUS-AC01",
+    titleTh: "กลองหัวใจตึกตัก",
+    titleEn: "Heartbeat Drum Rhythm",
+    tagTh: "ดนตรี & จังหวะ • ข้าวต้ม",
+    tagEn: "Music & Rhythm • KhaoTom",
+    durationLabel: "0:35",
+    cover: "/edu/st04/01_cover.webp",
+    audioSrc: "/audio/kids-preview/mus-ac01.mp3",
+  },
+  {
+    id: "mus-ac02",
+    code: "MUS-AC02",
+    titleTh: "วางจอมาขยับตัวกันเถอะ",
+    titleEn: "Screen-Free Move & Groove",
+    tagTh: "กิจกรรมไร้จอ • ขยับร่างกาย",
+    tagEn: "Screen-Free Action Song",
+    durationLabel: "0:35",
+    cover: "/edu/bb01/mockup-01-cover.webp",
+    audioSrc: "/audio/kids-preview/mus-ac02.mp3",
+  },
+];
+
+function formatAudioTime(sec: number): string {
+  if (!Number.isFinite(sec) || sec < 0) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? "0" : ""}${s}`;
+}
 
 export function GoMobileHubView({
   embeddedOnHome = false,
@@ -104,99 +150,89 @@ export function GoMobileHubView({
   const [showConciergeModal, setShowConciergeModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
 
-  // Interactive WOW Studio states
+  // Interactive WOW Studio states (Real Spotify-style Kids Music Playlist)
   const [wowTab, setWowTab] = useState<"audio" | "gas">("audio");
-  const [audioPreset, setAudioPreset] = useState<AudioPresetId>("exam");
+  const [currentTrackIdx, setCurrentTrackIdx] = useState(0);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const [activeBeatIndex, setActiveBeatIndex] = useState(0);
+  const [audioCurrentTime, setAudioCurrentTime] = useState(0);
+  const [audioDuration, setAudioDuration] = useState(35);
   const [gasCompareMode, setGasCompareMode] = useState<"after" | "before">(
     "after"
   );
 
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const audioTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const audioElRef = useRef<HTMLAudioElement | null>(null);
+  const currentTrack = KIDS_PLAYLIST_TRACKS[currentTrackIdx];
 
   const stopAudioPreview = () => {
-    if (audioTimerRef.current) {
-      clearInterval(audioTimerRef.current);
-      audioTimerRef.current = null;
+    const el = audioElRef.current;
+    if (el) {
+      el.pause();
     }
     setIsPlayingAudio(false);
   };
 
-  const playChordNote = (ctx: AudioContext, freqs: number[]) => {
-    const now = ctx.currentTime;
-    freqs.forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = idx === 0 ? "triangle" : "sine";
-      osc.frequency.setValueAtTime(freq, now);
+  const playTrackAtIndex = (index: number) => {
+    const safeIdx =
+      ((index % KIDS_PLAYLIST_TRACKS.length) + KIDS_PLAYLIST_TRACKS.length) %
+      KIDS_PLAYLIST_TRACKS.length;
+    const targetTrack = KIDS_PLAYLIST_TRACKS[safeIdx];
+    setCurrentTrackIdx(safeIdx);
+    setAudioCurrentTime(0);
 
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(
-        idx === 0 ? 0.08 : 0.045,
-        now + 0.025
-      );
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+    const el = audioElRef.current;
+    if (!el) return;
 
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.36);
-    });
-  };
-
-  const startAudioPreview = (presetKey: AudioPresetId) => {
-    stopAudioPreview();
-    const AudioContextClass =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext })
-        .webkitAudioContext;
-    if (!AudioContextClass) return;
-
-    if (!audioCtxRef.current) {
-      audioCtxRef.current = new AudioContextClass();
-    }
-    const ctx = audioCtxRef.current;
-    if (ctx.state === "suspended") {
-      ctx.resume().catch(() => {});
+    if (el.getAttribute("src") !== targetTrack.audioSrc) {
+      el.src = targetTrack.audioSrc;
+      el.load();
+    } else {
+      el.currentTime = 0;
     }
 
-    const preset = AUDIO_PRESETS[presetKey];
-    let step = 0;
-    setIsPlayingAudio(true);
-    setActiveBeatIndex(0);
-    playChordNote(ctx, preset.chords[0]);
-
-    audioTimerRef.current = setInterval(() => {
-      step = (step + 1) % preset.chords.length;
-      setActiveBeatIndex(step);
-      playChordNote(ctx, preset.chords[step]);
-    }, preset.tempoMs);
+    el.play()
+      .then(() => setIsPlayingAudio(true))
+      .catch(() => setIsPlayingAudio(false));
   };
 
   const handleToggleAudio = () => {
+    const el = audioElRef.current;
+    if (!el) return;
+
     if (isPlayingAudio) {
-      stopAudioPreview();
+      el.pause();
+      setIsPlayingAudio(false);
     } else {
-      startAudioPreview(audioPreset);
+      if (!el.getAttribute("src")) {
+        el.src = currentTrack.audioSrc;
+      }
+      el.play()
+        .then(() => setIsPlayingAudio(true))
+        .catch(() => setIsPlayingAudio(false));
     }
   };
 
-  const handleSelectAudioPreset = (presetKey: AudioPresetId) => {
-    setAudioPreset(presetKey);
-    if (isPlayingAudio) {
-      startAudioPreview(presetKey);
+  const handleSelectTrackRow = (index: number) => {
+    if (index === currentTrackIdx) {
+      handleToggleAudio();
+    } else {
+      playTrackAtIndex(index);
+    }
+  };
+
+  const handleSeekAudio = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const nextTime = Number(e.target.value);
+    const el = audioElRef.current;
+    if (el && Number.isFinite(nextTime)) {
+      el.currentTime = nextTime;
+      setAudioCurrentTime(nextTime);
     }
   };
 
   useEffect(() => {
+    const el = audioElRef.current;
     return () => {
-      if (audioTimerRef.current) {
-        clearInterval(audioTimerRef.current);
-      }
-      if (audioCtxRef.current) {
-        audioCtxRef.current.close().catch(() => {});
+      if (el) {
+        el.pause();
       }
     };
   }, []);
@@ -406,7 +442,10 @@ export function GoMobileHubView({
     },
   ];
 
-  const currentAudioPreset = AUDIO_PRESETS[audioPreset];
+  const audioProgressPercent =
+    audioDuration > 0
+      ? Math.min(100, Math.round((audioCurrentTime / audioDuration) * 100))
+      : 0;
 
   return (
     <div className="min-h-screen w-full bg-[#EAF2FC] font-prompt text-[#0F172A] overflow-x-hidden selection:bg-[#2563EB]/20">
@@ -655,9 +694,24 @@ export function GoMobileHubView({
         </section>
 
         {/* ============================================================
-            BLOCK 3. INTERACTIVE WOW STUDIO (LIVE AUDIO + GAS BEFORE/AFTER)
+            BLOCK 3. INTERACTIVE WOW STUDIO (SPOTIFY-STYLE KIDS PLAYLIST + GAS)
         ============================================================ */}
         <section className="mt-7 px-5">
+          <audio
+            ref={audioElRef}
+            src={currentTrack.audioSrc}
+            preload="metadata"
+            onTimeUpdate={(e) =>
+              setAudioCurrentTime(e.currentTarget.currentTime)
+            }
+            onLoadedMetadata={(e) => {
+              if (Number.isFinite(e.currentTarget.duration)) {
+                setAudioDuration(e.currentTarget.duration);
+              }
+            }}
+            onEnded={() => playTrackAtIndex(currentTrackIdx + 1)}
+          />
+
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-[18px] font-bold tracking-tight text-[#0F172A]">
@@ -665,15 +719,15 @@ export function GoMobileHubView({
               </h2>
               <p className="text-[12px] font-medium text-[#64748B]">
                 {t(
-                  "กดฟังเสียงสังเคราะห์สด หรือเทียบผลลัพธ์ระบบโรงเรียน",
-                  "Tap to hear live music synth or compare school GAS speed"
+                  "กดฟังเพลงเด็กตัวจริงจากเพลย์ลิสต์ หรือเทียบระบบโรงเรียน",
+                  "Stream real kids songs below or compare school GAS speed"
                 )}
               </p>
             </div>
           </div>
 
           <div className="mt-3 rounded-[26px] border border-[#E4EEFA] bg-white p-4 shadow-[0_12px_30px_-8px_rgba(37,99,235,0.10)]">
-            {/* 2-Tab Segmented Control */}
+            {/* 2-Tab Segmented Control (Kids Music FIRST) */}
             <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-[#F1F6FD] p-1">
               <button
                 type="button"
@@ -685,7 +739,7 @@ export function GoMobileHubView({
                 }`}
               >
                 <Volume2 className="h-4 w-4" />
-                <span>{t("ลองฟังเพลงสด", "Live Audio")}</span>
+                <span>{t("🐾 เพลงเด็ก Edu-Verse", "🐾 Kids Playlist")}</span>
               </button>
               <button
                 type="button"
@@ -700,115 +754,211 @@ export function GoMobileHubView({
                 }`}
               >
                 <Zap className="h-4 w-4" />
-                <span>{t("เทียบระบบ GAS", "Before / After")}</span>
+                <span>{t("⚡ เทียบระบบ GAS", "⚡ Before / After")}</span>
               </button>
             </div>
 
             {wowTab === "audio" ? (
               <div className="mt-3.5">
-                {/* Preset Chips */}
-                <div className="flex gap-2">
-                  {(["exam", "kids"] as AudioPresetId[]).map((key) => {
-                    const active = audioPreset === key;
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        onClick={() => handleSelectAudioPreset(key)}
-                        className={`flex-1 rounded-xl border px-3 py-2 text-left text-[12px] font-bold transition cursor-pointer ${
-                          active
-                            ? "border-[#99F6E4] bg-[#F0FDFA] text-[#0F766E]"
-                            : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]"
-                        }`}
-                      >
-                        {key === "exam"
-                          ? t("🎵 เพลงจำสอบครู", "🎵 Exam Song")
-                          : t("🐾 เพลงเด็ก 6 แมว", "🐾 Kids Song")}
-                      </button>
-                    );
-                  })}
-                </div>
+                {/* Spotify-Style Now Playing Deck (Warm Editorial) */}
+                <div className="rounded-2xl border border-[#CCFBF1] bg-gradient-to-br from-[#F0FDFA] via-[#FFFDF7] to-[#FFF7ED] p-3.5">
+                  <div className="flex items-center gap-3">
+                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 border-white bg-white shadow-md">
+                      <img
+                        src={currentTrack.cover}
+                        alt={t(currentTrack.titleTh, currentTrack.titleEn)}
+                        className="h-full w-full object-cover"
+                      />
+                      {isPlayingAudio && (
+                        <span className="absolute right-1 bottom-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#0F766E] text-white shadow-xs">
+                          <Music className="h-3 w-3 animate-pulse" />
+                        </span>
+                      )}
+                    </div>
 
-                {/* Live Visualizer Card */}
-                <div className="mt-3 rounded-2xl border border-[#CCFBF1] bg-gradient-to-br from-[#F0FDFA] via-white to-[#FFF7ED] p-3.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="truncate text-[14px] font-bold text-[#0F172A]">
-                        {t(
-                          currentAudioPreset.titleTh,
-                          currentAudioPreset.titleEn
-                        )}
-                      </p>
-                      <p className="mt-0.5 text-[12px] text-[#475569]">
-                        {t(currentAudioPreset.subTh, currentAudioPreset.subEn)}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className="inline-flex items-center rounded-full bg-[#CCFBF1] px-2 py-0.5 text-[10px] font-bold text-[#0F766E]">
+                          {isPlayingAudio
+                            ? t("กำลังเล่น • เสียงจริง", "NOW PLAYING")
+                            : t("เพลงเด็กตัวจริง • 6 เพลง", "REAL STUDIO AUDIO")}
+                        </span>
+                        <span className="text-[11px] font-bold text-[#64748B] tabular-nums">
+                          {currentTrackIdx + 1}/{KIDS_PLAYLIST_TRACKS.length}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-1 truncate text-[15px] font-extrabold text-[#0F172A]">
+                        {t(currentTrack.titleTh, currentTrack.titleEn)}
+                      </h3>
+                      <p className="truncate text-[12px] font-medium text-[#475569]">
+                        {t(currentTrack.tagTh, currentTrack.tagEn)} •{" "}
+                        {currentTrack.code}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#0F766E] border border-[#CCFBF1]">
-                      {currentAudioPreset.bpmLabel}
-                    </span>
                   </div>
 
-                  {/* Animated 14-Bar Waveform */}
-                  <div
-                    className="mt-3 flex h-10 items-end justify-between gap-1 px-1"
-                    aria-hidden="true"
-                  >
-                    {[35, 65, 48, 85, 58, 95, 45, 80, 62, 90, 50, 75, 40, 68].map(
-                      (baseH, idx) => {
-                        const dynamicH = isPlayingAudio
-                          ? Math.max(
-                              22,
-                              ((baseH + activeBeatIndex * 23 + idx * 11) % 85) +
-                                15
-                            )
-                          : Math.round(baseH * 0.45);
-                        return (
-                          <span
-                            key={idx}
-                            style={{ height: `${dynamicH}%` }}
-                            className={`flex-1 rounded-full transition-all duration-200 ${
-                              isPlayingAudio
-                                ? "bg-gradient-to-t from-[#0D9488] to-[#F97316]"
-                                : "bg-[#99F6E4]"
-                            }`}
-                          />
-                        );
-                      }
-                    )}
-                  </div>
-
-                  {/* Controls */}
-                  <div className="mt-3 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handleToggleAudio}
-                      className={`flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-4 text-[13px] font-bold text-white transition active:scale-[0.98] cursor-pointer ${
-                        isPlayingAudio
-                          ? "bg-[#E11D48] hover:bg-[#BE123C]"
-                          : "bg-[#0F766E] hover:bg-[#115E59]"
-                      }`}
-                    >
-                      {isPlayingAudio ? (
-                        <>
-                          <Square className="h-4 w-4 fill-current" />
-                          <span>{t("หยุดฟังเสียง", "Stop Audio")}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Play className="h-4 w-4 fill-current" />
-                          <span>{t("กดฟังจังหวะสด", "Play Live Groove")}</span>
-                        </>
+                  {/* Scrubbable Progress Bar */}
+                  <div className="mt-3">
+                    <input
+                      type="range"
+                      min={0}
+                      max={Math.max(1, Math.floor(audioDuration))}
+                      value={Math.min(
+                        Math.floor(audioDuration),
+                        Math.floor(audioCurrentTime)
                       )}
-                    </button>
+                      onChange={handleSeekAudio}
+                      aria-label={t("เลื่อนเวลาเพลง", "Seek audio position")}
+                      className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[#CCFBF1] accent-[#0F766E]"
+                      style={{
+                        background: `linear-gradient(to right, #0F766E ${audioProgressPercent}%, #CCFBF1 ${audioProgressPercent}%)`,
+                      }}
+                    />
+                    <div className="mt-1 flex items-center justify-between text-[11px] font-semibold text-[#64748B] tabular-nums">
+                      <span>{formatAudioTime(audioCurrentTime)}</span>
+                      <span>{formatAudioTime(audioDuration)}</span>
+                    </div>
+                  </div>
+
+                  {/* Spotify-Style Playback Bar */}
+                  <div className="mt-2.5 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => playTrackAtIndex(currentTrackIdx - 1)}
+                        aria-label={t("เพลงก่อนหน้า", "Previous track")}
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#CCFBF1] bg-white text-[#0F766E] transition hover:bg-[#F0FDFA] active:scale-95 cursor-pointer"
+                      >
+                        <SkipBack className="h-4 w-4 fill-current" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={handleToggleAudio}
+                        aria-label={
+                          isPlayingAudio
+                            ? t("หยุดชั่วคราว", "Pause")
+                            : t("เล่นเพลง", "Play")
+                        }
+                        className={`flex h-11 w-11 items-center justify-center rounded-full text-white shadow-[0_6px_16px_-3px_rgba(15,118,110,0.45)] transition active:scale-95 cursor-pointer ${
+                          isPlayingAudio
+                            ? "bg-[#E11D48] hover:bg-[#BE123C]"
+                            : "bg-[#0F766E] hover:bg-[#115E59]"
+                        }`}
+                      >
+                        {isPlayingAudio ? (
+                          <Pause className="h-5 w-5 fill-current" />
+                        ) : (
+                          <Play className="ml-0.5 h-5 w-5 fill-current" />
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => playTrackAtIndex(currentTrackIdx + 1)}
+                        aria-label={t("เพลงถัดไป", "Next track")}
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#CCFBF1] bg-white text-[#0F766E] transition hover:bg-[#F0FDFA] active:scale-95 cursor-pointer"
+                      >
+                        <SkipForward className="h-4 w-4 fill-current" />
+                      </button>
+                    </div>
 
                     <Link
                       href="/music-store"
-                      className="flex min-h-[44px] items-center justify-center gap-1 rounded-xl border border-[#CCFBF1] bg-white px-3.5 text-[12px] font-bold text-[#0F766E] transition hover:bg-[#F0FDFA]"
+                      className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-[#CCFBF1] bg-white px-3.5 text-[12px] font-bold text-[#0F766E] transition hover:bg-[#F0FDFA]"
                     >
-                      <span>{t("คลังเพลง", "Store")}</span>
-                      <ChevronRight className="h-4 w-4" />
+                      <span>{t("ดูเพลงเต็ม + ชีตฟรี", "Full Album")}</span>
+                      <ChevronRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
+                </div>
+
+                {/* Spotify-Style Clickable Playlist Rows */}
+                <div className="mt-3 divide-y divide-[#F1F5F9] rounded-2xl border border-[#E4EEFA] bg-[#FAFBFD] px-2 py-1">
+                  {KIDS_PLAYLIST_TRACKS.map((track, idx) => {
+                    const isActive = idx === currentTrackIdx;
+                    const isRowPlaying = isActive && isPlayingAudio;
+                    return (
+                      <button
+                        key={track.id}
+                        type="button"
+                        onClick={() => handleSelectTrackRow(idx)}
+                        className={`flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-left transition cursor-pointer ${
+                          isActive
+                            ? "bg-[#F0FDFA]"
+                            : "hover:bg-white active:scale-[0.99]"
+                        }`}
+                      >
+                        {/* Track Number or Active Pulse Bars */}
+                        <div className="flex w-5 shrink-0 items-center justify-center">
+                          {isRowPlaying ? (
+                            <span
+                              className="flex h-3.5 items-end gap-[2px]"
+                              aria-hidden="true"
+                            >
+                              <span className="w-[3px] h-2 animate-pulse rounded-full bg-[#0F766E]" />
+                              <span className="w-[3px] h-3.5 animate-pulse rounded-full bg-[#EA580C]" />
+                              <span className="w-[3px] h-2.5 animate-pulse rounded-full bg-[#0F766E]" />
+                            </span>
+                          ) : (
+                            <span
+                              className={`text-[11.5px] font-bold tabular-nums ${
+                                isActive ? "text-[#0F766E]" : "text-[#94A3B8]"
+                              }`}
+                            >
+                              {String(idx + 1).padStart(2, "0")}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Mini Album Cover */}
+                        <div className="h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-white bg-white shadow-xs">
+                          <img
+                            src={track.cover}
+                            alt={t(track.titleTh, track.titleEn)}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+
+                        {/* Track Info */}
+                        <div className="min-w-0 flex-1">
+                          <p
+                            className={`truncate text-[13px] font-bold ${
+                              isActive ? "text-[#0F766E]" : "text-[#0F172A]"
+                            }`}
+                          >
+                            {t(track.titleTh, track.titleEn)}
+                          </p>
+                          <p className="truncate text-[11.5px] text-[#64748B]">
+                            {t(track.tagTh, track.tagEn)}
+                          </p>
+                        </div>
+
+                        {/* Duration + Play Icon */}
+                        <div className="flex shrink-0 items-center gap-2">
+                          <span className="text-[11px] font-semibold text-[#94A3B8] tabular-nums">
+                            {track.durationLabel}
+                          </span>
+                          <span
+                            className={`flex h-7 w-7 items-center justify-center rounded-full ${
+                              isRowPlaying
+                                ? "bg-[#E11D48] text-white"
+                                : isActive
+                                  ? "bg-[#0F766E] text-white"
+                                  : "bg-white text-[#0F766E] border border-[#E2E8F0]"
+                            }`}
+                          >
+                            {isRowPlaying ? (
+                              <Pause className="h-3.5 w-3.5 fill-current" />
+                            ) : (
+                              <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
+                            )}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             ) : (
