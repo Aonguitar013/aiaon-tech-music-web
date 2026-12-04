@@ -62,15 +62,15 @@ interface KidsPlaylistTrack {
 
 const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
   {
-    id: "mus-ef01",
-    code: "MUS-EF01",
-    titleTh: "ไปโรงเรียนไม่ร้องไห้ (ท่อนฮุค)",
-    titleEn: "Brave First Day at School (Hook)",
-    tagTh: "EF เปิดเทอม • น้องบ็อบ",
-    tagEn: "Brave School Prep • Bob",
+    id: "mus-ac02",
+    code: "MUS-AC02",
+    titleTh: "วางจอแล้วมาขยับตัว (ท่อนฮุค)",
+    titleEn: "Screen-Free Move & Groove (Hook)",
+    tagTh: "กิจกรรมไร้จอ • ขยับร่างกาย",
+    tagEn: "Screen-Free Action Song",
     durationLabel: "0:35",
-    cover: "/edu/st05/01_cover.webp",
-    audioSrc: "/audio/kids-preview/mus-ef01.mp3?v=hook",
+    cover: "/edu/bb01/mockup-01-cover.webp",
+    audioSrc: "/audio/kids-preview/mus-ac02.mp3?v=hook",
   },
   {
     id: "mus-rt01",
@@ -82,6 +82,28 @@ const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     durationLabel: "0:35",
     cover: "/edu/rt01/mockup-01-cover.webp",
     audioSrc: "/audio/kids-preview/mus-rt01.mp3?v=hook",
+  },
+  {
+    id: "mus-ac01",
+    code: "MUS-AC01",
+    titleTh: "กลองหัวใจตึกตัก (ท่อนฮุค)",
+    titleEn: "Heartbeat Drum Rhythm (Hook)",
+    tagTh: "ดนตรี & จังหวะ • ข้าวต้ม",
+    tagEn: "Music & Rhythm • KhaoTom",
+    durationLabel: "0:35",
+    cover: "/edu/st04/01_cover.webp",
+    audioSrc: "/audio/kids-preview/mus-ac01.mp3?v=hook",
+  },
+  {
+    id: "mus-ef01",
+    code: "MUS-EF01",
+    titleTh: "ไปโรงเรียนไม่ร้องไห้ (ท่อนฮุค)",
+    titleEn: "Brave First Day at School (Hook)",
+    tagTh: "EF เปิดเทอม • น้องบ็อบ",
+    tagEn: "Brave School Prep • Bob",
+    durationLabel: "0:35",
+    cover: "/edu/st05/01_cover.webp",
+    audioSrc: "/audio/kids-preview/mus-ef01.mp3?v=hook",
   },
   {
     id: "mus-rt02",
@@ -106,26 +128,37 @@ const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
     audioSrc: "/audio/kids-preview/mus-rt03.mp3?v=hook",
   },
   {
-    id: "mus-ac01",
-    code: "MUS-AC01",
-    titleTh: "กลองหัวใจตึกตัก (ท่อนฮุค)",
-    titleEn: "Heartbeat Drum Rhythm (Hook)",
-    tagTh: "ดนตรี & จังหวะ • ข้าวต้ม",
-    tagEn: "Music & Rhythm • KhaoTom",
+    id: "mus-ef02",
+    code: "MUS-EF02",
+    titleTh: "นักสืบจิ๋วส่องหาสมาธิ (ท่อนฮุค)",
+    titleEn: "Little Detective Focus Song (Hook)",
+    tagTh: "EF สมาธิ ป.1 • แซลมอน",
+    tagEn: "Grade 1 EF Focus • Salmon",
     durationLabel: "0:35",
-    cover: "/edu/st04/01_cover.webp",
-    audioSrc: "/audio/kids-preview/mus-ac01.mp3?v=hook",
+    cover: "/edu/st06/01_cover.webp",
+    audioSrc: "/audio/kids-preview/mus-ef02.mp3?v=hook",
   },
   {
-    id: "mus-ac02",
-    code: "MUS-AC02",
-    titleTh: "วางจอมาขยับตัว (ท่อนฮุค)",
-    titleEn: "Screen-Free Move & Groove (Hook)",
-    tagTh: "กิจกรรมไร้จอ • ขยับร่างกาย",
-    tagEn: "Screen-Free Action Song",
+    id: "mus-rt04",
+    code: "MUS-RT04",
+    titleTh: "ตื่นเช้าจัดกระเป๋าไปโรงเรียน (ท่อนฮุค)",
+    titleEn: "Morning Backpack Ready (Hook)",
+    tagTh: "กิจวัตรตอนเช้า • ทำเองได้",
+    tagEn: "Morning Independence Routine",
     durationLabel: "0:35",
-    cover: "/edu/bb01/mockup-01-cover.webp",
-    audioSrc: "/audio/kids-preview/mus-ac02.mp3?v=hook",
+    cover: "/edu/ef01/mockup-01-cover.webp",
+    audioSrc: "/audio/kids-preview/mus-rt04.mp3?v=hook",
+  },
+  {
+    id: "mus-ed01",
+    code: "MUS-ED01",
+    titleTh: "สงกรานต์แสนดี (ท่อนฮุค)",
+    titleEn: "Sweet Songkran Manners (Hook)",
+    tagTh: "มารยาทไทย • น้องดำ & มามิ",
+    tagEn: "Thai Manners & Family",
+    durationLabel: "0:35",
+    cover: "/edu/sn01/mockup-01-cover.webp",
+    audioSrc: "/audio/kids-preview/mus-ed01.mp3?v=hook",
   },
 ];
 
@@ -319,7 +352,7 @@ export function GoMobileHubView({
     { value: "20+", label: t("ระบบ GAS", "GAS Apps") },
     { value: "30+", label: t("อีบุ๊กครู", "E-Books") },
     { value: "16", label: t("สื่อเด็ก", "Kids Kits") },
-    { value: "6", label: t("เพลงเด็ก", "Songs") },
+    { value: "9", label: t("เพลงเด็ก", "Songs") },
   ];
 
   const pillarCards = [
@@ -800,7 +833,7 @@ export function GoMobileHubView({
                         <span className="inline-flex items-center rounded-full bg-[#CCFBF1] px-2 py-0.5 text-[10px] font-bold text-[#0F766E]">
                           {isPlayingAudio
                             ? t("กำลังเล่น • ท่อนฮุค 35 วิ", "PLAYING • 35s HOOK")
-                            : t("ท่อนฮุค 35 วิ • 6 เพลง", "35s HOOK • 6 SONGS")}
+                            : t("ท่อนฮุค 35 วิ • ครบ 9 เพลง", "35s HOOK • ALL 9 SONGS")}
                         </span>
                         <span className="text-[11px] font-bold text-[#64748B] tabular-nums">
                           {currentTrackIdx + 1}/{KIDS_PLAYLIST_TRACKS.length}
@@ -893,8 +926,8 @@ export function GoMobileHubView({
                   </div>
                 </div>
 
-                {/* Spotify-Style Clickable Playlist Rows */}
-                <div className="mt-3 divide-y divide-[#F1F5F9] rounded-2xl border border-[#E4EEFA] bg-[#FAFBFD] px-2 py-1">
+                {/* Spotify-Style Clickable Playlist Rows (All 9 Songs) */}
+                <div className="mt-3 max-h-[320px] overflow-y-auto divide-y divide-[#F1F5F9] rounded-2xl border border-[#E4EEFA] bg-[#FAFBFD] px-2 py-1">
                   {KIDS_PLAYLIST_TRACKS.map((track, idx) => {
                     const isActive = idx === currentTrackIdx;
                     const isRowPlaying = isActive && isPlayingAudio;
