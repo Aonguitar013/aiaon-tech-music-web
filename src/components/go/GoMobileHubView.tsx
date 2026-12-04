@@ -182,28 +182,40 @@ export function GoMobileHubView({
     const el = audioElRef.current;
     if (!el) return;
 
-    if (el.getAttribute("src") !== targetTrack.audioSrc) {
-      el.src = targetTrack.audioSrc;
-      el.load();
-    } else {
-      el.currentTime = 0;
+    const currentSrcAttr = el.getAttribute("src");
+    if (currentSrcAttr !== targetTrack.audioSrc) {
+      el.pause();
+      el.setAttribute("src", targetTrack.audioSrc);
     }
+    el.currentTime = 0;
 
-    el.play()
-      .then(() => setIsPlayingAudio(true))
-      .catch(() => setIsPlayingAudio(false));
+    const playPromise = el.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => setIsPlayingAudio(true))
+        .catch(() => {
+          // Fallback: if browser needs canplay before playing
+          const onReady = () => {
+            el.removeEventListener("canplay", onReady);
+            el.play()
+              .then(() => setIsPlayingAudio(true))
+              .catch(() => setIsPlayingAudio(false));
+          };
+          el.addEventListener("canplay", onReady, { once: true });
+        });
+    }
   };
 
   const handleToggleAudio = () => {
     const el = audioElRef.current;
     if (!el) return;
 
-    if (isPlayingAudio) {
+    if (!el.paused) {
       el.pause();
       setIsPlayingAudio(false);
     } else {
       if (!el.getAttribute("src")) {
-        el.src = currentTrack.audioSrc;
+        el.setAttribute("src", currentTrack.audioSrc);
       }
       el.play()
         .then(() => setIsPlayingAudio(true))
@@ -230,6 +242,9 @@ export function GoMobileHubView({
 
   useEffect(() => {
     const el = audioElRef.current;
+    if (el && !el.getAttribute("src")) {
+      el.setAttribute("src", KIDS_PLAYLIST_TRACKS[0].audioSrc);
+    }
     return () => {
       if (el) {
         el.pause();
@@ -699,8 +714,9 @@ export function GoMobileHubView({
         <section className="mt-7 px-5">
           <audio
             ref={audioElRef}
-            src={currentTrack.audioSrc}
             preload="metadata"
+            onPlay={() => setIsPlayingAudio(true)}
+            onPause={() => setIsPlayingAudio(false)}
             onTimeUpdate={(e) =>
               setAudioCurrentTime(e.currentTarget.currentTime)
             }
