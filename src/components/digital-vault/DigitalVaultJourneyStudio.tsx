@@ -384,7 +384,7 @@ export function DigitalVaultJourneyStudio({
         </div>
 
         {/* Main 3-Column Progressive Reveal Body */}
-        <div className="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+        <div className="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
           {/* =====================================================
               STEP 1: เลือกงานที่ปวดหัวอยู่ตอนนี้ (4 cols)
           ===================================================== */}
@@ -528,11 +528,14 @@ export function DigitalVaultJourneyStudio({
                 {telegramPhase !== "idle" && (
                   <button
                     type="button"
-                    onClick={() => setTelegramPhase("idle")}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[11px] font-semibold text-[#64748B] cursor-pointer"
+                    onClick={() => {
+                      setTelegramPhase("idle");
+                      setUnlockedStep(2);
+                    }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[11px] font-semibold text-[#64748B] whitespace-nowrap shrink-0 cursor-pointer"
                     title="รีเซ็ตการจำลอง"
                   >
-                    <RotateCcw className="w-3 h-3" />
+                    <RotateCcw className="w-3 h-3 shrink-0" />
                     <span>เริ่มใหม่</span>
                   </button>
                 )}
@@ -566,10 +569,10 @@ export function DigitalVaultJourneyStudio({
                   {/* Simulated Telegram Incoming Bubble */}
                   <div className="rounded-2xl rounded-tl-xs bg-[#F0F9FF] border border-[#BAE6FD] p-3 text-xs space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-extrabold text-[#0C4A6E]">
+                      <span className="font-extrabold text-[#0C4A6E] min-w-0">
                         {scenario.telegramIncomingTitle}
                       </span>
-                      <span className="text-[10px] font-mono text-[#0369A1]">
+                      <span className="text-[10px] font-mono text-[#0369A1] whitespace-nowrap shrink-0">
                         เมื่อสักครู่
                       </span>
                     </div>
@@ -631,7 +634,7 @@ export function DigitalVaultJourneyStudio({
                 </h3>
               </div>
               {unlockedStep >= 3 && (
-                <span className="px-2 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] text-[10px] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] text-[10px] font-bold whitespace-nowrap shrink-0">
                   ปลดล็อกแล้ว ✓
                 </span>
               )}
