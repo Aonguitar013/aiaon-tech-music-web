@@ -60,6 +60,8 @@ export interface StorybookConfig {
   slug: string;
   bookNo: number;
   theme: StorybookThemeKey;
+  /** Optional 1-based page numbers unlocked for free cliffhanger preview (defaults to [1, 4, 7]) */
+  freePreviewPages?: number[];
   badgeTh: string;
   badgeEn: string;
   heroPrefixTh: string;

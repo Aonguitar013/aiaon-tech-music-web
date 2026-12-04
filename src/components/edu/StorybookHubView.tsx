@@ -7,7 +7,6 @@ import {
   Volume2,
   VolumeX,
   Play,
-  Square,
   ChevronLeft,
   ChevronRight,
   SkipBack,
@@ -48,13 +47,19 @@ interface StorybookHubViewProps {
 export function StorybookHubView({ book, renderWidget }: StorybookHubViewProps) {
   const [lang, setLang] = useState<EduLang>("th");
   const [soundEnabled, setSoundEnabled] = useState(true);
-  const [speechRate, setSpeechRate] = useState<number>(0.82);
 
-  // Audio Storybook Player State
+  // Storybook Preview Reader State (Cliffhanger Teaser pages: default [1, 4, 7])
+  const freePreviewPages =
+    book.freePreviewPages && book.freePreviewPages.length > 0
+      ? book.freePreviewPages
+      : [1, 4, 7];
+  const freePagesLabel = freePreviewPages.join(", ");
+  const isPageFreePreview = (idx: number) => freePreviewPages.includes(idx + 1);
+
   const [pageIdx, setPageIdx] = useState<number>(0);
-  const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
-  const [autoAdvance, setAutoAdvance] = useState<boolean>(true);
-  const autoAdvanceRef = useRef<boolean>(true);
+  const [isFullUnlocked, setIsFullUnlocked] = useState<boolean>(false);
+  const [unlockInput, setUnlockInput] = useState<string>("");
+  const [showUnlockBox, setShowUnlockBox] = useState<boolean>(false);
 
   // Habit Loop: Bedtime Reading Night Counter (localStorage)
   const [nightsRead, setNightsRead] = useState<number>(0);
@@ -67,13 +72,46 @@ export function StorybookHubView({ book, renderWidget }: StorybookHubViewProps) 
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const storageKey = `aiaon_storybook_nights_${book.slug}`;
+  const unlockStorageKey = `aiaon_storybook_unlock_${book.slug}`;
   const currentSummary = SERIES_SEASON_1_BOOKS.find((b) => b.sku === book.sku);
   const nextBook =
     SERIES_SEASON_1_BOOKS.find((b) => b.bookNo === book.bookNo + 1) ?? null;
 
-  useEffect(() => {
-    autoAdvanceRef.current = autoAdvance;
-  }, [autoAdvance]);
+  const isValidUnlockCode = (raw: string) => {
+    const code = raw.trim().toUpperCase();
+    return (
+      code === "AIAON" ||
+      code === "AIAONEDU" ||
+      code === book.sku.toUpperCase() ||
+      code === book.slug.toUpperCase()
+    );
+  };
+
+  const handleUnlockSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isValidUnlockCode(unlockInput)) {
+      setIsFullUnlocked(true);
+      setShowUnlockBox(false);
+      setUnlockInput("");
+      try {
+        window.localStorage.setItem(unlockStorageKey, "1");
+      } catch {
+        // ignore storage errors
+      }
+      if (soundEnabled) playSoftTapChime(783.99);
+      showToast(
+        lang === "th"
+          ? "🔓 ปลดล็อกฉบับเต็ม 11 หน้า (ไร้ลายน้ำ) เรียบร้อยแล้วครับ!"
+          : "🔓 Full 11-page edition (watermark-free) unlocked!"
+      );
+    } else {
+      showToast(
+        lang === "th"
+          ? "❌ รหัสไม่ถูกต้อง — ดูรหัสปลดล็อกได้ที่หน้าท้ายเล่ม PDF ฉบับเต็ม หรือทัก LINE @deu6776s ครับ"
+          : "❌ Invalid code — find your unlock code on the last page of your full PDF."
+      );
+    }
+  };
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -89,6 +127,19 @@ export function StorybookHubView({ book, renderWidget }: StorybookHubViewProps) 
         const params = new URLSearchParams(window.location.search);
         const qLang = params.get("lang")?.toLowerCase();
         if (qLang === "en" || qLang === "th") setLang(qLang);
+
+        const qUnlock = params.get("unlock");
+        if (qUnlock && isValidUnlockCode(qUnlock)) {
+          setIsFullUnlocked(true);
+          window.localStorage.setItem(unlockStorageKey, "1");
+          // Auto-clean ?unlock=... from URL bar so buyers don't accidentally share the code
+          params.delete("unlock");
+          const cleanQs = params.toString();
+          const cleanUrl = `${window.location.pathname}${cleanQs ? `?${cleanQs}` : ""}${window.location.hash}`;
+          window.history.replaceState({}, "", cleanUrl);
+        } else if (window.localStorage.getItem(unlockStorageKey) === "1") {
+          setIsFullUnlocked(true);
+        }
 
         const saved = window.localStorage.getItem(storageKey);
         if (saved) {
@@ -128,74 +179,9 @@ export function StorybookHubView({ book, renderWidget }: StorybookHubViewProps) 
     return () => window.removeEventListener("keydown", onKey);
   }, [lightboxIndex, book.galleryImages.length]);
 
-  const stopSpeech = () => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {
-        // ignore
-      }
-    }
-    setIsSpeaking(false);
-  };
-
-  const speakPage = (idx: number, currentLang: EduLang = lang) => {
-    if (!soundEnabled) {
-      showToast(
-        currentLang === "th"
-          ? "🔇 กำลังปิดเสียงอยู่ — กดปุ่มเปิดเสียงมุมบนขวาก่อนนะครับ"
-          : "🔇 Sound is muted — tap Sound On at top right first!"
-      );
-      return;
-    }
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-      showToast("Web Speech API is unavailable on this browser.");
-      return;
-    }
-
-    const item = book.pages[idx];
-    if (!item) return;
-
-    try {
-      window.speechSynthesis.cancel();
-      const text = (currentLang === "th" ? item.linesTh : item.linesEn).join(" ");
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = currentLang === "th" ? "th-TH" : "en-US";
-      utter.rate = speechRate;
-      utter.pitch = 1.03;
-
-      const voices = window.speechSynthesis.getVoices();
-      const prefix = currentLang === "th" ? "th" : "en-us";
-      const match =
-        voices.find((v) => v.lang.toLowerCase().startsWith(prefix)) ??
-        voices.find((v) => v.lang.toLowerCase().startsWith(currentLang));
-      if (match) utter.voice = match;
-
-      utter.onstart = () => setIsSpeaking(true);
-      utter.onend = () => {
-        setIsSpeaking(false);
-        if (autoAdvanceRef.current && idx < book.pages.length - 1) {
-          const nextIdx = idx + 1;
-          setPageIdx(nextIdx);
-          setTimeout(() => speakPage(nextIdx, currentLang), 650);
-        }
-      };
-      utter.onerror = () => setIsSpeaking(false);
-
-      setIsSpeaking(true);
-      window.speechSynthesis.speak(utter);
-    } catch {
-      setIsSpeaking(false);
-    }
-  };
-
-  const goToPage = (idx: number, playImmediately = false) => {
+  const goToPage = (idx: number) => {
     const safe = Math.max(0, Math.min(book.pages.length - 1, idx));
-    stopSpeech();
     setPageIdx(safe);
-    if (playImmediately) {
-      setTimeout(() => speakPage(safe, lang), 80);
-    }
   };
 
   const handleLogBedtimeStar = () => {
@@ -218,6 +204,11 @@ export function StorybookHubView({ book, renderWidget }: StorybookHubViewProps) 
 
   const currentStory = book.pages[pageIdx];
   const isLastStoryPage = pageIdx === book.pages.length - 1;
+  const isCurrentPageLocked = !isFullUnlocked && !isPageFreePreview(pageIdx);
+  const nextFreePageIdx =
+    freePreviewPages
+      .map((p) => p - 1)
+      .find((idx) => idx > pageIdx && idx < book.pages.length) ?? null;
 
   return (
     <div className="w-full overflow-x-hidden bg-[#FFFDF7] text-[#1E293B] -mt-4 md:-mt-8 pt-6 md:pt-10 pb-16 sm:pb-20 border-b border-indigo-200/80">
@@ -250,33 +241,9 @@ export function StorybookHubView({ book, renderWidget }: StorybookHubViewProps) 
               </span>
             )}
 
-            <div className="inline-flex items-center rounded-full border border-slate-200 bg-white p-0.5 text-xs font-bold">
-              <button
-                type="button"
-                onClick={() => setSpeechRate(0.76)}
-                className={`rounded-full px-2.5 py-1 cursor-pointer ${
-                  speechRate <= 0.8 ? "bg-amber-400 text-slate-950" : "text-slate-600"
-                }`}
-              >
-                {lang === "th" ? "ช้าก่อนนอน" : "Bedtime Slow"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setSpeechRate(0.92)}
-                className={`rounded-full px-2.5 py-1 cursor-pointer ${
-                  speechRate > 0.8 ? "bg-indigo-600 text-white" : "text-slate-600"
-                }`}
-              >
-                {lang === "th" ? "ปกติ" : "Normal"}
-              </button>
-            </div>
-
             <button
               type="button"
-              onClick={() => {
-                if (soundEnabled) stopSpeech();
-                setSoundEnabled((v) => !v);
-              }}
+              onClick={() => setSoundEnabled((v) => !v)}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold cursor-pointer ${
                 soundEnabled
                   ? "border-indigo-300 bg-indigo-600 text-white"
@@ -298,10 +265,7 @@ export function StorybookHubView({ book, renderWidget }: StorybookHubViewProps) 
             <div className="inline-flex rounded-full border border-slate-200 bg-white p-0.5 text-xs font-bold">
               <button
                 type="button"
-                onClick={() => {
-                  stopSpeech();
-                  setLang("th");
-                }}
+                onClick={() => setLang("th")}
                 className={`rounded-full px-2.5 py-1 cursor-pointer ${
                   lang === "th" ? "bg-indigo-600 text-white" : "text-slate-600"
                 }`}
@@ -310,10 +274,7 @@ export function StorybookHubView({ book, renderWidget }: StorybookHubViewProps) 
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  stopSpeech();
-                  setLang("en");
-                }}
+                onClick={() => setLang("en")}
                 className={`rounded-full px-2.5 py-1 cursor-pointer ${
                   lang === "en" ? "bg-indigo-600 text-white" : "text-slate-600"
                 }`}
@@ -352,8 +313,8 @@ export function StorybookHubView({ book, renderWidget }: StorybookHubViewProps) 
                   <BookOpen className="w-4 h-4" />
                   <span>
                     {lang === "th"
-                      ? `เปิดเล่านิทานพร้อมเสียง (${book.pages.length} หน้า)`
-                      : "Open Audio Storybook"}
+                      ? `อ่านตัวอย่างจุดพีคฟรี (หน้า ${freePagesLabel})`
+                      : `Read Free Teaser (Pages ${freePagesLabel})`}
                   </span>
                 </a>
                 <a
@@ -387,13 +348,13 @@ export function StorybookHubView({ book, renderWidget }: StorybookHubViewProps) 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-700">
-                  <Volume2 className="w-3.5 h-3.5" />
-                  <span>HYBRID QR TOOL #1 • AUDIO STORYBOOK PLAYER</span>
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>HYBRID QR TOOL #1 • STORYBOOK PREVIEW</span>
                 </span>
                 <h2 className="text-xl font-extrabold text-[#0F172A]">
                   {lang === "th"
-                    ? "🎧 เล่านิทานก่อนนอนพร้อมภาพประกอบจริง"
-                    : "🎧 Interactive Bedtime Audio Storybook"}
+                    ? "📖 อ่านตัวอย่างนิทานภาพ 2 ภาษา (TH / EN)"
+                    : "📖 Interactive Bilingual Storybook Preview"}
                 </h2>
               </div>
               <span className="rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-extrabold text-amber-950">
@@ -401,23 +362,162 @@ export function StorybookHubView({ book, renderWidget }: StorybookHubViewProps) 
               </span>
             </div>
 
-            {/* Illustration Plate */}
-            <div className="rounded-2xl overflow-hidden border-2 border-indigo-100 bg-[#FEF9EF] aspect-[4/3]">
+            {/* Illustration Plate (Protected with Sample Watermark + Lock Gate on Pages 4-11) */}
+            <div
+              onContextMenu={(e) => {
+                if (!isFullUnlocked) e.preventDefault();
+              }}
+              className="relative rounded-2xl overflow-hidden border-2 border-indigo-100 bg-[#FEF9EF] aspect-[4/3] select-none"
+            >
               <img
                 src={currentStory.image}
                 alt={lang === "th" ? currentStory.tagTh : currentStory.tagEn}
-                className="w-full h-full object-cover"
+                draggable={false}
+                className={`w-full h-full object-cover pointer-events-none transition-all duration-300 ${
+                  isCurrentPageLocked
+                    ? "blur-md scale-105 opacity-75"
+                    : ""
+                }`}
               />
+
+              {/* Diagonal Sample Watermark across all pages when not unlocked */}
+              {!isFullUnlocked && (
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none overflow-hidden flex flex-col items-center justify-center gap-10 -rotate-24 scale-125"
+                >
+                  {[0, 1, 2].map((row) => (
+                    <div
+                      key={row}
+                      className="flex items-center gap-10 whitespace-nowrap text-slate-900/20 font-black tracking-widest text-sm sm:text-lg uppercase drop-shadow-[0_1px_1px_rgba(255,255,255,0.6)]"
+                    >
+                      <span>AiAon Edu-Verse • SAMPLE PREVIEW</span>
+                      <span>AiAon Edu-Verse • SAMPLE PREVIEW</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Subtle Preview Badge on Free Teaser Pages */}
+              {!isFullUnlocked && !isCurrentPageLocked && (
+                <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs border border-amber-300 text-[11px] font-extrabold text-amber-950 shadow-xs">
+                  {lang === "th"
+                    ? `👀 ตัวอย่างจุดพีคฟรี (หน้า ${freePagesLabel}) • มีลายน้ำป้องกัน`
+                    : `👀 Free Teaser (Pages ${freePagesLabel}) • Watermarked`}
+                </div>
+              )}
+
+              {/* Full Lock Overlay on Locked Pages */}
+              {isCurrentPageLocked && (
+                <div className="absolute inset-0 bg-slate-900/35 backdrop-blur-[2px] flex items-center justify-center p-4">
+                  <div className="max-w-sm w-full rounded-3xl bg-white/98 border-2 border-amber-300 p-5 text-center shadow-xl space-y-3">
+                    <div className="w-11 h-11 rounded-2xl bg-amber-100 border border-amber-300 text-amber-800 flex items-center justify-center mx-auto">
+                      <Lock className="w-5 h-5" />
+                    </div>
+                    <div className="space-y-1">
+                      <p className="text-sm sm:text-base font-extrabold text-[#0F172A]">
+                        {lang === "th"
+                          ? `🔒 หน้า ${pageIdx + 1} สำหรับผู้ซื้อฉบับเต็ม`
+                          : `🔒 Page ${pageIdx + 1} — Full Edition Only`}
+                      </p>
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        {lang === "th"
+                          ? "รับภาพประกอบสีน้ำคมชัด ไร้ลายน้ำครบทุกหน้า + ไฟล์ PDF พิมพ์สี/ขาวดำ 16 หน้า (2 ภาษา TH/EN) พร้อมรหัสปลดล็อกฉบับเต็ม"
+                          : "Get all 16 full-res watermark-free printable PDF pages (Color + Ink-Saver B&W) plus full edition unlock code."}
+                      </p>
+                    </div>
+                    <div className="flex flex-col gap-2 pt-1">
+                      <a
+                        href={getStorybookOrderLineUrl({ book, mode: "HOME", lang })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-[#052E16] shadow-xs transition-colors"
+                      >
+                        <FaLine className="w-4 h-4 shrink-0" />
+                        <span>
+                          {lang === "th"
+                            ? `สั่งซื้อฉบับเต็ม (${book.priceHomeThb} ฿) ผ่าน LINE`
+                            : `Get Full Edition (${book.priceHomeThb} THB)`}
+                        </span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          goToPage(
+                            nextFreePageIdx !== null
+                              ? nextFreePageIdx
+                              : Math.max(0, freePreviewPages[0] - 1)
+                          )
+                        }
+                        className="w-full py-2 text-xs font-bold text-indigo-700 hover:text-indigo-900 cursor-pointer"
+                      >
+                        {nextFreePageIdx !== null
+                          ? lang === "th"
+                            ? `ข้ามไปอ่านตัวอย่างฟรี หน้า ${nextFreePageIdx + 1} →`
+                            : `Jump to Free Teaser Page ${nextFreePageIdx + 1} →`
+                          : lang === "th"
+                            ? `← กลับไปหน้าตัวอย่างฟรี (หน้า ${freePreviewPages[0]})`
+                            : `← Back to Free Teaser (Page ${freePreviewPages[0]})`}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
-            {/* Story Copy Card */}
-            <div className="rounded-2xl border-2 border-amber-200 bg-[#FFFDF7] px-5 py-5 text-center space-y-1.5">
-              {(lang === "th" ? currentStory.linesTh : currentStory.linesEn).map((line, i) => (
-                <p key={i} className="text-base sm:text-lg font-bold text-[#0F172A] leading-relaxed">
-                  {line}
+            {/* Story Copy Card (Hidden on locked pages so full text cannot be copied for free) */}
+            {isCurrentPageLocked ? (
+              <div className="rounded-2xl border-2 border-dashed border-amber-300 bg-[#FFFDF7] px-5 py-4 text-center space-y-2.5">
+                <p className="text-xs sm:text-sm font-bold text-amber-950">
+                  {lang === "th"
+                    ? `🔒 เนื้อเรื่องหน้า ${pageIdx + 1} สงวนสิทธิ์สำหรับผู้ซื้อฉบับเต็ม (อ่านฟรีได้หน้า ${freePagesLabel})`
+                    : `🔒 Story text for page ${pageIdx + 1} is reserved for buyers (Free preview: pages ${freePagesLabel}).`}
                 </p>
-              ))}
-            </div>
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowUnlockBox((v) => !v)}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-amber-50 border border-amber-300 px-3.5 py-2 text-xs font-extrabold text-amber-900 cursor-pointer"
+                  >
+                    <span>🔑 {lang === "th" ? "ซื้อหนังสือแล้ว? ใส่รหัสปลดล็อก" : "Already bought? Enter unlock code"}</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-2xl border-2 border-amber-200 bg-[#FFFDF7] px-5 py-5 text-center space-y-1.5 select-none">
+                {(lang === "th" ? currentStory.linesTh : currentStory.linesEn).map((line, i) => (
+                  <p key={i} className="text-base sm:text-lg font-bold text-[#0F172A] leading-relaxed">
+                    {line}
+                  </p>
+                ))}
+              </div>
+            )}
+
+            {/* Buyer Unlock Input Box */}
+            {!isFullUnlocked && showUnlockBox && (
+              <form
+                onSubmit={handleUnlockSubmit}
+                className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
+              >
+                <input
+                  type="text"
+                  value={unlockInput}
+                  onChange={(e) => setUnlockInput(e.target.value)}
+                  placeholder={
+                    lang === "th"
+                      ? "กรอกรหัสปลดล็อกท้ายเล่ม PDF (เช่น AIAONEDU)..."
+                      : "Enter unlock code from PDF back page..."
+                  }
+                  className="flex-1 rounded-xl border border-indigo-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#0F172A] outline-none focus:border-indigo-500"
+                />
+                <button
+                  type="submit"
+                  className="min-h-[40px] rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-xs sm:text-sm font-extrabold text-white cursor-pointer whitespace-nowrap"
+                >
+                  {lang === "th" ? "🔓 ปลดล็อกครบ 11 หน้า" : "🔓 Unlock All Pages"}
+                </button>
+              </form>
+            )}
 
             {/* END-OF-STORY HABIT STAR + NEXT EPISODE TEASER (Shows on final page!) */}
             {isLastStoryPage && (
@@ -494,83 +594,87 @@ export function StorybookHubView({ book, renderWidget }: StorybookHubViewProps) 
               </div>
             )}
 
-            {/* Player Controls */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => (isSpeaking ? stopSpeech() : speakPage(pageIdx, lang))}
-                className={`flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm sm:text-base font-bold text-white cursor-pointer transition-colors ${
-                  isSpeaking ? "bg-rose-600 hover:bg-rose-700" : "bg-indigo-600 hover:bg-indigo-700"
-                }`}
-              >
-                {isSpeaking ? <Square className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                <span>
-                  {isSpeaking
-                    ? lang === "th"
-                      ? "หยุดเสียงเล่า"
-                      : "Stop Reading"
-                    : lang === "th"
-                      ? `🔊 เล่าหน้านี้ให้ฟัง (${pageIdx + 1}/${book.pages.length})`
-                      : `🔊 Read Page ${pageIdx + 1}/${book.pages.length} Aloud`}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setAutoAdvance((v) => !v)}
-                className={`rounded-2xl border-2 px-3.5 py-3 text-xs font-extrabold cursor-pointer transition-colors ${
-                  autoAdvance
-                    ? "border-emerald-400 bg-emerald-50 text-emerald-900"
-                    : "border-slate-200 bg-white text-slate-600"
-                }`}
-              >
-                {autoAdvance
-                  ? lang === "th"
-                    ? "🔁 พลิกหน้าอัตโนมัติ: เปิด"
-                    : "🔁 Auto-Flip: ON"
-                  : lang === "th"
-                    ? "🔁 พลิกหน้าอัตโนมัติ: ปิด"
-                    : "🔁 Auto-Flip: OFF"}
-              </button>
-
-              <div className="inline-flex items-center gap-1.5">
+            {/* Reader Navigation Controls + YouTube Full Video Link */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <div className="inline-flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => goToPage(pageIdx - 1, false)}
+                  onClick={() => goToPage(pageIdx - 1)}
                   disabled={pageIdx === 0}
-                  className="inline-flex items-center gap-1 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 px-3.5 py-3 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer"
                 >
                   <SkipBack className="w-4 h-4" />
                   <span>{lang === "th" ? "ก่อนหน้า" : "Prev"}</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => goToPage(pageIdx + 1, false)}
+                  onClick={() => goToPage(pageIdx + 1)}
                   disabled={pageIdx === book.pages.length - 1}
-                  className="inline-flex items-center gap-1 rounded-2xl border-2 border-amber-300 bg-amber-100 hover:bg-amber-200 disabled:opacity-40 px-3.5 py-3 text-xs sm:text-sm font-bold text-amber-950 cursor-pointer"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 rounded-2xl border-2 border-amber-300 bg-amber-100 hover:bg-amber-200 disabled:opacity-40 px-4 py-2.5 text-xs sm:text-sm font-bold text-amber-950 cursor-pointer"
                 >
                   <span>{lang === "th" ? "หน้าถัดไป" : "Next"}</span>
                   <SkipForward className="w-4 h-4" />
                 </button>
               </div>
+
+              <a
+                href="https://www.youtube.com/@aiaontech"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 hover:bg-rose-100 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-rose-800 transition-colors"
+              >
+                <Play className="w-4 h-4 fill-rose-600 text-rose-600 shrink-0" />
+                <span>
+                  {lang === "th"
+                    ? "ดูวิดีโอนิทานพากย์เสียงบน YouTube"
+                    : "Watch Narrated Video on YouTube"}
+                </span>
+              </a>
             </div>
 
             {/* Quick Page Pills */}
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              {book.pages.map((sp, i) => (
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div className="flex flex-wrap gap-1.5">
+                {book.pages.map((sp, i) => {
+                  const lockedPill = !isFullUnlocked && !isPageFreePreview(i);
+                  return (
+                    <button
+                      key={sp.pageNo}
+                      type="button"
+                      onClick={() => goToPage(i)}
+                      title={
+                        lockedPill
+                          ? lang === "th"
+                            ? `หน้า ${i + 1} (สำหรับผู้ซื้อฉบับเต็ม)`
+                            : `Page ${i + 1} (Full Edition)`
+                          : `Page ${i + 1}`
+                      }
+                      className={`h-9 min-w-[36px] px-2 rounded-xl border text-xs font-extrabold cursor-pointer transition-all inline-flex items-center justify-center gap-0.5 ${
+                        i === pageIdx
+                          ? lockedPill
+                            ? "border-amber-500 bg-amber-500 text-white shadow-xs"
+                            : "border-indigo-600 bg-indigo-600 text-white shadow-xs"
+                          : lockedPill
+                            ? "border-amber-200 bg-amber-50/70 text-amber-800 hover:border-amber-400"
+                            : "border-slate-200 bg-[#FFFDF7] text-slate-700 hover:border-indigo-400"
+                      }`}
+                    >
+                      {lockedPill && <Lock className="w-3 h-3 shrink-0" />}
+                      <span>{i + 1}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {!isFullUnlocked && (
                 <button
-                  key={sp.pageNo}
                   type="button"
-                  onClick={() => goToPage(i, false)}
-                  className={`w-9 h-9 rounded-xl border text-xs font-extrabold cursor-pointer transition-all ${
-                    i === pageIdx
-                      ? "border-indigo-600 bg-indigo-600 text-white shadow-xs"
-                      : "border-slate-200 bg-[#FFFDF7] text-slate-700 hover:border-indigo-400"
-                  }`}
+                  onClick={() => setShowUnlockBox((v) => !v)}
+                  className="text-xs font-bold text-indigo-700 hover:text-indigo-900 underline underline-offset-2 cursor-pointer"
                 >
-                  {i + 1}
+                  {lang === "th" ? "🔑 มีรหัสผู้ซื้อแล้ว?" : "🔑 Have buyer code?"}
                 </button>
-              ))}
+              )}
             </div>
           </div>
 
