@@ -186,19 +186,22 @@ export function MobileStickyActionBar() {
             <span className="mt-0.5 text-[11px]">{t("แจกฟรี", "Free")}</span>
           </Link>
 
-          {/* Center Pop-out 3D Chibi Kru Aon (Context-Aware Concierge & LINE OA Trigger) */}
+          {/* Center Pop-out Circular Real Kru Aon Avatar (Context-Aware Concierge & LINE OA Trigger) */}
           <div className="relative flex w-20 shrink-0 justify-center">
             <button
               type="button"
               onClick={() => setShowConcierge(true)}
-              aria-label={t("เปิดผู้ช่วยครูอ้น 3D และทัก LINE OA", "Open Kru Aon 3D Concierge & LINE OA")}
-              className="group absolute -top-11 flex flex-col items-center focus:outline-none cursor-pointer"
+              aria-label={t("เปิดผู้ช่วยครูอ้น และทัก LINE OA", "Open Kru Aon Concierge & LINE OA")}
+              className="group absolute -top-9 flex flex-col items-center focus:outline-none cursor-pointer"
             >
-              <img
-                src="/images/go/go-dock-bust.webp"
-                alt={t("ครูอ้น 3D ผู้ช่วย", "Kru Aon 3D Assistant")}
-                className="h-[74px] w-[74px] object-contain drop-shadow-[0_8px_14px_rgba(22,93,252,0.24)] transition duration-200 group-hover:-translate-y-1 group-active:scale-95"
-              />
+              <span className="relative block h-[62px] w-[62px] rounded-full ring-[3px] ring-white shadow-[0_8px_20px_rgba(22,93,252,0.28)] transition duration-200 group-hover:-translate-y-1 group-active:scale-95">
+                <img
+                  src="/images/kru_aon_profile.webp"
+                  alt={t("ครูอ้น ผู้ช่วย", "Kru Aon Assistant")}
+                  className="h-full w-full rounded-full object-cover object-top"
+                />
+                <span className="absolute right-0.5 bottom-0.5 h-3.5 w-3.5 rounded-full bg-[#06C755] ring-2 ring-white" />
+              </span>
             </button>
           </div>
 
@@ -242,12 +245,13 @@ export function MobileStickyActionBar() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#E8F2FF] p-1">
+                <div className="relative h-14 w-14 shrink-0 rounded-full ring-2 ring-white shadow-sm">
                   <img
-                    src="/images/go/go-dock-bust.webp"
-                    alt="ครูอ้น 3D"
-                    className="h-12 w-12 object-contain"
+                    src="/images/kru_aon_profile.webp"
+                    alt="ครูอ้น จิรวัฒน์ เดชเส้ง"
+                    className="h-full w-full rounded-full object-cover object-top"
                   />
+                  <span className="absolute right-0 bottom-0 h-3 w-3 rounded-full bg-[#06C755] ring-2 ring-white" />
                 </div>
                 <div>
                   <span className="inline-block rounded-full bg-[#E8F2FF] px-2.5 py-0.5 text-[10.5px] font-bold text-[#1D4ED8]">

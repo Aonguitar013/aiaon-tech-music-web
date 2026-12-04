@@ -250,19 +250,20 @@ export function GoMobileHubView({
       {/* Centered Mobile-App Shell (Full-bleed on phones, sleek phone frame on desktop) */}
       <div className="relative mx-auto min-h-screen w-full max-w-[480px] bg-[#F4F8FE] shadow-[0_0_60px_rgba(37,99,235,0.10)] pb-32">
         {/* ============================================================
-            1. ATMOSPHERIC SUNLIT HERO + 3D CHIBI KRU AON
+            1. ATMOSPHERIC SUNLIT HERO + REAL KRU AON PORTRAIT
         ============================================================ */}
         <section className="relative overflow-hidden pt-4 pb-14 px-5 bg-gradient-to-b from-[#CBE5FF] via-[#E5F2FF] to-[#F4F8FE]">
-          {/* Sunlit 3D Chibi Kru Aon Scene on Right — positioned cleanly so face & kitten are 100% unobstructed */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          {/* Real Kru Aon Sunlit Portrait on Right — positioned cleanly below top controls & clear of left greeting */}
+          <div className="pointer-events-none absolute top-7 bottom-0 -right-3 w-[60%] overflow-hidden">
             <img
-              src="/images/go/go-hero-scene.webp"
-              alt="ครูอ้น 3D ผู้ช่วย AiAon Tech"
-              className="h-full w-full object-cover object-[88%_100%] opacity-95"
+              src="/images/kru_aon_profile.webp"
+              alt="ครูอ้น จิรวัฒน์ เดชเส้ง — AiAon Tech"
+              className="h-full w-full object-cover object-top"
             />
-            {/* Smooth left-to-right & bottom-to-top atmospheric fade for 100% text contrast */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#D5EAFF]/95 via-[#E8F4FF]/55 via-45% to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F4F8FE] via-[#F4F8FE]/75 to-transparent" />
+            {/* Smooth atmospheric edge fades so portrait melts seamlessly into sunlit hero */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#DCF0FF] via-[#E3F2FF]/60 via-28% to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[#D2E9FF]/90 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F4F8FE] via-[#F4F8FE]/80 to-transparent" />
           </div>
 
           {/* Top Bar: Brand Wordmark + Frosted Glass Controls */}
@@ -782,19 +783,22 @@ export function GoMobileHubView({
               </span>
             </Link>
 
-            {/* Center Spacer + Pop-out 3D Chibi Kru Aon */}
+            {/* Center Spacer + Pop-out Circular Real Kru Aon Avatar */}
             <div className="relative flex w-20 shrink-0 justify-center">
               <button
                 type="button"
                 onClick={() => setShowConciergeModal(true)}
-                aria-label="เปิดผู้ช่วยครูอ้น 3D"
-                className="group absolute -top-11 flex flex-col items-center focus:outline-none cursor-pointer"
+                aria-label={t("เปิดผู้ช่วยครูอ้น", "Open Kru Aon Concierge")}
+                className="group absolute -top-9 flex flex-col items-center focus:outline-none cursor-pointer"
               >
-                <img
-                  src="/images/go/go-dock-bust.webp"
-                  alt="ครูอ้น 3D ผู้ช่วย"
-                  className="h-[74px] w-[74px] object-contain drop-shadow-[0_8px_14px_rgba(22,93,252,0.24)] transition duration-200 group-hover:-translate-y-1 group-active:scale-95"
-                />
+                <span className="relative block h-[62px] w-[62px] rounded-full ring-[3px] ring-white shadow-[0_8px_20px_rgba(22,93,252,0.28)] transition duration-200 group-hover:-translate-y-1 group-active:scale-95">
+                  <img
+                    src="/images/kru_aon_profile.webp"
+                    alt="ครูอ้น จิรวัฒน์ เดชเส้ง"
+                    className="h-full w-full rounded-full object-cover object-top"
+                  />
+                  <span className="absolute right-0.5 bottom-0.5 h-3.5 w-3.5 rounded-full bg-[#06C755] ring-2 ring-white" />
+                </span>
               </button>
             </div>
 
@@ -891,12 +895,13 @@ export function GoMobileHubView({
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#E8F2FF] p-1">
+                  <div className="relative h-14 w-14 shrink-0 rounded-full ring-2 ring-white shadow-sm">
                     <img
-                      src="/images/go/go-dock-bust.webp"
-                      alt="ครูอ้น 3D"
-                      className="h-12 w-12 object-contain"
+                      src="/images/kru_aon_profile.webp"
+                      alt="ครูอ้น จิรวัฒน์ เดชเส้ง"
+                      className="h-full w-full rounded-full object-cover object-top"
                     />
+                    <span className="absolute right-0 bottom-0 h-3 w-3 rounded-full bg-[#06C755] ring-2 ring-white" />
                   </div>
                   <div>
                     <h3 className="text-[16px] font-bold text-[#0F172A]">
