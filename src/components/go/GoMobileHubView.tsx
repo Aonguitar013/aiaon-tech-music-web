@@ -64,68 +64,68 @@ const KIDS_PLAYLIST_TRACKS: KidsPlaylistTrack[] = [
   {
     id: "mus-ef01",
     code: "MUS-EF01",
-    titleTh: "ไปโรงเรียนไม่ร้องไห้",
-    titleEn: "Brave First Day at School",
+    titleTh: "ไปโรงเรียนไม่ร้องไห้ (ท่อนฮุค)",
+    titleEn: "Brave First Day at School (Hook)",
     tagTh: "EF เปิดเทอม • น้องบ็อบ",
     tagEn: "Brave School Prep • Bob",
     durationLabel: "0:35",
     cover: "/edu/st05/01_cover.webp",
-    audioSrc: "/audio/kids-preview/mus-ef01.mp3",
+    audioSrc: "/audio/kids-preview/mus-ef01.mp3?v=hook",
   },
   {
     id: "mus-rt01",
     code: "MUS-RT01",
-    titleTh: "ล้างมือ 7 ขั้น แสนสนุก",
-    titleEn: "7-Step Happy Handwashing",
-    tagTh: "สุขอนามัย • แก๊ง 6 แมว",
-    tagEn: "Hygiene Routine • 6 Cats",
+    titleTh: "แปรงฟันชึกๆ ชั่กๆ (ท่อนฮุค)",
+    titleEn: "Sparkly Toothbrushing Song (Hook)",
+    tagTh: "กิจวัตรเช้า-ก่อนนอน • แก๊ง 6 แมว",
+    tagEn: "Morning & Bedtime Routine • 6 Cats",
     durationLabel: "0:35",
     cover: "/edu/rt01/mockup-01-cover.webp",
-    audioSrc: "/audio/kids-preview/mus-rt01.mp3",
+    audioSrc: "/audio/kids-preview/mus-rt01.mp3?v=hook",
   },
   {
     id: "mus-rt02",
     code: "MUS-RT02",
-    titleTh: "แปรงฟันวิบวับ ฟันแข็งแรง",
-    titleEn: "Sparkly Toothbrushing Song",
-    tagTh: "กิจวัตรเช้า-ก่อนนอน",
-    tagEn: "Morning & Bedtime Routine",
+    titleTh: "ล้างมือฟองนุ่ม ปุ๊งๆ (ท่อนฮุค)",
+    titleEn: "7-Step Happy Handwashing (Hook)",
+    tagTh: "สุขอนามัยก่อนกินข้าว",
+    tagEn: "Hygiene & Handwashing",
     durationLabel: "0:35",
     cover: "/edu/st02/01_cover.webp",
-    audioSrc: "/audio/kids-preview/mus-rt02.mp3",
+    audioSrc: "/audio/kids-preview/mus-rt02.mp3?v=hook",
   },
   {
     id: "mus-rt03",
     code: "MUS-RT03",
-    titleTh: "เก็บของเล่นเข้ากล่องกันเถอะ",
-    titleEn: "Tidy Up Toys Together",
+    titleTh: "เก็บของเล่นเข้ากล่อง (ท่อนฮุค)",
+    titleEn: "Tidy Up Toys Together (Hook)",
     tagTh: "ฝึกวินัย & รับผิดชอบ",
     tagEn: "Clean-Up & Discipline",
     durationLabel: "0:35",
     cover: "/edu/st03/01_cover.webp",
-    audioSrc: "/audio/kids-preview/mus-rt03.mp3",
+    audioSrc: "/audio/kids-preview/mus-rt03.mp3?v=hook",
   },
   {
     id: "mus-ac01",
     code: "MUS-AC01",
-    titleTh: "กลองหัวใจตึกตัก",
-    titleEn: "Heartbeat Drum Rhythm",
+    titleTh: "กลองหัวใจตึกตัก (ท่อนฮุค)",
+    titleEn: "Heartbeat Drum Rhythm (Hook)",
     tagTh: "ดนตรี & จังหวะ • ข้าวต้ม",
     tagEn: "Music & Rhythm • KhaoTom",
     durationLabel: "0:35",
     cover: "/edu/st04/01_cover.webp",
-    audioSrc: "/audio/kids-preview/mus-ac01.mp3",
+    audioSrc: "/audio/kids-preview/mus-ac01.mp3?v=hook",
   },
   {
     id: "mus-ac02",
     code: "MUS-AC02",
-    titleTh: "วางจอมาขยับตัวกันเถอะ",
-    titleEn: "Screen-Free Move & Groove",
+    titleTh: "วางจอมาขยับตัว (ท่อนฮุค)",
+    titleEn: "Screen-Free Move & Groove (Hook)",
     tagTh: "กิจกรรมไร้จอ • ขยับร่างกาย",
     tagEn: "Screen-Free Action Song",
     durationLabel: "0:35",
     cover: "/edu/bb01/mockup-01-cover.webp",
-    audioSrc: "/audio/kids-preview/mus-ac02.mp3",
+    audioSrc: "/audio/kids-preview/mus-ac02.mp3?v=hook",
   },
 ];
 
@@ -715,12 +715,15 @@ export function GoMobileHubView({
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-[18px] font-bold tracking-tight text-[#0F172A]">
-                {t("ลองสัมผัสของจริงตรงนี้ ✨", "Try It Live Right Here ✨")}
+                {t(
+                  "ลองฟังท่อนฮุค & สัมผัสของจริง ✨",
+                  "Try Live Hook Previews & Tools ✨"
+                )}
               </h2>
               <p className="text-[12px] font-medium text-[#64748B]">
                 {t(
-                  "กดฟังเพลงเด็กตัวจริงจากเพลย์ลิสต์ หรือเทียบระบบโรงเรียน",
-                  "Stream real kids songs below or compare school GAS speed"
+                  "คัดท่อนฮุค 35 วิ เพลงเด็กตัวจริงให้กดฟังทันที หรือเทียบระบบ GAS",
+                  "Stream 35s catchy kids song hooks or compare school GAS speed"
                 )}
               </p>
             </div>
@@ -780,8 +783,8 @@ export function GoMobileHubView({
                       <div className="flex items-center gap-1.5">
                         <span className="inline-flex items-center rounded-full bg-[#CCFBF1] px-2 py-0.5 text-[10px] font-bold text-[#0F766E]">
                           {isPlayingAudio
-                            ? t("กำลังเล่น • เสียงจริง", "NOW PLAYING")
-                            : t("เพลงเด็กตัวจริง • 6 เพลง", "REAL STUDIO AUDIO")}
+                            ? t("กำลังเล่น • ท่อนฮุค 35 วิ", "PLAYING • 35s HOOK")
+                            : t("ท่อนฮุค 35 วิ • 6 เพลง", "35s HOOK • 6 SONGS")}
                         </span>
                         <span className="text-[11px] font-bold text-[#64748B] tabular-nums">
                           {currentTrackIdx + 1}/{KIDS_PLAYLIST_TRACKS.length}
