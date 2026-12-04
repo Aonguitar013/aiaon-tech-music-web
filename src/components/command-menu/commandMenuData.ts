@@ -293,7 +293,7 @@ export const COMMAND_MENU_ITEMS: CommandMenuItem[] = [
     "description": "บริการติดตั้งและดูแลระบบ AI เลขาส่วนตัวเฝ้าระวังเครื่องคอมพิวเตอร์",
     "category": "pages",
     "categoryLabel": "บริการ",
-    "url": "/services/ai-caretaker",
+    "url": "/ai-caretaker",
     "badge": "24/7 VIP",
     "keywords": [
       "caretaker",

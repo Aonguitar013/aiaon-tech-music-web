@@ -778,13 +778,13 @@ export function TeacherPrepView() {
                 {tier.isVip && tier.productData ? (
                   <div className="space-y-2.5 pt-2">
                     {tier.id === "krurank-ai-pass" && (
-                      <Link
+                      <a
                         href="/krurank"
                         className="w-full py-3 px-3 rounded-2xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] font-bold text-xs flex items-center justify-center gap-1.5 border border-[#BFDBFE] transition-all cursor-pointer"
                       >
                         <span>🎮 เข้าสู่สนามสอบสด /krurank</span>
                         <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
+                      </a>
                     )}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <button

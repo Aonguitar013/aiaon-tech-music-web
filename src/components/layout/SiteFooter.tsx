@@ -51,9 +51,9 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <Link href="/krurank" className="hover:text-[#2563EB] transition-colors">
+              <a href="/krurank" className="hover:text-[#2563EB] transition-colors">
                 {t("01 ทำเนียบครูผู้ช่วย (KruRank AI)", "01 AI Exam Prep (KruRank AI)")}
-              </Link>
+              </a>
             </li>
             <li>
               <Link href="/edu" className="hover:text-[#92400E] font-medium text-[#0F172A] transition-colors">

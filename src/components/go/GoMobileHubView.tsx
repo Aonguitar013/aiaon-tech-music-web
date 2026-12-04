@@ -226,8 +226,8 @@ export function GoMobileHubView({
       tag: t("ใหม่ล่าสุด", "NEW"),
       tagColor: "bg-[#DBEAFE] text-[#1D4ED8]",
       title: t("เปิดตัว 6 เพลงเด็กเล็ก + ชีตเนื้อเพลงแจกฟรี!", "6 Kids Action Songs + Free Lyric Sheets!"),
-      desc: t("ฟังตัวอย่าง 30 วิ พร้อมดาวน์โหลดชีตขาวดำฟรีบน /edu/music", "Preview 30s audio & download free printable sheets."),
-      href: "/edu/music",
+      desc: t("ฟังตัวอย่าง 30 วิ พร้อมดาวน์โหลดชีตและคลังเพลงลิขสิทธิ์", "Preview 30s audio & explore our music store."),
+      href: "/music-store",
     },
     {
       tag: t("แจกฟรี 0฿", "FREE"),
@@ -936,7 +936,7 @@ export function GoMobileHubView({
                 </Link>
 
                 <Link
-                  href="/edu/music"
+                  href="/music-store"
                   onClick={() => setShowConciergeModal(false)}
                   className="flex items-center justify-between rounded-2xl border border-[#FDE6CE] bg-[#FFF5EB] px-4 py-3 text-[13.5px] font-bold text-[#B45309]"
                 >

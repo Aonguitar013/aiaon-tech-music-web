@@ -35,7 +35,7 @@ export default function NotFound() {
             className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] font-bold text-sm transition"
           >
             <BookOpen className="w-4 h-4 text-[#D97706]" />
-            <span>คลังสื่อเด็กเล็ก Edu-Verse (ฟรี 75 หน้า)</span>
+            <span>คลังสื่อเด็กเล็ก Edu-Verse (ฟรี 80 หน้า)</span>
           </Link>
 
           <Link

@@ -125,7 +125,7 @@ export const HOME_FLAGSHIP_PICKS: HomeFlagshipPick[] = [
     oldPrice: "199 ฿",
     image: "/edu/st04/01_cover.webp",
     imageClass: "object-[50%_78%]",
-    href: "/edu/music",
+    href: "/music-store",
     ctaTh: "ลองฟังเพลง",
     ctaEn: "Listen Now",
   },

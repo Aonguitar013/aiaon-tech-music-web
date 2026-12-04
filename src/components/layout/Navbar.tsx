@@ -480,12 +480,10 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                         <div className="px-3 pb-3 pt-1 flex flex-col gap-1.5 border-t border-[#F1F5F9]">
                           {group.items.map((item) => {
                             const IconComp = ICON_MAP[item.icon];
-                            return (
-                              <Link
-                                key={item.id}
-                                href={item.href}
-                                className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F8FAFC] transition-colors"
-                              >
+                            const isStaticHtmlOrFile =
+                              item.href === "/krurank" || item.href.endsWith(".zip");
+                            const inner = (
+                              <>
                                 <div
                                   className={cn(
                                     "w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 mt-0.5",
@@ -514,6 +512,24 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                                     {t(item.description, item.descriptionEn)}
                                   </p>
                                 </div>
+                              </>
+                            );
+                            return isStaticHtmlOrFile ? (
+                              <a
+                                key={item.id}
+                                href={item.href}
+                                download={item.href.endsWith(".zip") || undefined}
+                                className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F8FAFC] transition-colors"
+                              >
+                                {inner}
+                              </a>
+                            ) : (
+                              <Link
+                                key={item.id}
+                                href={item.href}
+                                className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F8FAFC] transition-colors"
+                              >
+                                {inner}
                               </Link>
                             );
                           })}
@@ -597,13 +613,10 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
             <div className="grid grid-cols-2 gap-2.5">
               {activeGroup.items.map((item) => {
                 const IconComp = ICON_MAP[item.icon];
-                return (
-                  <Link
-                    key={item.id}
-                    href={item.href}
-                    onClick={() => setActivePillarId(null)}
-                    className="group flex items-start gap-3.5 p-3 rounded-2xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#F8FAFC] transition-all"
-                  >
+                const isStaticHtmlOrFile =
+                  item.href === "/krurank" || item.href.endsWith(".zip");
+                const inner = (
+                  <>
                     <div
                       className={cn(
                         "w-[42px] h-[42px] rounded-[13px] border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105",
@@ -632,6 +645,26 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                         {t(item.description, item.descriptionEn)}
                       </p>
                     </div>
+                  </>
+                );
+                return isStaticHtmlOrFile ? (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    download={item.href.endsWith(".zip") || undefined}
+                    onClick={() => setActivePillarId(null)}
+                    className="group flex items-start gap-3.5 p-3 rounded-2xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#F8FAFC] transition-all"
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    onClick={() => setActivePillarId(null)}
+                    className="group flex items-start gap-3.5 p-3 rounded-2xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#F8FAFC] transition-all"
+                  >
+                    {inner}
                   </Link>
                 );
               })}
