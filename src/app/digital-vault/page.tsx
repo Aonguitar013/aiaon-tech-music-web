@@ -1,12 +1,15 @@
 import { PillarThemeWrapper } from "@/components/layout/PillarThemeWrapper";
 import React from "react";
 import type { Metadata } from "next";
-import { createClient } from "@/utils/supabase/server";
+import { createClient } from "@supabase/supabase-js";
 import { DigitalVaultView } from "@/components/digital-vault/DigitalVaultView";
 import { transformDigitalVaultProducts } from "@/config/catalogVisibility";
 
+// Cache the public catalog on Vercel Edge CDN (ISR) so navigation is instant (0ms)
+export const revalidate = 300;
+
 export const metadata: Metadata = {
-  title: "คลังระบบโรงเรียน & ครู (Digital Vault) | AiAon Tech",
+  title: "คลังระบบโรงเรียน & ครู (Digital Vault)",
   description:
     "รวมระบบ Google Apps Script มาตรฐานสากลสำหรับครูทุกวิชาและโรงเรียนทั่วประเทศ ติดตั้งง่าย รันบน Google Drive ตัวเอง 100% ไร้ค่ารายเดือน",
   keywords: [
@@ -28,19 +31,34 @@ export const metadata: Metadata = {
 };
 
 export default async function DigitalVaultPage() {
-  const supabase = await createClient();
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  // Fetch all products from marketplace database (non-destructive: filtered & universalized via catalogVisibility)
-  const { data: products, error } = await supabase
-    .from("products")
-    .select("*")
-    .order("created_at", { ascending: false });
+  let products: Parameters<typeof transformDigitalVaultProducts>[0] = [];
 
-  if (error) {
-    console.error("Error fetching products for Digital Vault page:", error);
+  if (supabaseUrl && supabaseAnonKey) {
+    const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+
+    // Fetch public products without reading cookies() so Next.js can statically cache/prefetch this route
+    const { data, error } = await supabase
+      .from("products")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("Error fetching products for Digital Vault page:", error);
+    } else if (data) {
+      products = data;
+    }
   }
 
-  const universalProducts = transformDigitalVaultProducts(products || []);
+  const universalProducts = transformDigitalVaultProducts(products);
 
-  return <PillarThemeWrapper pillar="tech"><DigitalVaultView initialProducts={universalProducts} /></PillarThemeWrapper>;
+  return (
+    <PillarThemeWrapper pillar="tech">
+      <DigitalVaultView initialProducts={universalProducts} />
+    </PillarThemeWrapper>
+  );
 }

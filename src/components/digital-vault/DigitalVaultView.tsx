@@ -519,10 +519,7 @@ export function DigitalVaultView({ initialProducts }: { initialProducts: Product
         </div>
 
         {/* Clean 3-Column Product Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProducts.length > 0 ? (
             filteredProducts.map((product, index) => (
               <ProductCard key={product.id || index} product={product} index={index} />
@@ -543,7 +540,7 @@ export function DigitalVaultView({ initialProducts }: { initialProducts: Product
               </button>
             </div>
           )}
-        </motion.div>
+        </div>
 
         {/* =================================================================
             3. LIFETIME DEAL & VALUE BUNDLES (CLEAN UPSELL BELOW CATALOG)
