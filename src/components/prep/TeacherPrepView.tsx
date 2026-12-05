@@ -8,7 +8,6 @@ import {
   Music,
   Send,
   CheckCircle2,
-  Clock,
   ArrowRight,
   MessageCircle,
   Crown,
@@ -20,12 +19,14 @@ import {
   Trophy,
   AlertTriangle,
   Bot,
+  Gift,
+  Play,
   X,
 } from "lucide-react";
 import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
 import {
-  PREP_VIP_DATA,
-  PREP_BOT_ONLY_DATA,
+  PREP_SONGS_ONLY_DATA,
+  PREP_DUO_BUNDLE_DATA,
   KRURANK_AI_PRO_DATA,
   PrepVipProduct,
 } from "@/components/prep/prepDataHelper";
@@ -33,119 +34,109 @@ import { TeacherPrepDetailSection } from "@/components/prep/TeacherPrepDetailSec
 import { TeacherPrepJourneyStudio } from "@/components/prep/TeacherPrepJourneyStudio";
 import { getLineOrderUrl } from "@/lib/line";
 
-const PREP_TIERS = [
+interface PrepPricingTier {
+  id: string;
+  name: string;
+  price: string;
+  originalPrice?: string;
+  unitAnchor: string;
+  period: string;
+  badge: string;
+  badgeClass: string;
+  borderClass: string;
+  isPopular: boolean;
+  isFreeStarter?: boolean;
+  productData: PrepVipProduct | null;
+  features: string[];
+  ctaText: string;
+  priceAnchorBanner?: string;
+}
+
+const PREP_TIERS: PrepPricingTier[] = [
   {
-    id: "free-channel",
-    name: "Telegram กลุ่มติวฟรี (Public Channel)",
+    id: "free-starter",
+    name: "เริ่มต้นทดลองฟรี (Free Starter)",
     price: "ฟรี 0 ฿",
-    unitAnchor: "เฉลี่ย 0 ฿ / วัน • ลองระบบก่อนตัดสินใจ",
-    period: "เข้ากลุ่มได้ทันที ไม่มีค่าใช้จ่าย",
-    badge: "🟢 เปิดรับสมาชิกใหม่",
-    badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
+    unitAnchor: "เฉลี่ย 0 ฿ / วัน • ลองใช้งานจริงก่อนตัดสินใจ",
+    period: "เปิดผ่านมือถือได้เลย ไม่ต้องโหลดแอป",
+    badge: "🟢 ทดลองฟรี • ไม่ต้องสมัครสมาชิก",
+    badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200 font-bold",
     borderClass: "border-[#E2E8F0] hover:border-emerald-400",
     isPopular: false,
+    isFreeStarter: true,
     productData: null,
     features: [
-      "รับโจทย์ Daily Quiz ส่งตรงเข้า Telegram วันละ 1 ข้อ (กดทำ Poll เช็กคำตอบได้ทันที)",
-      "สรุปเก็งจุดออกสอบซ้ำ (High-Yield One-Page Summary) รายสัปดาห์",
-      "ทดลองฟังตัวอย่างเพลงช่วยจำกฎหมายครู (Mnemonic Songs Preview)",
-      "แจ้งเตือนข่าวประกาศรับสมัครสอบครูผู้ช่วย สพฐ. / กทม. / อปท. ก่อนใคร",
+      "🎮 ซ้อมทำข้อสอบบน KruRank AI ฟรีวันละ 15 ข้อ (เปิดผ่านมือถือได้เลย ไม่ต้องโหลดแอป)",
+      "🎧 ทดลองฟังตัวอย่างเพลงช่วยจำกฎหมายครู (Mnemonic Songs Preview) พร้อมเนื้อร้องท่อนฮุก",
+      "🤖 ลองระบบครูอ้น AI ชี้จุดดักหลอกและสูตรจำด่วนรายข้อบนหน้าเว็บ",
+      "🏆 ทดลองเช็กความแม่นยำและดูอันดับคะแนนบนทำเนียบ KruRank AI",
     ],
-    ctaText: "เข้ากลุ่ม Telegram ติวฟรี",
-    isVip: false,
+    ctaText: "เข้าซ้อม KruRank AI ฟรีเลย",
   },
   {
-    id: "bot-only-pass",
-    name: "AiAon Prep VIP Bot Pass (เฉพาะกลุ่ม & บอท AI)",
-    price: "290 ฿",
-    unitAnchor: "เฉลี่ยเพียง 0.19 ฿ / ข้อ (คลัง 1,500+ ข้อ • ตลอดชีพ)",
-    period: "จ่ายครั้งเดียว • ดูแลยาวจนกว่าจะสอบติด",
-    badge: "🎯 สั่งซื้อแยก • เน้นฝึกทำข้อสอบ",
-    badgeClass: "bg-cyan-50 text-cyan-800 border-cyan-200 font-bold",
-    borderClass: "border-[#E2E8F0] hover:border-cyan-400",
+    id: "songs-only",
+    name: "อัลบั้มเพลงช่วยจำกฎหมายครู Vol.1 (MP3 + PDF)",
+    price: "199 ฿",
+    originalPrice: "390 ฿",
+    unitAnchor: "เฉลี่ยเพียง ~20 ฿ / เพลง • โหลดเก็บฟังตลอดชีพ",
+    period: "จ่ายครั้งเดียว • ซื้อแยกสายฟัง",
+    badge: "🎧 ซื้อแยกสายฟัง • หูจำแม่น",
+    badgeClass: "bg-[#F5F3FF] text-[#6D28D9] border-[#DDD6FE] font-bold",
+    borderClass: "border-[#DDD6FE] hover:border-[#7C3AED]",
     isPopular: false,
-    productData: PREP_BOT_ONLY_DATA,
+    productData: PREP_SONGS_ONLY_DATA,
     features: [
-      "🤖 บอทส่งข้อสอบ Telegram Daily Quiz ครบ 3 รอบทุกวัน (07:30 / 12:15 / 20:00 น.) กดทำในกลุ่มได้เลย + AI อธิบายเฉลยละเอียด",
-      "📚 คลังข้อสอบคู่ขนานจำลองกว่า 1,500 ข้อ สังเคราะห์จากจุดออกสอบจริง ปลอดลิขสิทธิ์ 100%",
-      "🎙️ ระบบ AI ซ้อมสัมภาษณ์ ภาค ค: เก็งคำถามกรรมการ + วิเคราะห์จุดแข็งในการตอบรายบุคคล",
-      "🎁 โบนัสเมื่อสอบติด: ฟรี E-Book [EB30] คู่มือครูบรรจุใหม่ + ส่วนลด 50% ระบบแฟ้ม [AONA08]",
-      "💡 หมายเหตุ: แพ็กนี้ไม่รวมเพลงช่วยจำ (แนะนำดู All-in-One ด้านขวาเพื่อรับครบ 10 เพลงคุ้มกว่า)",
+      "🎵 ไฟล์เพลง MP3 ช่วยจำ พ.ร.บ. และวินัยครู 10 เพลงเต็ม โหลดฟังออฟไลน์ตอนขับรถได้ตลอดชีพ",
+      "📖 สมุดเนื้อร้อง PDF ไฮไลต์คำสำคัญและจุดออกสอบซ้ำ พร้อมพิมพ์หรืออ่านบน iPad / มือถือ",
+      "🚗 ออกแบบทำนองโดยครูดนตรีสากลตัวจริง เปลี่ยนเวลาเดินทางเป็นคะแนนสอบแบบไม่เครียด",
+      "📱 เปิดฟังได้ทั้ง iPhone, Android, คอมพิวเตอร์ และเปิดในรถโดยไม่ต้องต่ออินเทอร์เน็ต",
     ],
-    ctaText: "สมัครเฉพาะกลุ่ม VIP บอท AI",
-    isVip: true,
+    ctaText: "สั่งซื้ออัลบั้มเพลงช่วยจำ (199 ฿)",
   },
   {
-    id: "vip-bundle-pass",
-    name: "All-in-One VIP + เพลงช่วยจำ 10 เพลง",
+    id: "duo-bundle-pass",
+    name: "แพ็กคู่หูสอบติด: KruRank AI PRO + อัลบั้มเพลงเต็ม",
     price: "390 ฿",
-    unitAnchor: "เฉลี่ยเพียง 1.07 ฿ / วัน (กลุ่ม 290฿ + เพลง 199฿ • ประหยัด 99 ฿)",
-    period: "จ่ายครั้งเดียว • กลุ่มติว + เพลง MP3 ตลอดชีพ",
-    badge: "👑 แนะนำอันดับ 1 • คุ้มที่สุด",
+    originalPrice: "499 ฿",
+    unitAnchor: "ตกวันละไม่ถึง 2 บาท • จ่ายครั้งเดียวตลอดฤดูกาลสอบ",
+    period: "โปรเปิดตัว 390 ฿ (จากปกติ 499 ฿)",
+    badge: "👑 แนะนำอันดับ 1 • โปรเปิดตัว 390 ฿",
     badgeClass: "bg-amber-400 text-[#0F172A] border-amber-500 font-black",
-    borderClass: "border-amber-400 shadow-md ring-2 ring-amber-400/25 xl:scale-[1.02]",
+    borderClass:
+      "border-amber-400 shadow-md ring-2 ring-amber-400/25 lg:scale-[1.02]",
     isPopular: true,
-    productData: PREP_VIP_DATA,
+    productData: PREP_DUO_BUNDLE_DATA,
+    priceAnchorBanner:
+      "คอร์สติวทั่วไป 3,500–8,000 ฿ • ชุดคู่หู KruRank AI + เพลงช่วยจำ จ่ายครั้งเดียว 390 ฿ (ตกวันละไม่ถึง 2 บาท)",
     features: [
-      "🤖 กลุ่ม Telegram บอท AI ส่งข้อสอบ 3 รอบเวลา + กดทำ Poll ฝึกทำผ่านในกลุ่มเลย พร้อมเฉลยละเอียดตลอดชีพ",
-      "🎵 แถมฟรีทันที! อัลบั้มเพลงช่วยจำกฎหมายครู Vol.1 รวม 10 เพลงเต็ม MP3 + สมุดเนื้อร้อง PDF (มูลค่า 199 ฿)",
-      "📚 คลังข้อสอบคู่ขนาน 1,500 ข้อ + ไฟล์ข้อสอบย้อนหลัง 5 ปีครบทุกวิชา",
-      "🎙️ ระบบ AI ซ้อมสัมภาษณ์ ภาค ค รายบุคคล",
-      "🎁 ฟรี E-Book [EB30] คู่มือครูบรรจุใหม่ + ส่วนลด 50% ระบบแฟ้ม [AONA08]",
+      "🎮 ปลดล็อก KruRank AI PRO ทำข้อสอบไม่อั้น + AI ครูอ้นชี้จุดหลอก 24 ชม. + ทำเนียบจัดอันดับประเทศ (ตลอดฤดูกาลสอบ)",
+      "🎵 แถมครบ! อัลบั้มเพลงช่วยจำกฎหมายครู Vol.1 (MP3 + สมุดเนื้อร้อง PDF มูลค่า 199 ฿)",
+      "🎁 โบนัสแถมฟรี: สิทธิ์เข้ากลุ่ม Telegram อัปเดตแนวข้อสอบเป็นรอบเวลา + ส่วนลด 50% ระบบแฟ้มประเมินครูผู้ช่วย (AONA08) เมื่อสอบติด",
+      "📸 การ์ดคะแนนสวยพร้อมแชร์ลง TikTok / Reels / IG Story + โหมด Mock Exam จับเวลาเหมือนห้องสอบจริง",
     ],
-    ctaText: "สมัคร All-in-One (390 ฿)",
-    isVip: true,
-  },
-  {
-    id: "krurank-ai-pass",
-    name: "ทำเนียบว่าที่ครูผู้ช่วย (KruRank AI PRO)",
-    price: "499 ฿",
-    unitAnchor: "เฉลี่ยเพียง 1.37 ฿ / วัน (ซ้อมไม่อั้น ภาค ก + 5 วิชาเอก • ตลอดชีพ)",
-    period: "จ่ายครั้งเดียว ตลอดชีพ • เว็บแอปซ้อมสอบสด",
-    badge: "🔥 เว็บแอปซ้อมสอบ AI บนมือถือ",
-    badgeClass: "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE] font-black",
-    borderClass: "border-[#BFDBFE] hover:border-[#2563EB]",
-    isPopular: false,
-    productData: KRURANK_AI_PRO_DATA,
-    features: [
-      "🎮 Web Application ซ้อมสอบ Gamified เปิดผ่านมือถือได้ทันที ไม่ต้องโหลดแอป (ลองฟรีวันละ 15 ข้อ)",
-      "🤖 ครูอ้น AI ติวเตอร์ ชี้จุดดักหลอก 24 ชม. พร้อมสูตรจำด่วนฟันธง 1 ประโยค (PRO ทำไม่อั้นตลอดชีพ)",
-      "📜 ครอบคลุม ภาค ก (กฎหมาย วินัย จรรยาบรรณ) และ ภาค ข ครบ 5 วิชาเอกยอดนิยม (ดนตรี, ปฐมวัย, ไทย, คณิต, คอมฯ)",
-      "🏆 ทำเนียบจัดอันดับระดับประเทศ (National Leaderboard) เทียบความแม่นยำรายวิชาเอก & เขตพื้นที่",
-      "📸 การ์ดคะแนน 1080×1920 พร้อมปุ่มแชร์สถิติจริงลง TikTok / Reels / Story ใน 1 วินาที",
-    ],
-    ctaText: "เปิดสิทธิ์ KruRank PRO",
-    isVip: true,
+    ctaText: "สมัครแพ็กคู่หูสอบติด (390 ฿)",
   },
 ];
 
 export function TeacherPrepView() {
   const [isDetailModalOpen, setIsDetailModalOpen] = useState<boolean>(false);
   const [selectedDetailProduct, setSelectedDetailProduct] =
-    useState<PrepVipProduct>(PREP_VIP_DATA);
+    useState<PrepVipProduct>(PREP_DUO_BUNDLE_DATA);
   const { openLineModal } = useLineModal();
 
   const consultLineMsg =
-    "สวัสดีครับครูอ้น สนใจเตรียมสอบครูผู้ช่วย (กลุ่ม Telegram / KruRank AI / เพลงช่วยจำ) รบกวนช่วยแนะนำแผนติวที่เหมาะกับผมหน่อยครับ 🙏";
+    "สวัสดีครับครูอ้น สนใจเตรียมสอบครูผู้ช่วยชุด 'หูจำแม่น (อัลบั้มเพลงช่วยจำ พ.ร.บ.) + มือกาไว (KruRank AI)' รบกวนช่วยแนะนำแผนที่เหมาะกับผมหน่อยครับ 🙏";
 
-  const getLinePrepUrl = (isVip: boolean) => {
-    const msg = isVip
-      ? `สวัสดีครับครูอ้น สนใจสมัคร "👑 All-in-One VIP + เพลงช่วยจำ (390 ฿)" เข้ากลุ่ม Telegram บอทติวสอบครูผู้ช่วย + คลังเพลงช่วยจำครับ รบกวนขอเลขบัญชี/QR พร้อมเพย์ด้วยครับ 🙏`
-      : `สวัสดีครับครูอ้น ขอรับลิงก์เข้ากลุ่ม "🟢 Telegram ติวสอบครูผู้ช่วยฟรี (AiAon Prep)" ครับ 🙏`;
-    return getLineOrderUrl(msg);
-  };
-
-  const handleVipOrderClick = (
+  const handleProductOrderClick = (
     e: React.MouseEvent,
-    product?: PrepVipProduct
+    product: PrepVipProduct
   ) => {
-    const targetProduct = product || PREP_VIP_DATA;
     if (!isMobileDevice()) {
       e.preventDefault();
       openLineModal({
-        title: targetProduct.title,
-        price: targetProduct.price,
-        message: targetProduct.lineOrderMsg,
+        title: product.title,
+        price: product.price,
+        message: product.lineOrderMsg,
       });
     }
   };
@@ -169,7 +160,7 @@ export function TeacherPrepView() {
     <div className="w-full relative overflow-x-hidden min-h-screen bg-[#FAF8F5] pt-10 md:pt-14 pb-28 text-[#1E293B] font-prompt">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20 relative z-10">
         {/* =================================================================
-            1. ABOVE-THE-FOLD HERO (0-3s Outcome + 3 Micro-Trust + LINE + Identity Mirroring)
+            1. ABOVE-THE-FOLD HERO (หูจำแม่น + มือกาไว • 3 Micro-Trust + LINE + Identity Mirroring)
         ================================================================== */}
         <section className="text-center max-w-5xl mx-auto space-y-6">
           <motion.div
@@ -179,7 +170,7 @@ export function TeacherPrepView() {
           >
             <GraduationCap className="w-4 h-4 text-[#2563EB] shrink-0" />
             <span>
-              AIAON PREP ECOSYSTEM • 3 อาวุธติวสอบครูผู้ช่วย (Telegram + KruRank AI + เพลงช่วยจำ)
+              AIAON PREP • สูตร &quot;หูจำแม่น (เพลงช่วยจำ พ.ร.บ.) + มือกาไว (KruRank AI)&quot;
             </span>
           </motion.div>
 
@@ -189,9 +180,9 @@ export function TeacherPrepView() {
             transition={{ delay: 0.04 }}
             className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-[#0F172A]"
           >
-            สอบติดครูผู้ช่วยในรอบเดียว แบบไม่ต้องอ่านจนดึกดื่น{" "}
+            ไม่มีเวลาอ่านชีตเป็นปึก...{" "}
             <span className="text-[#2563EB]">
-              ด้วยกลุ่ม Telegram + KruRank AI + เพลงช่วยจำ
+              ก็สอบติดครูผู้ช่วยรอบนี้ได้!
             </span>
           </motion.h1>
 
@@ -201,14 +192,13 @@ export function TeacherPrepView() {
             transition={{ delay: 0.08 }}
             className="text-sm sm:text-base lg:text-lg text-[#475569] max-w-3xl mx-auto leading-relaxed"
           >
-            ออกแบบโดย{" "}
+            เปลี่ยนเวลาขับรถเป็นคะแนนสอบด้วย{" "}
+            <strong className="text-[#6D28D9]">&apos;อัลบั้มเพลงช่วยจำ พ.ร.บ.&apos;</strong>{" "}
+            + ซ้อมดักจุดหลอกวันละ 3 นาทีบนเว็บแอป{" "}
+            <strong className="text-[#1D4ED8]">KruRank AI</strong> โดย{" "}
             <strong className="text-[#0F172A]">
-              ครูอ้น (ครูดนตรีสากล ค.ศ.2 รร.หาดใหญ่วิทยาลัย &amp; ผู้พัฒนาระบบ AI)
-            </strong>{" "}
-            ครบ 3 เครื่องมือช่วยจำ: บอทส่งข้อสอบตามรอบเวลาให้ฝึกทำผ่านในกลุ่ม Telegram เลย,
-            เว็บแอปซ้อมสอบสด <strong className="text-[#1D4ED8]">KruRank AI</strong>{" "}
-            พร้อมอันดับประเทศ และคลัง <strong className="text-[#6D28D9]">เพลงช่วยจำ พ.ร.บ.</strong>{" "}
-            ที่ฟังแค่ 3 รอบก็จำขึ้นใจ
+              ครูอ้น (ครูดนตรีสากล ค.ศ.2 &amp; ผู้พัฒนาระบบ AI)
+            </strong>
           </motion.p>
 
           {/* 3 Micro-Trust Badges */}
@@ -219,16 +209,16 @@ export function TeacherPrepView() {
             className="flex flex-wrap items-center justify-center gap-2.5 pt-1"
           >
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] text-xs font-bold text-[#0F172A] shadow-2xs">
-              <Clock className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
-              <span>บอทส่งข้อสอบ 3 เวลา ฝึกทำใน Telegram เลย</span>
+              <Headphones className="w-3.5 h-3.5 text-[#7C3AED] shrink-0" />
+              <span>หูจำแม่น: อัลบั้มเพลงช่วยจำ พ.ร.บ. ฟังตอนขับรถได้ทันที</span>
             </span>
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] text-xs font-bold text-[#0F172A] shadow-2xs">
-              <Gamepad2 className="w-3.5 h-3.5 text-[#1D4ED8] shrink-0" />
-              <span>KruRank AI ซ้อมฟรีวันละ 15 ข้อ • ไม่ต้องโหลดแอป</span>
+              <Gamepad2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
+              <span>มือกาไว: KruRank AI ซ้อมฟรีวันละ 15 ข้อ • ไม่ต้องโหลดแอป</span>
             </span>
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] text-xs font-bold text-[#0F172A] shadow-2xs">
               <ShieldCheck className="w-3.5 h-3.5 text-[#059669] shrink-0" />
-              <span>จ่ายครั้งเดียว ตลอดชีพ • ดูแลจนกว่าจะสอบติด</span>
+              <span>แพ็กคู่หูโปรเปิดตัว 390 ฿ • ตกวันละไม่ถึง 2 บาท</span>
             </span>
           </motion.div>
 
@@ -239,24 +229,24 @@ export function TeacherPrepView() {
             transition={{ delay: 0.14 }}
             className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-2"
           >
-            <a
-              href={getLinePrepUrl(false)}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => jumpToSection("simulator")}
               className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
             >
-              <Send className="w-4 h-4 shrink-0" />
-              <span>เข้ากลุ่ม Telegram ติวฟรี 0 ฿</span>
+              <Play className="w-4 h-4 fill-current shrink-0" />
+              <span>ทดลองซ้อมสอบ + ฟังเพลงฟรี (30 วิ)</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
-            </a>
+            </button>
 
-            <a
-              href="/krurank"
-              className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-2xl bg-white hover:bg-[#EFF6FF] border border-[#BFDBFE] hover:border-[#2563EB] text-[#1D4ED8] font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-2xs cursor-pointer"
+            <button
+              type="button"
+              onClick={() => jumpToSection("join-telegram")}
+              className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-2xl bg-white hover:bg-[#FEF9EF] border border-[#F59E0B] text-[#92400E] font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-2xs cursor-pointer"
             >
-              <Gamepad2 className="w-4 h-4 shrink-0" />
-              <span>เข้าซ้อมสอบสดบน KruRank AI</span>
-            </a>
+              <Crown className="w-4 h-4 text-[#D97706] shrink-0" />
+              <span>ดูแพ็กคู่หูสอบติด (390 ฿)</span>
+            </button>
 
             <a
               href={getLineOrderUrl(consultLineMsg)}
@@ -279,36 +269,36 @@ export function TeacherPrepView() {
           >
             <div className="rounded-2xl bg-white border border-[#E2E8F0] p-3.5 sm:p-4 shadow-2xs flex flex-col md:flex-row md:items-center justify-center gap-2.5">
               <span className="text-xs font-extrabold text-[#475569] shrink-0">
-                🎯 คุณอยากเริ่มจากจุดไหน? จิ้มตรงปัญหา:
+                🎯 คุณกำลังติดปัญหาไหน? จิ้มตรงจุด:
               </span>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <button
                   type="button"
-                  onClick={() => jumpToSection("pillar-telegram")}
-                  className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB] text-xs font-bold text-[#334155] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+                  onClick={() => jumpToSection("pillar-songs")}
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#F5F3FF] border border-[#E2E8F0] hover:border-[#7C3AED] text-xs font-bold text-[#334155] hover:text-[#6D28D9] transition-colors cursor-pointer"
                 >
-                  📱 ไม่มีเวลาอ่าน → กลุ่ม Telegram 3 เวลา
+                  🎧 ไม่มีเวลาอ่านชีต / ขับรถทุกวัน → เพลงช่วยจำ พ.ร.บ.
                 </button>
                 <button
                   type="button"
                   onClick={() => jumpToSection("pillar-krurank")}
                   className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB] text-xs font-bold text-[#334155] hover:text-[#1D4ED8] transition-colors cursor-pointer"
                 >
-                  🎮 อยากซ้อมจับเวลา + เช็กอันดับ → KruRank AI
+                  🎮 อยากซ้อมดักจุดหลอกวันละ 3 นาที → KruRank AI
                 </button>
                 <button
                   type="button"
-                  onClick={() => jumpToSection("pillar-songs")}
-                  className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#F5F3FF] border border-[#E2E8F0] hover:border-[#7C3AED] text-xs font-bold text-[#334155] hover:text-[#6D28D9] transition-colors cursor-pointer"
+                  onClick={() => jumpToSection("simulator")}
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB] text-xs font-bold text-[#334155] hover:text-[#1D4ED8] transition-colors cursor-pointer"
                 >
-                  🎧 ท่อง พ.ร.บ. ไม่จำ → เพลงช่วยจำ
+                  ⚡ ลองซ้อมสอบ + ฟังเพลงฟรี 30 วิ
                 </button>
                 <button
                   type="button"
                   onClick={() => jumpToSection("join-telegram")}
                   className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] text-xs font-extrabold text-[#92400E] transition-colors cursor-pointer"
                 >
-                  👑 เทียบราคา &amp; แพ็กคุ้มสุด
+                  👑 แพ็กคู่หูสอบติด 390 ฿
                 </button>
               </div>
             </div>
@@ -316,175 +306,155 @@ export function TeacherPrepView() {
         </section>
 
         {/* =================================================================
-            2. 3 FLAGSHIP PILLARS SHOWCASE (Telegram / KruRank AI / เพลงช่วยจำ)
+            2. 2 FLAGSHIP HEROES SHOWCASE (หูจำแม่น: เพลงช่วยจำ + มือกาไว: KruRank AI)
+               + Compact Bonus Strip for Telegram Group
         ================================================================== */}
-        <section className="space-y-8" aria-labelledby="pillars-heading">
+        <section className="space-y-6" aria-labelledby="pillars-heading">
           <div className="text-center max-w-3xl mx-auto space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-xs font-extrabold text-[#2563EB]">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>3 ตัวเอกช่วยสอบติดครูผู้ช่วย • ทำงานประสานกันครบวงจร</span>
+              <span>2 เรือธงคู่หูสอบติดพร้อมใช้งานจริง 100%</span>
             </span>
             <h2
               id="pillars-heading"
               className="text-2xl sm:text-4xl font-extrabold text-[#0F172A]"
             >
-              เลือกฝึกได้ตามสไตล์ หรือใช้คู่กันทั้ง 3 ระบบ
+              สูตร &quot;หูจำแม่น + มือกาไว&quot; สำหรับคนทำงานประจำ
             </h2>
             <p className="text-xs sm:text-sm text-[#475569]">
-              ไม่ว่าจะฝึกทำข้อสอบผ่านกลุ่ม Telegram ตามรอบเวลา, ซ้อมสอบจับเวลาบน KruRank AI หรือเปิดฟังเพลงช่วยจำตอนขับรถ
+              ฟังเพลงจำกฎหมายตอนเดินทาง แล้วซ้อมดักจุดหลอกวันละ 3 นาทีบน KruRank AI สะสมความแม่นยำทุกวันโดยไม่ต้องอดนอนอ่านชีตเป็นปึก
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-            {/* PILLAR 1: TELEGRAM SCHEDULED QUIZ GROUP */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            {/* FLAGSHIP 1: MNEMONIC SONGS (หูจำแม่น) */}
             <article
-              id="pillar-telegram"
-              className="scroll-mt-24 rounded-3xl bg-white border border-[#BFDBFE] p-6 sm:p-7 shadow-sm flex flex-col justify-between space-y-6"
+              id="pillar-songs"
+              className="scroll-mt-24 rounded-3xl bg-white border border-[#DDD6FE] p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6"
             >
               <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-extrabold whitespace-nowrap">
-                    ตัวเอกที่ 1 • กลุ่ม Telegram
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="px-3 py-1 rounded-full bg-[#F5F3FF] border border-[#DDD6FE] text-[#6D28D9] text-xs font-extrabold whitespace-nowrap">
+                    เรือธงที่ 1 • หูจำแม่น (Earworm Effect)
                   </span>
-                  <span className="text-xs font-bold text-[#059669] whitespace-nowrap">
-                    มีกลุ่มฟรี 0 ฿
+                  <span className="text-xs font-bold text-[#6D28D9] whitespace-nowrap">
+                    ซื้อแยก 199 ฿ • หรือรวมในแพ็กคู่หู 390 ฿
                   </span>
                 </div>
 
-                <div className="flex items-start gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <Send className="w-6 h-6" />
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-[#7C3AED] text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <Headphones className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug">
-                      กลุ่ม Telegram ส่งข้อสอบตามรอบเวลา (ฝึกทำในกลุ่มเลย)
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-snug">
+                      อัลบั้มเพลงช่วยจำกฎหมายครู Vol.1 (MP3 + เนื้อร้อง PDF)
                     </h3>
-                    <p className="text-xs text-[#475569] mt-1 leading-relaxed">
-                      ไม่ต้องเปิดหนังสือหนาๆ บอทเด้งส่งโจทย์เก็งเข้ากลุ่มวันละ 3 รอบ กดตอบผ่าน Poll ใน Telegram รู้ผล+เฉลยทันที
+                    <p className="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">
+                      เปลี่ยน พ.ร.บ. และตัวเลขวัน/ปีสุดหิน ให้เป็นท่อนฮุกติดหู เปิดฟังตอนขับรถหรืออาบน้ำ แค่ 3 รอบก็จำขึ้นใจ
                     </p>
                   </div>
                 </div>
 
-                {/* 3 Time Slots Visual Strip */}
-                <div className="grid grid-cols-3 gap-2 pt-1">
-                  {[
-                    { time: "07:30 น.", label: "กฎหมาย/พ.ร.บ." },
-                    { time: "12:15 น.", label: "วิชาการศึกษา" },
-                    { time: "20:00 น.", label: "วินัย/จรรยาบรรณ" },
-                  ].map((slot) => (
-                    <div
-                      key={slot.time}
-                      className="rounded-xl bg-[#FAF8F5] border border-[#E2E8F0] p-2.5 text-center"
-                    >
-                      <div className="text-xs font-black text-[#1D4ED8]">
-                        {slot.time}
-                      </div>
-                      <div className="text-[11px] font-medium text-[#475569] mt-0.5">
-                        {slot.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <ul className="space-y-2 text-xs text-[#1E293B]">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                    <span>ฝึกทำผ่าน Telegram Poll ในกลุ่มได้เลย รอบละ 1–2 นาที</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                    <span>ตอบเสร็จมี AI อธิบายจุดหลอกทุกชอยส์ + ย้อนทำคลัง 1,500+ ข้อ</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                    <span>กลุ่มฟรี 0 ฿ หรืออัปเกรด VIP ตลอดชีพเริ่มต้น 290 ฿</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="space-y-2.5 pt-2">
-                <a
-                  href={getLinePrepUrl(false)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full min-h-[44px] px-4 py-3 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
-                >
-                  <Send className="w-4 h-4 shrink-0" />
-                  <span>รับลิงก์เข้ากลุ่ม Telegram ฟรี 0 ฿</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => jumpToSection("simulator")}
-                  className="w-full min-h-[44px] px-4 py-2.5 rounded-2xl bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] text-[#0F172A] font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  <span>ลองกดทำข้อสอบ 3 รอบเวลาด้านล่าง</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </article>
-
-            {/* PILLAR 2: KRURANK AI */}
-            <article
-              id="pillar-krurank"
-              className="scroll-mt-24 rounded-3xl bg-white border border-[#93C5FD] p-6 sm:p-7 shadow-sm flex flex-col justify-between space-y-6 ring-2 ring-[#2563EB]/10"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#93C5FD] text-[#1D4ED8] text-xs font-extrabold whitespace-nowrap">
-                    ตัวเอกที่ 2 • KruRank AI
-                  </span>
-                  <span className="text-xs font-bold text-[#1D4ED8] whitespace-nowrap">
-                    ลองฟรี 15 ข้อ/วัน
-                  </span>
-                </div>
-
-                <div className="flex items-start gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-[#1D4ED8] text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <Trophy className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug">
-                      KruRank AI เว็บแอปซ้อมสอบสด &amp; ทำเนียบอันดับประเทศ
-                    </h3>
-                    <p className="text-xs text-[#475569] mt-1 leading-relaxed">
-                      เปลี่ยนการซ้อมสอบเป็นเกมประลองความแม่นยำ เปิดเล่นบนมือถือได้เลย ไม่ต้องโหลดแอป พร้อม AI ชี้จุดดักหลอก 24 ชม.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="rounded-2xl bg-[#EFF6FF]/70 border border-[#BFDBFE] p-3.5 space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs font-extrabold text-[#1D4ED8]">
-                    <Bot className="w-4 h-4 shrink-0" />
-                    <span>ครบ ภาค ก + 5 วิชาเอกยอดนิยม</span>
+                <div className="rounded-2xl bg-[#F5F3FF]/70 border border-[#DDD6FE] p-4 space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs font-extrabold text-[#6D28D9]">
+                    <Music className="w-4 h-4 shrink-0" />
+                    <span>ครอบคลุมหัวข้อออกสอบซ้ำทุกสนาม สพฐ.</span>
                   </div>
                   <p className="text-xs text-[#334155] leading-relaxed">
-                    ดนตรีสากล • ปฐมวัย • ภาษาไทย • คณิตศาสตร์ • คอมพิวเตอร์ พร้อมโหมด Mock Exam จับเวลาเหมือนห้องสอบจริง
+                    โทษวินัย 5 สถาน • Backward Design &amp; Bloom&apos;s 6 ขั้น • มาตรฐานวิชาชีพ 3 ด้าน &amp; จรรยาบรรณ 5 ด้าน (ครบ 10 เพลงเต็ม MP3 + สมุดเนื้อร้อง PDF)
                   </p>
                 </div>
 
-                <ul className="space-y-2 text-xs text-[#1E293B]">
+                <ul className="space-y-2 text-xs sm:text-sm text-[#1E293B]">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                    <span>ครูอ้น AI ติวเตอร์ชี้จุดหลอก + สูตรจำด่วนฟันธง 1 ประโยค</span>
+                    <span>ไฟล์ MP3 คุณภาพสตูดิโอ โหลดเก็บในมือถือเปิดฟังออฟไลน์ในรถได้ตลอดชีพ</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                    <span>เทียบอันดับความแม่นยำระดับประเทศแยกตามวิชาเอก &amp; เขตพื้นที่</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                    <span>ซ้อมฟรีวันละ 15 ข้อ • อัปเกรด PRO 499 ฿ ทำไม่อั้นตลอดชีพ</span>
+                    <span>แถมสมุดเนื้อร้อง PDF ไฮไลต์คำสำคัญและจุดที่ข้อสอบชอบออกหลอก</span>
                   </li>
                 </ul>
               </div>
 
-              <div className="space-y-2.5 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => jumpToSection("simulator")}
+                  className="w-full min-h-[44px] px-4 py-3 rounded-2xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                >
+                  <Headphones className="w-4 h-4 shrink-0" />
+                  <span>ลองฟังเมโลดี้ท่อนฮุกฟรี</span>
+                </button>
+                <Link
+                  href="/music-store"
+                  className="w-full min-h-[44px] px-4 py-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#F5F3FF] border border-[#E2E8F0] text-[#0F172A] font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <Music className="w-4 h-4 text-[#7C3AED] shrink-0" />
+                  <span>ดูคลังเพลงใน Music Store</span>
+                </Link>
+              </div>
+            </article>
+
+            {/* FLAGSHIP 2: KRURANK AI (มือกาไว) */}
+            <article
+              id="pillar-krurank"
+              className="scroll-mt-24 rounded-3xl bg-white border border-[#93C5FD] p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6 ring-2 ring-[#2563EB]/10"
+            >
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#93C5FD] text-[#1D4ED8] text-xs font-extrabold whitespace-nowrap">
+                    เรือธงที่ 2 • มือกาไว (KruRank AI)
+                  </span>
+                  <span className="text-xs font-bold text-[#1D4ED8] whitespace-nowrap">
+                    ซ้อมฟรีวันละ 15 ข้อ • ไม่ต้องโหลดแอป
+                  </span>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <Trophy className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-snug">
+                      KruRank AI เว็บแอปซ้อมสอบสด &amp; ทำเนียบอันดับประเทศ
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">
+                      ซ้อมดักจุดหลอกวันละ 3 นาทีบนมือถือ มีครูอ้น AI ติวเตอร์ชี้จุดหลอก 24 ชม. + สูตรจำด่วนฟันธง 1 ประโยค
+                    </p>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-[#EFF6FF]/70 border border-[#BFDBFE] p-4 space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs font-extrabold text-[#1D4ED8]">
+                    <Bot className="w-4 h-4 shrink-0" />
+                    <span>ครบ ภาค ก (กฎหมาย/วินัย/จรรยาบรรณ) + 5 วิชาเอกยอดนิยม</span>
+                  </div>
+                  <p className="text-xs text-[#334155] leading-relaxed">
+                    เอกดนตรีสากล • ปฐมวัย • ภาษาไทย • คณิตศาสตร์ • คอมพิวเตอร์ พร้อมโหมด Mock Exam จับเวลาเหมือนห้องสอบจริง
+                  </p>
+                </div>
+
+                <ul className="space-y-2 text-xs sm:text-sm text-[#1E293B]">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                    <span>ทำเนียบจัดอันดับระดับประเทศ เทียบความแม่นยำแยกตามวิชาเอก &amp; เขตพื้นที่</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                    <span>การ์ดคะแนนสวยพร้อมแชร์ลง TikTok / Reels / IG Story ใน 1 วินาที</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                 <a
                   href="/krurank"
-                  className="w-full min-h-[44px] px-4 py-3 rounded-2xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="w-full min-h-[44px] px-4 py-3 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <Gamepad2 className="w-4 h-4 shrink-0" />
-                  <span>เข้าสนามสอบสด KruRank AI ฟรี</span>
+                  <span>เข้าซ้อม KruRank AI ฟรีเลย</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </a>
                 <button
@@ -493,93 +463,44 @@ export function TeacherPrepView() {
                     setSelectedDetailProduct(KRURANK_AI_PRO_DATA);
                     setIsDetailModalOpen(true);
                   }}
-                  className="w-full min-h-[44px] px-4 py-2.5 rounded-2xl bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] text-[#0F172A] font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] px-4 py-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] text-[#0F172A] font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                  <span>เจาะลึกฟีเจอร์ KruRank PRO (499 ฿)</span>
+                  <BookOpen className="w-4 h-4 text-[#2563EB] shrink-0" />
+                  <span>เจาะลึกฟีเจอร์ KruRank PRO</span>
                 </button>
               </div>
             </article>
+          </div>
 
-            {/* PILLAR 3: MNEMONIC SONGS */}
-            <article
-              id="pillar-songs"
-              className="scroll-mt-24 rounded-3xl bg-white border border-[#DDD6FE] p-6 sm:p-7 shadow-sm flex flex-col justify-between space-y-6"
+          {/* Compact Bonus Strip: Telegram Group */}
+          <div className="rounded-2xl bg-[#FEF9EF] border border-[#FDE68A] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-start sm:items-center gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-amber-400 text-[#0F172A] flex items-center justify-center shrink-0">
+                <Gift className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-xs font-extrabold text-[#92400E]">
+                  โบนัสแถมฟรีสำหรับสมาชิกแพ็กคู่หูสอบติด (390 ฿)
+                </div>
+                <p className="text-xs sm:text-sm text-[#1E293B] font-medium leading-relaxed">
+                  รับสิทธิ์เข้า <strong>กลุ่ม Telegram อัปเดตแนวข้อสอบเป็นรอบเวลา</strong> (ฝึกทำ Poll ในกลุ่มได้เลย) + <strong>ส่วนลด 50% ระบบแฟ้มประเมินครูผู้ช่วย (AONA08)</strong> เมื่อสอบติด!
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => jumpToSection("join-telegram")}
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-white hover:bg-[#FFFBEB] border border-[#F59E0B] text-[#92400E] font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
             >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="px-3 py-1 rounded-full bg-[#F5F3FF] border border-[#DDD6FE] text-[#6D28D9] text-xs font-extrabold whitespace-nowrap">
-                    ตัวเอกที่ 3 • เพลงช่วยจำ
-                  </span>
-                  <span className="text-xs font-bold text-[#6D28D9] whitespace-nowrap">
-                    แถมฟรีในแพ็ก 390 ฿
-                  </span>
-                </div>
-
-                <div className="flex items-start gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-[#7C3AED] text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <Headphones className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug">
-                      อัลบั้มเพลงช่วยจำกฎหมายครู (Earworm Effect)
-                    </h3>
-                    <p className="text-xs text-[#475569] mt-1 leading-relaxed">
-                      เปลี่ยน พ.ร.บ. และตัวเลขวัน/ปีสุดหิน ให้เป็นท่อนฮุกติดหู เปิดฟังตอนขับรถหรือก่อนนอน แค่ 3 รอบก็จำแม่น
-                    </p>
-                  </div>
-                </div>
-
-                <div className="rounded-2xl bg-[#F5F3FF]/70 border border-[#DDD6FE] p-3.5 space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs font-extrabold text-[#6D28D9]">
-                    <Music className="w-4 h-4 shrink-0" />
-                    <span>ตัวอย่างเพลงฮิตออกสอบทุกสนาม</span>
-                  </div>
-                  <p className="text-xs text-[#334155] leading-relaxed">
-                    โทษวินัย 5 สถาน • Backward Design &amp; Bloom&apos;s 6 ขั้น • มาตรฐานวิชาชีพ 3 ด้าน &amp; จรรยาบรรณ 5 ด้าน (ครบ 10 เพลงเต็ม)
-                  </p>
-                </div>
-
-                <ul className="space-y-2 text-xs text-[#1E293B]">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                    <span>ไฟล์ MP3 คุณภาพสตูดิโอ 10 เพลงเต็ม โหลดฟังออฟไลน์ตลอดชีพ</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                    <span>แถมสมุดเนื้อร้อง PDF ไฮไลต์คำสำคัญและจุดออกสอบซ้ำ</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
-                    <span>ซื้อแยก 199 ฿ หรือรับฟรีทันทีในแพ็ก All-in-One (390 ฿)</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="space-y-2.5 pt-2">
-                <button
-                  type="button"
-                  onClick={() => jumpToSection("simulator")}
-                  className="w-full min-h-[44px] px-4 py-3 rounded-2xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
-                >
-                  <Headphones className="w-4 h-4 shrink-0" />
-                  <span>ลองฟังเมโลดี้ท่อนฮุกช่วยจำด้านล่าง</span>
-                </button>
-                <Link
-                  href="/music-store"
-                  className="w-full min-h-[44px] px-4 py-2.5 rounded-2xl bg-[#FAF8F5] hover:bg-[#F5F3FF] border border-[#E2E8F0] text-[#0F172A] font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
-                >
-                  <Music className="w-3.5 h-3.5 text-[#7C3AED]" />
-                  <span>ดูคลังเพลงช่วยจำทั้งหมดใน Music Store</span>
-                </Link>
-              </div>
-            </article>
+              <Send className="w-3.5 h-3.5 shrink-0" />
+              <span>ดูรายละเอียดแพ็กคู่หู 390 ฿</span>
+            </button>
           </div>
         </section>
 
         {/* =================================================================
             3. INTERACTIVE EXPERIENCE (Reciprocity / Endowment Effect)
-            3-Step Studio: Telegram Quiz -> AI + Mnemonic Song -> Unlock
+            3-Step Studio: ลองซ้อมสอบ + AI เฉลย + ฟังเมโลดี้เพลงช่วยจำ
         ================================================================== */}
         <TeacherPrepJourneyStudio
           onOpenVipDetail={(product) => {
@@ -594,13 +515,13 @@ export function TeacherPrepView() {
         <section className="rounded-3xl p-6 sm:p-10 border border-[#E2E8F0] bg-white shadow-sm space-y-8">
           <div className="text-center max-w-3xl mx-auto space-y-2">
             <span className="text-xs font-extrabold tracking-wide text-[#B45309]">
-              BEFORE VS AFTER • เปลี่ยนวิธีอ่านสอบแบบเดิมให้ได้ผลจริง
+              BEFORE VS AFTER • เปลี่ยนเวลาว่างวันละนิดให้เป็นคะแนนสอบจริง
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
-              ทำไมว่าที่ครูผู้ช่วยยุคใหม่ถึงเลือกใช้ระบบ AiAon Prep?
+              ทำไมคนทำงานประจำถึงเลือกสูตร &quot;หูจำแม่น + มือกาไว&quot;?
             </h2>
             <p className="text-xs sm:text-sm text-[#475569]">
-              ไม่ได้แค่ช่วยเตรียมสอบให้ติดในรอบเดียว แต่ปูทางเครื่องมือช่วยลดงานเอกสารไว้รอรับตั้งแต่วันแรกที่บรรจุ
+              ไม่ได้แค่ช่วยเตรียมสอบให้ติดในรอบเดียว แต่เตรียมเครื่องมือลดงานเอกสารไว้รอรับตั้งแต่วันแรกที่บรรจุเป็นครูผู้ช่วย
             </p>
           </div>
 
@@ -609,24 +530,24 @@ export function TeacherPrepView() {
             <div className="rounded-2xl p-5 sm:p-6 bg-rose-50/70 border border-rose-200 space-y-2.5">
               <div className="inline-flex items-center gap-2 text-xs font-extrabold text-rose-700">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
-                <span>อ่านสอบแบบเดิม (เหนื่อยแต่จำไม่ได้)</span>
+                <span>อ่านชีตแบบเดิม (ไม่มีเวลา แถมจำไม่เข้าหัว)</span>
               </div>
               <ul className="space-y-2 text-xs sm:text-sm text-[#475569]">
-                <li>• ซื้อหนังสือกองท่วมโต๊ะ อ่านไม่ทัน ทำงานประจำกลับมาหมดแรง</li>
-                <li>• ท่องมาตรากฎหมายแบบนกแก้วนกขุนทอง พอเจอชอยส์หลอกก็สับสน</li>
-                <li>• อ่านคนเดียวไม่รู้จุดอ่อน ไม่เคยซ้อมจับเวลาเทียบคู่แข่งจริง</li>
+                <li>• ทำงานประจำทั้งวัน กลับมาหมดแรง ไม่มีเวลาเปิดชีตเป็นปึกๆ</li>
+                <li>• คอร์สติวทั่วไป 3,500–8,000 ฿ คลิปยาวเป็นชั่วโมงจนเรียนไม่จบ</li>
+                <li>• ท่องมาตรากฎหมายแบบเดิม พอเจอชอยส์ดักหลอกก็สับสนเสียคะแนน</li>
               </ul>
             </div>
 
             <div className="rounded-2xl p-5 sm:p-6 bg-emerald-50/70 border border-emerald-200 space-y-2.5">
               <div className="inline-flex items-center gap-2 text-xs font-extrabold text-emerald-800">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>ใช้ระบบ 3 เสา AiAon Prep (สะสมวันละนิดแต่แม่นยำ)</span>
+                <span>สูตรหูจำแม่น + มือกาไว (วันละ 10–15 นาทีก็เอาอยู่)</span>
               </div>
               <ul className="space-y-2 text-xs sm:text-sm text-[#1E293B]">
-                <li>• กลุ่ม Telegram ส่งข้อสอบ 3 เวลา กดทำ Poll ในกลุ่มวันละ 2 นาที</li>
-                <li>• ซ้อมสอบสดบน KruRank AI รู้จุดหลอก + เห็นอันดับประเทศทันที</li>
-                <li>• เปิดเพลงช่วยจำตอนขับรถ จำตัวเลขวัน/ปี/บทลงโทษขึ้นใจไม่ลืม</li>
+                <li>• ขับรถเปิดฟังเพลงช่วยจำ พ.ร.บ. ซ้ำๆ จำตัวเลขและมาตราขึ้นใจไม่ลืม</li>
+                <li>• พักเที่ยง/ก่อนนอนซ้อม KruRank AI วันละ 3 นาที รู้จุดดักหลอกทันที</li>
+                <li>• แพ็กคู่หูจ่ายครั้งเดียว 390 ฿ แถมฟรีกลุ่ม Telegram อัปเดตแนวข้อสอบ</li>
               </ul>
             </div>
           </div>
@@ -636,16 +557,16 @@ export function TeacherPrepView() {
             {[
               {
                 stage: "STAGE 1 • ช่วงเตรียมสอบบรรจุ",
-                title: "สอบติดด้วย Telegram + KruRank + เพลงจำ",
-                desc: "ฝึกทำโจทย์ Telegram 3 รอบ + ซ้อมสนามจริงบน KruRank AI + ฟังเพลงจำกฎหมาย จนมั่นใจทั้ง ภาค ก / ข / ค",
-                badge: "AiAon Prep & KruRank",
+                title: "หูจำแม่น (เพลง พ.ร.บ.) + มือกาไว (KruRank AI)",
+                desc: "ฟังเพลงช่วยจำตอนขับรถ + ซ้อมดักจุดหลอกบน KruRank AI ทุกวัน พร้อมกลุ่ม Telegram อัปเดตแนวข้อสอบจนมั่นใจเต็มร้อย",
+                badge: "KruRank + เพลงช่วยจำ",
                 textColor: "text-[#1D4ED8]",
               },
               {
                 stage: "STAGE 2 • ครูผู้ช่วย 2 ปีแรก (ประเมิน 4 ครั้ง)",
                 title: "ผ่านประเมินเข้มข้นแบบไม่เหนื่อย",
-                desc: "เมื่อสอบติด รับฟรีคู่มือครูบรรจุใหม่ [EB30] และสิทธิ์ลด 50% ระบบแฟ้ม E-Portfolio [AONA08] สำหรับประเมินครูผู้ช่วย",
-                badge: "EB30 + ระบบ AONA08",
+                desc: "เมื่อสอบติด รับสิทธิ์ส่วนลด 50% ระบบแฟ้มประเมินครูผู้ช่วย E-Portfolio [AONA08] เก็บหลักฐานครบทุกตัวชี้วัด",
+                badge: "ส่วนลด 50% AONA08",
                 textColor: "text-[#6D28D9]",
               },
               {
@@ -682,29 +603,42 @@ export function TeacherPrepView() {
         </section>
 
         {/* =================================================================
-            5. PRICING & UNIT-PRICE ANCHORING + 3-LAYER RISK REVERSAL
+            5. 3-CARD PRICING GRID + PRICE ANCHOR + 3-LAYER RISK REVERSAL
         ================================================================== */}
         <section className="space-y-10 scroll-mt-24" id="join-telegram">
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF9EF] border border-[#FDE68A] text-xs font-extrabold text-[#92400E]">
               <Crown className="w-3.5 h-3.5 text-[#D97706]" />
-              <span>จ่ายครั้งเดียว ตลอดชีพ • ไม่มีรายเดือนแอบแฝง</span>
+              <span>เลือกง่าย 3 แพ็กเกจชัดเจน • ไม่มีรายเดือนแอบแฝง</span>
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A]">
-              เลือกแผนติวสอบ{" "}
-              <span className="text-[#D97706]">Telegram • เพลงช่วยจำ • KruRank AI</span>{" "}
-              ที่เหมาะกับคุณ
+              เลือกแผนเตรียมสอบ{" "}
+              <span className="text-[#D97706]">KruRank AI &amp; เพลงช่วยจำ</span>{" "}
+              ที่ใช่สำหรับคุณ
             </h2>
             <p className="text-xs sm:text-sm text-[#475569]">
-              เริ่มจากกลุ่มติวฟรี 0 ฿ หรือเลือกแพ็กเกจจ่ายครั้งเดียว ดูแลยาวจนกว่าจะสอบบรรจุติด
+              เริ่มซ้อมฟรี 0 ฿ ได้เลยวันนี้ หรือจัดเต็มแพ็กคู่หูสอบติดโปรเปิดตัว 390 ฿ คุ้มกว่าคอร์สติวหลายพันบาท
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 max-w-7xl mx-auto items-stretch">
+          {/* Price Comparison Anchor Strip */}
+          <div className="max-w-4xl mx-auto rounded-2xl bg-[#FEF9EF] border border-[#F59E0B]/60 px-5 py-3.5 text-center shadow-2xs">
+            <p className="text-xs sm:text-sm font-extrabold text-[#92400E] leading-relaxed">
+              💡 เทียบความคุ้มค่า: คอร์สติวทั่วไป{" "}
+              <span className="line-through text-[#B45309]/80">3,500–8,000 ฿</span>{" "}
+              • ชุดคู่หู KruRank AI + เพลงช่วยจำ{" "}
+              <span className="text-[#0F172A] underline decoration-amber-400 decoration-2 underline-offset-2">
+                จ่ายครั้งเดียว 390 ฿ (ตกวันละไม่ถึง 2 บาท)
+              </span>
+            </p>
+          </div>
+
+          {/* 3 Clean Cards (grid-cols-1 lg:grid-cols-3) */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
             {PREP_TIERS.map((tier) => (
               <div
                 key={tier.id}
-                className={`rounded-3xl p-6 bg-white shadow-sm border ${tier.borderClass} flex flex-col justify-between space-y-5 transition-all`}
+                className={`rounded-3xl p-6 sm:p-7 bg-white shadow-sm border ${tier.borderClass} flex flex-col justify-between space-y-6 transition-all`}
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2">
@@ -723,8 +657,8 @@ export function TeacherPrepView() {
                           setIsDetailModalOpen(true);
                         }
                       }}
-                      className={`text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug ${
-                        tier.isVip
+                      className={`text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-snug ${
+                        tier.productData
                           ? "cursor-pointer hover:text-[#2563EB] transition-colors"
                           : ""
                       }`}
@@ -732,10 +666,15 @@ export function TeacherPrepView() {
                       {tier.name}
                     </h3>
 
-                    <div className="flex flex-wrap items-baseline gap-2">
+                    <div className="flex flex-wrap items-baseline gap-2.5">
                       <span className="text-3xl sm:text-4xl font-black text-[#0F172A]">
                         {tier.price}
                       </span>
+                      {tier.originalPrice && (
+                        <span className="text-base font-bold text-[#94A3B8] line-through">
+                          {tier.originalPrice}
+                        </span>
+                      )}
                       <span className="text-xs text-[#64748B] font-medium">
                         {tier.period}
                       </span>
@@ -745,13 +684,20 @@ export function TeacherPrepView() {
                     <div className="inline-flex items-center px-3 py-1.5 rounded-xl bg-[#FAF8F5] border border-[#E2E8F0] text-xs font-bold text-[#0F766E]">
                       {tier.unitAnchor}
                     </div>
+
+                    {/* Price Anchor Banner for Recommended Duo Pack */}
+                    {tier.priceAnchorBanner && (
+                      <div className="rounded-xl bg-[#FEF9EF] border border-[#FDE68A] p-3 text-xs font-bold text-[#92400E] leading-relaxed">
+                        🔥 {tier.priceAnchorBanner}
+                      </div>
+                    )}
                   </div>
 
                   <ul className="space-y-2.5 pt-3 border-t border-[#F1F5F9]">
                     {tier.features.map((feat, fIdx) => (
                       <li
                         key={fIdx}
-                        className="flex items-start gap-2 text-xs text-[#1E293B] leading-relaxed"
+                        className="flex items-start gap-2.5 text-xs sm:text-sm text-[#1E293B] leading-relaxed"
                       >
                         <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                         <span>{feat}</span>
@@ -760,57 +706,59 @@ export function TeacherPrepView() {
                   </ul>
                 </div>
 
-                {tier.isVip && tier.productData ? (
+                {tier.isFreeStarter ? (
                   <div className="space-y-2.5 pt-2">
-                    {tier.id === "krurank-ai-pass" && (
-                      <a
-                        href="/krurank"
-                        className="w-full min-h-[44px] py-2.5 px-3 rounded-2xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] font-extrabold text-xs flex items-center justify-center gap-1.5 border border-[#BFDBFE] transition-all cursor-pointer"
-                      >
-                        <Gamepad2 className="w-4 h-4 shrink-0" />
-                        <span>เข้าซ้อมฟรี 15 ข้อ/วัน (/krurank)</span>
-                      </a>
-                    )}
-
                     <a
-                      href={getLineOrderUrl(tier.productData.lineOrderMsg)}
-                      onClick={(e) => handleVipOrderClick(e, tier.productData!)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-line-title={tier.productData.title}
-                      data-line-price={tier.productData.price}
-                      data-line-code={tier.productData.id}
-                      className="w-full min-h-[44px] py-3 px-4 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer bg-[#06C755] hover:bg-[#05b34c] text-[#052E16]"
+                      href="/krurank"
+                      className="w-full min-h-[48px] py-3 px-4 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
                     >
-                      <MessageCircle className="w-4 h-4 shrink-0" />
+                      <Gamepad2 className="w-4 h-4 shrink-0" />
                       <span>{tier.ctaText}</span>
-                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                      <ArrowRight className="w-4 h-4 shrink-0" />
                     </a>
-
                     <button
                       type="button"
-                      onClick={() => {
-                        if (tier.productData)
-                          setSelectedDetailProduct(tier.productData);
-                        setIsDetailModalOpen(true);
-                      }}
-                      className="w-full min-h-[44px] py-2.5 px-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#F1ECE4] text-[#0F172A] font-bold text-xs flex items-center justify-center gap-1.5 border border-[#E2E8F0] transition-all cursor-pointer"
+                      onClick={() => jumpToSection("simulator")}
+                      className="w-full min-h-[44px] py-2.5 px-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#EFF6FF] text-[#0F172A] font-bold text-xs flex items-center justify-center gap-1.5 border border-[#E2E8F0] transition-all cursor-pointer"
                     >
-                      <BookOpen className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
-                      <span>เจาะลึก 7 ข้อ &amp; FAQ แพ็กนี้</span>
+                      <Headphones className="w-3.5 h-3.5 text-[#7C3AED] shrink-0" />
+                      <span>ลองฟังตัวอย่างเพลงช่วยจำด้านบน</span>
                     </button>
                   </div>
                 ) : (
-                  <a
-                    href={getLinePrepUrl(false)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full min-h-[44px] py-3 px-4 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
-                  >
-                    <Send className="w-4 h-4 shrink-0" />
-                    <span>{tier.ctaText}</span>
-                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                  </a>
+                  tier.productData && (
+                    <div className="space-y-2.5 pt-2">
+                      <a
+                        href={getLineOrderUrl(tier.productData.lineOrderMsg)}
+                        onClick={(e) =>
+                          handleProductOrderClick(e, tier.productData!)
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-line-title={tier.productData.title}
+                        data-line-price={tier.productData.price}
+                        data-line-code={tier.productData.id}
+                        className="w-full min-h-[48px] py-3 px-4 rounded-2xl font-black text-sm flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer bg-[#06C755] hover:bg-[#05b34c] text-[#052E16]"
+                      >
+                        <MessageCircle className="w-4 h-4 shrink-0" />
+                        <span>{tier.ctaText}</span>
+                        <ArrowRight className="w-4 h-4 shrink-0" />
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (tier.productData)
+                            setSelectedDetailProduct(tier.productData);
+                          setIsDetailModalOpen(true);
+                        }}
+                        className="w-full min-h-[44px] py-2.5 px-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#F1ECE4] text-[#0F172A] font-bold text-xs flex items-center justify-center gap-1.5 border border-[#E2E8F0] transition-all cursor-pointer"
+                      >
+                        <BookOpen className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
+                        <span>เจาะลึก 7 ข้อ &amp; FAQ แพ็กนี้</span>
+                      </button>
+                    </div>
+                  )
                 )}
               </div>
             ))}
@@ -828,7 +776,7 @@ export function TeacherPrepView() {
                     การันตีความสบายใจ 3 ชั้นสำหรับว่าที่ครูผู้ช่วย 100%
                   </h3>
                   <p className="text-xs text-[#475569]">
-                    ออกแบบโดยครูตัวจริงที่เข้าใจหัวอกคนเตรียมสอบ ไม่มีค่าใช้จ่ายแอบแฝง
+                    ออกแบบโดยครูตัวจริงที่เข้าใจหัวอกคนทำงานประจำเตรียมสอบ ไม่มีค่าใช้จ่ายแอบแฝง
                   </p>
                 </div>
               </div>
@@ -848,18 +796,18 @@ export function TeacherPrepView() {
               {[
                 {
                   num: "ชั้นที่ 1",
-                  title: "จ่ายครั้งเดียว ตลอดชีพ 100%",
-                  desc: "ไม่มีรายเดือน ไม่มีบังคับต่ออายุปีหน้า หากปีนี้ยังไม่เปิดสอบหรือรอลงสนามรอบถัดไป สิทธิ์กลุ่ม Telegram / เพลง MP3 / KruRank PRO ยังอยู่ครบจนกว่าจะสอบติด",
+                  title: "จ่ายครั้งเดียว ไม่มีรายเดือน 100%",
+                  desc: "ไฟล์เพลง MP3 + สมุดเนื้อร้อง PDF โหลดเก็บฟังออฟไลน์ตลอดชีพ และสิทธิ์ KruRank AI PRO ดูแลยาวตลอดฤดูกาลสอบ ไม่มีการตัดบัตรซ้ำรายเดือน",
                 },
                 {
                   num: "ชั้นที่ 2",
-                  title: "ลองฟรีก่อนตัดสินใจได้ครบทุกตัว",
-                  desc: "เข้ากลุ่ม Telegram ติวฟรี 0 ฿, ทดลองซ้อมสอบบน KruRank AI ฟรีวันละ 15 ข้อ และกดทำข้อสอบพร้อมฟังเมโลดี้เพลงช่วยจำบนหน้านี้ได้เลยก่อนเสียเงิน",
+                  title: "ลองใช้จริงได้ฟรีก่อนเสียเงิน",
+                  desc: "เข้าซ้อม KruRank AI ฟรีวันละ 15 ข้อได้ทันทีโดยไม่ต้องโหลดแอป และลองทำข้อสอบพร้อมฟังตัวอย่างเมโลดี้เพลงช่วยจำบนหน้านี้ได้เลย",
                 },
                 {
                   num: "ชั้นที่ 3",
                   title: "อัปเดตตามกฎหมาย ก.ค.ศ. ล่าสุด",
-                  desc: "ตรวจสอบข้อสอบและเนื้อหาโดยครูอ้น (ค.ศ.2 รร.หาดใหญ่วิทยาลัย) พร้อมรับลิงก์เข้ากลุ่มทันทีหลังโอน และมีทีมดูแลผ่าน LINE OA @deu6776s ตลอดเส้นทาง",
+                  desc: "ตรวจสอบข้อสอบและเนื้อหาเพลงโดยครูอ้น (ค.ศ.2 รร.หาดใหญ่วิทยาลัย) พร้อมรับไฟล์/เปิดสิทธิ์ไวทาง LINE OA @deu6776s",
                 },
               ].map((g) => (
                 <div

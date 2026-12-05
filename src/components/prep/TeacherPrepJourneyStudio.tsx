@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
-import { PREP_VIP_DATA, PrepVipProduct } from "@/components/prep/prepDataHelper";
+import { PREP_DUO_BUNDLE_DATA, PrepVipProduct } from "@/components/prep/prepDataHelper";
 import { getLineOrderUrl } from "@/lib/line";
 
 interface PrepJourneyItem {
@@ -250,17 +250,17 @@ export function TeacherPrepJourneyStudio({
   };
 
   const freeGroupUrl = getLineOrderUrl(
-    `สวัสดีครับครูอ้น ขอรับลิงก์เข้ากลุ่ม "🟢 Telegram ติวสอบครูผู้ช่วยฟรี (AiAon Prep)" ครับ 🙏`
+    `สวัสดีครับครูอ้น สนใจทดลองระบบเตรียมสอบครูผู้ช่วย (KruRank AI + อัลบั้มเพลงช่วยจำ พ.ร.บ.) และขอรับลิงก์กลุ่ม Telegram อัปเดตแนวข้อสอบครับ 🙏`
   );
-  const vipOrderUrl = getLineOrderUrl(PREP_VIP_DATA.lineOrderMsg);
+  const vipOrderUrl = getLineOrderUrl(PREP_DUO_BUNDLE_DATA.lineOrderMsg);
 
   const handleVipClick = (e: React.MouseEvent) => {
     if (!isMobileDevice()) {
       e.preventDefault();
       openLineModal({
-        title: PREP_VIP_DATA.title,
-        price: PREP_VIP_DATA.price,
-        message: PREP_VIP_DATA.lineOrderMsg,
+        title: PREP_DUO_BUNDLE_DATA.title,
+        price: PREP_DUO_BUNDLE_DATA.price,
+        message: PREP_DUO_BUNDLE_DATA.lineOrderMsg,
       });
     }
   };
@@ -274,10 +274,10 @@ export function TeacherPrepJourneyStudio({
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold shadow-2xs">
                 <Zap className="w-3.5 h-3.5 text-[#7C3AED] shrink-0" />
-                <span>จำลองประสบการณ์จริง: กลุ่ม Telegram 3 รอบเวลา + AI เฉลย + เพลงช่วยจำ</span>
+                <span>ทดลองสูตร &quot;หูจำแม่น + มือกาไว&quot; ฟรีใน 30 วินาที (Interactive Studio)</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-snug">
-                ลองทำข้อสอบสไตล์ Poll Telegram 1 ข้อ → AI เฉลยจุดหลอก &amp; ฟังเพลงช่วยจำ → ปลดล็อกสิทธิ์ติว
+                ลองซ้อมดักจุดหลอก 1 ข้อ → AI เฉลย + ฟังเมโลดี้เพลงช่วยจำ พ.ร.บ. → ปลดล็อกแพ็กคู่หู
               </h2>
             </div>
 
@@ -635,8 +635,8 @@ export function TeacherPrepJourneyStudio({
                 </div>
                 <p className="text-[11px] text-[#64748B] leading-snug">
                   {answeredCount === 0
-                    ? "ลองตอบข้อสอบ 1 ข้อเพื่อเช็กจุดหลอกได้เลย!"
-                    : "ในกลุ่ม VIP มีบอทยิงข้อสอบแบบนี้วันละ 3 เวลา + อัลบั้มเพลงจำ 10 เพลงเต็ม"}
+                    ? "ลองตอบข้อสอบ 1 ข้อเพื่อเช็กจุดหลอก + ฟังเพลงช่วยจำได้เลย!"
+                    : "ในแพ็กคู่หู 390 ฿ ได้ครบทั้ง KruRank AI PRO ไม่อั้น + อัลบั้มเพลงช่วยจำ 10 เพลงเต็ม"}
                 </p>
               </div>
 
@@ -644,25 +644,26 @@ export function TeacherPrepJourneyStudio({
               <div className="p-3.5 rounded-2xl bg-[#FEF9EF] border border-[#FDE68A] space-y-1.5 flex-1">
                 <div className="inline-flex items-center gap-1 text-[10px] font-black text-[#92400E] uppercase">
                   <Sparkles className="w-3 h-3 text-[#D97706]" />
-                  <span>แนะนำอันดับ 1 • ประหยัด 99 ฿</span>
+                  <span>แนะนำอันดับ 1 • โปรเปิดตัว (ปกติ 499 ฿)</span>
                 </div>
                 <p className="text-sm font-extrabold text-[#0F172A] leading-snug">
-                  All-in-One VIP + เพลงช่วยจำ 10 เพลง
+                  แพ็กคู่หูสอบติด: KruRank AI PRO + เพลงช่วยจำเต็มชุด
                 </p>
                 <div className="flex items-baseline gap-2">
                   <span className="text-2xl font-black text-[#0F172A]">390 ฿</span>
+                  <span className="text-xs text-[#94A3B8] line-through">499 ฿</span>
                   <span className="text-xs font-semibold text-[#0F766E]">
-                    จ่ายครั้งเดียว ตลอดชีพ
+                    ตกวันละไม่ถึง 2 บาท
                   </span>
                 </div>
                 <ul className="space-y-1 pt-1 text-[11px] text-[#334155]">
                   <li className="flex items-start gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#0F766E] shrink-0 mt-0.5" />
-                    <span>บอท Telegram 3 เวลา + AI เฉลยทุกข้อ</span>
+                    <span>KruRank AI PRO ทำไม่อั้น + AI ชี้จุดหลอก 24 ชม.</span>
                   </li>
                   <li className="flex items-start gap-1.5">
                     <Music className="w-3.5 h-3.5 text-[#7C3AED] shrink-0 mt-0.5" />
-                    <span>แถมฟรี! อัลบั้มเพลงช่วยจำ 10 เพลง MP3 + เนื้อร้อง</span>
+                    <span>แถมครบ! อัลบั้มเพลงช่วยจำ MP3 + PDF + กลุ่ม Telegram</span>
                   </li>
                 </ul>
               </div>
@@ -677,7 +678,7 @@ export function TeacherPrepJourneyStudio({
                   className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
                 >
                   <Crown className="w-4 h-4 shrink-0" />
-                  <span>สมัคร All-in-One (390 ฿)</span>
+                  <span>สมัครแพ็กคู่หูสอบติด (390 ฿)</span>
                 </a>
 
                 <a
@@ -685,7 +686,7 @@ export function TeacherPrepJourneyStudio({
                   className="w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
                 >
                   <Gamepad2 className="w-4 h-4 shrink-0" />
-                  <span>ซ้อมสอบสดบน KruRank AI</span>
+                  <span>เข้าซ้อม KruRank AI ฟรี 15 ข้อ/วัน</span>
                 </a>
 
                 <div className="grid grid-cols-2 gap-2">
@@ -696,12 +697,12 @@ export function TeacherPrepJourneyStudio({
                     className="min-h-[44px] px-2 py-2 rounded-xl bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-[#A7F3D0] text-[#047857] font-bold text-xs flex items-center justify-center gap-1 transition-all"
                   >
                     <Send className="w-3.5 h-3.5 shrink-0" />
-                    <span>กลุ่มฟรี 0 ฿</span>
+                    <span>ถามทาง LINE</span>
                   </a>
                   {onOpenVipDetail ? (
                     <button
                       type="button"
-                      onClick={() => onOpenVipDetail(PREP_VIP_DATA)}
+                      onClick={() => onOpenVipDetail(PREP_DUO_BUNDLE_DATA)}
                       className="min-h-[44px] px-2 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] font-bold text-xs flex items-center justify-center gap-1 transition-all cursor-pointer"
                     >
                       <span>เจาะลึก 7 ข้อ</span>
