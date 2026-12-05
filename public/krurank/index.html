@@ -9,10 +9,10 @@
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
   <link rel="apple-touch-icon" href="assets/icon.png">
 
-  <!-- Google Fonts: Prompt (Thai & Display) + Inter (Numbers & UI Tokens) -->
+  <!-- Google Fonts: Prompt (Tech UI) + Sarabun (Official Exam Paper) + Inter (Numbers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Canvas Confetti CDN -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -26,6 +26,7 @@
           fontFamily: {
             sans: ['Prompt', 'sans-serif'],
             display: ['Prompt', 'sans-serif'],
+            exam: ['Sarabun', 'Prompt', 'sans-serif'],
             num: ['Inter', 'Prompt', 'sans-serif']
           },
           colors: {
@@ -82,6 +83,56 @@
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Official Digital Exam Sheet (A4 Paper × Modern Tech) */
+    .exam-sheet {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+    .exam-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0F172A 0%, #2563EB 72%, #F59E0B 100%);
+    }
+    .exam-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .exam-watermark-inner {
+      transform: rotate(-22deg);
+      text-align: center;
+      opacity: 0.045;
+      color: #0F172A;
+    }
+    .omr-bubble {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      border: 2px solid #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
     }
 
     /* Interactive Tactile Press */
@@ -262,38 +313,59 @@
         </button>
       </div>
 
-      <!-- Quiz Meta Badges -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="qSubjectBadge" class="inline-flex items-center bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] text-xs px-3 py-1 rounded-full font-bold">
-          พ.ร.บ. ระเบียบข้าราชการครูฯ 2547
-        </span>
-        <div id="qTrapWarning" class="inline-flex items-center gap-1 bg-rose-50 text-rose-700 border border-rose-200 text-xs px-3 py-1 rounded-full font-bold">
-          <span aria-hidden="true">⚠️</span>
-          <span>จุดดักคนผิด <span id="trapPercent" class="font-num tabular-nums">82%</span></span>
-        </div>
-      </div>
-
-      <!-- Question Card -->
-      <article class="editorial-card rounded-3xl p-5 relative overflow-hidden">
-        <div class="flex items-center justify-between gap-2 text-xs text-[#475569] mb-3 pb-2.5 border-b border-[#F1F5F9]">
-          <div class="flex items-center gap-1.5">
-            <span class="text-[#2563EB] font-extrabold">ข้อที่</span>
-            <span class="font-num tabular-nums font-bold text-[#0F172A] text-sm">
-              <span id="currentQNum" class="text-[#2563EB]">1</span> / <span id="totalQNum">36</span>
-            </span>
+      <!-- DIGITAL OFFICIAL EXAM SHEET (Paper Precision × Modern AI Tech) -->
+      <article class="exam-sheet rounded-3xl p-4 sm:p-5">
+        <!-- Subtle Official Watermark -->
+        <div class="exam-watermark" aria-hidden="true">
+          <div class="exam-watermark-inner">
+            <div class="font-extrabold text-3xl tracking-widest">KRURANK AI</div>
+            <div class="font-exam font-bold text-base mt-0.5">แนวข้อสอบเสมือนจริง • ครูอ้น AiAon Tech</div>
           </div>
-          <span id="qSubtopic" class="text-xs bg-[#FAF8F5] text-[#475569] px-2.5 py-1 rounded-lg border border-[#E2E8F0] font-medium">โทษทางวินัย</span>
         </div>
 
-        <h2 id="questionText" class="text-base sm:text-lg font-bold text-[#0F172A] leading-relaxed">
-          กำลังโหลดข้อสอบ...
-        </h2>
-      </article>
+        <div class="relative z-10">
+          <!-- Official Exam Paper Header Bar -->
+          <div class="border-b border-[#CBD5E1] pb-3 mb-4 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-exam font-bold text-[#0F172A] tracking-tight">
+                แบบทดสอบเสมือนจริง • ครูผู้ช่วย สพฐ.
+              </span>
+              <span class="font-num tabular-nums font-extrabold text-xs bg-[#0F172A] text-white px-2.5 py-0.5 rounded-full flex-shrink-0">
+                ข้อที่ <span id="currentQNum">1</span> / <span id="totalQNum">60</span>
+              </span>
+            </div>
 
-      <!-- 4 Options (ก, ข, ค, ง) -->
-      <div id="optionsContainer" class="space-y-2.5" role="group" aria-label="ตัวเลือกคำตอบ">
-        <!-- Generated Dynamically -->
-      </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="qSubjectBadge" class="inline-flex items-center bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] text-xs px-2.5 py-0.5 rounded-full font-bold">
+                พ.ร.บ. ระเบียบข้าราชการครูฯ 2547
+              </span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="qSubtopic" class="text-xs bg-[#FAF8F5] text-[#475569] px-2.5 py-0.5 rounded-full border border-[#E2E8F0] font-medium">โทษทางวินัย</span>
+                <div id="qTrapWarning" class="inline-flex items-center gap-1 bg-rose-50 text-rose-700 border border-rose-200 text-xs px-2.5 py-0.5 rounded-full font-bold">
+                  <span aria-hidden="true">⚠️</span>
+                  <span>จุดดักผิด <span id="trapPercent" class="font-num tabular-nums">82%</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formal Exam Question Stem (Sarabun Typography) -->
+          <h2 class="font-exam text-[17px] sm:text-[18px] font-bold text-[#0F172A] leading-[1.8] mb-4">
+            <span id="questionInlineNum" class="font-num tabular-nums text-[#1D4ED8] mr-1">1.</span><span id="questionText">กำลังโหลดข้อสอบ...</span>
+          </h2>
+
+          <!-- 4 Choices in OMR 2B Bubble Style -->
+          <div id="optionsContainer" class="space-y-2" role="group" aria-label="ตัวเลือกคำตอบแบบฝนวงกลม">
+            <!-- Generated Dynamically -->
+          </div>
+
+          <!-- Subtle Paper Footer Note -->
+          <div class="mt-4 pt-2.5 border-t border-dashed border-[#CBD5E1] flex items-center justify-between gap-2 text-xs text-[#64748B]">
+            <span class="font-exam">✎ แตะวงกลมคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว</span>
+            <span class="text-[#2563EB] font-semibold flex-shrink-0">AI เฉลยทันที</span>
+          </div>
+        </div>
+      </article>
 
       <!-- INSTANT AI TUTOR FEEDBACK BOX -->
       <div id="aiFeedbackBox" class="hidden transition-all duration-300" aria-live="polite">
@@ -835,45 +907,111 @@
   <div id="mockModal" role="dialog" aria-modal="true" aria-label="ห้องสอบจำลองเสมือนจริง" class="fixed inset-0 z-[60] bg-[#FAF8F5] hidden flex-col overflow-y-auto">
     <div class="max-w-lg w-full mx-auto px-4 py-4 flex-1 flex flex-col">
 
-      <!-- Setup screen -->
-      <div id="mockSetup" class="hidden space-y-4">
+      <!-- Setup screen: Official Digital Exam Cover Sheet -->
+      <div id="mockSetup" class="hidden space-y-4 pb-6">
         <div class="flex justify-between items-center">
-          <h3 class="font-extrabold text-lg text-[#0F172A]">⏱️ ห้องสอบจำลองเสมือนจริง</h3>
+          <span class="text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-3 py-1 rounded-full">
+            ⏱️ ห้องสอบจำลองเสมือนจริง
+          </span>
           <button type="button" onclick="closeMock(true)" aria-label="ปิดห้องสอบจำลอง" class="touch-btn w-10 h-10 rounded-full bg-white border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
         </div>
-        <div class="editorial-card rounded-3xl p-4 text-sm text-[#1E293B] leading-relaxed">
-          จำลองบรรยากาศวันสอบจริง: ทำต่อเนื่อง จับเวลาถอยหลัง <strong class="text-[#92400E]">ไม่มีเฉลยระหว่างสอบ</strong> ดูคะแนนแยกหมวดและสูตรจำทุกข้อหลังส่งข้อสอบ
+
+        <!-- Official A4-Inspired Exam Cover Sheet -->
+        <div class="exam-sheet rounded-3xl p-5 sm:p-6 text-center">
+          <div class="relative z-10">
+            <!-- Custom Original KruRank AI Official Exam Seal (100% Legal Brand Emblem) -->
+            <div class="w-16 h-16 mx-auto mb-3 flex items-center justify-center">
+              <svg viewBox="0 0 80 80" class="w-16 h-16" role="img" aria-label="ตราประทับสถาบันทดสอบจำลอง KruRank AI">
+                <circle cx="40" cy="40" r="36" fill="#FEF9EF" stroke="#F59E0B" stroke-width="2.5"/>
+                <circle cx="40" cy="40" r="30" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <path d="M40 17 L55 23 V38 C55 49 48 56 40 61 C32 56 25 49 25 38 V23 Z" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.2"/>
+                <path d="M34 39 L38.5 43.5 L47 33" fill="none" stroke="#2563EB" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="40" cy="24" r="2.2" fill="#F59E0B"/>
+              </svg>
+            </div>
+
+            <h3 class="font-exam font-bold text-xl sm:text-2xl text-[#0F172A] leading-snug">
+              ข้อสอบเสมือนจริง ครูผู้ช่วย สพฐ. ปี 2569
+            </h3>
+            <p class="font-exam font-semibold text-sm sm:text-base text-[#334155] mt-1">
+              วิชา มาตรฐานความรู้ทั่วไป (ภาค ก) และวิชาเอกเฉพาะทาง
+            </p>
+            <div class="inline-flex items-center gap-1.5 mt-2.5 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-bold text-xs">
+              <span>( จับเวลาอัตโนมัติ ~72 วินาที/ข้อ • เสมือนห้องสอบจริง )</span>
+            </div>
+
+            <!-- Official Instructions Box -->
+            <div class="mt-4 text-left border-2 border-[#334155] rounded-2xl p-4 bg-[#FFFDF7]">
+              <div class="font-exam font-bold text-sm text-[#0F172A] text-center underline underline-offset-4 mb-2">
+                คำชี้แจงและข้อปฏิบัติในการสอบ
+              </div>
+              <ol class="font-exam text-xs sm:text-sm text-[#1E293B] space-y-1.5 list-decimal pl-5 leading-relaxed">
+                <li>จำลองบรรยากาศวันสอบจริง ทำต่อเนื่องจับเวลาถอยหลัง <strong>ไม่มีเฉลยระหว่างสอบ</strong></li>
+                <li>แตะฝนวงกลมคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว (สามารถกดข้ามไป-มาผ่านแผงข้อสอบได้)</li>
+                <li>เมื่อส่งข้อสอบ ระบบ AI จะตรวจคะแนนแยกหมวดพร้อมสรุปจุดหลอกและสูตรจำทุกข้อที่ผิดทันที</li>
+              </ol>
+
+              <!-- Candidate Signature Line -->
+              <div class="mt-4 pt-3 border-t border-dashed border-[#CBD5E1] text-right font-exam text-xs sm:text-sm text-[#1E293B]">
+                <div>ลงชื่อผู้สอบ (ตัวบรรจง)</div>
+                <div class="mt-1 font-bold text-[#1D4ED8] border-b border-dotted border-[#64748B] inline-block px-4 pb-0.5" id="mockCoverSignerName">
+                  คุณครู (คุณเอง)
+                </div>
+                <div class="text-xs text-[#64748B] mt-0.5" id="mockCoverCandidateMeta">
+                  เอกดนตรีสากล • สพม.สงขลา สตูล
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <!-- Open Exam Envelope Buttons -->
         <div class="space-y-2.5">
-          <button type="button" onclick="startMock('mine')" class="touch-btn w-full min-h-[64px] text-left editorial-card rounded-2xl p-4 border-2 border-[#BFDBFE] hover:border-[#2563EB]">
-            <div class="font-extrabold text-[#1D4ED8] text-sm">ภาค ก + วิชาเอกของฉัน</div>
-            <div id="mockMineInfo" class="text-xs text-[#475569] mt-0.5"></div>
+          <button type="button" onclick="startMock('mine')" class="touch-btn w-full min-h-[60px] text-left bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+            <div>
+              <div class="font-extrabold text-sm">เปิดซองข้อสอบ: ภาค ก + วิชาเอกของฉัน</div>
+              <div id="mockMineInfo" class="text-xs text-blue-100 mt-0.5"></div>
+            </div>
+            <span class="text-lg font-bold flex-shrink-0" aria-hidden="true">→</span>
           </button>
-          <button type="button" onclick="startMock('all')" class="touch-btn w-full min-h-[64px] text-left editorial-card rounded-2xl p-4 hover:border-[#2563EB]">
-            <div class="font-extrabold text-[#0F172A] text-sm">ข้อสอบทั้งคลัง (ทุกวิชา)</div>
-            <div id="mockAllInfo" class="text-xs text-[#475569] mt-0.5"></div>
+
+          <button type="button" onclick="startMock('all')" class="touch-btn w-full min-h-[60px] text-left editorial-card rounded-2xl p-4 hover:border-[#2563EB] flex items-center justify-between gap-3">
+            <div>
+              <div class="font-extrabold text-[#0F172A] text-sm">เปิดซองข้อสอบ: ทั้งคลัง (ทุกวิชา)</div>
+              <div id="mockAllInfo" class="text-xs text-[#475569] mt-0.5"></div>
+            </div>
+            <span class="text-lg font-bold text-[#2563EB] flex-shrink-0" aria-hidden="true">→</span>
           </button>
         </div>
-        <p class="text-xs text-[#64748B] leading-relaxed">หมายเหตุ: ระบบคำนวณเวลาสอบให้อัตโนมัติตามจำนวนข้อ (ประมาณ 72 วินาที/ข้อ)</p>
       </div>
 
-      <!-- Exam screen -->
+      <!-- Exam screen: Official Exam Paper + 2B Pencil OMR Bubbles -->
       <div id="mockExam" class="hidden flex-1 flex flex-col">
         <div class="flex items-center justify-between gap-2 mb-3 sticky top-0 bg-[#FAF8F5]/95 backdrop-blur-md py-2 z-10 border-b border-[#E2E8F0]">
           <div class="text-sm text-[#475569] font-semibold">ข้อ <span id="mockQNum" class="text-[#2563EB] font-extrabold font-num tabular-nums">1</span> / <span id="mockQTotal" class="font-num tabular-nums">0</span></div>
           <div id="mockTimer" class="font-num tabular-nums font-extrabold text-sm text-[#92400E] bg-[#FEF9EF] border border-[#FDE68A] px-3.5 py-1.5 rounded-full">00:00</div>
           <button type="button" onclick="finishMock()" class="touch-btn min-h-[44px] text-xs bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold px-3.5 rounded-xl">ส่งข้อสอบ</button>
         </div>
-        <div class="editorial-card rounded-3xl p-5 mb-3">
-          <div id="mockQMeta" class="text-xs font-bold text-[#1D4ED8] mb-2"></div>
-          <div id="mockQText" class="text-base font-bold text-[#0F172A] leading-relaxed"></div>
+
+        <div class="exam-sheet rounded-3xl p-4 sm:p-5 mb-3">
+          <div class="exam-watermark" aria-hidden="true">
+            <div class="exam-watermark-inner">
+              <div class="font-extrabold text-2xl tracking-widest">MOCK EXAM</div>
+              <div class="font-exam font-bold text-sm mt-0.5">KruRank AI • ห้องสอบเสมือนจริง</div>
+            </div>
+          </div>
+          <div class="relative z-10">
+            <div id="mockQMeta" class="text-xs font-bold text-[#1D4ED8] pb-2 mb-3 border-b border-[#CBD5E1]"></div>
+            <div id="mockQText" class="font-exam text-[17px] font-bold text-[#0F172A] leading-[1.8] mb-4"></div>
+            <div id="mockOptions" class="space-y-2"></div>
+          </div>
         </div>
-        <div id="mockOptions" class="space-y-2.5 mb-4"></div>
+
         <div class="grid grid-cols-2 gap-2.5 mb-4">
           <button type="button" onclick="mockGo(-1)" class="touch-btn min-h-[46px] bg-white border border-[#CBD5E1] text-[#0F172A] text-sm font-bold py-2.5 rounded-xl">← ก่อนหน้า</button>
           <button type="button" onclick="mockGo(1)" class="touch-btn min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold py-2.5 rounded-xl">ถัดไป →</button>
         </div>
-        <div class="text-xs font-semibold text-[#475569] mb-2">แผงข้อสอบ (แตะเพื่อข้ามไปข้อนั้น)</div>
+        <div class="text-xs font-semibold text-[#475569] mb-2">กระดาษคำตอบ (แตะหมายเลขเพื่อข้ามข้อ)</div>
         <div id="mockPalette" class="flex flex-wrap gap-2 pb-6"></div>
       </div>
 
@@ -1322,6 +1460,8 @@
 
       document.getElementById('currentQNum').innerText = index + 1;
       document.getElementById('totalQNum').innerText = activeQuestions.length;
+      const inlineNum = document.getElementById('questionInlineNum');
+      if (inlineNum) inlineNum.innerText = `${index + 1}. `;
       document.getElementById('qSubjectBadge').innerText = `${q.category} • ${q.subject}`;
       document.getElementById('qSubtopic').innerText = q.subtopic;
       document.getElementById('questionText').innerText = q.question;
@@ -1343,16 +1483,16 @@
       q.options.forEach((optText, i) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'touch-btn w-full min-h-[52px] text-left bg-white hover:bg-[#EFF6FF]/60 border border-[#E2E8F0] hover:border-[#2563EB] text-[#1E293B] text-sm sm:text-base py-3.5 px-4 rounded-2xl flex items-start gap-3 shadow-[0_2px_8px_rgba(15,23,42,0.03)] transition-all duration-150';
+        btn.className = 'touch-btn group w-full min-h-[52px] text-left bg-[#FAF8F5]/70 hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB] text-[#0F172A] font-exam text-[16px] sm:text-[17px] py-3 px-3.5 rounded-2xl flex items-start gap-3 transition-all duration-150';
         btn.id = `optBtn-${i}`;
         btn.onclick = () => selectOption(i);
 
         const prefix = ['ก', 'ข', 'ค', 'ง'][i];
         btn.innerHTML = `
-          <span class="w-7 h-7 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center font-bold text-xs text-[#1D4ED8] flex-shrink-0 mt-0.5">
+          <span id="optBubble-${i}" class="omr-bubble bg-white text-[#1E293B] group-hover:border-[#2563EB] group-hover:text-[#1D4ED8] mt-0.5">
             ${prefix}
           </span>
-          <span class="leading-relaxed flex-1 font-medium">${optText.replace(/^[ก-ง]\.\s*/, '')}</span>
+          <span class="leading-[1.65] flex-1 font-medium">${optText.replace(/^[ก-ง]\.\s*/, '')}</span>
         `;
         container.appendChild(btn);
       });
@@ -1395,14 +1535,23 @@
 
       q.options.forEach((_, i) => {
         const btn = document.getElementById(`optBtn-${i}`);
+        const bubble = document.getElementById(`optBubble-${i}`);
         btn.disabled = true;
 
         if (i === q.answerIndex) {
-          btn.className = 'touch-btn w-full min-h-[52px] text-left bg-emerald-50 border-2 border-emerald-500 text-emerald-950 text-sm sm:text-base py-3.5 px-4 rounded-2xl flex items-start gap-3 font-bold shadow-xs';
+          btn.className = 'touch-btn w-full min-h-[52px] text-left bg-emerald-50 border-2 border-emerald-500 text-emerald-950 font-exam text-[16px] sm:text-[17px] py-3 px-3.5 rounded-2xl flex items-start gap-3 font-bold shadow-xs';
+          if (bubble) {
+            bubble.className = 'omr-bubble bg-emerald-600 border-emerald-600 text-white mt-0.5';
+            bubble.innerText = '✓';
+          }
         } else if (i === selectedIndex && !isCorrect) {
-          btn.className = 'touch-btn w-full min-h-[52px] text-left bg-rose-50 border-2 border-rose-500 text-rose-950 text-sm sm:text-base py-3.5 px-4 rounded-2xl flex items-start gap-3 font-semibold';
+          btn.className = 'touch-btn w-full min-h-[52px] text-left bg-rose-50 border-2 border-rose-500 text-rose-950 font-exam text-[16px] sm:text-[17px] py-3 px-3.5 rounded-2xl flex items-start gap-3 font-semibold';
+          if (bubble) {
+            bubble.className = 'omr-bubble bg-rose-600 border-rose-600 text-white mt-0.5';
+            bubble.innerText = '✕';
+          }
         } else {
-          btn.className = 'touch-btn w-full min-h-[52px] text-left bg-white border border-[#E2E8F0] text-[#64748B] text-sm sm:text-base py-3.5 px-4 rounded-2xl flex items-start gap-3 opacity-55';
+          btn.className = 'touch-btn w-full min-h-[52px] text-left bg-white border border-[#E2E8F0] text-[#64748B] font-exam text-[16px] sm:text-[17px] py-3 px-3.5 rounded-2xl flex items-start gap-3 opacity-50';
         }
       });
 
@@ -2322,7 +2471,11 @@
       const m = document.getElementById('mockModal');
       m.classList.remove('hidden'); m.classList.add('flex');
       document.getElementById('mockMineInfo').innerText = `${mockPool('mine').length} ข้อ (ภาค ก + ${candidateMajor})`;
-      document.getElementById('mockAllInfo').innerText = `${KRU_QUESTIONS.length} ข้อ`;
+      document.getElementById('mockAllInfo').innerText = `${KRU_QUESTIONS.length} ข้อ (ทุกหมวดวิชา)`;
+      const signer = document.getElementById('mockCoverSignerName');
+      const meta = document.getElementById('mockCoverCandidateMeta');
+      if (signer) signer.innerText = candidateName.replace(' (คุณเอง)', '');
+      if (meta) meta.innerText = `${candidateMajor} • ${candidateArea}`;
       showMockScreen('mockSetup');
     }
 
@@ -2363,20 +2516,20 @@
     function renderMock() {
       const q = mock.qs[mock.idx];
       document.getElementById('mockQNum').innerText = mock.idx + 1;
-      document.getElementById('mockQMeta').innerText = `${q.category} • ${q.subject}`;
-      document.getElementById('mockQText').innerText = q.question;
+      document.getElementById('mockQMeta').innerText = `ข้อที่ ${mock.idx + 1} • ${q.category} — ${q.subject}`;
+      document.getElementById('mockQText').innerText = `${mock.idx + 1}. ${q.question}`;
       const box = document.getElementById('mockOptions');
       box.innerHTML = '';
       q.options.forEach((txt, i) => {
         const b = document.createElement('button');
         b.type = 'button';
         const sel = mock.answers[mock.idx] === i;
-        b.className = 'touch-btn w-full min-h-[52px] text-left text-sm sm:text-base py-3.5 px-4 rounded-2xl flex items-start gap-3 border ' + (sel ? 'bg-[#EFF6FF] border-2 border-[#2563EB] text-[#0F172A] font-bold' : 'bg-white border-[#E2E8F0] text-[#1E293B] font-medium');
+        b.className = 'touch-btn w-full min-h-[52px] text-left font-exam text-[16px] sm:text-[17px] py-3 px-3.5 rounded-2xl flex items-start gap-3 border transition-all ' + (sel ? 'bg-[#EFF6FF] border-2 border-[#0F172A] text-[#0F172A] font-bold shadow-xs' : 'bg-[#FAF8F5]/70 hover:bg-[#EFF6FF]/60 border-[#E2E8F0] text-[#0F172A] font-medium');
         const tag = document.createElement('span');
-        tag.className = 'w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5 ' + (sel ? 'bg-[#2563EB] text-white' : 'bg-[#FAF8F5] border border-[#CBD5E1] text-[#1D4ED8]');
+        tag.className = 'omr-bubble mt-0.5 ' + (sel ? 'bg-[#0F172A] border-[#0F172A] text-white scale-105' : 'bg-white text-[#1E293B]');
         tag.innerText = ['ก', 'ข', 'ค', 'ง'][i];
         const lab = document.createElement('span');
-        lab.className = 'leading-relaxed flex-1';
+        lab.className = 'leading-[1.65] flex-1';
         lab.innerText = txt.replace(/^[ก-ง]\.\s*/, '');
         b.append(tag, lab);
         b.onclick = () => { mock.answers[mock.idx] = i; triggerHaptic('tap'); renderMock(); };
@@ -2389,7 +2542,7 @@
         const p = document.createElement('button');
         p.type = 'button';
         const cur = i === mock.idx, ans = mock.answers[i] !== null;
-        p.className = 'touch-btn w-10 h-10 rounded-xl text-xs font-bold font-num tabular-nums border ' + (cur ? 'border-[#2563EB] bg-[#2563EB] text-white' : ans ? 'border-emerald-300 bg-emerald-50 text-emerald-800' : 'border-[#E2E8F0] bg-white text-[#475569]');
+        p.className = 'touch-btn w-10 h-10 rounded-full text-xs font-bold font-num tabular-nums border-2 ' + (cur ? 'border-[#2563EB] bg-[#2563EB] text-white' : ans ? 'border-[#0F172A] bg-[#0F172A] text-white' : 'border-[#CBD5E1] bg-white text-[#475569]');
         p.innerText = i + 1;
         p.onclick = () => { mock.idx = i; renderMock(); };
         pal.appendChild(p);
