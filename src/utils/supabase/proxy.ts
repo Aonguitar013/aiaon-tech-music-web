@@ -63,8 +63,14 @@ export async function updateSession(request: NextRequest) {
 
   // Prevent logged in users from hitting /login page again
   if (user && request.nextUrl.pathname.startsWith('/login')) {
+    const nextParam = request.nextUrl.searchParams.get('next')
+    const safeNext =
+      nextParam && nextParam.startsWith('/') && !nextParam.startsWith('//')
+        ? nextParam
+        : '/dashboard'
     const url = request.nextUrl.clone()
-    url.pathname = '/dashboard'
+    url.pathname = safeNext
+    url.search = ''
     return NextResponse.redirect(url)
   }
 

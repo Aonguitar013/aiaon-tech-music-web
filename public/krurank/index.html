@@ -1261,7 +1261,7 @@
 
     async function initCloudSync() {
       try {
-        const res = await fetch('/api/krurank/sync', { credentials: 'same-origin' });
+        const res = await fetch('/api/krurank/sync', { credentials: 'same-origin', cache: 'no-store' });
         if (!res.ok) return;
         const data = await res.json();
         if (!data || !data.authenticated) {
