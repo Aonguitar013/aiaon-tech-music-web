@@ -14,6 +14,9 @@ import {
   ExternalLink,
   BookOpen,
   Layers,
+  Clock,
+  FileText,
+  Calculator,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -31,7 +34,33 @@ const BUNDLE_PACKAGES = BUNDLE_PACKAGES_DATA.filter(
 
 export function BundlesView() {
   const [selectedBundle, setSelectedBundle] = useState<BundleItem | null>(null);
+  const [activeRoleId, setActiveRoleId] = useState<string>("all-in-one-lifetime");
   const { openLineModal } = useLineModal();
+
+  const getSystemCount = (bundle: BundleItem) =>
+    bundle.id === "all-in-one-lifetime" ? 20 : bundle.systems.length;
+
+  const getUnitPrice = (bundle: BundleItem) =>
+    Math.round(bundle.bundlePrice / getSystemCount(bundle));
+
+  const activeRoleBundle =
+    BUNDLE_PACKAGES.find((b) => b.id === activeRoleId) ||
+    BUNDLE_PACKAGES[BUNDLE_PACKAGES.length - 1] ||
+    BUNDLE_PACKAGES[0];
+
+  const quoteConsultMsg =
+    "สวัสดีครับครูอ้น สนใจขอใบเสนอราคา / สอบถามแพ็กเกจเหมาระบบโรงเรียน (Bundle Packages) เพื่อประกอบการพิจารณา/เบิกงบครับ 🧾✨";
+
+  const handleQuoteClick = (e: React.MouseEvent) => {
+    if (!isMobileDevice()) {
+      e.preventDefault();
+      openLineModal({
+        title: "ขอใบเสนอราคา / ปรึกษาแพ็กเกจเหมาโรงเรียน",
+        price: "ฟรี",
+        message: quoteConsultMsg,
+      });
+    }
+  };
 
   const handleLineOrderClick = (e: React.MouseEvent, bundle: BundleItem) => {
     if (!isMobileDevice()) {
@@ -104,18 +133,39 @@ export function BundlesView() {
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
-                  href="#bundle-tiers"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#0F172A] hover:bg-[#1D4ED8] text-white font-bold text-sm shadow-sm transition-all"
+                  href="#roi-matcher"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-2xl bg-[#0F172A] hover:bg-[#1D4ED8] text-white font-bold text-sm shadow-sm transition-all"
                 >
-                  <span>เลือกแพ็กเกจที่เหมาะกับคุณ</span>
+                  <Calculator className="w-4 h-4 text-amber-300" />
+                  <span>เช็กแพ็กเกจที่คุ้มสุด (10 วิ)</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
-                  href="#compare-table"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-[#0F172A] border border-[#CBD5E1] font-bold text-sm transition-all"
+                  href={getLineOrderUrl(quoteConsultMsg)}
+                  onClick={handleQuoteClick}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold text-sm shadow-2xs transition-all"
                 >
-                  <span>ดูตารางเปรียบเทียบ</span>
+                  <FileText className="w-4 h-4" />
+                  <span>ทัก LINE ขอใบเสนอราคาเบิกงบ</span>
                 </a>
+              </div>
+
+              {/* Micro-Trust Risk Reducers */}
+              <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] sm:text-xs font-bold text-[#334155]">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <span>ติดตั้ง 3 นาที ไม่ต้องเขียนโค้ด</span>
+                </span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-[#1D4ED8]">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
+                  <span>ข้อมูลอยู่บน Drive โรงเรียน 100%</span>
+                </span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FEF9EF] border border-[#FDE68A] text-[#92400E]">
+                  <FileText className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
+                  <span>ออกใบเสนอราคา/ใบเสร็จได้</span>
+                </span>
               </div>
             </motion.div>
 
@@ -161,7 +211,142 @@ export function BundlesView() {
         </div>
       </section>
 
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-12 sm:pt-16 space-y-12">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 space-y-12">
+        {/* =================================================================
+            1.5 INTERACTIVE SCHOOL ROLE & ROI MATCHER (IDENTITY MIRRORING + BEFORE/AFTER)
+        ================================================================= */}
+        {activeRoleBundle && (
+          <section
+            id="roi-matcher"
+            className="scroll-mt-24 rounded-3xl bg-white border border-[#E2E8F0] p-5 sm:p-8 shadow-[0_8px_22px_rgba(15,23,42,0.04)]"
+          >
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#1D4ED8] text-[11px] font-extrabold uppercase tracking-wider mb-2">
+                  <Calculator className="w-3.5 h-3.5" />
+                  <span>SMART BUNDLE MATCHER • จิ้มบทบาทของคุณเพื่อเทียบความคุ้มค่า</span>
+                </span>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                  คุณกำลังดูแลงานส่วนไหน?{" "}
+                  <span className="text-[#2563EB]">ระบบช่วยเทียบเวลาที่ประหยัดได้ทันที</span>
+                </h2>
+              </div>
+
+              {/* 3 Identity Mirroring Role Pills */}
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { id: "classroom-pro", label: "👩‍🏫 ครูประจำชั้น / ฝ่ายปกครอง" },
+                  { id: "admin-suite", label: "🏢 ฝ่ายบริหาร / พัสดุ / รถโรงเรียน" },
+                  { id: "all-in-one-lifetime", label: "👑 ผอ. / เหมาครบทั้งโรงเรียน (คุ้มสุด)" },
+                ].map((role) => {
+                  const isSel = activeRoleBundle.id === role.id;
+                  return (
+                    <button
+                      key={role.id}
+                      type="button"
+                      onClick={() => setActiveRoleId(role.id)}
+                      className={`min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                        isSel
+                          ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
+                          : "bg-[#F8FAFC] hover:bg-blue-50 text-[#475569] hover:text-[#1D4ED8] border-[#E2E8F0]"
+                      }`}
+                    >
+                      {role.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              {/* Left: Before vs After Workflow Comparison */}
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="rounded-2xl bg-[#FFF5F5] border border-rose-200/80 p-4 flex flex-col justify-between gap-3">
+                  <div>
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-rose-200 text-[11px] font-extrabold text-rose-700 mb-2">
+                      ❌ งานแบบเดิม (กระดาษ/ทำมือ)
+                    </span>
+                    <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                      {activeRoleBundle.beforePain}
+                    </p>
+                  </div>
+                  <div className="pt-2 border-t border-rose-200/60 text-[11px] font-bold text-rose-700">
+                    เสียเวลาซ้ำซ้อนทุกวัน • เสี่ยงเอกสารตกหล่น
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-4 flex flex-col justify-between gap-3">
+                  <div>
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#06C755] text-[#052E16] text-[11px] font-extrabold mb-2">
+                      ✅ หลังใช้ {activeRoleBundle.title.split("(")[0].trim()}
+                    </span>
+                    <p className="text-xs sm:text-sm text-[#1E293B] font-medium leading-relaxed">
+                      {activeRoleBundle.afterBenefit}
+                    </p>
+                  </div>
+                  <div className="pt-2 border-t border-emerald-200/70 inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-800">
+                    <Clock className="w-3.5 h-3.5 shrink-0" />
+                    <span>{activeRoleBundle.timeSaved}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: Recommended Pack + Unit-Price Anchor Card */}
+              <div className="lg:col-span-5 rounded-2xl bg-[#FEF9EF] border-2 border-[#FDE68A] p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[11px] font-extrabold text-[#92400E] uppercase tracking-wider">
+                      🎯 แพ็กเกจที่แนะนำตรงงานคุณ
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold">
+                      เฉลี่ย {getUnitPrice(activeRoleBundle).toLocaleString()} ฿/ระบบ
+                    </span>
+                  </div>
+
+                  <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A] leading-snug">
+                    {activeRoleBundle.title}
+                  </h3>
+                  <div className="flex items-baseline gap-2 mt-2">
+                    <span className="text-3xl font-black text-[#0F172A]">
+                      {activeRoleBundle.bundlePrice.toLocaleString()} ฿
+                    </span>
+                    <span className="text-sm text-[#94A3B8] line-through">
+                      {activeRoleBundle.originalPrice.toLocaleString()} ฿
+                    </span>
+                    <span className="text-xs font-extrabold text-emerald-700">
+                      ({activeRoleBundle.discountText})
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#475569] mt-1.5">
+                    ได้ครบ {getSystemCount(activeRoleBundle)} ระบบ • จ่ายครั้งเดียวตลอดชีพ ไร้รายเดือน 0 ฿
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedBundle(activeRoleBundle)}
+                    className="min-h-[44px] px-3 py-2.5 rounded-xl bg-white hover:bg-[#FAF8F5] border border-[#CBD5E1] text-[#0F172A] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
+                  >
+                    <BookOpen className="w-3.5 h-3.5 text-[#2563EB]" />
+                    <span>เจาะลึก 7 ข้อ</span>
+                  </button>
+                  <a
+                    href={getLineOrderUrl(activeRoleBundle.lineOrderMsg)}
+                    onClick={(e) => handleLineOrderClick(e, activeRoleBundle)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[44px] px-3 py-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] text-xs font-extrabold inline-flex items-center justify-center gap-1.5 shadow-2xs transition"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>สั่งแพ็กนี้ทาง LINE</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
         <TrustGuaranteeBox variant="school" />
 
         {/* =================================================================
@@ -231,17 +416,31 @@ export function BundlesView() {
                     {bundle.tagline}
                   </p>
 
-                  {/* Pricing Box */}
-                  <div className="flex flex-wrap items-baseline gap-2 mb-5 p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                    <span className="text-3xl sm:text-4xl font-black text-[#0F172A]">
-                      {bundle.bundlePrice.toLocaleString()} ฿
-                    </span>
-                    <span className="text-sm text-[#94A3B8] line-through">
-                      {bundle.originalPrice.toLocaleString()} ฿
-                    </span>
-                    <span className="text-[11px] font-bold text-[#1D4ED8] ml-auto bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
-                      จ่ายครั้งเดียวตลอดชีพ
-                    </span>
+                  {/* Pricing Box + Unit-Price Anchor */}
+                  <div className="mb-5 p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-3xl sm:text-4xl font-black text-[#0F172A]">
+                          {bundle.bundlePrice.toLocaleString()} ฿
+                        </span>
+                        <span className="text-sm text-[#94A3B8] line-through">
+                          {bundle.originalPrice.toLocaleString()} ฿
+                        </span>
+                      </div>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-md text-[11px] font-extrabold ${
+                          bundle.isFeatured
+                            ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
+                            : "bg-white border border-[#E2E8F0] text-[#475569]"
+                        }`}
+                      >
+                        เฉลี่ย {getUnitPrice(bundle).toLocaleString()} ฿/ระบบ
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between text-[11px] font-bold">
+                      <span className="text-[#1D4ED8]">✓ จ่ายครั้งเดียวตลอดชีพ (0 ฿/เดือน)</span>
+                      <span className="text-[#64748B]">ครบ {getSystemCount(bundle)} ระบบ</span>
+                    </div>
                   </div>
 
                   <div className="text-xs text-[#475569] bg-[#FFFFFF] px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] mb-5">
@@ -395,6 +594,14 @@ export function BundlesView() {
                   <td className="py-3.5 px-4 text-emerald-700 font-semibold">✓ มี</td>
                   <td className="py-3.5 px-4 text-emerald-700 font-bold bg-[#FEF9EF]/70 border-x border-[#FDE68A]">
                     ✓ VIP Priority Support
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-3.5 px-4 font-semibold text-[#0F172A]">เฉลี่ยต่อระบบ (เทียบความคุ้ม)</td>
+                  <td className="py-3.5 px-4 font-bold text-[#475569]">497 ฿ / ระบบ</td>
+                  <td className="py-3.5 px-4 font-bold text-[#475569]">663 ฿ / ระบบ</td>
+                  <td className="py-3.5 px-4 font-black text-emerald-800 bg-[#FEF9EF]/70 border-x border-[#FDE68A]">
+                    249 ฿ / ระบบ 🔥 (ถูกสุด!)
                   </td>
                 </tr>
                 <tr>
