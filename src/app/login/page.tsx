@@ -1,15 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { Mail, Lock, User, ArrowRight } from "lucide-react";
+import { Mail, Lock, User, ArrowRight, ArrowLeft } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { login, signup } from "./actions";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
 import { PillarThemeWrapper } from "@/components/layout/PillarThemeWrapper";
 
-export default function LoginPage() {
+function LoginPageContent() {
+  const searchParams = useSearchParams();
+  const nextParam = searchParams.get("next");
+  const safeNext =
+    nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
+      ? nextParam
+      : "/dashboard";
+  const isKruRank = safeNext.startsWith("/krurank");
+
   const [isLogin, setIsLogin] = useState(true);
   const [errorMsg, setErrorMsg] = useState("");
   const [loading, setLoading] = useState(false);
@@ -32,12 +41,6 @@ export default function LoginPage() {
 
   const handleGoogleLogin = async () => {
     const supabase = createClient();
-    const params = new URLSearchParams(window.location.search);
-    const nextParam = params.get("next");
-    const safeNext =
-      nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
-        ? nextParam
-        : "/dashboard";
     await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
@@ -48,33 +51,59 @@ export default function LoginPage() {
 
   return (
     <PillarThemeWrapper pillar="about">
-      <div className="min-h-[82vh] py-16 px-4 flex items-center justify-center relative overflow-hidden">
+      <div className="min-h-[82vh] pt-10 pb-28 md:py-16 px-4 flex items-center justify-center relative overflow-hidden">
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.4 }}
-          className="w-full max-w-md bg-white border border-[#E2E8F0] rounded-3xl p-8 md:p-10 shadow-sm relative z-10"
+          className="w-full max-w-md bg-white border border-[#E2E8F0] rounded-3xl p-7 md:p-10 shadow-sm relative z-10"
         >
-          <div className="text-center mb-8">
-            <Link href="/" className="inline-flex items-center gap-2.5 mb-5">
-              <svg aria-hidden="true" width="32" height="26" viewBox="0 0 64 52" className="shrink-0">
-                <circle cx="15" cy="8" r="6" fill="#22D3EE" />
-                <path d="M10 19h13L10 49H0zm6 30L36 5q5-7 10 0l18 44H50L40 24 29 49z" fill="#2563EB" />
-                <path d="M34 36h13l6 13H43z" fill="#0EA5E9" />
-              </svg>
-              <span className="font-prompt text-xl font-bold tracking-tight text-[#0F172A]">
-                AiAon <span className="text-[#2563EB]">Tech</span>
-              </span>
-            </Link>
-            <h1 className="font-prompt text-2xl md:text-3xl font-bold text-[#0F172A] mb-2">
-              {isLogin ? "ยินดีต้อนรับกลับมา" : "สร้างบัญชีใหม่"}
-            </h1>
-            <p className="text-[#475569] text-sm font-prompt">
-              {isLogin
-                ? "เข้าสู่ระบบเพื่อเข้าสู่ Dashboard ของคุณ"
-                : "เข้าร่วมชุมชนนักสร้างสรรค์เทคโนโลยีการศึกษา"}
-            </p>
-          </div>
+          {isKruRank ? (
+            <div className="text-center mb-6">
+              <div className="inline-flex items-center gap-2.5 bg-[#EFF6FF] border border-[#BFDBFE] px-3.5 py-2 rounded-2xl mb-4">
+                <img
+                  src="/krurank/assets/icon.png"
+                  alt="โลโก้ KruRank"
+                  className="w-8 h-8 rounded-lg object-cover bg-white border border-[#BFDBFE]"
+                />
+                <div className="text-left">
+                  <div className="font-prompt font-extrabold text-base leading-tight text-[#0F172A]">
+                    Kru<span className="text-[#2563EB]">Rank</span>
+                  </div>
+                  <div className="font-prompt text-[11px] text-[#475569] leading-tight">
+                    โดยครูอ้น AiAon Tech
+                  </div>
+                </div>
+              </div>
+              <h1 className="font-prompt text-xl md:text-2xl font-extrabold text-[#0F172A] mb-2 leading-snug">
+                เข้าสู่ระบบเพื่อเก็บสถิติซ้อมสอบ KruRank ข้ามเครื่อง
+              </h1>
+              <p className="text-[#475569] text-xs md:text-sm font-prompt leading-relaxed">
+                ซิงค์ประวัติการซ้อม ข้อที่พลาดบ่อย คั่นหน้า และสิทธิ์ PRO / เครดิตไว้ใช้งานได้ทั้งมือถือและคอมฯ
+              </p>
+            </div>
+          ) : (
+            <div className="text-center mb-8">
+              <Link href="/" className="inline-flex items-center gap-2.5 mb-5">
+                <svg aria-hidden="true" width="32" height="26" viewBox="0 0 64 52" className="shrink-0">
+                  <circle cx="15" cy="8" r="6" fill="#22D3EE" />
+                  <path d="M10 19h13L10 49H0zm6 30L36 5q5-7 10 0l18 44H50L40 24 29 49z" fill="#2563EB" />
+                  <path d="M34 36h13l6 13H43z" fill="#0EA5E9" />
+                </svg>
+                <span className="font-prompt text-xl font-bold tracking-tight text-[#0F172A]">
+                  AiAon <span className="text-[#2563EB]">Tech</span>
+                </span>
+              </Link>
+              <h1 className="font-prompt text-2xl md:text-3xl font-bold text-[#0F172A] mb-2">
+                {isLogin ? "ยินดีต้อนรับกลับมา" : "สร้างบัญชีใหม่"}
+              </h1>
+              <p className="text-[#475569] text-sm font-prompt">
+                {isLogin
+                  ? "เข้าสู่ระบบเพื่อเข้าสู่ Dashboard ของคุณ"
+                  : "เข้าร่วมชุมชนนักสร้างสรรค์เทคโนโลยีการศึกษา"}
+              </p>
+            </div>
+          )}
 
           {errorMsg && (
             <div className="bg-rose-50 border border-rose-200 text-rose-700 p-3 rounded-xl text-sm mb-6 font-prompt text-center font-medium">
@@ -82,7 +111,35 @@ export default function LoginPage() {
             </div>
           )}
 
+          {isKruRank && (
+            <>
+              <button
+                onClick={handleGoogleLogin}
+                type="button"
+                className="w-full min-h-[52px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-prompt font-bold text-[13px] sm:text-sm py-3 px-3.5 rounded-2xl transition-colors flex justify-center items-center gap-2.5 cursor-pointer shadow-sm whitespace-nowrap"
+              >
+                <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center shrink-0">
+                  <FcGoogle className="w-5 h-5" />
+                </span>
+                <span>เข้าสู่ระบบด้วย Google (แนะนำ · 1 คลิก)</span>
+              </button>
+              <p className="text-center text-xs text-[#64748B] font-prompt mt-2.5">
+                ปลอดภัย ไม่ต้องจำรหัสผ่าน ผูกสิทธิ์ PRO / เครดิตถาวรทุกเครื่อง
+              </p>
+
+              <div className="my-6 relative">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-[#E2E8F0]" />
+                </div>
+                <div className="relative flex justify-center text-xs">
+                  <span className="px-3 bg-white text-[#64748B] font-prompt">หรือเข้าสู่ระบบด้วยอีเมล</span>
+                </div>
+              </div>
+            </>
+          )}
+
           <form onSubmit={handleSubmit} className="space-y-4">
+            <input type="hidden" name="next" value={safeNext} />
             {!isLogin && (
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
@@ -127,31 +184,39 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#0F172A] hover:bg-[#1E293B] text-white font-prompt font-semibold py-3 rounded-xl transition-colors flex justify-center items-center gap-2 group disabled:opacity-50 cursor-pointer shadow-xs"
+              className={`w-full font-prompt font-semibold py-3 rounded-xl transition-colors flex justify-center items-center gap-2 group disabled:opacity-50 cursor-pointer shadow-xs ${
+                isKruRank
+                  ? "bg-[#F8FAFC] hover:bg-[#F1F5F9] text-[#0F172A] border border-[#CBD5E1]"
+                  : "bg-[#0F172A] hover:bg-[#1E293B] text-white"
+              }`}
             >
-              {loading ? "กำลังดำเนินการ..." : isLogin ? "เข้าสู่ระบบ" : "สมัครสมาชิก"}
+              {loading ? "กำลังดำเนินการ..." : isLogin ? "เข้าสู่ระบบด้วยอีเมล" : "สมัครสมาชิก"}
               {!loading && <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />}
             </button>
           </form>
 
-          <div className="mt-7 relative">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-[#E2E8F0]" />
-            </div>
-            <div className="relative flex justify-center text-xs">
-              <span className="px-3 bg-white text-[#64748B] font-prompt">หรือใช้งานผ่าน</span>
-            </div>
-          </div>
+          {!isKruRank && (
+            <>
+              <div className="mt-7 relative">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-[#E2E8F0]" />
+                </div>
+                <div className="relative flex justify-center text-xs">
+                  <span className="px-3 bg-white text-[#64748B] font-prompt">หรือใช้งานผ่าน</span>
+                </div>
+              </div>
 
-          <button
-            onClick={handleGoogleLogin}
-            type="button"
-            className="mt-5 w-full bg-white hover:bg-[#FAF8F5] border border-[#E2E8F0] text-[#0F172A] font-prompt font-semibold py-3 rounded-xl transition-colors flex justify-center items-center gap-3 cursor-pointer shadow-2xs"
-          >
-            <FcGoogle className="w-5 h-5" /> Google (OAuth)
-          </button>
+              <button
+                onClick={handleGoogleLogin}
+                type="button"
+                className="mt-5 w-full bg-white hover:bg-[#FAF8F5] border border-[#E2E8F0] text-[#0F172A] font-prompt font-semibold py-3 rounded-xl transition-colors flex justify-center items-center gap-3 cursor-pointer shadow-2xs"
+              >
+                <FcGoogle className="w-5 h-5" /> Google (OAuth)
+              </button>
+            </>
+          )}
 
-          <p className="mt-7 text-center text-[#475569] text-sm font-prompt">
+          <p className="mt-6 text-center text-[#475569] text-sm font-prompt">
             {isLogin ? "ยังไม่มีบัญชีใช่ไหม? " : "มีบัญชีอยู่แล้วใช่ไหม? "}
             <button
               onClick={() => setIsLogin(!isLogin)}
@@ -161,8 +226,38 @@ export default function LoginPage() {
               {isLogin ? "สมัครเลยที่นี่" : "เข้าสู่ระบบ"}
             </button>
           </p>
+
+          {isKruRank && (
+            <div className="mt-5 pt-4 border-t border-[#E2E8F0] text-center">
+              <a
+                href="/krurank"
+                className="inline-flex items-center gap-1.5 text-xs font-prompt font-semibold text-[#475569] hover:text-[#1D4ED8] transition-colors"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>กลับหน้าซ้อมสอบ KruRank</span>
+              </a>
+            </div>
+          )}
         </motion.div>
       </div>
     </PillarThemeWrapper>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <PillarThemeWrapper pillar="about">
+          <div className="min-h-[82vh] py-16 px-4 flex items-center justify-center">
+            <div className="w-full max-w-md bg-white border border-[#E2E8F0] rounded-3xl p-8 text-center font-prompt text-sm text-[#475569]">
+              กำลังโหลดหน้าเข้าสู่ระบบ...
+            </div>
+          </div>
+        </PillarThemeWrapper>
+      }
+    >
+      <LoginPageContent />
+    </Suspense>
   );
 }

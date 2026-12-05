@@ -85,14 +85,15 @@ const MOCK_LEADERBOARD = [
     avatar: "🎸"
   },
   {
-    rank: 18,
+    rank: 8,
     name: "คุณครู (คุณเอง)",
     major: "เอกดนตรีสากล",
     area: "สพม.สงขลา สตูล",
-    scoreRate: 85.0,
-    totalCorrect: 128,
+    scoreRate: 0,
+    totalCorrect: 0,
+    totalAnswered: 0,
     streak: 5,
-    badge: "ว่าที่ครูผู้ช่วยระดับเงิน",
+    badge: "เริ่มต้นไต่อันดับครูผู้ช่วย",
     isVIP: false,
     isCurrentPlayer: true,
     avatar: "⭐"

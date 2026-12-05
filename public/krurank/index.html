@@ -222,32 +222,32 @@
     <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
 
       <!-- Brand & Title -->
-      <div class="flex items-center gap-2.5 min-w-0">
+      <div class="flex items-center gap-2 shrink-0">
         <div class="relative w-10 h-10 rounded-xl p-0.5 bg-[#EFF6FF] border border-[#BFDBFE] shadow-sm flex-shrink-0">
           <img src="assets/icon.png" alt="โลโก้ KruRank โดยครูอ้น AiAon Tech" class="w-full h-full object-cover rounded-[10px] bg-white" onerror="this.src='https://www.aiaon.tech/icon.png'">
           <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#2563EB] border-2 border-white flex items-center justify-center text-[9px] font-bold text-white" aria-hidden="true">✓</span>
         </div>
 
-        <div class="min-w-0">
+        <div class="shrink-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="font-extrabold text-base tracking-tight text-[#0F172A] truncate leading-tight">
+            <h1 class="font-extrabold text-base tracking-tight text-[#0F172A] whitespace-nowrap leading-tight">
               Kru<span class="text-[#2563EB]">Rank</span>
             </h1>
             <span id="vipBadgeHeader" class="hidden text-xs bg-[#FEF3C7] text-[#78350F] border border-[#FDE68A] px-2 py-0.5 rounded-full font-bold flex-shrink-0">
               👑 PRO
             </span>
           </div>
-          <p class="text-xs text-[#475569] truncate">
-            ซ้อมสอบครูผู้ช่วย • โดยครูอ้น
+          <p class="text-[11px] sm:text-xs text-[#475569] leading-tight whitespace-nowrap">
+            ซ้อมสอบครู<span class="hidden sm:inline"> • ครูอ้น</span>
           </p>
         </div>
       </div>
 
       <!-- Profile, Streak & PRO CTA -->
-      <div class="flex items-center gap-1.5 flex-shrink-0">
-        <button type="button" onclick="openProfileModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-1 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#2563EB] px-2.5 rounded-xl text-xs font-semibold text-[#0F172A] shadow-xs" aria-label="แก้ไขข้อมูลโปรไฟล์ผู้สอบ">
-          <span aria-hidden="true">👤</span>
-          <span id="headerUserName" class="truncate max-w-[54px] sm:max-w-[92px]">คุณครู</span>
+      <div class="flex items-center gap-1.5 min-w-0 justify-end">
+        <button type="button" onclick="openProfileModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-1 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#2563EB] px-2 sm:px-2.5 rounded-xl text-xs font-semibold text-[#0F172A] shadow-xs max-w-[100px] sm:max-w-[132px]" aria-label="แก้ไขข้อมูลโปรไฟล์ผู้สอบ">
+          <span aria-hidden="true" class="flex-shrink-0">👤</span>
+          <span id="headerUserName" class="block truncate max-w-[60px] sm:max-w-[92px]">คุณครู</span>
         </button>
 
         <div class="min-h-[44px] inline-flex items-center gap-1 bg-[#FEF9EF] border border-[#FDE68A] px-2.5 rounded-xl text-xs font-bold text-[#92400E]" aria-label="สถิติการซ้อมต่อเนื่อง">
@@ -307,11 +307,12 @@
         <!-- Dropdown for ภาค ก Sub-subjects -->
         <div id="partASelectWrap">
           <select id="categorySelect" onchange="setQuizCategory(this.value)" class="w-full min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-sm rounded-xl py-2.5 px-3.5 transition-all cursor-pointer">
-            <option value="partA_all" id="opt-cat-partA_all">🌟 รวมภาค ก ทุกวิชา</option>
+            <option value="partA_all" id="opt-cat-partA_all" selected>🌟 รวมภาค ก ทุกวิชา</option>
             <option value="teacher_ethics" id="opt-cat-teacher_ethics">⚖️ วินัยข้าราชการครู / คุรุสภา / ลงโทษนักเรียน</option>
             <option value="edu_law" id="opt-cat-edu_law">🏫 พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก / คนพิการ</option>
             <option value="gov_law" id="opt-cat-gov_law">🏛️ กฎหมายราชการ (รธน. / ปกครอง / ละเมิด / ข้อมูลฯ)</option>
             <option value="general_pa" id="opt-cat-general_pa">🌟 ความรอบรู้ / วิทยฐานะ ว.PA / จริยธรรม</option>
+            <option value="__drill__" id="opt-cat-drill" hidden>🎯 โหมดทบทวนเฉพาะบุคคล</option>
           </select>
         </div>
 
@@ -336,13 +337,47 @@
 
       <!-- Active Personal Drill Banner (Shown only when drilling wrong/bookmarked questions) -->
       <div id="activeDrillBanner" class="hidden editorial-card rounded-2xl p-3 bg-[#EFF6FF] border-[#BFDBFE] flex items-center justify-between gap-2 text-xs">
-        <div class="font-bold text-[#1D4ED8] flex items-center gap-1.5 min-w-0">
-          <span aria-hidden="true">🎯</span>
-          <span id="activeDrillLabel" class="truncate">โหมดติวเฉพาะข้อที่พลาดบ่อย</span>
+        <div class="font-bold text-[#1D4ED8] flex items-center gap-1.5 min-w-0 leading-snug">
+          <span aria-hidden="true" class="flex-shrink-0">🎯</span>
+          <span id="activeDrillLabel">ติวเฉพาะข้อที่พลาดบ่อย</span>
         </div>
         <button type="button" onclick="exitPersonalDrill()" class="touch-btn bg-white border border-[#BFDBFE] text-[#1D4ED8] font-bold px-3 py-1.5 rounded-xl flex-shrink-0">
           กลับภาค ก
         </button>
+      </div>
+
+      <!-- Gentle Low-Quota Warning Banner (Shown at 3/15, 2/15, 1/15 — P2-2) -->
+      <div id="quotaLowWarningBanner" class="hidden editorial-card rounded-2xl p-3 bg-[#FFFDF7] border border-[#FDE68A] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div class="flex items-start gap-2 text-[#78350F] leading-relaxed">
+          <span class="text-base leading-none flex-shrink-0" aria-hidden="true">⏳</span>
+          <span>
+            เหลือสิทธิ์ซ้อมฟรีวันนี้อีก <strong id="quotaLowRemainingCount" class="text-[#92400E] font-num tabular-nums">3</strong> ข้อสุดท้าย — ซ้อมต่อได้ลื่นๆ ด้วยแพ็กเติมเครดิต <strong>59 ฿</strong> (+100 ข้อ) หรือ <strong>PRO 390 ฿</strong> ไม่อั้นครับ
+          </span>
+        </div>
+        <button type="button" onclick="openProModal()" class="touch-btn min-h-[36px] bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] border border-[#F59E0B]/40 font-bold px-3 py-1.5 rounded-xl flex-shrink-0 whitespace-nowrap">
+          ดูแพ็กเกจ →
+        </button>
+      </div>
+
+      <!-- Non-Blocking Quota Exhausted Banner (P0-5: Replaces Auto-Popup on 0/15) -->
+      <div id="quotaExhaustedBanner" class="hidden editorial-card rounded-2xl p-3.5 bg-[#FEF9EF] border-2 border-[#F59E0B] space-y-2.5 text-xs">
+        <div class="flex items-start gap-2.5">
+          <span class="text-lg leading-none flex-shrink-0" aria-hidden="true">⚡</span>
+          <div class="min-w-0 flex-1">
+            <div class="font-extrabold text-[#92400E] text-sm">ใช้สิทธิ์ซ้อมฟรีวันนี้ครบ 15/15 ข้อแล้ว</div>
+            <p class="text-[#78350F] mt-0.5 leading-relaxed">
+              คุณครูยังอ่านเฉลยข้อนี้ ดูแท็บ <strong>ทำเนียบ</strong> และ <strong>เจาะจุดอ่อน</strong> ได้ตามปกติ หรือเลือกเติมเครดิต 59 ฿ / อัปเกรด PRO เพื่อซ้อมต่อทันทีครับ
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openProModal(59)" class="touch-btn flex-1 min-h-[40px] bg-white hover:bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] font-bold px-2 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs whitespace-nowrap">
+            ⚡ เติม 100 ข้อ (59 ฿)
+          </button>
+          <button type="button" onclick="openProModal(390)" class="touch-btn flex-1 min-h-[40px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold px-2 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs shadow-xs whitespace-nowrap">
+            👑 อัปเกรด PRO (390 ฿)
+          </button>
+        </div>
       </div>
 
       <!-- DIGITAL OFFICIAL EXAM SHEET (Paper Precision × Modern AI Tech) -->
@@ -393,7 +428,7 @@
 
           <!-- Subtle Paper Footer Note + Bookmark Action -->
           <div class="mt-4 pt-2.5 border-t border-dashed border-[#CBD5E1] flex items-center justify-between gap-2 text-xs text-[#64748B]">
-            <span class="font-exam truncate">✎ แตะวงกลมคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว</span>
+            <span class="font-exam leading-snug">✎ แตะฝนคำตอบที่ถูกต้องที่สุด</span>
             <button type="button" id="bookmarkBtn" onclick="toggleCurrentBookmark()" class="touch-btn min-h-[36px] inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-[#E2E8F0] bg-[#FAF8F5] hover:bg-[#FEF9EF] text-[#475569] font-semibold flex-shrink-0">
               <span id="bookmarkIcon" aria-hidden="true">🔖</span>
               <span id="bookmarkLabel">คั่นหน้า</span>
@@ -441,16 +476,16 @@
 
           <!-- Action Button -->
           <div class="mt-4 pt-3 border-t border-[#E2E8F0]">
-            <button type="button" onclick="nextQuestion()" class="touch-btn w-full min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
-              <span>ข้อถัดไป</span>
+            <button type="button" id="nextQuestionBtn" onclick="nextQuestion()" class="touch-btn w-full min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
+              <span id="nextQuestionBtnText">ข้อถัดไป</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Duo Bundle Promo Strip (Synced with /teacher-prep) -->
-      <div class="editorial-card rounded-3xl p-4 bg-gradient-to-br from-[#FFFDF7] to-[#FEF9EF] border-[#FDE68A]">
+      <!-- Duo Bundle Promo Strip (Hidden initially — shown when free quota <= 3 or 0/15, P1-5) -->
+      <div id="duoPromoStrip" class="hidden editorial-card rounded-3xl p-4 bg-gradient-to-br from-[#FFFDF7] to-[#FEF9EF] border-[#FDE68A]">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1 min-w-0">
             <span class="inline-flex items-center gap-1 text-xs font-extrabold bg-[#F59E0B] text-[#0F172A] px-2.5 py-0.5 rounded-full">
@@ -464,13 +499,43 @@
             </p>
           </div>
           <div class="flex sm:flex-col gap-2 flex-shrink-0">
-            <button type="button" onclick="openProModal()" class="touch-btn flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold whitespace-nowrap">
+            <button type="button" onclick="openProModal(390)" class="touch-btn flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold whitespace-nowrap">
               ปลดล็อก 390 ฿
             </button>
             <a href="/teacher-prep" class="touch-btn flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-[#EFF6FF] border border-[#E2E8F0] text-[#1D4ED8] text-xs font-bold inline-flex items-center justify-center whitespace-nowrap">
               ดูรายละเอียด
             </a>
           </div>
+        </div>
+      </div>
+
+      <!-- Unlocked PRO Album Download Card (Shown automatically once PRO is active — P0-3) -->
+      <div id="proAlbumDownloadCard" class="hidden editorial-card rounded-3xl p-4 bg-gradient-to-br from-[#EFF6FF] to-[#FFFDF7] border-2 border-[#2563EB] space-y-3">
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center text-xl flex-shrink-0" aria-hidden="true">
+            🎵
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">
+              ✓ ปลดล็อกสิทธิ์ PRO แล้ว
+            </span>
+            <h3 class="text-sm font-extrabold text-[#0F172A] mt-1">
+              อัลบั้มเพลงช่วยจำ พ.ร.บ. Vol.1 (MP3 + สมุดเนื้อร้อง PDF)
+            </h3>
+            <p class="text-xs text-[#475569] mt-0.5 leading-relaxed">
+              กดดาวน์โหลดไฟล์ MP3 + PDF ได้ทันที หรือขอรับลิงก์ซ้ำได้ตลอดเวลาทาง LINE OA @deu6776s ครับ
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="/teacher-prep" class="touch-btn min-h-[44px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl inline-flex items-center justify-center gap-1.5 shadow-xs">
+            <span aria-hidden="true">📥</span>
+            <span>ดาวน์โหลด MP3 + PDF</span>
+          </a>
+          <a href="https://line.me/R/oaMessage/%40deu6776s/?%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B5%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B8%A3%E0%B8%B9%E0%B8%AD%E0%B9%89%E0%B8%99%20%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%20KruRank%20PRO%20390%20%E0%B8%9A%E0%B8%B2%E0%B8%97%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%20%E0%B8%82%E0%B8%AD%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%AD%E0%B8%B1%E0%B8%A5%E0%B8%9A%E0%B8%B1%E0%B9%89%E0%B8%A1%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B8%8A%E0%B9%88%E0%B8%A7%E0%B8%A2%E0%B8%88%E0%B8%B3%20%E0%B8%9E.%E0%B8%A3.%E0%B8%9A.%20%28MP3%20%2B%20PDF%29%20%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A" target="_blank" rel="noopener noreferrer" class="touch-btn min-h-[44px] bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] text-xs font-extrabold px-3.5 py-2.5 rounded-xl inline-flex items-center justify-center gap-1.5 shadow-xs">
+            <span aria-hidden="true">💬</span>
+            <span>ขอรับซ้ำทาง LINE @deu6776s</span>
+          </a>
         </div>
       </div>
 
@@ -482,11 +547,11 @@
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-sm font-bold text-[#0F172A] truncate">ครูจิรวัฒน์ เดชเส้ง (ครูอ้น)</span>
-              <span class="text-xs bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] px-2 py-0.5 rounded-full font-bold">ผู้พัฒนา</span>
+              <span class="text-sm font-bold text-[#0F172A] leading-snug">ครูอ้น จิรวัฒน์ เดชเส้ง</span>
+              <span class="text-[11px] bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] px-2 py-0.5 rounded-full font-bold">ผู้พัฒนา</span>
             </div>
-            <p class="text-xs text-[#475569] truncate">
-              ครู ค.ศ.2 โรงเรียนหาดใหญ่วิทยาลัย • AiAon Tech
+            <p class="text-xs text-[#475569] leading-snug mt-0.5">
+              ครู ค.ศ.2 รร.หาดใหญ่วิทยาลัย • AiAon Tech
             </p>
           </div>
         </div>
@@ -538,7 +603,7 @@
       <div class="editorial-card rounded-3xl p-4 border-2 border-[#2563EB] bg-[#EFF6FF]/60 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <div id="stickyPlayerRank" class="w-10 h-10 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-extrabold text-sm font-num tabular-nums flex-shrink-0">
-            18
+            —
           </div>
           <div class="min-w-0">
             <div class="text-sm font-bold text-[#0F172A] flex items-center gap-1.5 flex-wrap">
@@ -547,7 +612,7 @@
               <button type="button" onclick="openProfileModal()" class="text-xs text-[#2563EB] hover:underline font-semibold">✏️ แก้ไข</button>
             </div>
             <div class="text-xs text-[#475569] mt-0.5">
-              แม่นยำ <span id="stickyPlayerAcc" class="text-emerald-700 font-bold font-num tabular-nums">85%</span> (ถูก <span id="stickyPlayerCorrect" class="font-num tabular-nums font-bold">128</span> ข้อ) • <span id="stickyPlayerArea">สพม.สงขลา สตูล</span>
+              แม่นยำ <span id="stickyPlayerAcc" class="text-emerald-700 font-bold font-num tabular-nums">0%</span> (ถูก <span id="stickyPlayerCorrect" class="font-num tabular-nums font-bold">0/0</span> ข้อ) • <span id="stickyPlayerArea">สพม.สงขลา สตูล</span>
             </div>
           </div>
         </div>
@@ -709,174 +774,206 @@
     </div>
   </nav>
 
-  <!-- ==================== PRO UPGRADE MODAL (Synced with /teacher-prep) ==================== -->
-  <div id="proModal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle" onclick="if(event.target===this) closeProModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="editorial-card rounded-3xl max-w-md w-full p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto border-[#FDE68A]">
+  <!-- ==================== PRO UPGRADE MODAL (2-Column Desktop + Trust Upgrade — P1-4) ==================== -->
+  <div id="proModal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle" onclick="if(event.target===this) closeProModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4">
+    <div onclick="event.stopPropagation()" class="editorial-card rounded-3xl max-w-md md:max-w-3xl w-full p-4 pb-8 md:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto border-[#FDE68A]">
 
-      <button type="button" onclick="closeProModal()" aria-label="ปิดหน้าต่างอัปเกรด" class="touch-btn absolute top-4 right-4 w-10 h-10 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] flex items-center justify-center text-base font-bold">
+      <button type="button" onclick="closeProModal()" aria-label="ปิดหน้าต่างอัปเกรด" class="touch-btn absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] flex items-center justify-center text-base font-bold z-10">
         ✕
       </button>
 
-      <!-- Modal Header -->
-      <div class="text-center mb-4 pr-6 pl-6">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center text-2xl mb-2">
+      <!-- Modal Header (Dynamic per selected plan — P0-1) -->
+      <div class="text-center mb-3 pr-10 pl-10 md:mb-5">
+        <div id="proModalIcon" class="w-10 h-10 mx-auto rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center text-xl mb-1">
           👑
         </div>
-        <h3 id="proModalTitle" class="font-extrabold text-lg text-[#0F172A]">อัปเกรด KruRank PRO</h3>
-        <p class="text-xs text-[#92400E] font-semibold mt-0.5">
+        <h3 id="proModalTitle" class="font-extrabold text-base sm:text-lg text-[#0F172A]">อัปเกรด KruRank PRO</h3>
+        <p id="proModalSubtitle" class="text-xs text-[#92400E] font-semibold mt-0.5">
           แพ็กคู่หูสอบติด: PRO ไม่อั้น + อัลบั้มเพลงช่วยจำ พ.ร.บ.
         </p>
       </div>
 
-      <!-- Perks List -->
-      <div class="bg-[#FAF8F5] rounded-2xl p-3.5 mb-4 border border-[#E2E8F0] text-xs space-y-2 text-[#1E293B]">
-        <div class="flex items-start gap-2">
-          <span class="text-emerald-700 font-extrabold">✓</span>
-          <span>ปลดล็อกทำข้อสอบไม่อั้น (ภาค ก + 5 วิชาเอก) + โหมดสอบจำลองจับเวลา</span>
-        </div>
-        <div class="flex items-start gap-2">
-          <span class="text-emerald-700 font-extrabold">✓</span>
-          <span>เฉลยเจาะลึกชี้จุดหลอกรายข้อ + สูตรจำด่วน + วิเคราะห์จุดอ่อนรายบุคคล</span>
-        </div>
-        <div class="flex items-start gap-2">
-          <span class="text-emerald-700 font-extrabold">✓</span>
-          <span><strong>แถมครบ!</strong> อัลบั้มเพลงช่วยจำกฎหมายครู Vol.1 (MP3 + สมุดเนื้อร้อง PDF มูลค่า 199 ฿) ในแพ็กคู่หู</span>
-        </div>
-        <div class="flex items-start gap-2">
-          <span class="text-emerald-700 font-extrabold">✓</span>
-          <span>ตรามงกุฎ PRO ในทำเนียบประเทศ + การ์ดคะแนน 1080×1920 พร้อมแชร์</span>
-        </div>
-      </div>
+      <!-- Responsive 2-Column Body on Desktop (md:grid-cols-2) -->
+      <div class="space-y-2.5 md:space-y-0 md:grid md:grid-cols-2 md:gap-5 md:items-start">
 
-      <!-- Pricing Options Selector (Credit Top-Up 59 THB vs Duo Bundle PRO 390 THB) -->
-      <div class="grid grid-cols-2 gap-2.5 mb-4 text-center">
-        <button type="button" onclick="selectPlan(59)" id="plan-59" class="touch-btn border border-[#E2E8F0] bg-white p-3 rounded-2xl hover:border-[#2563EB] transition-all text-center">
-          <div class="text-xs text-[#1D4ED8] font-bold">⚡ เติมเครดิตซ้อมเพิ่ม</div>
-          <div class="text-lg font-extrabold text-[#0F172A] font-num tabular-nums my-0.5">59 ฿</div>
-          <div class="text-xs text-[#475569] font-medium">+100 ข้อ ไม่มีวันหมดอายุ</div>
-        </button>
+        <!-- LEFT COLUMN: Plan Selection + Benefits + Album Delivery + LINE OA -->
+        <div class="space-y-2.5">
+          <!-- Pricing Options Selector (Credit Top-Up 59 THB vs Duo Bundle PRO 390 THB) -->
+          <div class="grid grid-cols-2 gap-2.5 text-center">
+            <button type="button" onclick="selectPlan(59)" id="plan-59" class="touch-btn border border-[#E2E8F0] bg-white p-3 rounded-2xl hover:border-[#2563EB] transition-all text-center">
+              <div class="text-xs text-[#1D4ED8] font-bold">⚡ เติมเครดิตซ้อมเพิ่ม</div>
+              <div class="text-lg font-extrabold text-[#0F172A] font-num tabular-nums my-0.5">59 ฿</div>
+              <div class="text-xs text-[#475569] font-medium">+100 ข้อ ไม่มีวันหมดอายุ</div>
+            </button>
 
-        <button type="button" onclick="selectPlan(390)" id="plan-390" class="touch-btn border-2 border-[#F59E0B] bg-[#FEF9EF] p-3 rounded-2xl transition-all shadow-sm relative text-center">
-          <span class="absolute -top-2.5 right-2 bg-[#F59E0B] text-[#0F172A] text-[11px] font-extrabold px-2 py-0.5 rounded-full">
-            โปรเปิดตัว
-          </span>
-          <div class="text-xs text-[#92400E] font-bold">แพ็กคู่หูสอบติด PRO</div>
-          <div class="flex items-baseline justify-center gap-1 my-0.5">
-            <span class="text-lg font-extrabold text-[#0F172A] font-num tabular-nums">390 ฿</span>
-            <span class="text-xs text-[#64748B] line-through font-num">499</span>
-          </div>
-          <div class="text-xs text-emerald-700 font-bold">ไม่อั้น + เพลง พ.ร.บ.</div>
-        </button>
-      </div>
-
-      <!-- Direct LINE OA Order Button (@deu6776s) -->
-      <a href="https://line.me/R/oaMessage/%40deu6776s/?%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B5%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B8%A3%E0%B8%B9%E0%B8%AD%E0%B9%89%E0%B8%99%20%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B9%81%E0%B8%9E%E0%B9%87%E0%B8%81%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%AB%E0%B8%B9%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B8%95%E0%B8%B4%E0%B8%94%20KruRank%20AI%20PRO%20%2B%20%E0%B8%AD%E0%B8%B1%E0%B8%A5%E0%B8%9A%E0%B8%B1%E0%B9%89%E0%B8%A1%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B8%8A%E0%B9%88%E0%B8%A7%E0%B8%A2%E0%B8%88%E0%B8%B3%20%E0%B8%9E.%E0%B8%A3.%E0%B8%9A.%20%E0%B9%82%E0%B8%9B%E0%B8%A3%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B8%B1%E0%B8%A7%20390%20%E0%B8%9A%E0%B8%B2%E0%B8%97%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%20%F0%9F%99%8F" target="_blank" rel="noopener noreferrer" class="touch-btn w-full min-h-[46px] mb-3 bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold text-sm py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-xs">
-        <span aria-hidden="true">💬</span>
-        <span>สั่งซื้อ / ทัก LINE OA (@deu6776s)</span>
-      </a>
-
-      <!-- PromptPay Dynamic QR -->
-      <div class="bg-[#FAF8F5] rounded-2xl p-3.5 text-center border border-[#E2E8F0] mb-3">
-        <div class="flex items-center justify-between text-xs font-bold text-[#1E293B] mb-2 pb-2 border-b border-[#E2E8F0]">
-          <span class="flex items-center gap-1">
-            <span class="text-[#2563EB]">ThaiQR</span> พร้อมเพย์
-          </span>
-          <span class="text-[#475569] font-medium">สแกนได้ทุกแอปธนาคาร</span>
-        </div>
-
-        <div id="qrcode" class="flex justify-center my-2 min-h-[152px] items-center">
-          <div class="animate-pulse text-xs text-[#475569]">กำลังสร้าง QR Code...</div>
-        </div>
-
-        <div class="text-sm font-bold text-[#0F172A]">
-          ยอดชำระ: <span id="payAmountText" class="text-emerald-700 text-base font-num tabular-nums font-extrabold">390.00</span> บาท
-        </div>
-        <div class="text-xs text-[#475569] mt-0.5">
-          SCB 850-290019-4 • พร้อมเพย์ 098-726-2942 (นายจิรวัฒน์ เดชเส้ง)
-        </div>
-
-        <div class="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-[#E2E8F0]">
-          <button type="button" onclick="copyPromptPayNumber()" class="touch-btn min-h-[44px] bg-white hover:bg-[#F1F5F9] text-[#0F172A] font-semibold text-xs py-2 px-2.5 rounded-xl flex items-center justify-center gap-1 border border-[#CBD5E1]">
-            <span aria-hidden="true">📋</span>
-            <span>คัดลอกพร้อมเพย์</span>
-          </button>
-          <button type="button" onclick="downloadQrCode()" class="touch-btn min-h-[44px] bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] font-semibold text-xs py-2 px-2.5 rounded-xl flex items-center justify-center gap-1 border border-[#BFDBFE]">
-            <span aria-hidden="true">💾</span>
-            <span>บันทึกภาพ QR</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Smart Bank Slip Uploader -->
-      <div class="space-y-2.5 mb-3">
-        <div class="flex items-center justify-between text-xs">
-          <span class="text-[#0F172A] font-bold flex items-center gap-1">
-            <span aria-hidden="true">📎</span> แนบสลิปโอนเงินปลดล็อกทันที
-          </span>
-          <span class="text-emerald-700 font-bold">ตรวจสลิปอัตโนมัติ 5 ชั้น</span>
-        </div>
-
-        <input type="file" id="slipFileInput" accept="image/*" class="hidden" onchange="handleSlipFileSelect(event)">
-
-        <!-- State 1: Dropzone -->
-        <button type="button" id="slipDropzone" onclick="document.getElementById('slipFileInput').click()" class="touch-btn w-full border-2 border-dashed border-[#CBD5E1] hover:border-[#2563EB] bg-[#FAF8F5] hover:bg-[#EFF6FF]/40 rounded-2xl p-4 text-center transition-all">
-          <div class="text-2xl mb-1" aria-hidden="true">📸</div>
-          <div class="text-xs font-bold text-[#1D4ED8]">แตะเพื่อเลือกรูปภาพสลิป หรือ ถ่ายรูป</div>
-          <div class="text-xs text-[#475569] mt-0.5">รองรับไฟล์ JPG, PNG จากแอปธนาคารทุกแห่ง</div>
-        </button>
-
-        <!-- State 2: Preview -->
-        <div id="slipPreviewContainer" class="hidden relative bg-white rounded-2xl p-3 border border-[#BFDBFE] overflow-hidden">
-          <div id="laserScanline" class="scan-line hidden"></div>
-
-          <div class="relative max-h-48 overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FAF8F5] flex justify-center items-center">
-            <img id="slipPreviewImg" src="" alt="ตัวอย่างสลิปที่เลือก" class="max-h-44 object-contain mx-auto">
-          </div>
-
-          <div class="flex items-center justify-between mt-2 pt-2 border-t border-[#E2E8F0] text-xs">
-            <div class="flex items-center gap-1.5 text-[#1E293B] truncate max-w-[200px]">
-              <span aria-hidden="true">📄</span>
-              <span id="slipFileName" class="truncate font-medium">slip.jpg</span>
-              <span id="slipFileSize" class="text-[#64748B]">(180 KB)</span>
-            </div>
-            <button type="button" onclick="resetSlipSelection(event)" class="text-rose-700 hover:underline font-bold px-2 py-1">
-              ✕ เลือกรูปใหม่
+            <button type="button" onclick="selectPlan(390)" id="plan-390" class="touch-btn border-2 border-[#F59E0B] bg-[#FEF9EF] p-3 rounded-2xl transition-all shadow-sm relative text-center">
+              <span class="absolute -top-2.5 right-2 bg-[#F59E0B] text-[#0F172A] text-[11px] font-extrabold px-2 py-0.5 rounded-full">
+                โปรเปิดตัว
+              </span>
+              <div class="text-xs text-[#92400E] font-bold">แพ็กคู่หูสอบติด PRO</div>
+              <div class="flex items-baseline justify-center gap-1 my-0.5">
+                <span class="text-lg font-extrabold text-[#0F172A] font-num tabular-nums">390 ฿</span>
+                <span class="text-xs text-[#64748B] line-through font-num">499</span>
+              </div>
+              <div class="text-xs text-emerald-700 font-bold">ไม่อั้น + เพลง พ.ร.บ.</div>
             </button>
           </div>
+
+          <!-- Dynamic Perks List (Updates when switching 59 THB vs 390 THB — P0-1) -->
+          <div id="proModalPerks" class="bg-[#FAF8F5] rounded-2xl p-3.5 border border-[#E2E8F0] text-xs space-y-2 text-[#1E293B]">
+            <!-- Rendered dynamically by renderPlanDetails() -->
+          </div>
+
+          <!-- Album Delivery Instructions (Visible for 390 THB PRO — P0-3) -->
+          <div id="proAlbumDeliveryNote" class="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl p-3 text-xs text-[#1E3A8A] leading-relaxed">
+            <div class="font-extrabold flex items-center gap-1.5 mb-0.5">
+              <span aria-hidden="true">🎵</span>
+              <span>วิธีรับอัลบั้มเพลงช่วยจำ พ.ร.บ. (MP3 + PDF)</span>
+            </div>
+            <p>หลังตรวจสลิปผ่าน ระบบจะปลดล็อกปุ่มดาวน์โหลด <strong>MP3 + สมุดเนื้อร้อง PDF</strong> ทันทีในหน้านี้ และขอรับซ้ำได้ตลอดเวลาทาง <strong>LINE OA @deu6776s</strong> ครับ</p>
+          </div>
+
+          <!-- Direct LINE OA Order Button (@deu6776s) -->
+          <a id="proLineOrderBtn" href="https://line.me/R/oaMessage/%40deu6776s/?%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B5%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B8%A3%E0%B8%B9%E0%B8%AD%E0%B9%89%E0%B8%99%20%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B9%81%E0%B8%9E%E0%B9%87%E0%B8%81%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%AB%E0%B8%B9%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B8%95%E0%B8%B4%E0%B8%94%20KruRank%20AI%20PRO%20%2B%20%E0%B8%AD%E0%B8%B1%E0%B8%A5%E0%B8%9A%E0%B8%B1%E0%B9%89%E0%B8%A1%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B8%8A%E0%B9%88%E0%B8%A7%E0%B8%A2%E0%B8%88%E0%B8%B3%20%E0%B8%9E.%E0%B8%A3.%E0%B8%9A.%20%E0%B9%82%E0%B8%9B%E0%B8%A3%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B8%B1%E0%B8%A7%20390%20%E0%B8%9A%E0%B8%B2%E0%B8%97%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%20%F0%9F%99%8F" target="_blank" rel="noopener noreferrer" class="touch-btn w-full min-h-[46px] bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold text-sm py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-xs">
+            <span aria-hidden="true">💬</span>
+            <span id="proLineOrderText">สั่งซื้อ / ทัก LINE OA (@deu6776s)</span>
+          </a>
         </div>
 
-        <!-- 5-Layer AI Verification Progress -->
-        <div id="verifyProgressPanel" class="hidden bg-[#FAF8F5] rounded-2xl p-3 border border-[#BFDBFE] text-xs space-y-2">
-          <div id="verifyStep1" class="flex items-center gap-2 text-[#475569] transition-colors">
-            <span class="step-icon">⏳</span>
-            <span>ชั้นที่ 1-2: ถอดรหัส BOT Mini-QR &amp; เช็ก Ref ซ้ำ...</span>
+        <!-- RIGHT COLUMN: Auth Gate + PromptPay QR + Slip Uploader -->
+        <div class="space-y-3">
+          <!-- Guest Google Login Gate Banner (P0-2: Prevent Guest Slip Upload Before Login) -->
+          <div id="guestPaymentGateBanner" class="bg-[#FEF9EF] border-2 border-[#F59E0B] rounded-2xl p-3 space-y-2 text-xs">
+            <div class="flex items-start gap-2">
+              <span class="text-base leading-none flex-shrink-0" aria-hidden="true">🔐</span>
+              <div class="text-[#78350F] leading-relaxed">
+                <strong class="text-[#92400E] block text-xs sm:text-sm mb-0.5">กรุณาเข้าสู่ระบบ Google ก่อนโอน / แนบสลิป</strong>
+                เพื่อให้สิทธิ์ PRO หรือเครดิต +100 ข้อ ผูกกับบัญชีของคุณครูถาวรและใช้งานข้ามเครื่องได้ทั้งมือถือและคอมฯ ไม่หายเมื่อเปลี่ยนเครื่องครับ
+              </div>
+            </div>
+            <a href="/login?next=/krurank" class="touch-btn w-full min-h-[42px] bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-xs sm:text-sm py-2 px-4 rounded-xl flex items-center justify-center gap-2 shadow-xs">
+              <span aria-hidden="true">🔐</span>
+              <span>เข้าสู่ระบบ Google ก่อนชำระเงิน</span>
+            </a>
           </div>
-          <div id="verifyStep2" class="flex items-center gap-2 text-[#475569] transition-colors">
-            <span class="step-icon">⏳</span>
-            <span>ชั้นที่ 3-4: ตรวจชื่อบัญชี (จิรวัฒน์ เดชเส้ง) &amp; ยอดเงิน...</span>
-          </div>
-          <div id="verifyStep3" class="flex items-center gap-2 text-[#475569] transition-colors">
-            <span class="step-icon">⏳</span>
-            <span>ชั้นที่ 5: บันทึกสิทธิ์ PRO &amp; แจ้งเตือนครูอ้น...</span>
-          </div>
-        </div>
 
-        <!-- Verify Buttons -->
-        <div class="space-y-2 pt-1">
-          <button type="button" onclick="submitAndVerifySlip()" id="submitSlipBtn" class="touch-btn w-full min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm">
-            <span aria-hidden="true">🚀</span>
-            <span id="submitSlipBtnText">อัปโหลดสลิป &amp; ตรวจสอบอัตโนมัติ</span>
-          </button>
+          <!-- Signed-In Account Binding Confirmation (Shown when Google user is authenticated) -->
+          <div id="signedInPaymentBadge" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl px-3.5 py-2.5 text-xs text-emerald-900 flex items-center gap-2">
+            <span class="text-emerald-600 font-extrabold flex-shrink-0" aria-hidden="true">✓</span>
+            <span class="truncate">สิทธิ์จะผูกถาวรกับบัญชี <strong id="signedInPaymentEmail">Google</strong> (ใช้ได้ทุกเครื่อง)</span>
+          </div>
 
-          <button type="button" data-admin-only="true" onclick="triggerQuickTestSlip()" id="quickTestBtn" class="hidden touch-btn w-full min-h-[44px] bg-white hover:bg-[#FAF8F5] text-[#475569] hover:text-[#0F172A] border border-[#E2E8F0] font-semibold py-2 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
-            <span aria-hidden="true">⚡</span>
-            <span>ทดสอบด้วยสลิปจำลอง (Quick 1-Click Test)</span>
-          </button>
+          <!-- PromptPay Dynamic QR -->
+          <div class="bg-[#FAF8F5] rounded-2xl p-3.5 text-center border border-[#E2E8F0]">
+            <div class="flex items-center justify-between text-xs font-bold text-[#1E293B] mb-2 pb-2 border-b border-[#E2E8F0]">
+              <span class="flex items-center gap-1">
+                <span class="text-[#2563EB]">ThaiQR</span> พร้อมเพย์
+              </span>
+              <span class="text-[#475569] font-medium">สแกนได้ทุกแอปธนาคาร</span>
+            </div>
+
+            <div id="qrcode" class="flex justify-center my-2 min-h-[144px] items-center">
+              <div class="animate-pulse text-xs text-[#475569]">กำลังสร้าง QR Code...</div>
+            </div>
+
+            <div class="text-sm font-bold text-[#0F172A]">
+              ยอดชำระ: <span id="payAmountText" class="text-emerald-700 text-base font-num tabular-nums font-extrabold">390.00</span> บาท
+            </div>
+            <div class="text-xs text-[#475569] mt-0.5 leading-snug">
+              SCB 850-290019-4 • พร้อมเพย์ 098-726-2942
+            </div>
+            <div class="text-xs font-semibold text-[#0F172A] mt-0.5 leading-snug">
+              นายจิรวัฒน์ เดชเส้ง <span class="text-[#1D4ED8]">(ครูอ้น · ผู้พัฒนา KruRank)</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 mt-2.5 pt-2.5 border-t border-[#E2E8F0]">
+              <button type="button" onclick="copyPromptPayNumber()" class="touch-btn min-h-[42px] bg-white hover:bg-[#F1F5F9] text-[#0F172A] font-semibold text-[11px] sm:text-xs py-2 px-2 rounded-xl flex items-center justify-center gap-1 border border-[#CBD5E1] whitespace-nowrap">
+                <span aria-hidden="true">📋</span>
+                <span>คัดลอกพร้อมเพย์</span>
+              </button>
+              <button type="button" onclick="downloadQrCode()" class="touch-btn min-h-[42px] bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] font-semibold text-[11px] sm:text-xs py-2 px-2 rounded-xl flex items-center justify-center gap-1 border border-[#BFDBFE] whitespace-nowrap">
+                <span aria-hidden="true">💾</span>
+                <span>บันทึกภาพ QR</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Smart Bank Slip Uploader -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+              <span class="text-[#0F172A] font-bold flex items-center gap-1 whitespace-nowrap">
+                <span aria-hidden="true">📎</span> แนบสลิปปลดล็อกทันที
+              </span>
+              <span class="text-emerald-700 font-bold whitespace-nowrap">ตรวจสลิปอัตโนมัติ 5 ชั้น</span>
+            </div>
+
+            <input type="file" id="slipFileInput" accept="image/*" class="hidden" onchange="handleSlipFileSelect(event)">
+
+            <!-- State 1: Dropzone -->
+            <button type="button" id="slipDropzone" onclick="handleSlipDropzoneClick()" class="touch-btn w-full border-2 border-dashed border-[#CBD5E1] hover:border-[#2563EB] bg-[#FAF8F5] hover:bg-[#EFF6FF]/40 rounded-2xl p-3.5 text-center transition-all">
+              <div id="slipDropzoneIcon" class="text-xl mb-0.5" aria-hidden="true">📸</div>
+              <div id="slipDropzoneTitle" class="text-xs font-bold text-[#1D4ED8]">แตะเพื่อเลือกรูปภาพสลิป หรือ ถ่ายรูป</div>
+              <div id="slipDropzoneDesc" class="text-xs text-[#475569] mt-0.5">รองรับไฟล์ JPG, PNG จากแอปธนาคารทุกแห่ง</div>
+            </button>
+
+            <!-- State 2: Preview -->
+            <div id="slipPreviewContainer" class="hidden relative bg-white rounded-2xl p-3 border border-[#BFDBFE] overflow-hidden">
+              <div id="laserScanline" class="scan-line hidden"></div>
+
+              <div class="relative max-h-44 overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FAF8F5] flex justify-center items-center">
+                <img id="slipPreviewImg" src="" alt="ตัวอย่างสลิปที่เลือก" class="max-h-40 object-contain mx-auto">
+              </div>
+
+              <div class="flex items-center justify-between mt-2 pt-2 border-t border-[#E2E8F0] text-xs">
+                <div class="flex items-center gap-1.5 text-[#1E293B] truncate max-w-[180px]">
+                  <span aria-hidden="true">📄</span>
+                  <span id="slipFileName" class="truncate font-medium">slip.jpg</span>
+                  <span id="slipFileSize" class="text-[#64748B]">(180 KB)</span>
+                </div>
+                <button type="button" onclick="resetSlipSelection(event)" class="text-rose-700 hover:underline font-bold px-2 py-1">
+                  ✕ เลือกรูปใหม่
+                </button>
+              </div>
+            </div>
+
+            <!-- 5-Layer AI Verification Progress -->
+            <div id="verifyProgressPanel" class="hidden bg-[#FAF8F5] rounded-2xl p-3 border border-[#BFDBFE] text-xs space-y-2">
+              <div id="verifyStep1" class="flex items-center gap-2 text-[#475569] transition-colors">
+                <span class="step-icon">⏳</span>
+                <span>ชั้นที่ 1-2: ถอดรหัส BOT Mini-QR &amp; เช็ก Ref ซ้ำ...</span>
+              </div>
+              <div id="verifyStep2" class="flex items-center gap-2 text-[#475569] transition-colors">
+                <span class="step-icon">⏳</span>
+                <span>ชั้นที่ 3-4: ตรวจชื่อบัญชี (จิรวัฒน์ เดชเส้ง) &amp; ยอดเงิน...</span>
+              </div>
+              <div id="verifyStep3" class="flex items-center gap-2 text-[#475569] transition-colors">
+                <span class="step-icon">⏳</span>
+                <span id="verifyStep3Text">ชั้นที่ 5: บันทึกสิทธิ์ PRO &amp; แจ้งเตือนครูอ้น...</span>
+              </div>
+            </div>
+
+            <!-- Verify Buttons + Support Reassurance -->
+            <div class="space-y-2 pt-0.5">
+              <button type="button" onclick="submitAndVerifySlip()" id="submitSlipBtn" class="touch-btn w-full min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm">
+                <span aria-hidden="true">🚀</span>
+                <span id="submitSlipBtnText">อัปโหลดสลิป &amp; ตรวจสอบอัตโนมัติ</span>
+              </button>
+
+              <p class="text-[11px] text-center text-[#475569] leading-relaxed">
+                💬 หากตรวจสลิปขัดข้อง ส่งสลิปที่ <a href="https://line.me/R/ti/p/%40deu6776s" target="_blank" rel="noopener noreferrer" class="text-[#1D4ED8] font-bold underline underline-offset-2">LINE @deu6776s</a> ครูอ้นดูแลปลดล็อกให้ทันที
+              </p>
+
+              <button type="button" data-admin-only="true" onclick="triggerQuickTestSlip()" id="quickTestBtn" class="hidden touch-btn w-full min-h-[44px] bg-white hover:bg-[#FAF8F5] text-[#475569] hover:text-[#0F172A] border border-[#E2E8F0] font-semibold py-2 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
+                <span aria-hidden="true">⚡</span>
+                <span>ทดสอบด้วยสลิปจำลอง (Quick 1-Click Test)</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- Footer Links -->
-      <div class="flex items-center justify-between pt-3 border-t border-[#E2E8F0] text-xs">
+      <div class="flex items-center justify-between mt-4 pt-3 border-t border-[#E2E8F0] text-xs">
         <a href="/teacher-prep" class="text-[#1D4ED8] hover:underline font-semibold">ดูรายละเอียดแพ็กเกจทั้งหมด →</a>
         <button type="button" id="devResetBtn" data-admin-only="true" onclick="devResetProState()" class="hidden text-[#64748B] hover:text-[#92400E] underline">
           รีเซ็ตสถานะฟรี
@@ -919,6 +1016,95 @@
     </div>
   </div>
 
+  <!-- ==================== MOCK EXAM MINI-PREVIEW MODAL (For Free Users — P1-1) ==================== -->
+  <div id="mockPreviewModal" role="dialog" aria-modal="true" aria-labelledby="mockPreviewTitle" onclick="if(event.target===this) closeMockPreviewModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4">
+    <div class="editorial-card rounded-3xl max-w-md w-full p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto border-[#FDE68A]">
+      <button type="button" onclick="closeMockPreviewModal()" aria-label="ปิดตัวอย่างห้องสอบจำลอง" class="touch-btn absolute top-4 right-4 w-10 h-10 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] flex items-center justify-center text-base font-bold">
+        ✕
+      </button>
+
+      <div class="text-center pr-8 pl-8 mb-3.5">
+        <span class="inline-flex items-center gap-1 text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] px-2.5 py-0.5 rounded-full mb-1.5">
+          👑 สิทธิ์เฉพาะแพ็ก PRO 390 ฿
+        </span>
+        <h3 id="mockPreviewTitle" class="font-extrabold text-lg text-[#0F172A] leading-snug">
+          ⏱️ ห้องสอบจำลองเสมือนจริง (จับเวลา)
+        </h3>
+        <p class="text-xs text-[#475569] mt-0.5">
+          จำลองสนามสอบครูผู้ช่วย สพฐ. จริงครบทุกขั้นตอนก่อนลงสนามจริง
+        </p>
+      </div>
+
+      <!-- Visual Mini-Mockup Preview -->
+      <div class="exam-sheet rounded-2xl p-3.5 mb-3.5 border-[#CBD5E1] bg-[#FFFDF7]">
+        <div class="relative z-10 space-y-2.5">
+          <div class="flex items-center justify-between text-[11px] border-b border-[#E2E8F0] pb-2">
+            <span class="font-exam font-bold text-[#0F172A]">ข้อสอบเสมือนจริง สพฐ. 2569</span>
+            <span class="font-num tabular-nums font-extrabold text-[#92400E] bg-[#FEF9EF] border border-[#FDE68A] px-2 py-0.5 rounded-full">⏱️ 72:00</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 text-[11px] bg-white rounded-xl p-2 border border-[#E2E8F0]">
+            <div class="font-exam text-[#334155]">
+              ลงชื่อผู้สอบ: <span class="font-bold text-[#1D4ED8] underline decoration-dotted">คุณครู (คุณเอง)</span>
+            </div>
+            <span class="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded-full font-bold">OMR 2B</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-1.5 px-1">
+            <div class="flex items-center gap-1.5">
+              <span class="w-6 h-6 rounded-full border-2 border-[#334155] bg-white text-[#1E293B] text-[11px] font-exam font-bold inline-flex items-center justify-center">ก</span>
+              <span class="w-6 h-6 rounded-full border-2 border-[#0F172A] bg-[#0F172A] text-white text-[11px] font-exam font-bold inline-flex items-center justify-center">ข</span>
+              <span class="w-6 h-6 rounded-full border-2 border-[#334155] bg-white text-[#1E293B] text-[11px] font-exam font-bold inline-flex items-center justify-center">ค</span>
+              <span class="w-6 h-6 rounded-full border-2 border-[#334155] bg-white text-[#1E293B] text-[11px] font-exam font-bold inline-flex items-center justify-center">ง</span>
+            </div>
+            <div class="flex items-center gap-1 text-[11px] text-[#475569] font-semibold">
+              <span>ผลรายหมวด:</span>
+              <span class="text-emerald-700 font-extrabold font-num">85%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Highlights -->
+      <div class="bg-[#FAF8F5] rounded-2xl p-3.5 mb-3.5 border border-[#E2E8F0] text-xs space-y-2 text-[#1E293B]">
+        <div class="flex items-start gap-2">
+          <span class="text-[#2563EB] font-extrabold">✓</span>
+          <span><strong>หน้าปกข้อสอบเสมือนจริง + ช่องลงชื่อผู้สอบ</strong> สร้างสมาธิเหมือนนั่งห้องสอบจริง</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="text-[#2563EB] font-extrabold">✓</span>
+          <span><strong>ตัวจับเวลาถอยหลังอัตโนมัติ</strong> (~72 วินาที/ข้อ) ฝึกบริหารเวลาไม่ให้ทำไม่ทัน</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="text-[#2563EB] font-extrabold">✓</span>
+          <span><strong>กระดาษคำตอบฝนวงกลม 2B</strong> พร้อมแผงเลขข้อกดข้ามไป-มาได้อิสระ</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="text-[#2563EB] font-extrabold">✓</span>
+          <span><strong>สรุปผลคะแนนแยกหมวดทันที</strong> พร้อมเฉลยละเอียด + สูตรจำด่วนทุกข้อที่ผิด</span>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-center text-[#78350F] bg-[#FEF9EF] border border-[#FDE68A] rounded-xl px-3 py-2 mb-3 leading-relaxed">
+        ปลดล็อกได้ด้วย <strong>แพ็กคู่หูสอบติด PRO 390 ฿</strong> (ทำข้อสอบไม่อั้น + ห้องสอบจำลอง + แถมอัลบั้มเพลงช่วยจำ พ.ร.บ. MP3 &amp; PDF)
+      </p>
+
+      <div class="space-y-2">
+        <button type="button" id="btnTryFreeMiniMock" onclick="openFreeMiniMockSetup()" class="touch-btn w-full min-h-[48px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold text-sm py-3 px-4 rounded-xl shadow-sm flex items-center justify-center gap-2">
+          <span aria-hidden="true">⏱️</span>
+          <span>ทดลองห้องสอบจริงฟรี (5 ข้อ / 3 นาที)</span>
+        </button>
+        <button type="button" onclick="proceedToProFromMockPreview()" class="touch-btn w-full min-h-[46px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-sm py-2.5 px-4 rounded-xl shadow-xs flex items-center justify-center gap-2">
+          <span aria-hidden="true">👑</span>
+          <span>ปลดล็อกด้วยแพ็ก PRO 390 ฿</span>
+        </button>
+        <button type="button" onclick="closeMockPreviewModal()" class="touch-btn w-full min-h-[40px] bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] font-semibold text-xs py-2 px-4 rounded-xl">
+          ไว้ก่อน กลับไปซ้อมโหมดปกติ
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MOCK EXAM OVERLAY ==================== -->
   <div id="mockModal" role="dialog" aria-modal="true" aria-label="ห้องสอบจำลองเสมือนจริง" class="fixed inset-0 z-[60] bg-[#FAF8F5] hidden flex-col overflow-y-auto">
     <div class="max-w-lg w-full mx-auto px-4 py-4 flex-1 flex flex-col">
@@ -926,7 +1112,7 @@
       <!-- Setup screen: Official Digital Exam Cover Sheet -->
       <div id="mockSetup" class="hidden space-y-4 pb-6">
         <div class="flex justify-between items-center">
-          <span class="text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-3 py-1 rounded-full">
+          <span id="mockSetupBadge" class="text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-3 py-1 rounded-full">
             ⏱️ ห้องสอบจำลองเสมือนจริง
           </span>
           <button type="button" onclick="closeMock(true)" aria-label="ปิดห้องสอบจำลอง" class="touch-btn w-10 h-10 rounded-full bg-white border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
@@ -953,7 +1139,7 @@
               วิชา มาตรฐานความรู้ทั่วไป (ภาค ก) และวิชาเอกเฉพาะทาง
             </p>
             <div class="inline-flex items-center gap-1.5 mt-2.5 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-bold text-xs">
-              <span>( จับเวลาอัตโนมัติ ~72 วินาที/ข้อ • เสมือนห้องสอบจริง )</span>
+              <span id="mockCoverTimerNote">( จับเวลาอัตโนมัติ ~72 วินาที/ข้อ • เสมือนห้องสอบจริง )</span>
             </div>
 
             <!-- Official Instructions Box -->
@@ -967,13 +1153,11 @@
                 <li>เมื่อส่งข้อสอบ ระบบจะตรวจคะแนนแยกหมวดพร้อมสรุปจุดหลอกและสูตรจำทุกข้อที่ผิดทันที</li>
               </ol>
 
-              <!-- Candidate Signature Line -->
+              <!-- Candidate Signature Line (Interactive Sign-In on Cover Sheet — P2-1) -->
               <div class="mt-4 pt-3 border-t border-dashed border-[#CBD5E1] text-right font-exam text-xs sm:text-sm text-[#1E293B]">
-                <div>ลงชื่อผู้สอบ (ตัวบรรจง)</div>
-                <div class="mt-1 font-bold text-[#1D4ED8] border-b border-dotted border-[#64748B] inline-block px-4 pb-0.5" id="mockCoverSignerName">
-                  คุณครู (คุณเอง)
-                </div>
-                <div class="text-xs text-[#64748B] mt-0.5" id="mockCoverCandidateMeta">
+                <label for="mockCoverSignerInput" class="block">ลงชื่อผู้สอบ (ตัวบรรจง)</label>
+                <input type="text" id="mockCoverSignerInput" placeholder="พิมพ์ชื่อของคุณครูที่นี่..." class="mt-1 w-full max-w-[230px] text-right font-bold text-[#1D4ED8] bg-transparent border-b-2 border-dotted border-[#64748B] focus:border-[#2563EB] focus:outline-none px-2 pb-0.5 text-sm">
+                <div class="text-xs text-[#64748B] mt-1" id="mockCoverCandidateMeta">
                   เอกดนตรีสากล • สพม.สงขลา สตูล
                 </div>
               </div>
@@ -981,8 +1165,19 @@
           </div>
         </div>
 
-        <!-- Open Exam Envelope Buttons -->
-        <div class="space-y-2.5">
+        <!-- Free Mini Mock Envelope Button (Shown in Trial Mode — P2-1) -->
+        <div id="mockTrialStartWrap" class="hidden space-y-2.5">
+          <button type="button" id="btnStartMiniMock" onclick="startMock('mini_trial')" class="touch-btn w-full min-h-[60px] text-left bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+            <div>
+              <div class="font-extrabold text-sm">เปิดซองข้อสอบทดลองฟรี: Mini Mock (5 ข้อ / 3 นาที)</div>
+              <div class="text-xs text-blue-100 mt-0.5">สุ่มข้อสอบจุดดักยอดฮิต ภาค ก 5 ข้อ • จับเวลาถอยหลัง 03:00 นาที</div>
+            </div>
+            <span class="text-lg font-bold flex-shrink-0" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- Open Exam Envelope Buttons (Full PRO Mode) -->
+        <div id="mockFullStartBtns" class="space-y-2.5">
           <button type="button" onclick="startMock('mine')" class="touch-btn w-full min-h-[60px] text-left bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
             <div>
               <div class="font-extrabold text-sm">เปิดซองข้อสอบ: ภาค ก + วิชาเอกของฉัน</div>
@@ -1038,11 +1233,31 @@
           <button type="button" onclick="closeMock(false)" aria-label="ปิดผลสอบจำลอง" class="touch-btn w-10 h-10 rounded-full bg-white border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
         </div>
         <div class="editorial-card rounded-3xl p-6 text-center border-2 border-[#BFDBFE]">
+          <div id="mockResultCandidate" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-3 py-1 rounded-full mb-2.5">
+            👤 ผู้เข้าสอบ: คุณครู
+          </div>
           <div id="mockScorePct" class="font-num tabular-nums font-extrabold text-5xl text-[#2563EB]">0%</div>
           <div id="mockScoreLine" class="text-sm text-[#1E293B] font-semibold mt-2"></div>
           <div id="mockVerdict" class="text-sm font-bold mt-2"></div>
         </div>
         <div id="mockBreakdown" class="editorial-card rounded-3xl p-4 space-y-3 text-xs"></div>
+
+        <!-- Post-Trial Upgrade CTA Card (Shown only after Free Mini Mock — P2-1) -->
+        <div id="mockTrialUpgradeBox" class="hidden editorial-card rounded-3xl p-4 bg-gradient-to-br from-[#FFFDF7] to-[#FEF9EF] border-2 border-[#F59E0B] space-y-2.5">
+          <div class="flex items-start gap-2.5">
+            <span class="text-2xl leading-none flex-shrink-0" aria-hidden="true">👑</span>
+            <div>
+              <div class="font-extrabold text-sm text-[#0F172A]">ทดลอง Mini Mock 5 ข้อครบแล้ว — พร้อมลุยสนามใหญ่หรือยังครับ?</div>
+              <p class="text-xs text-[#78350F] mt-0.5 leading-relaxed">
+                อัปเกรด <strong>แพ็กคู่หูสอบติด PRO 390 ฿</strong> เพื่อปลดล็อกห้องสอบจำลองเต็มรูปแบบ (ครบ ภาค ก + 5 วิชาเอก) + ทำข้อสอบไม่อั้น + แถมอัลบั้มเพลงช่วยจำ พ.ร.บ. (MP3 &amp; PDF)
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="closeMock(false); openProModal(390);" class="touch-btn w-full min-h-[46px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-sm py-2.5 px-4 rounded-xl shadow-xs flex items-center justify-center gap-1.5">
+            <span>👑 ปลดล็อกห้องสอบเต็มรูปแบบ (PRO 390 ฿)</span>
+          </button>
+        </div>
+
         <div class="text-sm font-extrabold text-[#0F172A]">ทบทวนข้อที่ผิด / ไม่ได้ตอบ</div>
         <div id="mockReview" class="space-y-2.5"></div>
         <button type="button" onclick="closeMock(false)" class="touch-btn w-full min-h-[48px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm py-3 rounded-2xl mb-6">กลับหน้าฝึกข้อสอบ</button>
@@ -1058,7 +1273,13 @@
         <h4 id="shareModalTitle" class="font-extrabold text-[#0F172A] text-base">📸 การ์ดคะแนนของคุณครู</h4>
         <button type="button" onclick="closeShareModal()" aria-label="ปิดหน้าต่างการ์ดคะแนน" class="touch-btn w-10 h-10 rounded-full bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
       </div>
-      <canvas id="shareCanvas" width="1080" height="1920" class="w-full rounded-2xl border border-[#E2E8F0] mb-3 shadow-sm" style="aspect-ratio:1080/1920; max-height:56vh; object-fit:contain; background:#FAF8F5"></canvas>
+      <div class="relative mb-3 rounded-2xl overflow-hidden border border-[#E2E8F0] bg-[#FAF8F5]" style="aspect-ratio:1080/1920; max-height:56vh; margin-left:auto; margin-right:auto;">
+        <div id="shareCanvasLoading" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-[#FAF8F5]/95 text-[#475569] text-xs font-semibold p-4 text-center">
+          <div class="w-9 h-9 rounded-full border-[3px] border-[#BFDBFE] border-t-[#2563EB] animate-spin"></div>
+          <span>กำลังวาดการ์ดคะแนน 1080×1920...</span>
+        </div>
+        <canvas id="shareCanvas" width="1080" height="1920" class="w-full h-full object-contain block"></canvas>
+      </div>
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" onclick="downloadShareCard()" class="touch-btn min-h-[46px] bg-white hover:bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] font-bold text-sm rounded-xl">💾 บันทึกรูป</button>
         <button type="button" onclick="nativeShareCard()" class="touch-btn min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm rounded-xl">🚀 แชร์เลย</button>
@@ -1187,6 +1408,21 @@
       localStorage.setItem('krurank_quota_left', String(val));
     }
 
+    function loadAnsweredTodayIds() {
+      const today = new Date().toISOString().slice(0, 10);
+      try {
+        const raw = JSON.parse(localStorage.getItem('krurank_answered_today') || '{}');
+        if (raw && raw.date === today && Array.isArray(raw.ids)) return raw.ids.map(String);
+      } catch (e) {}
+      localStorage.setItem('krurank_answered_today', JSON.stringify({ date: today, ids: [] }));
+      return [];
+    }
+
+    function saveAnsweredTodayIds(ids) {
+      const today = new Date().toISOString().slice(0, 10);
+      localStorage.setItem('krurank_answered_today', JSON.stringify({ date: today, ids }));
+    }
+
     // --- STATE MANAGEMENT ---
     let candidateName = localStorage.getItem('krurank_user_name') || 'คุณครู (คุณเอง)';
     let candidateMajor = localStorage.getItem('krurank_user_major') || 'เอกดนตรีสากล';
@@ -1228,6 +1464,7 @@
     let wrongBank = JSON.parse(localStorage.getItem('krurank_wrong_bank') || '{}'); // { [qId]: missCount }
     let bookmarkBank = JSON.parse(localStorage.getItem('krurank_bookmarks') || '[]'); // [qId, ...]
     let subjectStats = JSON.parse(localStorage.getItem('krurank_subject_stats') || '{}'); // { [groupKey]: { ok, n } }
+    let answeredTodayIds = loadAnsweredTodayIds();
 
     function saveStats() { localStorage.setItem('krurank_stats', JSON.stringify(myStats)); }
     function savePersonalBanks() {
@@ -1256,6 +1493,9 @@
         if (loginPill) loginPill.classList.remove('hidden');
         if (syncPill) syncPill.classList.add('hidden');
         if (weakCta) weakCta.classList.remove('hidden');
+      }
+      if (typeof updateProModalAuthGate === 'function') {
+        updateProModalAuthGate();
       }
     }
 
@@ -1322,6 +1562,10 @@
           localStorage.setItem('krurank_pro', 'true');
           const vipHeader = document.getElementById('vipBadgeHeader');
           if (vipHeader) vipHeader.classList.remove('hidden');
+          const promoStrip = document.getElementById('duoPromoStrip');
+          const albumCard = document.getElementById('proAlbumDownloadCard');
+          if (promoStrip) promoStrip.classList.add('hidden');
+          if (albumCard) albumCard.classList.remove('hidden');
         }
         if (typeof p.credits === 'number') {
           userCredits = p.credits;
@@ -1400,8 +1644,22 @@
     function myAccuracy() {
       return myStats.answered > 0 ? Math.round((myStats.correct / myStats.answered) * 1000) / 10 : null;
     }
+    function syncCurrentPlayerLeaderboardEntry() {
+      const currentP = MOCK_LEADERBOARD.find(p => p.isCurrentPlayer);
+      if (!currentP) return;
+      const acc = myAccuracy();
+      currentP.name = candidateName;
+      currentP.major = candidateMajor;
+      currentP.area = candidateArea;
+      currentP.scoreRate = acc !== null ? acc : 0;
+      currentP.totalCorrect = myStats.correct || 0;
+      currentP.totalAnswered = myStats.answered || 0;
+      currentP.streak = userStreak;
+      currentP.isVIP = Boolean(isUserPro);
+    }
     function myOverallRank() {
-      const all = [...MOCK_LEADERBOARD].sort((a, b) => b.scoreRate - a.scoreRate);
+      syncCurrentPlayerLeaderboardEntry();
+      const all = [...MOCK_LEADERBOARD].sort((a, b) => b.scoreRate - a.scoreRate || b.totalCorrect - a.totalCorrect);
       const idx = all.findIndex(p => p.isCurrentPlayer);
       return idx >= 0 ? idx + 1 : null;
     }
@@ -1410,6 +1668,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (!document.getElementById('proModal').classList.contains('hidden')) closeProModal();
+      else if (!document.getElementById('mockPreviewModal').classList.contains('hidden')) closeMockPreviewModal();
       else if (!document.getElementById('askAiModal').classList.contains('hidden')) closeAskAiModal();
       else if (!document.getElementById('shareModal').classList.contains('hidden')) closeShareModal();
       else if (!document.getElementById('profileModal').classList.contains('hidden')) closeProfileModal();
@@ -1452,8 +1711,15 @@
 
     // --- QUIZ CATEGORY FILTER (ภาค ก แยก 4 วิชาย่อย | ภาค ข แยก 5 วิชาเอก) ---
     function setQuizCategory(category) {
+      if (category === '__drill__') return;
       activeCategory = category;
       activeDrillMode = null;
+      const drillOpt = document.getElementById('opt-cat-drill');
+      if (drillOpt) drillOpt.hidden = true;
+      const catSel = document.getElementById('categorySelect');
+      if (catSel && ['partA_all', 'teacher_ethics', 'edu_law', 'gov_law', 'general_pa'].includes(category)) {
+        catSel.value = category;
+      }
       const banner = document.getElementById('activeDrillBanner');
       if (banner) banner.classList.add('hidden');
 
@@ -1487,6 +1753,10 @@
     }
 
     function exitPersonalDrill() {
+      const drillOpt = document.getElementById('opt-cat-drill');
+      if (drillOpt) drillOpt.hidden = true;
+      const catSel = document.getElementById('categorySelect');
+      if (catSel && catSel.value === '__drill__') catSel.value = 'partA_all';
       switchExamPart('partA');
     }
 
@@ -1643,6 +1913,9 @@
       setQuizCategory('partA_all');
       renderLeaderboard('all');
       renderWeaknessDashboard();
+      renderPlanDetails(selectedAmount);
+      updateProModalAuthGate();
+      preloadQrCodes();
       generateQrCode(selectedAmount);
       updateBackendStatusDot();
 
@@ -1789,8 +2062,14 @@
     function selectOption(selectedIndex) {
       if (answeredCurrent) return;
 
-      // Enforce Daily Free Quota (15/day) + Top-Up Credits
-      if (!isUserPro && userQuota <= 0 && userCredits <= 0) {
+      const q = activeQuestions[currentQuestionIndex];
+      const qIdStr = q ? String(q.id) : '';
+      // P2-3: Reviewing an already-answered question today never double-deducts free quota
+      const isAlreadyAnsweredToday = qIdStr && answeredTodayIds.includes(qIdStr);
+      const isFreeReview = Boolean(isAlreadyAnsweredToday);
+
+      // Enforce Daily Free Quota (15/day) + Top-Up Credits (skip if reviewing an already-answered question)
+      if (!isUserPro && !isFreeReview && userQuota <= 0 && userCredits <= 0) {
         showToast('⚡ สิทธิ์ฟรี 15 ข้อวันนี้ครบแล้ว เติมเครดิต 59 ฿ หรืออัปเกรด PRO ได้เลยครับ', 'warning');
         openProModal();
         return;
@@ -1798,7 +2077,7 @@
 
       answeredCurrent = true;
 
-      if (!isUserPro) {
+      if (!isUserPro && !isFreeReview) {
         if (userQuota > 0) {
           userQuota--;
           saveDailyQuota(userQuota);
@@ -1807,15 +2086,21 @@
           saveCredits();
         }
         updateQuotaDisplay();
+      } else if (!isUserPro && isFreeReview) {
+        showToast('♻️ ทบทวนข้อเดิมซ้ำฟรี — ไม่หักสิทธิ์รายวันครับ', 'info');
       }
 
-      const q = activeQuestions[currentQuestionIndex];
+      if (qIdStr && !answeredTodayIds.includes(qIdStr)) {
+        answeredTodayIds.push(qIdStr);
+        saveAnsweredTodayIds(answeredTodayIds);
+      }
+
       const isCorrect = (selectedIndex === q.answerIndex);
 
       myStats.answered += 1;
       if (isCorrect) myStats.correct += 1;
       saveStats();
-      updateStickyStats();
+      renderLeaderboard(currentLeaderboardFilter);
 
       // Record Real Personal Weakness & Sub-Subject Mastery
       const gKey = q.category.includes('ภาค ก') ? getPartAGroup(q) : 'partB_' + q.category;
@@ -1899,13 +2184,22 @@
 
       box.classList.remove('hidden');
 
+      const nextBtnText = document.getElementById('nextQuestionBtnText');
+      if (nextBtnText) {
+        const isOutOfQuota = !isUserPro && userQuota <= 0 && userCredits <= 0;
+        nextBtnText.innerText = isOutOfQuota ? 'ปลดล็อกเพื่อทำข้อถัดไป 👑' : 'ข้อถัดไป';
+      }
+
       setTimeout(() => {
         box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }, 100);
     }
 
     function nextQuestion() {
-      if (!isUserPro && userQuota <= 0 && userCredits <= 0) {
+      const nextIdx = currentQuestionIndex < activeQuestions.length - 1 ? currentQuestionIndex + 1 : 0;
+      const nextQ = activeQuestions[nextIdx];
+      const isNextFreeReview = Boolean(nextQ && answeredTodayIds.includes(String(nextQ.id)));
+      if (!isUserPro && !isNextFreeReview && userQuota <= 0 && userCredits <= 0) {
         openProModal();
         return;
       }
@@ -1934,18 +2228,7 @@
     }
 
     function renderLeaderboard(filter) {
-      const currentP = MOCK_LEADERBOARD.find(p => p.isCurrentPlayer);
-      if (currentP) {
-        currentP.name = candidateName;
-        currentP.major = candidateMajor;
-        currentP.area = candidateArea;
-        const acc = myAccuracy();
-        if (acc !== null) {
-          currentP.scoreRate = acc;
-          currentP.totalCorrect = myStats.correct;
-          currentP.streak = userStreak;
-        }
-      }
+      syncCurrentPlayerLeaderboardEntry();
       updateStickyStats();
 
       let list = [...MOCK_LEADERBOARD];
@@ -1956,7 +2239,7 @@
         list = list.filter(item => item.area.includes(candidateArea.substring(0, 4)) || item.isCurrentPlayer);
       }
 
-      list.sort((a, b) => b.scoreRate - a.scoreRate);
+      list.sort((a, b) => b.scoreRate - a.scoreRate || b.totalCorrect - a.totalCorrect);
       list = list.map((p, i) => ({ ...p, rank: i + 1 }));
 
       const podium = document.getElementById('podiumContainer');
@@ -1993,6 +2276,10 @@
         const isCurrent = player.isCurrentPlayer;
         item.className = `editorial-card rounded-2xl p-3.5 flex items-center justify-between gap-2 text-xs ${isCurrent ? 'border-2 border-[#2563EB] bg-[#EFF6FF]/60' : ''}`;
 
+        const countLabel = isCurrent
+          ? (player.totalAnswered > 0 ? `ถูก ${player.totalCorrect}/${player.totalAnswered} ข้อ` : 'ยังไม่ได้ซ้อม')
+          : `ถูก ${player.totalCorrect} ข้อ`;
+
         item.innerHTML = `
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="font-extrabold text-[#475569] w-6 text-center font-num tabular-nums flex-shrink-0">${player.rank}</span>
@@ -2009,7 +2296,7 @@
           </div>
           <div class="text-right flex-shrink-0">
             <div class="font-extrabold text-[#1D4ED8] text-sm font-num tabular-nums">${player.scoreRate}%</div>
-            <div class="text-xs text-[#475569]">🔥 ${player.streak} วัน</div>
+            <div class="text-[11px] text-[#475569] font-num tabular-nums">${countLabel} • 🔥 ${player.streak} วัน</div>
           </div>
         `;
         listContainer.appendChild(item);
@@ -2030,6 +2317,11 @@
           btn.className = 'touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors';
         }
       });
+      if (tabId === 'leaderboard') {
+        renderLeaderboard(currentLeaderboardFilter);
+      } else if (tabId === 'weakness') {
+        renderWeaknessDashboard();
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2037,18 +2329,35 @@
     function updateQuotaDisplay() {
       const quotaText = document.getElementById('quotaText');
       const quotaBar = document.getElementById('quotaBar');
+      const exhaustedBanner = document.getElementById('quotaExhaustedBanner');
+      const lowBanner = document.getElementById('quotaLowWarningBanner');
+      const lowCountEl = document.getElementById('quotaLowRemainingCount');
+      const nextBtnText = document.getElementById('nextQuestionBtnText');
+      const promoStrip = document.getElementById('duoPromoStrip');
+      const albumCard = document.getElementById('proAlbumDownloadCard');
 
       if (isUserPro) {
         quotaText.innerText = '♾️ ไม่อั้น (PRO)';
         quotaBar.style.width = '100%';
         quotaBar.className = 'bg-[#F59E0B] h-full w-full rounded-full';
+        if (exhaustedBanner) exhaustedBanner.classList.add('hidden');
+        if (lowBanner) lowBanner.classList.add('hidden');
+        if (promoStrip) promoStrip.classList.add('hidden');
+        if (albumCard) albumCard.classList.remove('hidden');
+        if (nextBtnText) nextBtnText.innerText = 'ข้อถัดไป';
         return;
       }
+
+      if (albumCard) albumCard.classList.add('hidden');
 
       if (userCredits > 0) {
         quotaText.innerText = `${userQuota}/${DAILY_FREE_QUOTA} (+${userCredits} เครดิต)`;
         quotaBar.style.width = '100%';
         quotaBar.className = 'bg-emerald-500 h-full w-full rounded-full transition-all duration-300';
+        if (exhaustedBanner) exhaustedBanner.classList.add('hidden');
+        if (lowBanner) lowBanner.classList.add('hidden');
+        if (promoStrip) promoStrip.classList.add('hidden');
+        if (nextBtnText) nextBtnText.innerText = 'ข้อถัดไป';
         return;
       }
 
@@ -2057,23 +2366,201 @@
       quotaBar.style.width = `${pct}%`;
       quotaBar.className = (userQuota <= 3 ? 'bg-rose-500' : 'bg-[#2563EB]') + ' h-full rounded-full transition-all duration-300';
 
-      if (userQuota === 0) {
-        openProModal();
+      // P2-2: Gentle low-quota warning when 1-3 free questions remain
+      const isLowQuota = userQuota >= 1 && userQuota <= 3;
+      if (lowBanner) {
+        lowBanner.classList.toggle('hidden', !isLowQuota);
+      }
+      if (lowCountEl && isLowQuota) {
+        lowCountEl.innerText = String(userQuota);
+      }
+
+      // P0-5: Never auto-popup modal at 0/15; show non-blocking inline banner instead
+      const isOutOfQuota = userQuota <= 0 && userCredits <= 0;
+      if (exhaustedBanner) {
+        exhaustedBanner.classList.toggle('hidden', !isOutOfQuota);
+      }
+      // P1-5: Hide bottom 390 promo card until free quota <= 3 (keep early quiz clean)
+      if (promoStrip) {
+        promoStrip.classList.toggle('hidden', userQuota > 3);
+      }
+      if (nextBtnText) {
+        nextBtnText.innerText = isOutOfQuota ? 'ปลดล็อกเพื่อทำข้อถัดไป 👑' : 'ข้อถัดไป';
       }
     }
 
     let currentSlipFile = null;
     let currentSlipDataUrl = null;
 
-    function openProModal() {
+    function openProModal(planAmount) {
+      if (planAmount === 59 || planAmount === 390) {
+        selectedAmount = planAmount;
+      }
       document.getElementById('proModal').classList.remove('hidden');
       document.getElementById('proModal').classList.add('flex');
-      generateQrCode(selectedAmount);
+      selectPlan(selectedAmount);
+      updateProModalAuthGate();
     }
 
     function closeProModal() {
       document.getElementById('proModal').classList.add('hidden');
       document.getElementById('proModal').classList.remove('flex');
+    }
+
+    function renderPlanDetails(amount) {
+      const iconEl = document.getElementById('proModalIcon');
+      const titleEl = document.getElementById('proModalTitle');
+      const subtitleEl = document.getElementById('proModalSubtitle');
+      const perksEl = document.getElementById('proModalPerks');
+      const albumNoteEl = document.getElementById('proAlbumDeliveryNote');
+      const lineBtn = document.getElementById('proLineOrderBtn');
+      const lineText = document.getElementById('proLineOrderText');
+      const step3Text = document.getElementById('verifyStep3Text');
+
+      if (amount === 59) {
+        if (iconEl) {
+          iconEl.innerText = '⚡';
+          iconEl.className = 'w-12 h-12 mx-auto rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-2xl mb-2';
+        }
+        if (titleEl) titleEl.innerText = 'เติมเครดิตซ้อมเพิ่ม (+100 ข้อ)';
+        if (subtitleEl) {
+          subtitleEl.innerText = 'แพ็กเติมเครดิต 59 ฿: ซ้อมเพิ่ม +100 ข้อ ไม่มีวันหมดอายุ';
+          subtitleEl.className = 'text-xs text-[#1D4ED8] font-semibold mt-0.5';
+        }
+        if (perksEl) {
+          perksEl.innerHTML = `
+            <div class="flex items-start gap-2">
+              <span class="text-emerald-700 font-extrabold">✓</span>
+              <span>เติมเครดิตซ้อมทำข้อสอบเพิ่มทันที <strong>+100 ข้อ</strong> (ใช้ได้ทั้งภาค ก และ 5 วิชาเอก)</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="text-emerald-700 font-extrabold">✓</span>
+              <span>เครดิต <strong>ไม่มีวันหมดอายุ</strong> สะสมใช้ข้ามวันได้เมื่อสิทธิ์ฟรี 15 ข้อ/วันหมด</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="text-emerald-700 font-extrabold">✓</span>
+              <span>อ่านเฉลยเจาะลึกชี้จุดหลอก + สูตรจำด่วน + วิเคราะห์จุดอ่อนรายบุคคลครบทุกข้อ</span>
+            </div>
+            <div class="flex items-start gap-2 text-[#64748B] pt-1 border-t border-[#E2E8F0]">
+              <span class="text-rose-600 font-extrabold">✕</span>
+              <span><strong>ไม่รวม</strong> ห้องสอบจำลองจับเวลา, อัลบั้มเพลงช่วยจำ พ.ร.บ. และตรามงกุฎ PRO</span>
+            </div>
+          `;
+        }
+        if (albumNoteEl) albumNoteEl.classList.add('hidden');
+        if (lineBtn) {
+          lineBtn.href = 'https://line.me/R/oaMessage/%40deu6776s/?' + encodeURIComponent('สวัสดีครับครูอ้น สนใจเติมเครดิต KruRank +100 ข้อ (59 บาท) ครับ 🙏');
+        }
+        if (lineText) lineText.innerText = 'สั่งเติมเครดิต 59 ฿ ทาง LINE OA (@deu6776s)';
+        if (step3Text) step3Text.innerText = 'ชั้นที่ 5: เติมเครดิต +100 ข้อ & แจ้งเตือนครูอ้น...';
+      } else {
+        if (iconEl) {
+          iconEl.innerText = '👑';
+          iconEl.className = 'w-12 h-12 mx-auto rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center text-2xl mb-2';
+        }
+        if (titleEl) titleEl.innerText = 'อัปเกรด KruRank PRO';
+        if (subtitleEl) {
+          subtitleEl.innerText = 'แพ็กคู่หูสอบติด 390 ฿: PRO ไม่อั้น + ห้องสอบจำลอง + เพลง พ.ร.บ.';
+          subtitleEl.className = 'text-xs text-[#92400E] font-semibold mt-0.5';
+        }
+        if (perksEl) {
+          perksEl.innerHTML = `
+            <div class="flex items-start gap-2">
+              <span class="text-emerald-700 font-extrabold">✓</span>
+              <span>ปลดล็อกทำข้อสอบ <strong>ไม่อั้น</strong> (ภาค ก + 5 วิชาเอก) ตลอดฤดูกาลสอบ</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="text-emerald-700 font-extrabold">✓</span>
+              <span>ปลดล็อก <strong>ห้องสอบจำลองเสมือนจริง (จับเวลา)</strong> พร้อมสรุปคะแนนแยกหมวด</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="text-emerald-700 font-extrabold">✓</span>
+              <span><strong>แถมครบ!</strong> อัลบั้มเพลงช่วยจำ พ.ร.บ. (<strong>MP3 + สมุดเนื้อร้อง PDF</strong> มูลค่า 199 ฿)</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="text-emerald-700 font-extrabold">✓</span>
+              <span><strong>ตรามงกุฎ PRO</strong> ในทำเนียบประเทศ + การ์ดคะแนน 1080×1920 พร้อมแชร์</span>
+            </div>
+          `;
+        }
+        if (albumNoteEl) albumNoteEl.classList.remove('hidden');
+        if (lineBtn) {
+          lineBtn.href = 'https://line.me/R/oaMessage/%40deu6776s/?' + encodeURIComponent('สวัสดีครับครูอ้น สนใจสมัครแพ็กคู่หูสอบติด KruRank AI PRO + อัลบั้มเพลงช่วยจำ พ.ร.บ. โปรเปิดตัว 390 บาทครับ 🙏');
+        }
+        if (lineText) lineText.innerText = 'สั่งซื้อแพ็ก PRO 390 ฿ ทาง LINE OA (@deu6776s)';
+        if (step3Text) step3Text.innerText = 'ชั้นที่ 5: บันทึกสิทธิ์ PRO & แจ้งเตือนครูอ้น...';
+      }
+
+      if (currentSlipDataUrl && cloudUser) {
+        const submitText = document.getElementById('submitSlipBtnText');
+        if (submitText) submitText.innerText = `ตรวจสอบสลิปยอด ${amount} บาท`;
+      }
+    }
+
+    function updateProModalAuthGate() {
+      const isSignedIn = Boolean(cloudUser);
+      const guestBanner = document.getElementById('guestPaymentGateBanner');
+      const signedBadge = document.getElementById('signedInPaymentBadge');
+      const signedEmail = document.getElementById('signedInPaymentEmail');
+      const dropzone = document.getElementById('slipDropzone');
+      const dzIcon = document.getElementById('slipDropzoneIcon');
+      const dzTitle = document.getElementById('slipDropzoneTitle');
+      const dzDesc = document.getElementById('slipDropzoneDesc');
+      const submitBtn = document.getElementById('submitSlipBtn');
+      const submitText = document.getElementById('submitSlipBtnText');
+
+      if (isSignedIn) {
+        if (guestBanner) guestBanner.classList.add('hidden');
+        if (signedBadge) signedBadge.classList.remove('hidden');
+        if (signedEmail) signedEmail.innerText = cloudUser.email || cloudUser.name || 'Google';
+        if (dropzone) {
+          dropzone.className = 'touch-btn w-full border-2 border-dashed border-[#CBD5E1] hover:border-[#2563EB] bg-[#FAF8F5] hover:bg-[#EFF6FF]/40 rounded-2xl p-4 text-center transition-all';
+          dropzone.removeAttribute('aria-disabled');
+        }
+        if (dzIcon) dzIcon.innerText = '📸';
+        if (dzTitle) {
+          dzTitle.innerText = 'แตะเพื่อเลือกรูปภาพสลิป หรือ ถ่ายรูป';
+          dzTitle.className = 'text-xs font-bold text-[#1D4ED8]';
+        }
+        if (dzDesc) dzDesc.innerText = 'รองรับไฟล์ JPG, PNG จากแอปธนาคารทุกแห่ง';
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.className = 'touch-btn w-full min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm';
+        }
+        if (submitText) {
+          submitText.innerText = currentSlipDataUrl
+            ? `ตรวจสอบสลิปยอด ${selectedAmount} บาท`
+            : 'อัปโหลดสลิป & ตรวจสอบอัตโนมัติ';
+        }
+      } else {
+        if (guestBanner) guestBanner.classList.remove('hidden');
+        if (signedBadge) signedBadge.classList.add('hidden');
+        if (dropzone) {
+          dropzone.className = 'w-full border-2 border-dashed border-[#CBD5E1] bg-[#F1F5F9] opacity-75 rounded-2xl p-4 text-center cursor-not-allowed transition-all';
+          dropzone.setAttribute('aria-disabled', 'true');
+        }
+        if (dzIcon) dzIcon.innerText = '🔒';
+        if (dzTitle) {
+          dzTitle.innerText = 'กรุณาเข้าสู่ระบบ Google ก่อนแนบสลิป';
+          dzTitle.className = 'text-xs font-bold text-[#64748B]';
+        }
+        if (dzDesc) dzDesc.innerText = 'เพื่อผูกสิทธิ์ PRO / เครดิตกับบัญชีถาวร ใช้งานได้ทุกเครื่อง';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.className = 'w-full min-h-[46px] bg-[#E2E8F0] text-[#64748B] font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 cursor-not-allowed';
+        }
+        if (submitText) submitText.innerText = 'เข้าสู่ระบบ Google ก่อนอัปโหลดสลิป';
+      }
+    }
+
+    function handleSlipDropzoneClick() {
+      if (!cloudUser) {
+        showToast('🔐 กรุณาเข้าสู่ระบบ Google ก่อนแนบสลิป เพื่อให้สิทธิ์ผูกกับบัญชีถาวรทุกเครื่องครับ', 'warning');
+        const banner = document.getElementById('guestPaymentGateBanner');
+        if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      document.getElementById('slipFileInput').click();
     }
 
     function selectPlan(amount) {
@@ -2091,19 +2578,45 @@
         p59.className = 'touch-btn border border-[#E2E8F0] bg-white p-3 rounded-2xl hover:border-[#2563EB] transition-all text-center';
       }
 
+      renderPlanDetails(amount);
       generateQrCode(amount);
+    }
+
+    let lastQrAmount = null;
+    const qrPreloadCache = {};
+
+    function preloadQrCodes() {
+      [59, 390].forEach(amt => {
+        const img = new Image();
+        img.src = `https://promptpay.io/${PROMPTPAY_NUMBER}/${amt}.png`;
+        qrPreloadCache[amt] = img;
+      });
     }
 
     function generateQrCode(amount) {
       const qrEl = document.getElementById('qrcode');
-      qrEl.innerHTML = '';
-
+      if (!qrEl) return;
       const payload = `https://promptpay.io/${PROMPTPAY_NUMBER}/${amount}.png`;
-      const img = document.createElement('img');
+      let img = document.getElementById('promptPayQrImg');
+
+      // P1-4: Reuse existing QR <img> to eliminate white flash on modal re-open / plan toggle
+      if (img) {
+        if (lastQrAmount === amount && img.src === payload) return;
+        lastQrAmount = amount;
+        img.alt = `PromptPay QR Code ยอด ${amount} บาท`;
+        img.style.opacity = '0.6';
+        img.onload = () => { img.style.opacity = '1'; };
+        img.src = payload;
+        return;
+      }
+
+      lastQrAmount = amount;
+      qrEl.innerHTML = '';
+      img = document.createElement('img');
       img.id = 'promptPayQrImg';
       img.src = payload;
       img.alt = `PromptPay QR Code ยอด ${amount} บาท`;
-      img.className = 'w-36 h-36 mx-auto rounded-xl border border-[#E2E8F0] bg-white p-1 shadow-xs';
+      img.className = 'w-36 h-36 mx-auto rounded-xl border border-[#E2E8F0] bg-white p-1 shadow-xs transition-opacity duration-150';
       qrEl.appendChild(img);
     }
 
@@ -2141,6 +2654,11 @@
     }
 
     function handleSlipFileSelect(event) {
+      if (!cloudUser) {
+        event.target.value = '';
+        showToast('🔐 กรุณาเข้าสู่ระบบ Google ก่อนแนบสลิป เพื่อผูกสิทธิ์เข้าบัญชีถาวรครับ', 'warning');
+        return;
+      }
       const file = event.target.files && event.target.files[0];
       if (!file) return;
 
@@ -2247,6 +2765,13 @@
     }
 
     function submitAndVerifySlip() {
+      if (!cloudUser) {
+        showToast('🔐 กรุณาเข้าสู่ระบบ Google ก่อนอัปโหลดสลิป เพื่อให้สิทธิ์ผูกกับบัญชีถาวรทุกเครื่องครับ', 'warning');
+        const banner = document.getElementById('guestPaymentGateBanner');
+        if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
       if (!currentSlipDataUrl) {
         showToast('📸 กรุณาเลือกรูปภาพสลิปโอนเงินก่อนกดตรวจสอบครับ', 'warning');
         document.getElementById('slipFileInput').click();
@@ -2293,12 +2818,16 @@
       setTimeout(() => {
         s3.className = 'flex items-center gap-2 text-emerald-700 font-bold';
         s3.querySelector('.step-icon').innerText = '✓';
-        s3.querySelector('span:last-child').innerText = 'ชั้นที่ 5: บันทึกข้อมูลและเปิดสิทธิ์ PRO สำเร็จ!';
+        s3.querySelector('span:last-child').innerText = selectedAmount === 59
+          ? 'ชั้นที่ 5: เติมเครดิต +100 ข้อเข้าบัญชีสำเร็จ!'
+          : 'ชั้นที่ 5: บันทึกสิทธิ์ PRO + ปลดล็อกอัลบั้มเพลง พ.ร.บ. สำเร็จ!';
 
         document.getElementById('laserScanline').classList.add('hidden');
 
         btn.className = 'touch-btn w-full min-h-[46px] bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm';
-        btn.innerHTML = '<span>🎉 อนุมัติสิทธิ์ KruRank PRO สำเร็จ 100%!</span>';
+        btn.innerHTML = selectedAmount === 59
+          ? '<span>🎉 เติมเครดิต +100 ข้อสำเร็จ 100%!</span>'
+          : '<span>🎉 อนุมัติสิทธิ์ PRO + ปลดล็อกเพลง พ.ร.บ. แล้ว!</span>';
 
         playFanfareSound();
         triggerConfettiBlast();
@@ -2315,11 +2844,12 @@
             activateProState();
             syncProUpgradeToBackend(selectedAmount);
             closeProModal();
-            showToast('👑 ยินดีด้วยครับ! เปิดสิทธิ์ KruRank PRO เรียบร้อยแล้ว', 'success');
+            showToast('👑 เปิดสิทธิ์ PRO สำเร็จ! ดาวน์โหลดอัลบั้มเพลง พ.ร.บ. (MP3 + PDF) ได้ทันทีในหน้านี้ หรือขอรับซ้ำทาง LINE OA @deu6776s ครับ', 'success');
           }
           btn.disabled = false;
           btn.className = 'touch-btn w-full min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm';
           btn.innerHTML = '<span aria-hidden="true">🚀</span><span id="submitSlipBtnText">อัปโหลดสลิป &amp; ตรวจสอบอัตโนมัติ</span>';
+          updateProModalAuthGate();
         }, 1200);
       }, 2500);
     }
@@ -2329,7 +2859,12 @@
       localStorage.setItem('krurank_pro', 'true');
       const vipHeader = document.getElementById('vipBadgeHeader');
       if (vipHeader) vipHeader.classList.remove('hidden');
+      const promoStrip = document.getElementById('duoPromoStrip');
+      const albumCard = document.getElementById('proAlbumDownloadCard');
+      if (promoStrip) promoStrip.classList.add('hidden');
+      if (albumCard) albumCard.classList.remove('hidden');
       updateQuotaDisplay();
+      renderLeaderboard(currentLeaderboardFilter);
     }
 
     function devResetProState() {
@@ -2341,7 +2876,12 @@
       localStorage.removeItem('krurank_pro');
       const vipHeader = document.getElementById('vipBadgeHeader');
       if (vipHeader) vipHeader.classList.add('hidden');
+      const promoStrip = document.getElementById('duoPromoStrip');
+      const albumCard = document.getElementById('proAlbumDownloadCard');
+      if (promoStrip) promoStrip.classList.remove('hidden');
+      if (albumCard) albumCard.classList.add('hidden');
       updateQuotaDisplay();
+      renderLeaderboard(currentLeaderboardFilter);
       closeProModal();
       showToast('🔄 รีเซ็ตสิทธิ์กลับเป็นผู้ใช้ฟรี (15 ข้อ/วัน) เรียบร้อยแล้ว', 'info');
     }
@@ -2395,7 +2935,7 @@
         document.body.appendChild(toast);
       }
 
-      const base = 'fixed top-5 left-1/2 -translate-x-1/2 z-[70] max-w-sm w-[92%] px-4 py-3 rounded-2xl shadow-lg border transition-all duration-300 transform pointer-events-none text-xs sm:text-sm font-semibold flex items-center gap-2';
+      const base = 'fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] max-w-sm w-[92%] px-4 py-3 rounded-2xl shadow-lg border transition-all duration-300 transform pointer-events-none text-xs sm:text-sm font-semibold flex items-center gap-2';
       if (type === 'success') {
         toast.className = `${base} bg-emerald-50 border-emerald-300 text-emerald-950`;
       } else if (type === 'warning') {
@@ -2414,7 +2954,7 @@
       clearTimeout(toast._hideTimer);
       toast._hideTimer = setTimeout(() => {
         toast.style.opacity = '0';
-        toast.style.transform = 'translate(-50%, -14px)';
+        toast.style.transform = 'translate(-50%, 14px)';
       }, 3400);
     }
 
@@ -2722,7 +3262,7 @@
         action: 'upgradePro',
         userId: userId,
         name: candidateName,
-        planType: amount === 199 ? 'MONTHLY' : 'DUO_BUNDLE_PASS',
+        planType: amount === 59 ? 'CREDIT_TOPUP_100' : 'DUO_BUNDLE_PASS',
         amount: amount,
         slipHash: 'SLIP_' + Date.now()
       };
@@ -2797,15 +3337,63 @@
       if (name === 'mockExam') document.getElementById(name).classList.add('flex');
     }
 
-    function openMockSetup() {
-      if (!isUserPro) { openProModal(); return; }
+    function openMockPreviewModal() {
+      const m = document.getElementById('mockPreviewModal');
+      if (!m) { openProModal(390); return; }
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeMockPreviewModal() {
+      const m = document.getElementById('mockPreviewModal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function proceedToProFromMockPreview() {
+      closeMockPreviewModal();
+      openProModal(390);
+    }
+
+    function openFreeMiniMockSetup() {
+      closeMockPreviewModal();
       const m = document.getElementById('mockModal');
       m.classList.remove('hidden'); m.classList.add('flex');
+      const badge = document.getElementById('mockSetupBadge');
+      const timerNote = document.getElementById('mockCoverTimerNote');
+      const trialWrap = document.getElementById('mockTrialStartWrap');
+      const fullBtns = document.getElementById('mockFullStartBtns');
+      if (badge) badge.innerText = '🎁 ทดลองห้องสอบจริงฟรี • Mini Mock (5 ข้อ / 3 นาที)';
+      if (timerNote) timerNote.innerText = '( ทดลองฟรี 5 ข้อ • จับเวลาถอยหลัง 03:00 นาที • เสมือนห้องสอบจริง )';
+      if (trialWrap) trialWrap.classList.remove('hidden');
+      if (fullBtns) fullBtns.classList.add('hidden');
+
+      const signerInput = document.getElementById('mockCoverSignerInput');
+      const meta = document.getElementById('mockCoverCandidateMeta');
+      if (signerInput) signerInput.value = candidateName.replace(' (คุณเอง)', '');
+      if (meta) meta.innerText = `${candidateMajor} • ${candidateArea}`;
+      showMockScreen('mockSetup');
+    }
+
+    function openMockSetup() {
+      if (!isUserPro) { openMockPreviewModal(); return; }
+      const m = document.getElementById('mockModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      const badge = document.getElementById('mockSetupBadge');
+      const timerNote = document.getElementById('mockCoverTimerNote');
+      const trialWrap = document.getElementById('mockTrialStartWrap');
+      const fullBtns = document.getElementById('mockFullStartBtns');
+      if (badge) badge.innerText = '⏱️ ห้องสอบจำลองเสมือนจริง';
+      if (timerNote) timerNote.innerText = '( จับเวลาอัตโนมัติ ~72 วินาที/ข้อ • เสมือนห้องสอบจริง )';
+      if (trialWrap) trialWrap.classList.add('hidden');
+      if (fullBtns) fullBtns.classList.remove('hidden');
+
       document.getElementById('mockMineInfo').innerText = `${mockPool('mine').length} ข้อ (ภาค ก + ${candidateMajor})`;
       document.getElementById('mockAllInfo').innerText = `${KRU_QUESTIONS.length} ข้อ (ทุกหมวดวิชา)`;
-      const signer = document.getElementById('mockCoverSignerName');
+      const signerInput = document.getElementById('mockCoverSignerInput');
       const meta = document.getElementById('mockCoverCandidateMeta');
-      if (signer) signer.innerText = candidateName.replace(' (คุณเอง)', '');
+      if (signerInput) signerInput.value = candidateName.replace(' (คุณเอง)', '');
       if (meta) meta.innerText = `${candidateMajor} • ${candidateArea}`;
       showMockScreen('mockSetup');
     }
@@ -2819,14 +3407,36 @@
     }
 
     function startMock(scope) {
-      const pool = mockPool(scope);
+      // Save signed candidate name from cover sheet if user typed one
+      const signerInput = document.getElementById('mockCoverSignerInput');
+      let signedName = candidateName.replace(' (คุณเอง)', '');
+      if (signerInput) {
+        const signed = signerInput.value.trim();
+        if (signed) {
+          signedName = signed;
+          if (signed !== candidateName.replace(' (คุณเอง)', '')) {
+            candidateName = signed;
+            localStorage.setItem('krurank_user_name', candidateName);
+            initUserProfile();
+            scheduleCloudSync();
+          }
+        }
+      }
+
+      const isTrial = (scope === 'mini_trial');
+      let pool = isTrial
+        ? KRU_QUESTIONS.filter(q => q.category.includes('ภาค ก'))
+        : mockPool(scope);
       if (pool.length === 0) { showToast('ยังไม่มีข้อสอบในชุดนี้', 'warning'); return; }
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
-      const minutes = Math.max(1, Math.ceil(pool.length * 1.2));
-      mock = { qs: pool, answers: new Array(pool.length).fill(null), idx: 0, endAt: Date.now() + minutes * 60000, timerId: null };
+      if (isTrial) {
+        pool = pool.slice(0, 5);
+      }
+      const minutes = isTrial ? 3 : Math.max(1, Math.ceil(pool.length * 1.2));
+      mock = { qs: pool, answers: new Array(pool.length).fill(null), idx: 0, endAt: Date.now() + minutes * 60000, timerId: null, isTrial, signerName: signedName };
       mock.timerId = setInterval(tickMock, 1000);
       document.getElementById('mockQTotal').innerText = pool.length;
       showMockScreen('mockExam');
@@ -2907,6 +3517,10 @@
       renderLeaderboard(currentLeaderboardFilter);
 
       const pct = Math.round((correct / total) * 1000) / 10;
+      const candEl = document.getElementById('mockResultCandidate');
+      if (candEl) {
+        candEl.innerText = `👤 ผู้เข้าสอบ: ${mock.signerName || candidateName.replace(' (คุณเอง)', '')}`;
+      }
       document.getElementById('mockScorePct').innerText = pct + '%';
       document.getElementById('mockScoreLine').innerText = `ถูก ${correct} / ${total} ข้อ • ไม่ได้ตอบ ${unanswered} ข้อ`;
       const v = document.getElementById('mockVerdict');
@@ -2946,6 +3560,10 @@
         c.append(t, a, y, k, r);
         rv.appendChild(c);
       });
+      const trialUpgradeBox = document.getElementById('mockTrialUpgradeBox');
+      if (trialUpgradeBox) {
+        trialUpgradeBox.classList.toggle('hidden', !mock.isTrial || isUserPro);
+      }
       mock.timerId = null;
       showMockScreen('mockResult');
     }
@@ -2956,9 +3574,11 @@
       const accEl = document.getElementById('stickyPlayerAcc');
       const corEl = document.getElementById('stickyPlayerCorrect');
       const rankEl = document.getElementById('stickyPlayerRank');
-      if (acc !== null && accEl) {
-        accEl.innerText = acc + '%';
-        corEl.innerText = myStats.correct;
+      if (accEl) {
+        accEl.innerText = (acc !== null ? acc : 0) + '%';
+      }
+      if (corEl) {
+        corEl.innerText = `${myStats.correct || 0}/${myStats.answered || 0}`;
       }
       const r = myOverallRank();
       if (r && rankEl) rankEl.innerText = r;
@@ -2967,7 +3587,13 @@
     function openShareModal() {
       document.getElementById('shareModal').classList.remove('hidden');
       document.getElementById('shareModal').classList.add('flex');
-      drawShareCard();
+      const loader = document.getElementById('shareCanvasLoading');
+      if (loader) loader.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        drawShareCard().finally(() => {
+          if (loader) loader.classList.add('hidden');
+        });
+      });
     }
 
     function closeShareModal() {
@@ -3322,6 +3948,20 @@
       }
     }
 
+    function syncDrillDropdown(labelText) {
+      const wrapA = document.getElementById('partASelectWrap');
+      const wrapB = document.getElementById('partBSelectWrap');
+      const catSel = document.getElementById('categorySelect');
+      const drillOpt = document.getElementById('opt-cat-drill');
+      if (wrapA) wrapA.classList.remove('hidden');
+      if (wrapB) wrapB.classList.add('hidden');
+      if (drillOpt) {
+        drillOpt.hidden = false;
+        drillOpt.innerText = labelText;
+      }
+      if (catSel) catSel.value = '__drill__';
+    }
+
     function startWeaknessDrill(mode = 'wrong') {
       if (mode === 'bookmark') {
         const pool = KRU_QUESTIONS.filter(q => bookmarkBank.includes(q.id));
@@ -3331,9 +3971,11 @@
         }
         activeDrillMode = 'bookmark';
         activeQuestions = pool;
-        document.getElementById('activeDrillLabel').innerText = `โหมดทบทวนข้อที่คั่นหน้า (${pool.length} ข้อ)`;
+        const lbl = `ทบทวนข้อที่คั่นหน้า (${pool.length} ข้อ)`;
+        document.getElementById('activeDrillLabel').innerText = lbl;
         document.getElementById('activeDrillBanner').classList.remove('hidden');
         document.getElementById('catQuestionCountBadge').innerText = `${pool.length} ข้อ`;
+        syncDrillDropdown(`🔖 ${lbl}`);
         switchTab('quiz');
         currentQuestionIndex = 0;
         loadQuestion(0);
@@ -3354,9 +3996,11 @@
         pool = KRU_QUESTIONS.filter(q => q.category.includes('ภาค ก') && q.isTrap);
         activeDrillMode = 'wrong';
         activeQuestions = pool;
-        document.getElementById('activeDrillLabel').innerText = `โหมดซ้อมข้อสอบจุดดักยอดฮิต ภาค ก (${pool.length} ข้อ)`;
+        const lbl = `ซ้อมจุดดักยอดฮิต ภาค ก (${pool.length} ข้อ)`;
+        document.getElementById('activeDrillLabel').innerText = lbl;
         document.getElementById('activeDrillBanner').classList.remove('hidden');
         document.getElementById('catQuestionCountBadge').innerText = `${pool.length} ข้อ`;
+        syncDrillDropdown(`🎯 ${lbl}`);
         switchTab('quiz');
         currentQuestionIndex = 0;
         loadQuestion(0);
@@ -3366,9 +4010,11 @@
 
       activeDrillMode = 'wrong';
       activeQuestions = pool;
-      document.getElementById('activeDrillLabel').innerText = `โหมดติวซ่อมเฉพาะข้อที่พลาดบ่อย (${pool.length} ข้อ)`;
+      const lbl = `ติวข้อที่พลาดบ่อย (${pool.length} ข้อ)`;
+      document.getElementById('activeDrillLabel').innerText = lbl;
       document.getElementById('activeDrillBanner').classList.remove('hidden');
       document.getElementById('catQuestionCountBadge').innerText = `${pool.length} ข้อ`;
+      syncDrillDropdown(`🎯 ${lbl}`);
       switchTab('quiz');
       currentQuestionIndex = 0;
       loadQuestion(0);

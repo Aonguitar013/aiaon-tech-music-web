@@ -4,6 +4,14 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
 
+function getSafeNext(formData: FormData): string {
+  const nextRaw = formData.get('next')
+  if (typeof nextRaw === 'string' && nextRaw.startsWith('/') && !nextRaw.startsWith('//')) {
+    return nextRaw
+  }
+  return '/dashboard'
+}
+
 export async function login(formData: FormData) {
   const supabase = await createClient()
 
@@ -19,7 +27,7 @@ export async function login(formData: FormData) {
   }
 
   revalidatePath('/', 'layout')
-  redirect('/dashboard')
+  redirect(getSafeNext(formData))
 }
 
 export async function signup(formData: FormData) {
@@ -44,7 +52,7 @@ export async function signup(formData: FormData) {
   // Automatically sign them in or prompt for email depending on Supabase settings.
   // Assuming auto confirm for now to test.
   revalidatePath('/', 'layout')
-  redirect('/dashboard')
+  redirect(getSafeNext(formData))
 }
 
 export async function logout() {
