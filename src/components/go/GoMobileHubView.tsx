@@ -279,16 +279,21 @@ export function GoMobileHubView({
             BLOCK 1. AUTHORITY SUNLIT HERO + REAL KRU AON PORTRAIT
         ============================================================ */}
         <section className="relative overflow-hidden pt-4 pb-11 px-5 bg-gradient-to-b from-[#C7E3FF] via-[#E4F1FF] to-[#F4F8FE]">
-          {/* Real Kru Aon Portrait — crisp contrast, clear of top-right controls */}
-          <div className="pointer-events-none absolute top-11 bottom-0 -right-2 w-[54%] overflow-hidden">
+          {/* Real Kru Aon Portrait — seamless 4-edge radial alpha feather into sunlit sky */}
+          <div
+            className="pointer-events-none absolute top-4 bottom-0 -right-3 w-[60%] overflow-hidden"
+            style={{
+              WebkitMaskImage:
+                "radial-gradient(ellipse 46% 48% at 54% 50%, #000 0%, #000 48%, rgba(0,0,0,0.88) 60%, rgba(0,0,0,0.45) 76%, rgba(0,0,0,0.10) 90%, transparent 100%)",
+              maskImage:
+                "radial-gradient(ellipse 46% 48% at 54% 50%, #000 0%, #000 48%, rgba(0,0,0,0.88) 60%, rgba(0,0,0,0.45) 76%, rgba(0,0,0,0.10) 90%, transparent 100%)",
+            }}
+          >
             <img
               src="/images/kru_aon_profile.webp"
               alt="ครูอ้น จิรวัฒน์ เดชเส้ง — AiAon Tech"
-              className="h-full w-full object-cover object-top"
+              className="h-full w-full object-cover object-top scale-[1.06]"
             />
-            {/* Gentle edge blend without washing out portrait */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#DCEEFF] via-[#E4F1FF]/35 via-22% to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#F4F8FE] via-[#F4F8FE]/75 to-transparent" />
           </div>
 
           {/* Top Bar */}
@@ -451,7 +456,7 @@ export function GoMobileHubView({
         <section className="mt-6 px-5">
           <div className="flex items-center justify-between">
             <h2 className="text-[18px] font-bold tracking-tight text-[#0F172A]">
-              {t("โลกทั้ง 4 ของ AiAon", "Explore 4 Worlds")}
+              {t("โลกทั้ง 4 ใบ ของ AiAon", "Explore 4 Worlds")}
             </h2>
             {onRequestFullSite ? (
               <button

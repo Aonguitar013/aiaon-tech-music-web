@@ -26,6 +26,8 @@ import {
   Loader2,
   Send,
   RefreshCw,
+  X,
+  Eye,
 } from "lucide-react";
 import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
 import { getLineOrderUrl } from "@/lib/line";
@@ -733,7 +735,8 @@ const PUBLISH_MODES = [
 
 export function LineStickersView() {
   const { lang, t } = useSiteLang();
-  const [activePortfolioTab, setActivePortfolioTab] = useState<PortfolioSetId>("set4_yadom");
+  const [modalSetId, setModalSetId] = useState<PortfolioSetId | null>(null);
+  const [zoomStickerIdx, setZoomStickerIdx] = useState<number | null>(null);
   const [selectedPkgId, setSelectedPkgId] = useState<string>("pro-16");
   const [selectedOutfit, setSelectedOutfit] = useState<string>("office-smart");
   const [selectedPublishMode, setSelectedPublishMode] = useState<string>("iaon-store-public");
@@ -979,10 +982,10 @@ export function LineStickersView() {
     }
   };
 
-  const activePortfolio =
-    PORTFOLIO_SETS.find((p) => p.id === activePortfolioTab) || PORTFOLIO_SETS[0];
-  const activeSetFolder = activePortfolio.folder;
-  const activeCaptions = activePortfolio.captions;
+  const modalPortfolio = modalSetId
+    ? PORTFOLIO_SETS.find((p) => p.id === modalSetId) || PORTFOLIO_SETS[0]
+    : null;
+  const featuredSets = PORTFOLIO_SETS.slice(0, 4);
 
   return (
     <div className="min-h-screen bg-[#FAF8FF] text-[#1E293B] overflow-x-hidden relative pb-28">
@@ -1101,123 +1104,264 @@ export function LineStickersView() {
           </div>
         </section>
 
-        {/* ─── LIVE PORTFOLIO SHOWCASE (5 REAL PRODUCTION SETS) ─── */}
-        <div className="mb-20 rounded-3xl border border-[#E2E8F0] bg-white p-6 sm:p-10 shadow-sm">
-          <div className="flex flex-col gap-6 mb-8 pb-6 border-b border-[#E2E8F0]">
+        {/* ─── LIVE PORTFOLIO SHOWCASE (COMPACT LINE STORE 4-PACK SHELF + MODAL) ─── */}
+        <div className="mb-14 rounded-3xl border border-[#E2E8F0] bg-white p-5 sm:p-7 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5 pb-4 border-b border-[#E2E8F0]">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-prompt font-bold mb-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-prompt font-bold mb-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                <span>{t("REAL PRODUCTION GALLERY • ผลงานจริงที่ผ่านระบบ LINE Creators Market", "REAL PRODUCTION GALLERY • APPROVED ON LINE CREATORS MARKET")}</span>
+                <span>{t("LINE STORE GALLERY • ผลงานจริงที่ผ่านระบบ LINE Creators", "LINE STORE GALLERY • APPROVED REAL SETS")}</span>
               </div>
-              <h2 className="font-prompt text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
-                {t("ตัวอย่างผลงานจริง 5 สไตล์ (คนจริง • สัตว์เลี้ยง • มาสคอต 3D)", "5 Live Production Styles (People • Pets • 3D Mascots)")}
+              <h2 className="font-prompt text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                {t("ตัวอย่างผลงานจริง 4 ชุดหลัก (กดที่รูปเพื่อดูครบทุกตัว)", "4 Featured Sticker Sets (Tap Any Set to View All)")}
               </h2>
-              <p className="font-prompt text-xs sm:text-sm text-[#475569] mt-1">
+              <p className="font-prompt text-xs sm:text-sm text-[#475569] mt-0.5">
                 {t(
-                  "คลิกสลับดูตัวอย่างครบทุกแนว: คมชัดทุกคำ • ไดคัทเนี้ยบทุกรูป • รองรับทั้ง 16 และ 24 แอ็กชัน",
-                  "Switch tabs to inspect real approved sets: crisp typography • clean transparent cutouts • 8 / 16 / 24 poses"
+                  "จัดวางกะทัดรัดแบบ LINE STORE — แตะที่ชุดที่ชอบเพื่อเปิดดูสติกเกอร์ครบ 16–24 ตัวขนาดจริง",
+                  "Compact LINE STORE shelf — tap any pack to inspect all 16–24 stickers at store preview size"
                 )}
               </p>
             </div>
 
-            {/* Switch Tabs (5 Real Sets) */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              {PORTFOLIO_SETS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActivePortfolioTab(item.id)}
-                  className={`px-4 py-2.5 rounded-xl font-prompt text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer border ${
-                    activePortfolioTab === item.id
-                      ? item.activeTabClass + " border-transparent"
-                      : "bg-[#FAF8F5] text-[#475569] border-[#E2E8F0] hover:bg-[#F1ECE4] hover:text-[#0F172A]"
-                  }`}
-                >
-                  <span>{item.tabLabel}</span>
-                </button>
-              ))}
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setModalSetId(PORTFOLIO_SETS[0].id);
+                setZoomStickerIdx(null);
+              }}
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#FAF8F5] hover:bg-emerald-50 border border-[#E2E8F0] hover:border-emerald-300 text-xs font-prompt font-bold text-[#0F172A] transition-colors shrink-0 cursor-pointer"
+            >
+              <Eye className="w-3.5 h-3.5 text-[#06C755]" />
+              <span>{t(`ดูครบทั้ง ${PORTFOLIO_SETS.length} ชุด`, `View All ${PORTFOLIO_SETS.length} Sets`)}</span>
+            </button>
           </div>
 
-          {/* Collection Status Bar */}
-          <div className="mb-6 p-4 rounded-2xl bg-[#FAF8F5] border border-[#E2E8F0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <img
-                src={`/images/stickers/${activeSetFolder}/main.png`}
-                alt="Main Sticker Cover"
-                className="w-16 h-16 rounded-2xl bg-white p-1.5 border border-[#E2E8F0] object-contain shrink-0 shadow-2xs"
-              />
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-prompt text-base sm:text-lg font-extrabold text-[#0F172A]">
-                    {activePortfolio.title}
-                  </h3>
+          {/* 4 Main Featured Packs (LINE Store Shelf Style) */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            {featuredSets.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setModalSetId(item.id);
+                  setZoomStickerIdx(null);
+                }}
+                className="group text-left rounded-2xl border border-[#E2E8F0] hover:border-[#06C755] bg-[#FAF8F5] hover:bg-white p-3.5 sm:p-4 flex flex-col items-center transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md cursor-pointer"
+              >
+                <div className="w-full flex items-center justify-between mb-2">
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-bold border ${
-                      activePortfolio.isLive
-                        ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-prompt font-bold border ${
+                      item.isLive
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                         : "bg-amber-50 text-amber-800 border-amber-200"
                     }`}
                   >
-                    {activePortfolio.statusBadge}
+                    {item.isLive ? "● ON SALE" : "● รอตรวจ LINE"}
+                  </span>
+                  <span className="text-[11px] font-prompt font-semibold text-[#64748B]">
+                    {item.captions.length} {t("รูป", "pcs")}
                   </span>
                 </div>
-                <p className="font-prompt text-xs text-[#64748B] mt-1">
-                  มาตรฐานไฟล์แท้: {activeCaptions.length} รูป (`370×320 px`) + รูปปก `main.png` (`240×240 px`) + ไอคอนแท็บ `tab.png` (`96×74 px`)
-                </p>
-              </div>
-            </div>
 
-            <a
-              href={activePortfolio.storeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt text-xs font-extrabold flex items-center gap-2 transition-all shrink-0 shadow-xs"
-            >
-              <span>
-                {activePortfolio.isLive
-                  ? t("เปิดดูชุดนี้บน LINE STORE", "View Set on LINE STORE")
-                  : t("เปิดดูร้าน iAon Tech บน LINE STORE", "Visit iAon Tech on LINE STORE")}
-              </span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white border border-[#E2E8F0]/80 flex items-center justify-center p-2 mb-3 shadow-2xs">
+                  <img
+                    src={`/images/stickers/${item.folder}/main.png`}
+                    alt={item.title}
+                    loading="lazy"
+                    className="max-w-full max-h-full object-contain drop-shadow-[0_4px_10px_rgba(15,23,42,0.14)] group-hover:scale-105 transition-transform duration-200"
+                  />
+                </div>
 
-          {/* Dynamic 16 / 24 Sticker Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3.5">
-            {Array.from({ length: activeCaptions.length }, (_, idx) => {
-              const numStr = String(idx + 1).padStart(2, "0");
-              const caption = activeCaptions[idx] || `แอ็กชัน #${numStr}`;
-              return (
-                <motion.div
-                  key={`${activeSetFolder}-${numStr}`}
-                  initial={{ opacity: 0, scale: 0.92 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: idx * 0.02 }}
-                  className="group rounded-2xl bg-[#FAF8F5] hover:bg-white border border-[#E2E8F0] hover:border-[#06C755] p-3 flex flex-col items-center justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-sm"
-                >
-                  <div className="w-full flex items-center justify-between text-[10px] font-mono text-[#94A3B8] mb-1">
-                    <span>#{numStr}</span>
-                    <span className="text-[#059669] font-bold opacity-0 group-hover:opacity-100 transition-opacity">
-                      PNG ใส
-                    </span>
-                  </div>
-                  <div className="w-full aspect-square flex items-center justify-center p-1">
-                    <img
-                      src={`/images/stickers/${activeSetFolder}/${numStr}.png`}
-                      alt={caption}
-                      loading="lazy"
-                      className="max-w-full max-h-full object-contain drop-shadow-[0_4px_10px_rgba(15,23,42,0.14)] group-hover:scale-105 transition-transform duration-200"
-                    />
-                  </div>
-                  <p className="font-prompt text-[11px] font-semibold text-[#1E293B] text-center mt-2 line-clamp-1">
-                    {caption}
-                  </p>
-                </motion.div>
-              );
-            })}
+                <h3 className="font-prompt text-xs sm:text-sm font-extrabold text-[#0F172A] text-center line-clamp-2 leading-snug">
+                  {item.tabLabel}
+                </h3>
+                <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-prompt font-bold text-[#059669] group-hover:text-[#047857]">
+                  <span>{t("กดดูครบทุกตัว", "Preview all")}</span>
+                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </button>
+            ))}
           </div>
         </div>
+
+        {/* ─── LINE STORE STYLE STICKER SET PREVIEW MODAL ─── */}
+        <AnimatePresence>
+          {modalPortfolio && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => {
+                setModalSetId(null);
+                setZoomStickerIdx(null);
+              }}
+              className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 12 }}
+                transition={{ duration: 0.18 }}
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-xl max-h-[88vh] rounded-3xl bg-white border border-[#E2E8F0] shadow-2xl flex flex-col overflow-hidden"
+              >
+                {/* Modal Header (LINE Store Top Card) */}
+                <div className="p-4 sm:p-5 border-b border-[#E2E8F0] bg-[#FAF8F5] flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <img
+                      src={`/images/stickers/${modalPortfolio.folder}/main.png`}
+                      alt={modalPortfolio.title}
+                      className="w-16 h-16 rounded-2xl bg-white p-1.5 border border-[#E2E8F0] object-contain shrink-0 shadow-2xs"
+                    />
+                    <div className="min-w-0">
+                      <h3 className="font-prompt text-sm sm:text-base font-extrabold text-[#0F172A] leading-snug line-clamp-2">
+                        {modalPortfolio.title}
+                      </h3>
+                      <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-prompt font-bold border ${
+                            modalPortfolio.isLive
+                              ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                              : "bg-amber-50 text-amber-800 border-amber-200"
+                          }`}
+                        >
+                          {modalPortfolio.statusBadge}
+                        </span>
+                        <span className="text-[11px] font-prompt text-[#64748B]">
+                          • {modalPortfolio.captions.length} {t("รูป (370×320 px)", "stickers")}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="ปิดหน้าต่างตัวอย่างสติกเกอร์"
+                    onClick={() => {
+                      setModalSetId(null);
+                      setZoomStickerIdx(null);
+                    }}
+                    className="w-10 h-10 rounded-full bg-white hover:bg-slate-100 border border-[#E2E8F0] flex items-center justify-center text-[#475569] shrink-0 cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* Quick Set Switcher (All 5 Sets) */}
+                <div className="px-4 py-2.5 border-b border-[#E2E8F0] bg-white flex items-center gap-1.5 overflow-x-auto">
+                  {PORTFOLIO_SETS.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setModalSetId(item.id);
+                        setZoomStickerIdx(null);
+                      }}
+                      className={`px-3 py-1.5 rounded-full font-prompt text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer border ${
+                        modalPortfolio.id === item.id
+                          ? "bg-[#06C755] text-[#052E16] border-[#059669]"
+                          : "bg-[#FAF8F5] text-[#475569] border-[#E2E8F0] hover:bg-slate-100"
+                      }`}
+                    >
+                      {item.tabLabel}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Scrollable LINE Store 4-Column Sticker Grid (Compact Authentic Size) */}
+                <div className="p-4 sm:p-5 overflow-y-auto flex-1 bg-white">
+                  {zoomStickerIdx !== null && (
+                    <div className="mb-4 p-3 rounded-2xl bg-[#FAF8F5] border border-emerald-200 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={`/images/stickers/${modalPortfolio.folder}/${String(zoomStickerIdx + 1).padStart(2, "0")}.png`}
+                          alt={modalPortfolio.captions[zoomStickerIdx]}
+                          className="w-20 h-20 object-contain shrink-0 drop-shadow-[0_4px_10px_rgba(15,23,42,0.16)]"
+                        />
+                        <div>
+                          <span className="text-[10px] font-mono text-[#64748B]">
+                            #{String(zoomStickerIdx + 1).padStart(2, "0")} / {modalPortfolio.captions.length}
+                          </span>
+                          <p className="font-prompt text-sm font-extrabold text-[#0F172A]">
+                            “{modalPortfolio.captions[zoomStickerIdx]}”
+                          </p>
+                          <p className="font-prompt text-[11px] text-[#059669] font-semibold">
+                            PNG พื้นหลังใส • มาตรฐาน LINE STORE
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setZoomStickerIdx(null)}
+                        className="p-1.5 rounded-full hover:bg-white text-[#64748B] cursor-pointer"
+                        aria-label="ซ่อนพรีวิวขยาย"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-4 gap-2 sm:gap-2.5">
+                    {modalPortfolio.captions.map((caption, idx) => {
+                      const numStr = String(idx + 1).padStart(2, "0");
+                      const isSelected = zoomStickerIdx === idx;
+                      return (
+                        <button
+                          key={`${modalPortfolio.folder}-${numStr}`}
+                          type="button"
+                          onClick={() => setZoomStickerIdx(isSelected ? null : idx)}
+                          title={caption}
+                          className={`group rounded-xl p-1.5 flex items-center justify-center aspect-square transition-all cursor-pointer border ${
+                            isSelected
+                              ? "bg-emerald-50 border-[#06C755] ring-2 ring-[#06C755]/25"
+                              : "bg-[#FAF8F5]/60 hover:bg-white border-transparent hover:border-[#E2E8F0]"
+                          }`}
+                        >
+                          <img
+                            src={`/images/stickers/${modalPortfolio.folder}/${numStr}.png`}
+                            alt={caption}
+                            loading="lazy"
+                            className="w-16 h-16 sm:w-20 sm:h-20 object-contain group-hover:scale-105 transition-transform duration-150"
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="mt-3 text-center font-prompt text-[11px] text-[#64748B]">
+                    {t("แตะที่สติกเกอร์แต่ละตัวเพื่อขยายดูและอ่านคำพูดชัดๆ ได้เลยครับ", "Tap any sticker to zoom in and view its caption")}
+                  </p>
+                </div>
+
+                {/* Modal Footer CTA */}
+                <div className="p-3.5 sm:p-4 border-t border-[#E2E8F0] bg-[#FAF8F5] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+                  <a
+                    href={modalPortfolio.storeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 transition-colors shadow-xs"
+                  >
+                    <span>
+                      {modalPortfolio.isLive
+                        ? t("เปิดดูชุดนี้บน LINE STORE", "View on LINE STORE")
+                        : t("เปิดดูร้าน iAon Tech บน LINE STORE", "Visit Store on LINE")}
+                    </span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="#brief-form"
+                    onClick={() => {
+                      setModalSetId(null);
+                      setZoomStickerIdx(null);
+                    }}
+                    className="px-4 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-slate-50 border border-[#CBD5E1] text-[#0F172A] font-prompt text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <span>{t("สั่งทำสไตล์นี้", "Order This Style")}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* ─── 3 PRICING PACKAGES ─── */}
         <div id="packages" className="mb-20 scroll-mt-24">
