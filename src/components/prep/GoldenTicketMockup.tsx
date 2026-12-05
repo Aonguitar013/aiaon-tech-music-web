@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles, Crown, GraduationCap, CheckCircle2, QrCode, Shield, Zap } from "lucide-react";
+import { Sparkles, Crown, GraduationCap, CheckCircle2, QrCode } from "lucide-react";
 
 export interface GoldenTicketMockupProps {
   serialNo?: string;
@@ -45,7 +45,7 @@ export function GoldenTicketMockup({
 
   return (
     <div
-      className={`relative w-full ${dims.containerH} flex items-center justify-center select-none ${className}`}
+      className={`relative w-full max-w-full overflow-hidden ${dims.containerH} flex items-center justify-center select-none ${className}`}
       style={{ perspective: "1100px" }}
       onMouseEnter={() => isInteractive && setIsHovered(true)}
       onMouseLeave={() => isInteractive && setIsHovered(false)}
@@ -64,7 +64,7 @@ export function GoldenTicketMockup({
 
       {/* ──────────────── 3D GOLDEN TICKET ROOT ──────────────── */}
       <div
-        className="relative transition-transform duration-500 ease-out"
+        className="relative transition-transform duration-500 ease-out scale-[0.84] sm:scale-100"
         style={{
           transformStyle: "preserve-3d",
           transform: isHovered
@@ -151,7 +151,7 @@ export function GoldenTicketMockup({
                   <div className="text-[10px] font-black font-mono tracking-wider text-amber-300 uppercase">
                     AIAON PREP EXAM PASS
                   </div>
-                  <div className="text-[8px] text-amber-200/60 font-mono">
+                  <div className="text-[8px] text-amber-200/75 font-prompt">
                     สพฐ. • ก.ค.ศ. • สอบครูผู้ช่วย {examYear}
                   </div>
                 </div>
@@ -193,9 +193,9 @@ export function GoldenTicketMockup({
           {/* ── PERFORATED DIVIDER LINE (Dotted Tear Line with Semi-Circle Cutouts) ── */}
           <div className="relative w-0 border-r-2 border-dashed border-amber-400/50 flex flex-col justify-between items-center my-0 z-20">
             {/* Top Semi-Circle Notch */}
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#070913] border-b-2 border-amber-400/80 shadow-inner" />
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#FAF8F5] border-b-2 border-amber-400/80 shadow-inner" />
             {/* Bottom Semi-Circle Notch */}
-            <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#070913] border-t-2 border-amber-400/80 shadow-inner" />
+            <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#FAF8F5] border-t-2 border-amber-400/80 shadow-inner" />
           </div>
 
           {/* ── RIGHT SECTION: TICKET STUB (QR Code & VIP Seal) ── */}

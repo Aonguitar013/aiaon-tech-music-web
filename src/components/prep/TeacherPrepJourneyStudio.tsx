@@ -273,11 +273,11 @@ export function TeacherPrepJourneyStudio({
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] text-xs font-bold shadow-2xs">
-                <Zap className="w-3.5 h-3.5 text-[#7C3AED]" />
-                <span>ทดลองระบบช่วยครูเตรียมสอบใน 3 ขั้นตอน (Interactive Studio)</span>
+                <Zap className="w-3.5 h-3.5 text-[#7C3AED] shrink-0" />
+                <span>จำลองประสบการณ์จริง: กลุ่ม Telegram 3 รอบเวลา + AI เฉลย + เพลงช่วยจำ</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-snug">
-                ลองทำข้อสอบจริง 1 ข้อ → AI เฉลย + เพลงจำเด้งเชื่อมทันที → ปลดล็อกสิทธิ์ติวสอบ
+                ลองทำข้อสอบสไตล์ Poll Telegram 1 ข้อ → AI เฉลยจุดหลอก &amp; ฟังเพลงช่วยจำ → ปลดล็อกสิทธิ์ติว
               </h2>
             </div>
 
@@ -481,7 +481,7 @@ export function TeacherPrepJourneyStudio({
                   AI เฉลยจุดหลอก + เพลงช่วยจำ
                 </h3>
               </div>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] font-bold">
+              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-[#DDD6FE] text-[#6D28D9] font-bold whitespace-nowrap shrink-0">
                 เชื่อมข้อ {activeIdx + 1}
               </span>
             </div>
@@ -610,7 +610,7 @@ export function TeacherPrepJourneyStudio({
                 </h3>
               </div>
               {unlockedStep >= 3 && (
-                <span className="px-2 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] text-[10px] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] text-[11px] font-bold whitespace-nowrap shrink-0">
                   พร้อมลุย ✓
                 </span>
               )}
@@ -621,7 +621,7 @@ export function TeacherPrepJourneyStudio({
               <div className="p-3.5 rounded-2xl bg-white border border-[#E2E8F0] space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-[#475569]">คะแนนซ้อมรอบนี้</span>
-                  <span className="font-mono font-extrabold text-[#1D4ED8]">
+                  <span className="font-prompt tabular-nums font-extrabold text-[#1D4ED8] whitespace-nowrap">
                     {correctCount} / {answeredCount || 3} ข้อ
                   </span>
                 </div>
@@ -708,7 +708,7 @@ export function TeacherPrepJourneyStudio({
                     </button>
                   ) : (
                     <a
-                      href="#pricing"
+                      href="#join-telegram"
                       className="min-h-[44px] px-2 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] font-bold text-xs flex items-center justify-center gap-1 transition-all"
                     >
                       <span>เทียบแพ็กเกจ</span>
