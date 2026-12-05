@@ -248,15 +248,21 @@ async function buildSmartAutoReply(
     !text.includes("รบกวนขอเลข") &&
     !text.includes("VIP Setup");
 
+  const normalizedEduShort = lower
+    .replace(/[!！?.？🙏💛🐱😊\s]+$/g, "")
+    .replace(/(ครับผม|นะครับ|นะคะ|นะค่ะ|ครับ|ค่ะ|คะ)+$/g, "")
+    .trim();
+
   if (
     isShortEduKeyword &&
-    (text === "ของฟรี" ||
-      text === "ฟรี" ||
-      text === "รับฟรี" ||
-      text === "ใบงานฟรี" ||
-      text === "แผนที่ภารกิจ" ||
+    (normalizedEduShort === "ของฟรี" ||
+      normalizedEduShort === "ฟรี" ||
+      normalizedEduShort === "รับฟรี" ||
+      normalizedEduShort === "ใบงานฟรี" ||
+      normalizedEduShort === "แผนที่ภารกิจ" ||
+      normalizedEduShort === "ขอของฟรี" ||
       text.includes("ขอรับของฟรี") ||
-      lower === "mission passport")
+      normalizedEduShort === "mission passport")
   ) {
     const customerName = await getLineUserDisplayName(userId, lineAccessToken);
     if (userId) {
@@ -296,11 +302,11 @@ async function buildSmartAutoReply(
 
   if (
     isShortEduKeyword &&
-    (text === "สนใจชุดเต็ม" ||
-      text === "ชุดเต็ม" ||
-      text === "สนใจ Boxset" ||
-      text === "สนใจboxset" ||
-      lower === "boxset")
+    (normalizedEduShort === "สนใจชุดเต็ม" ||
+      normalizedEduShort === "ชุดเต็ม" ||
+      normalizedEduShort === "สนใจ boxset" ||
+      normalizedEduShort === "สนใจboxset" ||
+      normalizedEduShort === "boxset")
   ) {
     const customerName = await getLineUserDisplayName(userId, lineAccessToken);
     if (userId) {

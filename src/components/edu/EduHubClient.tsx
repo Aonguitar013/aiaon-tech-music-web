@@ -263,7 +263,7 @@ export function EduHubClient() {
                   className="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-900 underline underline-offset-4"
                 >
                   <Gift className="w-4 h-4 text-emerald-600" />
-                  <span>Boxset 9 ชุดใหญ่ 349฿ (Home) / 499฿ (Class) แถมสติกเกอร์แก๊ง 6 แมว!</span>
+                  <span>{t("Boxset 9 ชุดใหญ่ 349฿ (Home) / 499฿ (Class) แถมสติกเกอร์แก๊ง 6 แมว!", "9-Product Boxset 349฿ (Home) / 499฿ (Class) + Free 6-Cats Stickers!")}</span>
                 </a>
               </div>
             </div>
@@ -900,7 +900,7 @@ export function EduHubClient() {
                 </div>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-[#1E293B]">
                   {t(
-                    "🏆 เหมา Boxset ครบ 9 ชุดใหญ่แก๊ง 6 แมว (พร้อมขายทันที 100%)",
+                    "🏆 เหมา Boxset ครบ 9 ชุดใหญ่แก๊ง 6 แมว (พร้อมดาวน์โหลดทันที 100%)",
                     "🏆 Complete 9-Product 6-Cats Boxset (Instant Digital Download)"
                   )}
                 </h3>
