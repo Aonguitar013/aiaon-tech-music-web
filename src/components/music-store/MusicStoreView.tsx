@@ -191,6 +191,27 @@ export function MusicStoreView() {
     }
   };
 
+  const customConsultMsg =
+    "สวัสดีครับครูอ้น สนใจสอบถามเพลงช่วยจำ / BGM คลิป ว.PA หรือสั่งแต่งเพลงเฉพาะโรงเรียน/แบรนด์ครับ 🎵✨";
+
+  const handleCustomConsultClick = (e: React.MouseEvent) => {
+    if (!isMobileDevice()) {
+      e.preventDefault();
+      openLineModal({
+        title: "ปรึกษาเลือกเพลง / สั่งแต่งเพลงเฉพาะทาง LINE",
+        price: "ฟรี",
+        message: customConsultMsg,
+      });
+    }
+  };
+
+  const jumpToMusicCategory = (cat: MusicCategory) => {
+    setSelectedCategory(cat);
+    document
+      .getElementById("album-filter")
+      ?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <div className="w-full min-h-screen bg-[#F5FAF9] text-[#1E293B] font-prompt overflow-x-hidden pb-36">
       {/* =================================================================
@@ -272,10 +293,10 @@ export function MusicStoreView() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-2.5 pt-2">
                 <a
                   href="#tracklist"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-sm shadow-sm transition-all"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 rounded-2xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-sm shadow-sm transition-all"
                 >
                   <Play className="w-4 h-4 fill-current" />
                   <span>{t("ทดลองฟังแทร็กทั้งหมด", "Preview All Tracks")}</span>
@@ -287,11 +308,57 @@ export function MusicStoreView() {
                   onClick={handleBundleBuyClick}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-orange-50 text-[#0F172A] border border-[#FED7AA] font-bold text-sm transition-all"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 rounded-2xl bg-white hover:bg-orange-50 text-[#0F172A] border border-[#FED7AA] font-bold text-sm transition-all"
                 >
                   <Sparkles className="w-4 h-4 text-[#EA580C]" />
-                  <span>{t("เหมาคลังเพลงทั้งหมด 590 ฿", "All-Access Audio Bundle (590 ฿)")}</span>
+                  <span>{t("เหมาคลัง 37+ แทร็ก (590 ฿ • เฉลี่ย 16฿)", "All 37+ Tracks (590 ฿)")}</span>
                 </a>
+                <a
+                  href={getLineOrderUrl(customConsultMsg)}
+                  onClick={handleCustomConsultClick}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-3 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold text-xs sm:text-sm shadow-2xs transition-all"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>{t("ทัก LINE สั่งแต่งเพลง", "Chat on LINE")}</span>
+                </a>
+              </div>
+
+              {/* Identity Mirroring Bar (1-Tap Audio Use-Case -> Instant Jump) */}
+              <div className="pt-3 flex flex-col sm:flex-row sm:items-center gap-2">
+                <span className="text-xs font-extrabold text-[#475569] shrink-0">
+                  {t("🎯 หาเพลงไปใช้ทำอะไร? จิ้มตรงงาน:", "🎯 Jump to your use case:")}
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  <a
+                    href="#kids-playlist"
+                    className="px-3 py-1.5 rounded-full bg-white hover:bg-[#FFF7ED] border border-[#E2E8F0] hover:border-[#EA580C] text-xs font-bold text-[#334155] hover:text-[#C2410C] transition-colors"
+                  >
+                    {t("👶 เพลงเด็ก (9 เพลงจริง)", "👶 Kids Songs (9)")}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => jumpToMusicCategory("MNEMONIC")}
+                    className="px-3 py-1.5 rounded-full bg-white hover:bg-[#FFF7ED] border border-[#E2E8F0] hover:border-[#EA580C] text-xs font-bold text-[#334155] hover:text-[#C2410C] transition-colors cursor-pointer"
+                  >
+                    {t("🎧 สอบครูผู้ช่วย", "🎧 Exam Songs")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => jumpToMusicCategory("BGM_PA")}
+                    className="px-3 py-1.5 rounded-full bg-white hover:bg-[#FFF7ED] border border-[#E2E8F0] hover:border-[#EA580C] text-xs font-bold text-[#334155] hover:text-[#C2410C] transition-colors cursor-pointer"
+                  >
+                    {t("🎬 BGM คลิป ว.PA", "🎬 Video BGM")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => jumpToMusicCategory("CUSTOM")}
+                    className="px-3 py-1.5 rounded-full bg-white hover:bg-[#FFF7ED] border border-[#E2E8F0] hover:border-[#EA580C] text-xs font-bold text-[#334155] hover:text-[#C2410C] transition-colors cursor-pointer"
+                  >
+                    {t("🎸 สั่งแต่งเพลงเฉพาะ", "🎸 Custom Song")}
+                  </button>
+                </div>
               </div>
             </motion.div>
 
@@ -407,7 +474,10 @@ export function MusicStoreView() {
         />
 
         {/* Clean Category Bar */}
-        <div className="rounded-3xl bg-white border border-[#E2E8F0] p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div
+          id="album-filter"
+          className="scroll-mt-24 rounded-3xl bg-white border border-[#E2E8F0] p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
           <div className="flex flex-wrap items-center gap-2">
             {CATEGORIES.map((cat) => {
               const Icon = cat.icon;
@@ -429,7 +499,7 @@ export function MusicStoreView() {
               );
             })}
           </div>
-          <div className="text-xs font-mono text-[#64748B] flex items-center gap-1.5">
+          <div className="text-xs font-prompt font-semibold text-[#64748B] flex items-center gap-1.5">
             <Volume2 className="w-4 h-4 text-[#EA580C]" />
             <span>
               {t(
@@ -442,14 +512,14 @@ export function MusicStoreView() {
 
         {/* Apple Music / Bandcamp Style Quick-Listen Tracklist */}
         <div className="rounded-3xl bg-white border border-[#E2E8F0] overflow-hidden shadow-2xs">
-          <div className="px-5 py-3.5 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-between text-[11px] font-mono font-bold text-[#64748B] uppercase tracking-wider">
+          <div className="px-5 py-3.5 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-between text-[11px] font-prompt font-bold text-[#64748B] tracking-wide">
             <span>
               {t(
-                "QUICK AUDITION TRACKLIST (กดฟังเทียบทุกชุดในคลิกเดียว)",
-                "QUICK AUDITION TRACKLIST (1-CLICK LIVE PREVIEW)"
+                "QUICK AUDITION TRACKLIST • กดฟังเทียบทุกชุดในคลิกเดียว",
+                "QUICK AUDITION TRACKLIST • 1-CLICK LIVE PREVIEW"
               )}
             </span>
-            <span className="hidden sm:inline">BPM / DURATION / PRICE</span>
+            <span className="hidden sm:inline font-mono">BPM / DURATION / PRICE</span>
           </div>
           <div className="divide-y divide-[#F1F5F9]">
             {filteredProducts.map((item, idx) => {
@@ -705,17 +775,59 @@ export function MusicStoreView() {
         </div>
 
         {/* =================================================================
-            4. SUPER AUDIO BUNDLE BANNER
+            3.5 3-LAYER COPYRIGHT-FREE RISK REVERSAL GUARANTEE
         ================================================================= */}
-        <section className="rounded-3xl p-8 sm:p-12 border border-[#FED7AA] bg-linear-to-r from-[#FFF7ED] via-white to-[#F0FDFA] text-center space-y-5 shadow-2xs">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{t("SUPER AUDIO BUNDLE • เหมาคลังเพลงสุดคุ้ม", "SUPER AUDIO BUNDLE • ALL-IN-ONE VAULT")}</span>
-          </span>
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/75 p-4 sm:p-5">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+            <div className="flex items-center gap-2.5 shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#06C755] text-[#052E16] flex items-center justify-center shadow-2xs">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-sm font-extrabold text-[#0F172A]">
+                  {t("การันตีปลอดลิขสิทธิ์ 3 ชั้น 100%", "3-Layer 100% Copyright-Safe Guarantee")}
+                </div>
+                <div className="text-[11px] text-emerald-800 font-semibold">
+                  {t("ใช้ลง YouTube / TikTok / คลิป ว.PA สบายใจ", "Safe for YouTube, TikTok & School Videos")}
+                </div>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
+              {[
+                t("1. แนบใบรับรองสิทธิ์ทุกชุด ไม่โดนดูดเสียงหรือติดเหลือง", "1. Includes copyright license — zero claims"),
+                t("2. มิกซ์ EQ หลบเสียงพูดครูโดยเฉพาะ ใส่คลอคลิปสอนชัด 100%", "2. Voice-friendly EQ mix for clear narration"),
+                t("3. โหลดไฟล์ WAV/MP3 เก็บใช้ตลอดชีพ ไม่มีค่ารายเดือน 0 ฿", "3. Lifetime WAV/MP3 download — 0 monthly fees"),
+              ].map((rule, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl bg-white/90 border border-emerald-200/80 px-3 py-2 text-xs font-bold text-[#1E293B] leading-snug"
+                >
+                  {rule}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* =================================================================
+            4. SUPER AUDIO BUNDLE BANNER (UNIT-PRICE ANCHOR: 16 ฿ / TRACK)
+        ================================================================= */}
+        <section className="rounded-3xl p-8 sm:p-12 border-2 border-[#FED7AA] bg-linear-to-r from-[#FFF7ED] via-white to-[#F0FDFA] text-center space-y-5 shadow-2xs">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>{t("SUPER AUDIO BUNDLE • ประหยัด 60%", "SUPER AUDIO BUNDLE • SAVE 60%")}</span>
+            </span>
+            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-extrabold">
+              <span>{t("เฉลี่ยเพียง 16 ฿ / แทร็ก (ครบ 37+ แทร็ก)", "Only 16 ฿ / track (37+ tracks)")}</span>
+            </span>
+          </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] max-w-3xl mx-auto leading-tight">
             {t("เหมารวมเพลงช่วยจำ + BGM คลิป ว.PA ปลอดลิขสิทธิ์ทั้งหมด", "Get Every Study Song + 100% Royalty-Free BGM Track")}{" "}
             <span className="text-[#EA580C]">{t("เพียง 590 ฿", "Only 590 ฿")}</span>{" "}
-            {t("(ปกติ 1,470 ฿)", "(Reg. 1,470 ฿)")}
+            <span className="text-lg sm:text-2xl font-bold text-[#94A3B8] line-through">
+              {t("1,470 ฿", "1,470 ฿")}
+            </span>
           </h2>
           <p className="text-xs sm:text-sm text-[#475569] max-w-2xl mx-auto leading-relaxed">
             {t(
@@ -723,7 +835,7 @@ export function MusicStoreView() {
               "Includes all 10 exam memory tracks + 27 Acoustic & Lo-Fi royalty-free BGM tracks with copyright certificate + studio backing tracks for lifetime use."
             )}
           </p>
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <a
               href={getLineOrderUrl(
                 "สวัสดีครับครูอ้น สนใจโปรโมชันเหมา '🎵 Super Audio Bundle (เพลงช่วยจำ 10 เพลง + BGM ปลอดลิขสิทธิ์ 27 แทร็ก + Backing Track)' ราคาพิเศษ 590 บาทครับ รบกวนขอ QR พร้อมเพย์ด้วยครับ 🙏"
@@ -731,11 +843,21 @@ export function MusicStoreView() {
               onClick={handleBundleBuyClick}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-[#0F172A] hover:bg-[#EA580C] text-white font-extrabold text-sm sm:text-base shadow-sm transition-all cursor-pointer"
+              className="inline-flex items-center gap-2.5 min-h-[48px] px-7 py-3.5 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold text-sm sm:text-base shadow-sm transition-all cursor-pointer"
             >
               <Disc className="w-5 h-5" />
               <span>{t("รับโปรเหมาคลังเพลง 590 ฿ ทันที", "Get Super Audio Bundle (590 ฿)")}</span>
               <ArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href={getLineOrderUrl(customConsultMsg)}
+              onClick={handleCustomConsultClick}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 min-h-[48px] px-5 py-3.5 rounded-2xl bg-white hover:bg-[#FFF7ED] border border-[#CBD5E1] text-[#0F172A] font-bold text-xs sm:text-sm transition-all"
+            >
+              <Mic2 className="w-4 h-4 text-[#EA580C]" />
+              <span>{t("หรือทักสั่งแต่งเพลงเฉพาะโรงเรียน", "Or Request Custom Song")}</span>
             </a>
           </div>
         </section>
