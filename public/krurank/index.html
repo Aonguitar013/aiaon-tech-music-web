@@ -279,29 +279,47 @@
     <!-- ==================== TAB 1: PRACTICE ARENA (ทำข้อสอบ) ==================== -->
     <section id="tab-quiz" class="block space-y-4">
 
-      <!-- Category Selector Card -->
+      <!-- PRO EXAM MODE & SUBJECT SELECTOR CARD (Default: ภาค ก + 4 วิชาย่อย | แยกโหมด ภาค ข) -->
       <div class="editorial-card rounded-3xl p-4 space-y-3">
+        <!-- Segmented Mode Switcher: ภาค ก vs ภาค ข -->
+        <div class="grid grid-cols-2 gap-1.5 bg-[#FAF8F5] p-1 rounded-2xl border border-[#E2E8F0]" role="tablist" aria-label="เลือกภาคการสอบ">
+          <button type="button" role="tab" aria-selected="true" id="modeBtn-partA" onclick="switchExamPart('partA')" class="touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold bg-[#2563EB] text-white shadow-xs transition-all">
+            📜 ภาค ก (ทุกเอก)
+          </button>
+          <button type="button" role="tab" aria-selected="false" id="modeBtn-partB" onclick="switchExamPart('partB')" class="touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] transition-all">
+            🎓 ภาค ข (วิชาเอก)
+          </button>
+        </div>
+
         <div class="flex items-center justify-between gap-2">
-          <label for="categorySelect" class="flex items-center gap-1.5 text-sm font-bold text-[#0F172A] cursor-pointer">
+          <label for="categorySelect" id="categorySelectLabel" class="flex items-center gap-1.5 text-sm font-bold text-[#0F172A] cursor-pointer">
             <span aria-hidden="true">📂</span>
-            <span>เลือกหมวดข้อสอบ / วิชาเอก</span>
+            <span>เลือกวิชาย่อยในภาค ก</span>
           </label>
           <span id="catQuestionCountBadge" class="text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-1 rounded-full flex-shrink-0">
-            36 ข้อ
+            20 ข้อ
           </span>
         </div>
 
-        <div class="relative">
+        <!-- Dropdown for ภาค ก Sub-subjects -->
+        <div id="partASelectWrap">
           <select id="categorySelect" onchange="setQuizCategory(this.value)" class="w-full min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-sm rounded-xl py-2.5 px-3.5 transition-all cursor-pointer">
-            <option value="all" id="opt-cat-all">🌟 รวมทุกหมวด (พร้อมสอบ)</option>
-            <option value="partA" id="opt-cat-partA">📜 ภาค ก: กฎหมาย &amp; วินัยข้าราชการครู</option>
-            <optgroup label="── ภาค ข: วิชาเอกเฉพาะทาง ──">
-              <option value="music" id="opt-cat-music">🎵 วิชาเอกดนตรีสากล</option>
-              <option value="early" id="opt-cat-early">🧸 วิชาเอกปฐมวัย</option>
-              <option value="thai" id="opt-cat-thai">📖 วิชาเอกภาษาไทย</option>
-              <option value="math" id="opt-cat-math">📐 วิชาเอกคณิตศาสตร์</option>
-              <option value="comp" id="opt-cat-comp">💻 วิชาเอกคอมพิวเตอร์</option>
-            </optgroup>
+            <option value="partA_all" id="opt-cat-partA_all">🌟 รวมภาค ก ทุกวิชา</option>
+            <option value="teacher_ethics" id="opt-cat-teacher_ethics">⚖️ วินัยข้าราชการครู / คุรุสภา / ลงโทษนักเรียน</option>
+            <option value="edu_law" id="opt-cat-edu_law">🏫 พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก / คนพิการ</option>
+            <option value="gov_law" id="opt-cat-gov_law">🏛️ กฎหมายราชการ (รธน. / ปกครอง / ละเมิด / ข้อมูลฯ)</option>
+            <option value="general_pa" id="opt-cat-general_pa">🌟 ความรอบรู้ / วิทยฐานะ ว.PA / จริยธรรม</option>
+          </select>
+        </div>
+
+        <!-- Dropdown for ภาค ข Majors (Hidden by default) -->
+        <div id="partBSelectWrap" class="hidden">
+          <select id="majorSelect" onchange="setQuizCategory(this.value)" aria-label="เลือกสาขาวิชาเอก ภาค ข" class="w-full min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-sm rounded-xl py-2.5 px-3.5 transition-all cursor-pointer">
+            <option value="music" id="opt-cat-music">🎵 วิชาเอกดนตรีสากล</option>
+            <option value="early" id="opt-cat-early">🧸 วิชาเอกปฐมวัย</option>
+            <option value="thai" id="opt-cat-thai">📖 วิชาเอกภาษาไทย</option>
+            <option value="math" id="opt-cat-math">📐 วิชาเอกคณิตศาสตร์</option>
+            <option value="comp" id="opt-cat-comp">💻 วิชาเอกคอมพิวเตอร์</option>
           </select>
         </div>
 
@@ -310,6 +328,17 @@
           <span aria-hidden="true">⏱️</span>
           <span>ห้องสอบจำลองเสมือนจริง (จับเวลา)</span>
           <span class="text-xs bg-[#F59E0B] text-[#0F172A] px-2 py-0.5 rounded-full font-extrabold">PRO</span>
+        </button>
+      </div>
+
+      <!-- Active Personal Drill Banner (Shown only when drilling wrong/bookmarked questions) -->
+      <div id="activeDrillBanner" class="hidden editorial-card rounded-2xl p-3 bg-[#EFF6FF] border-[#BFDBFE] flex items-center justify-between gap-2 text-xs">
+        <div class="font-bold text-[#1D4ED8] flex items-center gap-1.5 min-w-0">
+          <span aria-hidden="true">🎯</span>
+          <span id="activeDrillLabel" class="truncate">โหมดติวเฉพาะข้อที่พลาดบ่อย</span>
+        </div>
+        <button type="button" onclick="exitPersonalDrill()" class="touch-btn bg-white border border-[#BFDBFE] text-[#1D4ED8] font-bold px-3 py-1.5 rounded-xl flex-shrink-0">
+          กลับภาค ก
         </button>
       </div>
 
@@ -359,10 +388,13 @@
             <!-- Generated Dynamically -->
           </div>
 
-          <!-- Subtle Paper Footer Note -->
+          <!-- Subtle Paper Footer Note + Bookmark Action -->
           <div class="mt-4 pt-2.5 border-t border-dashed border-[#CBD5E1] flex items-center justify-between gap-2 text-xs text-[#64748B]">
-            <span class="font-exam">✎ แตะวงกลมคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว</span>
-            <span class="text-[#2563EB] font-semibold flex-shrink-0">เฉลยทันที</span>
+            <span class="font-exam truncate">✎ แตะวงกลมคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว</span>
+            <button type="button" id="bookmarkBtn" onclick="toggleCurrentBookmark()" class="touch-btn min-h-[36px] inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-[#E2E8F0] bg-[#FAF8F5] hover:bg-[#FEF9EF] text-[#475569] font-semibold flex-shrink-0">
+              <span id="bookmarkIcon" aria-hidden="true">🔖</span>
+              <span id="bookmarkLabel">คั่นหน้า</span>
+            </button>
           </div>
         </div>
       </article>
@@ -529,7 +561,7 @@
 
     </section>
 
-    <!-- ==================== TAB 3: WEAKNESS RADAR (เจาะจุดอ่อน) ==================== -->
+    <!-- ==================== TAB 3: PERSONAL WEAKNESS RADAR (เจาะจุดอ่อนเฉพาะบุคคล) ==================== -->
     <section id="tab-weakness" class="hidden space-y-4">
 
       <div class="editorial-card rounded-3xl p-5 space-y-4">
@@ -537,76 +569,57 @@
           <div>
             <h2 class="font-extrabold text-base sm:text-lg text-[#0F172A] flex items-center gap-1.5">
               <span aria-hidden="true">🎯</span>
-              <span>วิเคราะห์เจาะจุดอ่อนรายบุคคล</span>
+              <span>ติวเฉพาะจุดอ่อนรายบุคคล</span>
             </h2>
-            <p class="text-xs text-[#475569] mt-0.5">ประมวลผลจากการตอบข้อสอบย้อนหลังของคุณครู</p>
+            <p class="text-xs text-[#475569] mt-0.5">คำนวณสดจากสถิติการตอบข้อสอบจริงของคุณครู</p>
           </div>
-          <span class="text-xs bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-full font-bold flex-shrink-0">
-            พบ 2 จุดวิกฤต
+          <span id="weaknessSummaryBadge" class="text-xs bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] px-2.5 py-1 rounded-full font-bold flex-shrink-0">
+            เริ่มเก็บสถิติ
           </span>
         </div>
 
-        <!-- Radar Progress Bars (Prompt font on Thai, zero font-mono) -->
-        <div class="space-y-3.5">
-          <div>
-            <div class="flex justify-between gap-2 text-xs mb-1.5">
-              <span class="text-[#1E293B] font-semibold">พ.ร.บ. ระเบียบข้าราชการครู (โทษทางวินัย)</span>
-              <span class="text-rose-700 font-bold flex-shrink-0">42% (วิกฤต)</span>
-            </div>
-            <div class="w-full bg-[#F1F5F9] h-2.5 rounded-full overflow-hidden">
-              <div class="bg-rose-500 h-full w-[42%] rounded-full"></div>
-            </div>
+        <!-- Personal Summary Pills -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-3 text-center">
+            <div id="wrongBankCount" class="font-num tabular-nums text-2xl font-extrabold text-rose-700">0</div>
+            <div class="text-xs font-semibold text-rose-900 mt-0.5">ข้อที่พลาดบ่อย</div>
           </div>
-
-          <div>
-            <div class="flex justify-between gap-2 text-xs mb-1.5">
-              <span class="text-[#1E293B] font-semibold">อำนาจหน้าที่ ก.ค.ศ. vs กมว. คุรุสภา</span>
-              <span class="text-[#92400E] font-bold flex-shrink-0">48% (จุดเสี่ยง)</span>
-            </div>
-            <div class="w-full bg-[#F1F5F9] h-2.5 rounded-full overflow-hidden">
-              <div class="bg-[#F59E0B] h-full w-[48%] rounded-full"></div>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex justify-between gap-2 text-xs mb-1.5">
-              <span class="text-[#1E293B] font-semibold">พ.ร.บ. การศึกษาแห่งชาติ (ภาคบังคับ/ขั้นพื้นฐาน)</span>
-              <span class="text-emerald-700 font-bold flex-shrink-0">88% (ผ่านเกณฑ์ดี)</span>
-            </div>
-            <div class="w-full bg-[#F1F5F9] h-2.5 rounded-full overflow-hidden">
-              <div class="bg-emerald-500 h-full w-[88%] rounded-full"></div>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex justify-between gap-2 text-xs mb-1.5">
-              <span class="text-[#1E293B] font-semibold">จิตวิทยาการเรียนรู้ &amp; การแนะแนว</span>
-              <span class="text-[#1D4ED8] font-bold flex-shrink-0">92% (ดีเยี่ยม)</span>
-            </div>
-            <div class="w-full bg-[#F1F5F9] h-2.5 rounded-full overflow-hidden">
-              <div class="bg-[#2563EB] h-full w-[92%] rounded-full"></div>
-            </div>
+          <div class="bg-[#FEF9EF] border border-[#FDE68A] rounded-2xl p-3 text-center">
+            <div id="bookmarkBankCount" class="font-num tabular-nums text-2xl font-extrabold text-[#92400E]">0</div>
+            <div class="text-xs font-semibold text-[#78350F] mt-0.5">ข้อที่คั่นหน้าไว้ทวน</div>
           </div>
         </div>
 
-        <!-- AI Advice Box -->
+        <!-- Dynamic Subject Mastery Bars -->
+        <div id="weaknessBarsContainer" class="space-y-3.5">
+          <!-- Rendered Dynamically from real localStorage stats -->
+        </div>
+
+        <!-- Dynamic Personalized Advice Box -->
         <div class="bg-[#FAF8F5] rounded-2xl p-3.5 border border-[#E2E8F0] flex items-start gap-3">
           <div class="w-10 h-10 rounded-xl p-0.5 bg-[#EFF6FF] border border-[#BFDBFE] flex-shrink-0">
             <img src="assets/me.png" alt="ครูอ้น" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='https://www.aiaon.tech/me.png'">
           </div>
           <div>
-            <span class="text-xs font-extrabold text-[#1D4ED8]">คำแนะนำจากครูอ้น</span>
-            <p class="text-xs sm:text-sm text-[#1E293B] leading-relaxed mt-1">
-              "คุณครูทำได้ดีมากในพาร์ทจิตวิทยา แต่จุดที่อันตรายมากคือ <strong class="text-rose-700">การสับสนระหว่าง 'ให้ออก' กับ 'ปลดออก'</strong> และอำนาจ กมว. ในการพักใช้/เพิกถอนใบอนุญาต แนะนำให้เปิดโหมดเจาะจุดอ่อนซ้ำทันทีครับ!"
+            <span class="text-xs font-extrabold text-[#1D4ED8]">คำแนะนำเฉพาะบุคคลจากครูอ้น</span>
+            <p id="personalAdviceText" class="text-xs sm:text-sm text-[#1E293B] leading-relaxed mt-1">
+              ลองซ้อมทำข้อสอบภาค ก สัก 3–5 ข้อ ระบบจะเก็บข้อที่คุณครูตอบผิดและจัดชุดติวซ่อมเฉพาะบุคคลให้ทันทีครับ!
             </p>
           </div>
         </div>
 
-        <!-- Drill Button -->
-        <button type="button" onclick="startWeaknessDrill()" class="touch-btn w-full min-h-[48px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm py-3 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2">
-          <span aria-hidden="true">🎯</span>
-          <span>ลุยโหมดเจาะจุดอ่อน (สุ่มเฉพาะข้อที่เคยผิด)</span>
-        </button>
+        <!-- Personal Drill Action Buttons -->
+        <div class="space-y-2.5">
+          <button type="button" id="btnDrillWrong" onclick="startWeaknessDrill('wrong')" class="touch-btn w-full min-h-[48px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm py-3 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2">
+            <span aria-hidden="true">🎯</span>
+            <span id="btnDrillWrongLabel">ลุยติวเฉพาะข้อที่พลาดบ่อย (หรือข้อจุดดัก)</span>
+          </button>
+
+          <button type="button" id="btnDrillBookmark" onclick="startWeaknessDrill('bookmark')" class="touch-btn w-full min-h-[46px] bg-white hover:bg-[#FEF9EF] text-[#92400E] border border-[#FDE68A] font-bold text-sm py-2.5 px-4 rounded-2xl flex items-center justify-center gap-2">
+            <span aria-hidden="true">🔖</span>
+            <span id="btnDrillBookmarkLabel">ทบทวนข้อที่คั่นหน้าไว้ (0 ข้อ)</span>
+          </button>
+        </div>
       </div>
 
     </section>
@@ -722,24 +735,24 @@
         </div>
       </div>
 
-      <!-- Pricing Options Selector (Synced with /teacher-prep: 390 THB Duo Bundle) -->
+      <!-- Pricing Options Selector (Credit Top-Up 59 THB vs Duo Bundle PRO 390 THB) -->
       <div class="grid grid-cols-2 gap-2.5 mb-4 text-center">
-        <button type="button" onclick="selectPlan(199)" id="plan-199" class="touch-btn border border-[#E2E8F0] bg-white p-3 rounded-2xl hover:border-[#2563EB] transition-all text-center">
-          <div class="text-xs text-[#475569] font-semibold">PRO รายเดือน</div>
-          <div class="text-lg font-extrabold text-[#0F172A] font-num tabular-nums my-0.5">199 ฿</div>
-          <div class="text-xs text-[#64748B]">ใช้งานได้ 30 วัน</div>
+        <button type="button" onclick="selectPlan(59)" id="plan-59" class="touch-btn border border-[#E2E8F0] bg-white p-3 rounded-2xl hover:border-[#2563EB] transition-all text-center">
+          <div class="text-xs text-[#1D4ED8] font-bold">⚡ เติมเครดิตซ้อมเพิ่ม</div>
+          <div class="text-lg font-extrabold text-[#0F172A] font-num tabular-nums my-0.5">59 ฿</div>
+          <div class="text-xs text-[#475569] font-medium">+100 ข้อ ไม่มีวันหมดอายุ</div>
         </button>
 
         <button type="button" onclick="selectPlan(390)" id="plan-390" class="touch-btn border-2 border-[#F59E0B] bg-[#FEF9EF] p-3 rounded-2xl transition-all shadow-sm relative text-center">
           <span class="absolute -top-2.5 right-2 bg-[#F59E0B] text-[#0F172A] text-[11px] font-extrabold px-2 py-0.5 rounded-full">
             โปรเปิดตัว
           </span>
-          <div class="text-xs text-[#92400E] font-bold">แพ็กคู่หูสอบติด</div>
+          <div class="text-xs text-[#92400E] font-bold">แพ็กคู่หูสอบติด PRO</div>
           <div class="flex items-baseline justify-center gap-1 my-0.5">
             <span class="text-lg font-extrabold text-[#0F172A] font-num tabular-nums">390 ฿</span>
             <span class="text-xs text-[#64748B] line-through font-num">499</span>
           </div>
-          <div class="text-xs text-emerald-700 font-bold">PRO + เพลง พ.ร.บ.</div>
+          <div class="text-xs text-emerald-700 font-bold">ไม่อั้น + เพลง พ.ร.บ.</div>
         </button>
       </div>
 
@@ -1168,19 +1181,48 @@
     let userId = localStorage.getItem('krurank_user_id') || 'USER_' + Math.floor(100000 + Math.random() * 900000);
     localStorage.setItem('krurank_user_id', userId);
 
-    let activeCategory = 'all';
-    let activeQuestions = [...KRU_QUESTIONS];
+    // --- PART A SUB-SUBJECT CLASSIFIER ---
+    const PART_A_GROUPS = [
+      { key: 'teacher_ethics', label: 'วินัยข้าราชการครู / คุรุสภา / ลงโทษนักเรียน', shortLabel: 'วินัยครู & คุรุสภา' },
+      { key: 'edu_law', label: 'พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก / คนพิการ', shortLabel: 'พ.ร.บ. การศึกษาฯ' },
+      { key: 'gov_law', label: 'กฎหมายราชการ (รธน. / ปกครอง / ละเมิด / ข้อมูลฯ)', shortLabel: 'กฎหมายราชการ' },
+      { key: 'general_pa', label: 'ความรอบรู้ / วิทยฐานะ ว.PA / จริยธรรม', shortLabel: 'ความรอบรู้ & ว.PA' }
+    ];
+
+    function getPartAGroup(q) {
+      const s = (q.subject || '') + ' ' + (q.subtopic || '');
+      if (s.includes('การศึกษาแห่งชาติ') || s.includes('คุ้มครองเด็ก') || s.includes('คนพิการ')) return 'edu_law';
+      if (s.includes('วินัย') || s.includes('ข้าราชการครู') || s.includes('คุรุสภา') || s.includes('วิชาชีพ') || s.includes('ลงโทษนักเรียน')) return 'teacher_ethics';
+      if (s.includes('รัฐธรรมนูญ') || s.includes('ข้อมูลข่าวสาร') || s.includes('ปกครอง') || s.includes('ละเมิด')) return 'gov_law';
+      return 'general_pa';
+    }
+
+    let activeExamPart = 'partA'; // Default: ภาค ก (ทุกเอก)
+    let activeCategory = 'partA_all';
+    let activeDrillMode = null; // null | 'wrong' | 'bookmark'
+    let activeQuestions = KRU_QUESTIONS.filter(q => q.category.includes('ภาค ก'));
     let currentQuestionIndex = 0;
     let userQuota = loadDailyQuota();
+    let userCredits = parseInt(localStorage.getItem('krurank_credits') || '0', 10) || 0;
     let userStreak = 5;
     let isUserPro = false;
     let selectedAmount = 390;
     let currentLeaderboardFilter = 'all';
     let answeredCurrent = false;
 
-    // --- REAL PLAYER STATS ---
+    // --- PERSONAL LEARNING BANK (Real Wrong Answers, Bookmarks & Subject Mastery) ---
     let myStats = JSON.parse(localStorage.getItem('krurank_stats') || '{"answered":0,"correct":0}');
+    let wrongBank = JSON.parse(localStorage.getItem('krurank_wrong_bank') || '{}'); // { [qId]: missCount }
+    let bookmarkBank = JSON.parse(localStorage.getItem('krurank_bookmarks') || '[]'); // [qId, ...]
+    let subjectStats = JSON.parse(localStorage.getItem('krurank_subject_stats') || '{}'); // { [groupKey]: { ok, n } }
+
     function saveStats() { localStorage.setItem('krurank_stats', JSON.stringify(myStats)); }
+    function savePersonalBanks() {
+      localStorage.setItem('krurank_wrong_bank', JSON.stringify(wrongBank));
+      localStorage.setItem('krurank_bookmarks', JSON.stringify(bookmarkBank));
+      localStorage.setItem('krurank_subject_stats', JSON.stringify(subjectStats));
+    }
+    function saveCredits() { localStorage.setItem('krurank_credits', String(userCredits)); }
     function myAccuracy() {
       return myStats.answered > 0 ? Math.round((myStats.correct / myStats.answered) * 1000) / 10 : null;
     }
@@ -1201,17 +1243,52 @@
       else if (!document.getElementById('apiKeyModal').classList.contains('hidden')) closeApiKeyModal();
     });
 
-    // --- QUIZ CATEGORY FILTER ---
+    // --- EXAM PART SWITCHER (ภาค ก vs ภาค ข) ---
+    function switchExamPart(part) {
+      activeExamPart = part;
+      activeDrillMode = null;
+      document.getElementById('activeDrillBanner').classList.add('hidden');
+
+      const btnA = document.getElementById('modeBtn-partA');
+      const btnB = document.getElementById('modeBtn-partB');
+      const wrapA = document.getElementById('partASelectWrap');
+      const wrapB = document.getElementById('partBSelectWrap');
+      const label = document.getElementById('categorySelectLabel');
+
+      if (part === 'partA') {
+        btnA.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold bg-[#2563EB] text-white shadow-xs transition-all';
+        btnA.setAttribute('aria-selected', 'true');
+        btnB.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] transition-all';
+        btnB.setAttribute('aria-selected', 'false');
+        wrapA.classList.remove('hidden');
+        wrapB.classList.add('hidden');
+        label.innerHTML = '<span aria-hidden="true">📂</span><span>เลือกวิชาย่อยในภาค ก</span>';
+        setQuizCategory(document.getElementById('categorySelect').value || 'partA_all');
+      } else {
+        btnB.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold bg-[#2563EB] text-white shadow-xs transition-all';
+        btnB.setAttribute('aria-selected', 'true');
+        btnA.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] transition-all';
+        btnA.setAttribute('aria-selected', 'false');
+        wrapB.classList.remove('hidden');
+        wrapA.classList.add('hidden');
+        label.innerHTML = '<span aria-hidden="true">🎓</span><span>เลือกวิชาเอกในภาค ข</span>';
+        setQuizCategory(document.getElementById('majorSelect').value || 'music');
+      }
+    }
+
+    // --- QUIZ CATEGORY FILTER (ภาค ก แยก 4 วิชาย่อย | ภาค ข แยก 5 วิชาเอก) ---
     function setQuizCategory(category) {
       activeCategory = category;
+      activeDrillMode = null;
+      const banner = document.getElementById('activeDrillBanner');
+      if (banner) banner.classList.add('hidden');
 
-      const sel = document.getElementById('categorySelect');
-      if (sel && sel.value !== category) {
-        sel.value = category;
-      }
+      const partAPool = KRU_QUESTIONS.filter(q => q.category.includes('ภาค ก'));
 
-      if (category === 'partA') {
-        activeQuestions = KRU_QUESTIONS.filter(q => q.category.includes('ภาค ก'));
+      if (category === 'partA_all') {
+        activeQuestions = [...partAPool];
+      } else if (['teacher_ethics', 'edu_law', 'gov_law', 'general_pa'].includes(category)) {
+        activeQuestions = partAPool.filter(q => getPartAGroup(q) === category);
       } else if (category === 'music') {
         activeQuestions = KRU_QUESTIONS.filter(q => q.category.includes('ดนตรี'));
       } else if (category === 'early') {
@@ -1223,7 +1300,7 @@
       } else if (category === 'comp') {
         activeQuestions = KRU_QUESTIONS.filter(q => q.category.includes('คอมพิวเตอร์'));
       } else {
-        activeQuestions = [...KRU_QUESTIONS];
+        activeQuestions = [...partAPool];
       }
 
       const countBadge = document.getElementById('catQuestionCountBadge');
@@ -1233,6 +1310,41 @@
 
       currentQuestionIndex = 0;
       loadQuestion(0);
+    }
+
+    function exitPersonalDrill() {
+      switchExamPart('partA');
+    }
+
+    // --- BOOKMARK TOGGLE ---
+    function updateBookmarkButton(qId) {
+      const btn = document.getElementById('bookmarkBtn');
+      const lab = document.getElementById('bookmarkLabel');
+      if (!btn || !lab) return;
+      const saved = bookmarkBank.includes(qId);
+      if (saved) {
+        btn.className = 'touch-btn min-h-[36px] inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-[#F59E0B] bg-[#FEF3C7] text-[#78350F] font-bold flex-shrink-0';
+        lab.innerText = 'คั่นหน้าแล้ว';
+      } else {
+        btn.className = 'touch-btn min-h-[36px] inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-[#E2E8F0] bg-[#FAF8F5] hover:bg-[#FEF9EF] text-[#475569] font-semibold flex-shrink-0';
+        lab.innerText = 'คั่นหน้า';
+      }
+    }
+
+    function toggleCurrentBookmark() {
+      const q = activeQuestions[currentQuestionIndex];
+      if (!q) return;
+      const idx = bookmarkBank.indexOf(q.id);
+      if (idx >= 0) {
+        bookmarkBank.splice(idx, 1);
+        showToast('นำออกจากรายการคั่นหน้าแล้ว', 'info');
+      } else {
+        bookmarkBank.push(q.id);
+        showToast('🔖 คั่นหน้าข้อนี้ไว้ทบทวนในแท็บ "เจาะจุดอ่อน" แล้วครับ', 'success');
+      }
+      savePersonalBanks();
+      updateBookmarkButton(q.id);
+      renderWeaknessDashboard();
     }
 
     // --- SOUND ENGINE (Web Audio API Synthesizer) ---
@@ -1317,9 +1429,13 @@
     }
 
     function refreshCategoryCounts() {
+      const partAPool = KRU_QUESTIONS.filter(q => q.category.includes('ภาค ก'));
       const counts = {
-        all: KRU_QUESTIONS.length,
-        partA: KRU_QUESTIONS.filter(q => q.category.includes('ภาค ก')).length,
+        partA_all: partAPool.length,
+        teacher_ethics: partAPool.filter(q => getPartAGroup(q) === 'teacher_ethics').length,
+        edu_law: partAPool.filter(q => getPartAGroup(q) === 'edu_law').length,
+        gov_law: partAPool.filter(q => getPartAGroup(q) === 'gov_law').length,
+        general_pa: partAPool.filter(q => getPartAGroup(q) === 'general_pa').length,
         music: KRU_QUESTIONS.filter(q => q.category.includes('ดนตรี')).length,
         early: KRU_QUESTIONS.filter(q => q.category.includes('ปฐมวัย')).length,
         thai: KRU_QUESTIONS.filter(q => q.category.includes('ไทย')).length,
@@ -1327,8 +1443,11 @@
         comp: KRU_QUESTIONS.filter(q => q.category.includes('คอมพิวเตอร์')).length
       };
       const labels = {
-        all: `🌟 รวมทุกหมวด (${counts.all} ข้อพร้อมสอบ)`,
-        partA: `📜 ภาค ก: กฎหมาย & วินัยข้าราชการครู (${counts.partA} ข้อ)`,
+        partA_all: `🌟 รวมภาค ก ทุกวิชา (${counts.partA_all} ข้อ)`,
+        teacher_ethics: `⚖️ วินัยข้าราชการครู / คุรุสภา / ลงโทษนักเรียน (${counts.teacher_ethics} ข้อ)`,
+        edu_law: `🏫 พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก / คนพิการ (${counts.edu_law} ข้อ)`,
+        gov_law: `🏛️ กฎหมายราชการ (รธน. / ปกครอง / ละเมิด / ข้อมูลฯ) (${counts.gov_law} ข้อ)`,
+        general_pa: `🌟 ความรอบรู้ / วิทยฐานะ ว.PA / จริยธรรม (${counts.general_pa} ข้อ)`,
         music: `🎵 วิชาเอกดนตรีสากล (${counts.music} ข้อ)`,
         early: `🧸 วิชาเอกปฐมวัย (${counts.early} ข้อ)`,
         thai: `📖 วิชาเอกภาษาไทย (${counts.thai} ข้อ)`,
@@ -1347,8 +1466,9 @@
       initAdminControls();
       refreshCategoryCounts();
       initUserProfile();
-      loadQuestion(0);
+      setQuizCategory('partA_all');
       renderLeaderboard('all');
+      renderWeaknessDashboard();
       generateQrCode(selectedAmount);
       updateBackendStatusDot();
 
@@ -1455,6 +1575,7 @@
       document.getElementById('qSubjectBadge').innerText = `${q.category} • ${q.subject}`;
       document.getElementById('qSubtopic').innerText = q.subtopic;
       document.getElementById('questionText').innerText = q.question;
+      updateBookmarkButton(q.id);
 
       const trapWarning = document.getElementById('qTrapWarning');
       if (q.isTrap) {
@@ -1492,18 +1613,23 @@
     function selectOption(selectedIndex) {
       if (answeredCurrent) return;
 
-      // Enforce Daily Free Quota (15/day)
-      if (!isUserPro && userQuota <= 0) {
-        showToast('⚡ สิทธิ์ซ้อมฟรี 15 ข้อวันนี้ครบแล้ว อัปเกรด PRO เพื่อซ้อมไม่อั้นครับ', 'warning');
+      // Enforce Daily Free Quota (15/day) + Top-Up Credits
+      if (!isUserPro && userQuota <= 0 && userCredits <= 0) {
+        showToast('⚡ สิทธิ์ฟรี 15 ข้อวันนี้ครบแล้ว เติมเครดิต 59 ฿ หรืออัปเกรด PRO ได้เลยครับ', 'warning');
         openProModal();
         return;
       }
 
       answeredCurrent = true;
 
-      if (!isUserPro && userQuota > 0) {
-        userQuota--;
-        saveDailyQuota(userQuota);
+      if (!isUserPro) {
+        if (userQuota > 0) {
+          userQuota--;
+          saveDailyQuota(userQuota);
+        } else if (userCredits > 0) {
+          userCredits--;
+          saveCredits();
+        }
         updateQuotaDisplay();
       }
 
@@ -1514,6 +1640,26 @@
       if (isCorrect) myStats.correct += 1;
       saveStats();
       updateStickyStats();
+
+      // Record Real Personal Weakness & Sub-Subject Mastery
+      const gKey = q.category.includes('ภาค ก') ? getPartAGroup(q) : 'partB_' + q.category;
+      if (!subjectStats[gKey]) subjectStats[gKey] = { ok: 0, n: 0 };
+      subjectStats[gKey].n += 1;
+      if (isCorrect) {
+        subjectStats[gKey].ok += 1;
+        if (wrongBank[q.id]) {
+          if (activeDrillMode === 'wrong') {
+            delete wrongBank[q.id];
+          } else {
+            wrongBank[q.id] = Math.max(0, wrongBank[q.id] - 1);
+            if (wrongBank[q.id] === 0) delete wrongBank[q.id];
+          }
+        }
+      } else {
+        wrongBank[q.id] = (wrongBank[q.id] || 0) + 1;
+      }
+      savePersonalBanks();
+      renderWeaknessDashboard();
 
       if (isCorrect) {
         playCorrectSound();
@@ -1583,7 +1729,7 @@
     }
 
     function nextQuestion() {
-      if (!isUserPro && userQuota <= 0) {
+      if (!isUserPro && userQuota <= 0 && userCredits <= 0) {
         openProModal();
         return;
       }
@@ -1711,7 +1857,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- QUOTA & PRO MANAGEMENT ---
+    // --- QUOTA, CREDITS & PRO MANAGEMENT ---
     function updateQuotaDisplay() {
       const quotaText = document.getElementById('quotaText');
       const quotaBar = document.getElementById('quotaBar');
@@ -1720,6 +1866,13 @@
         quotaText.innerText = '♾️ ไม่อั้น (PRO)';
         quotaBar.style.width = '100%';
         quotaBar.className = 'bg-[#F59E0B] h-full w-full rounded-full';
+        return;
+      }
+
+      if (userCredits > 0) {
+        quotaText.innerText = `${userQuota}/${DAILY_FREE_QUOTA} (+${userCredits} เครดิต)`;
+        quotaBar.style.width = '100%';
+        quotaBar.className = 'bg-emerald-500 h-full w-full rounded-full transition-all duration-300';
         return;
       }
 
@@ -1751,15 +1904,15 @@
       selectedAmount = amount;
       document.getElementById('payAmountText').innerText = amount.toFixed(2);
 
-      const p199 = document.getElementById('plan-199');
+      const p59 = document.getElementById('plan-59');
       const p390 = document.getElementById('plan-390');
 
-      if (amount === 199) {
-        p199.className = 'touch-btn border-2 border-[#2563EB] bg-[#EFF6FF] p-3 rounded-2xl transition-all shadow-sm text-center';
+      if (amount === 59) {
+        p59.className = 'touch-btn border-2 border-[#2563EB] bg-[#EFF6FF] p-3 rounded-2xl transition-all shadow-sm text-center';
         p390.className = 'touch-btn border border-[#E2E8F0] bg-white p-3 rounded-2xl hover:border-[#F59E0B] transition-all relative text-center';
       } else {
         p390.className = 'touch-btn border-2 border-[#F59E0B] bg-[#FEF9EF] p-3 rounded-2xl transition-all shadow-sm relative text-center';
-        p199.className = 'touch-btn border border-[#E2E8F0] bg-white p-3 rounded-2xl hover:border-[#2563EB] transition-all text-center';
+        p59.className = 'touch-btn border border-[#E2E8F0] bg-white p-3 rounded-2xl hover:border-[#2563EB] transition-all text-center';
       }
 
       generateQrCode(amount);
@@ -1975,13 +2128,22 @@
         triggerConfettiBlast();
 
         setTimeout(() => {
-          activateProState();
-          syncProUpgradeToBackend(selectedAmount);
-          closeProModal();
+          if (selectedAmount === 59) {
+            userCredits += 100;
+            saveCredits();
+            updateQuotaDisplay();
+            syncProUpgradeToBackend(selectedAmount);
+            closeProModal();
+            showToast('⚡ เติมเครดิต +100 ข้อสำเร็จ! ซ้อมต่อได้ยาวๆ เลยครับ', 'success');
+          } else {
+            activateProState();
+            syncProUpgradeToBackend(selectedAmount);
+            closeProModal();
+            showToast('👑 ยินดีด้วยครับ! เปิดสิทธิ์ KruRank PRO เรียบร้อยแล้ว', 'success');
+          }
           btn.disabled = false;
           btn.className = 'touch-btn w-full min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm';
           btn.innerHTML = '<span aria-hidden="true">🚀</span><span id="submitSlipBtnText">อัปโหลดสลิป &amp; ตรวจสอบอัตโนมัติ</span>';
-          showToast('👑 ยินดีด้วยครับ! เปิดสิทธิ์ KruRank PRO เรียบร้อยแล้ว', 'success');
         }, 1200);
       }, 2500);
     }
@@ -1997,7 +2159,9 @@
     function devResetProState() {
       isUserPro = false;
       userQuota = DAILY_FREE_QUOTA;
+      userCredits = 0;
       saveDailyQuota(userQuota);
+      saveCredits();
       localStorage.removeItem('krurank_pro');
       const vipHeader = document.getElementById('vipBadgeHeader');
       if (vipHeader) vipHeader.classList.add('hidden');
@@ -2893,11 +3057,146 @@
       document.getElementById('shareHint').innerText = 'บันทึกรูปแล้ว และคัดลอกแคปชันให้แล้ว นำไปวางโพสต์ได้เลยครับ';
     }
 
-    // --- WEAKNESS DRILL ---
-    function startWeaknessDrill() {
+    // --- PERSONAL WEAKNESS ENGINE (Real Analytics & Targeted Drill) ---
+    function renderWeaknessDashboard() {
+      const wrongIds = Object.keys(wrongBank).filter(id => wrongBank[id] > 0);
+      const wrongCountEl = document.getElementById('wrongBankCount');
+      const bmCountEl = document.getElementById('bookmarkBankCount');
+      const badgeEl = document.getElementById('weaknessSummaryBadge');
+      const barsEl = document.getElementById('weaknessBarsContainer');
+      const adviceEl = document.getElementById('personalAdviceText');
+      const btnWrongLabel = document.getElementById('btnDrillWrongLabel');
+      const btnBmLabel = document.getElementById('btnDrillBookmarkLabel');
+
+      if (wrongCountEl) wrongCountEl.innerText = wrongIds.length;
+      if (bmCountEl) bmCountEl.innerText = bookmarkBank.length;
+      if (btnBmLabel) btnBmLabel.innerText = `ทบทวนข้อที่คั่นหน้าไว้ (${bookmarkBank.length} ข้อ)`;
+
+      if (btnWrongLabel) {
+        btnWrongLabel.innerText = wrongIds.length > 0
+          ? `ลุยติวเฉพาะข้อที่พลาดบ่อย (${wrongIds.length} ข้อ)`
+          : 'ลุยซ้อมข้อสอบจุดดักยอดฮิต (สถิติผิด > 80%)';
+      }
+
+      if (badgeEl) {
+        if (wrongIds.length > 0) {
+          badgeEl.className = 'text-xs bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-full font-bold flex-shrink-0';
+          badgeEl.innerText = `ต้องซ่อม ${wrongIds.length} ข้อ`;
+        } else if (myStats.answered > 0) {
+          badgeEl.className = 'text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full font-bold flex-shrink-0';
+          badgeEl.innerText = 'แม่นยำยอดเยี่ยม';
+        } else {
+          badgeEl.className = 'text-xs bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] px-2.5 py-1 rounded-full font-bold flex-shrink-0';
+          badgeEl.innerText = 'เริ่มเก็บสถิติ';
+        }
+      }
+
+      if (!barsEl) return;
+      barsEl.innerHTML = '';
+
+      let weakestGroup = null;
+      let lowestPct = 101;
+      let totalPartAAnswered = 0;
+
+      PART_A_GROUPS.forEach(g => {
+        const st = subjectStats[g.key] || { ok: 0, n: 0 };
+        totalPartAAnswered += st.n;
+        const pct = st.n > 0 ? Math.round((st.ok / st.n) * 100) : null;
+        if (pct !== null && pct < lowestPct) {
+          lowestPct = pct;
+          weakestGroup = g;
+        }
+
+        let barColor = 'bg-[#CBD5E1]';
+        let txtColor = 'text-[#64748B]';
+        let statusText = 'ยังไม่เริ่มซ้อม';
+        if (pct !== null) {
+          if (pct < 60) {
+            barColor = 'bg-rose-500'; txtColor = 'text-rose-700'; statusText = `${pct}% (ควรติวซ้ำ)`;
+          } else if (pct < 80) {
+            barColor = 'bg-[#F59E0B]'; txtColor = 'text-[#92400E]'; statusText = `${pct}% (พอใช้)`;
+          } else {
+            barColor = 'bg-emerald-500'; txtColor = 'text-emerald-700'; statusText = `${pct}% (แม่นยำ)`;
+          }
+        }
+
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex justify-between gap-2 text-xs mb-1.5">
+            <span class="text-[#1E293B] font-semibold">${g.label}</span>
+            <span class="${txtColor} font-bold flex-shrink-0">${statusText}</span>
+          </div>
+          <div class="w-full bg-[#F1F5F9] h-2.5 rounded-full overflow-hidden">
+            <div class="${barColor} h-full rounded-full transition-all duration-300" style="width:${pct === null ? 0 : Math.max(6, pct)}%"></div>
+          </div>
+        `;
+        barsEl.appendChild(row);
+      });
+
+      if (adviceEl) {
+        if (totalPartAAnswered === 0 && wrongIds.length === 0) {
+          adviceEl.innerText = 'ลองซ้อมทำข้อสอบภาค ก สัก 3–5 ข้อ ระบบจะเก็บข้อที่คุณครูตอบผิดและจัดชุดติวซ่อมเฉพาะบุคคลให้ทันทีครับ!';
+        } else if (weakestGroup && lowestPct < 70) {
+          adviceEl.innerHTML = `จุดที่ควรรีบซ่อมตอนนี้คือ <strong class="text-rose-700">${weakestGroup.shortLabel}</strong> (แม่นยำ ${lowestPct}%) แนะนำกดปุ่มติวเฉพาะข้อที่พลาดบ่อยด้านล่างจนกว่าจะตอบถูกครบทุกข้อครับ!`;
+        } else if (wrongIds.length > 0) {
+          adviceEl.innerHTML = `ภาพรวมทำได้ดีมากครับ! ยังเหลือข้อที่เคยพลาดอยู่ <strong class="text-rose-700">${wrongIds.length} ข้อ</strong> กดลุยซ่อมให้เกลี้ยงก่อนเข้าห้องสอบได้เลยครับ`;
+        } else {
+          adviceEl.innerText = 'ยอดเยี่ยมมากครับคุณครู! ตอนนี้ยังไม่มีข้อที่ค้างซ่อม ลองทดสอบความแม่นยำในโหมดห้องสอบจำลองจับเวลาได้เลยครับ';
+        }
+      }
+    }
+
+    function startWeaknessDrill(mode = 'wrong') {
+      if (mode === 'bookmark') {
+        const pool = KRU_QUESTIONS.filter(q => bookmarkBank.includes(q.id));
+        if (pool.length === 0) {
+          showToast('🔖 ยังไม่มีข้อที่คั่นหน้าไว้ กดปุ่ม "คั่นหน้า" ใต้ข้อสอบที่อยากจำก่อนนะครับ', 'warning');
+          return;
+        }
+        activeDrillMode = 'bookmark';
+        activeQuestions = pool;
+        document.getElementById('activeDrillLabel').innerText = `โหมดทบทวนข้อที่คั่นหน้า (${pool.length} ข้อ)`;
+        document.getElementById('activeDrillBanner').classList.remove('hidden');
+        document.getElementById('catQuestionCountBadge').innerText = `${pool.length} ข้อ`;
+        switchTab('quiz');
+        currentQuestionIndex = 0;
+        loadQuestion(0);
+        showToast(`🔖 เปิดชุดทบทวนข้อที่คั่นหน้าไว้ ${pool.length} ข้อแล้วครับ!`, 'info');
+        return;
+      }
+
+      const wrongIds = Object.keys(wrongBank)
+        .filter(id => wrongBank[id] > 0)
+        .sort((a, b) => wrongBank[b] - wrongBank[a]);
+
+      let pool = wrongIds
+        .map(id => KRU_QUESTIONS.find(q => String(q.id) === String(id)))
+        .filter(Boolean);
+
+      if (pool.length === 0) {
+        // Fallback: High-trap Part A questions so user can drill immediately
+        pool = KRU_QUESTIONS.filter(q => q.category.includes('ภาค ก') && q.isTrap);
+        activeDrillMode = 'wrong';
+        activeQuestions = pool;
+        document.getElementById('activeDrillLabel').innerText = `โหมดซ้อมข้อสอบจุดดักยอดฮิต ภาค ก (${pool.length} ข้อ)`;
+        document.getElementById('activeDrillBanner').classList.remove('hidden');
+        document.getElementById('catQuestionCountBadge').innerText = `${pool.length} ข้อ`;
+        switchTab('quiz');
+        currentQuestionIndex = 0;
+        loadQuestion(0);
+        showToast('🎯 ยังไม่มีข้อที่เคยตอบผิด — เปิดชุดจุดดักยอดฮิต ภาค ก ให้ซ้อมแทนครับ!', 'info');
+        return;
+      }
+
+      activeDrillMode = 'wrong';
+      activeQuestions = pool;
+      document.getElementById('activeDrillLabel').innerText = `โหมดติวซ่อมเฉพาะข้อที่พลาดบ่อย (${pool.length} ข้อ)`;
+      document.getElementById('activeDrillBanner').classList.remove('hidden');
+      document.getElementById('catQuestionCountBadge').innerText = `${pool.length} ข้อ`;
       switchTab('quiz');
+      currentQuestionIndex = 0;
       loadQuestion(0);
-      showToast('🎯 เปิดโหมดเจาะจุดอ่อน: สุ่มข้อสอบจุดหลอกสถิติผิดสูงให้ซ้อมแล้วครับ!', 'info');
+      showToast(`🎯 เปิดชุดติวซ่อมเฉพาะจุดอ่อนของคุณครู (${pool.length} ข้อ) — ตอบถูกแล้วระบบจะตัดออกจากรายการผิดอัตโนมัติ!`, 'info');
     }
   </script>
 
