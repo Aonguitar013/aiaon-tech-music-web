@@ -241,7 +241,7 @@
         </div>
 
         <div class="relative">
-          <select id="categorySelect" onchange="setQuizCategory(this.value)" class="clean-select w-full min-h-[46px] appearance-none bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-sm rounded-xl py-2.5 pl-3.5 pr-10 transition-all cursor-pointer">
+          <select id="categorySelect" onchange="setQuizCategory(this.value)" class="w-full min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-sm rounded-xl py-2.5 px-3.5 transition-all cursor-pointer">
             <option value="all" id="opt-cat-all">🌟 รวมทุกหมวด (พร้อมสอบ)</option>
             <option value="partA" id="opt-cat-partA">📜 ภาค ก: กฎหมาย &amp; วินัยข้าราชการครู</option>
             <optgroup label="── ภาค ข: วิชาเอกเฉพาะทาง ──">
@@ -252,11 +252,6 @@
               <option value="comp" id="opt-cat-comp">💻 วิชาเอกคอมพิวเตอร์</option>
             </optgroup>
           </select>
-          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-[#475569]">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </div>
         </div>
 
         <!-- Mock Exam Entry Button (PRO) -->
