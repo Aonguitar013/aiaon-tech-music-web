@@ -471,6 +471,8 @@ export type EduOrderEdition =
   | "ALL4_BUNDLE"
   | "ALL5_BUNDLE"
   | "ALL6_BUNDLE"
+  | "BOXSET_9_HOME"
+  | "BOXSET_9_CLASS"
   | "STORYBOOK_S1_BOXSET"
   | "MEGA_BUNDLE"
   | "BUNDLE";
@@ -483,6 +485,22 @@ export function getEduOrderLineUrl(params: {
   const { sku, edition, lang } = params;
   const item =
     EDU_CATALOG.find((entry) => entry.sku === sku) ?? EDU_CATALOG[0];
+
+  if (edition === "BOXSET_9_HOME") {
+    const msg =
+      lang === "th"
+        ? `สวัสดีครับครูอ้น สนใจสั่งซื้อ 🌟 โปรเปิดตัวเหมา Boxset ครบ 9 ชุดใหญ่ (P01–P09) — รุ่น HOME Edition (ใช้ในครอบครัว):\n📦 ได้ครบ 3 ขา: ใบงาน + นิทาน 2 ภาษา + ชีตเพลง & ไฟล์เสียง MP3 ครบทั้ง 9 ชุด\n🎁 แถมฟรี! สติกเกอร์ LINE แก๊ง 6 แมว 1 ชุด + แผนที่ Mission Passport 52 สัปดาห์ + เกียรติบัตรเด็กเก่ง\n💰 ราคาโปรเปิดตัว: 349 ฿\nรบกวนขอเลขพร้อมเพย์เพื่อรับลิงก์ดาวน์โหลดทันทีครับ 🙏`
+        : `Hi Teacher Aon! I'd like to order the Complete 9-Product Launch Boxset (P01-P09 — HOME Edition, 349 THB / $14.99) including Worksheets, Bilingual Storybooks, Songs MP3, 52-Week Mission Passport & SuperHero Certificate!`;
+    return getLineOrderUrl(msg);
+  }
+
+  if (edition === "BOXSET_9_CLASS") {
+    const msg =
+      lang === "th"
+        ? `สวัสดีครับครูอ้น สนใจสั่งซื้อ 🏫 โปรเปิดตัวเหมา Boxset ครบ 9 ชุดใหญ่ (P01–P09) — รุ่น CLASS Edition (สิทธิ์ห้องเรียน ปริ้นท์สอนได้ทั้งห้อง):\n📦 ได้ครบ 3 ขา: ใบงาน CLASS + นิทาน 2 ภาษา + ชีตเพลง & ไฟล์เสียง MP3 + คาราโอเกะครบทั้ง 9 ชุด\n🎁 แถมฟรี! สติกเกอร์ LINE แก๊ง 6 แมว 1 ชุด + แผนที่ Mission Passport 52 สัปดาห์ + เกียรติบัตรเด็กเก่ง\n💰 ราคาโปรเปิดตัว: 499 ฿\nรบกวนขอเลขพร้อมเพย์เพื่อรับลิงก์ดาวน์โหลดทันทีครับ 🙏`
+        : `Hi Teacher Aon! I'd like to order the Complete 9-Product Launch Boxset (P01-P09 — CLASS Edition, 499 THB / $24.99) with Classroom License, Karaoke Audio, 52-Week Mission Passport & Certificate!`;
+    return getLineOrderUrl(msg);
+  }
 
   if (edition === "STORYBOOK_S1_BOXSET") {
     const msg =

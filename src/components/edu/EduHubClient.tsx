@@ -17,6 +17,7 @@ import {
   Download,
   Scissors,
   HeartHandshake,
+  BookOpenCheck,
   Filter,
 } from "lucide-react";
 import { FaLine } from "react-icons/fa6";
@@ -251,18 +252,18 @@ export function EduHubClient() {
               {/* Quick Freebie & Bundle Micro-Links */}
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm font-semibold">
                 <a
-                  href="#catalog"
+                  href="#mission-passport"
                   className="inline-flex items-center gap-1.5 text-amber-800 hover:text-amber-950 underline underline-offset-4"
                 >
                   <Download className="w-4 h-4 text-amber-600" />
-                  <span>ทดลองโหลดฟรีครบ 15 เล่ม รวม 75 หน้า (0 ฿ ไม่ต้องสมัคร)</span>
+                  <span>{t("โหลดฟรี! แผนที่สะสมภารกิจ 1 หน้า A4 + คลังฟรี 100 หน้า", "Free 1-Page Mission Passport + 100-Page Starter Pack")}</span>
                 </a>
                 <a
                   href="#mega-bundle"
                   className="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-900 underline underline-offset-4"
                 >
                   <Gift className="w-4 h-4 text-emerald-600" />
-                  <span>โปรเหมาสุดคุ้ม 249฿ / Boxset นิทาน 349฿ / 449฿</span>
+                  <span>Boxset 9 ชุดใหญ่ 349฿ (Home) / 499฿ (Class) แถมสติกเกอร์แก๊ง 6 แมว!</span>
                 </a>
               </div>
             </div>
@@ -283,6 +284,80 @@ export function EduHubClient() {
                   </span>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            BLOCK 1.5: 52-WEEK SERIES & MISSION PASSPORT 1-PAGE FREEBIE
+        ============================================================ */}
+        <section
+          id="mission-passport"
+          aria-label="แผนที่สะสมภารกิจ Mission Passport 1 หน้า A4 แจกฟรี"
+          className="rounded-3xl border-2 border-amber-300 bg-gradient-to-r from-[#FEF9EF] via-white to-[#FFF5F5] p-5 sm:p-7 shadow-md shadow-amber-900/5 scroll-mt-24"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="space-y-2 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-3 py-1 text-xs font-extrabold text-white">
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                  <span>{t("🎬 ซีรีส์แก๊ง 6 แมว 52 สัปดาห์ • เริ่ม EP.01 ศุกร์ที่ 8 ม.ค. 2570 (18:00 น.)", "🎬 52-Week 6-Cats Series • EP.01 Launches Fri Jan 8, 2027 (6:00 PM)")}</span>
+                </span>
+                <span className="inline-flex items-center rounded-full bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 text-xs font-extrabold text-emerald-900">
+                  {t("แจกฟรี 0 ฿ • กดโหลดได้เลย", "100% Free • Instant PDF")}
+                </span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#1E293B]">
+                {t(
+                  "🗺️ แผนที่สะสมภารกิจแก๊ง 6 แมว (Mission Passport 1 หน้า A4)",
+                  "🗺️ 6-Cats Mission Passport (1-Page Printable Reward Map)"
+                )}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {t(
+                  "ปริ้นท์แปะตู้เย็นหรือโต๊ะอ่านหนังสือ ให้ลูกแปะดาว/ระบายสีสะสมครบ 12 ตอนแรกทุกเย็นวันศุกร์ (EP.01–EP.12) แจกฟรีทั้งไฟล์สีสดใส ขาวดำประหยัดหมึก และคู่มือเริ่มต้นใช้งาน 1 หน้าครับ",
+                  "Print and stick on the fridge! Kids color or add a star every Friday as they complete EP.01–EP.12. Free instant download in Full Color, Ink-Saver B&W, plus 1-Page Quick Start Guide."
+                )}
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 shrink-0">
+              <a
+                href={
+                  lang === "en"
+                    ? "/edu/passport/AiAon_Mission_Passport_S1_EP01-12_EN_COLOR.pdf"
+                    : "/edu/passport/AiAon_Mission_Passport_S1_EP01-12_COLOR.pdf"
+                }
+                download
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-3 min-h-[44px] shadow-sm transition-colors"
+              >
+                <Download className="w-4 h-4 shrink-0" />
+                <span>{t("🎨 โหลดแผนที่ภารกิจ (สี A4)", "🎨 Mission Passport (Color)")}</span>
+              </a>
+              <a
+                href={
+                  lang === "en"
+                    ? "/edu/passport/AiAon_Mission_Passport_S1_EP01-12_EN_BW.pdf"
+                    : "/edu/passport/AiAon_Mission_Passport_S1_EP01-12_BW.pdf"
+                }
+                download
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-300 text-slate-900 font-bold text-xs sm:text-sm px-4 py-3 min-h-[44px] transition-colors"
+              >
+                <Printer className="w-4 h-4 text-amber-700 shrink-0" />
+                <span>{t("🖨️ แบบขาวดำประหยัดหมึก", "🖨️ Ink-Saver B&W")}</span>
+              </a>
+              <a
+                href={
+                  lang === "en"
+                    ? "/edu/passport/AiAon_START_HERE_WELCOME_EN.pdf"
+                    : "/edu/passport/AiAon_START_HERE_WELCOME_TH.pdf"
+                }
+                download
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold text-xs sm:text-sm px-4 py-3 min-h-[44px] transition-colors"
+              >
+                <BookOpenCheck className="w-4 h-4 text-rose-600 shrink-0" />
+                <span>{t("📖 คู่มือเริ่มต้น (1 หน้า)", "📖 Start Here Guide")}</span>
+              </a>
             </div>
           </div>
         </section>
@@ -809,6 +884,71 @@ export function EduHubClient() {
           </div>
 
           <TrustGuaranteeBox variant="edu" />
+
+          {/* Featured Grand Launch 2570 Boxset: Complete 9-Product Kit (HOME 349 / CLASS 499) */}
+          <div className="rounded-3xl border-2 border-rose-400 bg-gradient-to-br from-[#FFFDF7] via-white to-[#FFF5F5] p-5 sm:p-7 shadow-lg shadow-rose-900/5">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-3 max-w-2xl">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-3 py-1 text-xs font-extrabold text-white">
+                    <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                    <span>{t("🔥 โปรเปิดตัว Grand Launch 2570 • คุ้มที่สุด!", "🔥 Grand Launch 2027 Special • Best Value!")}</span>
+                  </span>
+                  <span className="rounded-full bg-amber-100 border border-amber-300 px-2.5 py-0.5 text-xs font-extrabold text-amber-950">
+                    {t("ครบ 9 ชุดใหญ่ (P01–P09) • ใบงาน + นิทาน + เพลง MP3", "All 9 Themes (P01–P09) • Worksheets + Stories + MP3")}
+                  </span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#1E293B]">
+                  {t(
+                    "🏆 เหมา Boxset ครบ 9 ชุดใหญ่แก๊ง 6 แมว (พร้อมขายทันที 100%)",
+                    "🏆 Complete 9-Product 6-Cats Boxset (Instant Digital Download)"
+                  )}
+                </h3>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+                  {[
+                    t("ครบ 9 ธีมฮิต (แปรงฟัน, เก็บของ, นอน, ดนตรี, ไป รร., ป.1, วางจอ, สงกรานต์, ตื่นเช้า)", "All 9 Core Themes (Hygiene, Tidy-Up, Bedtime, Rhythm, School, EF & more)"),
+                    t("ครบ 3 ขา: ใบงาน + นิทาน 2 ภาษา + ชีตเพลง & เสียง MP3 พร้อมเปิดฟัง", "All 3 Pillars: Worksheets + Bilingual Storybooks + Song Sheets & MP3s"),
+                    t("แถมฟรี! สติกเกอร์ LINE แก๊ง 6 แมว 1 ชุด ส่งเป็น Gift เข้าแชททันที", "Bonus: 6-Cats Official Sticker Gift + 52-Week Mission Passport (S1–S4)"),
+                    t("แถมฟรี! แผนที่ Mission Passport ครบ 52 สัปดาห์ + เกียรติบัตรเด็กเก่ง", "Bonus: Printable SuperHero Certificate (Color + Ink-Saver B&W)"),
+                  ].map((line) => (
+                    <li key={line} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 lg:w-80">
+                <a
+                  href={getEduOrderLineUrl({
+                    sku: "EDU-ST05",
+                    edition: "BOXSET_9_HOME",
+                    lang,
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-rose-600 hover:bg-rose-700 px-5 py-3.5 text-sm sm:text-base font-extrabold text-white shadow-md shadow-rose-500/20 transition-colors"
+                >
+                  <FaLine className="w-5 h-5 shrink-0" />
+                  <span>{t("🏠 เหมา Boxset 9 ชุด HOME (349 ฿)", "🏠 9-Product Boxset HOME (349฿)")}</span>
+                </a>
+                <a
+                  href={getEduOrderLineUrl({
+                    sku: "EDU-ST05",
+                    edition: "BOXSET_9_CLASS",
+                    lang,
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-sky-700 hover:bg-sky-800 px-5 py-3.5 text-sm sm:text-base font-extrabold text-white shadow-md shadow-sky-500/20 transition-colors"
+                >
+                  <FaLine className="w-5 h-5 shrink-0" />
+                  <span>{t("🏫 เหมา Boxset 9 ชุด CLASS (499 ฿)", "🏫 9-Product Boxset CLASS (499฿)")}</span>
+                </a>
+              </div>
+            </div>
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {/* Option 0: Season 1 Complete 6-Book Storybook Boxset (349 THB — Save 125 THB!) */}
