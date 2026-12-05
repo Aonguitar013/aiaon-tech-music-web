@@ -21,6 +21,8 @@ import {
   Bot,
   Gift,
   Play,
+  Download,
+  FileText,
   X,
 } from "lucide-react";
 import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
@@ -762,6 +764,52 @@ export function TeacherPrepView() {
                 )}
               </div>
             ))}
+          </div>
+
+          {/* TROJAN HORSE FREEBIE BOX (1-PAGE A4 PDF + LINE OA LEAD CAPTURE) */}
+          <div
+            id="free-cheat-sheet"
+            className="scroll-mt-24 rounded-3xl bg-gradient-to-br from-[#FFFDF7] via-white to-[#EFF6FF]/60 border-2 border-[#BFDBFE] p-6 sm:p-8 shadow-sm"
+          >
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-2.5 max-w-2xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEF9EF] border border-[#FDE68A] text-[#92400E] text-xs font-extrabold">
+                  <FileText className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
+                  <span>แจกฟรี 0 ฿ • ไฟล์ PDF 1 หน้า A4 เป๊ะ (ปริ้นต์ขาว-ดำก็ชัด)</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-snug">
+                  🎁 ยังไม่รีบซื้อ? รับฟรี! ชีตสรุป 10 จุดดักหลอก พ.ร.บ. (1 หน้า A4 พร้อมปริ้นต์)
+                </h3>
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  สรุปเทียบชัดๆ <strong className="text-[#0F172A]">&quot;ข้อสอบชอบหลอก vs คำตอบที่ถูกฟันธง&quot;</strong> ครบ 10 เรื่องออกสอบทุกปี
+                  (โทษวินัย 5 สถาน, ใบประกอบวิชาชีพ 5 ปี/180 วัน, ประเมินครูผู้ช่วย 2 ปี 4 ครั้ง, Backward Design, จรรยาบรรณ 5 ด้าน, ระเบียบการลา ฯลฯ)
+                  พร้อม QR Code สแกนเข้าซ้อม KruRank AI ฟรีวันละ 15 ข้อ
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 lg:w-72">
+                <a
+                  href={getLineOrderUrl("สอบครู")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[48px] px-5 py-3 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>รับฟรีผ่าน LINE OA (พิมพ์: สอบครู)</span>
+                </a>
+
+                <a
+                  href="/downloads/AiAon_10_Traps_Teacher_Prep_1Page.pdf"
+                  download="AiAon_10_Traps_Teacher_Prep_1Page.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[44px] px-5 py-2.5 rounded-2xl bg-white hover:bg-[#EFF6FF] border border-[#BFDBFE] hover:border-[#2563EB] text-[#1D4ED8] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                >
+                  <Download className="w-4 h-4 shrink-0" />
+                  <span>ดาวน์โหลด PDF ทันที (1 หน้า A4)</span>
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* 3-LAYER RISK REVERSAL GUARANTEE BOX */}

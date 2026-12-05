@@ -346,6 +346,100 @@ async function buildSmartAutoReply(
     ];
   }
 
+  // ── 1C. AIAON TEACHER PREP: SHORT KEYWORDS (STRICTLY GUARDED, ZERO COLLISION) ──
+  const normalizedPrepCompact = normalizedEduShort.replace(/\s+/g, "");
+
+  if (
+    isShortEduKeyword &&
+    (normalizedPrepCompact === "สอบครู" ||
+      normalizedPrepCompact === "ชีตสอบครู" ||
+      normalizedPrepCompact === "พรบ" ||
+      normalizedPrepCompact === "พ.ร.บ." ||
+      normalizedPrepCompact === "พ.ร.บ" ||
+      normalizedPrepCompact === "10จุดหลอก")
+  ) {
+    const customerName = await getLineUserDisplayName(userId, lineAccessToken);
+    if (userId) {
+      recordLeadInteraction({
+        userId,
+        displayName: customerName,
+        userText: text,
+        assistantReply: "ส่งชีตแจกฟรี 10 จุดดักหลอก พ.ร.บ. (1 หน้า A4) + ลิงก์ซ้อมฟรี KruRank AI",
+        status: "inquiry",
+        item: "AiAon Teacher Prep Freebie (10 Traps 1-Page A4 PDF)",
+        amount: 0,
+      });
+    }
+
+    notifyKruAonTelegram(
+      `📘 [มีว่าที่ครูพิมพ์ "${text}" ขอชีตฟรี 10 จุดดักหลอกใน LINE OA]\n` +
+        `👤 ชื่อ LINE: ${customerName}\n` +
+        `✅ บอทส่งลิงก์โหลด PDF 1 หน้า A4 + ลิงก์ซ้อม KruRank AI ฟรีให้เรียบร้อยอัตโนมัติ!`
+    );
+
+    return [
+      {
+        type: "text",
+        text:
+          `สวัสดีครับว่าที่ข้าราชการครู! 🎓✨\n` +
+          `ครูอ้นส่ง "ชีตสรุป 10 จุดดักหลอก พ.ร.บ. & วินัยครูผู้ช่วย (1 หน้า A4 พร้อมปริ้นต์)" ให้ฟรีเรียบร้อยแล้วครับ\n\n` +
+          `📥 ดาวน์โหลดไฟล์ PDF (1 หน้า A4 เป๊ะ ปริ้นต์ขาว-ดำก็ชัด):\n` +
+          `https://www.aiaon.tech/downloads/AiAon_10_Traps_Teacher_Prep_1Page.pdf\n\n` +
+          `🎮 ทดลองซ้อมดักจุดหลอกกับครูอ้น AI ฟรีวันละ 15 ข้อ (เปิดผ่านมือถือได้เลย ไม่ต้องโหลดแอป):\n` +
+          `https://www.aiaon.tech/krurank\n\n` +
+          `💡 ถ้าอยากได้ตัวช่วยครบสูตร "หูจำแม่น (อัลบั้มเพลงช่วยจำ พ.ร.บ. 10 เพลง MP3+PDF) + มือกาไว (KruRank AI PRO ทำไม่อั้นตลอดฤดูกาลสอบ)" โปรเปิดตัวคู่หูเพียง 390 บาท (แถมกลุ่ม Telegram ฟรี) พิมพ์คำว่า "สนใจสอบครู" เพื่อดูรายละเอียดได้เลยครับ 😊`,
+      },
+    ];
+  }
+
+  if (
+    isShortEduKeyword &&
+    (normalizedPrepCompact === "สนใจสอบครู" ||
+      normalizedPrepCompact === "คู่หูสอบติด" ||
+      normalizedPrepCompact === "เพลงกฎหมาย" ||
+      normalizedPrepCompact === "krurank")
+  ) {
+    const customerName = await getLineUserDisplayName(userId, lineAccessToken);
+    if (userId) {
+      recordLeadInteraction({
+        userId,
+        displayName: customerName,
+        userText: text,
+        assistantReply: "ส่งรายละเอียด 2 แพ็กสอบครู (อัลบั้มเพลง 199฿ / แพ็กคู่หู KruRank AI PRO + เพลง 390฿)",
+        status: "inquiry",
+        item: "AiAon Teacher Prep Inquiry (Songs 199 / Duo Pack 390)",
+        amount: 390,
+      });
+    }
+
+    notifyKruAonTelegram(
+      `🔥 [Lead เตรียมสอบครูพิมพ์ "${text}" สนใจแพ็กติวใน LINE OA!]\n` +
+        `👤 ชื่อ LINE: ${customerName}\n` +
+        `💰 บอทส่งสรุป 2 แพ็ก (เพลง 199฿ / แพ็กคู่หู KruRank PRO + เพลง 390฿) พร้อมวิธีโอนเปิดสิทธิ์ให้แล้วครับ!`
+    );
+
+    return [
+      {
+        type: "text",
+        text:
+          `ขอบคุณที่สนใจสูตร "หูจำแม่น + มือกาไว" เตรียมสอบครูผู้ช่วยครับ 🎓🔥\n` +
+          `มีให้เลือก 2 แพ็กเกจชัดเจน (จ่ายครั้งเดียว ไม่มีรายเดือนครับ):\n\n` +
+          `🎧 1. อัลบั้มเพลงช่วยจำกฎหมายครู Vol.1 (ซื้อแยกสายฟัง)\n` +
+          `• ราคา: 199 บาท (ตลอดชีพ)\n` +
+          `• ได้ไฟล์เพลง MP3 10 เพลงเต็ม โหลดฟังตอนขับรถได้ออฟไลน์ + สมุดเนื้อร้อง PDF ไฮไลต์จุดออกสอบซ้ำ\n\n` +
+          `👑 2. แพ็กคู่หูสอบติด: KruRank AI PRO + อัลบั้มเพลงเต็ม (แนะนำอันดับ 1!)\n` +
+          `• โปรเปิดตัว: 390 บาท (จากปกติ 499 บาท • ตกวันละไม่ถึง 2 บาท)\n` +
+          `• ได้ครบ: KruRank AI PRO ทำข้อสอบไม่อั้น + AI ชี้จุดหลอก 24 ชม. + ทำเนียบอันดับประเทศ (ตลอดฤดูกาลสอบ) + อัลบั้มเพลงเต็ม MP3 & PDF (มูลค่า 199฿) + โบนัสกลุ่ม Telegram อัปเดตแนวข้อสอบ + ส่วนลด 50% แฟ้มครูผู้ช่วย (AONA08) เมื่อสอบติด\n\n` +
+          `🏦 วิธีโอนเปิดสิทธิ์ทันที:\n` +
+          `• พร้อมเพย์: 098-726-2942 (ธ.ไทยพาณิชย์ 850-290019-4)\n` +
+          `• ชื่อบัญชี: ${PROMPTPAY_NAME}\n` +
+          `📲 โอนยอด 199 หรือ 390 บาท แล้วส่ง "รูปสลิป" เข้ามาในแชตนี้ได้เลยครับ ครูอ้นจัดส่งไฟล์และเปิดสิทธิ์ให้ทันที!\n\n` +
+          `👇 ดูรายละเอียดและทดลองเล่นฟรีได้ที่:\n` +
+          `https://www.aiaon.tech/teacher-prep`,
+      },
+    ];
+  }
+
   // ── 1. FREEBIES: User already unlocked with FREE69 and clicked a specific LINE download item ──
   if (text.includes("ปลดล็อกรหัสสำเร็จแล้ว") || text.includes("ขอรับลิงก์ดาวน์โหลดไฟล์ฟรี")) {
     const itemTitle = extractQuotedTitle(text) || "ทรัพยากรแจกฟรีจากคลัง AiAon Tech";
