@@ -1145,25 +1145,23 @@ export function LineStickersView() {
                   </div>
                 </div>
 
-                <div className="relative w-full aspect-[4/3] sm:aspect-square max-h-[280px] sm:max-h-[300px] rounded-2xl overflow-hidden border border-[#E2E8F0] bg-white select-none">
-                  {/* Base Layer: Final 3D LINE Sticker */}
-                  <div className="absolute inset-0 bg-linear-to-br from-[#FAF5FF] via-white to-[#FDF2F8] flex items-center justify-center p-5">
-                    <img
-                      src={`/images/stickers/${heroStickerLook}/main.png`}
-                      alt="ผลงานสติกเกอร์ LINE 3D จริง"
-                      className="max-w-full max-h-full object-contain drop-shadow-[0_10px_18px_rgba(124,58,237,0.2)]"
-                    />
-                  </div>
+                <div className="relative w-full aspect-square max-w-[300px] mx-auto rounded-2xl overflow-hidden border border-[#E2E8F0] bg-[#E7DAD2] select-none">
+                  {/* Base Layer: Pixel-Aligned 3D LINE Sticker (1:1 800x800) */}
+                  <img
+                    src={`/images/stickers/compare/after_${heroStickerLook}.webp`}
+                    alt="ผลงานสติกเกอร์ LINE 3D จริง"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
 
-                  {/* Clipped Top Layer: Real Original Photo */}
+                  {/* Clipped Top Layer: Pixel-Aligned Real Original Photo (1:1 800x800) */}
                   <div
                     className="absolute inset-0 overflow-hidden"
                     style={{ clipPath: `inset(0 ${100 - beforeAfterPos}% 0 0)` }}
                   >
                     <img
-                      src="/images/kru_aon_profile.webp"
+                      src={`/images/stickers/compare/before_${heroStickerLook}.webp`}
                       alt="รูปถ่ายต้นฉบับครูอ้น"
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-cover"
                     />
                   </div>
 
