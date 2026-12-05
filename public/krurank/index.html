@@ -962,11 +962,6 @@
               <p class="text-[11px] text-center text-[#475569] leading-relaxed">
                 💬 หากตรวจสลิปขัดข้อง ส่งสลิปที่ <a href="https://line.me/R/ti/p/%40deu6776s" target="_blank" rel="noopener noreferrer" class="text-[#1D4ED8] font-bold underline underline-offset-2">LINE @deu6776s</a> ครูอ้นดูแลปลดล็อกให้ทันที
               </p>
-
-              <button type="button" data-admin-only="true" onclick="triggerQuickTestSlip()" id="quickTestBtn" class="hidden touch-btn w-full min-h-[44px] bg-white hover:bg-[#FAF8F5] text-[#475569] hover:text-[#0F172A] border border-[#E2E8F0] font-semibold py-2 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
-                <span aria-hidden="true">⚡</span>
-                <span>ทดสอบด้วยสลิปจำลอง (Quick 1-Click Test)</span>
-              </button>
             </div>
           </div>
         </div>
@@ -1505,7 +1500,14 @@
         if (!res.ok) return;
         const data = await res.json();
         if (!data || !data.authenticated) {
+          isUserPro = false;
+          localStorage.removeItem('krurank_pro');
+          const vipHeader = document.getElementById('vipBadgeHeader');
+          if (vipHeader) vipHeader.classList.add('hidden');
+          const albumCard = document.getElementById('proAlbumDownloadCard');
+          if (albumCard) albumCard.classList.add('hidden');
           updateCloudAuthUI(false);
+          updateQuotaDisplay();
           return;
         }
 
@@ -1566,9 +1568,16 @@
           const albumCard = document.getElementById('proAlbumDownloadCard');
           if (promoStrip) promoStrip.classList.add('hidden');
           if (albumCard) albumCard.classList.remove('hidden');
+        } else {
+          isUserPro = false;
+          localStorage.removeItem('krurank_pro');
+          const vipHeader = document.getElementById('vipBadgeHeader');
+          if (vipHeader) vipHeader.classList.add('hidden');
+          const albumCard = document.getElementById('proAlbumDownloadCard');
+          if (albumCard) albumCard.classList.add('hidden');
         }
         if (typeof p.credits === 'number') {
-          userCredits = p.credits;
+          userCredits = Math.max(0, Math.floor(p.credits));
           saveCredits();
         }
         const today = new Date().toISOString().slice(0, 10);
@@ -1919,12 +1928,10 @@
       generateQrCode(selectedAmount);
       updateBackendStatusDot();
 
-      const savedPro = localStorage.getItem('krurank_pro');
-      if (savedPro === 'true') {
-        activateProState();
-      } else {
-        updateQuotaDisplay();
-      }
+      // Zero-Trust: never trust raw localStorage for PRO — hydrate strictly from /api/krurank/sync
+      isUserPro = false;
+      localStorage.removeItem('krurank_pro');
+      updateQuotaDisplay();
 
       fetchLeaderboardFromBackend();
       initCloudSync();
@@ -2764,7 +2771,7 @@
       showToast('⚡ สลิปตัวอย่างพร้อมแล้ว กดตรวจสอบอัตโนมัติได้เลยครับ', 'info');
     }
 
-    function submitAndVerifySlip() {
+    async function submitAndVerifySlip() {
       if (!cloudUser) {
         showToast('🔐 กรุณาเข้าสู่ระบบ Google ก่อนอัปโหลดสลิป เพื่อให้สิทธิ์ผูกกับบัญชีถาวรทุกเครื่องครับ', 'warning');
         const banner = document.getElementById('guestPaymentGateBanner');
@@ -2772,16 +2779,23 @@
         return;
       }
 
-      if (!currentSlipDataUrl) {
+      if (!currentSlipFile || !currentSlipDataUrl) {
         showToast('📸 กรุณาเลือกรูปภาพสลิปโอนเงินก่อนกดตรวจสอบครับ', 'warning');
         document.getElementById('slipFileInput').click();
         return;
       }
 
       const btn = document.getElementById('submitSlipBtn');
+      const resetSubmitBtn = () => {
+        btn.disabled = false;
+        btn.className = 'touch-btn w-full min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm';
+        btn.innerHTML = `<span aria-hidden="true">🚀</span><span id="submitSlipBtnText">ตรวจสอบสลิปยอด ${selectedAmount} บาท</span>`;
+        updateProModalAuthGate();
+      };
+
       btn.disabled = true;
       btn.className = 'touch-btn w-full min-h-[46px] bg-[#E2E8F0] text-[#475569] font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 cursor-not-allowed';
-      document.getElementById('submitSlipBtnText').innerText = 'กำลังวิเคราะห์สลิป 5 ชั้น...';
+      document.getElementById('submitSlipBtnText').innerText = 'กำลังตรวจสลิปจริง 5 ชั้นบนเซิร์ฟเวอร์...';
 
       document.getElementById('laserScanline').classList.remove('hidden');
       document.getElementById('verifyProgressPanel').classList.remove('hidden');
@@ -2792,66 +2806,127 @@
 
       s1.className = 'flex items-center gap-2 text-[#1D4ED8] font-bold';
       s1.querySelector('.step-icon').innerText = '⚡';
+      s1.querySelector('span:last-child').innerText = 'ชั้นที่ 1-2: กำลังสแกน Mini-QR ธปท. & เช็กสลิปซ้ำ...';
+
       s2.className = 'flex items-center gap-2 text-[#64748B]';
       s2.querySelector('.step-icon').innerText = '⏳';
+      s2.querySelector('span:last-child').innerText = `ชั้นที่ 3-4: ตรวจสอบยอด ${selectedAmount} บ. & บัญชีรับเงิน...`;
+
       s3.className = 'flex items-center gap-2 text-[#64748B]';
       s3.querySelector('.step-icon').innerText = '⏳';
+      s3.querySelector('span:last-child').innerText = selectedAmount === 59
+        ? 'ชั้นที่ 5: รอเซิร์ฟเวอร์ยืนยันและเติมเครดิต +100 ข้อ...'
+        : 'ชั้นที่ 5: รอเซิร์ฟเวอร์ยืนยันและเปิดสิทธิ์ PRO...';
 
-      setTimeout(() => {
-        s1.className = 'flex items-center gap-2 text-emerald-700 font-bold';
-        s1.querySelector('.step-icon').innerText = '✓';
-        s1.querySelector('span:last-child').innerText = 'ชั้นที่ 1-2: สแกน BOT Mini-QR ผ่าน (Ref ไม่ซ้ำ)';
+      try {
+        const formData = new FormData();
+        formData.append('slip', currentSlipFile);
+        formData.append('plan', selectedAmount === 59 ? 'credits_59' : 'pro_390');
 
-        s2.className = 'flex items-center gap-2 text-[#1D4ED8] font-bold';
-        s2.querySelector('.step-icon').innerText = '⚡';
-      }, 750);
-
-      setTimeout(() => {
-        s2.className = 'flex items-center gap-2 text-emerald-700 font-bold';
-        s2.querySelector('.step-icon').innerText = '✓';
-        s2.querySelector('span:last-child').innerText = `ชั้นที่ 3-4: ยืนยันยอด ${selectedAmount} บ. บัญชีนายจิรวัฒน์ เดชเส้ง`;
-
-        s3.className = 'flex items-center gap-2 text-[#1D4ED8] font-bold';
-        s3.querySelector('.step-icon').innerText = '⚡';
-      }, 1650);
-
-      setTimeout(() => {
-        s3.className = 'flex items-center gap-2 text-emerald-700 font-bold';
-        s3.querySelector('.step-icon').innerText = '✓';
-        s3.querySelector('span:last-child').innerText = selectedAmount === 59
-          ? 'ชั้นที่ 5: เติมเครดิต +100 ข้อเข้าบัญชีสำเร็จ!'
-          : 'ชั้นที่ 5: บันทึกสิทธิ์ PRO + ปลดล็อกอัลบั้มเพลง พ.ร.บ. สำเร็จ!';
+        const res = await fetch('/api/krurank/verify-slip', {
+          method: 'POST',
+          credentials: 'same-origin',
+          body: formData
+        });
+        const data = await res.json().catch(() => ({}));
 
         document.getElementById('laserScanline').classList.add('hidden');
 
-        btn.className = 'touch-btn w-full min-h-[46px] bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm';
-        btn.innerHTML = selectedAmount === 59
-          ? '<span>🎉 เติมเครดิต +100 ข้อสำเร็จ 100%!</span>'
-          : '<span>🎉 อนุมัติสิทธิ์ PRO + ปลดล็อกเพลง พ.ร.บ. แล้ว!</span>';
+        // ONLY unlock when server strictly confirms verified === true & status === 'approved'
+        if (res.ok && data && data.verified === true && data.status === 'approved') {
+          s1.className = 'flex items-center gap-2 text-emerald-700 font-bold';
+          s1.querySelector('.step-icon').innerText = '✓';
+          s1.querySelector('span:last-child').innerText = data.transRef
+            ? `ชั้นที่ 1-2: สแกน BOT Mini-QR ผ่าน (Ref: ${String(data.transRef).slice(-8)})`
+            : 'ชั้นที่ 1-2: ตรวจสอบสลิปธนาคาร & กัน Ref ซ้ำผ่าน';
 
-        playFanfareSound();
-        triggerConfettiBlast();
+          s2.className = 'flex items-center gap-2 text-emerald-700 font-bold';
+          s2.querySelector('.step-icon').innerText = '✓';
+          s2.querySelector('span:last-child').innerText = `ชั้นที่ 3-4: ยืนยันยอด ${data.actualSlipAmount || selectedAmount} บ. บัญชีนายจิรวัฒน์ เดชเส้ง`;
 
-        setTimeout(() => {
-          if (selectedAmount === 59) {
-            userCredits += 100;
-            saveCredits();
-            updateQuotaDisplay();
-            syncProUpgradeToBackend(selectedAmount);
+          s3.className = 'flex items-center gap-2 text-emerald-700 font-bold';
+          s3.querySelector('.step-icon').innerText = '✓';
+          s3.querySelector('span:last-child').innerText = selectedAmount === 59
+            ? 'ชั้นที่ 5: เติมเครดิต +100 ข้อลงบัญชี Supabase สำเร็จ!'
+            : 'ชั้นที่ 5: บันทึกสิทธิ์ PRO + ปลดล็อกอัลบั้มเพลง พ.ร.บ. สำเร็จ!';
+
+          btn.className = 'touch-btn w-full min-h-[46px] bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm';
+          btn.innerHTML = selectedAmount === 59
+            ? '<span>🎉 เติมเครดิต +100 ข้อสำเร็จ 100%!</span>'
+            : '<span>🎉 อนุมัติสิทธิ์ PRO + ปลดล็อกเพลง พ.ร.บ. แล้ว!</span>';
+
+          playFanfareSound();
+          triggerConfettiBlast();
+
+          setTimeout(() => {
+            if (typeof data.credits === 'number') {
+              userCredits = Math.max(0, Math.floor(data.credits));
+              saveCredits();
+            }
+            if (data.is_pro === true) {
+              activateProState();
+            } else {
+              updateQuotaDisplay();
+            }
+            resetSlipSelection();
             closeProModal();
-            showToast('⚡ เติมเครดิต +100 ข้อสำเร็จ! ซ้อมต่อได้ยาวๆ เลยครับ', 'success');
-          } else {
-            activateProState();
-            syncProUpgradeToBackend(selectedAmount);
-            closeProModal();
-            showToast('👑 เปิดสิทธิ์ PRO สำเร็จ! ดาวน์โหลดอัลบั้มเพลง พ.ร.บ. (MP3 + PDF) ได้ทันทีในหน้านี้ หรือขอรับซ้ำทาง LINE OA @deu6776s ครับ', 'success');
-          }
-          btn.disabled = false;
-          btn.className = 'touch-btn w-full min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm';
-          btn.innerHTML = '<span aria-hidden="true">🚀</span><span id="submitSlipBtnText">อัปโหลดสลิป &amp; ตรวจสอบอัตโนมัติ</span>';
-          updateProModalAuthGate();
-        }, 1200);
-      }, 2500);
+            showToast(
+              data.message || (selectedAmount === 59
+                ? '⚡ เติมเครดิต +100 ข้อสำเร็จ! ซ้อมต่อได้ยาวๆ เลยครับ'
+                : '👑 เปิดสิทธิ์ PRO สำเร็จ! ดาวน์โหลดอัลบั้มเพลง พ.ร.บ. (MP3 + PDF) ได้ทันทีในหน้านี้ครับ'),
+              'success'
+            );
+            resetSubmitBtn();
+          }, 1200);
+          return;
+        }
+
+        // Manual review state (NEVER unlock automatically)
+        if (data && data.status === 'manual_review') {
+          s1.className = 'flex items-center gap-2 text-amber-700 font-bold';
+          s1.querySelector('.step-icon').innerText = '⚠️';
+          s1.querySelector('span:last-child').innerText = 'ไม่สามารถยืนยันอัตโนมัติได้ — ส่งให้ครูอ้นตรวจเพิ่มเติมแล้ว';
+
+          s2.className = 'flex items-center gap-2 text-amber-700';
+          s2.querySelector('.step-icon').innerText = '💬';
+          s2.querySelector('span:last-child').innerText = 'หากโอนจริงแล้ว แนบสลิปทัก LINE @deu6776s ปลดล็อกได้ทันที';
+
+          s3.className = 'flex items-center gap-2 text-[#64748B]';
+          s3.querySelector('.step-icon').innerText = '⏸️';
+          s3.querySelector('span:last-child').innerText = 'ยังไม่ได้เปิดสิทธิ์อัตโนมัติ (รอการยืนยัน)';
+
+          showToast(data.message || data.error || '⚠️ ส่งให้ครูอ้นตรวจสอบเพิ่มเติม หรือทัก LINE @deu6776s ครับ', 'warning');
+          resetSubmitBtn();
+          return;
+        }
+
+        // Rejected / Fake slip / Wrong amount / Duplicate (Fail-Closed)
+        const errMsg = (data && (data.error || data.message))
+          ? String(data.error || data.message).replace(/\n+/g, ' ').slice(0, 180)
+          : 'สลิปไม่ผ่านการตรวจสอบ 5 ชั้น กรุณาใช้สลิปโอนเงินจริงของวันนี้ที่มียอดตรงตามแพ็กเกจครับ';
+
+        s1.className = 'flex items-center gap-2 text-rose-700 font-bold';
+        s1.querySelector('.step-icon').innerText = '✕';
+        s1.querySelector('span:last-child').innerText = 'ไม่ผ่านการตรวจสอบสลิป 5 ชั้น (ปฏิเสธอัตโนมัติ)';
+
+        s2.className = 'flex items-center gap-2 text-rose-700';
+        s2.querySelector('.step-icon').innerText = '⚠️';
+        s2.querySelector('span:last-child').innerText = errMsg;
+
+        s3.className = 'flex items-center gap-2 text-[#64748B]';
+        s3.querySelector('.step-icon').innerText = '🔒';
+        s3.querySelector('span:last-child').innerText = 'ไม่มีการปลดล็อกสิทธิ์ — กรุณาอัปโหลดสลิปโอนเงินจริง';
+
+        showToast('❌ ' + errMsg, 'error');
+        resetSubmitBtn();
+      } catch (networkErr) {
+        document.getElementById('laserScanline').classList.add('hidden');
+        s1.className = 'flex items-center gap-2 text-rose-700 font-bold';
+        s1.querySelector('.step-icon').innerText = '✕';
+        s1.querySelector('span:last-child').innerText = 'เชื่อมต่อเซิร์ฟเวอร์ตรวจสลิปไม่สำเร็จ กรุณาลองใหม่ครับ';
+        showToast('❌ เชื่อมต่อเซิร์ฟเวอร์ตรวจสลิปไม่สำเร็จ กรุณาลองใหม่หรือทัก LINE @deu6776s ครับ', 'error');
+        resetSubmitBtn();
+      }
     }
 
     function activateProState() {
