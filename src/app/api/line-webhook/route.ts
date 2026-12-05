@@ -241,6 +241,105 @@ async function buildSmartAutoReply(
     ];
   }
 
+  // ── 1B. AIAON EDU-VERSE: SHORT KEYWORDS FROM SOCIAL CLIPS (STRICTLY NON-ORDER GUARDED) ──
+  const isShortEduKeyword =
+    text.length <= 60 &&
+    !text.includes("สนใจสั่งซื้อ") &&
+    !text.includes("รบกวนขอเลข") &&
+    !text.includes("VIP Setup");
+
+  if (
+    isShortEduKeyword &&
+    (text === "ของฟรี" ||
+      text === "ฟรี" ||
+      text === "รับฟรี" ||
+      text === "ใบงานฟรี" ||
+      text === "แผนที่ภารกิจ" ||
+      text.includes("ขอรับของฟรี") ||
+      lower === "mission passport")
+  ) {
+    const customerName = await getLineUserDisplayName(userId, lineAccessToken);
+    if (userId) {
+      recordLeadInteraction({
+        userId,
+        displayName: customerName,
+        userText: text,
+        assistantReply: "ส่งลิงก์โหลดฟรี Edu-Verse Mission Passport 1 หน้า A4 + คลังใบงานฟรี",
+        status: "inquiry",
+        item: "AiAon Edu-Verse Freebie + Mission Passport",
+        amount: 0,
+      });
+    }
+
+    notifyKruAonTelegram(
+      `🎁 [มีคุณแม่/คุณครูพิมพ์ "${text}" ขอของฟรี Edu-Verse ใน LINE OA]\n` +
+        `👤 ชื่อ LINE: ${customerName}\n` +
+        `✅ บอทส่งลิงก์โหลด Mission Passport + คลังฟรีให้เรียบร้อยอัตโนมัติ!`
+    );
+
+    return [
+      {
+        type: "text",
+        text:
+          `ยินดีต้อนรับสู่บ้าน AiAon Edu-Verse ครับคุณแม่/คุณครู 💛🐱\n\n` +
+          `ครูอ้นส่ง "แผนที่สะสมภารกิจแก๊ง 6 แมว (Mission Passport 1 หน้า A4) + คลังใบงานแจกฟรี" ให้เรียบร้อยแล้วครับ\n` +
+          `👇 กดดาวน์โหลดฟรีได้ที่ลิงก์นี้เลยครับ (0 บาท ไม่ต้องสมัคร):\n` +
+          `https://www.aiaon.tech/edu#mission-passport\n\n` +
+          `💡 วิธีใช้ให้ลูกติดใจ:\n` +
+          `1. ปริ้นท์ "แผนที่ภารกิจ 1 หน้า A4" แปะไว้ที่ตู้เย็นหรือโต๊ะอ่านหนังสือ\n` +
+          `2. เปิดเพลง+นิทานแก๊ง 6 แมวให้ลูกดูทุกเย็นวันศุกร์ 18:00 น.\n` +
+          `3. ทำสำเร็จแล้วให้ลูกแปะดาว/ระบายสีสะสมครบทุกตอนครับ!\n\n` +
+          `✨ ถ้าคุณแม่/คุณครูอยากดูชุดตัวเต็ม Boxset 9 ชุดใหญ่ (ไม่มีลายน้ำ + ไฟล์สี/ขาวดำ + ชีตเพลง + ไฟล์เสียง MP3 + แถมสติกเกอร์แก๊ง 6 แมว) พิมพ์คำว่า "สนใจชุดเต็ม" ได้เลยครับ 😊`,
+      },
+    ];
+  }
+
+  if (
+    isShortEduKeyword &&
+    (text === "สนใจชุดเต็ม" ||
+      text === "ชุดเต็ม" ||
+      text === "สนใจ Boxset" ||
+      text === "สนใจboxset" ||
+      lower === "boxset")
+  ) {
+    const customerName = await getLineUserDisplayName(userId, lineAccessToken);
+    if (userId) {
+      recordLeadInteraction({
+        userId,
+        displayName: customerName,
+        userText: text,
+        assistantReply: "ส่งรายละเอียดโปรเปิดตัว Boxset 9 ชุดใหญ่ (HOME 349฿ / CLASS 499฿)",
+        status: "inquiry",
+        item: "AiAon Edu-Verse 9-Product Boxset Inquiry",
+        amount: 349,
+      });
+    }
+
+    notifyKruAonTelegram(
+      `🛍️ [ลูกค้าพิมพ์ "${text}" สนใจ Boxset Edu-Verse ใน LINE OA!]\n` +
+        `👤 ชื่อ LINE: ${customerName}\n` +
+        `💰 บอทส่งราคาโปรเปิดตัว Boxset 9 ชุด (HOME 349฿ / CLASS 499฿) ให้แล้วครับ!`
+    );
+
+    return [
+      {
+        type: "text",
+        text:
+          `ขอบคุณที่เอ็นดูแก๊ง 6 แมวนะครับ 💛🐱\n` +
+          `ชุดตัวเต็ม AiAon Edu-Verse (ได้รับไฟล์ดิจิทัล PDF + Audio MP3 ครบชุด โหลดเก็บไว้ปริ้นท์ซ้ำได้ตลอดชีพครับ):\n\n` +
+          `🏠 1. รุ่นครอบครัว (HOME Edition)\n` +
+          `• 🌟 โปรเปิดตัวเหมา Boxset ครบ 9 ชุดใหญ่ (P01–P09): เพียง 349 บาท!\n` +
+          `  (แถมฟรี! สติกเกอร์ LINE แก๊ง 6 แมว + Mission Passport 52 สัปดาห์ + เกียรติบัตร 🎁)\n\n` +
+          `🏫 2. รุ่นห้องเรียน (CLASS Edition — ปริ้นท์สอนได้ทั้งห้อง + มีคาราโอเกะ)\n` +
+          `• 🌟 โปรเปิดตัวเหมา Boxset ครบ 9 ชุดใหญ่ (P01–P09): เพียง 499 บาท!\n` +
+          `  (แถมฟรี! สติกเกอร์ LINE แก๊ง 6 แมว + Mission Passport 52 สัปดาห์ + เกียรติบัตร 🎁)\n\n` +
+          `👇 ดูตัวอย่างครบทุกชุดและกดสั่งซื้อพร้อมรับ QR พร้อมเพย์ทันทีได้ที่:\n` +
+          `https://www.aiaon.tech/edu#mega-bundle\n\n` +
+          `หรือพิมพ์บอกครูอ้นได้เลยครับว่ารับรุ่น HOME (349฿) หรือ CLASS (499฿) 😊`,
+      },
+    ];
+  }
+
   // ── 1. FREEBIES: User already unlocked with FREE69 and clicked a specific LINE download item ──
   if (text.includes("ปลดล็อกรหัสสำเร็จแล้ว") || text.includes("ขอรับลิงก์ดาวน์โหลดไฟล์ฟรี")) {
     const itemTitle = extractQuotedTitle(text) || "ทรัพยากรแจกฟรีจากคลัง AiAon Tech";
