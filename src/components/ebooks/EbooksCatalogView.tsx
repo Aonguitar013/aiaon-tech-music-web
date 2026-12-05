@@ -24,6 +24,8 @@ import {
   Library,
   LayoutGrid,
   Eye,
+  Copy,
+  Clock,
 } from "lucide-react";
 import rawEbooks from "@/data/ebooks-catalog.json";
 import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
@@ -74,6 +76,48 @@ const CATEGORIES = [
   { id: "ADMIN", label: "งานบริหาร & ธุรการ", icon: Users },
 ];
 
+const LIVING_PREVIEW_SCENARIOS = [
+  {
+    id: "vpa",
+    tabLabel: "🏆 ปั้นประเด็นท้าทาย ว.PA",
+    bookCode: "EB-PA-01",
+    bookName: "คัมภีร์ ว.PA ผ่านฉลุย 100%",
+    price: 390,
+    beforeTime: "นั่งร่างเอง 4–6 ชม.",
+    beforePain: "คิดหัวข้อไม่ออก ไม่แน่ใจว่าเชื่อมโยง 8 ตัวชี้วัด ก.ค.ศ. ครบไหม กลัวกรรมการทักแก้",
+    afterTime: "จบใน 10 นาที",
+    afterWin: "ก๊อปสูตร Chain-Prompt + โครงร่าง PA 2 ตัวเต็ม ได้เล่มเป๊ะเกณฑ์พร้อมสวมหมวกกรรมการตรวจจุดอ่อน",
+    samplePrompt:
+      "สวมบทบาทกรรมการประเมิน ว.PA ก.ค.ศ. ช่วยร่าง 'ประเด็นท้าทาย' วิชา [ระบุวิชา] ระดับชั้น [ม.1–ม.6] เรื่อง [ระบุปัญหาผู้เรียน] ให้สอดคล้องครบทั้งวิธีดำเนินการ ผลลัพธ์เชิงปริมาณ และผลลัพธ์เชิงคุณภาพระดับ ค.ศ.3",
+  },
+  {
+    id: "hots",
+    tabLabel: "🤖 เสกแผน & ข้อสอบ HOTS",
+    bookCode: "EB-AI-02",
+    bookName: "100 คำสั่ง AI ลับเสกงานครู",
+    price: 290,
+    beforeTime: "เตรียมสอน 3–5 ชม.",
+    beforePain: "แต่งโจทย์สถานการณ์แนว PISA ยาก ออกรูบริกส์ไม่ทัน แยกใบงานเด็กเก่ง-อ่อนไม่ไหว",
+    afterTime: "จบใน 5 นาที",
+    afterWin: "สั่งทีเดียวได้ครบ แผน 5E + ข้อสอบวิเคราะห์ 4 ตัวเลือกพร้อมเฉลยตัวลวง + เกณฑ์รูบริกส์ 4 ระดับ",
+    samplePrompt:
+      "สร้างข้อสอบวัดทักษะคิดวิเคราะห์ขั้นสูง (HOTS) แนว PISA จำนวน 5 ข้อ เรื่อง [ระบุหัวข้อ] สำหรับนักเรียนชั้น [ระบุชั้น] พร้อมตาราง Test Blueprint เฉลยละเอียด และวิเคราะห์ตัวลวงครบทุกช้อยส์",
+  },
+  {
+    id: "car",
+    tabLabel: "📝 วิจัยในชั้นเรียน 5 บท",
+    bookCode: "EB-CAR-03",
+    bookName: "วิจัยในชั้นเรียน CAR 5 บท 3 วันเสร็จ",
+    price: 350,
+    beforeTime: "ค้างเป็นเดือน",
+    beforePain: "งงบทที่ 3–4 เขียนสถิติ Mean / SD / E1-E2 ไม่คล่อง ไม่มีเวลาจัดรูปเล่มส่งฝ่ายวิชาการ",
+    afterTime: "เสร็จใน 3 วัน",
+    afterWin: "มีแม่แบบครบ 5 บท + วิจัย 1 หน้า + สูตรแปลผลตารางสถิติบทที่ 4 แบบก๊อปวางได้เลย",
+    samplePrompt:
+      "ช่วยเขียนสรุปผลและอภิปรายผลบทที่ 5 งานวิจัยในชั้นเรียน เรื่อง [ระบุชื่อเรื่อง] จากผลคะแนนก่อนเรียนเฉลี่ย [X1] หลังเรียนเฉลี่ย [X2] (ร้อยละความก้าวหน้า [Y]%) ด้วยภาษาวิชาการที่กระชับถูกต้องตามหลักวิจัย",
+  },
+];
+
 export function EbooksCatalogView() {
   const [selectedCategory, setSelectedCategory] = useState<string>("TOP10");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -82,6 +126,34 @@ export function EbooksCatalogView() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [detailEbook, setDetailEbook] = useState<EbookMetadata | null>(null);
   const [viewMode, setViewMode] = useState<"shelf" | "grid">("shelf");
+  const [previewScenarioId, setPreviewScenarioId] = useState<string>("vpa");
+  const [copiedPromptId, setCopiedPromptId] = useState<string | null>(null);
+
+  const activeScenario =
+    LIVING_PREVIEW_SCENARIOS.find((s) => s.id === previewScenarioId) ||
+    LIVING_PREVIEW_SCENARIOS[0];
+
+  const handleCopySamplePrompt = async (id: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedPromptId(id);
+      setTimeout(() => setCopiedPromptId(null), 2200);
+    } catch {
+      setCopiedPromptId(id);
+      setTimeout(() => setCopiedPromptId(null), 2200);
+    }
+  };
+
+  const quickRecommendMsg =
+    "สวัสดีครับครูอ้น อยากให้ช่วยแนะนำ E-Book ที่เหมาะกับงานครูที่กำลังทำอยู่ตอนนี้ครับ (ว.PA / สอนด้วย AI / วิจัย / ธุรการ) 📚✨";
+
+  const jumpToCategory = (catId: string) => {
+    setSelectedCategory(catId);
+    setSearchQuery("");
+    document
+      .getElementById("bookstore-shelf")
+      ?.scrollIntoView({ behavior: "smooth" });
+  };
 
   const addToCart = (item: EbookItem) => {
     if (!cart.some((c) => c.code === item.code)) {
@@ -277,7 +349,7 @@ export function EbooksCatalogView() {
                 </p>
 
                 {/* Primary Hero CTAs */}
-                <div className="flex flex-wrap items-center gap-3 mb-7">
+                <div className="flex flex-wrap items-center gap-2.5 mb-5">
                   <a
                     href="#mastery-series"
                     className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-sm font-bold transition shadow-xs"
@@ -286,64 +358,47 @@ export function EbooksCatalogView() {
                     <span>ใหม่! ซีรีส์ AI Mastery (Vol. 1–5)</span>
                   </a>
                   <a
-                    href="#bookstore-shelf"
+                    href="#living-preview"
                     className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#78350F] text-sm font-bold transition border border-[#FDE68A]"
                   >
-                    <BookOpen className="w-4 h-4 text-[#B45309]" />
-                    <span>เลือกดูคลัง 30 เล่ม</span>
+                    <Eye className="w-4 h-4 text-[#B45309]" />
+                    <span>ลองก๊อป Prompt ข้างในฟรี</span>
+                  </a>
+                  <a
+                    href={getLineOrderUrl(quickRecommendMsg)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      if (!isMobileDevice()) {
+                        e.preventDefault();
+                        openLineModal({
+                          title: "ปรึกษาครูอ้นเลือก E-Book ให้ตรงงาน",
+                          price: "ฟรี",
+                          message: quickRecommendMsg,
+                        });
+                      }
+                    }}
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] text-xs sm:text-sm font-extrabold transition shadow-xs"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>ทัก LINE ให้ครูอ้นแนะนำ</span>
                   </a>
                 </div>
 
-                {/* 4 Compact Value Props */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {[
-                    {
-                      icon: CheckCircle2,
-                      tone: "bg-emerald-50 text-emerald-700 border-emerald-200",
-                      label: "ตรงเกณฑ์ ก.ค.ศ.",
-                      sub: "ใช้ส่งตรวจได้จริง",
-                    },
-                    {
-                      icon: Sparkles,
-                      tone: "bg-amber-50 text-amber-700 border-amber-200",
-                      label: "แถม AI Prompts",
-                      sub: "คัดลอกสั่งได้ทันที",
-                    },
-                    {
-                      icon: Download,
-                      tone: "bg-sky-50 text-sky-700 border-sky-200",
-                      label: "Web + PDF A4",
-                      sub: "พิมพ์เข้าเล่มคมชัด",
-                    },
-                    {
-                      icon: ShieldCheck,
-                      tone: "bg-violet-50 text-violet-700 border-violet-200",
-                      label: "อัปเดตตลอดชีพ",
-                      sub: "ไม่มีวันหมดอายุ",
-                    },
-                  ].map((item, idx) => {
-                    const Icon = item.icon;
-                    return (
-                      <div
-                        key={idx}
-                        className="rounded-2xl bg-[#FFFDF7] border border-[#E2E8F0] p-3 flex items-center gap-2.5 min-w-0"
-                      >
-                        <div
-                          className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ${item.tone}`}
-                        >
-                          <Icon className="w-4 h-4" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-xs font-bold text-[#0F172A] leading-tight">
-                            {item.label}
-                          </div>
-                          <div className="text-[11px] text-[#64748B] leading-tight mt-0.5">
-                            {item.sub}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
+                {/* Micro-Trust Risk Reducers */}
+                <div className="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-bold text-[#334155]">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>ตรงเกณฑ์ ก.ค.ศ. ใช้ส่งจริง</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FEF9EF] border border-[#FDE68A] text-[#92400E]">
+                    <Download className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
+                    <span>อ่านทุกจอ + พิมพ์ A4 / GoodNotes</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-violet-50 border border-violet-200 text-violet-800">
+                    <ShieldCheck className="w-3.5 h-3.5 text-violet-600 shrink-0" />
+                    <span>อัปเดตตลอดชีพ • ออกใบเสร็จได้</span>
+                  </span>
                 </div>
               </div>
 
@@ -390,6 +445,194 @@ export function EbooksCatalogView() {
                         </div>
                       </button>
                     ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Identity Mirroring Bar (1-Tap Teacher Pain Point -> Instant Filter) */}
+            <div className="mt-7 pt-5 border-t border-[#F1F5F9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span className="text-xs font-extrabold text-[#475569] shrink-0">
+                🎯 คุณครูกำลังเร่งงานเรื่องไหน? จิ้มดูเล่มตรงจุดทันที:
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { id: "PA", label: "🏆 ปั้น ว.PA / ค.ศ.3–4" },
+                  { id: "AI", label: "🤖 สอนด้วย AI / สื่ออนาคต" },
+                  { id: "RESEARCH", label: "📝 วิจัย 5 บท & แผนการสอน" },
+                  { id: "ADMIN", label: "📊 ธุรการ / Google Sheets" },
+                  { id: "TOP10", label: "🔥 10 เล่มขายดี" },
+                ].map((niche) => (
+                  <button
+                    key={niche.id}
+                    type="button"
+                    onClick={() => jumpToCategory(niche.id)}
+                    className="px-3.5 py-1.5 rounded-full bg-[#FFFDF7] hover:bg-[#FEF9EF] border border-[#E2E8F0] hover:border-[#F59E0B] text-xs font-bold text-[#334155] hover:text-[#92400E] transition-colors cursor-pointer"
+                  >
+                    {niche.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ══════════════════════════════════════════════════════
+            1.2 INTERACTIVE LIVING BOOK PREVIEW & BEFORE/AFTER (RECIPROCITY + ENDOWMENT)
+        ══════════════════════════════════════════════════════ */}
+        <section
+          id="living-preview"
+          className="px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto mb-14 scroll-mt-24"
+        >
+          <div className="rounded-[28px] bg-white border border-[#E2E8F0] shadow-[0_8px_22px_rgba(15,23,42,0.04)] p-5 sm:p-8 overflow-hidden">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF9EF] border border-[#FDE68A] text-[#92400E] text-[11px] font-extrabold uppercase tracking-wider mb-2">
+                  <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
+                  <span>LIVE INSIDE PREVIEW • ลองใช้ของจริงก่อนตัดสินใจ</span>
+                </span>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                  ต่างจาก E-Book ทั่วไปยังไง?{" "}
+                  <span className="text-[#B45309]">ลองก๊อปคำสั่งข้างในไปใช้งานจริงได้เลย</span>
+                </h2>
+              </div>
+
+              {/* 3 Scenario Tabs */}
+              <div className="flex flex-wrap gap-1.5">
+                {LIVING_PREVIEW_SCENARIOS.map((sc) => {
+                  const isSel = activeScenario.id === sc.id;
+                  return (
+                    <button
+                      key={sc.id}
+                      type="button"
+                      onClick={() => setPreviewScenarioId(sc.id)}
+                      className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                        isSel
+                          ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
+                          : "bg-[#FFFDF7] hover:bg-[#FEF9EF] text-[#475569] border-[#E2E8F0]"
+                      }`}
+                    >
+                      {sc.tabLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              {/* Left: Crisp Before vs After Time Comparison */}
+              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                <div className="rounded-2xl bg-[#FFF5F5] border border-rose-200/80 p-4">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">
+                      ❌ แบบเดิม (นั่งทำเองคนเดียว)
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-rose-200 text-[11px] font-extrabold text-rose-700">
+                      <Clock className="w-3 h-3" />
+                      {activeScenario.beforeTime}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#475569] leading-relaxed">
+                    {activeScenario.beforePain}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-4">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">
+                      ✅ ใช้ Living Book ของครูอ้น
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#06C755] text-[#052E16] text-[11px] font-extrabold">
+                      <Zap className="w-3 h-3" />
+                      {activeScenario.afterTime}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#1E293B] font-medium leading-relaxed">
+                    {activeScenario.afterWin}
+                  </p>
+                </div>
+              </div>
+
+              {/* Right: Warm Editorial Living-Book Page with 1-Click Free Copy Prompt */}
+              <div className="lg:col-span-7 rounded-2xl bg-[#FFFDF7] border border-[#FDE68A] p-4 sm:p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#EFE6D8]">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="px-2 py-0.5 rounded-md bg-[#0F172A] text-white font-mono text-[10px] font-bold">
+                        {activeScenario.bookCode}
+                      </span>
+                      <span className="text-xs sm:text-sm font-extrabold text-[#0F172A] truncate">
+                        ตัวอย่างจริงจากเล่ม: {activeScenario.bookName}
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-bold text-[#059669] bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full shrink-0">
+                      ลองก๊อปฟรี 0 ฿
+                    </span>
+                  </div>
+
+                  <div className="rounded-xl bg-white border border-[#E2E8F0] p-3.5 sm:p-4 font-prompt text-xs sm:text-sm text-[#1E293B] leading-relaxed shadow-2xs">
+                    “{activeScenario.samplePrompt}”
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleCopySamplePrompt(
+                        activeScenario.id,
+                        activeScenario.samplePrompt
+                      )
+                    }
+                    className={`min-h-[44px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 transition cursor-pointer border ${
+                      copiedPromptId === activeScenario.id
+                        ? "bg-emerald-600 text-white border-emerald-700"
+                        : "bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#78350F] border-[#FDE68A]"
+                    }`}
+                  >
+                    {copiedPromptId === activeScenario.id ? (
+                      <>
+                        <Check className="w-4 h-4" />
+                        <span>คัดลอกแล้ว! เอาไปวางใน ChatGPT / Gemini ได้เลย</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4" />
+                        <span>คัดลอกคำสั่งนี้ไปลองใช้ฟรี</span>
+                      </>
+                    )}
+                  </button>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => openBookDetail(activeScenario.bookCode)}
+                      className="flex-1 sm:flex-none min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white hover:bg-[#FAF8F5] border border-[#CBD5E1] text-[#0F172A] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <BookOpen className="w-3.5 h-3.5 text-[#B45309]" />
+                      <span>ดูสารบัญเล่มนี้</span>
+                    </button>
+                    <a
+                      href={getLineOrderUrl(
+                        `สวัสดีครับครูอ้น ลองอ่านตัวอย่างแล้วสนใจสั่งซื้อ E-Book [${activeScenario.bookCode}] ${activeScenario.bookName} ราคา ${activeScenario.price} บาท ครับ`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => {
+                        if (!isMobileDevice()) {
+                          e.preventDefault();
+                          openLineModal({
+                            title: `E-Book: [${activeScenario.bookCode}] ${activeScenario.bookName}`,
+                            price: activeScenario.price,
+                            message: `สวัสดีครับครูอ้น ลองอ่านตัวอย่างแล้วสนใจสั่งซื้อ E-Book [${activeScenario.bookCode}] ${activeScenario.bookName} ราคา ${activeScenario.price} บาท ครับ`,
+                          });
+                        }
+                      }}
+                      className="flex-1 sm:flex-none min-h-[44px] px-4 py-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] text-xs font-extrabold inline-flex items-center justify-center gap-1.5 shadow-2xs"
+                    >
+                      <span>สั่งเล่มนี้ (฿{activeScenario.price})</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 </div>
               </div>
@@ -502,8 +745,13 @@ export function EbooksCatalogView() {
 
                   <div className="pt-3.5 border-t border-[#F1F5F9] flex items-center justify-between gap-3">
                     <div>
-                      <div className="text-[11px] text-[#94A3B8] line-through">
-                        ฿{set.originalPrice.toLocaleString()}
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[11px] text-[#94A3B8] line-through">
+                          ฿{set.originalPrice.toLocaleString()}
+                        </span>
+                        <span className="px-1.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[10px] font-extrabold text-emerald-800">
+                          เฉลี่ย ฿{Math.round(set.bundlePrice / set.bookCount)}/เล่ม
+                        </span>
                       </div>
                       <div className="text-xl font-black text-[#0F172A]">
                         ฿{set.bundlePrice.toLocaleString()}
@@ -523,6 +771,39 @@ export function EbooksCatalogView() {
                 </div>
               );
             })}
+          </div>
+
+          {/* 3-Layer Teacher Risk Reversal Guarantee Box */}
+          <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/75 p-4 sm:p-5">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+              <div className="flex items-center gap-2.5 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#06C755] text-[#052E16] flex items-center justify-center shadow-2xs">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-sm font-extrabold text-[#0F172A]">
+                    การันตีความคุ้มค่า 3 ชั้นสำหรับคุณครู
+                  </div>
+                  <div className="text-[11px] text-emerald-800 font-semibold">
+                    ซื้อครั้งเดียว ไม่มีรายเดือน 0 ฿
+                  </div>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
+                {[
+                  "1. อ่านได้ทุกจอ (มือถือ/iPad/GoodNotes) + พิมพ์ A4 เข้าเล่มคมชัด",
+                  "2. อัปเดตเนื้อหา เกณฑ์ ว.PA และ AI Prompts ใหม่ฟรีตลอดชีพ",
+                  "3. ออกใบเสร็จรับเงิน / ใบเสนอราคาเบิกงบโรงเรียนได้ 100%",
+                ].map((rule, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-xl bg-white/90 border border-emerald-200/80 px-3 py-2 text-xs font-bold text-[#1E293B] leading-snug"
+                  >
+                    {rule}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1231,8 +1512,25 @@ export function EbooksCatalogView() {
                 </div>
 
                 {cart.length > 0 && (
-                  <div className="p-5 border-t border-[#E2E8F0] bg-[#FEF9EF]">
-                    <div className="flex items-center justify-between mb-3 text-sm">
+                  <div className="p-5 border-t border-[#E2E8F0] bg-[#FEF9EF] space-y-3">
+                    {cart.length >= 3 && (
+                      <div className="rounded-xl bg-white border border-[#FDE68A] px-3 py-2 text-[11px] text-[#78350F] leading-snug">
+                        💡 <strong>ทริคประหยัดเพิ่ม:</strong> คุณครูเลือกแล้ว {cart.length} เล่ม (฿{cartTotal.toLocaleString()}) — ถ้าอยากคุ้มสุดลองดู{" "}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsCartOpen(false);
+                            document
+                              .getElementById("bundle-sets")
+                              ?.scrollIntoView({ behavior: "smooth" });
+                          }}
+                          className="underline font-extrabold text-[#B45309] cursor-pointer"
+                        >
+                          ชุดเซต 6 เล่ม (฿1,190) หรือเหมา 30 เล่ม (เฉลี่ย 99 ฿/เล่ม)
+                        </button>
+                      </div>
+                    )}
+                    <div className="flex items-center justify-between text-sm">
                       <span className="text-[#475569] font-medium">ยอดรวมพิเศษ:</span>
                       <div className="text-right">
                         <span className="text-[#94A3B8] line-through text-xs mr-2">
