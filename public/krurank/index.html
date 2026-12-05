@@ -4,7 +4,7 @@
   <base href="/krurank/">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>KruRank AI | ซ้อมสอบครูผู้ช่วย &amp; ทำเนียบจัดอันดับ • AiAon Tech</title>
+  <title>KruRank | ซ้อมสอบครูผู้ช่วย &amp; ทำเนียบจัดอันดับ • AiAon Tech</title>
 
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
   <link rel="apple-touch-icon" href="assets/icon.png">
@@ -221,14 +221,14 @@
       <!-- Brand & Title -->
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="relative w-10 h-10 rounded-xl p-0.5 bg-[#EFF6FF] border border-[#BFDBFE] shadow-sm flex-shrink-0">
-          <img src="assets/icon.png" alt="โลโก้ KruRank AI โดยครูอ้น AiAon Tech" class="w-full h-full object-cover rounded-[10px] bg-white" onerror="this.src='https://www.aiaon.tech/icon.png'">
+          <img src="assets/icon.png" alt="โลโก้ KruRank โดยครูอ้น AiAon Tech" class="w-full h-full object-cover rounded-[10px] bg-white" onerror="this.src='https://www.aiaon.tech/icon.png'">
           <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#2563EB] border-2 border-white flex items-center justify-center text-[9px] font-bold text-white" aria-hidden="true">✓</span>
         </div>
 
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="font-extrabold text-base tracking-tight text-[#0F172A] truncate leading-tight">
-              KruRank <span class="text-[#2563EB]">AI</span>
+              Kru<span class="text-[#2563EB]">Rank</span>
             </h1>
             <span id="vipBadgeHeader" class="hidden text-xs bg-[#FEF3C7] text-[#78350F] border border-[#FDE68A] px-2 py-0.5 rounded-full font-bold flex-shrink-0">
               👑 PRO
@@ -318,7 +318,7 @@
         <!-- Subtle Official Watermark -->
         <div class="exam-watermark" aria-hidden="true">
           <div class="exam-watermark-inner">
-            <div class="font-extrabold text-3xl tracking-widest">KRURANK AI</div>
+            <div class="font-extrabold text-3xl tracking-widest">KRURANK</div>
             <div class="font-exam font-bold text-base mt-0.5">แนวข้อสอบเสมือนจริง • ครูอ้น AiAon Tech</div>
           </div>
         </div>
@@ -362,7 +362,7 @@
           <!-- Subtle Paper Footer Note -->
           <div class="mt-4 pt-2.5 border-t border-dashed border-[#CBD5E1] flex items-center justify-between gap-2 text-xs text-[#64748B]">
             <span class="font-exam">✎ แตะวงกลมคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว</span>
-            <span class="text-[#2563EB] font-semibold flex-shrink-0">AI เฉลยทันที</span>
+            <span class="text-[#2563EB] font-semibold flex-shrink-0">เฉลยทันที</span>
           </div>
         </div>
       </article>
@@ -373,14 +373,14 @@
           <div class="flex items-start gap-3 mb-3">
             <!-- Kru Aon Avatar -->
             <div id="tutorAvatar" class="relative w-12 h-12 rounded-2xl p-0.5 bg-[#EFF6FF] border border-[#BFDBFE] shadow-xs flex-shrink-0">
-              <img src="assets/me.png" alt="ครูอ้น AI ติวเตอร์" class="w-full h-full object-cover rounded-[14px] bg-white" onerror="this.src='https://www.aiaon.tech/me.png'">
+              <img src="assets/me.png" alt="ครูอ้น ติวเตอร์" class="w-full h-full object-cover rounded-[14px] bg-white" onerror="this.src='https://www.aiaon.tech/me.png'">
               <span id="tutorEmojiBadge" class="absolute -bottom-1 -right-1 text-sm" aria-hidden="true">👨‍🏫</span>
             </div>
 
             <div class="flex-1 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span class="font-extrabold text-sm text-[#0F172A] block">ครูอ้น AI ติวเตอร์</span>
+                  <span class="font-extrabold text-sm text-[#0F172A] block">ครูอ้น ติวเตอร์</span>
                   <span class="text-xs text-[#475569] block">ครูดนตรีสากล ค.ศ.2 • อดีตสอบบรรจุอันดับ 1</span>
                 </div>
                 <span id="resultBadge" class="text-xs px-3 py-1 rounded-full font-bold flex-shrink-0"></span>
@@ -404,14 +404,9 @@
             <span id="legalRefText" class="text-[#334155] leading-relaxed"></span>
           </div>
 
-          <!-- Action Buttons -->
-          <div class="mt-4 pt-3 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button type="button" onclick="openAskAiModal()" class="touch-btn min-h-[46px] bg-white hover:bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] text-sm font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5">
-              <span aria-hidden="true">💬</span>
-              <span>ถามครูอ้น AI เพิ่ม</span>
-            </button>
-
-            <button type="button" onclick="nextQuestion()" class="touch-btn min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
+          <!-- Action Button -->
+          <div class="mt-4 pt-3 border-t border-[#E2E8F0]">
+            <button type="button" onclick="nextQuestion()" class="touch-btn w-full min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
               <span>ข้อถัดไป</span>
               <span aria-hidden="true">→</span>
             </button>
@@ -427,7 +422,7 @@
               👑 โปรเปิดตัว 390 ฿ (จากปกติ 499 ฿)
             </span>
             <h3 class="text-sm font-extrabold text-[#0F172A]">
-              แพ็กคู่หูสอบติด: KruRank AI PRO + อัลบั้มเพลงช่วยจำ พ.ร.บ.
+              แพ็กคู่หูสอบติด: KruRank PRO + อัลบั้มเพลงช่วยจำ พ.ร.บ.
             </h3>
             <p class="text-xs text-[#475569]">
               ทำข้อสอบไม่อั้น + ฟังเพลงช่วยจำ พ.ร.บ. ตอนขับรถ จ่ายครั้งเดียวตลอดฤดูกาลสอบ
@@ -542,7 +537,7 @@
           <div>
             <h2 class="font-extrabold text-base sm:text-lg text-[#0F172A] flex items-center gap-1.5">
               <span aria-hidden="true">🎯</span>
-              <span>AI วิเคราะห์เจาะจุดอ่อนรายบุคคล</span>
+              <span>วิเคราะห์เจาะจุดอ่อนรายบุคคล</span>
             </h2>
             <p class="text-xs text-[#475569] mt-0.5">ประมวลผลจากการตอบข้อสอบย้อนหลังของคุณครู</p>
           </div>
@@ -600,7 +595,7 @@
             <img src="assets/me.png" alt="ครูอ้น" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='https://www.aiaon.tech/me.png'">
           </div>
           <div>
-            <span class="text-xs font-extrabold text-[#1D4ED8]">คำแนะนำจากครูอ้น AI</span>
+            <span class="text-xs font-extrabold text-[#1D4ED8]">คำแนะนำจากครูอ้น</span>
             <p class="text-xs sm:text-sm text-[#1E293B] leading-relaxed mt-1">
               "คุณครูทำได้ดีมากในพาร์ทจิตวิทยา แต่จุดที่อันตรายมากคือ <strong class="text-rose-700">การสับสนระหว่าง 'ให้ออก' กับ 'ปลดออก'</strong> และอำนาจ กมว. ในการพักใช้/เพิกถอนใบอนุญาต แนะนำให้เปิดโหมดเจาะจุดอ่อนซ้ำทันทีครับ!"
             </p>
@@ -670,7 +665,7 @@
 
   <!-- ==================== BOTTOM STICKY NAVIGATION ==================== -->
   <nav aria-label="เมนูหลัก" class="fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] px-2 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
-    <div class="max-w-lg mx-auto grid grid-cols-4 gap-1">
+    <div class="max-w-lg mx-auto grid grid-cols-3 gap-1">
       <button type="button" onclick="switchTab('quiz')" id="navBtn-quiz" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8] font-bold transition-colors">
         <span class="text-lg leading-none" aria-hidden="true">📝</span>
         <span class="text-xs mt-1">ฝึกข้อสอบ</span>
@@ -684,11 +679,6 @@
       <button type="button" onclick="switchTab('weakness')" id="navBtn-weakness" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors">
         <span class="text-lg leading-none" aria-hidden="true">🎯</span>
         <span class="text-xs mt-1">เจาะจุดอ่อน</span>
-      </button>
-
-      <button type="button" onclick="switchTab('chat')" id="navBtn-chat" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors">
-        <span class="text-lg leading-none" aria-hidden="true">💬</span>
-        <span class="text-xs mt-1">ครูอ้น AI</span>
       </button>
     </div>
   </nav>
@@ -706,7 +696,7 @@
         <div class="w-12 h-12 mx-auto rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center text-2xl mb-2">
           👑
         </div>
-        <h3 id="proModalTitle" class="font-extrabold text-lg text-[#0F172A]">อัปเกรด KruRank AI PRO</h3>
+        <h3 id="proModalTitle" class="font-extrabold text-lg text-[#0F172A]">อัปเกรด KruRank PRO</h3>
         <p class="text-xs text-[#92400E] font-semibold mt-0.5">
           แพ็กคู่หูสอบติด: PRO ไม่อั้น + อัลบั้มเพลงช่วยจำ พ.ร.บ.
         </p>
@@ -720,7 +710,7 @@
         </div>
         <div class="flex items-start gap-2">
           <span class="text-emerald-700 font-extrabold">✓</span>
-          <span>ครูอ้น AI ติวเตอร์ชี้จุดหลอก 24 ชม. + วิเคราะห์เจาะจุดอ่อนรายบุคคล</span>
+          <span>เฉลยเจาะลึกชี้จุดหลอกรายข้อ + สูตรจำด่วน + วิเคราะห์จุดอ่อนรายบุคคล</span>
         </div>
         <div class="flex items-start gap-2">
           <span class="text-emerald-700 font-extrabold">✓</span>
@@ -797,7 +787,7 @@
           <span class="text-[#0F172A] font-bold flex items-center gap-1">
             <span aria-hidden="true">📎</span> แนบสลิปโอนเงินปลดล็อกทันที
           </span>
-          <span class="text-emerald-700 font-bold">ตรวจสลิป AI 5 ชั้น</span>
+          <span class="text-emerald-700 font-bold">ตรวจสลิปอัตโนมัติ 5 ชั้น</span>
         </div>
 
         <input type="file" id="slipFileInput" accept="image/*" class="hidden" onchange="handleSlipFileSelect(event)">
@@ -948,7 +938,7 @@
               <ol class="font-exam text-xs sm:text-sm text-[#1E293B] space-y-1.5 list-decimal pl-5 leading-relaxed">
                 <li>จำลองบรรยากาศวันสอบจริง ทำต่อเนื่องจับเวลาถอยหลัง <strong>ไม่มีเฉลยระหว่างสอบ</strong></li>
                 <li>แตะฝนวงกลมคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว (สามารถกดข้ามไป-มาผ่านแผงข้อสอบได้)</li>
-                <li>เมื่อส่งข้อสอบ ระบบ AI จะตรวจคะแนนแยกหมวดพร้อมสรุปจุดหลอกและสูตรจำทุกข้อที่ผิดทันที</li>
+                <li>เมื่อส่งข้อสอบ ระบบจะตรวจคะแนนแยกหมวดพร้อมสรุปจุดหลอกและสูตรจำทุกข้อที่ผิดทันที</li>
               </ol>
 
               <!-- Candidate Signature Line -->
@@ -997,7 +987,7 @@
           <div class="exam-watermark" aria-hidden="true">
             <div class="exam-watermark-inner">
               <div class="font-extrabold text-2xl tracking-widest">MOCK EXAM</div>
-              <div class="font-exam font-bold text-sm mt-0.5">KruRank AI • ห้องสอบเสมือนจริง</div>
+              <div class="font-exam font-bold text-sm mt-0.5">KruRank • ห้องสอบเสมือนจริง</div>
             </div>
           </div>
           <div class="relative z-10">
@@ -1706,9 +1696,10 @@
 
     // --- TAB SWITCHING ---
     function switchTab(tabId) {
-      ['quiz', 'leaderboard', 'weakness', 'chat'].forEach(t => {
+      ['quiz', 'leaderboard', 'weakness'].forEach(t => {
         const el = document.getElementById(`tab-${t}`);
         const btn = document.getElementById(`navBtn-${t}`);
+        if (!el || !btn) return;
         if (t === tabId) {
           el.classList.remove('hidden');
           btn.className = 'touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8] font-bold transition-colors';
@@ -1923,7 +1914,7 @@
       const dataUrl = canvas.toDataURL('image/png');
       currentSlipDataUrl = dataUrl;
       displaySlipPreview('Demo_Bank_Slip.png', '42.5 KB', dataUrl);
-      showToast('⚡ สลิปตัวอย่างพร้อมแล้ว กดตรวจสอบ AI ได้เลยครับ', 'info');
+      showToast('⚡ สลิปตัวอย่างพร้อมแล้ว กดตรวจสอบอัตโนมัติได้เลยครับ', 'info');
     }
 
     function submitAndVerifySlip() {
@@ -1936,7 +1927,7 @@
       const btn = document.getElementById('submitSlipBtn');
       btn.disabled = true;
       btn.className = 'touch-btn w-full min-h-[46px] bg-[#E2E8F0] text-[#475569] font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 cursor-not-allowed';
-      document.getElementById('submitSlipBtnText').innerText = 'AI กำลังวิเคราะห์สลิป 5 ชั้น...';
+      document.getElementById('submitSlipBtnText').innerText = 'กำลังวิเคราะห์สลิป 5 ชั้น...';
 
       document.getElementById('laserScanline').classList.remove('hidden');
       document.getElementById('verifyProgressPanel').classList.remove('hidden');
@@ -1990,7 +1981,7 @@
           btn.disabled = false;
           btn.className = 'touch-btn w-full min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm';
           btn.innerHTML = '<span aria-hidden="true">🚀</span><span id="submitSlipBtnText">อัปโหลดสลิป &amp; ตรวจสอบอัตโนมัติ</span>';
-          showToast('👑 ยินดีด้วยครับ! เปิดสิทธิ์ KruRank AI PRO เรียบร้อยแล้ว', 'success');
+          showToast('👑 ยินดีด้วยครับ! เปิดสิทธิ์ KruRank PRO เรียบร้อยแล้ว', 'success');
         }, 1200);
       }, 2500);
     }
@@ -2729,10 +2720,10 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = '#0F172A';
       ctx.font = '800 56px Prompt, sans-serif';
-      ctx.fillText('KruRank', 228, 184);
-      const brandW = ctx.measureText('KruRank ').width;
+      ctx.fillText('Kru', 228, 184);
+      const brandW = ctx.measureText('Kru').width;
       ctx.fillStyle = '#2563EB';
-      ctx.fillText('AI', 228 + brandW, 184);
+      ctx.fillText('Rank', 228 + brandW, 184);
 
       ctx.fillStyle = '#475569';
       ctx.font = '500 32px Prompt, sans-serif';
@@ -2861,7 +2852,7 @@
     function shareText() {
       const acc = myAccuracy();
       const accTxt = acc === null ? '' : `ผมทำความแม่นยำได้ ${acc}% `;
-      return `${accTxt}ใน KruRank AI ทำเนียบว่าที่ครูผู้ช่วย 🏆 ซ้อมสอบครูผู้ช่วยฟรีวันละ 15 ข้อ มีครูอ้น AI ติวเตอร์ชี้จุดหลอก ท้าคุณครูมาแข่ง 👉 https://www.aiaon.tech/krurank #ครูผู้ช่วย #สอบครู #AiAonTech`;
+      return `${accTxt}ใน KruRank ทำเนียบว่าที่ครูผู้ช่วย 🏆 ซ้อมสอบครูผู้ช่วยฟรีวันละ 15 ข้อ มีเฉลยเจาะลึกชี้จุดหลอก ท้าคุณครูมาแข่ง 👉 https://www.aiaon.tech/krurank #ครูผู้ช่วย #สอบครู #AiAonTech`;
     }
 
     function canvasToBlob() {
