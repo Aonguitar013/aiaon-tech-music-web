@@ -453,27 +453,34 @@ export function BundlesView() {
                       <Layers className="w-3.5 h-3.5 text-[#2563EB]" />
                       <span>ระบบที่รวมในแพ็กเกจ:</span>
                     </h3>
-                    {bundle.systems.map((sys, sIdx) => (
-                      <div
-                        key={sIdx}
-                        className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"
-                      >
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className="text-xs sm:text-sm font-bold text-[#0F172A] flex items-center gap-1.5">
-                            <span className="px-2 py-0.5 rounded text-xs font-mono bg-blue-50 text-[#1D4ED8] border border-blue-200 shrink-0">
+                    {bundle.systems.map((sys, sIdx) => {
+                      const isAsciiCode = /^[A-Z0-9-]+$/.test(sys.code);
+                      return (
+                        <div
+                          key={sIdx}
+                          className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className={`px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-[#1D4ED8] border border-blue-200 ${
+                                isAsciiCode ? "font-mono" : "font-prompt"
+                              }`}
+                            >
                               {sys.code}
                             </span>
-                            <span>{sys.name}</span>
-                          </span>
-                          <span className="text-xs text-[#94A3B8] line-through shrink-0">
-                            {sys.originalPrice} ฿
-                          </span>
+                            <span className="text-xs text-[#94A3B8] line-through shrink-0 font-semibold">
+                              {sys.originalPrice.toLocaleString()} ฿
+                            </span>
+                          </div>
+                          <div className="text-xs sm:text-sm font-bold text-[#0F172A] leading-snug">
+                            {sys.name}
+                          </div>
+                          <p className="text-xs text-[#475569] leading-relaxed">
+                            {sys.description}
+                          </p>
                         </div>
-                        <p className="text-xs text-[#475569] leading-relaxed">
-                          {sys.description}
-                        </p>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
 
                   {/* Bonuses */}
@@ -601,7 +608,7 @@ export function BundlesView() {
                   <td className="py-3.5 px-4 font-bold text-[#475569]">497 ฿ / ระบบ</td>
                   <td className="py-3.5 px-4 font-bold text-[#475569]">663 ฿ / ระบบ</td>
                   <td className="py-3.5 px-4 font-black text-emerald-800 bg-[#FEF9EF]/70 border-x border-[#FDE68A]">
-                    249 ฿ / ระบบ 🔥 (ถูกสุด!)
+                    250 ฿ / ระบบ 🔥 (ถูกสุด!)
                   </td>
                 </tr>
                 <tr>
