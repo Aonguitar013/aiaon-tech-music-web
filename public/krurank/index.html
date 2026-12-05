@@ -200,16 +200,19 @@
         <span aria-hidden="true">←</span>
         <span class="truncate">หน้าติวสอบครูผู้ช่วย</span>
       </a>
-      <div class="flex items-center gap-2.5 flex-shrink-0">
+      <div class="flex items-center gap-2 flex-shrink-0">
         <button type="button" id="backendAdminBtn" data-admin-only="true" onclick="openBackendModal()" class="hidden inline-flex items-center gap-1.5 text-[#475569] hover:text-[#0F172A] font-medium transition-colors min-h-[28px]">
           <span id="backendStatusDot" class="w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
           <span id="backendStatusText">ต่อ Sheets</span>
         </button>
-        <span id="backendAdminSep" data-admin-only="true" class="hidden text-[#CBD5E1]" aria-hidden="true">|</span>
-        <a href="https://www.aiaon.tech" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#475569] hover:text-[#2563EB] font-medium transition-colors min-h-[28px]">
-          <span>aiaon.tech</span>
-          <span aria-hidden="true">↗</span>
+        <a id="googleLoginPill" href="/login?next=/krurank" class="inline-flex items-center gap-1.5 bg-white hover:bg-[#EFF6FF] border border-[#CBD5E1] hover:border-[#2563EB] text-[#0F172A] font-semibold px-2.5 py-1 rounded-full transition-colors min-h-[28px]">
+          <span aria-hidden="true">🔐</span>
+          <span>เข้าสู่ระบบ Google</span>
         </a>
+        <span id="cloudSyncedPill" class="hidden inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold px-2.5 py-1 rounded-full min-h-[28px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+          <span id="cloudSyncStatusText">ซิงค์ Cloud แล้ว</span>
+        </span>
       </div>
     </div>
   </div>
@@ -619,6 +622,16 @@
             <span aria-hidden="true">🔖</span>
             <span id="btnDrillBookmarkLabel">ทบทวนข้อที่คั่นหน้าไว้ (0 ข้อ)</span>
           </button>
+        </div>
+
+        <!-- Guest Cloud Sync CTA (Hidden automatically once signed in with Google) -->
+        <div id="weaknessCloudCta" class="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+          <div class="text-[#1E3A8A] leading-relaxed">
+            <strong>☁️ เก็บประวัติข้ามเครื่องฟรี:</strong> ล็อกอิน Google เพื่อซิงค์ข้อที่พลาดบ่อย คั่นหน้า และเครดิตไว้ใช้ได้ทั้งมือถือและคอมฯ
+          </div>
+          <a href="/login?next=/krurank" class="touch-btn min-h-[40px] bg-white hover:bg-[#F8FAFC] border border-[#BFDBFE] text-[#1D4ED8] font-bold px-3.5 py-2 rounded-xl inline-flex items-center justify-center gap-1.5 flex-shrink-0 whitespace-nowrap">
+            <span>🔐 เข้าสู่ระบบ Google</span>
+          </a>
         </div>
       </div>
 
@@ -1221,8 +1234,169 @@
       localStorage.setItem('krurank_wrong_bank', JSON.stringify(wrongBank));
       localStorage.setItem('krurank_bookmarks', JSON.stringify(bookmarkBank));
       localStorage.setItem('krurank_subject_stats', JSON.stringify(subjectStats));
+      scheduleCloudSync();
     }
     function saveCredits() { localStorage.setItem('krurank_credits', String(userCredits)); }
+
+    // --- GOOGLE AUTH + SUPABASE CLOUD SYNC (/api/krurank/sync) ---
+    let cloudUser = null;
+    let cloudSyncTimer = null;
+
+    function updateCloudAuthUI(isSignedIn, statusText) {
+      const loginPill = document.getElementById('googleLoginPill');
+      const syncPill = document.getElementById('cloudSyncedPill');
+      const syncText = document.getElementById('cloudSyncStatusText');
+      const weakCta = document.getElementById('weaknessCloudCta');
+      if (isSignedIn) {
+        if (loginPill) loginPill.classList.add('hidden');
+        if (syncPill) syncPill.classList.remove('hidden');
+        if (syncText && statusText) syncText.innerText = statusText;
+        if (weakCta) weakCta.classList.add('hidden');
+      } else {
+        if (loginPill) loginPill.classList.remove('hidden');
+        if (syncPill) syncPill.classList.add('hidden');
+        if (weakCta) weakCta.classList.remove('hidden');
+      }
+    }
+
+    async function initCloudSync() {
+      try {
+        const res = await fetch('/api/krurank/sync', { credentials: 'same-origin' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.authenticated) {
+          updateCloudAuthUI(false);
+          return;
+        }
+
+        cloudUser = data.user;
+        updateCloudAuthUI(true, data.syncReady ? 'ซิงค์ Cloud แล้ว' : 'เชื่อมต่อ Google แล้ว');
+
+        const p = data.profile;
+        if (!p) {
+          if (cloudUser.name && candidateName === 'คุณครู (คุณเอง)') {
+            candidateName = cloudUser.name;
+            localStorage.setItem('krurank_user_name', candidateName);
+            initUserProfile();
+          }
+          return;
+        }
+
+        const cloudAnswered = (p.stats_json && p.stats_json.answered) || 0;
+        // If user practiced as guest first and cloud is brand new, push local progress up to cloud
+        if (cloudAnswered === 0 && myStats.answered > 0) {
+          if (cloudUser.name && candidateName === 'คุณครู (คุณเอง)') {
+            candidateName = cloudUser.name;
+            localStorage.setItem('krurank_user_name', candidateName);
+          }
+          if (p.is_pro) activateProState();
+          if (typeof p.credits === 'number' && p.credits > userCredits) {
+            userCredits = p.credits;
+            saveCredits();
+          }
+          initUserProfile();
+          updateQuotaDisplay();
+          await syncToCloud();
+          return;
+        }
+
+        // Hydrate state from Supabase Cloud Profile
+        if (p.display_name && p.display_name !== 'คุณครู') {
+          candidateName = p.display_name;
+          localStorage.setItem('krurank_user_name', candidateName);
+        } else if (cloudUser.name && candidateName === 'คุณครู (คุณเอง)') {
+          candidateName = cloudUser.name;
+          localStorage.setItem('krurank_user_name', candidateName);
+        }
+        if (p.major) {
+          candidateMajor = p.major;
+          localStorage.setItem('krurank_user_major', candidateMajor);
+        }
+        if (p.area) {
+          candidateArea = p.area;
+          localStorage.setItem('krurank_user_area', candidateArea);
+        }
+
+        if (p.is_pro) {
+          isUserPro = true;
+          localStorage.setItem('krurank_pro', 'true');
+          const vipHeader = document.getElementById('vipBadgeHeader');
+          if (vipHeader) vipHeader.classList.remove('hidden');
+        }
+        if (typeof p.credits === 'number') {
+          userCredits = p.credits;
+          saveCredits();
+        }
+        const today = new Date().toISOString().slice(0, 10);
+        if (p.daily_quota_date === today && typeof p.daily_quota_left === 'number') {
+          userQuota = Math.max(0, Math.min(DAILY_FREE_QUOTA, p.daily_quota_left));
+          saveDailyQuota(userQuota);
+        }
+        if (p.stats_json && typeof p.stats_json === 'object') {
+          myStats = {
+            answered: Number(p.stats_json.answered) || 0,
+            correct: Number(p.stats_json.correct) || 0
+          };
+          saveStats();
+          if (p.stats_json.streak) userStreak = Number(p.stats_json.streak) || userStreak;
+        }
+        if (p.wrong_bank_json && typeof p.wrong_bank_json === 'object') {
+          wrongBank = p.wrong_bank_json;
+          localStorage.setItem('krurank_wrong_bank', JSON.stringify(wrongBank));
+        }
+        if (Array.isArray(p.bookmarks_json)) {
+          bookmarkBank = p.bookmarks_json;
+          localStorage.setItem('krurank_bookmarks', JSON.stringify(bookmarkBank));
+        }
+        if (p.subject_stats_json && typeof p.subject_stats_json === 'object') {
+          subjectStats = p.subject_stats_json;
+          localStorage.setItem('krurank_subject_stats', JSON.stringify(subjectStats));
+        }
+
+        initUserProfile();
+        updateQuotaDisplay();
+        renderLeaderboard(currentLeaderboardFilter);
+        renderWeaknessDashboard();
+        const curQ = activeQuestions[currentQuestionIndex];
+        if (curQ) updateBookmarkButton(curQ.id);
+      } catch (err) {
+        console.warn('Cloud sync init skipped:', err);
+      }
+    }
+
+    function scheduleCloudSync() {
+      if (!cloudUser) return;
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(() => { syncToCloud(); }, 600);
+    }
+
+    async function syncToCloud() {
+      if (!cloudUser) return;
+      try {
+        updateCloudAuthUI(true, 'กำลังซิงค์...');
+        const res = await fetch('/api/krurank/sync', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            display_name: candidateName.replace(' (คุณเอง)', ''),
+            major: candidateMajor,
+            area: candidateArea,
+            credits: userCredits,
+            daily_quota_date: new Date().toISOString().slice(0, 10),
+            daily_quota_left: userQuota,
+            stats_json: { answered: myStats.answered, correct: myStats.correct, streak: userStreak },
+            wrong_bank_json: wrongBank,
+            bookmarks_json: bookmarkBank,
+            subject_stats_json: subjectStats
+          })
+        });
+        updateCloudAuthUI(true, res.ok ? 'ซิงค์ Cloud แล้ว' : 'ซิงค์ไม่สำเร็จ');
+      } catch (err) {
+        console.warn('Cloud sync failed:', err);
+        updateCloudAuthUI(true, 'ออฟไลน์');
+      }
+    }
     function myAccuracy() {
       return myStats.answered > 0 ? Math.round((myStats.correct / myStats.answered) * 1000) / 10 : null;
     }
@@ -1480,6 +1654,7 @@
       }
 
       fetchLeaderboardFromBackend();
+      initCloudSync();
     });
 
     // --- CANDIDATE PROFILE MANAGEMENT ---
@@ -1529,6 +1704,7 @@
       renderLeaderboard(currentLeaderboardFilter);
       closeProfileModal();
       syncProfileToBackend();
+      scheduleCloudSync();
 
       showToast('🎉 บันทึกข้อมูลเรียบร้อย! ชื่อของคุณขึ้นทำเนียบแล้วครับ', 'success');
     }

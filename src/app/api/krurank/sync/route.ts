@@ -1,0 +1,223 @@
+import { NextResponse } from "next/server";
+import { createClient } from "@/utils/supabase/server";
+
+interface KruRankProfileRow {
+  user_id: string;
+  display_name: string;
+  major: string;
+  area: string;
+  is_pro: boolean;
+  credits: number;
+  daily_quota_date: string | null;
+  daily_quota_left: number;
+  stats_json: { answered?: number; correct?: number; streak?: number };
+  wrong_bank_json: Record<string, number>;
+  bookmarks_json: Array<string | number>;
+  subject_stats_json: Record<string, { ok: number; n: number }>;
+  updated_at: string;
+}
+
+export async function GET() {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+
+    if (authError || !user) {
+      return NextResponse.json({ authenticated: false }, { status: 200 });
+    }
+
+    const googleName =
+      (user.user_metadata?.full_name as string | undefined) ||
+      (user.user_metadata?.name as string | undefined) ||
+      user.email?.split("@")[0] ||
+      "คุณครู";
+    const avatarUrl =
+      (user.user_metadata?.avatar_url as string | undefined) ||
+      (user.user_metadata?.picture as string | undefined) ||
+      null;
+
+    const { data: existing, error: fetchError } = await supabase
+      .from("krurank_profiles")
+      .select("*")
+      .eq("user_id", user.id)
+      .maybeSingle<KruRankProfileRow>();
+
+    if (fetchError) {
+      console.error("KruRank GET sync error:", fetchError.message);
+      return NextResponse.json(
+        {
+          authenticated: true,
+          syncReady: false,
+          user: {
+            id: user.id,
+            email: user.email,
+            name: googleName,
+            avatarUrl,
+          },
+          profile: null,
+        },
+        { status: 200 }
+      );
+    }
+
+    if (existing) {
+      return NextResponse.json({
+        authenticated: true,
+        syncReady: true,
+        user: {
+          id: user.id,
+          email: user.email,
+          name: googleName,
+          avatarUrl,
+        },
+        profile: existing,
+      });
+    }
+
+    // Create initial profile row on first KruRank visit after Google login
+    const today = new Date().toISOString().slice(0, 10);
+    const { data: created, error: insertError } = await supabase
+      .from("krurank_profiles")
+      .insert({
+        user_id: user.id,
+        display_name: googleName,
+        daily_quota_date: today,
+        daily_quota_left: 15,
+      })
+      .select("*")
+      .single<KruRankProfileRow>();
+
+    if (insertError) {
+      console.error("KruRank profile insert error:", insertError.message);
+      return NextResponse.json({
+        authenticated: true,
+        syncReady: false,
+        user: {
+          id: user.id,
+          email: user.email,
+          name: googleName,
+          avatarUrl,
+        },
+        profile: null,
+      });
+    }
+
+    return NextResponse.json({
+      authenticated: true,
+      syncReady: true,
+      user: {
+        id: user.id,
+        email: user.email,
+        name: googleName,
+        avatarUrl,
+      },
+      profile: created,
+    });
+  } catch (err) {
+    console.error("KruRank GET sync unexpected error:", err);
+    return NextResponse.json({ authenticated: false }, { status: 200 });
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+
+    if (authError || !user) {
+      return NextResponse.json({ error: "Unauthenticated" }, { status: 401 });
+    }
+
+    const body = (await request.json().catch(() => null)) as Record<
+      string,
+      unknown
+    > | null;
+    if (!body) {
+      return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+    }
+
+    // Read existing row to protect server-owned privileges (is_pro, credits) from arbitrary client inflation
+    const { data: current } = await supabase
+      .from("krurank_profiles")
+      .select("is_pro, credits")
+      .eq("user_id", user.id)
+      .maybeSingle<{ is_pro: boolean; credits: number }>();
+
+    const safeQuotaLeft =
+      typeof body.daily_quota_left === "number"
+        ? Math.max(0, Math.min(15, Math.floor(body.daily_quota_left)))
+        : 15;
+
+    // Allow client to decrement credits as questions are consumed, never inflate above current server credits
+    const serverCredits = current?.credits ?? 0;
+    const requestedCredits =
+      typeof body.credits === "number"
+        ? Math.max(0, Math.floor(body.credits))
+        : serverCredits;
+    const safeCredits = Math.min(serverCredits, requestedCredits);
+
+    const payload = {
+      user_id: user.id,
+      display_name:
+        typeof body.display_name === "string" && body.display_name.trim()
+          ? body.display_name.trim().slice(0, 80)
+          : "คุณครู",
+      major:
+        typeof body.major === "string" && body.major.trim()
+          ? body.major.trim().slice(0, 60)
+          : "เอกดนตรีสากล",
+      area:
+        typeof body.area === "string" && body.area.trim()
+          ? body.area.trim().slice(0, 80)
+          : "สพม.สงขลา สตูล",
+      is_pro: current?.is_pro ?? false,
+      credits: safeCredits,
+      daily_quota_date:
+        typeof body.daily_quota_date === "string"
+          ? body.daily_quota_date.slice(0, 10)
+          : new Date().toISOString().slice(0, 10),
+      daily_quota_left: safeQuotaLeft,
+      stats_json:
+        body.stats_json && typeof body.stats_json === "object"
+          ? body.stats_json
+          : { answered: 0, correct: 0, streak: 1 },
+      wrong_bank_json:
+        body.wrong_bank_json && typeof body.wrong_bank_json === "object"
+          ? body.wrong_bank_json
+          : {},
+      bookmarks_json: Array.isArray(body.bookmarks_json)
+        ? body.bookmarks_json.slice(0, 500)
+        : [],
+      subject_stats_json:
+        body.subject_stats_json && typeof body.subject_stats_json === "object"
+          ? body.subject_stats_json
+          : {},
+      updated_at: new Date().toISOString(),
+    };
+
+    const { data: saved, error: upsertError } = await supabase
+      .from("krurank_profiles")
+      .upsert(payload, { onConflict: "user_id" })
+      .select("*")
+      .single<KruRankProfileRow>();
+
+    if (upsertError) {
+      console.error("KruRank POST sync error:", upsertError.message);
+      return NextResponse.json(
+        { error: "Sync failed", detail: upsertError.message },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({ ok: true, profile: saved });
+  } catch (err) {
+    console.error("KruRank POST sync unexpected error:", err);
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
+  }
+}
