@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { createClient as createSupabaseAdmin } from '@supabase/supabase-js'
 import { createClient } from '@/utils/supabase/server'
+import { extractUnlockedMajors, getMajorSpecByKey, type MajorAddonKey } from '@/data/krurank/majors'
 
 async function verifyAdminAndGetClient() {
   const supabase = await createClient()
@@ -72,6 +73,47 @@ export async function addKruRankCredits(targetUserId: string, deltaCredits: numb
 
   revalidatePath('/dashboard/admin')
   return { success: true, credits: nextCredits }
+}
+
+export async function toggleKruRankMajor(targetUserId: string, majorKey: string) {
+  const spec = getMajorSpecByKey(majorKey)
+  if (!targetUserId || !spec) return { error: 'Invalid major key' }
+  const auth = await verifyAdminAndGetClient()
+  if ('error' in auth) return { error: auth.error }
+
+  const { data: existing, error: fetchErr } = await auth.db
+    .from('krurank_profiles')
+    .select('stats_json')
+    .eq('user_id', targetUserId)
+    .maybeSingle<{ stats_json?: Record<string, unknown> | null }>()
+
+  if (fetchErr || !existing) return { error: fetchErr?.message || 'Profile not found' }
+
+  const currentMajors = extractUnlockedMajors(existing.stats_json)
+  const hasMajor = currentMajors.includes(spec.key)
+  const nextMajors: MajorAddonKey[] = hasMajor
+    ? currentMajors.filter((k) => k !== spec.key)
+    : [...currentMajors, spec.key]
+
+  const nextStatsJson = {
+    ...(existing.stats_json && typeof existing.stats_json === 'object'
+      ? existing.stats_json
+      : { answered: 0, correct: 0, streak: 1 }),
+    unlocked_majors: nextMajors,
+  }
+
+  const { error } = await auth.db
+    .from('krurank_profiles')
+    .update({
+      stats_json: nextStatsJson,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('user_id', targetUserId)
+
+  if (error) return { error: error.message }
+
+  revalidatePath('/dashboard/admin')
+  return { success: true, unlocked_majors: nextMajors, unlocked: !hasMajor }
 }
 
 export async function approveOrder(orderId: string) {

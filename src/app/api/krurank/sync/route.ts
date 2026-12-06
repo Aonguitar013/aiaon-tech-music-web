@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { extractUnlockedMajors } from "@/data/krurank/majors";
 
 interface KruRankProfileRow {
   user_id: string;
@@ -142,12 +143,22 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
     }
 
-    // Read existing row to protect server-owned privileges (is_pro, credits) from arbitrary client inflation
+    // Read existing row to protect server-owned privileges (is_pro, credits, unlocked_majors) from client inflation
     const { data: current } = await supabase
       .from("krurank_profiles")
-      .select("is_pro, credits")
+      .select("is_pro, credits, stats_json")
       .eq("user_id", user.id)
-      .maybeSingle<{ is_pro: boolean; credits: number }>();
+      .maybeSingle<{ is_pro: boolean; credits: number; stats_json?: unknown }>();
+
+    const serverUnlockedMajors = extractUnlockedMajors(current?.stats_json);
+    const incomingStats =
+      body.stats_json && typeof body.stats_json === "object"
+        ? (body.stats_json as Record<string, unknown>)
+        : { answered: 0, correct: 0, streak: 1 };
+    const safeStatsJson = {
+      ...incomingStats,
+      unlocked_majors: serverUnlockedMajors,
+    };
 
     const safeQuotaLeft =
       typeof body.daily_quota_left === "number"
@@ -183,10 +194,7 @@ export async function POST(request: Request) {
           ? body.daily_quota_date.slice(0, 10)
           : new Date().toISOString().slice(0, 10),
       daily_quota_left: safeQuotaLeft,
-      stats_json:
-        body.stats_json && typeof body.stats_json === "object"
-          ? body.stats_json
-          : { answered: 0, correct: 0, streak: 1 },
+      stats_json: safeStatsJson,
       wrong_bank_json:
         body.wrong_bank_json && typeof body.wrong_bank_json === "object"
           ? body.wrong_bank_json

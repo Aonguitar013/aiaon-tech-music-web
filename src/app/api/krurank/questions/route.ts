@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@/utils/supabase/server";
 import {
   CORE_QUESTIONS,
   getCoreCategoryCounts,
@@ -9,6 +10,14 @@ import {
   stripAnswer,
   type KruQuestion,
 } from "@/data/krurank/questions";
+import {
+  extractUnlockedMajors,
+  getMajorQuestions,
+  getMajorSpecByKey,
+  getPublicMajorsSummary,
+  isMajorFreeTrialQuestion,
+  type MajorAddonKey,
+} from "@/data/krurank/majors";
 
 export const runtime = "nodejs";
 
@@ -29,15 +38,52 @@ export async function GET(req: NextRequest) {
     const countsOnly = searchParams.get("countsOnly") === "1";
 
     const counts = getCoreCategoryCounts();
+    const majorsCatalog = getPublicMajorsSummary();
 
     if (countsOnly) {
       return NextResponse.json(
-        { ok: true, counts },
+        { ok: true, counts, majorsCatalog },
         { status: 200, headers: { "Cache-Control": "no-store" } }
       );
     }
 
+    // Check user's unlocked majors from Supabase when accessing major add-ons or personal drills
+    const needsMajorEntitlement =
+      Boolean(idsParam) ||
+      category.startsWith("major_") ||
+      category.startsWith("mock_major_");
+
+    let unlockedMajors: MajorAddonKey[] = [];
+    if (needsMajorEntitlement) {
+      try {
+        const supabase = await createClient();
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (user) {
+          const { data: prof } = await supabase
+            .from("krurank_profiles")
+            .select("stats_json")
+            .eq("user_id", user.id)
+            .maybeSingle<{ stats_json: unknown }>();
+          unlockedMajors = extractUnlockedMajors(prof?.stats_json);
+        }
+      } catch {
+        unlockedMajors = [];
+      }
+    }
+
     let pool: KruQuestion[] = [];
+    let majorMeta: {
+      key: MajorAddonKey;
+      label: string;
+      totalInMajor: number;
+      freeTrialCount: number;
+      isUnlocked: boolean;
+      lockedCount: number;
+      priceRegular: number;
+      pricePro: number;
+    } | null = null;
 
     if (idsParam) {
       // Specific IDs lookup (used for Personal Wrong Bank & Bookmarks drills)
@@ -52,10 +98,61 @@ export async function GET(req: NextRequest) {
 
       for (const id of uniqueIds) {
         const q = getQuestionById(id);
-        if (q && isCoreQuestion(q)) {
+        if (!q) continue;
+        if (isCoreQuestion(q)) {
           pool.push(q);
+        } else {
+          // Include major question in personal drill only if free trial or unlocked
+          const majorSpec = majorsCatalog.find((m) => `เอก${m.shortLabel}` === q.category);
+          if (
+            isMajorFreeTrialQuestion(q) ||
+            (majorSpec && unlockedMajors.includes(majorSpec.key))
+          ) {
+            pool.push(q);
+          }
         }
       }
+    } else if (category.startsWith("major_") || category.startsWith("mock_major_")) {
+      const isMock = category.startsWith("mock_major_");
+      const rawKey = category.replace(/^mock_major_/, "").replace(/^major_/, "");
+      const spec = getMajorSpecByKey(rawKey);
+      if (!spec) {
+        return NextResponse.json(
+          { ok: false, error: "ไม่พบวิชาเอกที่ระบุในระบบ Add-on" },
+          { status: 404 }
+        );
+      }
+
+      const allMajorQs = getMajorQuestions(spec.key);
+      const isUnlocked = unlockedMajors.includes(spec.key);
+
+      if (isMock && !isUnlocked) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "MAJOR_LOCKED",
+            majorKey: spec.key,
+            error: `ปลดล็อก${spec.label}ก่อนเพื่อเข้าห้องสอบจำลองวิชาเอกครับ`,
+          },
+          { status: 403 }
+        );
+      }
+
+      const allowedQs = isUnlocked
+        ? allMajorQs
+        : allMajorQs.slice(0, spec.freeTrialCount);
+      pool = isMock ? shuffleCopy(allowedQs) : allowedQs;
+
+      majorMeta = {
+        key: spec.key,
+        label: spec.label,
+        totalInMajor: allMajorQs.length,
+        freeTrialCount: Math.min(spec.freeTrialCount, allMajorQs.length),
+        isUnlocked,
+        lockedCount: Math.max(0, allMajorQs.length - allowedQs.length),
+        priceRegular: spec.priceRegular,
+        pricePro: spec.pricePro,
+      };
     } else {
       const partA = CORE_QUESTIONS.filter(
         (q) => q.category === "ภาค ก (กฎหมาย)"
@@ -122,6 +219,8 @@ export async function GET(req: NextRequest) {
         category,
         total: questions.length,
         counts,
+        majorsCatalog,
+        majorMeta,
         questions,
       },
       {

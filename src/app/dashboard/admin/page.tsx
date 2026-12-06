@@ -148,7 +148,12 @@ export default async function AdminPage({
       area?: string | null;
       is_pro?: boolean | null;
       credits?: number | null;
-      stats_json?: { answered?: number; correct?: number; streak?: number } | null;
+      stats_json?: {
+        answered?: number;
+        correct?: number;
+        streak?: number;
+        unlocked_majors?: string[];
+      } | null;
       updated_at?: string | null;
     }) => {
       const authInfo = authUserMap.get(row.user_id);
@@ -162,6 +167,9 @@ export default async function AdminPage({
         answered: Number(row.stats_json?.answered) || 0,
         correct: Number(row.stats_json?.correct) || 0,
         streak: Number(row.stats_json?.streak) || 1,
+        unlocked_majors: Array.isArray(row.stats_json?.unlocked_majors)
+          ? row.stats_json.unlocked_majors
+          : [],
         updated_at: row.updated_at || "",
         provider: authInfo?.provider || "email",
         email: authInfo?.email,

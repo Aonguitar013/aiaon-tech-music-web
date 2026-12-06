@@ -4,6 +4,11 @@ import {
   executeSlipVerification,
   pendingOrders,
 } from "@/services/slip-verification";
+import {
+  extractUnlockedMajors,
+  getMajorSpecByKey,
+  type MajorAddonKey,
+} from "@/data/krurank/majors";
 
 const PLAN_CONFIG = {
   credits_59: {
@@ -60,20 +65,61 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const rawPlan = String(formData.get("plan") || "");
-    if (!(rawPlan in PLAN_CONFIG)) {
+    const rawPlan = String(formData.get("plan") || "").trim();
+    const isMajorPlan = rawPlan.startsWith("major_");
+    const majorSpec = isMajorPlan
+      ? getMajorSpecByKey(rawPlan.replace(/^major_/, ""))
+      : undefined;
+
+    if (!isMajorPlan && !(rawPlan in PLAN_CONFIG)) {
       return NextResponse.json(
         {
           success: false,
           verified: false,
           status: "invalid_plan",
-          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือก 59 ฿ หรือ 199 ฿ ใหม่อีกครั้งครับ",
+          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือก 59 ฿, 199 ฿ หรือแพ็กวิชาเอกใหม่อีกครั้งครับ",
         },
         { status: 400 }
       );
     }
-    const planKey = rawPlan as PlanKey;
-    const plan = PLAN_CONFIG[planKey];
+    if (isMajorPlan && !majorSpec) {
+      return NextResponse.json(
+        {
+          success: false,
+          verified: false,
+          status: "invalid_plan",
+          error: "ไม่พบวิชาเอกที่เลือก กรุณาเลือกวิชาเอกใหม่อีกครั้งครับ",
+        },
+        { status: 400 }
+      );
+    }
+
+    // Read existing profile before verification to compute exact PRO discount for Major Add-ons
+    const { data: preExisting } = await supabase
+      .from("krurank_profiles")
+      .select("is_pro, credits, display_name, stats_json")
+      .eq("user_id", user.id)
+      .maybeSingle<{
+        is_pro: boolean;
+        credits: number;
+        display_name: string | null;
+        stats_json?: Record<string, unknown> | null;
+      }>();
+
+    const userIsCurrentlyPro = Boolean(preExisting?.is_pro);
+    const plan = majorSpec
+      ? {
+          amount: userIsCurrentlyPro ? majorSpec.pricePro : majorSpec.priceRegular,
+          title: `KruRank Add-on ${majorSpec.label}`,
+          creditsBonus: 0,
+          unlockPro: false,
+          unlockMajorKey: majorSpec.key as MajorAddonKey,
+        }
+      : {
+          ...PLAN_CONFIG[rawPlan as PlanKey],
+          unlockMajorKey: null as MajorAddonKey | null,
+        };
+    const planKey = rawPlan;
 
     const slipEntry = formData.get("slip");
     if (!slipEntry || !(slipEntry instanceof Blob)) {
@@ -141,21 +187,32 @@ export async function POST(req: NextRequest) {
       channel: "Website Checkout",
     });
 
-    // 4. ONLY Approved Slips Unlock PRO or Add Credits on Server (Supabase krurank_profiles)
+    // 4. ONLY Approved Slips Unlock PRO, Add Credits, or Unlock Major Add-on on Server (Supabase krurank_profiles)
     if (verification.status === "approved") {
       const today = new Date().toISOString().slice(0, 10);
       const { data: existing } = await supabase
         .from("krurank_profiles")
-        .select("is_pro, credits, display_name")
+        .select("is_pro, credits, display_name, stats_json")
         .eq("user_id", user.id)
         .maybeSingle<{
           is_pro: boolean;
           credits: number;
           display_name: string | null;
+          stats_json?: Record<string, unknown> | null;
         }>();
 
       const nextIsPro = plan.unlockPro ? true : Boolean(existing?.is_pro);
       const nextCredits = (existing?.credits ?? 0) + plan.creditsBonus;
+      const existingMajors = extractUnlockedMajors(existing?.stats_json);
+      const nextUnlockedMajors: MajorAddonKey[] = plan.unlockMajorKey
+        ? Array.from(new Set([...existingMajors, plan.unlockMajorKey]))
+        : existingMajors;
+      const nextStatsJson = {
+        ...(existing?.stats_json && typeof existing.stats_json === "object"
+          ? existing.stats_json
+          : { answered: 0, correct: 0, streak: 1 }),
+        unlocked_majors: nextUnlockedMajors,
+      };
 
       if (existing) {
         const { error: updateErr } = await supabase
@@ -163,6 +220,7 @@ export async function POST(req: NextRequest) {
           .update({
             is_pro: nextIsPro,
             credits: nextCredits,
+            stats_json: nextStatsJson,
             updated_at: new Date().toISOString(),
           })
           .eq("user_id", user.id);
@@ -190,6 +248,7 @@ export async function POST(req: NextRequest) {
             credits: nextCredits,
             daily_quota_date: today,
             daily_quota_left: 15,
+            stats_json: nextStatsJson,
             updated_at: new Date().toISOString(),
           });
 
@@ -215,10 +274,13 @@ export async function POST(req: NextRequest) {
         plan: planKey,
         is_pro: nextIsPro,
         credits: nextCredits,
+        unlocked_majors: nextUnlockedMajors,
         transRef: verification.transRef || "",
         bankName: verification.bankName || "",
         actualSlipAmount: verification.actualSlipAmount || plan.amount,
-        message: plan.unlockPro
+        message: majorSpec
+          ? `🎓 ขอบคุณที่ปลดล็อก${majorSpec.label}นะครับ! ซ้อมข้อสอบวิชาเอก + ห้องสอบจำลองวิชาเอกได้ไม่อั้นแล้ว ขอให้สอบได้บรรจุสมความตั้งใจนะคุณครู!`
+          : plan.unlockPro
           ? "👑 ขอบคุณที่สมัคร KruRank PRO นะครับ! ครูอ้นเปิดสิทธิ์ซ้อมไม่อั้น + ห้องสอบจำลอง + ชีต 10 จุดหลอก PDF ให้แล้ว ขอให้สอบได้บรรจุสมความตั้งใจนะคุณครู!"
           : "⚡ ขอบคุณที่เติมเครดิต +100 ข้อครับ! ครูอ้นขอเป็นกำลังใจให้ ขอให้สอบได้บรรจุนะคุณครู!",
       });

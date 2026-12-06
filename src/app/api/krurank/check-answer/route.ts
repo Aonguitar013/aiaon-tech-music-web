@@ -5,6 +5,13 @@ import {
   isCoreQuestion,
   type KruAiExplanation,
 } from "@/data/krurank/questions";
+import {
+  extractUnlockedMajors,
+  getMajorSpecByCategory,
+  getMajorSpecByKey,
+  isMajorFreeTrialQuestion,
+  type MajorAddonKey,
+} from "@/data/krurank/majors";
 
 export const runtime = "nodejs";
 
@@ -118,6 +125,7 @@ interface MockAnswerItem {
 interface MockCheckBody {
   mode: "mock";
   isTrial?: boolean;
+  majorKey?: string;
   answers?: MockAnswerItem[];
 }
 
@@ -128,6 +136,7 @@ interface ProfileEntitlement {
   credits: number;
   daily_quota_date: string | null;
   daily_quota_left: number;
+  stats_json?: unknown;
 }
 
 async function getUserEntitlement() {
@@ -139,18 +148,30 @@ async function getUserEntitlement() {
     } = await supabase.auth.getUser();
 
     if (authError || !user) {
-      return { user: null, profile: null as ProfileEntitlement | null };
+      return {
+        user: null,
+        profile: null as ProfileEntitlement | null,
+        unlockedMajors: [] as MajorAddonKey[],
+      };
     }
 
     const { data: profile } = await supabase
       .from("krurank_profiles")
-      .select("is_pro, credits, daily_quota_date, daily_quota_left")
+      .select("is_pro, credits, daily_quota_date, daily_quota_left, stats_json")
       .eq("user_id", user.id)
       .maybeSingle<ProfileEntitlement>();
 
-    return { user, profile: profile || null };
+    return {
+      user,
+      profile: profile || null,
+      unlockedMajors: extractUnlockedMajors(profile?.stats_json),
+    };
   } catch {
-    return { user: null, profile: null as ProfileEntitlement | null };
+    return {
+      user: null,
+      profile: null as ProfileEntitlement | null,
+      unlockedMajors: [] as MajorAddonKey[],
+    };
   }
 }
 
@@ -165,7 +186,7 @@ export async function POST(req: NextRequest) {
     }
 
     const ip = getClientIp(req);
-    const { user, profile } = await getUserEntitlement();
+    const { user, profile, unlockedMajors } = await getUserEntitlement();
     const rateKey = user ? `u:${user.id}` : `ip:${ip}`;
     const isPro = Boolean(profile?.is_pro);
 
@@ -191,6 +212,13 @@ export async function POST(req: NextRequest) {
       }
 
       const isTrial = Boolean(body.isTrial);
+      const requestedMajorKey =
+        typeof body.majorKey === "string" && body.majorKey.trim()
+          ? body.majorKey.trim()
+          : "";
+      const majorSpec = requestedMajorKey
+        ? getMajorSpecByKey(requestedMajorKey)
+        : undefined;
       const rawAnswers = Array.isArray(body.answers) ? body.answers : [];
 
       if (rawAnswers.length === 0) {
@@ -200,7 +228,19 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      if (isTrial) {
+      if (majorSpec) {
+        if (!unlockedMajors.includes(majorSpec.key)) {
+          return NextResponse.json(
+            {
+              ok: false,
+              code: "MAJOR_LOCKED",
+              majorKey: majorSpec.key,
+              error: `กรุณาปลดล็อก${majorSpec.label}ก่อนส่งข้อสอบจำลองวิชาเอกครับ`,
+            },
+            { status: 403 }
+          );
+        }
+      } else if (isTrial) {
         if (rawAnswers.length > 5) {
           return NextResponse.json(
             { ok: false, error: "โหมดทดลอง Mini Mock รองรับสูงสุด 5 ข้อครับ" },
@@ -254,7 +294,12 @@ export async function POST(req: NextRequest) {
 
       for (const item of validItems) {
         const q = getQuestionById(item.questionId);
-        if (!q || !isCoreQuestion(q)) continue;
+        if (!q) continue;
+        if (majorSpec) {
+          if (q.category !== majorSpec.categoryName) continue;
+        } else if (!isCoreQuestion(q)) {
+          continue;
+        }
 
         if (item.selectedIndex === null) unanswered++;
         const isCorrect = item.selectedIndex === q.answerIndex;
@@ -330,15 +375,41 @@ export async function POST(req: NextRequest) {
     }
 
     const q = getQuestionById(questionId);
-    if (!q || !isCoreQuestion(q)) {
+    if (!q) {
+      return NextResponse.json(
+        { ok: false, error: "ไม่พบข้อสอบที่ระบุในระบบ" },
+        { status: 404 }
+      );
+    }
+
+    const qMajorSpec = isCoreQuestion(q) ? undefined : getMajorSpecByCategory(q.category);
+    const isMajorQuestion = Boolean(qMajorSpec);
+    if (!isCoreQuestion(q) && !qMajorSpec) {
       return NextResponse.json(
         { ok: false, error: "ไม่พบข้อสอบที่ระบุในคลังหลัก" },
         { status: 404 }
       );
     }
 
-    // Server-side Free/PRO Quota Guard
-    if (!isPro) {
+    const hasUnlockedThisMajor = Boolean(
+      qMajorSpec && unlockedMajors.includes(qMajorSpec.key)
+    );
+    const isFreeMajorTrial = isMajorQuestion && isMajorFreeTrialQuestion(q);
+
+    if (isMajorQuestion && !hasUnlockedThisMajor && !isFreeMajorTrial) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "MAJOR_LOCKED",
+          majorKey: qMajorSpec?.key,
+          error: `ปลดล็อก${qMajorSpec?.label || "วิชาเอกนี้"}เพื่อทำข้อสอบต่อไม่อั้นครับ`,
+        },
+        { status: 403 }
+      );
+    }
+
+    // Server-side Free/PRO Quota Guard (bypassed if PRO or if user unlocked this major)
+    if (!isPro && !hasUnlockedThisMajor) {
       if (user && profile) {
         const today = new Date().toISOString().slice(0, 10);
         const serverQuotaLeft =

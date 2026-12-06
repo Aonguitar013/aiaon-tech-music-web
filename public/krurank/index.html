@@ -318,13 +318,16 @@
 
       <!-- PRO EXAM MODE & SUBJECT SELECTOR CARD (Core 220: ภาค ก กฎหมาย 120 ข้อ + ภาค ข วิชาการศึกษา 100 ข้อ) -->
       <div class="editorial-card rounded-3xl p-4 space-y-3">
-        <!-- Segmented Mode Switcher: ภาค ก (กฎหมาย) vs ภาค ข (วิชาการศึกษา) -->
-        <div class="grid grid-cols-2 gap-1.5 bg-[#FAF8F5] p-1 rounded-2xl border border-[#E2E8F0]" role="tablist" aria-label="เลือกภาคการสอบแกนหลัก">
-          <button type="button" role="tab" aria-selected="true" id="modeBtn-partA" onclick="switchExamPart('partA')" class="touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold bg-[#2563EB] text-white shadow-xs transition-all px-2">
-            📘 ภาค ก (กฎหมาย)
+        <!-- Segmented Mode Switcher: ภาค ก (กฎหมาย) vs ภาค ข (วิชาการศึกษา) vs วิชาเอก -->
+        <div class="grid grid-cols-3 gap-1 bg-[#FAF8F5] p-1 rounded-2xl border border-[#E2E8F0]" role="tablist" aria-label="เลือกภาคการสอบ">
+          <button type="button" role="tab" aria-selected="true" id="modeBtn-partA" onclick="switchExamPart('partA')" class="touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-extrabold bg-[#2563EB] text-white shadow-xs transition-all px-1.5 whitespace-nowrap">
+            📘 ภาค ก
           </button>
-          <button type="button" role="tab" aria-selected="false" id="modeBtn-partB" onclick="switchExamPart('partB')" class="touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] transition-all px-2">
-            📗 ภาค ข (วิชาการศึกษา)
+          <button type="button" role="tab" aria-selected="false" id="modeBtn-partB" onclick="switchExamPart('partB')" class="touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1.5 whitespace-nowrap">
+            📗 ภาค ข
+          </button>
+          <button type="button" role="tab" aria-selected="false" id="modeBtn-major" onclick="switchExamPart('major')" class="touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1.5 whitespace-nowrap">
+            🎓 วิชาเอก
           </button>
         </div>
 
@@ -360,6 +363,26 @@
             <option value="edu_research_qa" id="opt-cat-edu_research_qa">🔬 วิจัยในชั้นเรียน &amp; ประกันคุณภาพการศึกษา</option>
             <option value="edu_tech_world" id="opt-cat-edu_tech_world">💻 เทคโนโลยีดิจิทัล &amp; บริบทโลก/เศรษฐกิจพอเพียง</option>
           </select>
+        </div>
+
+        <!-- Dropdown & Pay-Per-Major Status Bar for วิชาเอก Add-on -->
+        <div id="majorSelectWrap" class="hidden space-y-2.5">
+          <select id="majorAddonSelect" onchange="setQuizCategory(this.value)" aria-label="เลือกวิชาเอก Add-on" class="w-full min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-sm rounded-xl py-2.5 px-3.5 transition-all cursor-pointer">
+            <option value="major_music" selected>🎵 วิชาเอกดนตรีสากล (ทดลองฟรี 5 ข้อ)</option>
+            <option value="major_early">🧸 วิชาเอกปฐมวัย (ทดลองฟรี 5 ข้อ)</option>
+            <option value="major_thai">📖 วิชาเอกภาษาไทย (ทดลองฟรี 5 ข้อ)</option>
+            <option value="major_math">📐 วิชาเอกคณิตศาสตร์ (ทดลองฟรี 5 ข้อ)</option>
+            <option value="major_comp">💻 วิชาเอกคอมพิวเตอร์ (ทดลองฟรี 5 ข้อ)</option>
+          </select>
+
+          <div id="majorAddonStatusBar" class="rounded-2xl p-3 bg-[#FEF9EF] border border-[#FDE68A] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div id="majorAddonStatusText" class="text-[#78350F] leading-snug">
+              🎁 กำลังทดลองฟรี <strong>5 ข้อแรก</strong> — ปลดล็อกคลังเต็ม + ห้องสอบจำลองเฉพาะเอก
+            </div>
+            <button type="button" id="majorAddonActionBtn" onclick="handleMajorAddonAction()" class="touch-btn min-h-[38px] px-3 py-1.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-xs whitespace-nowrap flex-shrink-0">
+              🔓 ปลดล็อกเอกนี้ (149 ฿)
+            </button>
+          </div>
         </div>
 
         <!-- Core 220 Focus Pill -->
@@ -911,12 +934,12 @@
 
         <!-- LEFT COLUMN: Plan Selection + Benefits + Album Delivery + LINE OA -->
         <div class="space-y-2.5">
-          <!-- Pricing Options Selector (Credit Top-Up 59 THB vs Duo Bundle PRO 390 THB) -->
-          <div class="grid grid-cols-2 gap-2.5 text-center">
+          <!-- Pricing Options Selector (Credit Top-Up 59 THB vs PRO 199 THB) -->
+          <div id="proPlanSelectorGrid" class="grid grid-cols-2 gap-2.5 text-center">
             <button type="button" onclick="selectPlan(59)" id="plan-59" class="touch-btn border border-[#E2E8F0] bg-white p-3 rounded-2xl hover:border-[#2563EB] transition-all text-center">
-              <div class="text-xs text-[#1D4ED8] font-bold">⚡ เติมเครดิตซ้อมเพิ่ม</div>
+              <div class="text-xs text-[#1D4ED8] font-bold">⚡ โควตาซ้อมเพิ่ม</div>
               <div class="text-lg font-extrabold text-[#0F172A] font-num tabular-nums my-0.5">59 ฿</div>
-              <div class="text-xs text-[#475569] font-medium">+100 ข้อ ไม่มีวันหมดอายุ</div>
+              <div class="text-[11px] text-[#475569] font-medium">+100 ข้อ ใช้ได้ทุกวิชา</div>
             </button>
 
             <button type="button" onclick="selectPlan(199)" id="plan-199" class="touch-btn border-2 border-[#F59E0B] bg-[#FEF9EF] p-3 rounded-2xl transition-all shadow-sm relative text-center">
@@ -1717,6 +1740,16 @@
     let cloudUser = null;
     let cloudSyncTimer = null;
     let isProfileCompleted = localStorage.getItem('krurank_profile_onboarded') === 'true';
+    let unlockedMajors = [];
+    let lastMajorMeta = null;
+    let activeMajorPurchaseKey = null;
+    const MAJOR_ADDON_LABELS = {
+      music: '🎵 วิชาเอกดนตรีสากล',
+      early: '🧸 วิชาเอกปฐมวัย',
+      thai: '📖 วิชาเอกภาษาไทย',
+      math: '📐 วิชาเอกคณิตศาสตร์',
+      comp: '💻 วิชาเอกคอมพิวเตอร์'
+    };
 
     function getAuthProviderMeta(user) {
       if (!user) return { key: 'guest', label: 'Guest', accountDisplay: 'Guest' };
@@ -1934,6 +1967,11 @@
           };
           saveStats();
           if (p.stats_json.streak) userStreak = Number(p.stats_json.streak) || userStreak;
+          if (Array.isArray(p.stats_json.unlocked_majors)) {
+            unlockedMajors = p.stats_json.unlocked_majors.slice();
+            questionCategoryCache.clear();
+            if (typeof updateMajorAddonUI === 'function') updateMajorAddonUI();
+          }
         }
         if (p.wrong_bank_json && typeof p.wrong_bank_json === 'object') {
           wrongBank = p.wrong_bank_json;
@@ -2038,7 +2076,55 @@
       else if (!document.getElementById('apiKeyModal').classList.contains('hidden')) closeApiKeyModal();
     });
 
-    // --- EXAM PART SWITCHER (Core 220: ภาค ก กฎหมาย 120 ข้อ vs ภาค ข วิชาการศึกษา 100 ข้อ) ---
+    // --- EXAM PART SWITCHER (Core 220: ภาค ก กฎหมาย | ภาค ข วิชาการศึกษา | วิชาเอก Add-on) ---
+    function updateMajorAddonUI() {
+      const sel = document.getElementById('majorAddonSelect');
+      const bar = document.getElementById('majorAddonStatusBar');
+      const txt = document.getElementById('majorAddonStatusText');
+      const btn = document.getElementById('majorAddonActionBtn');
+      if (!sel || !bar || !txt || !btn) return;
+
+      const rawVal = sel.value || 'major_music';
+      const mKey = rawVal.replace(/^major_/, '');
+      const isUnlocked = unlockedMajors.includes(mKey);
+      const price = isUserPro ? 99 : 149;
+
+      if (isUnlocked) {
+        bar.className = 'rounded-2xl p-3 bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
+        txt.className = 'text-emerald-900 leading-snug';
+        txt.innerHTML = `✓ <strong>ปลดล็อก${MAJOR_ADDON_LABELS[mKey] || 'วิชาเอกนี้'}แล้ว</strong> — ซ้อมไม่อั้น + เข้าห้องสอบจำลองเฉพาะเอกได้เลยครับ`;
+        btn.className = 'touch-btn min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs whitespace-nowrap flex-shrink-0';
+        btn.innerText = '⏱️ สอบจำลองเอกนี้';
+      } else {
+        bar.className = 'rounded-2xl p-3 bg-[#FEF9EF] border border-[#FDE68A] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
+        txt.className = 'text-[#78350F] leading-snug';
+        const lockedNote = lastMajorMeta && lastMajorMeta.key === mKey && lastMajorMeta.lockedCount > 0
+          ? ` (ซ่อนอีก ${lastMajorMeta.lockedCount} ข้อ)`
+          : '';
+        txt.innerHTML = isUserPro
+          ? `🎁 ทดลองฟรี <strong>5 ข้อแรก</strong>${lockedNote} • สมาชิก PRO ได้สิทธิ์ปลดล็อกพิเศษ <strong>99 ฿</strong> (จาก 149 ฿)`
+          : `🎁 ทดลองฟรี <strong>5 ข้อแรก</strong>${lockedNote} — ปลดล็อกคลังเต็ม + ห้องสอบจำลองเอกนี้ <strong>149 ฿</strong>`;
+        btn.className = 'touch-btn min-h-[38px] px-3 py-1.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-xs whitespace-nowrap flex-shrink-0';
+        btn.innerText = `🔓 ปลดล็อกเอกนี้ (${price} ฿)`;
+      }
+    }
+
+    function handleMajorAddonAction() {
+      const sel = document.getElementById('majorAddonSelect');
+      const mKey = ((sel && sel.value) || 'major_music').replace(/^major_/, '');
+      if (unlockedMajors.includes(mKey)) {
+        openMajorMock(mKey);
+      } else {
+        openMajorUnlockModal(mKey);
+      }
+    }
+
+    function openMajorMock(mKey) {
+      document.getElementById('mockModal').classList.remove('hidden');
+      document.getElementById('mockModal').classList.add('flex');
+      startMock(`major_${mKey}`);
+    }
+
     function switchExamPart(part) {
       activeExamPart = part;
       activeDrillMode = null;
@@ -2046,32 +2132,46 @@
 
       const btnA = document.getElementById('modeBtn-partA');
       const btnB = document.getElementById('modeBtn-partB');
+      const btnM = document.getElementById('modeBtn-major');
       const wrapA = document.getElementById('partASelectWrap');
       const wrapB = document.getElementById('partBSelectWrap');
+      const wrapM = document.getElementById('majorSelectWrap');
       const label = document.getElementById('categorySelectLabel');
 
+      const activeCls = 'touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-extrabold bg-[#2563EB] text-white shadow-xs transition-all px-1.5 whitespace-nowrap';
+      const idleCls = 'touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1.5 whitespace-nowrap';
+
+      [btnA, btnB, btnM].forEach(b => {
+        if (!b) return;
+        b.className = idleCls;
+        b.setAttribute('aria-selected', 'false');
+      });
+      if (wrapA) wrapA.classList.add('hidden');
+      if (wrapB) wrapB.classList.add('hidden');
+      if (wrapM) wrapM.classList.add('hidden');
+
       if (part === 'partA') {
-        btnA.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold bg-[#2563EB] text-white shadow-xs transition-all px-2';
-        btnA.setAttribute('aria-selected', 'true');
-        btnB.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] transition-all px-2';
-        btnB.setAttribute('aria-selected', 'false');
-        wrapA.classList.remove('hidden');
-        wrapB.classList.add('hidden');
+        if (btnA) { btnA.className = activeCls; btnA.setAttribute('aria-selected', 'true'); }
+        if (wrapA) wrapA.classList.remove('hidden');
         label.setAttribute('for', 'categorySelect');
         label.innerHTML = '<span aria-hidden="true">📂</span><span>เลือกวิชาย่อยในภาค ก (กฎหมาย)</span>';
         const valA = document.getElementById('categorySelect').value;
         setQuizCategory(valA && valA !== '__drill__' ? valA : 'partA_all');
-      } else {
-        btnB.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold bg-[#2563EB] text-white shadow-xs transition-all px-2';
-        btnB.setAttribute('aria-selected', 'true');
-        btnA.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] transition-all px-2';
-        btnA.setAttribute('aria-selected', 'false');
-        wrapB.classList.remove('hidden');
-        wrapA.classList.add('hidden');
+      } else if (part === 'partB') {
+        if (btnB) { btnB.className = activeCls; btnB.setAttribute('aria-selected', 'true'); }
+        if (wrapB) wrapB.classList.remove('hidden');
         label.setAttribute('for', 'partBSelect');
         label.innerHTML = '<span aria-hidden="true">📗</span><span>เลือกวิชาย่อยในภาค ข (วิชาการศึกษา)</span>';
         const selB = document.getElementById('partBSelect');
         setQuizCategory((selB && selB.value) || 'partB_all');
+      } else {
+        if (btnM) { btnM.className = activeCls; btnM.setAttribute('aria-selected', 'true'); }
+        if (wrapM) wrapM.classList.remove('hidden');
+        label.setAttribute('for', 'majorAddonSelect');
+        label.innerHTML = '<span aria-hidden="true">🎓</span><span>คลังข้อสอบวิชาเอก (Add-on รายเอก)</span>';
+        const selM = document.getElementById('majorAddonSelect');
+        updateMajorAddonUI();
+        setQuizCategory((selM && selM.value) || 'major_music');
       }
     }
 
@@ -2104,7 +2204,11 @@
         coreCounts = { ...coreCounts, ...data.counts };
         refreshCategoryCounts();
       }
-      if (!bypassCache && !String(category || '').startsWith('mock_')) {
+      if (data.majorMeta) {
+        lastMajorMeta = data.majorMeta;
+        updateMajorAddonUI();
+      }
+      if (!bypassCache && !String(category || '').startsWith('mock_') && !String(category || '').startsWith('major_')) {
         questionCategoryCache.set(cacheKey, data.questions);
       }
       return data.questions;
@@ -3201,12 +3305,67 @@
     let currentSlipDataUrl = null;
 
     function openProModal(planAmount) {
+      activeMajorPurchaseKey = null;
+      const grid = document.getElementById('proPlanSelectorGrid');
+      if (grid) grid.classList.remove('hidden');
       if (planAmount === 59 || planAmount === 199) {
         selectedAmount = planAmount;
+      } else if (selectedAmount !== 59 && selectedAmount !== 199) {
+        selectedAmount = 199;
       }
       document.getElementById('proModal').classList.remove('hidden');
       document.getElementById('proModal').classList.add('flex');
       selectPlan(selectedAmount);
+      updateProModalAuthGate();
+    }
+
+    function openMajorUnlockModal(majorKey) {
+      activeMajorPurchaseKey = majorKey;
+      const grid = document.getElementById('proPlanSelectorGrid');
+      if (grid) grid.classList.add('hidden');
+      const price = isUserPro ? 99 : 149;
+      selectedAmount = price;
+      const label = MAJOR_ADDON_LABELS[majorKey] || 'วิชาเอก';
+      document.getElementById('proModal').classList.remove('hidden');
+      document.getElementById('proModal').classList.add('flex');
+
+      const iconEl = document.getElementById('proModalIcon');
+      const titleEl = document.getElementById('proModalTitle');
+      const subtitleEl = document.getElementById('proModalSubtitle');
+      const perksEl = document.getElementById('proModalPerks');
+      const albumNoteEl = document.getElementById('proAlbumDeliveryNote');
+      const step3Text = document.getElementById('verifyStep3Text');
+      if (iconEl) {
+        iconEl.innerText = '🎓';
+        iconEl.className = 'w-12 h-12 mx-auto rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-2xl mb-2';
+      }
+      if (titleEl) titleEl.innerText = `ปลดล็อก ${label}`;
+      if (subtitleEl) {
+        subtitleEl.innerText = isUserPro
+          ? `ราคาพิเศษสมาชิก PRO: ${price} ฿ (ลดจากปกติ 149 ฿)`
+          : `จ่ายครั้งเดียว ${price} ฿ • ซ้อมไม่อั้น + ห้องสอบจำลองเฉพาะเอก`;
+        subtitleEl.className = 'text-xs text-[#1D4ED8] font-bold mt-0.5';
+      }
+      if (perksEl) {
+        perksEl.innerHTML = `
+          <div class="flex items-start gap-2">
+            <span class="text-emerald-700 font-extrabold">✓</span>
+            <span>ปลดล็อกข้อสอบ <strong>${label}</strong> ทุกข้อ พร้อมเฉลย 4 มิติและสูตรจำด่วน</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="text-emerald-700 font-extrabold">✓</span>
+            <span>เปิดสิทธิ์ <strong>ห้องสอบจำลองจับเวลาเฉพาะวิชาเอก</strong> ซ้อมไม่อั้นไม่หักโควตารายวัน</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="text-emerald-700 font-extrabold">✓</span>
+            <span>รับข้อสอบอัปเดตใหม่ในเอกนี้ฟรีตลอดฤดูกาลสอบ ผูกบัญชีถาวรทุกเครื่อง</span>
+          </div>
+        `;
+      }
+      if (albumNoteEl) albumNoteEl.classList.add('hidden');
+      if (step3Text) step3Text.innerText = `ชั้นที่ 5: บันทึกสิทธิ์ปลดล็อก${label}ลงบัญชี Supabase ทันที`;
+      document.getElementById('payAmountText').innerText = price.toFixed(2);
+      generatePromptPayQR(price);
       updateProModalAuthGate();
     }
 
@@ -3630,7 +3789,10 @@
       try {
         const formData = new FormData();
         formData.append('slip', currentSlipFile);
-        formData.append('plan', selectedAmount === 59 ? 'credits_59' : 'pro_199');
+        const submitPlanKey = activeMajorPurchaseKey
+          ? `major_${activeMajorPurchaseKey}`
+          : (selectedAmount === 59 ? 'credits_59' : 'pro_199');
+        formData.append('plan', submitPlanKey);
 
         const res = await fetch('/api/krurank/verify-slip', {
           method: 'POST',
@@ -3672,13 +3834,23 @@
               userCredits = Math.max(0, Math.floor(data.credits));
               saveCredits();
             }
+            if (Array.isArray(data.unlocked_majors)) {
+              unlockedMajors = data.unlocked_majors.slice();
+              questionCategoryCache.clear();
+              updateMajorAddonUI();
+            }
             if (data.is_pro === true) {
               activateProState();
             } else {
               updateQuotaDisplay();
             }
+            const purchasedMajor = activeMajorPurchaseKey;
+            activeMajorPurchaseKey = null;
             resetSlipSelection();
             closeProModal();
+            if (purchasedMajor && activeExamPart === 'major') {
+              setQuizCategory(`major_${purchasedMajor}`);
+            }
             showToast(
               data.message || (selectedAmount === 59
                 ? '⚡ เติมเครดิต +100 ข้อสำเร็จ! ซ้อมต่อได้ยาวๆ เลยครับ'
@@ -4324,13 +4496,17 @@
       }
 
       const isTrial = (scope === 'mini_trial');
-      const apiCat = isTrial
-        ? 'mock_mini'
-        : scope === 'partA'
-          ? 'mock_partA'
-          : scope === 'partB'
-            ? 'mock_partB'
-            : 'mock_core';
+      const isMajorMock = String(scope || '').startsWith('major_');
+      const majorKey = isMajorMock ? String(scope).replace(/^major_/, '') : '';
+      const apiCat = isMajorMock
+        ? `mock_major_${majorKey}`
+        : isTrial
+          ? 'mock_mini'
+          : scope === 'partA'
+            ? 'mock_partA'
+            : scope === 'partB'
+              ? 'mock_partB'
+              : 'mock_core';
 
       showToast('📄 กำลังเปิดซองข้อสอบจากเซิร์ฟเวอร์...', 'info');
       let pool = [];
@@ -4348,7 +4524,7 @@
       }
 
       const minutes = isTrial ? 3 : Math.max(1, Math.ceil(pool.length * 1.2));
-      mock = { qs: pool, answers: new Array(pool.length).fill(null), idx: 0, endAt: Date.now() + minutes * 60000, timerId: null, isTrial, signerName: signedName, submitting: false };
+      mock = { qs: pool, answers: new Array(pool.length).fill(null), idx: 0, endAt: Date.now() + minutes * 60000, timerId: null, isTrial, majorKey, signerName: signedName, submitting: false };
       mock.timerId = setInterval(tickMock, 1000);
       document.getElementById('mockQTotal').innerText = pool.length;
       updateDynamicWatermarks();
@@ -4451,6 +4627,7 @@
           body: JSON.stringify({
             mode: 'mock',
             isTrial: Boolean(mock.isTrial),
+            majorKey: mock.majorKey || undefined,
             answers: mock.qs.map((q, i) => ({
               questionId: q.id,
               selectedIndex: mock.answers[i]

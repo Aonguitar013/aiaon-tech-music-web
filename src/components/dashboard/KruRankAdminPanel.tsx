@@ -14,7 +14,16 @@ import {
 import {
   toggleKruRankPro,
   addKruRankCredits,
+  toggleKruRankMajor,
 } from "@/app/dashboard/admin/actions";
+
+const MAJOR_PILLS = [
+  { key: "music", label: "🎵 ดนตรี" },
+  { key: "early", label: "🧸 ปฐมวัย" },
+  { key: "thai", label: "📖 ไทย" },
+  { key: "math", label: "📐 คณิต" },
+  { key: "comp", label: "💻 คอมฯ" },
+] as const;
 
 export interface KruRankAdminProfile {
   user_id: string;
@@ -26,6 +35,7 @@ export interface KruRankAdminProfile {
   answered: number;
   correct: number;
   streak: number;
+  unlocked_majors: string[];
   updated_at: string;
   provider: "line" | "google" | "email";
   email?: string;
@@ -129,6 +139,32 @@ export function KruRankAdminPanel({
       showNotice(
         "ok",
         `เติมเครดิต +${delta} ข้อให้ ${p.display_name} (คงเหลือ ${nextCredits} ข้อ)`
+      );
+    });
+  };
+
+  const handleToggleMajor = (p: KruRankAdminProfile, majorKey: string, majorLabel: string) => {
+    setBusyUserId(p.user_id);
+    startTransition(async () => {
+      const res = await toggleKruRankMajor(p.user_id, majorKey);
+      setBusyUserId(null);
+      if ("error" in res && res.error) {
+        showNotice("err", `อัปเดตวิชาเอกไม่สำเร็จ: ${res.error}`);
+        return;
+      }
+      const nextMajors = res.unlocked_majors ?? p.unlocked_majors;
+      setProfiles((prev) =>
+        prev.map((item) =>
+          item.user_id === p.user_id
+            ? { ...item, unlocked_majors: nextMajors }
+            : item
+        )
+      );
+      showNotice(
+        "ok",
+        res.unlocked
+          ? `ปลดล็อก ${majorLabel} ให้ ${p.display_name} แล้ว`
+          : `ปิดสิทธิ์ ${majorLabel} ของ ${p.display_name} แล้ว`
       );
     });
   };
@@ -441,6 +477,33 @@ export function KruRankAdminPanel({
                     >
                       {isBusy ? "กำลังอัปเดต..." : "⚡ เติม +100 ข้อ"}
                     </button>
+                  </div>
+
+                  {/* 1-Click Major Add-on Unlock Pills */}
+                  <div className="pt-1.5 border-t border-[#E2E8F0]/70">
+                    <div className="text-[11px] font-semibold text-[#64748B] mb-1.5">
+                      🎓 ปลดล็อกวิชาเอก Add-on (แตะเปิด/ปิดได้ทันที):
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {MAJOR_PILLS.map((m) => {
+                        const unlocked = (p.unlocked_majors || []).includes(m.key);
+                        return (
+                          <button
+                            key={m.key}
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => handleToggleMajor(p, m.key, m.label)}
+                            className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer disabled:opacity-50 ${
+                              unlocked
+                                ? "bg-emerald-600 text-white shadow-2xs"
+                                : "bg-white text-[#475569] border border-[#CBD5E1] hover:border-[#2563EB]"
+                            }`}
+                          >
+                            {unlocked ? `✓ ${m.label}` : m.label}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               );
