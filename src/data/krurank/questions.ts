@@ -1,4 +1,4 @@
-// SERVER-ONLY KruRank Question Bank (260 Verified Questions)
+// SERVER-ONLY KruRank Question Bank (352 Verified Questions)
 // WARNING: NEVER import this file from any Client Component ('use client') or public/ asset.
 // Only import from Next.js API Route Handlers under src/app/api/krurank/**.
 
@@ -6369,6 +6369,2214 @@ export const KRU_QUESTIONS: readonly KruQuestion[] = [
       "trapCaught": "กับดักความคุ้นชิน! กว่า 85% เผลอตอบ ก. ('เก่ง ดี มีสุข') ซึ่งเป็นวลีจุดหมายการศึกษาสมัยก่อน แต่มาตรฐานการศึกษาของชาติ พ.ศ. 2561 (DOE) เปลี่ยนเป็น 'ผู้เรียนรู้ – ผู้ร่วมสร้างสรรค์นวัตกรรม – พลเมืองที่เข้มแข็ง' แล้วครับ!",
       "tutorTrick": "สูตรจำ DOE 2561 (3 ด้าน): 'เรียนรู้ (Learner) – สร้างนวัตกรรม (Co-creator) – พลเมืองเข้มแข็ง (Active Citizen)!'",
       "keyConcept": "มาตรฐานการศึกษาของชาติ พ.ศ. 2561 (DOE 3 ด้าน): Learner Person, Innovative Co-creator, Active Citizen"
+    },
+    "verified": true
+  },
+  {
+    "id": 261,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ทฤษฎีดนตรี)",
+    "subtopic": "Circle of Fifths & Order of Flats",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "บันไดเสียง 'Db Major' และ 'Bb Minor' มีเครื่องหมายกำหนดคีย์ (Key Signature) ติดกี่แฟลต (b) และประกอบด้วยตัวโน้ตแฟลตใดบ้างตามลำดับที่ถูกต้อง?",
+    "options": [
+      "ก. 5 แฟลต (Bb, Eb, Ab, Db, Gb)",
+      "ข. 4 แฟลต (Bb, Eb, Ab, Db)",
+      "ค. 5 แฟลต (Fb, Cb, Gb, Db, Ab)",
+      "ง. 6 แฟลต (Bb, Eb, Ab, Db, Gb, Cb)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ทฤษฎีดนตรีสากล: Circle of Fifths & Order of Flats (Kostka & Payne, Tonal Harmony)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! กฎคีย์แฟลตคือ 'แฟลตตัวรองสุดท้าย = ชื่อคีย์เมเจอร์' ดังนั้นเมื่อ Db เป็นตัวรองสุดท้าย ต้องบวกต่ออีก 1 ตัวคือ Gb รวมเป็น 5 แฟลต ได้แก่ Bb, Eb, Ab, Db, Gb (Relative Minor คือ Bb Minor)!",
+      "trapCaught": "กับดักยอดฮิต! หลายคนหยุดนับที่ Db เลยตอบ 4 แฟลต (ข.) ทั้งที่ 4 แฟลตคือคีย์ Ab Major ครับ ส่วนตัวเลือก ค. เรียงลำดับแฟลตย้อนกลับผิดทิศทาง!",
+      "tutorTrick": "สูตรจำคีย์แฟลต: ท่องลำดับ 'B-E-A-D-G-C-F' (เบรดจีซีเอฟ) แล้วจำว่า 'ชื่อคีย์เมเจอร์ = แฟลตตัวรองสุดท้าย' (Db อยู่ตัวที่ 4 → บวกอีก 1 ตัวเป็น 5 แฟลต)!",
+      "keyConcept": "Db Major / Bb Minor = 5 Flats (Bb, Eb, Ab, Db, Gb)"
+    },
+    "verified": true
+  },
+  {
+    "id": 262,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ทฤษฎีดนตรี)",
+    "subtopic": "Melodic Minor Scale",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "ตามหลักทฤษฎีดนตรีสากลแบบดั้งเดิม บันไดเสียงไมเนอร์แบบเมโลดิก (Melodic Minor Scale) มีการปรับระดับเสียงตัวโน้ตแตกต่างจากเนเชอรัลไมเนอร์ (Natural Minor) อย่างไร?",
+    "options": [
+      "ก. ยกเสียงขั้นที่ 6 และ 7 ขึ้นครึ่งเสียงทั้งขาขึ้นและขาลง",
+      "ข. ขาขึ้นยกเสียงขั้นที่ 6 และ 7 ขึ้นครึ่งเสียง ส่วนขาลงลดกลับให้เหมือน Natural Minor",
+      "ค. ขาขึ้นยกเสียงเฉพาะขั้นที่ 7 ขึ้นครึ่งเสียง ส่วนขาลงลดเสียงขั้นที่ 6 ลงครึ่งเสียง",
+      "ง. ขาขึ้นลดเสียงขั้นที่ 3 และ 6 ลงครึ่งเสียง ส่วนขาลงคงเดิม"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ทฤษฎีดนตรีสากล: Minor Scales (Benward & Saker, Music in Theory and Practice)",
+    "aiExplanation": {
+      "correct": "เป๊ะมากครับ! Melodic Minor แบบคลาสสิกถูกสร้างขึ้นเพื่อลบระยะกระโดด Augmented 2nd ระหว่างขั้นที่ 6–7 ในขาขึ้น จึงยกขั้น 6 และ 7 ขึ้นครึ่งเสียงตอนขาขึ้น แต่พอขาลงไม่จำเป็นต้องมี Leading Tone ส่งขึ้น Tonic จึงลดกลับเป็น Natural Minor!",
+      "trapCaught": "ระวังโดนหลอกด้วยตัวเลือก ก. นะครับ! แบบที่ยก 6–7 ทั้งขึ้นและลงคือ 'Jazz Minor' ไม่ใช่ Melodic Minor แบบดั้งเดิมที่ใช้สอบบรรจุครู ก.ค.ศ.!",
+      "tutorTrick": "สูตรจำไมเนอร์ 3 แบบ: 'Natural เดิมๆ | Harmonic ยก 7 | Melodic ขึ้นยก 6–7 ลงกลับ Natural!'",
+      "keyConcept": "Classical Melodic Minor: ขาขึ้น +6, +7 (ครึ่งเสียง) | ขาลง = Natural Minor"
+    },
+    "verified": true
+  },
+  {
+    "id": 263,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ทฤษฎีดนตรี)",
+    "subtopic": "Parallel Minor vs Relative Minor",
+    "isTrap": true,
+    "trapRate": "81%",
+    "question": "ความสัมพันธ์ระหว่างบันไดเสียง 'C Major' กับ 'C Minor' เรียกว่าความสัมพันธ์แบบใด และมีจำนวนเครื่องหมายกำหนดคีย์ (Key Signature) ต่างกันอย่างไร?",
+    "options": [
+      "ก. Relative Keys — ใช้เครื่องหมายกำหนดคีย์เหมือนกันคือไม่มีชาร์ปและแฟลต",
+      "ข. Relative Keys — C Major ไม่มีแฟลต ส่วน C Minor ติด 3 แฟลต (Bb, Eb, Ab)",
+      "ค. Parallel Keys — ใช้โน้ตหลัก (Tonic) ตัวเดียวกัน แต่ C Major ไม่มีแฟลต ส่วน C Minor ติด 3 แฟลต (Bb, Eb, Ab)",
+      "ง. Enharmonic Keys — มีระดับเสียงเหมือนกันทุกตัวแต่เขียนชื่อโน้ตต่างกัน"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ทฤษฎีดนตรีสากล: Relative and Parallel Keys (ณัชชา พันธุ์เจริญ, ทฤษฎีดนตรี)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! คีย์ที่ขึ้นต้นด้วยโน้ต Tonic ตัวเดียวกัน (C เหมือนกัน) แต่คนละโหมด (Major/Minor) เรียกว่า Parallel Keys ซึ่งคีย์ไมเนอร์คู่ขนานจะมีแฟลตเพิ่ม 3 ตัวเสมอ (C Major = 0 แฟลต → C Minor = 3 แฟลต: Bb, Eb, Ab)!",
+      "trapCaught": "จุดตายที่พลาดกันเกิน 80%! สลับคำว่า Relative กับ Parallel — จำให้แม่นว่า Relative = 'ญาติกัน ใช้คีย์ซิกเนเจอร์เดียวกัน' (C Major คู่ A Minor) ส่วน Parallel = 'ขนานกัน ชื่อตัวหน้าเหมือนกัน' (C Major คู่ C Minor)!",
+      "tutorTrick": "สูตรจำด่วน: 'Relative = กุญแจร่วม (C–Am) | Parallel = ชื่อซ้ำ ต่าง 3 แฟลต (C–Cm)!'",
+      "keyConcept": "Parallel Keys มี Tonic เดียวกันแต่ Key Signature ต่างกัน 3 ชาร์ป/แฟลต (C Major = 0, C Minor = 3b)"
+    },
+    "verified": true
+  },
+  {
+    "id": 264,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ทฤษฎีดนตรี)",
+    "subtopic": "Church Modes (Diatonic Modes)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "บันไดเสียงโบสถ์ (Church Mode) ชนิดใดที่มีโครงสร้างเหมือนบันไดเสียงเมเจอร์ (Major Scale) ทุกประการ ยกเว้นมีการยกเสียงโน้ตขั้นที่ 4 ขึ้นครึ่งเสียง (#4)?",
+    "options": [
+      "ก. Dorian Mode",
+      "ข. Phrygian Mode",
+      "ค. Mixolydian Mode",
+      "ง. Lydian Mode"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ทฤษฎีดนตรีสากล: Diatonic Church Modes (Kostka & Payne, Tonal Harmony)",
+    "aiExplanation": {
+      "correct": "เฉียบคมมากครับ! Lydian Mode เริ่มจากโน้ตขั้นที่ 4 ของ Major Scale (เช่น F–G–A–B–C–D–E) เมื่อเทียบกับ F Major (มี Bb) จะพบว่าโน้ต B ถูกยกขึ้นเป็น B Natural จึงมีเอกลักษณ์คือ 'Major + #4' ให้สีสันล่องลอยชวนฝัน!",
+      "trapCaught": "ระวังสับสนกับ Mixolydian (ค.) ซึ่งเป็น 'Major + b7' หรือ Dorian (ก.) ซึ่งเป็น 'Minor + #6' นะครับ!",
+      "tutorTrick": "สูตรจำ 7 โหมด (I Don't Punch Like Muhammad A-Li): Ionian (Major), Dorian (m+#6), Phrygian (m+b2), Lydian (M+#4), Mixolydian (M+b7), Aeolian (Minor), Locrian (m+b2+b5)!",
+      "keyConcept": "Lydian Mode = Major Scale with raised 4th (#4) (เช่น F Lydian: F-G-A-B-C-D-E)"
+    },
+    "verified": true
+  },
+  {
+    "id": 265,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ทฤษฎีดนตรี)",
+    "subtopic": "Whole-Tone Scale",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "บันไดเสียงเต็มเสียง (Whole-Tone Scale) ซึ่งคีตกวียุคอิมเพรสชันนิสม์อย่าง Claude Debussy นิยมนำมาใช้ ประกอบด้วยระยะห่างระหว่างโน้ตติดกันแบบใด และมีโน้ตที่ต่างกันกี่เสียงใน 1 ออกเทฟ?",
+    "options": [
+      "ก. ห่างกันทีละครึ่งเสียง (m2) ล้วนๆ มี 12 เสียง",
+      "ข. ห่างกันทีละ 1 เสียงเต็ม (M2) และมีโน้ต 5 เสียงเหมือน Pentatonic",
+      "ค. ห่างกันทีละ 1 เสียงเต็ม (M2) และมีโน้ต 7 เสียงเหมือน Diatonic Scale",
+      "ง. ห่างกันทีละ 1 เสียงเต็ม (M2) ล้วนๆ มี 6 เสียง (Hexatonic)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ทฤษฎีดนตรีสากล: Synthetic & Symmetrical Scales (Benward & Saker)",
+    "aiExplanation": {
+      "correct": "แม่นยำครับ! เพราะ 1 ออกเทฟมี 12 ครึ่งเสียง เมื่อเดินทีละ 1 เสียงเต็ม (2 ครึ่งเสียง) จะหารลงตัวได้พอดี 6 เสียง (12 ÷ 2 = 6 เช่น C–D–E–F#–G#–A#) ไม่มีครึ่งเสียงจึงไม่มี Leading Tone ให้ความรู้สึกเคว้งคว้างไร้จุดศูนย์กลาง!",
+      "trapCaught": "กับดักความเคยชิน! หลายคนชินว่าบันไดเสียงมี 7 ตัว (ค.) หรือจำสับสนกับ Chromatic 12 เสียง (ก.) อย่าลืมใช้คณิตศาสตร์ดนตรีช่วยเช็ก: 12 ครึ่งเสียง ÷ 2 = 6 โน้ตเป๊ะ!",
+      "tutorTrick": "สูตรจำด่วน: 'Whole-Tone = เดินเต็มเสียง (2 ครึ่งเสียง) × 6 โน้ต = ครบ 12 ครึ่งเสียง (1 ออกเทฟ) พอดี!'",
+      "keyConcept": "Whole-Tone Scale = 6 เสียงต่างกัน (Hexatonic) ห่างกันขั้นคู่ M2 ล้วนๆ (ไร้ Leading Tone)"
+    },
+    "verified": true
+  },
+  {
+    "id": 266,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ทฤษฎีดนตรี)",
+    "subtopic": "C-Clefs (Alto & Tenor Clef)",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "กุญแจประจำหลัก 'อัลโตเคลฟ (Alto Clef)' กำหนดให้ตำแหน่งใดบนบรรทัดห้าเส้นแทนเสียง Middle C (C4) และเป็นกุญแจเสียงหลักของเครื่องดนตรีใดในวงออร์เคสตรา?",
+    "options": [
+      "ก. เส้นที่ 3 (เส้นกลาง) — ใช้กับวิโอลา (Viola)",
+      "ข. เส้นที่ 4 — ใช้กับเชลโล (Cello)",
+      "ค. เส้นที่ 2 — ใช้กับไวโอลิน (Violin)",
+      "ง. ช่องที่ 3 — ใช้กับทรอมโบน (Trombone)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ทฤษฎีดนตรีสากล: Clefs and Pitch Notation (ณัชชา พันธุ์เจริญ, ทฤษฎีดนตรี)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! กุญแจ C (C-Clef) จะชี้ตำแหน่งเสียง Middle C (C4) ตรงจุดกึ่งกลางของสัญลักษณ์เสมอ โดย Alto Clef วางจุดกึ่งกลางไว้บน 'เส้นที่ 3' และเป็นกุญแจประจำตัวของ 'วิโอลา (Viola)' ตลอดทั้งช่วงเสียง!",
+      "trapCaught": "กับดักคู่แฝด! หลายคนสับสนระหว่าง Alto Clef (เส้น 3 = Viola) กับ Tenor Clef (เส้น 4 = ช่วงเสียงสูงของ Cello, Bassoon, Trombone) อย่าจำสลับเส้นเด็ดขาดนะครับ!",
+      "tutorTrick": "สูตรจำกุญแจ C: 'อัลโต (Alto) = เส้น 3 วิโอลา | เทเนอร์ (Tenor) = เส้น 4 เชลโล-บาสซูน-ทรอมโบน!'",
+      "keyConcept": "Alto Clef: เส้นที่ 3 = Middle C (C4) ใช้เป็นกุญแจหลักของ Viola"
+    },
+    "verified": true
+  },
+  {
+    "id": 267,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ทฤษฎีดนตรี)",
+    "subtopic": "Compound Time Signature (6/8)",
+    "isTrap": true,
+    "trapRate": "84%",
+    "question": "เครื่องหมายกำหนดจังหวะ '6/8' จัดอยู่ในประเภทอัตราจังหวะใด มีจำนวนจังหวะหลัก (Main Beats) กี่จังหวะต่อห้อง และตัวโน้ตใดมีค่าเท่ากับ 1 จังหวะหลัก?",
+    "options": [
+      "ก. Simple Sextuple Time — มี 6 จังหวะหลักต่อห้อง โน้ตเขบ็ต 1 ชั้นเท่ากับ 1 จังหวะ",
+      "ข. Compound Duple Time — มี 2 จังหวะหลักต่อห้อง โน้ตตัวดำประจุด (Dotted Quarter Note) เท่ากับ 1 จังหวะหลัก",
+      "ค. Compound Triple Time — มี 3 จังหวะหลักต่อห้อง โน้ตตัวดำเท่ากับ 1 จังหวะหลัก",
+      "ง. Irregular Time — มี 6 จังหวะหลักต่อห้อง แบ่งกลุ่ม 2+2+2"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ทฤษฎีดนตรีสากล: Simple and Compound Meter (Kostka & Payne, Tonal Harmony)",
+    "aiExplanation": {
+      "correct": "ยอดเยี่ยมครับ! เลขตัวบน 6, 9, 12 คือ Compound Meter (อัตราจังหวะผสม) ให้เอา 3 หารเพื่อหาจำนวนจังหวะหลัก: 6 ÷ 3 = 2 จังหวะหลัก (Duple) โดยแต่ละจังหวะหลักแบ่งย่อยเป็น 3 เขบ็ต 1 ชั้น ซึ่งรวมค่าเท่ากับ 'โน้ตตัวดำประจุด (Dotted Quarter Note)'!",
+      "trapCaught": "กับดักระดับชาติ! ผู้เข้าสอบเกิน 80% ท่องแค่ 'ตัวบนคือจำนวนจังหวะ ตัวล่างคือชนิดโน้ต' แล้วตอบ ก. (6 จังหวะ) ซึ่งเป็นกฎของ Simple Meter เท่านั้น พอเจอ 6/8, 9/8, 12/8 ต้องหาร 3 ทันที!",
+      "tutorTrick": "สูตรจำ Compound Meter (บน = 6, 9, 12): 'จับเลขบนหาร 3 ได้จังหวะหลัก (6→2, 9→3, 12→4) และหน่วยจังหวะหลักต้องมีจุด (ประจุด) เสมอ!'",
+      "keyConcept": "6/8 = Compound Duple Time (2 จังหวะหลัก/ห้อง, 1 จังหวะหลัก = ตัวดำประจุด)"
+    },
+    "verified": true
+  },
+  {
+    "id": 268,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ทฤษฎีดนตรี)",
+    "subtopic": "Anacrusis (Pickup Measure)",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "ตัวโน้ตหนึ่งหรือหลายตัวที่ปรากฏอยู่ก่อนเส้นกั้นห้องแรก (ห้องไม่เต็มจังหวะ) เพื่อส่งเข้าสู่จังหวะหนักของห้องที่ 1 เรียกว่าอะไร และตามธรรมเนียมการเขียนโน้ตมาตรฐานจะส่งผลต่อห้องสุดท้ายของเพลงอย่างไร?",
+    "options": [
+      "ก. Syncopation — ห้องสุดท้ายต้องเพิ่มจังหวะให้เกิน 1 ห้องเพื่อชดเชย",
+      "ข. Ostinato — ห้องสุดท้ายต้องใส่เครื่องหมาย Fermata เสมอ",
+      "ค. Anacrusis (Pickup) — ห้องสุดท้ายมักตัดจำนวนจังหวะออกเท่ากับห้องส่ง เพื่อให้ห้องแรกและห้องสุดท้ายรวมกันครบ 1 ห้องเต็ม",
+      "ง. Hemiola — ห้องสุดท้ายต้องเปลี่ยนอัตราจังหวะกลับเป็น Simple Time"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ทฤษฎีดนตรีสากล: Meter, Rhythm & Anacrusis (Benward & Saker)",
+    "aiExplanation": {
+      "correct": "เป๊ะมากครับ! โน้ตส่งก่อนห้องเต็มเรียกว่า 'Anacrusis' (หรือ Pickup / Upbeat เช่น คำว่า Happy ในเพลง Happy Birthday) และตามหลักการเขียนโน้ตมาตรฐาน เมื่อห้องแรกยืมจังหวะมา 1 จังหวะ ห้องสุดท้ายของเพลงจะลดลง 1 จังหวะ เพื่อให้รวมกันครบ 1 ห้องเต็มพอดีเวลาวนซ้ำ!",
+      "trapCaught": "อย่าสับสนกับ Syncopation (จังหวะขัด) ซึ่งเป็นการเน้นจังหวะเบาให้เด่นกว่าจังหวะหนักภายในห้องนะครับ!",
+      "tutorTrick": "สูตรจำด่วน: 'Anacrusis (Pickup) = ห้องส่งหัวเพลง ยืมจังหวะมาจากห้องท้าย (หัว + ท้าย = 1 ห้องเต็ม)!'",
+      "keyConcept": "Anacrusis (Pickup) = ห้องไม่เต็มต้นเพลง ซึ่งรวมค่าจังหวะกับห้องสุดท้ายได้ครบ 1 ห้องเต็ม"
+    },
+    "verified": true
+  },
+  {
+    "id": 269,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ทฤษฎีดนตรี)",
+    "subtopic": "Hemiola",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "เทคนิคทางจังหวะที่พบมากในบทเพลงยุคบาโรกและคลาสสิก (โดยเฉพาะในอัตราจังหวะ 3/4) ซึ่งจัดกลุ่มจังหวะใหม่ชั่วคราวเป็น 3 กลุ่มของ 2 จังหวะ (อัตราส่วน 3:2) คร่อมเส้นกั้นห้อง 2 ห้อง ทำให้เกิดความรู้สึกคล้ายอัตราจังหวะ 3/2 เรียกว่าอะไร?",
+    "options": [
+      "ก. Fermata",
+      "ข. Rubato",
+      "ค. Augmentation",
+      "ง. Hemiola"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ทฤษฎีดนตรีสากล: Rhythmic Devices — Hemiola (Grove Music Online)",
+    "aiExplanation": {
+      "correct": "เฉียบมากครับ! 'Hemiola' มาจากภาษากรีกแปลว่า 1.5 (อัตราส่วน 3:2) ในทางจังหวะคือการเปลี่ยนการเน้นใน 2 ห้องของ 3/4 จาก '1-2-3 | 1-2-3' (2 กลุ่มของ 3) ให้กลายเป็น '1-2 | 3-1 | 2-3' (3 กลุ่มของ 2) มักใช้ก่อนจบ Cadence เพื่อสร้างแรงส่งสุดเท่!",
+      "trapCaught": "ระวังสับสนกับ Rubato (การยืดหยุ่นความเร็วชั่วคราว) หรือ Augmentation (การขยายค่าตัวโน้ตเป็น 2 เท่า) นะครับ!",
+      "tutorTrick": "สูตรจำด่วน: 'Hemiola = สูตร 3 ต่อ 2 คร่อม 2 ห้อง (3/4 เปลี่ยนฟีลเป็น 3/2 ชั่วคราวก่อนจบวลี)!'",
+      "keyConcept": "Hemiola = การจัดกลุ่มจังหวะอัตราส่วน 3:2 ชั่วคราว (2×3 กลายเป็น 3×2)"
+    },
+    "verified": true
+  },
+  {
+    "id": 270,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ทฤษฎีดนตรี)",
+    "subtopic": "Double Sharp & Enharmonic Equivalents",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "โน้ต 'F Double Sharp (Fx หรือ F##)' ซึ่งมักพบเป็น Leading Tone ในบันไดเสียง G# Harmonic Minor มีระดับเสียงพ้องเสียง (Enharmonic Equivalent) ตรงกับโน้ตใดบนคีย์บอร์ดเปียโน?",
+    "options": [
+      "ก. โน้ต G Natural (ซอล)",
+      "ข. โน้ต F# (ฟาชาร์ป)",
+      "ค. โน้ต G# (ซอลชาร์ป)",
+      "ง. โน้ต Ab (ลาแฟลต)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ทฤษฎีดนตรีสากล: Accidentals & Enharmonic Equivalents (ณัชชา พันธุ์เจริญ)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! Double Sharp (x) ยกเสียงขึ้น 2 ครึ่งเสียง (1 เสียงเต็ม): จาก F ขึ้น 1 ครึ่งเสียง = F# → ขึ้นอีก 1 ครึ่งเสียง = G Natural! ที่ต้องเขียน Fx แทน G ในคีย์ G# Minor เพราะบันไดเสียงต้องเรียงอักษรครบ 7 ตัวไม่ซ้ำ G สองรอบครับ!",
+      "trapCaught": "ระวังนับพลาด! บางคนเห็น F แล้วยกเป็น F# (แค่ 1 ครึ่งเสียง) หรือเผลอคิดว่า Double Sharp ของ F# คือ G# (ยก 3 ครึ่งเสียง) ให้ยึดหลักว่า Double Sharp นับจากโน้ตธรรมชาติ (F) ขึ้นไป 2 ครึ่งเสียงเสมอ!",
+      "tutorTrick": "สูตรจำ Double Sharp (x): 'นับจากตัวเดิมขึ้น 2 ครึ่งเสียง (F → F# → G) เป๊ะ!'",
+      "keyConcept": "Fx (F Double Sharp) พ้องเสียง (Enharmonic) กับ G Natural (สูงขึ้น 2 ครึ่งเสียงจาก F)"
+    },
+    "verified": true
+  },
+  {
+    "id": 271,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ทฤษฎีดนตรี)",
+    "subtopic": "Tritone (Diabolus in Musica)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "ขั้นคู่ที่ถูกขนานนามในยุคกลางว่า 'Diabolus in Musica' (ปีศาจในดนตรี) เนื่องจากมีความกระด้างสูงและแบ่ง 1 ออกเทฟออกเป็น 2 ส่วนเท่ากันพอดี มีระยะห่างกี่ครึ่งเสียง และตรงกับขั้นคู่ใด?",
+    "options": [
+      "ก. 5 ครึ่งเสียง — Perfect 4th (P4)",
+      "ข. 6 ครึ่งเสียง — Augmented 4th (A4) หรือ Diminished 5th (d5)",
+      "ค. 7 ครึ่งเสียง — Perfect 5th (P5)",
+      "ง. 8 ครึ่งเสียง — Augmented 5th (A5) หรือ Minor 6th (m6)"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ทฤษฎีดนตรีสากล: Intervals & Tritone (Kostka & Payne, Tonal Harmony)",
+    "aiExplanation": {
+      "correct": "เป๊ะมากครับ! 'Tritone' แปลตรงตัวว่า '3 เสียงเต็ม (Three Whole Tones)' = 6 ครึ่งเสียงพอดี (ครึ่งหนึ่งของ 12 ครึ่งเสียงใน 1 ออกเทฟ) ซึ่งเขียนได้ 2 แบบคือ Augmented 4th (เช่น F–B) หรือ Diminished 5th (เช่น B–F)!",
+      "trapCaught": "อย่าเผลอไปตอบ 5 ครึ่งเสียง (P4) หรือ 7 ครึ่งเสียง (P5) นะครับ! คู่ 4 เพอร์เฟกต์และคู่ 5 เพอร์เฟกต์เป็นขั้นคู่กลมกลืน ไม่ใช่ Tritone!",
+      "tutorTrick": "สูตรจำ Tritone: 'Tri = 3 เสียงเต็ม = 6 ครึ่งเสียง = A4 หรือ d5 (เช่น F–B)!'",
+      "keyConcept": "Tritone = 6 ครึ่งเสียง (3 เสียงเต็ม) ได้แก่ Augmented 4th (A4) และ Diminished 5th (d5)"
+    },
+    "verified": true
+  },
+  {
+    "id": 272,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ทฤษฎีดนตรี)",
+    "subtopic": "Compound Intervals (ขั้นคู่ผสม)",
+    "isTrap": true,
+    "trapRate": "82%",
+    "question": "ขั้นคู่ผสม (Compound Interval) ขนาด 'Major 10th (M10)' เมื่อลดทอนลง 1 ออกเทฟให้เป็นขั้นคู่เชิงเดี่ยว (Simple Interval) จะมีขนาดและคุณภาพเทียบเท่ากับขั้นคู่ใด?",
+    "options": [
+      "ก. Major 2nd (M2)",
+      "ข. Minor 3rd (m3)",
+      "ค. Major 3rd (M3)",
+      "ง. Perfect 4th (P4)"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ทฤษฎีดนตรีสากล: Compound Intervals (Benward & Saker, Music in Theory and Practice)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! กฎการแปลงขั้นคู่ผสม (Compound) เป็นขั้นคู่เดี่ยว (Simple) คือ 'ลบด้วย 7' (ไม่ใช่ลบด้วย 8!) ดังนั้น 10 - 7 = 3 และคุณภาพคงเดิม (Major) จึงได้ 'Major 3rd (M3)' เช่น C4–E5 ลดลง 1 ออกเทฟเป็น C4–E4!",
+      "trapCaught": "กับดักคณิตศาสตร์ที่คนสอบพลาดเกิน 80%! เห็นคำว่า '1 ออกเทฟ' เลยเอา 10 - 8 = 2 แล้วตอบ ก. (Major 2nd) ทันที — จำให้ขึ้นใจว่าในดนตรีเรานับโน้ตตัวแรกเป็น 1 ดังนั้นลด 1 ออกเทฟต้อง 'ลบ 7' เสมอ!",
+      "tutorTrick": "สูตรจำขั้นคู่ผสม: 'ลด 1 ออกเทฟ = ลบ 7 (ไม่ใช่ลบ 8!) คุณภาพคงเดิม: 9→2, 10→3, 11→4, 12→5!'",
+      "keyConcept": "Compound → Simple Interval: เลขขั้นคู่ลบ 7, คุณภาพคงเดิม (M10 - 7 = M3)"
+    },
+    "verified": true
+  },
+  {
+    "id": 273,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ทฤษฎีดนตรี)",
+    "subtopic": "Diatonic Triads in Major Scale",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "ในบันไดเสียงเมเจอร์ (Major Scale) คอร์ดสามเสียง (Diatonic Triad) ที่สร้างขึ้นบนโน้ตขั้นที่ 7 (Leading Tone: vii°) มีโครงสร้างและคุณภาพคอร์ดเป็นชนิดใด?",
+    "options": [
+      "ก. Major Triad (M3 + m3)",
+      "ข. Minor Triad (m3 + M3)",
+      "ค. Augmented Triad (M3 + M3)",
+      "ง. Diminished Triad (m3 + m3)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ทฤษฎีดนตรีสากล: Diatonic Triads (Kostka & Payne, Tonal Harmony)",
+    "aiExplanation": {
+      "correct": "เป๊ะมากครับ! ตัวอย่างในคีย์ C Major โน้ตขั้นที่ 7 คือ B สร้างคอร์ดสามเสียงได้ B–D–F ซึ่ง B–D เป็น Minor 3rd และ D–F เป็น Minor 3rd (และ B–F เป็น Diminished 5th / Tritone) จึงมีคุณภาพเป็น 'Diminished Triad (vii°)'!",
+      "trapCaught": "หลายคนเผลอคิดว่าใน Major Scale มีแค่ Major กับ Minor Triad จึงไปตอบ ข. (Minor) อย่าลืมว่าขั้นที่ 7 เป็นตัวเดียวที่เป็น Diminished Triad ครับ!",
+      "tutorTrick": "สูตรจำ 7 คอร์ดใน Major Scale: 'I–IV–V = Major | ii–iii–vi = Minor | vii° = Diminished (ตัวเดียวโดดๆ)!'",
+      "keyConcept": "Diatonic Triads ใน Major Scale: I, ii, iii, IV, V, vi, vii° (ขั้น 7 = Diminished Triad: m3 + m3)"
+    },
+    "verified": true
+  },
+  {
+    "id": 274,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การประสานเสียง)",
+    "subtopic": "Dominant Seventh Chord (V7)",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "คอร์ด 'Dominant Seventh (V7)' เช่นคอร์ด G7 ในคีย์ C Major (G–B–D–F) มีโครงสร้างประกอบด้วยคอร์ดสามเสียง (Triad) ชนิดใด และขั้นคู่ 7 จากโน้ตพื้น (Root) ชนิดใด?",
+    "options": [
+      "ก. Major Triad + Minor 7th (m7)",
+      "ข. Major Triad + Major 7th (M7)",
+      "ค. Minor Triad + Minor 7th (m7)",
+      "ง. Diminished Triad + Minor 7th (m7)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ทฤษฎีดนตรีสากล: Seventh Chords — Dominant Seventh (Kostka & Payne)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! G–B–D เป็น Major Triad และระยะห่างจาก G ขึ้นไปถึง F คือ Minor 7th (10 ครึ่งเสียง) จึงเรียกชื่อเต็มเชิงโครงสร้างว่า 'Major-Minor Seventh Chord (Mm7)' และมี Tritone ซ่อนอยู่ระหว่าง B–F ทำหน้าที่ดึงเข้าหาคอร์ด I อย่างทรงพลัง!",
+      "trapCaught": "จุดหลอกสุดคลาสสิก! เห็นคำว่า Dominant (V ตัวใหญ่) เลยเผลอตอบ ข. (Major Triad + Major 7th) ซึ่งนั่นคือคอร์ด Major 7th (เช่น Gmaj7: G–B–D–F#) ไม่ใช่ Dominant 7th ครับ!",
+      "tutorTrick": "สูตรจำคอร์ด V7: 'หัวเป็นเมเจอร์ หางเป็นไมเนอร์ (Major Triad + m7 = Mm7)!'",
+      "keyConcept": "Dominant 7th (V7) = Major Triad + Minor 7th (Mm7) เช่น G–B–D–F"
+    },
+    "verified": true
+  },
+  {
+    "id": 275,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การประสานเสียง)",
+    "subtopic": "Half-Diminished vs Fully Diminished 7th",
+    "isTrap": true,
+    "trapRate": "83%",
+    "question": "ข้อใดเปรียบเทียบโครงสร้างของคอร์ด 'Half-Diminished 7th (Bø7)' กับ 'Fully Diminished 7th (B°7)' ได้ถูกต้องที่สุด?",
+    "options": [
+      "ก. Bø7 คือ Minor Triad + m7 (B–D–F#–A) ส่วน B°7 คือ Diminished Triad + m7 (B–D–F–A)",
+      "ข. Bø7 คือ Diminished Triad + Minor 7th (B–D–F–A) ส่วน B°7 คือ Diminished Triad + Diminished 7th (B–D–F–Ab)",
+      "ค. Bø7 คือ Diminished Triad + Major 7th (B–D–F–A#) ส่วน B°7 คือ Diminished Triad + Minor 7th (B–D–F–A)",
+      "ง. ทั้งสองคอร์ดมีโน้ตเหมือนกันทุกตัว ต่างกันเฉพาะการพลิกกลับคอร์ด"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ทฤษฎีดนตรีสากล: Leading-Tone Seventh Chords (Kostka & Payne, Tonal Harmony)",
+    "aiExplanation": {
+      "correct": "แม่นยำระดับอาจารย์ดนตรี! ทั้งคู่เริ่มด้วย Diminished Triad (B–D–F) เหมือนกัน แต่ 'Half-Diminished (ø7)' ลดครึ่งเดียวคือได้แค่ Minor 7th (A → B–D–F–A พบใน Major Scale) ส่วน 'Fully Diminished (°7)' ลดเต็มที่จนเป็น Diminished 7th (Ab → B–D–F–Ab พบใน Harmonic Minor)!",
+      "trapCaught": "ระวังโดนหลอกด้วยตัวเลือก ก. นะครับ! คอร์ด Half-Diminished ไม่ได้ใช้ Minor Triad แต่ใช้ Diminished Triad (m7b5) เหมือนกับ Fully Diminished ต่างกันที่โน้ตตัวที่ 7 เท่านั้น!",
+      "tutorTrick": "สูตรจำด่วน: 'Half (ø7) = Dim Triad + m7 (m7b5) | Full (°7) = Dim Triad + d7 (ซ้อน m3 สามชั้นรวด)!'",
+      "keyConcept": "Half-Diminished (ø7) = Dim Triad + m7 | Fully Diminished (°7) = Dim Triad + d7"
+    },
+    "verified": true
+  },
+  {
+    "id": 276,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การประสานเสียง)",
+    "subtopic": "Figured Bass & Chord Inversions",
+    "isTrap": true,
+    "trapRate": "80%",
+    "question": "ในระบบเลขกำกับเบส (Figured Bass) สัญลักษณ์ 'V4/2' (หรือ 'V2') หมายถึงการพลิกกลับคอร์ด Dominant 7th ครั้งที่เท่าใด และโน้ตตัวใดของคอร์ดทำหน้าที่เป็นแนวเบส (Bass)?",
+    "options": [
+      "ก. การพลิกกลับครั้งที่ 1 (First Inversion) — โน้ตตัวที่ 3 (3rd) อยู่ในแนวเบส",
+      "ข. การพลิกกลับครั้งที่ 2 (Second Inversion) — โน้ตตัวที่ 5 (5th) อยู่ในแนวเบส",
+      "ค. การพลิกกลับครั้งที่ 3 (Third Inversion) — โน้ตตัวที่ 7 (7th) อยู่ในแนวเบส",
+      "ง. ตำแหน่งพื้น (Root Position) — โน้ตตัวที่ 1 (Root) อยู่ในแนวเบส"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ทฤษฎีดนตรีสากล: Figured Bass & Inversions of Seventh Chords (Kostka & Payne)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! การพลิกกลับคอร์ด 7th ไล่ลำดับเลขกำกับเบสจาก Root → 1st → 2nd → 3rd คือ '7 → 6/5 → 4/3 → 4/2' โดย V4/2 มีโน้ตตัวที่ 7 (เช่น F ในคอร์ด G7) อยู่ล่างสุดในแนวเบส และมักคลี่คลายลง 1 ขั้นไปสู่คอร์ด I6 (เบสเป็น E)!",
+      "trapCaught": "กับดักเลขคู่! หลายคนเห็นเลข 2 ใน 4/2 แล้วเผลอตอบ 'พลิกกลับครั้งที่ 2' (ข.) ทันที! จำไว้เลยว่า 4/3 = ครั้งที่ 2 ส่วน 4/2 = ครั้งที่ 3 ครับ!",
+      "tutorTrick": "สูตรท่อง Figured Bass คอร์ด 7th: '7 (Root) – 6/5 (ครั้งที่ 1) – 4/3 (ครั้งที่ 2) – 4/2 (ครั้งที่ 3 เบสคือตัวที่ 7)!'",
+      "keyConcept": "Inversions of 7th Chords: 7 (Root), 6/5 (1st), 4/3 (2nd), 4/2 (3rd — 7th in Bass)"
+    },
+    "verified": true
+  },
+  {
+    "id": 277,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การประสานเสียง 4 แนว)",
+    "subtopic": "SATB Voice Leading Rules",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "ในการเขียนประสานเสียง 4 แนว (SATB Four-Part Harmony) ตามหลักการประสานเสียงยุคคลาสสิก ข้อใดคือ 'ข้อห้ามสำคัญ' ที่ต้องหลีกเลี่ยงเพราะทำให้แนวเสียงทั้งสองขาดความเป็นอิสระต่อกัน?",
+    "options": [
+      "ก. การเคลื่อนที่แบบสวนทาง (Contrary Motion) ระหว่างแนว Soprano และ Bass",
+      "ข. การเคลื่อนที่คู่ขนานของขั้นคู่ 3 (Parallel 3rds) และขั้นคู่ 6 (Parallel 6ths)",
+      "ค. การคงโน้ตเสียงร่วม (Common Tone) ให้อยู่ในแนวเสียงเดิมเมื่อเปลี่ยนคอร์ด",
+      "ง. การเคลื่อนที่คู่ขนานของขั้นคู่ 5 เพอร์เฟกต์และคู่ 8 เพอร์เฟกต์ (Parallel 5ths & Parallel Octaves)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ทฤษฎีดนตรีสากล: Principles of Voice Leading (Kostka & Payne, Tonal Harmony)",
+    "aiExplanation": {
+      "correct": "ถูกต้องสมบูรณ์ครับ! ขั้นคู่ 5 เพอร์เฟกต์และคู่ 8 เพอร์เฟกต์มีคลื่นเสียงที่กลมกลืนกันมากจนเมื่อเคลื่อนที่คู่ขนาน (Parallel Motion) ไปด้วยกัน จะฟังเหมือนกลืนเป็นแนวเดียว ทำให้เสียความเป็นอิสระของ 4 แนวเสียง (Voice Independence) จึงเป็นกฎเหล็กข้อห้ามอันดับ 1 ของ SATB!",
+      "trapCaught": "อย่าหลงไปตอบ ข. นะครับ! Parallel 3rds และ Parallel 6ths เป็นขั้นคู่ที่ไพเราะและอนุญาตให้ใช้ได้ตามปกติ ส่วน Contrary Motion (ก.) และ Common Tone (ค.) เป็นสิ่งที่ส่งเสริมให้ทำครับ!",
+      "tutorTrick": "สูตรจำข้อห้าม SATB: 'ห้ามขนาน 5–8 (Parallel 5ths / 8ves) | แต่ 3–6 ขนานได้ สวนทางยิ่งสวย!'",
+      "keyConcept": "SATB Voice Leading ห้าม Parallel 5ths และ Parallel Octaves ระหว่างสองแนวเสียงใดๆ"
+    },
+    "verified": true
+  },
+  {
+    "id": 278,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การประสานเสียงและ Cadence)",
+    "subtopic": "Deceptive Cadence",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "การดำเนินคอร์ดปิดท้ายวลีเพลงที่เริ่มต้นจากคอร์ด 'V' (Dominant) แต่แทนที่จะคลี่คลายลงสู่คอร์ด 'I' กลับหักมุมไปลงที่คอร์ด 'vi' (ในคีย์เมเจอร์) หรือ 'VI' (ในคีย์ไมเนอร์) เพื่อยืดอารมณ์เพลงออกไปอีก เรียกว่า Cadence ชนิดใด?",
+    "options": [
+      "ก. Deceptive Cadence (Interrupted Cadence)",
+      "ข. Half Cadence (Imperfect Cadence)",
+      "ค. Imperfect Authentic Cadence (IAC)",
+      "ง. Phrygian Half Cadence"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ทฤษฎีดนตรีสากล: Cadences (Benward & Saker, Music in Theory and Practice)",
+    "aiExplanation": {
+      "correct": "เป๊ะมากครับ! 'Deceptive Cadence' แปลตรงตัวว่า 'การจบแบบหลอก/หักมุม' (V → vi) เพราะหูคนฟังคาดหวังว่าจะจบลงคอร์ด I แต่คีตกวีสับขาหลอกไปคอร์ด vi เพื่อสร้างความเซอร์ไพรส์และต่อประโยคเพลงให้ยาวขึ้น!",
+      "trapCaught": "ระวังสับสนกับ Half Cadence (ข.) ซึ่งคือการพักวลีค้างไว้ที่คอร์ด 'V' (เช่น I → V หรือ IV → V) ไม่ใช่ V → vi ครับ!",
+      "tutorTrick": "สูตรจำ 4 Cadence หลัก: 'Authentic (V→I จบแท้) | Plagal (IV→I อาเมน) | Half (จบค้างที่ V) | Deceptive (V→vi สับขาหลอก)!'",
+      "keyConcept": "Deceptive Cadence (Interrupted Cadence) = V → vi (เมเจอร์) หรือ V → VI (ไมเนอร์)"
+    },
+    "verified": true
+  },
+  {
+    "id": 279,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การประสานเสียง 4 แนว)",
+    "subtopic": "Leading Tone Resolution & Doubling",
+    "isTrap": true,
+    "trapRate": "81%",
+    "question": "ในการเขียนประสานเสียง 4 แนว (SATB) เหตุใดหลักทฤษฎีจึง 'ห้ามเบิ้ลเสียงโน้ตขั้นที่ 7 (Leading Tone)' ในคอร์ด Dominant (V)?",
+    "options": [
+      "ก. เพราะโน้ตขั้นที่ 7 อยู่นอกช่วงเสียงของนักร้องแนว Alto และ Tenor",
+      "ข. เพราะโน้ตขั้นที่ 7 เป็น Tendency Tone ที่ต้องคลี่คลายขึ้นไปหา Tonic (ขั้นที่ 1) หากเบิ้ล 2 แนวและคลี่คลายทั้งคู่จะเกิด Parallel Octaves ทันที",
+      "ค. เพราะจะทำให้คอร์ด V กลายเป็นคอร์ด Diminished Triad โดยอัตโนมัติ",
+      "ง. เพราะโน้ตขั้นที่ 7 ต้องคลี่คลายลงสู่ขั้นที่ 5 เท่านั้น"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ทฤษฎีดนตรีสากล: Doubling and Tendency Tones (Kostka & Payne, Tonal Harmony)",
+    "aiExplanation": {
+      "correct": "เฉียบขาด 100% ครับ! โน้ตขั้นที่ 7 (เช่น B ในคีย์ C) มีแรงดึงดูดสูงมาก (Tendency Tone) ให้วิ่งขึ้นครึ่งเสียงไปหา Tonic (C) ดังนั้นถ้าเราเบิ้ล B ไว้ 2 แนว (เช่น Soprano และ Tenor) พอทั้งคู่คลี่คลายไปหา C พร้อมกันก็จะเกิด 'Parallel Octaves' ซึ่งเป็นข้อห้ามทันที!",
+      "trapCaught": "หลายคนจำแค่ว่า 'ห้ามเบิ้ลตัวที่ 7' แต่พอข้อสอบถามเหตุผลเชิงลึกกลับไปเดาว่าเสียงกระด้างหรือเปลี่ยนชนิดคอร์ด (ค.) จำเหตุผลหลักไว้เลยคือ 'กลัว Parallel Octaves ตอนคลี่คลาย'!",
+      "tutorTrick": "สูตรจำ Tendency Tone: 'ห้ามเบิ้ล Leading Tone (ขั้น 7) เพราะมันต้องวิ่งขึ้น 1 — เบิ้ลเมื่อไหร่โดน Parallel 8ves ทันที!'",
+      "keyConcept": "ห้ามเบิ้ล Leading Tone (ขั้น 7) ใน SATB เพื่อป้องกัน Parallel Octaves เมื่อคลี่คลายขึ้นสู่ Tonic"
+    },
+    "verified": true
+  },
+  {
+    "id": 280,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การประสานเสียงขั้นสูง)",
+    "subtopic": "Secondary Dominant (V/V)",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "ในบันไดเสียง 'C Major' คอร์ดโดมิแนนท์รอง 'V/V' (Dominant of the Dominant) คือคอร์ดใด และต้องใช้เครื่องหมายแปลงเสียง (Accidental) ตัวใด?",
+    "options": [
+      "ก. คอร์ด G Major (G–B–D) ไม่มีเครื่องหมายแปลงเสียง",
+      "ข. คอร์ด D Minor (D–F–A) ไม่มีเครื่องหมายแปลงเสียง",
+      "ค. คอร์ด D Major (D–F#–A) โดยมีโน้ต F# ทำหน้าที่เป็น Leading Tone ชั่วคราวส่งเข้าคอร์ด G",
+      "ง. คอร์ด A Major (A–C#–E) โดยมีโน้ต C# ทำหน้าที่ส่งเข้าคอร์ด D"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ทฤษฎีดนตรีสากล: Secondary Dominants (Kostka & Payne, Tonal Harmony)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! วิธีคิด V/V ในคีย์ C: (1) หาตัวหลังก่อน — V ของ C คือ 'G' (2) หาตัวหน้า — V ของ G คือ 'D Major' (D–F#–A) ซึ่งต้องใส่ F# เพื่อให้เป็น Major Triad และทำหน้าที่เป็น Leading Tone ชั่วคราวส่งพลังเข้าสู่คอร์ด G (V)!",
+      "trapCaught": "กับดักที่พลาดบ่อยมาก! หลายคนหาเจอว่าเป็นคอร์ด D แต่ลืมเปลี่ยน F เป็น F# เลยไปตอบ D Minor (ข.) ซึ่งนั่นคือคอร์ด ii ธรรมดา ไม่ใช่ Secondary Dominant (V/V) ครับ!",
+      "tutorTrick": "สูตรคิด Secondary Dominant (V/X): 'หาคีย์ X ก่อน แล้วหาคอร์ด 5 เมเจอร์ของคีย์ X (V/V ใน C = V ของ G = D Major มี F#)!'",
+      "keyConcept": "V/V ใน C Major = D Major (D–F#–A) ใช้ F# ส่งเข้าคอร์ด G (V)"
+    },
+    "verified": true
+  },
+  {
+    "id": 281,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การประสานเสียงขั้นสูง)",
+    "subtopic": "Non-Chord Tones (Suspension)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "โน้ตนอกคอร์ด (Non-Chord Tone) ชนิดใดที่มีลำดับการทำงานครบ 3 ขั้นตอนอย่างชัดเจน ได้แก่ (1) เตรียมเสียงอยู่ในคอร์ดก่อนหน้า (2) ค้างเสียงไว้ในจังหวะหนักของคอร์ดใหม่ให้เกิดความกระด้าง และ (3) คลี่คลายลง 1 ขั้นสู่โน้ตในคอร์ด?",
+    "options": [
+      "ก. Passing Tone (โน้ตผ่าน)",
+      "ข. Anticipation (โน้ตนำหน้า)",
+      "ค. Appoggiatura (โน้ตพาด)",
+      "ง. Suspension (โน้ตค้างเสียง)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ทฤษฎีดนตรีสากล: Non-Chord Tones (Benward & Saker, Music in Theory and Practice)",
+    "aiExplanation": {
+      "correct": "เป๊ะมากครับ! 'Suspension' (เช่น 4–3, 7–6, 9–8 Suspension) มีหัวใจ 3 ขั้นคือ 'Preparation (เตรียมในคอร์ดเดิม) → Suspension (ค้างไว้ในคอร์ดใหม่จังหวะหนัก) → Resolution (คลี่คลายลง 1 ขั้น)' ส่วนถ้าคลี่คลายขึ้น 1 ขั้นจะเรียกว่า Retardation ครับ!",
+      "trapCaught": "ระวังสับสนกับ Appoggiatura (ค.) ซึ่งเกิดในจังหวะหนักและคลี่คลาย 1 ขั้นเหมือนกัน แต่ Appoggiatura 'กระโดด (Leap) เข้ามาโดยไม่มีการเตรียมเสียงค้างไว้' ต่างจาก Suspension ที่ค้างเสียงมาจากคอร์ดก่อนหน้า!",
+      "tutorTrick": "สูตรจำ Suspension 3 ขั้น: 'เตรียม (Prep) – ค้างหนัก (Sus) – ลง 1 ขั้น (Res)!' (ถ้าขึ้น 1 ขั้น = Retardation)",
+      "keyConcept": "Suspension = Preparation → Suspension (จังหวะหนัก) → Downward Step Resolution"
+    },
+    "verified": true
+  },
+  {
+    "id": 282,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การประสานเสียงขั้นสูง)",
+    "subtopic": "Modulation & Closely Related Keys",
+    "isTrap": true,
+    "trapRate": "85%",
+    "question": "ในการเปลี่ยนบันไดเสียง (Modulation) ด้วยคอร์ดเชื่อม (Pivot Chord) คีย์ที่มีความสัมพันธ์ใกล้ชิด (Closely Related Keys) กับคีย์ 'C Major' มีทั้งหมดกี่คีย์ และได้แก่คีย์ใดบ้าง?",
+    "options": [
+      "ก. 5 คีย์ ได้แก่ G Major, F Major, A Minor, E Minor และ D Minor",
+      "ข. 3 คีย์ ได้แก่ G Major, F Major และ A Minor",
+      "ค. 5 คีย์ ได้แก่ G Major, F Major, A Minor, C Minor และ D Major",
+      "ง. 4 คีย์ ได้แก่ G Major, F Major, C Minor และ A Minor"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ทฤษฎีดนตรีสากล: Modulation Using Common Chords (Kostka & Payne, Tonal Harmony)",
+    "aiExplanation": {
+      "correct": "สุดยอดครับ! 'Closely Related Keys' คือคีย์ที่มีเครื่องหมายกำหนดคีย์ต่างจากคีย์เดิมไม่เกิน ±1 ชาร์ป/แฟลต ซึ่งทุกคีย์จะมีคีย์ใกล้ชิดทั้งหมด '5 คีย์' เสมอ สำหรับ C Major (0) ได้แก่: 0 (Am), +1# (G, Em), และ +1b (F, Dm) รวม 5 คีย์ (ตรงกับคอร์ด ii, iii, IV, V, vi ของคีย์ C พอดี)!",
+      "trapCaught": "กับดัก 85% ที่คนสอบตกม้าตาย! หลายคนเผลอใส่ 'C Minor' (ค., ง.) เข้ามาเพราะเห็นชื่อ C เหมือนกัน แต่ C Minor ติดถึง 3 แฟลต ต่างจาก C Major เกิน 1 แฟลต จึงเป็น 'Foreign/Distantly Related Key' ไม่ใช่ Closely Related Key ครับ!",
+      "tutorTrick": "สูตรจำ Closely Related Keys (5 คีย์): 'คีย์ต่างไม่เกิน ±1 ชาร์ป/แฟลต = คอร์ด ii, iii, IV, V, vi ของคีย์หลัก (ห้ามนับ Parallel Minor)!'",
+      "keyConcept": "Closely Related Keys ของ C Major (5 คีย์): G, F, Am, Em, Dm (ต่างไม่เกิน ±1 #/b)"
+    },
+    "verified": true
+  },
+  {
+    "id": 283,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ทฤษฎีดนตรีและการทรานสโพส)",
+    "subtopic": "Transposition (การเปลี่ยนระดับเสียง)",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "หากครูต้องการทรานสโพส (Transpose) ทำนองเพลงในคีย์ 'Bb Major' ที่มีลำดับโน้ต 'Bb – D – F – Eb' ให้สูงขึ้นเป็นระยะขั้นคู่ 'Major 2nd (M2)' เพื่อให้นักเรียนร้องง่ายขึ้น คีย์ใหม่และลำดับโน้ตใหม่คือข้อใด?",
+    "options": [
+      "ก. คีย์ C Major — ลำดับโน้ต C – E – G – E",
+      "ข. คีย์ C Major — ลำดับโน้ต C – Eb – G – F",
+      "ค. คีย์ C Major — ลำดับโน้ต C – E – G – F",
+      "ง. คีย์ B Major — ลำดับโน้ต B – D# – F# – E"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ทฤษฎีดนตรีสากล: Transposition by Interval & Key (ณัชชา พันธุ์เจริญ)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! ขั้นคู่ Major 2nd (M2) = สูงขึ้น 1 เสียงเต็ม (2 ครึ่งเสียง) คิดทีละตัว: Bb + M2 = C | D + M2 = E | F + M2 = G | Eb + M2 = F (หรือเช็กด้วย Scale Degree ของ Bb Major คือ 1–3–5–4 → นำมาเทียบในคีย์ C Major จะได้ C–E–G–F ตรงเป๊ะ)!",
+      "trapCaught": "กับดักตรงโน้ตตัวสุดท้าย! หลายคนเห็น Eb แล้วเผลอถอดแฟลตออกกลายเป็น E Natural (ก.) ซึ่ง Eb → E ห่างแค่ Minor 2nd (ครึ่งเสียง) ไม่ใช่ Major 2nd ต้องขยับขึ้นอีกครึ่งเสียงเป็น 'F' ครับ!",
+      "tutorTrick": "สูตรทรานสโพสไร้พลาด: 'แปลงโน้ตเดิมเป็นเลข Scale Degree (Bb–D–F–Eb = 1–3–5–4) แล้วหยิบเลขนั้นในคีย์ใหม่ C Major → C–E–G–F ทันที!'",
+      "keyConcept": "Transpose ขึ้น M2 (+2 ครึ่งเสียง): Bb Major (Bb–D–F–Eb) → C Major (C–E–G–F)"
+    },
+    "verified": true
+  },
+  {
+    "id": 284,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ยุคกลาง: Gregorian Chant",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "ลักษณะเด่นทางดนตรีของ 'เพลงสวดเกรกอเรียน (Gregorian Chant / Plainsong)' ซึ่งเป็นรากฐานสำคัญของดนตรียุคกลาง (Middle Ages) คือข้อใด?",
+    "options": [
+      "ก. พื้นผิวเสียงแบบแนวเดียว (Monophonic) ขับร้องแบบ A Cappella ด้วยภาษาละติน และมีจังหวะอิสระตามคำร้อง (Free Rhythm)",
+      "ข. พื้นผิวเสียงแบบหลายแนว (Polyphonic) บรรเลงคลอด้วยออร์แกนท่อและเครื่องสายในอัตราจังหวะ 4/4",
+      "ค. พื้นผิวเสียงแบบโฮโมโฟนี (Homophonic) ใช้บันไดเสียง Major และ Minor สมัยใหม่",
+      "ง. ขับร้องเป็นภาษาพื้นเมือง (Vernacular) พร้อมจังหวะเต้นรำแบบ Triplet"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Middle Ages — Gregorian Chant (Burkholder, Grout & Palisca)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! เพลงสวดเกรกอเรียนในคริสต์ศาสนาโรมันคาทอลิกยุคกลางมีเอกลักษณ์ 4 ประการคือ (1) Monophonic แนวเดียว (2) A Cappella ไร้เครื่องดนตรีคลอ (3) ภาษาละติน และ (4) Free Rhythm อิสระตามจังหวะคำสวดโดยใช้บันไดเสียงโบสถ์ (Church Modes)!",
+      "trapCaught": "กับดักยอดฮิต! หลายคนติดภาพโบสถ์ยุคหลังที่มีออร์แกนและประสานเสียง 4 แนว จึงเผลอไปตอบ ข. (Polyphonic + ออร์แกน) ซึ่งเกิดขึ้นในยุคหลัง ไม่ใช่ลักษณะแท้ของ Gregorian Chant ครับ!",
+      "tutorTrick": "สูตรจำ Gregorian Chant (4 ไร้): 'แนวเดียว (Mono) – ไร้ดนตรี (A Cappella) – ไร้ห้องจังหวะ (Free) – ภาษาละติน!'",
+      "keyConcept": "Gregorian Chant = Monophonic, A Cappella, ภาษาละติน, Free Rhythm, Church Modes"
+    },
+    "verified": true
+  },
+  {
+    "id": 285,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ยุคกลาง: Guido d'Arezzo & Solmization",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "บาทหลวงนักทฤษฎีดนตรียุคกลางผู้วางรากฐาน 'บรรทัด 4 เส้น (Four-Line Staff)' และประดิษฐ์ระบบการอ่านโน้ตด้วยพยางค์ (Ut–Re–Mi–Fa–Sol–La) รวมถึง 'Guidonian Hand' เพื่อสอนร้องเพลงสวดคือท่านใด?",
+    "options": [
+      "ก. สมเด็จพระสันตะปาปาเกรกอรีที่ 1 (Pope Gregory I)",
+      "ข. กุยโด ดาเรซโซ (Guido d'Arezzo)",
+      "ค. เลโอนิน (Léonin)",
+      "ง. กิโยม เดอ มาโชต์ (Guillaume de Machaut)"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Medieval Music Notation (Burkholder, Grout & Palisca)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! 'Guido d'Arezzo' (ค.ศ. 991–1033) คือบิดาแห่งการบันทึกโน้ตดนตรีตะวันตก ผู้คิดค้นบรรทัด 4 เส้น (ต้นแบบบรรทัด 5 เส้นปัจจุบัน) และนำพยางค์แรกของบทสวด *Ut queant laxis* มาตั้งเป็นระบบ Solmization (Ut–Re–Mi–Fa–Sol–La ก่อนเปลี่ยน Ut เป็น Do ภายหลัง)!",
+      "trapCaught": "ระวังโดนหลอกด้วยตัวเลือก ก. (Pope Gregory I) นะครับ! พระสันตะปาปาเกรกอรีที่ 1 เป็นผู้รวบรวมและจัดระเบียบเพลงสวด แต่ผู้คิดค้นบรรทัดเส้นและระบบ โด-เร-มี คือ 'Guido d'Arezzo'!",
+      "tutorTrick": "สูตรจำยุคกลาง: 'เกรกอรีรวมเพลง | กุยโดคิดบรรทัด 4 เส้น + โดเรมี (Guidonian Hand)!'",
+      "keyConcept": "Guido d'Arezzo ผู้คิดค้น Four-Line Staff, Solmization (Ut–Re–Mi–Fa–Sol–La) และ Guidonian Hand"
+    },
+    "verified": true
+  },
+  {
+    "id": 286,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ยุคกลาง: Organum (จุดกำเนิด Polyphony)",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "รูปแบบการประสานเสียงหลายแนว (Polyphony) ยุคแรกสุดในประวัติศาสตร์ดนตรีตะวันตก ที่นำทำนองใหม่มาร้องคู่ขนานกับแนว Gregorian Chant เดิมในระยะขั้นคู่ 4 หรือคู่ 5 เรียกว่าอะไร?",
+    "options": [
+      "ก. มาดริกัล (Madrigal)",
+      "ข. แคนตาตา (Cantata)",
+      "ค. ออร์กานุม (Organum)",
+      "ง. โซนาตา (Sonata)"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Early Polyphony — Organum (Kamien, Music: An Appreciation)",
+    "aiExplanation": {
+      "correct": "ถูกต้องสมบูรณ์ครับ! 'Organum' (เริ่มราว ค.ศ. 900 และรุ่งเรืองมากในสำนัก Notre Dame โดย Léonin และ Pérotin) คือก้าวแรกที่พาดนตรีตะวันตกออกจาก Monophony สู่ Polyphony ด้วยการเพิ่มแนวเสียงคู่ขนาน (Parallel Organum คู่ 4/คู่ 5) เข้าไปบนแนว Gregorian Chant!",
+      "trapCaught": "อย่าสับสนคำว่า Organum กับเครื่องดนตรีออร์แกน (Organ) หรือ Madrigal (ก. ซึ่งเป็นเพลงร้องฆราวาสยุคเรอเนซองส์) นะครับ!",
+      "tutorTrick": "สูตรจำจุดกำเนิด Polyphony: 'Organum = โพลีโฟนียุคแรกสุด (เอาแนวใหม่มาร้องคู่ 4 / คู่ 5 ขนานเพลงสวด)!'",
+      "keyConcept": "Organum = รูปแบบ Polyphony ยุคแรกสุดในยุคกลาง (Parallel Organum คู่ 4 / คู่ 5)"
+    },
+    "verified": true
+  },
+  {
+    "id": 287,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ยุคเรอเนซองส์: Palestrina",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "คีตกวีเอกยุคเรอเนซองส์ชาวอิตาลี ผู้ประพันธ์บทเพลงพิธีมิสซาอันลือลั่นเรื่อง 'Pope Marcellus Mass (Missa Papae Marcelli)' ด้วยสไตล์ Polyphony ที่ประณีตฟังคำสวดชัดเจน จนมีส่วนสำคัญทำให้สภาสังคายนาแห่งเทรนต์ (Council of Trent) อนุญาตให้ใช้ดนตรีหลายแนวในโบสถ์ต่อไปคือใคร?",
+    "options": [
+      "ก. Antonio Vivaldi",
+      "ข. Claudio Monteverdi",
+      "ค. Johann Sebastian Bach",
+      "ง. Giovanni Pierluigi da Palestrina"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Renaissance Sacred Music — Palestrina (Kamien)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! 'Giovanni Pierluigi da Palestrina' (1525–1594) คือสุดยอดปรมาจารย์เพลงศาสนา A Cappella ยุคเรอเนซองส์ ผลงาน *Pope Marcellus Mass* (6 แนวเสียง) พิสูจน์ให้ Council of Trent เห็นว่าดนตรี Polyphony สามารถไพเราะสงบสำรวมและฟังเนื้อร้องภาษาละตินได้ชัดเจน!",
+      "trapCaught": "ระวังโดนหลอกด้วยตัวเลือก ข. (Monteverdi) ซึ่งเป็นผู้เปลี่ยนผ่านจากยุคเรอเนซองส์สู่ยุคบาโรกและเด่นเรื่องอุปรากร (*L'Orfeo*) ไม่ใช่ผู้แต่ง *Pope Marcellus Mass* ครับ!",
+      "tutorTrick": "สูตรจำเรอเนซองส์: 'Palestrina = พระเอกกู้ชีพ Polyphony ในโบสถ์ (Pope Marcellus Mass)!'",
+      "keyConcept": "Palestrina — ยุคเรอเนซองส์, เพลงศาสนา Polyphony A Cappella, ผลงาน Pope Marcellus Mass"
+    },
+    "verified": true
+  },
+  {
+    "id": 288,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ยุคบาโรก: Basso Continuo",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "ลักษณะเด่นที่เป็นหัวใจของยุคบาโรก (Baroque Period: 1600–1750) ซึ่งใช้เครื่องดนตรีคีย์บอร์ด (เช่น Harpsichord หรือ Organ) เล่นคอร์ดประสานตามเลขกำกับเบส (Figured Bass) คู่กับเครื่องดนตรีเสียงต่ำ (เช่น Cello หรือ Bassoon) ตลอดทั้งบทเพลง เรียกว่าอะไร?",
+    "options": [
+      "ก. บัสโซ กอนตินูโอ (Basso Continuo)",
+      "ข. อัลแบร์ตีเบส (Alberti Bass)",
+      "ค. อาร์เพจจิโอ (Arpeggio)",
+      "ง. คันตุส เฟียร์มุส (Cantus Firmus)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Baroque Period — Basso Continuo (Kamien)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! ยุคบาโรกได้รับฉายาว่า 'ยุคแห่ง Basso Continuo (Thoroughbass)' เพราะแทบทุกบทเพลงจะมีฐานแนวเบสที่เดินต่อเนื่องโดยเครื่องเสียงต่ำ + เครื่องคอร์ดอ่าน Figured Bass เป็นแกนหลักทางฮาร์โมนี!",
+      "trapCaught": "ระวังสลับยุคกับ Alberti Bass (ข.) ซึ่งอยู่ยุคคลาสสิก และ Cantus Firmus (ง.) ซึ่งเป็นแนวทำนองหลักในยุคกลาง–เรอเนซองส์นะครับ!",
+      "tutorTrick": "สูตรจำแนวเบสตามยุค: 'บาโรก = Basso Continuo (2 ชิ้น: เบส+ฮาร์ปซิคอร์ด) | คลาสสิก = Alberti Bass!'",
+      "keyConcept": "Basso Continuo = เอกลักษณ์ยุคบาโรก (เครื่องเสียงต่ำ + คีย์บอร์ดเล่นคอร์ดตาม Figured Bass)"
+    },
+    "verified": true
+  },
+  {
+    "id": 289,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ยุคบาโรก: Terraced Dynamics",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "การใช้ระดับความดัง-เบาแบบเปลี่ยนฉับพลันเป็นขั้นบันได (ดังสลับเบาทันทีโดยไม่มีการค่อยๆ ดังหรือค่อยๆ เบาอย่างต่อเนื่อง) อันเป็นเอกลักษณ์สำคัญของดนตรียุคบาโรก เรียกว่าอะไร?",
+    "options": [
+      "ก. Gradual Dynamics",
+      "ข. Terraced Dynamics",
+      "ค. Sforzando Dynamics",
+      "ง. Expressive Rubato"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Baroque Musical Style — Terraced Dynamics (Kamien)",
+    "aiExplanation": {
+      "correct": "เป๊ะมากครับ! 'Terraced Dynamics' (ความดังแบบขั้นบันได) เกิดจากข้อจำกัดทางกลไกของฮาร์ปซิคอร์ด (ใช้การดีดสาย ไม่สามารถกดแรง-เบาเพื่อเปลี่ยนระดับเสียงได้) และออร์แกนในยุคบาโรก รวมถึงการสลับกันบรรเลงระหว่างกลุ่มเดี่ยว (Concertino) กับวงใหญ่ (Ripieno) ใน Concerto Grosso!",
+      "trapCaught": "กับดักความคุ้นชิน! การใช้ Crescendo และ Decrescendo อย่างนุ่มนวล (Gradual Dynamics) เพิ่งมาเป็นที่นิยมอย่างจริงจังในยุคคลาสสิก (Mannheim School) หลังการกำเนิดของเปียโนฟอร์เต (Pianoforte) ครับ!",
+      "tutorTrick": "สูตรจำความดังตามยุค: 'บาโรก = Terraced (ขั้นบันได ดัง-เบาฉับพลัน) | คลาสสิก = Crescendo/Decrescendo (เปียโนฟอร์เต)!'",
+      "keyConcept": "Terraced Dynamics = การเปลี่ยนระดับความดัง-เบาแบบขั้นบันไดในยุคบาโรก"
+    },
+    "verified": true
+  },
+  {
+    "id": 290,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ยุคบาโรก: J.S. Bach & Well-Tempered Clavier",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "ผลงานชุด 'The Well-Tempered Clavier (Book I & II)' ของ Johann Sebastian Bach มีความสำคัญทางประวัติศาสตร์และทฤษฎีดนตรีอย่างไร?",
+    "options": [
+      "ก. เป็นตำราสอนการสร้างและซ่อมบำรุงเปียโนสมัยใหม่ของเยอรมนี",
+      "ข. เป็นบทเพลงสวดประสานเสียง 4 แนวสำหรับขับร้องในโบสถ์ลูเทอแรนทุกวันอาทิตย์",
+      "ค. เป็นชุดเพลง Prelude และ Fugue ครบทั้ง 24 คีย์ (12 Major และ 12 Minor) เพื่อสาธิตประสิทธิภาพระบบการตั้งเสียงที่เล่นได้ทุกคีย์โดยไม่เพี้ยน",
+      "ง. เป็นชุดซิมโฟนี 24 บทแรกที่แต่งขึ้นสำหรับวงออร์เคสตราขนาดใหญ่"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: J.S. Bach — The Well-Tempered Clavier (Burkholder, Grout & Palisca)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! J.S. Bach แต่ง *The Well-Tempered Clavier* (เล่มละ 24 คู่ Prelude & Fugue รวม 2 เล่ม = 48 คู่) ไล่ตั้งแต่ C Major, C Minor ครบทุกคีย์โครมาติก เพื่อพิสูจน์ว่าระบบการตั้งเสียงแบบ Well-Tempered ทำให้เครื่องคีย์บอร์ดสามารถบรรเลงได้ครบทั้ง 24 คีย์อย่างไพเราะ!",
+      "trapCaught": "ระวังโดนหลอกด้วยตัวเลือก ก. นะครับ! คำว่า 'Clavier' ในสมัยบาคหมายถึงเครื่องคีย์บอร์ดทั่วไป (Harpsichord, Clavichord, Organ) ไม่ใช่ตำราซ่อมเปียโนสมัยใหม่!",
+      "tutorTrick": "สูตรจำ J.S. Bach: 'Well-Tempered Clavier = Prelude + Fugue ครบ 24 คีย์ (12M + 12m) พิสูจน์ระบบตั้งเสียงใหม่!'",
+      "keyConcept": "The Well-Tempered Clavier (J.S. Bach) = Prelude & Fugue ครบ 24 คีย์ สาธิตระบบตั้งเสียง Well-Tempered"
+    },
+    "verified": true
+  },
+  {
+    "id": 291,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ยุคบาโรก: Handel & Oratorio vs Opera",
+    "isTrap": true,
+    "trapRate": "80%",
+    "question": "ข้อใดคือความแตกต่างที่ชัดเจนที่สุดระหว่าง 'ออราทอริโอ (Oratorio)' เช่น *Messiah* ของ George Frideric Handel กับ 'อุปรากร (Opera)' ในยุคบาโรก?",
+    "options": [
+      "ก. Oratorio ไม่มีวงออร์เคสตราบรรเลงคลอ ต้องขับร้องแบบ A Cappella เท่านั้น",
+      "ข. Oratorio ไม่มีบทร้องเดี่ยว (Aria) และบทร้องกึ่งพูด (Recitative)",
+      "ค. Oratorio ใช้เนื้อเรื่องตำนานเทพเจ้ากรีกและโรมันเป็นหลัก ส่วน Opera ใช้เรื่องในพระคัมภีร์ไบเบิล",
+      "ง. Oratorio เน้นเรื่องราวทางศาสนาและไม่มีการแสดงท่าทาง ฉาก หรือเครื่องแต่งกายบนเวที (ต่างจาก Opera ที่แสดงละครเต็มรูปแบบ)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Baroque Oratorio — G.F. Handel (Kamien)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! ทั้ง Opera และ Oratorio ต่างก็มีวงออร์เคสตรา นักร้องเดี่ยว (Aria/Recitative) และคณะนักร้องประสานเสียงเหมือนกันทุกอย่าง แต่ 'Oratorio' เป็นเรื่องราวทางศาสนา (เช่น *Messiah* / *Hallelujah Chorus*) ที่แสดงแบบคอนเสิร์ต 'ไม่มีฉาก ไม่มีคอสตูม ไม่มีการแสดงแอ็กติ้ง' และให้บทบาทคณะนักร้องประสานเสียงเด่นมาก!",
+      "trapCaught": "กับดักยอดฮิต! หลายคนคิดว่า Oratorio ไม่มีวงดนตรี (ก.) หรือไม่มี Aria/Recitative (ข.) ซึ่งเป็นความเข้าใจผิด ทั้งคู่มีโครงสร้างดนตรีเหมือนกัน ต่างกันที่ 'ไม่มีฉาก-ชุด-แอ็กติ้ง' และ 'เนื้อหาศาสนา' ครับ!",
+      "tutorTrick": "สูตรจำ Oratorio vs Opera: 'Oratorio (Handel: Messiah) = โอเปร่าศาสนาแบบยืนร้อง (ไม่มีฉาก ไม่มีชุด ไม่มีแอ็กติ้ง)!'",
+      "keyConcept": "Oratorio = บทเพลงขนาดใหญ่เนื้อหาศาสนา มีออร์เคสตรา/Aria/Recitative/Chorus แต่ไม่มีฉาก เครื่องแต่งกาย และการแสดง"
+    },
+    "verified": true
+  },
+  {
+    "id": 292,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ยุคบาโรก: Vivaldi & Ritornello Form",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "บทเพลงอันโด่งดัง 'The Four Seasons (สี่ฤดู)' ของ Antonio Vivaldi จัดเป็นบทเพลงประเภทใด และท่อนเร็ว (ท่อนที่ 1 และท่อนที่ 3) นิยมใช้โครงสร้างสังคีตลักษณ์ใดของยุคบาโรก?",
+    "options": [
+      "ก. Solo Violin Concerto เชิงพรรณนา (Program Music) — ใช้โครงสร้าง Ritornello Form",
+      "ข. Symphony 4 ท่อน — ใช้โครงสร้าง Sonata-Allegro Form",
+      "ค. String Quartet — ใช้โครงสร้าง Minuet and Trio",
+      "ง. Symphonic Poem — ใช้โครงสร้าง Through-Composed Form"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Antonio Vivaldi — Concerto & Ritornello Form (Kamien)",
+    "aiExplanation": {
+      "correct": "ยอดเยี่ยมครับ! *The Four Seasons* คือชุด Solo Violin Concerto 4 บท (Spring, Summer, Autumn, Winter) ที่มีบทกวีพรรณนาประกอบ (Early Program Music) รูปแบบ 3 ท่อน (เร็ว–ช้า–เร็ว) โดยท่อนเร็วใช้ 'Ritornello Form' (วงใหญ่ Tutti วนกลับมาเล่นทำนองหลักสลับกับท่อนโชว์ของไวโอลินเดี่ยว Solo)!",
+      "trapCaught": "ระวังโดนหลอกด้วย Sonata-Allegro Form (ข.) ซึ่งเป็นของยุคคลาสสิก หรือ Symphonic Poem (ง.) ซึ่งเป็นของยุคโรแมนติก (Franz Liszt) นะครับ!",
+      "tutorTrick": "สูตรจำ Vivaldi (Four Seasons): 'บาโรก = Solo Concerto 3 ท่อน (เร็ว-ช้า-เร็ว) + Ritornello Form (วงใหญ่สลับโซโล่)!'",
+      "keyConcept": "Vivaldi (The Four Seasons) = Baroque Solo Violin Concerto (Program Music) ใช้ Ritornello Form"
+    },
+    "verified": true
+  },
+  {
+    "id": 293,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ยุคคลาสสิก: Alberti Bass",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "รูปแบบการบรรเลงแนวเสียงคลอมือซ้ายบนเปียโนที่นิยมมากในยุคคลาสสิก (เช่น เปียโนโซนาตาของ Mozart) โดยนำโน้ตในคอร์ดสามเสียงมาแตกเล่นซ้ำในลำดับ 'ต่ำ – สูง – กลาง – สูง (Low–High–Middle–High)' เรียกว่าอะไร?",
+    "options": [
+      "ก. Basso Ostinato",
+      "ข. Alberti Bass",
+      "ค. Walking Bass",
+      "ง. Pedal Point"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Classical Style — Alberti Bass (Burkholder, Grout & Palisca)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! 'Alberti Bass' (ตั้งชื่อตาม Domenico Alberti) คือการแตกคอร์ดสามเสียง เช่น C–G–E–G ซ้ำๆ อย่างสม่ำเสมอ ช่วยขับเคลื่อนจังหวะและคอร์ดแบบ Homophony ให้โปร่งใสสง่างามตามอุดมคติยุคคลาสสิก!",
+      "trapCaught": "อย่าสับสนกับ Basso Ostinato (ทำนองเบสสั้นๆ ที่วนซ้ำตลอดเพลงในยุคบาโรก) หรือ Pedal Point (โน้ตเบสค้างเสียงยาวขณะคอร์ดด้านบนเปลี่ยนไป) นะครับ!",
+      "tutorTrick": "สูตรจำ Alberti Bass: 'มือซ้ายยุคคลาสสิก แตกคอร์ด ต่ำ–สูง–กลาง–สูง (โด–ซอล–มี–ซอล) โปร่งใสแบบโมซาร์ต!'",
+      "keyConcept": "Alberti Bass = แนวคลอแตกคอร์ด Low–High–Middle–High เอกลักษณ์ Homophony ยุคคลาสสิก"
+    },
+    "verified": true
+  },
+  {
+    "id": 294,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ยุคคลาสสิก: Mozart & Köchel Catalogue",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "รหัสอักษรย่อ 'K.' (หรือ 'KV') ที่กำกับท้ายชื่อผลงานของ Wolfgang Amadeus Mozart เช่น *Eine kleine Nachtmusik, K. 525* มีความหมายตรงกับข้อใด?",
+    "options": [
+      "ก. รหัสแสดงคีย์ (Key) ของบทเพลงตามลำดับวงกลมขั้นคู่ 5",
+      "ข. รหัสผลงานของ Johann Sebastian Bach ที่จัดทำโดยสมาคมดนตรีเยอรมัน",
+      "ค. หมายเลขสารบัญผลงานตามลำดับเวลาของโมซาร์ตที่จัดทำโดย Ludwig von Köchel",
+      "ง. รหัสลำดับการตีพิมพ์ (Opus Number) ที่โมซาร์ตกำหนดขึ้นเองก่อนเสียชีวิต"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Classical Composers — W.A. Mozart (Grove Music Online)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! 'K.' หรือ 'KV' ย่อมาจาก *Köchel-Verzeichnis* คือสารบัญจัดหมวดหมู่ผลงานกว่า 600 ชิ้นของโมซาร์ตเรียงตามลำดับเวลาการประพันธ์ จัดทำโดยนักดนตรีวิทยา Ludwig von Köchel ในปี ค.ศ. 1862!",
+      "trapCaught": "ระวังจำสลับรหัสคีตกวีเอก! J.S. Bach ใช้ `BWV` (Bach-Werke-Verzeichnis) | Schubert ใช้ `D.` (Otto Erich Deutsch) | Haydn ใช้ `Hob.` (Hoboken) | Mozart ใช้ `K.` (Köchel)!",
+      "tutorTrick": "สูตรจำรหัสสารบัญคีตกวี: 'Bach = BWV | Mozart = K. (Köchel) | Schubert = D. (Deutsch) | Haydn = Hob.!'",
+      "keyConcept": "K. / KV (Köchel Catalogue) = หมายเลขสารบัญผลงานตามลำดับเวลาของ W.A. Mozart"
+    },
+    "verified": true
+  },
+  {
+    "id": 295,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "คลาสสิกสู่โรแมนติก: Beethoven Symphony No. 9",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "นวัตกรรมครั้งประวัติศาสตร์ของ Ludwig van Beethoven ในบทเพลง 'Symphony No. 9 in D minor, Op. 125' (ท่อนที่ 4: *Ode to Joy*) ซึ่งทลายกรอบซิมโฟนีแบบคลาสสิกดั้งเดิมคือข้อใด?",
+    "options": [
+      "ก. เป็นซิมโฟนีบทแรกที่ใช้โครงสร้าง 4 ท่อนและมีท่อน Minuet",
+      "ข. เป็นซิมโฟนีบทแรกที่ตัดกลุ่มเครื่องเป่าทองเหลืองออกทั้งหมด",
+      "ค. เป็นซิมโฟนีบทแรกที่นำเปียโนเดี่ยวมาบรรเลงตลอดทั้ง 4 ท่อน",
+      "ง. เป็นซิมโฟนีบทแรกในประวัติศาสตร์ที่นำนักร้องเดี่ยวและคณะนักร้องประสานเสียง (Vocal Soloists & Chorus) เข้ามาร่วมบรรเลงในท่อนจบ"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Ludwig van Beethoven — Symphony No. 9 (Kamien)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! เดิมซิมโฟนีเป็นเพลงบรรเลงเครื่องดนตรีล้วน (Instrumental) แต่เบโธเฟนได้สร้างจุดเปลี่ยนครั้งใหญ่ใน *Choral Symphony (No. 9)* โดยนำบทกวี *An die Freude (Ode to Joy)* ของ Friedrich Schiller มาขับร้องโดยนักร้องเดี่ยว 4 คนและคณะนักร้องประสานเสียงในท่อนที่ 4!",
+      "trapCaught": "อย่าเผลอไปตอบ ก. นะครับ! ซิมโฟนี 4 ท่อนที่มี Minuet เป็นมาตรฐานที่ Joseph Haydn วางไว้ก่อนเบโธเฟนนานแล้ว (แถมเบโธเฟนยังนิยมเปลี่ยน Minuet เป็น Scherzo ที่เร็วและดุดันกว่าด้วย)!",
+      "tutorTrick": "สูตรจำ Beethoven No. 9: 'ซิมโฟนีบทแรกที่มีเสียงร้องประสานเสียง (Choral Symphony — Ode to Joy)!'",
+      "keyConcept": "Beethoven Symphony No. 9 (Choral) = ซิมโฟนีบทแรกที่ใส่นักร้องเดี่ยวและคณะนักร้องประสานเสียง"
+    },
+    "verified": true
+  },
+  {
+    "id": 296,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ยุคโรแมนติก: Franz Schubert & German Lied",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "คีตกวียุคโรแมนติกตอนต้นชาวออสเตรียผู้ประพันธ์เพลงร้องศิลปะเยอรมัน (German Lied) ไว้มากกว่า 600 บท รวมถึงผลงานชิ้นเอกอย่าง 'Erlkönig (The Erlking)' ที่ให้เปียโนบรรเลงพยางค์สามพยางค์รัวแทนเสียงฝีเท้าม้าได้อย่างสมจริงคือใคร?",
+    "options": [
+      "ก. Franz Schubert",
+      "ข. Felix Mendelssohn",
+      "ค. Johannes Brahms",
+      "ง. Pyotr Ilyich Tchaikovsky"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Romantic Art Song — Franz Schubert (Kamien)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! 'Franz Schubert' (1797–1828) คือราชาแห่ง German Lied (Art Song) แม้มีอายุเพียง 31 ปีแต่แต่ง Lied ไว้กว่า 600 บท โดย *Erlkönig* (แต่งจากบทกวีของ Goethe) ใช้เปียโนเป็นตัวละครสำคัญบรรยายฝีเท้าม้าและให้คนร้องคนเดียวดัดเสียงแสดง 4 ตัวละคร (ผู้เล่า, พ่อ, ลูก, ราชาภูต)!",
+      "trapCaught": "ระวังสับสนกับ Brahms หรือ Schumann ซึ่งแต่ง Lied ด้วยเช่นกัน แต่เจ้าของสถิติ 600+ บทและผู้แต่ง *Erlkönig* คือ 'Franz Schubert' เท่านั้น!",
+      "tutorTrick": "สูตรจำ Schubert: 'ชูเบิร์ต = ราชาเพลงร้อง Lied (600+ บท) + Erlkönig เปียโนฝีเท้าม้า + Unfinished Symphony!'",
+      "keyConcept": "Franz Schubert — King of the German Lied (Art Song), ผลงานเด่น Erlkönig (Through-Composed)"
+    },
+    "verified": true
+  },
+  {
+    "id": 297,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ยุคโรแมนติก: Hector Berlioz & Idée Fixe",
+    "isTrap": true,
+    "trapRate": "82%",
+    "question": "ในบทเพลงซิมโฟนีพรรณนา 'Symphonie Fantastique' ของ Hector Berlioz ทำนองหลักที่แทนภาพหญิงอันเป็นที่รักซึ่งปรากฏซ้ำและแปรเปลี่ยนอารมณ์ไปในทุกท่อนทั้ง 5 ท่อนของบทเพลง เรียกว่าเทคนิคใด?",
+    "options": [
+      "ก. ไลท์โมทีฟ (Leitmotif)",
+      "ข. อีเด ฟิกซ์ (Idée Fixe)",
+      "ค. รีทอร์เนลโล (Ritornello)",
+      "ง. ออสทินาโต (Ostinato)"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Program Symphony — Hector Berlioz (Kamien)",
+    "aiExplanation": {
+      "correct": "เฉียบขาดครับ! 'Idée Fixe' (ภาษาฝรั่งเศสแปลว่า 'ความคิดฝังใจ') คือเทคนิคเอกลักษณ์ของ Hector Berlioz ใน *Symphonie Fantastique* (1830) ที่นำทำนองเดียวแทนหญิงคนรัก (Harriet Smithson) มาแปรรูปให้เข้ากับฉากฝันร้ายทั้ง 5 ท่อน (ตั้งแต่ท่อนเต้นรำจนถึงฉากประหารและงานชุมนุมแม่มด)!",
+      "trapCaught": "กับดักระดับเซียนที่คนสอบพลาดเกิน 80%! สลับระหว่าง 'Idée Fixe' (ของ Berlioz ในซิมโฟนีพรรณนา) กับ 'Leitmotif' (ก. ซึ่งเป็นของ Richard Wagner ในอุปรากรเยอรมัน) อย่าจำสลับคู่คีตกวีเด็ดขาด!",
+      "tutorTrick": "สูตรจำคู่ห้ามสลับ: 'Berlioz (ฝรั่งเศส / Symphonie Fantastique) = Idée Fixe | Wagner (เยอรมัน / Opera) = Leitmotif!'",
+      "keyConcept": "Idée Fixe = ทำนองหลักแทนหญิงอันเป็นที่รักของ Berlioz ใน Symphonie Fantastique"
+    },
+    "verified": true
+  },
+  {
+    "id": 298,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ยุคโรแมนติก: Richard Wagner & Leitmotif",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "ในอุปรากรแนวละครดนตรี (Music Drama) ของ Richard Wagner เช่น มหากาพย์ *Der Ring des Nibelungen* เทคนิคการสร้าง 'ทำนองสั้นๆ ประจำตัวละคร วัตถุ หรือแนวคิด' แล้วนำมาพัฒนาสอดประสานในวงออร์เคสตราเพื่อเล่าเรื่องราวและอารมณ์ลึกๆ ของตัวละคร เรียกว่าอะไร?",
+    "options": [
+      "ก. อีเด ฟิกซ์ (Idée Fixe)",
+      "ข. เบล กันโต (Bel Canto)",
+      "ค. ไลท์โมทีฟ (Leitmotif)",
+      "ง. เรซิทาทีฟ เซกโก (Recitativo Secco)"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Richard Wagner — Music Drama & Leitmotif (Burkholder, Grout & Palisca)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! 'Leitmotif' (ภาษาเยอรมันแปลว่า 'ทำนองนำทาง') คือหัวใจในแนวคิดศิลปะรวม (Gesamtkunstwerk) ของ Richard Wagner ซึ่งส่งอิทธิพลมหาศาลต่อดนตรีประกอบภาพยนตร์ฮอลลีวูดยุคปัจจุบัน (เช่น ทำนอง Darth Vader ของ John Williams ใน Star Wars)!",
+      "trapCaught": "ระวังโดนหลอกด้วย Bel Canto (ข. ซึ่งเป็นสไตล์การร้องโชว์เสียงสวยของโอเปร่าอิตาลี เช่น Rossini/Bellini/Donizetti) หรือ Idée Fixe (ก. ของ Berlioz) นะครับ!",
+      "tutorTrick": "สูตรจำ Wagner: 'วากเนอร์ (เยอรมัน) = Music Drama + Gesamtkunstwerk (ศิลปะรวม) + Leitmotif (ทำนองประจำตัวละคร)!'",
+      "keyConcept": "Leitmotif = ทำนองสั้นๆ แทนตัวละคร/วัตถุ/แนวคิด ใน Music Drama ของ Richard Wagner"
+    },
+    "verified": true
+  },
+  {
+    "id": 299,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ยุคโรแมนติก: Frédéric Chopin",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "คีตกวียุคโรแมนติกชาวโปแลนด์ผู้ได้รับสมญานามว่า 'กวีแห่งเปียโน (Poet of the Piano)' ผู้ประพันธ์ผลงานเกือบทั้งหมดเพื่อเปียโนเดี่ยว (เช่น Nocturne, Étude, Mazurka, Polonaise) และมีชื่อเสียงด้านการใช้จังหวะ Rubato อย่างลึกซึ้งคือใคร?",
+    "options": [
+      "ก. Franz Liszt",
+      "ข. Robert Schumann",
+      "ค. Sergei Rachmaninoff",
+      "ง. Frédéric Chopin"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Romantic Piano Music — Frédéric Chopin (Kamien)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! 'Frédéric Chopin' (1810–1849) แทบจะไม่แต่งซิมโฟนีหรือโอเปร่าเลย แต่ทุ่มเทชีวิตให้เปียโนจนได้ฉายา 'Poet of the Piano' และนำทำนองเต้นรำพื้นเมืองของโปแลนด์ (Mazurka และ Polonaise) มาสอดแทรกอุดมการณ์ชาตินิยม (Nationalism) อย่างงดงาม!",
+      "trapCaught": "ระวังสับสนกับ Franz Liszt (ก.) ซึ่งเป็นชาวฮังการีและเด่นเรื่องความหวือหวาขั้นเทพ (Virtuoso) รวมถึงเป็นผู้คิดค้น Symphonic Poem (Tone Poem) ส่วนกวีแห่งเปียโนชาวโปแลนด์คือ 'Chopin' ครับ!",
+      "tutorTrick": "สูตรจำคู่เปียโนโรแมนติก: 'Chopin (โปแลนด์) = กวีเปียโน / Nocturne / Mazurka | Liszt (ฮังการี) = เทพความเร็ว / Symphonic Poem!'",
+      "keyConcept": "Frédéric Chopin (โปแลนด์) = Poet of the Piano (Nocturne, Étude, Mazurka, Polonaise, Rubato)"
+    },
+    "verified": true
+  },
+  {
+    "id": 300,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ศตวรรษที่ 20: Claude Debussy & Impressionism",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "คีตกวีชาวฝรั่งเศสผู้บุกเบิกดนตรีแนว 'อิมเพรสชันนิสม์ (Impressionism)' จากผลงานชิ้นเอก *Prélude à l'après-midi d'un faune* และ *Clair de lune* โดยเน้นสีสันของเสียง (Tone Color), คอร์ดคู่ขนาน (Planing), บันไดเสียง Pentatonic และ Whole-Tone คือใคร?",
+    "options": [
+      "ก. Claude Debussy",
+      "ข. Igor Stravinsky",
+      "ค. Béla Bartók",
+      "ง. Sergei Prokofiev"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Impressionism — Claude Debussy (Kamien)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! 'Claude Debussy' (1862–1918) ได้รับแรงบันดาลใจจากจิตรกรรมอิมเพรสชันนิสม์ (Monet) และดนตรีกาเมลันชวาที่งาน Paris Exhibition 1889 จนสร้างภาษาดนตรีแบบใหม่ที่ละลายกรอบ Tonality เดิมด้วย Whole-Tone, Pentatonic, Church Modes และ Parallel Chords!",
+      "trapCaught": "อย่าสับสนกับ Igor Stravinsky (ข.) ซึ่งเป็นผู้นำแนว Primitivism (*The Rite of Spring*) และ Neoclassicism นะครับ!",
+      "tutorTrick": "สูตรจำ Impressionism: 'Debussy (ฝรั่งเศส) = Clair de lune / Faune + Whole-Tone + Pentatonic + สีสันชวนฝัน!'",
+      "keyConcept": "Claude Debussy = ผู้นำ Impressionism (Whole-Tone, Pentatonic, Planing, Tone Color)"
+    },
+    "verified": true
+  },
+  {
+    "id": 301,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ศตวรรษที่ 20: Arnold Schoenberg & Twelve-Tone",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "ระบบการประพันธ์เพลงแบบ 'สิบสองเสียง (Twelve-Tone System / Dodecaphony)' ซึ่งกำหนดให้โน้ตทั้ง 12 เสียงใน Chromatic Scale มีความสำคัญเท่าเทียมกัน (ไร้คีย์หลัก) โดยเรียงเป็นชุดแถว (Tone Row) และห้ามใช้โน้ตซ้ำจนกว่าจะครบทั้ง 12 ตัว คิดค้นโดยคีตกวีท่านใด?",
+    "options": [
+      "ก. Igor Stravinsky",
+      "ข. Arnold Schoenberg",
+      "ค. Aaron Copland",
+      "ง. Dmitri Shostakovich"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Expressionism & Twelve-Tone System — Arnold Schoenberg (Kamien)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! 'Arnold Schoenberg' ผู้นำสำนัก Second Viennese School (ร่วมกับลูกศิษย์ Alban Berg และ Anton Webern) คิดค้นระบบ Twelve-Tone System ในช่วงทศวรรษ 1920 เพื่อจัดระเบียบดนตรีแบบไร้ศูนย์กลางเสียง (Atonality) โดยดัดแปลง Tone Row ได้ 4 รูปแบบคือ Prime, Retrograde, Inversion และ Retrograde Inversion!",
+      "trapCaught": "ระวังโดนหลอกด้วย Stravinsky (ก.) ซึ่งแม้จะทดลอง Serialism ในบั้นปลายชีวิต แต่ผู้คิดค้น Twelve-Tone System ตัวจริงคือ 'Arnold Schoenberg' ครับ!",
+      "tutorTrick": "สูตรจำ Schoenberg: 'เชินแบร์ก (Second Viennese School) = Atonality + Twelve-Tone Row (12 โน้ตเท่าเทียม ห้ามซ้ำก่อนครบ)!'",
+      "keyConcept": "Arnold Schoenberg ผู้คิดค้น Twelve-Tone System (Serialism) ในศตวรรษที่ 20"
+    },
+    "verified": true
+  },
+  {
+    "id": 302,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ประวัติศาสตร์ดนตรีตะวันตก)",
+    "subtopic": "ร่วมสมัย: John Cage & Aleatoric Music",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "บทเพลงอันโด่งดัง '4'33\"' ของ John Cage ที่กำหนดให้นักดนตรีนั่งเงียบไม่บรรเลงโน้ตใดๆ เป็นเวลา 4 นาที 33 วินาที เพื่อให้เสียงสิ่งแวดล้อมรอบข้างที่เกิดขึ้นโดยบังเอิญกลายเป็นส่วนหนึ่งของบทเพลง จัดอยู่ในแนวดนตรีร่วมสมัยแบบใด?",
+    "options": [
+      "ก. Minimalism (ดนตรีมินิมัลลิสม์)",
+      "ข. Neoclassicism (ดนตรีนีโอคลาสสิก)",
+      "ค. Aleatoric Music / Chance Music (ดนตรีแห่งความบังเอิญ)",
+      "ง. Expressionism (ดนตรีเอ็กซ์เพรสชันนิสม์)"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ประวัติศาสตร์ดนตรีตะวันตก: Contemporary Music — John Cage & Chance Music (Kamien)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! 'Aleatoric Music' (มาจากภาษาละติน *alea* แปลว่า 'ลูกเต๋า') หรือ Chance Music คือดนตรีที่ปล่อยให้องค์ประกอบบางส่วนหรือทั้งหมดเกิดขึ้นโดยบังเอิญ ซึ่ง John Cage (ผู้คิดค้น Prepared Piano ด้วย) นำเสนอแนวคิดสุดล้ำว่า 'ความเงียบที่แท้จริงไม่มีอยู่จริง ทุกเสียงรอบตัวคือดนตรี'!",
+      "trapCaught": "กับดักยอดนิยม! หลายคนเห็นว่าเพลง 4'33\" ไม่มีโน้ตเลยเผลอไปตอบ ก. (Minimalism) ทั้งที่ Minimalism คือการใช้แพทเทิร์นสั้นๆ วนซ้ำแล้วค่อยๆ เปลี่ยนทีละนิด (เช่น Steve Reich, Philip Glass) ไม่ใช่การนั่งเงียบฟังเสียงบังเอิญครับ!",
+      "tutorTrick": "สูตรจำ John Cage: '4'33\" + Prepared Piano = Aleatoric / Chance Music (ลูกเต๋าแห่งความบังเอิญ)!'",
+      "keyConcept": "John Cage (4'33\") = Aleatoric Music (Chance Music — ดนตรีแห่งความบังเอิญ)"
+    },
+    "verified": true
+  },
+  {
+    "id": 303,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (สังคีตลักษณ์และการวิเคราะห์)",
+    "subtopic": "Sonata-Allegro Form",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "โครงสร้างสังคีตลักษณ์ 'โซนาตา-อัลเลโกร (Sonata-Allegro Form)' ที่มักใช้ในท่อนที่ 1 ของซิมโฟนีและโซนาตายุคคลาสสิก ประกอบด้วย 3 ส่วนหลักเรียงตามลำดับใด และส่วนใดที่มีการเปลี่ยนคีย์ (Modulation) และพัฒนาทำนองอย่างเข้มข้นที่สุด?",
+    "options": [
+      "ก. Exposition → Recapitulation → Development (เปลี่ยนคีย์มากที่สุดใน Recapitulation)",
+      "ข. Introduction → Development → Coda (เปลี่ยนคีย์มากที่สุดใน Coda)",
+      "ค. Exposition → Development → Recapitulation (เปลี่ยนคีย์มากที่สุดใน Exposition)",
+      "ง. Exposition → Development → Recapitulation (เปลี่ยนคีย์และแยกย่อยพัฒนาทำนองมากที่สุดใน Development)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "สังคีตลักษณ์และการวิเคราะห์: Sonata-Allegro Form (ณัชชา พันธุ์เจริญ)",
+    "aiExplanation": {
+      "correct": "ถูกต้องสมบูรณ์ 100% ครับ! Sonata-Allegro Form เรียงลำดับ 3 ส่วนคือ (1) Exposition: นำเสนอทำนองที่ 1 ในคีย์หลัก (Tonic) และทำนองที่ 2 ในคีย์ใหม่ (เช่น Dominant) (2) Development: ช่วงไคลแมกซ์ที่มีการเปลี่ยนคีย์บ่อยและแยกย่อยทำนองเข้มข้นที่สุด และ (3) Recapitulation: ทวนทั้งสองทำนองกลับมาจบในคีย์หลัก (Tonic) ทั้งคู่!",
+      "trapCaught": "ระวังตัวเลือก ค. ที่เรียงลำดับถูกแต่ระบุช่วงเปลี่ยนคีย์ผิดนะครับ! Exposition เปลี่ยนคีย์แค่ครั้งเดียวเพื่อเปิดตัว Theme 2 ส่วนที่เปลี่ยนคีย์กระหน่ำและสร้างความขัดแย้งสูงสุดคือ 'Development' ครับ!",
+      "tutorTrick": "สูตรจำ Sonata-Allegro (E–D–R): 'Exposition (เปิดตัว 2 คีย์) → Development (ขยี้ทำนอง เปลี่ยนคีย์มันส์สุด) → Recapitulation (กลับบ้านคีย์หลักทั้งหมด)!'",
+      "keyConcept": "Sonata-Allegro Form = Exposition → Development (เปลี่ยนคีย์/พัฒนาสูงสุด) → Recapitulation (กลับ Tonic)"
+    },
+    "verified": true
+  },
+  {
+    "id": 304,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (สังคีตลักษณ์และการวิเคราะห์)",
+    "subtopic": "Rondo Form",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "บทเพลงที่มีลักษณะเฉพาะคือการนำทำนองหลัก (Refrain: A) กลับมาบรรเลงซ้ำในคีย์หลักสลับกับท่อนย่อยที่แตกต่างออกไปเป็นโครงสร้าง 'A – B – A – C – A' (หรือ 'A – B – A – C – A – B – A') จัดเป็นสังคีตลักษณ์ชนิดใด?",
+    "options": [
+      "ก. รอนโด (Rondo Form)",
+      "ข. ไบนารี (Binary Form)",
+      "ค. เทอร์นารี (Ternary Form)",
+      "ง. ธีมแอนด์วาริเอชัน (Theme and Variations)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "สังคีตลักษณ์และการวิเคราะห์: Rondo Form (ณัชชา พันธุ์เจริญ)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! 'Rondo Form' (มักใช้เป็นท่อนจบที่สนุกสนานของโซนาตา คอนแชร์โต และซิมโฟนี เช่น *Für Elise* ของเบโธเฟน) มีหัวใจคือทำนองหลัก A วนกลับมาอย่างน้อย 3 ครั้งสลับกับท่อนคั่น B, C (Five-part Rondo: ABACA หรือ Seven-part Rondo: ABACABA)!",
+      "trapCaught": "ระวังสับสนกับ Theme and Variations (ง.) ซึ่งเป็น 'A – A1 – A2 – A3' (นำทำนองเดียวมาดัดแปลงต่อเนื่อง ไม่มีท่อน B, C แทรก) หรือ Ternary Form (ค.) ที่มีแค่ 'A – B – A' ครับ!",
+      "tutorTrick": "สูตรจำ Rondo: 'Rondo = Round (วนกลับมาหา A ตลอด: A–B–A–C–A)!'",
+      "keyConcept": "Rondo Form = ทำนองหลัก A วนกลับมาสลับกับท่อนคั่น (ABACA / ABACABA)"
+    },
+    "verified": true
+  },
+  {
+    "id": 305,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (สังคีตลักษณ์และการวิเคราะห์)",
+    "subtopic": "Rounded Binary vs Ternary Form",
+    "isTrap": true,
+    "trapRate": "83%",
+    "question": "ข้อใดอธิบายความแตกต่างเชิงโครงสร้างระหว่าง 'Rounded Binary Form (||: A :||: B A' :||)' กับ 'Ternary Form (A – B – A)' ได้ถูกต้องตามหลักสังคีตลักษณ์?",
+    "options": [
+      "ก. Rounded Binary ไม่มีเครื่องหมายย้อน (Repeat Sign) ส่วน Ternary ต้องมีเครื่องหมายย้อนทุกท่อน",
+      "ข. Rounded Binary มี 3 ท่อนอิสระเท่ากันทุกท่อน ส่วน Ternary มีเพียง 2 ท่อน",
+      "ค. ใน Rounded Binary ท่อน B และ A' รวมอยู่ในโครงสร้างครึ่งหลังเดียวกัน (มักต่อเชื่อมกันและท่อน A มักจบเปิด/เปลี่ยนคีย์) ส่วน Ternary ท่อน A และ B จบสมบูรณ์แยกขาดเป็นอิสระในคีย์ของตนเอง",
+      "ง. ทั้งสองรูปแบบมีโครงสร้างเหมือนกันทุกประการ ต่างกันเฉพาะชื่อเรียกในยุคบาโรกและโรแมนติก"
+    ],
+    "answerIndex": 2,
+    "legalRef": "สังคีตลักษณ์และการวิเคราะห์: Binary & Ternary Forms (Kostka & Payne / ณัชชา พันธุ์เจริญ)",
+    "aiExplanation": {
+      "correct": "ระดับเซียนสังคีตลักษณ์! แม้ทั้งคู่จะฟังคล้ายมี A กลับมาตอนท้าย แต่ 'Rounded Binary' แบ่งเป็น 2 ซีกใหญ่ (`||: A :||: B A' :||`) โดยซีกแรกมักจบแบบเปิด (Half Cadence หรือเปลี่ยนไปคีย์ V) และซีกหลังมัด B+A' ไว้ด้วยกัน ส่วน 'Ternary Form' (เช่น Minuet–Trio–Minuet หรือ Da Capo Aria) แบ่งเป็น 3 ท่อนสมบูรณ์ (Closed) ที่จบขาดในตัวเอง!",
+      "trapCaught": "กับดัก 83% ที่คนสอบแยกไม่ออก! เห็นตัวอักษร A, B, A' เลยเหมารวมว่าเป็น Ternary ทั้งหมด ให้ดูที่ 'ความเป็นอิสระของท่อน (Closed vs Open)' และ 'การแบ่ง 2 ซีกด้วย Repeat Sign' เป็นเกณฑ์ชี้ขาดครับ!",
+      "tutorTrick": "สูตรแยก Rounded Binary vs Ternary: 'Rounded Binary = 2 ซีกมัด B+A' เข้าด้วยกัน (||: A :||: B A' :||) | Ternary = 3 ท่อนอิสระจบขาดในตัว (A | B | A)!'",
+      "keyConcept": "Rounded Binary (||: A :||: B A' :||) แบ่ง 2 ซีกหลักต่อเนื่อง ≠ Ternary (A–B–A) แบ่ง 3 ท่อนอิสระจบสมบูรณ์"
+    },
+    "verified": true
+  },
+  {
+    "id": 306,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (สังคีตลักษณ์และการวิเคราะห์)",
+    "subtopic": "Fugue: Subject, Answer & Countersubject",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "ในสังคีตลักษณ์แบบ 'ฟิวก์ (Fugue)' ยุคบาโรก เมื่อแนวเสียงแรกนำเสนอทำนองหลักที่เรียกว่า 'Subject' จบลงแล้ว แนวเสียงที่สองจะเข้ามาเลียนแบบทำนองหลักนั้นในระดับเสียงขั้นคู่ 5 (Dominant) ทันที แนวเสียงที่สองที่เข้ามานี้เรียกว่าอะไร?",
+    "options": [
+      "ก. Episode (เอพิโซด)",
+      "ข. Stretto (สเตรตโต)",
+      "ค. Countersubject (เคาน์เตอร์ซับเจกต์)",
+      "ง. Answer (แอนเซอร์)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "สังคีตลักษณ์และการวิเคราะห์: The Fugue (Benward & Saker / ณัชชา พันธุ์เจริญ)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! ในช่วง Exposition ของฟิวก์ แนวเสียงที่ 1 จะเริ่มด้วย 'Subject' (ในคีย์ Tonic) จากนั้นแนวเสียงที่ 2 จะรับลูกเลียนแบบในคีย์ Dominant (สูงขึ้นคู่ 5 หรือต่ำลงคู่ 4) เรียกว่า 'Answer' (แบ่งเป็น Real Answer และ Tonal Answer)!",
+      "trapCaught": "กับดักตัวเลือก ค. (Countersubject) ที่คนจำสลับเยอะมาก! จำไว้ว่าขณะแนวที่ 2 เล่น 'Answer' แนวที่ 1 จะเล่นทำนองสอดประสานคู่ไปด้วยซึ่งแนวของแนวที่ 1 นั้นแหละที่เรียกว่า 'Countersubject' ส่วน Episode คือช่วงคั่นที่ไม่มี Subject เต็ม และ Stretto คือการเข้าซ้อนทับกันก่อนจบ Subject ครับ!",
+      "tutorTrick": "สูตรจำ Fugue: 'แนว 1 เริ่ม = Subject | แนว 2 เลียนแบบคู่ 5 = Answer | แนว 1 เล่นต่อคลอ Answer = Countersubject!'",
+      "keyConcept": "Fugue Exposition: Subject (แนว 1, Tonic) → Answer (แนว 2 เลียนแบบที่ Dominant) + Countersubject (แนวสอดประสาน)"
+    },
+    "verified": true
+  },
+  {
+    "id": 307,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (เครื่องดนตรีสากล)",
+    "subtopic": "Woodwinds: Double Reed vs Single Reed",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "เครื่องดนตรีกลุ่มเครื่องเป่าลมไม้ (Woodwinds) คู่ใดต่อไปนี้ที่ใช้ 'ลิ้นคู่ (Double Reed)' ในการกำเนิดเสียงทั้งคู่?",
+    "options": [
+      "ก. โอโบ (Oboe) และ บาสซูน (Bassoon)",
+      "ข. คลาริเน็ต (Clarinet) และ โอโบ (Oboe)",
+      "ค. แซกโซโฟน (Saxophone) และ บาสซูน (Bassoon)",
+      "ง. ฟลูต (Flute) และ อิงลิชฮอร์น (English Horn)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "การเรียบเรียงเสียงและเครื่องดนตรี: Woodwind Family (Samuel Adler, The Study of Orchestration)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! เครื่องเป่าลมไม้ลิ้นคู่ (Double Reed — ใช้แผ่นไม้ไผ่อ้อ 2 ชิ้นประกบกันสั่นสะเทือนโดยไม่มีกำพวด) ในวงออร์เคสตราได้แก่ Oboe, English Horn, Bassoon และ Contrabassoon!",
+      "trapCaught": "ระวังจำสลับกับ Clarinet และ Saxophone (ข., ค.) ซึ่งใช้ 'ลิ้นเดี่ยว (Single Reed)' ประกบกับปากเป่า (Mouthpiece) และ Flute (ง.) ที่ 'ไม่มีลิ้น (Air Reed)' นะครับ!",
+      "tutorTrick": "สูตรจำลิ้น Woodwinds: 'ไม่มีลิ้น = Flute/Piccolo | ลิ้นเดี่ยว = Clarinet/Sax | ลิ้นคู่ = Oboe/English Horn/Bassoon!'",
+      "keyConcept": "Double Reed Woodwinds: Oboe, English Horn, Bassoon, Contrabassoon"
+    },
+    "verified": true
+  },
+  {
+    "id": 308,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (เครื่องดนตรีสากล)",
+    "subtopic": "Classification of Saxophone & Flute",
+    "isTrap": true,
+    "trapRate": "82%",
+    "question": "แม้ 'แซกโซโฟน (Saxophone)' และ 'ฟลูต (Flute)' ในปัจจุบันจะผลิตจากโลหะเป็นหลัก แต่เหตุใดหลักดุริยางคศาสตร์จึงจัดทั้งสองชนิดไว้ในกลุ่ม 'เครื่องเป่าลมไม้ (Woodwinds)' ไม่ใช่เครื่องเป่าทองเหลือง (Brass)?",
+    "options": [
+      "ก. เพราะในอดีตทั้งแซกโซโฟนและฟลูตต่างถูกประดิษฐ์จากไม้ทั้งคู่ก่อนเปลี่ยนเป็นโลหะ",
+      "ข. เพราะจัดตาม 'วิธีการกำเนิดเสียง' (แซกโซโฟนใช้ลิ้นไม้เดี่ยว ฟลูตใช้ลมตัดขอบรูเป่า) ไม่ได้ใช้การสั่นริมฝีปากในกำพวด (Lip-Buzzing) แบบเครื่องทองเหลือง",
+      "ค. เพราะทั้งสองชนิดมีช่วงเสียงสูงกว่ากลุ่มเครื่องเป่าทองเหลืองทั้งหมด",
+      "ง. เพราะทั้งสองชนิดมีระบบนิ้วกดแบบลูกสูบ (Piston Valves) เหมือนกัน"
+    ],
+    "answerIndex": 1,
+    "legalRef": "การเรียบเรียงเสียงและเครื่องดนตรี: Classification of Instruments (Kamien / Adler)",
+    "aiExplanation": {
+      "correct": "เฉียบขาด 100% ครับ! การแบ่ง Woodwinds vs Brass ยึด 'วิธีทำให้เกิดเสียง (Method of Sound Production)' เป็นเกณฑ์หลัก: Brass ต้องใช้ริมฝีปากผู้เป่าสั่นในกำพวดรูปถ้วย/กรวย (Lip-Buzzing) ส่วน Saxophone ใช้ลิ้นไม้เดี่ยว (Single Reed) และ Flute ใช้ลมเป่าตัดขอบรูเป่า (Air Reed) จึงเป็น Woodwinds ทั้งคู่!",
+      "trapCaught": "กับดัก 82% ที่หลอกแม้กระทั่งคนเรียนดนตรี! ตัวเลือก ก. ผิดตรงที่ 'แซกโซโฟน' ถูกประดิษฐ์ขึ้นด้วยโลหะทองเหลืองตั้งแต่ต้นโดย Adolphe Sax ในปี 1840s ไม่เคยทำจากไม้มาก่อนครับ (มีแค่ฟลูตที่เคยทำจากไม้)!",
+      "tutorTrick": "สูตรจำเกณฑ์แบ่ง Woodwinds vs Brass: 'ดูที่วิธีเกิดเสียง ไม่ใช่ดูที่วัสดุ! (เป่าสั่นปาก = Brass | ลิ้นเดี่ยว/ลิ้นคู่/ตัดขอบลม = Woodwind)'",
+      "keyConcept": "Saxophone และ Flute จัดเป็น Woodwinds เพราะวิธีการกำเนิดเสียง (Single Reed / Air Reed) ไม่ใช่ Lip-Buzzing"
+    },
+    "verified": true
+  },
+  {
+    "id": 309,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (เครื่องดนตรีสากล)",
+    "subtopic": "Open Strings of Orchestral Strings",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "เครื่องดนตรีกลุ่มเครื่องสาย (Orchestral Strings) ชนิดใดที่ตั้งระดับเสียงสายเปิดทั้ง 4 สายเรียงจากเสียงต่ำไปสูงเป็นระยะ 'ขั้นคู่ 4 เพอร์เฟกต์ (E – A – D – G)' แตกต่างจากเครื่องสายออร์เคสตราชนิดอื่นที่ตั้งเป็นขั้นคู่ 5 เพอร์เฟกต์?",
+    "options": [
+      "ก. วิโอลา (Viola)",
+      "ข. เชลโล (Cello)",
+      "ค. ดับเบิลเบส (Double Bass / Contrabass)",
+      "ง. ฮาร์ป (Concert Harp)"
+    ],
+    "answerIndex": 2,
+    "legalRef": "การเรียบเรียงเสียงและเครื่องดนตรี: String Family Tuning (Adler, The Study of Orchestration)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! ไวโอลิน (G–D–A–E), วิโอลา (C–G–D–A) และเชลโล (C–G–D–A ต่ำกว่า 1 ออกเทฟ) ต่างตั้งสายห่างกันทีละ 'ขั้นคู่ 5 เพอร์เฟกต์ (P5)' แต่ 'ดับเบิลเบส (Double Bass)' มีคอเครื่องยาวมาก จึงต้องตั้งห่างกันทีละ 'ขั้นคู่ 4 เพอร์เฟกต์ (E–A–D–G)' เพื่อให้มือซ้ายเอื้อมกดโน้ตได้สะดวก!",
+      "trapCaught": "หลายคนจำสับสนว่าเชลโลตั้งเหมือนเบส (ข.) ที่จริงเชลโลตั้ง C–G–D–A เหมือนวิโอลา (คู่ 5) มีเพียง 'ดับเบิลเบส' เท่านั้นที่ตั้ง E–A–D–G (คู่ 4 เหมือนกีตาร์เบส)!",
+      "tutorTrick": "สูตรจำตั้งสายเครื่องสาย: 'Violin (G-D-A-E) / Viola & Cello (C-G-D-A) = คู่ 5 | Double Bass (E-A-D-G) = คู่ 4 ตัวเดียว!'",
+      "keyConcept": "Double Bass ตั้งสายเปิด E–A–D–G (ขั้นคู่ 4 เพอร์เฟกต์) ต่างจาก Violin/Viola/Cello ที่ตั้งเป็นขั้นคู่ 5"
+    },
+    "verified": true
+  },
+  {
+    "id": 310,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (เครื่องดนตรีสากล)",
+    "subtopic": "String Techniques (Con Sordino)",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "ในโน้ตเครื่องสายของวงออร์เคสตรา คำสั่งภาษาอิตาลีว่า 'Con Sordino' สั่งให้นักดนตรีปฏิบัติเทคนิคใด?",
+    "options": [
+      "ก. ใช้นิ้วดีดสายแทนการสีด้วยคันชัก",
+      "ข. ใช้ด้านสันไม้ของคันชักเคาะลงบนสาย",
+      "ค. สีคันชักชิดกับหย่องสาย (Bridge) เพื่อให้เกิดเสียงแหลมใสคล้ายแก้ว",
+      "ง. สวมอุปกรณ์ลดเสียง (Mute) บนหย่องสายเพื่อให้ได้เสียงที่นุ่มนวลและเบานุ่มลึกขึ้น"
+    ],
+    "answerIndex": 3,
+    "legalRef": "การเรียบเรียงเสียงและเครื่องดนตรี: String Playing Techniques (Adler)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! 'Con Sordino' (With Mute) คือคำสั่งให้ใส่ตัวลดเสียง (Sordino/Mute) ที่หย่องสาย (Bridge) เพื่อลดการสั่นสะเทือนและเปลี่ยนสีสันเสียงให้นุ่มละมุนขึ้น และเมื่อต้องการถอดออกจะเขียนว่า 'Senza Sordino'!",
+      "trapCaught": "ระวังจำสลับคำสั่งเครื่องสายยอดฮิต! ก. = Pizzicato (ดีดสาย), ข. = Col Legno (สันไม้เคาะสาย), ค. = Sul Ponticello (สีชิดหย่องสาย)!",
+      "tutorTrick": "สูตรจำ 4 เทคนิคเครื่องสาย: 'Pizz = ดีด | Col Legno = สันไม้ | Sul Ponticello = ชิดหย่อง | Con Sordino = ใส่ Mute!'",
+      "keyConcept": "Con Sordino = ใส่ Mute (ตัวลดเสียง) | Senza Sordino = ถอด Mute"
+    },
+    "verified": true
+  },
+  {
+    "id": 311,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (เครื่องดนตรีสากล)",
+    "subtopic": "Brass Family: Slide Mechanism",
+    "isTrap": true,
+    "trapRate": "68%",
+    "question": "เครื่องเป่าทองเหลืองมาตรฐานในวงซิมโฟนีออร์เคสตราชนิดใดที่ใช้ 'ท่อชัก (Slide)' เป็นกลไกหลักในการยืด-หดความยาวท่อลมเพื่อเปลี่ยนระดับเสียงทั้ง 7 ตำแหน่ง แทนการใช้ลูกสูบ (Valves)?",
+    "options": [
+      "ก. ทรอมโบน (Trombone)",
+      "ข. เฟรนช์ฮอร์น (French Horn)",
+      "ค. ยูโฟเนียม (Euphonium)",
+      "ง. ทูบา (Tuba)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "การเรียบเรียงเสียงและเครื่องดนตรี: Brass Family (Kamien / Adler)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! 'ทรอมโบน (Trombone)' ใช้ท่อชัก (Slide) 7 ตำแหน่งในการเปลี่ยนระดับเสียงทีละครึ่งเสียง ทำให้สามารถเล่นเทคนิค Glissando (รูดเสียงต่อเนื่อง) ได้อย่างสมจริงที่สุดในกลุ่มเครื่องเป่าทองเหลือง!",
+      "trapCaught": "อย่าสับสนกับ French Horn (ข. ใช้ Rotary Valves), Euphonium และ Tuba (ค., ง. ใช้ Piston หรือ Rotary Valves) นะครับ!",
+      "tutorTrick": "สูตรจำ Brass: 'Trombone = ท่อชัก (Slide 7 ตำแหน่ง เล่น Glissando ได้เนียนที่สุด) | อื่นๆ ใช้ Valves!'",
+      "keyConcept": "Trombone ใช้กลไกท่อชัก (Slide) 7 ตำแหน่งในการเปลี่ยนความยาวท่อลมและระดับเสียง"
+    },
+    "verified": true
+  },
+  {
+    "id": 312,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (เครื่องดนตรีสากล)",
+    "subtopic": "Percussion: Definite vs Indefinite Pitch",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "เครื่องกระทบ (Percussion Instruments) ชุดใดต่อไปนี้เป็นเครื่องกระทบที่ 'มีระดับเสียงแน่นอน (Definite Pitch / Pitched Percussion)' ทุกชิ้น?",
+    "options": [
+      "ก. Timpani, Snare Drum, Xylophone",
+      "ข. Timpani, Xylophone, Marimba, Glockenspiel",
+      "ค. Bass Drum, Tubular Bells, Triangle, Marimba",
+      "ง. Timpani, Tambourine, Vibraphone, Cymbals"
+    ],
+    "answerIndex": 1,
+    "legalRef": "การเรียบเรียงเสียงและเครื่องดนตรี: Percussion Classification (Kamien)",
+    "aiExplanation": {
+      "correct": "ถูกต้องสมบูรณ์ 100% ครับ! ทิมปานี (กลองเหยียบปรับเสียงได้) รวมถึงเครื่องกระทบแบบลูกระนาด (Mallet/Keyboard Percussion) อย่าง Xylophone, Marimba, Vibraphone, Glockenspiel และ Tubular Bells (Chimes) ล้วนเป็น 'Definite Pitch' ที่เล่นเป็นโน้ตและทำนองได้ทุกชิ้น!",
+      "trapCaught": "กับดักซ่อนตัว! ในตัวเลือก ก. มี Snare Drum, ค. มี Bass Drum/Triangle และ ง. มี Tambourine/Cymbals ปนอยู่ ซึ่งทั้งหมดนี้เป็น 'Indefinite Pitch (ไม่มีระดับเสียงแน่นอน)' ครับ!",
+      "tutorTrick": "สูตรแยก Percussion: 'Definite Pitch = ทิมปานี + ตระกูลลูกระนาด/ระฆังราว | Indefinite Pitch = กลองแต๊ก กลองใหญ่ ฉาบ กิ่ง แทมบูรีน!'",
+      "keyConcept": "Definite Pitch Percussion: Timpani, Xylophone, Marimba, Vibraphone, Glockenspiel, Tubular Bells"
+    },
+    "verified": true
+  },
+  {
+    "id": 313,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ขับร้องและประสานเสียง)",
+    "subtopic": "Human Voice Ranges",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "ข้อใดเรียงลำดับช่วงเสียงขับร้องของมนุษย์จาก 'เสียงสูงที่สุดลงไปต่ำที่สุด' ได้ถูกต้องทั้ง 6 ระดับ?",
+    "options": [
+      "ก. Soprano – Alto – Mezzo-Soprano – Tenor – Baritone – Bass",
+      "ข. Mezzo-Soprano – Soprano – Alto – Tenor – Bass – Baritone",
+      "ค. Soprano – Mezzo-Soprano – Alto (Contralto) – Tenor – Baritone – Bass",
+      "ง. Soprano – Mezzo-Soprano – Tenor – Alto – Baritone – Bass"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ทฤษฎีการขับร้องประสานเสียง: Vocal Ranges (Kamien, Music: An Appreciation)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! เสียงหญิง 3 ระดับจากสูงไปต่ำคือ Soprano → Mezzo-Soprano (กลางหญิง) → Alto/Contralto และเสียงชาย 3 ระดับจากสูงไปต่ำคือ Tenor → Baritone (กลางชาย) → Bass!",
+      "trapCaught": "ระวังสลับตำแหน่ง Mezzo-Soprano กับ Alto (ก.) หรือสลับ Baritone กับ Bass (ข.) นะครับ คำว่า 'Mezzo' แปลว่ากลาง (อยู่ระหว่าง Soprano กับ Alto) ส่วน 'Baritone' อยู่ระหว่าง Tenor กับ Bass!",
+      "tutorTrick": "สูตรจำ 6 ช่วงเสียง: 'หญิง (โซ–เมซโซ–อัลโต) | ชาย (เทเนอร์–บาริโทน–เบส)!'",
+      "keyConcept": "ลำดับช่วงเสียงสูง→ต่ำ: Soprano > Mezzo-Soprano > Alto > Tenor > Baritone > Bass"
+    },
+    "verified": true
+  },
+  {
+    "id": 314,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การเรียบเรียงเสียง)",
+    "subtopic": "Transposing Instruments: French Horn in F",
+    "isTrap": true,
+    "trapRate": "84%",
+    "question": "เมื่อนักดนตรีเป่า 'เฟรนช์ฮอร์นในคีย์เอฟ (French Horn in F)' อ่านและเป่าโน้ตตัว 'C' บนบรรทัดห้าเส้น เสียงจริงที่เปล่งออกมา (Concert Pitch) จะตรงกับโน้ตใด?",
+    "options": [
+      "ก. เสียง F ที่สูงขึ้นไปเป็นระยะขั้นคู่ Perfect 4th (P4)",
+      "ข. เสียง G ที่สูงขึ้นไปเป็นระยะขั้นคู่ Perfect 5th (P5)",
+      "ค. เสียง Bb ที่ต่ำลงไปเป็นระยะขั้นคู่ Major 2nd (M2)",
+      "ง. เสียง F ที่ต่ำลงไปเป็นระยะขั้นคู่ Perfect 5th (P5)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "การเรียบเรียงเสียง: Transposing Instruments — Horn in F (Adler, The Study of Orchestration)",
+    "aiExplanation": {
+      "correct": "สุดยอดครับ! กฎทองของ Transposing Instruments คือ 'เมื่อผู้เล่นอ่านโน้ต C เสียงจริงที่ออกจะเป็นชื่อคีย์ของเครื่องนั้น' ดังนั้น French Horn in F อ่าน C จะได้เสียงจริงเป็น 'F ที่ต่ำลงไปขั้นคู่ Perfect 5th (P5)' (และเวลาเรียบเรียงโน้ตให้ Horn in F เล่นได้เสียง Concert Pitch ต้องเขียนโน้ตสูงขึ้น P5)!",
+      "trapCaught": "กับดัก 84% ที่คนสอบพลาดบ่อยมาก! หลายคนจำสลับทิศไปตอบ ข. (G สูงขึ้น P5 — นั่นคือโน้ตที่ต้องเขียนเพื่อให้ได้เสียงจริง C) หรือตอบ ก. (F สูงขึ้น P4) จำให้แม่นว่า Horn in F เสียงจริง 'ต่ำลง P5'!",
+      "tutorTrick": "สูตรจำ Horn in F: 'อ่าน C ออกเสียงจริง F ต่ำลงคู่ 5 (P5 Down) | อยากได้เสียงจริงต้องเขียนสูงขึ้นคู่ 5 (P5 Up)!'",
+      "keyConcept": "French Horn in F: Written C = Concert F (ต่ำลง Perfect 5th)"
+    },
+    "verified": true
+  },
+  {
+    "id": 315,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การเรียบเรียงเสียง)",
+    "subtopic": "Octave-Transposing Instruments",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "ข้อใดระบุความสัมพันธ์ระหว่าง 'โน้ตที่เขียน (Written Pitch)' กับ 'เสียงจริง (Concert Pitch)' ของปิกโคโล (Piccolo) และดับเบิลเบส (Double Bass) ได้ถูกต้อง?",
+    "options": [
+      "ก. Piccolo ให้เสียงจริงสูงกว่าที่เขียน 1 ออกเทฟ (8va) ส่วน Double Bass ให้เสียงจริงต่ำกว่าที่เขียน 1 ออกเทฟ (8vb)",
+      "ข. Piccolo ให้เสียงจริงต่ำกว่าที่เขียน 1 ออกเทฟ ส่วน Double Bass ให้เสียงจริงสูงกว่าที่เขียน 1 ออกเทฟ",
+      "ค. ทั้ง Piccolo และ Double Bass ให้เสียงจริงตรงตามที่เขียนทุกประการ (Non-Transposing)",
+      "ง. Piccolo เป็นเครื่องดนตรีคีย์ Bb ส่วน Double Bass เป็นเครื่องดนตรีคีย์ Eb"
+    ],
+    "answerIndex": 0,
+    "legalRef": "การเรียบเรียงเสียง: Octave-Transposing Instruments (Walter Piston, Orchestration)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! เพื่อหลีกเลี่ยงการเขียนเส้นน้อย (Ledger Lines) จำนวนมากจนอ่านยาก Piccolo จึงเขียนต่ำลงมา 1 ออกเทฟ (เสียงจริงสูงกว่าที่เขียน 1 ออกเทฟ) ส่วน Double Bass (รวมถึงกีตาร์คลาสสิกและ Contrabassoon) เขียนสูงขึ้นไป 1 ออกเทฟ (เสียงจริงต่ำกว่าที่เขียน 1 ออกเทฟ)!",
+      "trapCaught": "ระวังจำสลับกันระหว่างโน้ตที่เขียนกับเสียงจริงนะครับ! จำง่ายๆ ตามธรรมชาติเสียงเครื่อง: ปิกโคโลตัวจิ๋วเสียงแหลมปรี๊ด → เสียงจริงสูงกว่าที่เขียน 1 ออกเทฟ | ดับเบิลเบสตัวมหึมาเสียงทุ้มลึก → เสียงจริงต่ำกว่าที่เขียน 1 ออกเทฟ!",
+      "tutorTrick": "สูตรจำเครื่องทรานสโพสออกเทฟ: 'Piccolo (จิ๋ว) = เสียงจริงสูงกว่า 1 ออกเทฟ | Double Bass & Guitar = เสียงจริงต่ำกว่า 1 ออกเทฟ!'",
+      "keyConcept": "Piccolo: เสียงจริงสูงกว่าที่เขียน 1 ออกเทฟ | Double Bass: เสียงจริงต่ำกว่าที่เขียน 1 ออกเทฟ"
+    },
+    "verified": true
+  },
+  {
+    "id": 316,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การจัดวงและดุริยางค์)",
+    "subtopic": "Orchestra Seating & Concertmaster",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "ในวงซิมโฟนีออร์เคสตรามาตรฐาน ตำแหน่ง 'หัวหน้าวง (Concertmaster)' คือนักดนตรีตำแหน่งใด และมีบทบาทสำคัญอย่างไร?",
+    "options": [
+      "ก. นักเป่าโอโบที่ 1 (Principal Oboe) — ทำหน้าที่สั่งจังหวะเริ่มเพลงแทนวาทยกร",
+      "ข. นักไวโอลินที่ 1 (Principal First Violin) ที่นั่งชิดซ้ายมือวาทยกร — นำการตั้งเสียงทั้งวง กำหนดทิศทางคันชักกลุ่มเครื่องสาย และเล่นท่อนโซโล่ไวโอลินของวง",
+      "ค. นักเชลโลที่ 1 (Principal Cello) — ทำหน้าที่ดูแลเอกสารโน้ตเพลงและจัดตารางซ้อม",
+      "ง. นักทิมปานี (Principal Timpanist) — ทำหน้าที่คุมความเร็ว (Tempo) ของวงทั้งหมด"
+    ],
+    "answerIndex": 1,
+    "legalRef": "การจัดวงดุริยางค์สากล: Roles in the Symphony Orchestra (Kamien)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! 'Concertmaster' (หัวหน้าวงออร์เคสตรา) คือนักไวโอลินที่ 1 แถวหน้าสุดชิดซ้ายมือของวาทยกร ก่อนเริ่มแสดงจะเดินออกมารับเสียง A จากโอโบเพื่อนำตั้งเสียงทั้งวง และเป็นผู้กำหนด Bowing ให้กลุ่มเครื่องสายเดินคันชักพร้อมเพรียงกัน!",
+      "trapCaught": "ระวังโดนหลอกด้วยตัวเลือก ก. (Principal Oboe) นะครับ! โอโบเป็น 'ผู้ให้เสียง A ตั้งต้น' แต่ผู้ที่เป็น Concertmaster และเป็นคนยืนสั่งตั้งเสียงทั้งวงคือ 'นักไวโอลินที่ 1' ครับ!",
+      "tutorTrick": "สูตรจำหน้าเวทีออร์เคสตรา: 'Oboe ให้เสียง A | Concertmaster (ไวโอลินที่ 1 ซ้ายมือวาทยกร) นำตั้งเสียง + คุม Bowing!'",
+      "keyConcept": "Concertmaster = Principal First Violin (ซ้ายมือวาทยกร) นำตั้งเสียง คุม Bowing และโซโล่ไวโอลิน"
+    },
+    "verified": true
+  },
+  {
+    "id": 317,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การจัดวงและวงโยธวาทิต)",
+    "subtopic": "Wind Band vs Symphony Orchestra",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "ข้อใดคือความแตกต่างเชิงโครงสร้างเครื่องดนตรีที่สำคัญที่สุดระหว่าง 'วงดุริยางค์เครื่องเป่า / วงโยธวาทิต (Concert Band / Marching Band)' กับ 'วงซิมโฟนีออร์เคสตรา (Symphony Orchestra)'?",
+    "options": [
+      "ก. วงโยธวาทิตไม่มีกลุ่มเครื่องเป่าลมไม้ มีเฉพาะเครื่องเป่าทองเหลืองและกลองเท่านั้น",
+      "ข. วงซิมโฟนีออร์เคสตราไม่มีกลุ่มเครื่องกระทบ (Percussion)",
+      "ค. วงดุริยางค์เครื่องเป่าไม่มีกลุ่มเครื่องสาย (Violin, Viola, Cello) เป็นแกนหลัก แต่ใช้กลุ่มเครื่องเป่าลมไม้ (รวม Saxophone) เครื่องเป่าทองเหลือง (รวม Euphonium/Sousaphone) และเครื่องกระทบเป็นกำลังหลัก",
+      "ง. วงดุริยางค์เครื่องเป่าไม่สามารถบรรเลงบทเพลงแบบหลายท่อนหรือเพลงคลาสสิกได้"
+    ],
+    "answerIndex": 2,
+    "legalRef": "การจัดวงดนตรีสากล: Wind Band & Marching Band Instrumentation (ณัชชา พันธุ์เจริญ)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! หัวใจของ Symphony Orchestra คือกลุ่มเครื่องสาย 4 ชนิด (Strings เป็นกว่าครึ่งวง) ส่วน Concert Band / Marching Band ไม่มี Violin/Viola/Cello แต่ขยายกลุ่ม Woodwinds (เพิ่ม Clarinet section ใหญ่และ Saxophone) และ Brass (เพิ่ม Euphonium/Baritone, Sousaphone/Marching Brass) พร้อม Percussion ครบชุด!",
+      "trapCaught": "กับดักตัวเลือก ก.! วงที่มีเฉพาะทองเหลืองกับกลอง (ไม่มีเครื่องเป่าลมไม้) เรียกว่า 'Brass Band / Drum & Bugle Corps' ไม่ใช่วงโยธวาทิตมาตรฐาน (Marching Band / Wind Band) ที่มีทั้ง Flute, Clarinet และ Saxophone ครับ!",
+      "tutorTrick": "สูตรแยก 3 วงใหญ่: 'Orchestra = มีเครื่องสายนำ | Wind/Marching Band = ลมไม้+ทองเหลือง+กระทบ (ไร้ไวโอลิน) | Brass Band = ทองเหลือง+กระทบ (ไร้ลมไม้)!'",
+      "keyConcept": "Wind/Marching Band = Woodwinds (รวม Saxophone) + Brass + Percussion ไม่มีกลุ่มเครื่องสายเป็นแกนหลัก"
+    },
+    "verified": true
+  },
+  {
+    "id": 318,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ดนตรีแจ๊สและคอมโบ)",
+    "subtopic": "Jazz Rhythm Section",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "ในการจัดวงดนตรีแจ๊ส (Jazz Combo หรือ Big Band) กลุ่มเครื่องดนตรีที่ทำหน้าที่เป็น 'Rhythm Section' เพื่อวางฐานจังหวะ (Groove) และโครงสร้างคอร์ดประสาน (Comping) ประกอบด้วยเครื่องดนตรีใดเป็นหลัก?",
+    "options": [
+      "ก. ทรัมเป็ต, แซกโซโฟน และทรอมโบน",
+      "ข. ฟลูต, คลาริเน็ต และไวโอลิน",
+      "ค. แซกโซโฟน, เบส และกลองทิมปานี",
+      "ง. เปียโน (หรือกีตาร์), ดับเบิลเบส (หรือเบสไฟฟ้า) และกลองชุด (Drum Set)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ดนตรีแจ๊สและการจัดวง: Jazz Combo & Big Band Structure (Mark Gridley, Jazz Styles)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! Rhythm Section ในวงแจ๊สคือ 'หัวใจและโครงกระดูกของวง' ประกอบด้วย (1) Piano/Guitar เล่นคอร์ด Comping (2) Double Bass/Electric Bass เดิน Walking Bass เชื่อมคอร์ดและจังหวะ และ (3) Drum Set คุมจังหวะ Swing บน Ride Cymbal และ Hi-Hat (จังหวะ 2 และ 4)!",
+      "trapCaught": "อย่าสับสนกับตัวเลือก ก. (Trumpet, Saxophone, Trombone) ซึ่งคือกลุ่ม 'Frontline / Horn Section' ที่ทำหน้าที่เล่นทำนองหลักและด้นสด (Improvisation) ครับ!",
+      "tutorTrick": "สูตรจำวงแจ๊ส: 'Rhythm Section = เปียโน/กีตาร์ (Comp) + เบส (Walk) + กลองชุด (Swing) | Horn Section = แซกฯ ทรัมเป็ต ทรอมโบน!'",
+      "keyConcept": "Jazz Rhythm Section = Piano/Guitar (Comping), Bass (Walking Bass), Drum Set"
+    },
+    "verified": true
+  },
+  {
+    "id": 319,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การอำนวยเพลง)",
+    "subtopic": "Conducting Pattern (4/4 Time)",
+    "isTrap": true,
+    "trapRate": "81%",
+    "question": "ตามมาตรฐานสากลของการอำนวยเพลง (Conducting) ในอัตราจังหวะ 4/4 ทิศทางการเคลื่อนไหวมือขวาของวาทยกรในจังหวะที่ 1 – 2 – 3 – 4 เรียงตามลำดับอย่างไร?",
+    "options": [
+      "ก. ลง (1) → เข้าใน/ซ้าย (2) → ออกนอก/ขวา (3) → ขึ้นบน (4)",
+      "ข. ลง (1) → ออกนอก/ขวา (2) → เข้าใน/ซ้าย (3) → ขึ้นบน (4)",
+      "ค. ขึ้นบน (1) → ลง (2) → ซ้าย (3) → ขวา (4)",
+      "ง. ซ้าย (1) → ขวา (2) → ลง (3) → ขึ้นบน (4)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "การอำนวยเพลง: Standard Beat Patterns (Elizabeth Green, The Modern Conductor)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! ผังมือขวาจังหวะ 4/4 มาตรฐานสากลคือ '1 ลงตรง (Downbeat) → 2 ปัดเข้าหาลำตัว (ซ้าย) → 3 กวาดออกนอกลำตัว (ขวา) → 4 ยกขึ้นบน (Upbeat)' ซึ่งจังหวะที่ 3 (จังหวะรองหนัก) จะเปิดกว้างออกด้านนอกเพื่อส่งพลังสู่จังหวะที่ 4!",
+      "trapCaught": "กับดัก 81% ที่คนสอบพลาดประจำ! สลับจังหวะที่ 2 กับ 3 ไปตอบ ข. (ขวาแล้วค่อยซ้าย) จำกฎเหล็กของการอำนวยเพลงไว้เลยว่า 'จังหวะที่ 1 ลงเสมอ และจังหวะรองสุดท้าย (จังหวะ 2 ใน 3/4, จังหวะ 3 ใน 4/4) ต้องกวาดออกด้านนอก (ขวา) เสมอ'!",
+      "tutorTrick": "สูตรจำมือขวา 4/4: '1 ลง – 2 เข้า (ซ้าย) – 3 ออก (ขวา) – 4 ขึ้น!' (ท่อง: ลง–เข้า–ออก–ขึ้น)",
+      "keyConcept": "Conducting 4/4 (มือขวา): 1 Down → 2 Left (In) → 3 Right (Out) → 4 Up"
+    },
+    "verified": true
+  },
+  {
+    "id": 320,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การจัดวงและดุริยางค์)",
+    "subtopic": "Orchestra Tuning (Oboe A = 440 Hz)",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "เหตุใดวงซิมโฟนีออร์เคสตราทั่วโลกจึงนิยมใช้ 'โอโบ (Oboe)' เป็นเครื่องดนตรีให้เสียงมาตรฐาน (Concert A = 440 Hz) ในการตั้งเสียงทั้งวงก่อนเริ่มการแสดง?",
+    "options": [
+      "ก. เพราะโอโบเป็นเครื่องดนตรีที่มีความดังมากที่สุดในวงออร์เคสตรา",
+      "ข. เพราะโอโบมีสีสันเสียงแหลมคมพุ่งชัดเจน (Penetrating Timbre) ได้ยินชัดทั่วทั้งวง และมีระดับเสียงคงที่ปรับเปลี่ยนได้น้อยกว่าเครื่องดนตรีอื่น",
+      "ค. เพราะโอโบเป็นเครื่องดนตรีชิ้นเดียวในวงที่ไม่ใช่ Transposing Instrument",
+      "ง. เพราะโอโบเล่นได้เฉพาะโน้ตเสียง A ในช่วงเสียงกลางเท่านั้น"
+    ],
+    "answerIndex": 1,
+    "legalRef": "การจัดวงดุริยางค์สากล: Orchestra Tuning Procedure (Adler)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! โอโบมีคลื่นเสียงที่อุดมด้วย Overtones คมชัด (Penetrating) แทรกทะลุเสียงอื่นได้ดีเยี่ยม และโครงสร้างท่อลมกับลิ้นคู่ทำให้ปรับดึงท่อเพื่อเปลี่ยนระดับเสียงได้จำกัดกว่าเครื่องอื่น ทั้งวงจึงยึดเสียง A จากโอโบเป็นหลัก (ยกเว้นเมื่อมีเปียโนร่วมบรรเลง จะยึดเสียง A จากเปียโนแทนเพราะเปียโนปรับเสียงบนเวทีไม่ได้)!",
+      "trapCaught": "ระวังโดนหลอกด้วย ค. (Flute, Bassoon, Violin ฯลฯ ก็เป็น Non-Transposing เหมือนกัน) หรือ ก. (Brass ดังกว่า Oboe เยอะครับ)!",
+      "tutorTrick": "สูตรจำตั้งเสียงวง: 'Oboe ให้ A440 เพราะเสียงคมพุ่งชัด+จูนเปลี่ยนยาก (แต่ถ้ามีเปียโนคอนแชร์โต ให้ยึดเสียง A จากเปียโนแทน)!'",
+      "keyConcept": "Oboe ให้เสียงตั้งวง (A=440 Hz) เพราะเสียงคมพุ่งชัดได้ยินทั่ววงและระดับเสียงคงที่"
+    },
+    "verified": true
+  },
+  {
+    "id": 321,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การดูแลรักษาเครื่องดนตรี)",
+    "subtopic": "Instrument Care & Maintenance",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "ข้อใดคือวิธีดูแลรักษา 'เครื่องเป่าลมไม้ (เช่น Clarinet/Saxophone)' และ 'เครื่องสาย (เช่น Violin/Cello)' หลังการฝึกซ้อมในโรงเรียนที่ถูกต้องตามหลักวิชาชีพครูสอนดนตรี?",
+    "options": [
+      "ก. คาลิ้นไม้ติดไว้กับปากเป่าเพื่อให้ชื้นอยู่เสมอ และขันหางม้าคันชักให้ตึงตลอดเวลาเพื่อไม่ให้เสียทรง",
+      "ข. นำตัวเครื่องเป่าลมไม้แช่น้ำอุ่นหลังซ้อม และใช้น้ำมันเครื่องทาที่สายไวโอลินป้องกันสนิม",
+      "ค. ถอดลิ้นไม้เก็บในกล่องลิ้น (Reed Case) พร้อมดึงผ้าเช็ดความชื้นในท่อ (Swab) ออกทุกครั้ง ส่วนเครื่องสายให้คลายหางม้าคันชัก (Loosen Bow) และเช็ดผงยางสนออกจากตัวเครื่อง",
+      "ง. เก็บเครื่องเป่าลมไม้ทันทีโดยไม่ต้องเช็ดความชื้น และเก็บไวโอลินไว้ในที่แดดส่องถึงเพื่อไล่ความชื้น"
+    ],
+    "answerIndex": 2,
+    "legalRef": "การจัดการและบำรุงรักษาเครื่องดนตรีในสถานศึกษา (คู่มือครูวงโยธวาทิตและดุริยางค์สากล)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! ความชื้นที่ค้างในท่อ Woodwinds จะทำให้แผ่นนวม (Pads) บวมเปื่อยและเกิดเชื้อรา จึงต้องถอดลิ้นเก็บและดึงผ้า Swab เช็ดแห้งทุกครั้ง ส่วนคันชักไวโอลิน/เชลโลต้อง 'คลายเกลียวหางม้า' หลังเล่นเสมอ เพื่อไม่ให้แรงตึงดึงไม้คันชักจนโค้งงอเสียรูป (Warp) และเช็ดผงยางสน (Rosin) กันคราบกัดสีไม้!",
+      "trapCaught": "กับดักความเข้าใจผิด! นักเรียนใหม่มักลืมคลายคันชัก (ก.) หรือคาลิ้นติดปากเป่าไว้ ซึ่งทำให้คันชักโก่งเสียถาวรและลิ้นไม้ขึ้นราอย่างรวดเร็ว!",
+      "tutorTrick": "สูตรดูแลเครื่องดนตรีหลังซ้อม: 'ลมไม้ = ถอดลิ้น + ดึง Swab แห้ง | เครื่องสาย = คลายคันชัก + เช็ดยางสน!'",
+      "keyConcept": "Woodwinds: ถอดลิ้น + เช็ด Swab ทุกครั้ง | Strings: คลายหางม้าคันชัก + เช็ดผงยางสนหลังเล่น"
+    },
+    "verified": true
+  },
+  {
+    "id": 322,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ศัพท์สังคีต)",
+    "subtopic": "Tempo Markings (ลำดับความเร็ว)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "ข้อใดเรียงลำดับศัพท์กำหนดความเร็ว (Tempo Markings) จาก 'ช้าที่สุดไปหาเร็วที่สุด' ได้ถูกต้องสมบูรณ์?",
+    "options": [
+      "ก. Adagio → Largo → Moderato → Andante → Allegro → Presto",
+      "ข. Largo → Andante → Adagio → Moderato → Presto → Allegro",
+      "ค. Largo → Adagio → Moderato → Andante → Allegro → Presto",
+      "ง. Largo → Adagio → Andante → Moderato → Allegro → Presto"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ศัพท์สังคีตสากล: Standard Italian Tempo Markings (ณัชชา พันธุ์เจริญ)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! ไล่ลำดับความเร็วมาตรฐานจากช้าไปเร็ว: Largo (ช้ามากและกว้างขวาง ~40–60 BPM) → Adagio (ช้าและสงบ ~66–76 BPM) → Andante (ช้าปานกลางเหมือนจังหวะเดิน ~76–108 BPM) → Moderato (ปานกลาง ~108–120 BPM) → Allegro (เร็ว ร่าเริง ~120–168 BPM) → Presto (เร็วมาก ~168–200 BPM)!",
+      "trapCaught": "จุดที่พลาดบ่อยสุดคือการสลับคู่ 'Adagio กับ Andante' (ข.) และคู่ 'Andante กับ Moderato' (ค.) จำไว้ว่า Andante แปลว่า 'เดิน' ซึ่งเร็วกว่า Adagio แต่ช้ากว่า Moderato ครับ!",
+      "tutorTrick": "สูตรจำลำดับ Tempo (LAAMAP): 'Largo (ช้าสุด) → Adagio (ช้า) → Andante (เดิน) → Moderato (กลาง) → Allegro (เร็ว) → Presto (เร็วปรี๊ด)!'",
+      "keyConcept": "ลำดับ Tempo ช้า→เร็ว: Largo < Adagio < Andante < Moderato < Allegro < Presto"
+    },
+    "verified": true
+  },
+  {
+    "id": 323,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ศัพท์สังคีต)",
+    "subtopic": "Dynamics: Fortepiano (fp)",
+    "isTrap": true,
+    "trapRate": "80%",
+    "question": "เครื่องหมายกำหนดความดัง-เบา 'fp' (Fortepiano) ที่กำกับไว้ใต้ตัวโน้ตยาว 1 ตัว มีความหมายในการปฏิบัติอย่างไร?",
+    "options": [
+      "ก. เล่นเสียงแรกให้ดังทันที (f) แล้วลดระดับความดังลงเป็นเบา (p) ทันทีในโน้ตตัวเดียวกัน",
+      "ข. เล่นด้วยระดับความดังปานกลาง (เหมือน mf)",
+      "ค. ค่อยๆ ลดความดังลงอย่างช้าๆ จากดังไปหาเบาตลอดทั้งห้องเพลง",
+      "ง. เล่นรอบแรกด้วยเสียงดัง (f) และเมื่อย้อนกลับมาเล่นรอบสองให้เล่นเสียงเบา (p)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ศัพท์สังคีตสากล: Dynamics — Fortepiano (fp) (Grove Music Online)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! 'fp' (Fortepiano) คือการโจมตีหัวโน้ตให้ดังชัดเจน (`f`) แล้วดรอปลงเป็นเบา (`p`) ทันทีแบบฉับพลัน (มักตามด้วย crescendo เพื่อสร้างแรงกดดันทางอารมณ์ในดนตรียุคคลาสสิก–โรแมนติก เช่น งานของ Beethoven)!",
+      "trapCaught": "กับดัก 80%! หลายคนเผลอคิดว่า fp คือค่อยๆ เบาลง (ค. — นั่นคือ `dim.` / `decresc.`) หรือเล่นรอบแรกดังรอบสองเบา (ง. — นั่นคือ `f - p` มีขีดคั่น) ส่วน `fp` ติดกันคือ 'ดังปุ๊บ เบาปั๊บ' ในโน้ตเดียวครับ!",
+      "tutorTrick": "สูตรจำ fp vs sfz: 'fp = ดังปุ๊บเบาปั๊บในโน้ตเดียว | sfz (Sforzando) = เน้นกระแทกแรงทันที!'",
+      "keyConcept": "fp (Fortepiano) = ดังทันทีแล้วลดเป็นเบาทันทีในตัวโน้ตเดียวกัน"
+    },
+    "verified": true
+  },
+  {
+    "id": 324,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ศัพท์สังคีต)",
+    "subtopic": "Articulation: Tenuto",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "เครื่องหมายกำหนดลักษณะการบรรเลง (Articulation) รูป 'ขีดสั้นแนวนอน (—)' ที่วางอยู่เหนือหรือใต้หัวตัวโน้ตเรียกว่าอะไร และสั่งให้นักดนตรีปฏิบัติอย่างไร?",
+    "options": [
+      "ก. Staccato — บรรเลงให้สั้นกระชับและขาดจากโน้ตตัวถัดไป",
+      "ข. Tenuto — บรรเลงให้เต็มค่าความยาวของตัวโน้ตอย่างสมบูรณ์ (Full Value) พร้อมเน้นน้ำหนักเล็กน้อย",
+      "ค. Marcato — บรรเลงโดยเน้นกระแทกอย่างหนักหน่วงกว่า Accent ปกติ",
+      "ง. Fermata — ยืดความยาวเสียงออกไปตามดุลพินิจของวาทยกรหรือผู้บรรเลง"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ศัพท์สังคีตสากล: Articulation Markings (Benward & Saker)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! 'Tenuto' (ภาษาอิตาลีแปลว่า 'คงไว้ / ยึดไว้') ใช้สัญลักษณ์ขีดสั้นแนวนอน (`—`) สั่งให้เล่นโน้ตนั้นเต็มความยาวค่าตัวโน้ตไม่ตัดหางสั้น พร้อมให้น้ำหนักอุ่นๆ เล็กน้อย!",
+      "trapCaught": "ระวังสับสนสัญลักษณ์ทั้ง 4 ตัว! จุด (`.`) = Staccato (สั้นกระชับ) | ขีด (`—`) = Tenuto (เต็มค่า) | หมวกแหลม (`^`) = Marcato (เน้นหนัก) | โค้งมีจุด (`𝄐`) = Fermata (ยืดเสียง)!",
+      "tutorTrick": "สูตรจำ 4 Articulation: 'จุด (.) = Staccato สั้น | ขีด (—) = Tenuto เต็มค่า | > = Accent | ^ = Marcato เน้นหนักสุด!'",
+      "keyConcept": "Tenuto (—) = บรรเลงเต็มค่าความยาวตัวโน้ต (Full Value) พร้อมเน้นน้ำหนักเล็กน้อย"
+    },
+    "verified": true
+  },
+  {
+    "id": 325,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ศัพท์สังคีต)",
+    "subtopic": "Repeat Navigation: D.S. al Coda vs D.C.",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "เมื่อพบคำสั่ง 'D.S. al Coda' (Dal Segno al Coda) บนแผ่นโน้ตเพลง นักดนตรีจะต้องปฏิบัติตามลำดับอย่างไรจึงจะถูกต้อง?",
+    "options": [
+      "ก. ย้อนกลับไปเล่นตั้งแต่ห้องแรกสุดของบทเพลง จนถึงคำว่า Fine แล้วหยุด",
+      "ข. ย้อนกลับไปเล่นตั้งแต่ห้องแรกสุดของบทเพลง จนถึง To Coda แล้วกระโดดไปเล่นท่อน Coda",
+      "ค. ย้อนกลับไปเล่นจากเครื่องหมาย 'เซญโญ (Segno: 𝄋)' เล่นต่อจนถึงคำสั่ง To Coda แล้วกระโดดข้ามไปเล่นท่อน Coda จนจบ",
+      "ง. ข้ามท่อนที่กำลังเล่นอยู่ไปเริ่มที่ท่อน Coda ทันทีโดยไม่ต้องย้อนกลับ"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ทฤษฎีดนตรีสากล: Repeat Signs & Navigation (ณัชชา พันธุ์เจริญ)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! 'D.S.' ย่อมาจาก *Dal Segno* แปลว่า 'จากเครื่องหมาย (Segno: 𝄋)' ดังนั้นต้องย้อนไปเริ่มที่เครื่องหมาย 𝄋 (ไม่ใช่ห้องแรกของเพลง) แล้วเล่นเรื่อยมาจนเจอ `To Coda` จึงกระโดดข้ามไปยังท่อนปิดท้าย `Coda` (⊕) จนจบเพลง!",
+      "trapCaught": "กับดักตัวอักษรเดียว! หลายคนอ่านผ่านๆ แล้วจำสลับ `D.C.` (Da Capo = ย้อนไปหัวเพลง/ห้องแรกสุด) กับ `D.S.` (Dal Segno = ย้อนไปเครื่องหมาย 𝄋) ระวังตัว C กับตัว S ให้ดีนะครับ!",
+      "tutorTrick": "สูตรจำ D.C. vs D.S.: 'D.C. (Capo = หัว) ย้อนไปห้องแรกสุด | D.S. (Segno = สัญลักษณ์) ย้อนไปที่ตัว S ขีดฆ่า (𝄋)!'",
+      "keyConcept": "D.S. al Coda = ย้อนไปเครื่องหมาย Segno (𝄋) → เล่นถึง To Coda → กระโดดไป Coda จนจบ"
+    },
+    "verified": true
+  },
+  {
+    "id": 326,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ศัพท์สังคีต)",
+    "subtopic": "Tempo Expression: Rubato",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "ศัพท์สังคีตว่า 'Rubato' (หรือ Tempo Rubato) ซึ่งนิยมใช้มากในการบรรเลงดนตรียุคโรแมนติก มีความหมายตรงกับข้อใด?",
+    "options": [
+      "ก. ค่อยๆ ลดความเร็วของเพลงลงอย่างต่อเนื่องจนหยุดนิ่ง",
+      "ข. ค่อยๆ เร่งความเร็วของเพลงให้เร็วขึ้นเรื่อยๆ",
+      "ค. กลับมาบรรเลงด้วยความเร็วเดิมก่อนหน้าที่จะมีการเปลี่ยนความเร็ว",
+      "ง. การยืดหยุ่นความเร็วของจังหวะอย่างอิสระ (ขโมยเวลาจากโน้ตหนึ่งไปคืนให้อีกโน้ตหนึ่ง) เพื่อถ่ายทอดอารมณ์เพลง"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ศัพท์สังคีตสากล: Expressive Tempo Markings (Grove Music Online)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! 'Rubato' มาจากภาษาอิตาลีแปลว่า 'ถูกขโมย (Robbed Time)' คือการยืดและหดจังหวะอย่างมีศิลปะ (เร่งนิด–หน่วงหน่อยอย่างสมดุลในวลีเพลง) เพื่อให้ทำนองมีชีวิตชีวาเหมือนลมหายใจ โดยยังคงภาพรวมของจังหวะหลักไว้!",
+      "trapCaught": "อย่าสับสนกับศัพท์เปลี่ยนความเร็วอื่นๆ นะครับ! ก. = Ritardando / Rallentando (ค่อยๆ ช้าลง), ข. = Accelerando (ค่อยๆ เร็วขึ้น), ค. = A Tempo (กลับความเร็วเดิม)!",
+      "tutorTrick": "สูตรจำศัพท์ความเร็ว 4 คำ: 'Rit. = ช้าลง | Accel. = เร็วขึ้น | A Tempo = กลับเร็วเดิม | Rubato = ยืดหยุ่นอิสระ (ขโมยเวลา)!'",
+      "keyConcept": "Rubato (Robbed Time) = การยืดหยุ่นจังหวะอย่างมีศิลปะเพื่อสื่ออารมณ์เพลง"
+    },
+    "verified": true
+  },
+  {
+    "id": 327,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (โสตทักษะและอคูสติกส์)",
+    "subtopic": "Acoustics: Timbre & Overtones",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "เมื่อไวโอลินและฟลูตบรรเลงโน้ตตัว 'A4' ที่ความถี่พื้นฐาน 440 Hz และความดังเท่ากันทุกประการ แต่ผู้ฟังยังคงแยกแยะออกทันทีว่าเสียงใดคือไวโอลินและเสียงใดคือฟลูต ปรากฏการณ์นี้เกิดจากคุณสมบัติใดของเสียง?",
+    "options": [
+      "ก. สีสันของเสียง (Timbre / Tone Color) ซึ่งเกิดจากสัดส่วนความเข้มของคลื่นเสียงประสานย่อย (Overtones / Harmonics) ที่แตกต่างกัน",
+      "ข. ระดับเสียง (Pitch) ซึ่งขึ้นอยู่กับความถี่มูลฐาน (Fundamental Frequency)",
+      "ค. ความดัง-เบา (Dynamics) ซึ่งขึ้นอยู่กับแอมพลิจูดของคลื่นเสียง",
+      "ง. ความยาวเสียง (Duration) ซึ่งขึ้นอยู่กับเวลาในการสั่นสะเทือน"
+    ],
+    "answerIndex": 0,
+    "legalRef": "โสตทักษะและอคูสติกส์ดนตรี: Properties of Sound — Timbre (Kamien)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! แม้โน้ตจะมีความถี่พื้นฐาน (Pitch = 440 Hz) และแอมพลิจูด (Dynamics) เท่ากันเป๊ะ แต่โครงสร้างและวัสดุของเครื่องดนตรีแต่ละชนิดจะขับเน้นคลื่นเสียงประสานย่อย (Overtones/Harmonics) ในสัดส่วนที่ต่างกัน เกิดเป็นเอกลักษณ์เฉพาะตัวที่เรียกว่า 'Timbre (สีสันของเสียง)'!",
+      "trapCaught": "โจทย์ดักล็อกไว้แล้วว่าความถี่ (Pitch) และความดัง (Amplitude) เท่ากัน ดังนั้นตัด ข. และ ค. ทิ้งได้ทันที เหลือเพียง 'Timbre / Overtones' ครับ!",
+      "tutorTrick": "สูตรจำ 4 คุณสมบัติเสียง: 'ความถี่ = Pitch (สูง-ต่ำ) | แอมพลิจูด = Dynamics (ดัง-เบา) | เวลา = Duration (สั้น-ยาว) | Overtones = Timbre (สีสันเสียง)!'",
+      "keyConcept": "Timbre (สีสันเสียง) เกิดจากสัดส่วนของ Overtones/Harmonics ทำให้แยกเสียงเครื่องดนตรีแต่ละชนิดได้แม้ Pitch และความดังเท่ากัน"
+    },
+    "verified": true
+  },
+  {
+    "id": 328,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (โสตทักษะและอคูสติกส์)",
+    "subtopic": "Harmonic Series (Overtone Series)",
+    "isTrap": true,
+    "trapRate": "83%",
+    "question": "ตามหลักอนุกรมฮาร์มอนิก (Harmonic Series) หากสายเครื่องดนตรีสั่นสะเทือนด้วยความถี่มูลฐาน (1st Harmonic) เท่ากับ 110 Hz (เสียง A2) ความถี่ของฮาร์มอนิกที่ 2 (สูงขึ้น 1 ออกเทฟ) และฮาร์มอนิกที่ 3 (สูงขึ้น 1 ออกเทฟ + คู่ 5 เพอร์เฟกต์) จะมีค่าเท่าใดตามลำดับ?",
+    "options": [
+      "ก. 220 Hz และ 440 Hz",
+      "ข. 165 Hz และ 220 Hz",
+      "ค. 220 Hz และ 330 Hz",
+      "ง. 330 Hz และ 440 Hz"
+    ],
+    "answerIndex": 2,
+    "legalRef": "โสตทักษะและอคูสติกส์ดนตรี: The Harmonic Series (Benward & Saker)",
+    "aiExplanation": {
+      "correct": "เฉียบมากครับ! อนุกรมฮาร์มอนิกเป็นพหุคูณจำนวนเต็มของความถี่มูลฐาน (`f, 2f, 3f, 4f, ...`) ดังนั้นเมื่อ `f = 110 Hz`: ฮาร์มอนิกที่ 2 = `2 × 110 = 220 Hz` (A3, คู่ 8) และฮาร์มอนิกที่ 3 = `3 × 110 = 330 Hz` (E4, คู่ 8 + คู่ 5)!",
+      "trapCaught": "กับดัก 83%! หลายคนเผลอคูณ 2 ซ้ำจาก 220 เป็น 440 Hz (ก.) ทั้งที่ 440 Hz คือ 'ฮาร์มอนิกที่ 4' (`4 × 110` = สูงขึ้น 2 ออกเทฟ: A4) ไม่ใช่ฮาร์มอนิกที่ 3 ครับ!",
+      "tutorTrick": "สูตรจำ Harmonic Series: 'คูณเลขลำดับตรงๆ (1f, 2f, 3f, 4f): 110 → 220 (คู่ 8) → 330 (คู่ 12) → 440 (2 คู่ 8)!'",
+      "keyConcept": "Harmonic Series = พหุคูณจำนวนเต็ม (1f, 2f, 3f, 4f): 110 Hz → 220 Hz (2nd) → 330 Hz (3rd)"
+    },
+    "verified": true
+  },
+  {
+    "id": 329,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (โสตทักษะ)",
+    "subtopic": "Solfège: Movable-Do vs Fixed-Do",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "ในการฝึกโสตทักษะและการร้องโน้ต (Sight-Singing / Solfège) ข้อใดอธิบายความแตกต่างระหว่างระบบ 'Movable-Do' กับ 'Fixed-Do' ได้ถูกต้อง?",
+    "options": [
+      "ก. Movable-Do กำหนดให้เสียง C เท่านั้นที่ร้องว่า Do เสมอ ส่วน Fixed-Do เปลี่ยนเสียง Do ไปตามคีย์เพลง",
+      "ข. Movable-Do ใช้สำหรับเครื่องดนตรีเท่านั้น ส่วน Fixed-Do ใช้สำหรับนักร้องประสานเสียงเท่านั้น",
+      "ค. ทั้งสองระบบเหมือนกันทุกประการ ต่างกันเฉพาะการใช้ในทวีปยุโรปและอเมริกา",
+      "ง. Movable-Do กำหนดให้โน้ตขั้นที่ 1 (Tonic) ของทุกคีย์เมเจอร์ร้องว่า Do เสมอ (เน้นหน้าที่คอร์ดและขั้นคู่) ส่วน Fixed-Do กำหนดให้โน้ตเสียง C เท่านั้นที่ร้องว่า Do ไม่ว่าจะอยู่ในคีย์ใดก็ตาม"
+    ],
+    "answerIndex": 3,
+    "legalRef": "โสตทักษะและการสอนดนตรี: Solfège Systems — Movable-Do vs Fixed-Do (Kodály / Sight-Singing)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! 'Movable-Do' (โดเคลื่อนที่ — ใช้แพร่หลายในแนว Kodály และโรงเรียนทั่วไป) ให้โน้ต Tonic ของทุกคีย์เมเจอร์เป็น 'Do' (เช่น คีย์ G Major ร้อง G=Do, A=Re, B=Mi) ช่วยให้เข้าใจหน้าที่ขั้นคู่และทฤษฎีง่าย ส่วน 'Fixed-Do' (โดคงที่ — นิยมในสถาบันดนตรีฝรั่งเศส/อิตาลี/รัสเซีย) ล็อกให้ C=Do ตลอดกาลช่วยพัฒนาความจำระดับเสียง (Pitch Memory)!",
+      "trapCaught": "ระวังสลับนิยามในตัวเลือก ก. นะครับ! แปลตรงตัวภาษาอังกฤษก็ตอบได้ทันที: Movable = เคลื่อนที่ได้ (Do วิ่งตาม Tonic ของคีย์) | Fixed = ล็อกตายตัว (C = Do เสมอ)!",
+      "tutorTrick": "สูตรจำ Solfège: 'Movable-Do = Do วิ่งตามคีย์ (Tonic = Do) | Fixed-Do = ล็อกตาย C = Do ตลอดชีวิต!'",
+      "keyConcept": "Movable-Do: Tonic ทุกคีย์เมเจอร์ = Do | Fixed-Do: โน้ต C เท่านั้น = Do ในทุกคีย์"
+    },
+    "verified": true
+  },
+  {
+    "id": 330,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (หลักสูตรแกนกลางฯ สาระดนตรี)",
+    "subtopic": "มาตรฐานการเรียนรู้ ศ 2.1 vs ศ 2.2",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "ตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 กลุ่มสาระการเรียนรู้ศิลปะ สาระที่ 2 ดนตรี ข้อใดระบุขอบเขตของมาตรฐาน 'ศ 2.1' และ 'ศ 2.2' ได้ถูกต้อง?",
+    "options": [
+      "ก. ศ 2.1 เน้นประวัติศาสตร์และวัฒนธรรมดนตรี ส่วน ศ 2.2 เน้นการขับร้องและบรรเลงสร้างสรรค์",
+      "ข. ศ 2.1 เน้นดนตรีไทยพื้นบ้าน ส่วน ศ 2.2 เน้นดนตรีสากลและวงออร์เคสตรา",
+      "ค. ศ 2.1 เน้นทฤษฎีโน้ตสากลเท่านั้น ส่วน ศ 2.2 เน้นการแสดงนาฏศิลป์ประกอบดนตรี",
+      "ง. ศ 2.1 เน้นความเข้าใจ การแสดงออก ปฏิบัติ สร้างสรรค์ และวิพากษ์วิจารณ์คุณค่าดนตรี ส่วน ศ 2.2 เน้นความสัมพันธ์ระหว่างดนตรี ประวัติศาสตร์ และวัฒนธรรม"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (กลุ่มสาระการเรียนรู้ศิลปะ สาระที่ 2 ดนตรี)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! มาตรฐานสาระดนตรีมี 2 มาตรฐานชัดเจนคือ 'ศ 2.1' (เข้าใจและแสดงออกทางดนตรีอย่างสร้างสรรค์ วิเคราะห์ วิพากษ์วิจารณ์คุณค่าดนตรี ถ่ายทอดความรู้สึกอย่างอิสระ และประยุกต์ใช้ในชีวิตประจำวัน) และ 'ศ 2.2' (เข้าใจความสัมพันธ์ระหว่างดนตรี ประวัติศาสตร์ และวัฒนธรรม เห็นคุณค่ามรดกทางวัฒนธรรมและภูมิปัญญา)!",
+      "trapCaught": "กับดักสลับเลขมาตรฐาน! จำหลักการตั้งรหัสของกลุ่มสาระศิลปะไว้เลยว่า เลข '.1' (ศ 1.1, ศ 2.1, ศ 3.1) จะเป็นเรื่อง 'การปฏิบัติ-สร้างสรรค์-แสดงออก' เสมอ ส่วนเลข '.2' (ศ 1.2, ศ 2.2, ศ 3.2) จะเป็นเรื่อง 'ประวัติศาสตร์-วัฒนธรรม-ภูมิปัญญา' เสมอครับ!",
+      "tutorTrick": "สูตรจำรหัสกลุ่มสาระศิลปะ: 'ลงท้าย .1 = ปฏิบัติ/สร้างสรรค์ | ลงท้าย .2 = ประวัติศาสตร์/วัฒนธรรม (ใช้ได้ทั้ง ศ 1, ศ 2, ศ 3)!'",
+      "keyConcept": "ศ 2.1 = แสดงออก/ปฏิบัติ/สร้างสรรค์/วิพากษ์คุณค่า | ศ 2.2 = ดนตรีกับประวัติศาสตร์และวัฒนธรรม"
+    },
+    "verified": true
+  },
+  {
+    "id": 331,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (หลักสูตรแกนกลางฯ สาระดนตรี)",
+    "subtopic": "โครงสร้างกลุ่มสาระการเรียนรู้ศิลปะ",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "ตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 กลุ่มสาระการเรียนรู้ศิลปะประกอบด้วยกี่สาระ และเรียงลำดับรหัสสาระที่ 1 – 2 – 3 อย่างไร?",
+    "options": [
+      "ก. 3 สาระ — สาระที่ 1 ทัศนศิลป์ (ศ 1.1–1.2), สาระที่ 2 ดนตรี (ศ 2.1–2.2), สาระที่ 3 นาฏศิลป์ (ศ 3.1–3.2)",
+      "ข. 3 สาระ — สาระที่ 1 ดนตรี (ศ 1.1–1.2), สาระที่ 2 ทัศนศิลป์ (ศ 2.1–2.2), สาระที่ 3 นาฏศิลป์ (ศ 3.1–3.2)",
+      "ค. 4 สาระ — ทัศนศิลป์, ดนตรีไทย, ดนตรีสากล และนาฏศิลป์",
+      "ง. 3 สาระ — สาระที่ 1 ทัศนศิลป์, สาระที่ 2 นาฏศิลป์, สาระที่ 3 ดนตรี"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (กลุ่มสาระการเรียนรู้ศิลปะ)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! กลุ่มสาระการเรียนรู้ศิลปะมี 3 สาระ 6 มาตรฐาน เรียงลำดับตายตัวคือ สาระที่ 1 ทัศนศิลป์ (`ศ 1.1, ศ 1.2`) → สาระที่ 2 ดนตรี (`ศ 2.1, ศ 2.2` รวมทั้งดนตรีไทยและสากล) → สาระที่ 3 นาฏศิลป์ (`ศ 3.1, ศ 3.2`)!",
+      "trapCaught": "ระวังตัวเลือก ค. ที่หลอกว่าแยกดนตรีไทยกับดนตรีสากลเป็นคนละสาระนะครับ! ในหลักสูตรแกนกลางฯ รวมทั้งดนตรีไทยและดนตรีสากลไว้ใน 'สาระที่ 2 ดนตรี' สาระเดียวกัน!",
+      "tutorTrick": "สูตรจำ 3 สาระศิลปะ (ท–ด–น): '1 ทัศนศิลป์ (ศ 1) – 2 ดนตรี (ศ 2) – 3 นาฏศิลป์ (ศ 3)!'",
+      "keyConcept": "กลุ่มสาระศิลปะ 3 สาระ 6 มาตรฐาน: ศ 1 ทัศนศิลป์ | ศ 2 ดนตรี | ศ 3 นาฏศิลป์"
+    },
+    "verified": true
+  },
+  {
+    "id": 332,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (หลักสูตรแกนกลางฯ สาระดนตรี)",
+    "subtopic": "ตัวชี้วัดระหว่างทางและตัวชี้วัดปลายทาง",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "ตามแนวทางการจัดการเรียนรู้ตาม 'ตัวชี้วัดระหว่างทางและตัวชี้วัดปลายทาง' ของ สพฐ. ครูสอนดนตรีควรนำ 'ตัวชี้วัดระหว่างทาง' มาใช้ประโยชน์ในการจัดการเรียนการสอนอย่างไร?",
+    "options": [
+      "ก. ตัดทิ้งไม่ต้องนำมาสอนในห้องเรียน ให้สอนเฉพาะตัวชี้วัดปลายทางเพื่อลดภาระงาน",
+      "ข. ใช้จัดกิจกรรมการเรียนรู้และประเมินเพื่อพัฒนาผู้เรียนระหว่างเรียน (Formative Assessment) ปูพื้นฐานทักษะก่อนนำไปสู่การตัดสินผลการเรียนที่ตัวชี้วัดปลายทาง",
+      "ค. ใช้เป็นข้อสอบปรนัยปลายภาคเพื่อตัดสินเกรด 0–4 ของนักเรียนโดยเฉพาะ",
+      "ง. ใช้เฉพาะกับรายวิชาเพิ่มเติมวงโยธวาทิตเท่านั้น ไม่ใช้ในรายวิชาพื้นฐาน"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หนังสือ สพฐ. ที่ ศธ 04010/ว 5905 (แนวทางการจัดการเรียนรู้ตามตัวชี้วัดระหว่างทางและตัวชี้วัดปลายทาง)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! นโยบายแยก 'ตัวชี้วัดระหว่างทาง' กับ 'ตัวชี้วัดปลายทาง' ไม่ได้ให้ตัดทิ้ง แต่ให้ครูใช้ตัวชี้วัดระหว่างทางในการจัดกิจกรรมและประเมินเพื่อพัฒนา (Formative — ให้ข้อมูลป้อนกลับ ซ่อมเสริมระหว่างซ้อมปฏิบัติ) แล้วจึงรวบยอดตัดสินผล (Summative) ที่ตัวชี้วัดปลายทาง ช่วยลดภาระการเก็บคะแนนยิบย่อยซ้ำซ้อน!",
+      "trapCaught": "กับดักยอดฮิต! หลายคนเข้าใจผิดว่าตัวชี้วัดระหว่างทางคือ 'ไม่ต้องสอน' (ก.) ซึ่งผิดหลักสูตรเด็ดขาด ต้องสอนครบเพื่อปูทางไปสู่ตัวชี้วัดปลายทาง เพียงแต่เน้นประเมินเพื่อพัฒนาไม่เน้นตัดสินเกรดครับ!",
+      "tutorTrick": "สูตรจำตัวชี้วัด 2 แบบ: 'ระหว่างทาง = สอน+ประเมินเพื่อพัฒนา (Formative) | ปลายทาง = ประเมินรวบยอดตัดสินผล (Summative)!'",
+      "keyConcept": "ตัวชี้วัดระหว่างทางใช้จัดกิจกรรมและ Formative Assessment เพื่อพัฒนาผู้เรียนสู่ตัวชี้วัดปลายทาง"
+    },
+    "verified": true
+  },
+  {
+    "id": 333,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (หลักสูตรสถานศึกษา)",
+    "subtopic": "รายวิชาเพิ่มเติม: ผลการเรียนรู้",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "โรงเรียนมัธยมศึกษาต้องการเปิด 'รายวิชาเพิ่มเติม' เช่น วิชาปฏิบัติเครื่องเป่าวงโยธวาทิต หรือการสร้างสรรค์ดนตรีด้วยคอมพิวเตอร์ ในการจัดทำคำอธิบายรายวิชาเพิ่มเติม ครูผู้สอนต้องกำหนดสิ่งใดเพื่อใช้เป็นเป้าหมายการวัดประเมินผลแทน 'ตัวชี้วัด'?",
+    "options": [
+      "ก. มาตรฐานการเรียนรู้แห่งชาติ",
+      "ข. ตัวชี้วัดชั้นปีจากหลักสูตรแกนกลางฯ",
+      "ค. สมรรถนะสำคัญของผู้เรียน 5 ประการ",
+      "ง. ผลการเรียนรู้ (Learning Outcomes)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (การจัดทำรายวิชาเพิ่มเติม)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! ตามหลักสูตรแกนกลางฯ พ.ศ. 2551 'รายวิชาพื้นฐาน' ใช้มาตรฐานและตัวชี้วัด (Indicators) จากส่วนกลาง ส่วน 'รายวิชาเพิ่มเติม' ที่สถานศึกษาเปิดขึ้นเองตามความถนัดและความพร้อม ต้องกำหนดเป็น 'ผลการเรียนรู้ (Learning Outcomes)' แทนตัวชี้วัด!",
+      "trapCaught": "ระวังโดนหลอกด้วย ข. (ตัวชี้วัดชั้นปี) นะครับ! รายวิชาเพิ่มเติมไม่มีตัวชี้วัดจากส่วนกลาง ครูผู้สอนต้องเขียน 'ผลการเรียนรู้' ขึ้นเองให้สอดคล้องกับเนื้อหาและทักษะปฏิบัติที่สอน!",
+      "tutorTrick": "สูตรจำหลักสูตร 2 คำห้ามสลับ: 'วิชาพื้นฐาน = ตัวชี้วัด | วิชาเพิ่มเติม = ผลการเรียนรู้ (Learning Outcomes)!'",
+      "keyConcept": "รายวิชาพื้นฐานใช้ 'ตัวชี้วัด' | รายวิชาเพิ่มเติมใช้ 'ผลการเรียนรู้ (Learning Outcomes)'"
+    },
+    "verified": true
+  },
+  {
+    "id": 334,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (หลักสูตรแกนกลางฯ สาระดนตรี)",
+    "subtopic": "คุณภาพผู้เรียนระดับ ม.ปลาย สาระดนตรี",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "ข้อใดสะท้อนระดับความคาดหวังของคุณภาพผู้เรียนสาระดนตรี 'เมื่อจบชั้นมัธยมศึกษาปีที่ 6' ตามหลักสูตรแกนกลางฯ พ.ศ. 2551 ที่ยกระดับสูงกว่าระดับประถมศึกษาและมัธยมศึกษาตอนต้นอย่างชัดเจน?",
+    "options": [
+      "ก. สามารถปรบมือตามจังหวะเพลงง่ายๆ และจำแนกเสียงดัง-เบา ช้า-เร็ว ได้",
+      "ข. สามารถบอกชื่อเครื่องดนตรีสากลพื้นฐาน 4 กลุ่มและร้องเพลงชาติได้ถูกต้อง",
+      "ค. สามารถวิเคราะห์รูปแบบบทเพลง (Form) เปรียบเทียบอิทธิพลของดนตรีต่อสังคม-วัฒนธรรม วิพากษ์วิจารณ์คุณค่าดนตรีอย่างมีเหตุผล และสร้างสรรค์/จัดแสดงดนตรีอย่างมีสุนทรียภาพ",
+      "ง. สามารถคัดลอกตัวโน้ตสากลลงบนบรรทัดห้าเส้นตามแบบฝึกหัดได้ครบถ้วน"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (คุณภาพผู้เรียนจบชั้น ม.6 กลุ่มสาระศิลปะ)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! คุณภาพผู้เรียนจบ ม.6 สาระดนตรีมุ่งสู่ทักษะขั้นสูงตาม Bloom's Taxonomy (Analyze – Evaluate – Create) ได้แก่ การวิเคราะห์โครงสร้าง/รูปแบบบทเพลง เปรียบเทียบอิทธิพลดนตรีกับสังคมวัฒนธรรม วิพากษ์วิจารณ์คุณค่าอย่างมีหลักการ และสร้างสรรค์/จัดแสดงดนตรีอย่างมีสุนทรียภาพ!",
+      "trapCaught": "ตัวเลือก ก., ข., ง. เป็นระดับความรู้ความเข้าใจและปฏิบัติขั้นพื้นฐานของระดับประถมศึกษา (ป.1–ป.6) ไม่ใช่คุณภาพผู้เรียนระดับ ม.6 ครับ!",
+      "tutorTrick": "สูตรจำคุณภาพผู้เรียน ม.6 สาระดนตรี: 'วิเคราะห์ Form – เปรียบเทียบวัฒนธรรม – วิพากษ์คุณค่า – สร้างสรรค์จัดแสดง (ขั้นสูง Bloom)!'",
+      "keyConcept": "คุณภาพผู้เรียน ม.6 สาระดนตรีเน้นการวิเคราะห์ วิพากษ์วิจารณ์ เปรียบเทียบวัฒนธรรม และสร้างสรรค์/จัดแสดงดนตรี"
+    },
+    "verified": true
+  },
+  {
+    "id": 335,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ศาสตร์การสอนดนตรี)",
+    "subtopic": "Orff Schulwerk (Carl Orff)",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "แนวคิดการจัดการเรียนรู้ดนตรีแบบ 'ออร์ฟ ชูลแวร์ก (Orff Schulwerk)' ของ Carl Orff มีจุดเด่นสำคัญตรงกับข้อใด?",
+    "options": [
+      "ก. เน้นการฝึกสีไวโอลินเดี่ยวโดยให้ผู้ปกครองเรียนไปพร้อมกับเด็กตั้งแต่อายุ 3 ขวบ",
+      "ข. บูรณาการคำพูด (Speech) การเคลื่อนไหว (Movement) การร้อง และการบรรเลงเครื่องกระทบเมโลดี้แบบถอดแผ่นเสียงได้ (Orff Instruments) โดยเน้น Pentatonic, Ostinato และการด้นสด (Improvisation)",
+      "ค. เน้นการร้องโน้ตแบบ A Cappella ด้วยสัญญาณมือ Curwen Hand Signs โดยไม่ใช้เครื่องดนตรีประกอบ",
+      "ง. เน้นการอ่านโน้ตด้วยระบบ Fixed-Do ควบคู่กับการฝึกวิเคราะห์ฟิวก์ของบาค"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ศาสตร์การสอนดนตรีสากล: Orff Schulwerk (Campbell & Scott-Kassner, Music in Childhood)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! หัวใจของ Orff Schulwerk (เยอรมนี) คือ 'Elemental Music' ที่ผสานคำพูด จังหวะร่างกาย (Body Percussion) การเคลื่อนไหว และเครื่องดนตรี Orff (Xylophone, Metallophone, Glockenspiel ที่ถอดแผ่นเสียง F กับ B ออกให้เหลือ Pentatonic เด็กตีอย่างไรก็ไม่เพี้ยน!) เพื่อเปิดโอกาสให้เด็ก 'ด้นสด (Improvisation)' อย่างมั่นใจ!",
+      "trapCaught": "ระวังจำสลับ 4 สำนักดัง! ก. = Suzuki | ข. = Orff | ค. = Kodály | ง. = Dalcroze (Fixed-Do)!",
+      "tutorTrick": "สูตรจำ Carl Orff: 'ออร์ฟ = คำพูด + เคลื่อนไหว + ระนาดถอดแผ่น (Pentatonic) + Ostinato + ด้นสด!'",
+      "keyConcept": "Orff Schulwerk = Speech + Movement + Body Percussion + Orff Instruments (Pentatonic/Ostinato/Improvisation)"
+    },
+    "verified": true
+  },
+  {
+    "id": 336,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ศาสตร์การสอนดนตรี)",
+    "subtopic": "Kodály Method (Zoltán Kodály)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "ข้อใดคือชุดเครื่องมือและหลักการสำคัญของวิธีสอนดนตรีแบบ 'โคดาย (Kodály Method)' จากประเทศฮังการี?",
+    "options": [
+      "ก. ใช้เครื่องกระทบระนาดไม้เป็นหลัก + Fixed-Do + ดนตรีคลาสสิกเวียนนา",
+      "ข. ใช้ไวโอลินเป็นเครื่องมือหลัก + การฟังซ้ำแบบภาษาแม่ + เรียนพร้อมผู้ปกครอง",
+      "ค. ใช้การเดินเคลื่อนไหวตามจังหวะเปียโนด้นสดของครู (Eurhythmics) + Fixed-Do",
+      "ง. ใช้เสียงร้อง (Voice) เป็นเครื่องดนตรีแรก + ระบบ Movable-Do + สัญญาณมือ (Curwen Hand Signs) + พยางค์จังหวะ (Ta, Ti-Ti) + เพลงพื้นบ้านของชาติ"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ศาสตร์การสอนดนตรีสากล: The Kodály Method (Lois Choksy)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! Zoltán Kodály เชื่อว่า 'ดนตรีเป็นของทุกคน' และ 'เสียงร้องของมนุษย์' คือเครื่องดนตรีที่ดีที่สุดและฟรีสำหรับทุกคน จึงพัฒนาแนวสอนที่ใช้ Movable-Do Solfège, สัญญาณมือ (Curwen Hand Signs), พยางค์จังหวะ (Ta, Ti-Ti) และเพลงพื้นบ้านของตนเอง (Folk Music) เพื่อสร้างความแตกฉานในการอ่าน-เขียนโน้ต (Music Literacy)!",
+      "trapCaught": "อย่าสับสนว่า Kodály ใช้ Fixed-Do นะครับ! Kodály ใช้ 'Movable-Do' ส่วน Dalcroze ใช้ 'Fixed-Do' เป็นจุดดักข้อสอบที่ออกบ่อยมาก!",
+      "tutorTrick": "สูตรจำ Kodály (5 จุด): 'เสียงร้อง + Movable-Do + สัญญาณมือ (Hand Signs) + Ta/Ti-Ti + เพลงพื้นบ้าน!'",
+      "keyConcept": "Kodály Method = Voice + Movable-Do + Curwen Hand Signs + Rhythm Syllables + Folk Songs"
+    },
+    "verified": true
+  },
+  {
+    "id": 337,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ศาสตร์การสอนดนตรี)",
+    "subtopic": "Dalcroze Approach (Eurhythmics)",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "แนวคิดการสอนดนตรีแบบ 'ดาลโครซ (Dalcroze Approach)' ของ Émile Jaques-Dalcroze ชาวสวิส ประกอบด้วยเสาหลัก 3 ประการใด?",
+    "options": [
+      "ก. Eurhythmics (การเคลื่อนไหวร่างกายรับรู้จังหวะและดนตรี), Solfège (โสตทักษะแบบ Fixed-Do) และ Improvisation (การด้นสด)",
+      "ข. Curwen Hand Signs, Orff Instruments และ Pentatonic Ostinato",
+      "ค. Mother-Tongue Listening, Group Play-In และ Parent Involvement",
+      "ง. Audiation, Tonal Patterns และ Rhythm Syllables"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ศาสตร์การสอนดนตรีสากล: Dalcroze Eurhythmics (Campbell & Scott-Kassner)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! Émile Jaques-Dalcroze มองว่าร่างกายมนุษย์คือเครื่องดนตรีชิ้นแรกในการรับรู้จังหวะ จึงวาง 3 เสาหลักคือ (1) Eurhythmics — เคลื่อนไหวร่างกายตอบสนองจังหวะ/ความดัง/วลีเพลง (2) Solfège — ฝึกโสตทักษะแบบ Fixed-Do และ (3) Improvisation — ครูและนักเรียนด้นสดเพื่อตอบโต้กันทันที!",
+      "trapCaught": "ระวังจำสลับระหว่าง 4 นักดนตรีศึกษา! ข. = ผสม Kodály+Orff, ค. = Suzuki, ง. = Edwin Gordon (MLT) — จำคำคีย์เวิร์ด 'Eurhythmics (ยูริธมิกส์)' ไว้เลย เห็นคำนี้เมื่อไหร่ตอบ Dalcroze ทันที!",
+      "tutorTrick": "สูตรจำ Dalcroze (E–S–I): 'Eurhythmics (เคลื่อนไหว) + Solfège (Fixed-Do) + Improvisation (ด้นสด)!'",
+      "keyConcept": "Dalcroze 3 เสาหลัก: Eurhythmics + Solfège (Fixed-Do) + Improvisation"
+    },
+    "verified": true
+  },
+  {
+    "id": 338,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ศาสตร์การสอนดนตรี)",
+    "subtopic": "Suzuki Method (Mother-Tongue Approach)",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "แนวคิด 'วิธีภาษาแม่ (Mother-Tongue Approach)' ในการสอนดนตรีของ ชินอิจิ ซูซูกิ (Shinichi Suzuki) มีหลักปฏิบัติสำคัญตรงกับข้อใด?",
+    "options": [
+      "ก. ต้องเริ่มสอนเด็กอ่านโน้ตสากลและทฤษฎีคอร์ดให้คล่องก่อนจึงจะอนุญาตให้จับเครื่องดนตรี",
+      "ข. ห้ามผู้ปกครองเข้ามายุ่งเกี่ยวกับการซ้อมดนตรีของเด็กเพื่อให้เด็กฝึกพึ่งพาตนเองตั้งแต่อายุ 3 ขวบ",
+      "ค. ให้เด็กฟังเพลงซ้ำๆ ตั้งแต่เล็ก เลียนแบบและปฏิบัติเครื่องดนตรีให้คล่องก่อนแล้วจึงฝึกอ่านโน้ตทีหลัง โดยมีผู้ปกครองร่วมเรียนรู้และฝึกซ้อมด้วยอย่างใกล้ชิด (Suzuki Triangle)",
+      "ง. คัดเลือกเฉพาะเด็กที่มีพรสวรรค์ทางดนตรีมาแต่กำเนิด (Absolute Pitch) เท่านั้นจึงจะเรียนได้"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ศาสตร์การสอนดนตรีสากล: Suzuki Method — Nurtured by Love (Shinichi Suzuki)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! ซูซูกิเชื่อว่า 'เด็กทุกคนมีศักยภาพดนตรีได้เหมือนทุกคนพูดภาษาแม่ได้' จึงใช้ลำดับ 'ฟังซ้ำๆ → เลียนแบบ/ปฏิบัติคล่อง → อ่านโน้ตทีหลัง' พร้อมสร้างสามเหลี่ยมซูซูกิ (Suzuki Triangle: ครู–เด็ก–ผู้ปกครอง) ที่ผู้ปกครองต้องมาเรียนและซ้อมกับลูกที่บ้าน!",
+      "trapCaught": "กับดักตัวเลือก ก. และ ง.! ซูซูกิ 'ไม่เชื่อเรื่องพรสวรรค์ตายตัวแต่กำเนิด (Talent is not inborn)' และ 'ชะลอการอ่านโน้ตไว้ทีหลัง (Delayed Reading)' เหมือนเด็กหัดพูดก่อนหัดอ่านหนังสือครับ!",
+      "tutorTrick": "สูตรจำ Suzuki: 'ภาษาแม่ (ฟัง→เล่น→อ่านทีหลัง) + สามเหลี่ยม (ครู-เด็ก-ผู้ปกครอง) + ทุกเด็กเก่งได้ไม่ต้องรอพรสวรรค์!'",
+      "keyConcept": "Suzuki Mother-Tongue Approach: ฟังซ้ำ → ปฏิบัติคล่องก่อนอ่านโน้ต + Suzuki Triangle (ครู–เด็ก–ผู้ปกครอง)"
+    },
+    "verified": true
+  },
+  {
+    "id": 339,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ศาสตร์การสอนดนตรี)",
+    "subtopic": "Edwin Gordon: Audiation",
+    "isTrap": true,
+    "trapRate": "81%",
+    "question": "ในทฤษฎีการเรียนรู้ดนตรี (Music Learning Theory: MLT) ของ Edwin E. Gordon คำศัพท์สำคัญที่หมายถึงความสามารถในการ 'ได้ยินและเข้าใจดนตรีในความคิดอย่างมีความหมาย แม้ในขณะที่ไม่มีเสียงดนตรีจริงบรรเลงอยู่' เรียกว่าอะไร?",
+    "options": [
+      "ก. Eurhythmics",
+      "ข. Solmization",
+      "ค. Articulation",
+      "ง. Audiation"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ศาสตร์การสอนดนตรีสากล: Music Learning Theory — Audiation (Edwin E. Gordon)",
+    "aiExplanation": {
+      "correct": "เฉียบขาด 100% ครับ! Edwin Gordon บัญญัติคำว่า 'Audiation' เพื่อเปรียบเทียบว่า 'Audiation เป็นรากฐานของดนตรี เฉกเช่นเดียวกับความคิด (Thought) เป็นรากฐานของภาษา' — คือการได้ยินและเข้าใจโครงสร้างเสียง/จังหวะในใจได้จริง ไม่ใช่แค่จำเสียงแบบนกแก้วนกขุนทอง (Imitation)!",
+      "trapCaught": "ระวังโดนหลอกด้วยคำคุ้นหูอย่าง Eurhythmics (Dalcroze) หรือ Solmization (Guido) นะครับ! เห็นชื่อ 'Edwin Gordon / Music Learning Theory' ให้เชื่อมโยงกับคำว่า 'Audiation' ทันที!",
+      "tutorTrick": "สูตรจำ Edwin Gordon: 'Gordon (MLT) = Audiation (ได้ยินและเข้าใจดนตรีในหัวเหมือนความคิดในภาษา)!'",
+      "keyConcept": "Audiation (Edwin Gordon) = การได้ยินและเข้าใจดนตรีในความคิดอย่างมีความหมายแม้ไม่มีเสียงจริง"
+    },
+    "verified": true
+  },
+  {
+    "id": 340,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ศาสตร์การสอนดนตรี)",
+    "subtopic": "Sound Before Sight Principle",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "หลักการสอนดนตรีสากลที่นักดนตรีศึกษาชั้นนำทั่วโลก (Orff, Kodály, Dalcroze, Suzuki, Gordon) ต่างยึดถือร่วมกันคือ 'Sound Before Sight' (เสียงก่อนสัญลักษณ์) มีความหมายในการออกแบบแผนการสอนอย่างไร?",
+    "options": [
+      "ก. ห้ามสอนการอ่านโน้ตสากลในโรงเรียนเด็ดขาด ให้สอนเล่นด้วยหูเพียงอย่างเดียวจนจบ ม.6",
+      "ข. ให้ผู้เรียนได้รับประสบการณ์ตรงจากการฟัง ร้อง เคลื่อนไหว และบรรเลงจนรับรู้เสียงและจังหวะได้ก่อน แล้วจึงค่อยเชื่อมโยงสู่สัญลักษณ์ตัวโน้ต",
+      "ค. ให้ผู้เรียนท่องจำชื่อโน้ตและค่าตัวโน้ตบนกระดานให้ครบ 100% ก่อน จึงจะเปิดเพลงให้ฟัง",
+      "ง. ให้ครูเปิดคลิปคอนเสิร์ตให้นักเรียนดูโดยปิดเสียงก่อน แล้วค่อยเปิดเสียงทีหลัง"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ศาสตร์การสอนดนตรีสากล: Principles of Music Pedagogy — Sound Before Sight (Pestalozzi / Kodály / Gordon)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! 'Sound Before Sight' (มีรากมาจากแนวคิด Pestalozzi) คือการสอนดนตรีตามธรรมชาติสมองมนุษย์: ให้สัมผัส 'เสียงจริง (Sound)' ผ่านการฟัง-ร้อง-เคาะ-ปฏิบัติจนเข้าใจความหมายก่อน แล้วค่อยใส่ป้ายชื่อและ 'สัญลักษณ์โน้ต (Sight)' ตามหลัง ทำให้เด็กอ่านโน้ตเข้าใจลึกซึ้งและไม่เบื่อทฤษฎี!",
+      "trapCaught": "อย่าเข้าใจผิดว่า Sound Before Sight แปลว่าห้ามสอนอ่านโน้ต (ก.) นะครับ! ยังสอนอ่านโน้ตเต็มที่ เพียงแต่เรียงลำดับ 'เสียงก่อน → สัญลักษณ์ตาม' ไม่ใช่ยัดทฤษฎีบนกระดานก่อน (ค.)!",
+      "tutorTrick": "สูตรจำลำดับสอนดนตรี: 'Sound Before Sight = สัมผัสเสียงจริงก่อน (ฟัง–ร้อง–เล่น) → ค่อยติดป้ายสัญลักษณ์โน้ต!'",
+      "keyConcept": "Sound Before Sight = ประสบการณ์ทางเสียงก่อนเชื่อมโยงสู่สัญลักษณ์ตัวโน้ต"
+    },
+    "verified": true
+  },
+  {
+    "id": 341,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (ศาสตร์การสอนดนตรี)",
+    "subtopic": "Kodály Pedagogical Sequence (Sol–Mi)",
+    "isTrap": true,
+    "trapRate": "80%",
+    "question": "ตามลำดับขั้นการสอนโสตทักษะและการร้องโน้ตของ 'โคดาย (Kodály Sequence)' ขั้นคู่เสียง (Interval) แรกสุดที่นิยมนำมาสอนเด็กเล็กให้ร้องได้แม่นยำตามธรรมชาติเพลงละเล่นของเด็กทั่วโลกคือขั้นคู่ใด?",
+    "options": [
+      "ก. ขั้นคู่ 3 ไมเนอร์ขาลง (Sol – Mi)",
+      "ข. ขั้นคู่ 2 เมเจอร์ขาขึ้น (Do – Re)",
+      "ค. ขั้นคู่ 8 เพอร์เฟกต์ (Do – Do สูง)",
+      "ง. ขั้นคู่ 4 เพิ่ม (Fa – Ti / Tritone)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ศาสตร์การสอนดนตรีสากล: Kodály Melodic Sequence (Lois Choksy, The Kodály Method)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! ในวิธี Kodály ไม่ได้เริ่มสอนจาก Do–Re–Mi (ที่มีครึ่งเสียงและจำยากสำหรับเด็กเล็ก) แต่เริ่มจากขั้นคู่ 'Sol – Mi' (ขั้นคู่ 3 ไมเนอร์ขาลง — เสียงร้องเรียก/เพลงละเล่นเด็กสากล เช่น จ้ำจี้/Rain, Rain, Go Away) แล้วค่อยขยายเป็น `Sol–Mi–La` → `Do` → `Re` (Pentatonic)!",
+      "trapCaught": "กับดัก 80%! คนส่วนใหญ่เผลอตอบ ข. (`Do – Re`) เพราะชินกับการไล่บันไดเสียงจากโน้ตตัวแรก แต่ในศาสตร์การสอนเด็กเล็ก (Kodály & Orff) ขั้นคู่ธรรมชาติตัวแรกสุดคือ 'Sol – Mi' (m3 ขาลง) เสมอ!",
+      "tutorTrick": "สูตรจำลำดับโน้ต Kodály: 'เริ่มที่ Sol–Mi (เสียงเรียกเด็กเล็ก m3 ขาลง) → เพิ่ม La → เพิ่ม Do → เพิ่ม Re (ครบ Pentatonic)!'",
+      "keyConcept": "Kodály เริ่มสอนขั้นคู่แรกจาก Sol – Mi (Minor 3rd ขาลง) ก่อนขยายเป็น Pentatonic"
+    },
+    "verified": true
+  },
+  {
+    "id": 342,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การวัดและประเมินผลดนตรี)",
+    "subtopic": "Performance Assessment: Analytic Rubric",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "ครูสอนดนตรีต้องการสอบปฏิบัติเดี่ยวขลุ่ยรีคอร์เดอร์ และต้องการให้ผลประเมินสามารถ 'วินิจฉัยและให้ข้อมูลป้อนกลับ (Feedback) แยกรายด้าน' แก่นักเรียนได้อย่างชัดเจน (เช่น ความแม่นยำของระดับเสียง, จังหวะ, คุณภาพเสียง/ลมหายใจ, บุคลิกภาพ) ครูควรสร้างเกณฑ์การให้คะแนน (Rubric) แบบใด?",
+    "options": [
+      "ก. แบบองค์รวม (Holistic Rubric)",
+      "ข. แบบตรวจสอบรายการ (Checklist ใช่/ไม่ใช่ อย่างเดียว)",
+      "ค. แบบอิงกลุ่ม (Norm-Referenced Grading)",
+      "ง. แบบแยกองค์ประกอบ (Analytic Rubric)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "การวัดและประเมินผลทักษะปฏิบัติดนตรี (Authentic Performance Assessment)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! 'Analytic Rubric' (เกณฑ์การประเมินแบบแยกส่วน) แตกเกณฑ์ออกเป็นมิติย่อยพร้อมคำอธิบายระดับคุณภาพแต่ละด้าน (เช่น 4–3–2–1) ทำให้เด็กรู้ทันทีว่าตนเองได้เต็มด้านจังหวะ แต่ต้องซ่อมเสริมด้านการควบคุมลมหายใจ เหมาะที่สุดสำหรับการพัฒนาทักษะปฏิบัติดนตรี!",
+      "trapCaught": "ระวังสับสนกับ Holistic Rubric (ก.) ซึ่งให้คะแนนรวมก้อนเดียวทั้งเพลง เหมาะกับการตัดสินประกวดวงใหญ่ที่ต้องการความรวดเร็ว แต่ไม่สามารถชี้จุดซ่อมเสริมแยกรายทักษะให้เด็กได้ชัดเจนเท่า Analytic Rubric!",
+      "tutorTrick": "สูตรจำ Rubric ดนตรี: 'แยกด้านให้ Feedback ซ่อมเสริม = Analytic Rubric | ให้คะแนนก้อนเดียวภาพรวม = Holistic Rubric!'",
+      "keyConcept": "Analytic Rubric แยกเกณฑ์รายมิติ (Pitch, Rhythm, Tone, Posture) เพื่อวินิจฉัยและให้ Feedback พัฒนาผู้เรียน"
+    },
+    "verified": true
+  },
+  {
+    "id": 343,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การวัดและประเมินผลดนตรี)",
+    "subtopic": "Validity in Music Assessment",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "ครูสอนดนตรีต้องการประเมินตัวชี้วัด 'สามารถบรรเลงเครื่องดนตรีประกอบจังหวะร่วมกับเพื่อนเป็นวงได้อย่างพร้อมเพรียง' แต่ครูกลับออกข้อสอบปรนัย 4 ตัวเลือกจำนวน 40 ข้อถามเรื่องประวัติคีตกวีเพียงอย่างเดียว การวัดผลของครูมีปัญหาบกพร่องด้านคุณภาพเครื่องมือข้อใดมากที่สุด?",
+    "options": [
+      "ก. ความเที่ยง (Reliability)",
+      "ข. อำนาจจำแนก (Discrimination Power)",
+      "ค. ความตรง (Validity — วัดไม่ตรงจุดประสงค์และพฤติกรรมทักษะปฏิบัติตามตัวชี้วัด)",
+      "ง. ความเป็นปรนัย (Objectivity)"
+    ],
+    "answerIndex": 2,
+    "legalRef": "การวัดและประเมินผลการศึกษา: Content & Construct Validity (สมนึก ภัททิยธนี)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! ตัวชี้วัดต้องการวัด 'ทักษะปฏิบัติ (Psychomotor Domain — การบรรเลงร่วมวง)' แต่ครูไปใช้ข้อสอบปรนัยวัดความจำประวัติศาสตร์ (Cognitive Domain) ถือว่า 'วัดไม่ตรงสิ่งที่ต้องการวัด' จึงขาด 'ความตรง (Validity)' อย่างรุนแรง!",
+      "trapCaught": "ระวังจำสลับ 'ความตรง (Validity = วัดได้ตรงจุดประสงค์)' กับ 'ความเที่ยง (Reliability = วัดกี่ครั้งก็ได้ผลคงที่)' — จำง่ายๆ: ข้อสอบปรนัยตรวจตรงกัน 100% อาจมีความเป็นปรนัยและความเที่ยงสูง แต่ถ้าออกผิดประเด็นจากตัวชี้วัดก็ถือว่า 'ไม่ตรง (Invalid)' ครับ!",
+      "tutorTrick": "สูตรจำคุณภาพเครื่องมือวัด: 'ตรงตัวชี้วัด/พฤติกรรม = Validity (ความตรง) | วัดซ้ำได้ผลคงที่ = Reliability (ความเที่ยง)!'",
+      "keyConcept": "การนำข้อสอบข้อเขียนมาวัดทักษะปฏิบัติทำให้ขาดความตรง (Validity)"
+    },
+    "verified": true
+  },
+  {
+    "id": 344,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (เทคโนโลยีดนตรีในห้องเรียน)",
+    "subtopic": "MIDI vs Digital Audio",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "ในการจัดการเรียนรู้การสร้างสรรค์ดนตรีด้วยโปรแกรม DAW (เช่น BandLab, GarageBand, Cubase) ข้อใดอธิบายความแตกต่างระหว่างไฟล์ 'MIDI (.mid)' กับไฟล์เสียง 'Digital Audio (.wav / .mp3)' ได้ถูกต้อง?",
+    "options": [
+      "ก. ไฟล์ MIDI บันทึกคลื่นเสียงร้องและเสียงเครื่องดนตรีจริงได้ละเอียดกว่าไฟล์ WAV",
+      "ข. ไฟล์ MIDI เก็บเฉพาะข้อมูลคำสั่งทางดนตรี (ระดับโน้ต, ความแรง Velocity, ความยาว, ช่องเครื่องดนตรี) ไม่ได้เก็บคลื่นเสียงจริง จึงเปลี่ยนเสียงเครื่องดนตรีและคีย์ได้อิสระและขนาดไฟล์เล็กมาก ส่วนไฟล์ Audio เก็บคลื่นเสียงจริง",
+      "ค. ไฟล์ MIDI ไม่สามารถปรับเปลี่ยนความเร็ว (Tempo) ได้หลังบันทึก ส่วนไฟล์ MP3 เปลี่ยนเสียงเครื่องดนตรีจากเปียโนเป็นไวโอลินได้ทันที",
+      "ง. ทั้งไฟล์ MIDI และไฟล์ WAV เก็บข้อมูลในรูปแบบคลื่นเสียง (Waveform) เหมือนกัน ต่างกันเฉพาะขนาดไฟล์"
+    ],
+    "answerIndex": 1,
+    "legalRef": "เทคโนโลยีดนตรีเพื่อการศึกษา: MIDI Protocol & Digital Audio (DAW Basics)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! MIDI (Musical Instrument Digital Interface) เปรียบเสมือน 'แผ่นโน้ตดิจิทัล' ที่เก็บเฉพาะรหัสคำสั่ง (Note On/Off, Pitch, Velocity, Control Change) ไม่มีคลื่นเสียงจริงอยู่ในตัวไฟล์ เมื่อส่งเข้า Virtual Instrument จึงสลับเสียงจากเปียโนเป็นเครื่องสายหรือเปลี่ยน Tempo/Key ได้ทันทีโดยไม่เสียคุณภาพ!",
+      "trapCaught": "กับดักความเข้าใจผิด! หลายคนคิดว่า MIDI คือไฟล์เสียงประเภทหนึ่งเหมือน MP3 แต่ความจริง MIDI 'ไม่มีเสียงในตัวเอง' ต้องอาศัย Sound Module / VSTi แปลงคำสั่งให้เกิดเสียงครับ!",
+      "tutorTrick": "สูตรจำ MIDI vs Audio: 'MIDI = แผ่นโน้ตดิจิทัล (เก็บคำสั่ง เปลี่ยนเครื่อง/คีย์ได้อิสระ ไฟล์จิ๋ว) | Audio (.wav/.mp3) = คลื่นเสียงจริง!'",
+      "keyConcept": "MIDI เก็บเฉพาะข้อมูลคำสั่งดนตรี (ไม่เก็บคลื่นเสียงจริง) ≠ Digital Audio เก็บคลื่นเสียงจริง"
+    },
+    "verified": true
+  },
+  {
+    "id": 345,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (เทคโนโลยีดนตรีในห้องเรียน)",
+    "subtopic": "Music Notation Software vs DAW",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "ครูผู้ควบคุมวงโยธวาทิตต้องการเรียบเรียงโน้ตเพลงสำหรับวง 30 ชิ้น เพื่อพิมพ์สกอร์วาทยกร (Full Score) แยกพาร์ตเครื่องดนตรีรายชิ้น และให้ระบบทรานสโพสคีย์เครื่องเป่า (เช่น Bb Clarinet, Eb Alto Sax, F Horn) อัตโนมัติ ควรเลือกใช้ซอฟต์แวร์ประเภทใดจึงเหมาะสมที่สุด?",
+    "options": [
+      "ก. โปรแกรมตัดต่อคลื่นเสียง (Audio Editor เช่น Audacity)",
+      "ข. โปรแกรมมิกซ์ดีเจ (DJ Mixing Software)",
+      "ค. โปรแกรมปรับแต่งภาพกราฟิก (Vector Graphics)",
+      "ง. โปรแกรมเขียนโน้ตดนตรี (Music Notation Software เช่น MuseScore, Sibelius, Finale, Dorico)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "เทคโนโลยีดนตรีเพื่อการศึกษา: Music Notation Software for Ensembles",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! ซอฟต์แวร์กลุ่ม Music Notation (เช่น MuseScore ที่ฟรีและโอเพนซอร์สสำหรับครูไทย, Sibelius, Dorico, Finale) ถูกออกแบบมาโดยเฉพาะสำหรับการทำ Full Score, กดแยกพาร์ตเครื่องดนตรีอัตโนมัติ (Dynamic Parts) และสลับดู Concert Pitch กับ Transposed Pitch ได้ในคลิกเดียว!",
+      "trapCaught": "อย่าสับสนกับ Audio Editor (ก. Audacity ใช้ตัดต่อคลื่นเสียง WAV/MP3 พิมพ์โน้ตสกอร์ไม่ได้) นะครับ!",
+      "tutorTrick": "สูตรจำซอฟต์แวร์ครูดนตรี: 'ทำโน้ต/แยกพาร์ตวง = Notation Software (MuseScore/Sibelius/Dorico) | อัด/มิกซ์เพลง = DAW!'",
+      "keyConcept": "Music Notation Software (MuseScore, Sibelius, Dorico, Finale) ใช้สร้าง Full Score แยกพาร์ต และทรานสโพสอัตโนมัติ"
+    },
+    "verified": true
+  },
+  {
+    "id": 346,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (การวัดและประเมินผลดนตรี)",
+    "subtopic": "Sight-Reading Assessment",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "ในการสอบปฏิบัติทักษะ 'การอ่านโน้ตและบรรเลงทันทีโดยไม่เคยซ้อมมาก่อน (Sight-Reading)' เกณฑ์การประเมินข้อใดที่สะท้อนสมรรถนะของนักดนตรีที่มีทักษะ Sight-Reading ที่ดีมากที่สุด?",
+    "options": [
+      "ก. สามารถรักษาความต่อเนื่องของจังหวะหลัก (Steady Pulse/Tempo) และมองโน้ตล่วงหน้าได้สม่ำเสมอ แม้มีโน้ตคลาดเคลื่อนบ้างก็ไม่หยุดชะงักย้อนแก้ไปมา",
+      "ข. หยุดเครื่องทันทีทุกครั้งที่เล่นผิดแม้แต่ 1 โน้ต แล้วเริ่มย้อนกลับไปแก้ใหม่ตั้งแต่ต้นห้องจนกว่าจะถูกทุกตัว",
+      "ค. บรรเลงให้เร็วที่สุดเท่าที่จะทำได้โดยไม่ต้องสนใจเครื่องหมายกำหนดความเร็วและเครื่องหมายกำหนดคีย์",
+      "ง. ท่องจำทำนองจากการฟังครูเล่นนำก่อน 3 รอบแล้วจึงเล่นตามโดยไม่มองแผ่นโน้ต"
+    ],
+    "answerIndex": 0,
+    "legalRef": "การวัดและประเมินผลปฏิบัติดนตรี: Sight-Reading Evaluation Standards (ABRSM / Trinity)",
+    "aiExplanation": {
+      "correct": "เป๊ะระดับกรรมการสอบเกรดสากล! หัวใจของการสอบ Sight-Reading (เช่น เกณฑ์ ABRSM/Trinity) คือ 'การรักษาจังหวะหลักให้เดินหน้าต่อเนื่อง (Keep Going / Steady Pulse)' และมองโน้ตล่วงหน้า (Reading Ahead) พร้อมถ่ายทอดคีย์และอารมณ์เพลง เพราะในสถานการณ์รวมวงจริง หากหยุดย้อนแก้ห้องเดิม วงทั้งวงจะล่มทันที!",
+      "trapCaught": "กับดักความเคยชินตอนซ้อม! การหยุดแก้ทีละโน้ต (ข.) เป็นวิธีที่ถูกต้องสำหรับ 'การฝึกซ้อม (Practicing)' แต่เป็นข้อห้ามสำหรับการสอบ 'Sight-Reading' และ 'การเล่นรวมวงจริง' ส่วน ง. คือการเล่นตามหู (Playing by Ear) ไม่ใช่ Sight-Reading ครับ!",
+      "tutorTrick": "สูตรจำ Sight-Reading: 'จังหวะห้ามหยุด – ตามองล่วงหน้า – ผิดแล้วปล่อยผ่านเดินหน้าต่อ (Keep the Pulse Alive)!'",
+      "keyConcept": "Sight-Reading ที่ดีเน้น Steady Pulse/Tempo ต่อเนื่องและ Reading Ahead ไม่หยุดชะงักย้อนแก้"
+    },
+    "verified": true
+  },
+  {
+    "id": 347,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (กรณีศึกษาครูสอนดนตรีในโรงเรียน)",
+    "subtopic": "การดูแลนักเรียนวัยรุ่นเสียงแตก (Changing Voice)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "นักเรียนชายชั้น ม.2 หลายคนอยู่ในช่วงวัยเจริญพันธุ์ที่ 'เสียงกำลังแตกหนุ่ม (Changing Voice / Voice Mutation)' ทำให้ร้องเพลงในคีย์เดิมเสียงหลุดเพี้ยนและอายเพื่อนจนไม่ยอมร้องเพลงในห้องเรียน ครูสอนดนตรีควรแก้ไขสถานการณ์นี้อย่างไรจึงจะถูกต้องตามหลักวิชาชีพ?",
+    "options": [
+      "ก. สั่งให้นักเรียนชายกลุ่มนี้นั่งฟังเฉยๆ งดสอบร้องเพลงตลอดภาคเรียนเพื่อไม่ให้อายเพื่อน",
+      "ข. อธิบายอย่างเปิดเผยว่าเป็นพัฒนาการทางสรีรวิทยาปกติของวัยรุ่น ประเมินช่วงเสียงที่สบายในปัจจุบัน (Cambiata/Baritone) ปรับคีย์หรือจัดแนวร้องที่เหมาะสม และไม่บังคับตะเบ็งเสียงสูงเพื่อถนอมเส้นเสียง",
+      "ค. บังคับให้นักเรียนร้องในคีย์เดิมด้วยเสียงดังขึ้นเพื่อฝึกความแข็งแรงของกล่องเสียง",
+      "ง. หักคะแนนจิตพิสัยเนื่องจากไม่ให้ความร่วมมือในการขับร้องตามเกณฑ์ของห้องเรียน"
+    ],
+    "answerIndex": 1,
+    "legalRef": "จิตวิทยาและสรีรวิทยาการขับร้องในโรงเรียน: Adolescent Changing Voice (John Cooksey / Irvin Cooper)",
+    "aiExplanation": {
+      "correct": "ยอดเยี่ยมระดับครูมืออาชีพครับ! ช่วงเสียงแตกหนุ่มเกิดจากการขยายตัวของกล่องเสียงและเส้นเสียงอย่างรวดเร็ว ครูต้องสร้างพื้นที่ปลอดภัย (Psychological Safety) อธิบายว่าเป็นเรื่องปกติ ประเมินช่วงเสียงที่ร้องสบาย (เช่น แนว Cambiata หรือ Baritone) เลือกคีย์/แนวประสานที่พอดี และห้ามบังคับตะเบ็งเพื่อป้องกันเส้นเสียงอักเสบ!",
+      "trapCaught": "ห้ามสั่งงดร้องเพลง (ก. ทำให้เด็กเสียโอกาสและฝังใจเกลียดการร้องเพลง) และห้ามบังคับตะเบ็งเสียงสูง (ค. เสี่ยงเส้นเสียงพังและเกิดตุ่มเส้นเสียง Vocal Nodules) ครับ!",
+      "tutorTrick": "สูตรดูแลเด็กเสียงแตก: 'อธิบายว่าเป็นเรื่องปกติ + วัดช่วงเสียงใหม่ (Cambiata) + ปรับคีย์/จัดแนวร้องให้พอดี + ห้ามตะเบ็ง!'",
+      "keyConcept": "นักเรียนวัยรุ่นเสียงแตกต้องได้รับการประเมินช่วงเสียงใหม่ ปรับคีย์/แนวร้องที่เหมาะสม และถนอมเส้นเสียง"
+    },
+    "verified": true
+  },
+  {
+    "id": 348,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (กรณีศึกษาครูสอนดนตรีในโรงเรียน)",
+    "subtopic": "อคูสติกส์วงโยธวาทิตกลางแจ้ง (อุณหภูมิกับระดับเสียง)",
+    "isTrap": true,
+    "trapRate": "86%",
+    "question": "วงโยธวาทิตของโรงเรียนตั้งเสียง (Tuning) ไว้ในห้องซ้อมปรับอากาศเย็น (22°C) อย่างแม่นยำ แต่เมื่อเดินแถวออกไปบรรเลงกลางสนามแดดร้อนจัด (36°C) ระดับเสียงของกลุ่มเครื่องเป่า (Woodwinds & Brass) จะเปลี่ยนแปลงอย่างไร และครูผู้คุมวงต้องสั่งปรับเครื่องอย่างไร?",
+    "options": [
+      "ก. ระดับเสียงจะต่ำเพี้ยนลง (Flat) — ต้องสั่งดันท่อปรับเสียงเข้า (Push In)",
+      "ข. ระดับเสียงจะไม่เปลี่ยนแปลงเพราะท่อโลหะไม่ไวต่ออุณหภูมิอากาศ",
+      "ค. ระดับเสียงจะสูงเพี้ยนขึ้น (Sharp) — ต้องสั่งดึงท่อปรับเสียงออก (Pull Out) เพื่อเพิ่มความยาวท่อลมให้เสียงต่ำลงมาตรงมาตรฐาน",
+      "ง. ระดับเสียงของเครื่องเป่าลมไม้จะสูงขึ้น แต่เครื่องเป่าทองเหลืองจะต่ำลงเสมอ"
+    ],
+    "answerIndex": 2,
+    "legalRef": "อคูสติกส์ดนตรีและการคุมวงโยธวาทิต: Effect of Temperature on Wind Instruments (Speed of Sound in Air)",
+    "aiExplanation": {
+      "correct": "เฉียบขาดระดับอาจารย์ดุริยางค์! อัตราเร็วเสียงในอากาศแปรผันตรงกับอุณหภูมิ (`v ≈ 331 + 0.6T`) ดังนั้นเมื่ออากาศร้อนขึ้น โมเลกุลอากาศในท่อเครื่องเป่าสั่นเร็วขึ้นทำให้ระดับเสียง 'สูงเพี้ยนขึ้น (Sharp)' ทั้ง Woodwinds และ Brass ครูจึงต้องสั่ง 'ดึงท่อปรับเสียงออก (Pull Out)' เพื่อยืดท่อให้ยาวขึ้น เสียงจะต่ำลงมาตรง A=440 Hz!",
+      "trapCaught": "กับดัก 86% ระดับตำนาน! หลายคนเผลอคิดแบบเครื่องสาย (Strings ที่อากาศร้อนสายยืดแล้วเสียงต่ำ Flat) แล้วไปตอบ ก. — จำให้ขึ้นใจเลยว่า 'อากาศร้อน: เครื่องเป่า = เสียงสูง (Sharp → ดึงท่อออก) | เครื่องสาย = เสียงต่ำ (Flat → ขันสายขึ้น)' ตรงข้ามกันเป๊ะ!",
+      "tutorTrick": "สูตรจำอากาศร้อนกลางสนาม: 'ร้อน → ลมวิ่งเร็ว → เครื่องเป่าเสียงสูง (Sharp) → ต้องดึงท่อออก (Pull Out)!' (ตรงข้ามเครื่องสาย!)",
+      "keyConcept": "อุณหภูมิสูงทำให้อัตราเร็วเสียงในอากาศเพิ่มขึ้น → เครื่องเป่าเสียง Sharp → ต้องดึงท่อปรับเสียงออก (Pull Out)"
+    },
+    "verified": true
+  },
+  {
+    "id": 349,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (กรณีศึกษาครูสอนดนตรีในโรงเรียน)",
+    "subtopic": "กฎหมายลิขสิทธิ์เพลงและโน้ตเพลงในโรงเรียน",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "ข้อใดคือแนวปฏิบัติที่ถูกต้องตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 (และที่แก้ไขเพิ่มเติม) สำหรับครูสอนดนตรีในสถานศึกษา?",
+    "options": [
+      "ก. ครูสามารถถ่ายเอกสารหนังสือแบบฝึกหัดโน้ตเพลงลิขสิทธิ์ทั้งเล่มแจกนักเรียนทุกคนได้ฟรีทุกกรณีเพราะใช้ในโรงเรียน",
+      "ข. โรงเรียนห้ามนำเพลงที่มีลิขสิทธิ์มาฝึกสอนหรือจัดแสดงในกิจกรรมโรงเรียนทุกกรณีแม้ไม่เก็บค่าเข้าชม",
+      "ค. ครูสามารถบันทึกคลิปวงดนตรีโรงเรียนเล่นเพลงลิขสิทธิ์แล้วนำไปขายบัตรออนไลน์หารายได้เข้าชมรมได้โดยไม่ต้องขออนุญาต",
+      "ง. สามารถนำเพลงมาใช้สอนในชั้นเรียนหรือจัดแสดงของสถานศึกษาได้ภายใต้ข้อยกเว้น (Fair Use) เฉพาะเมื่อไม่แสวงหากำไร ไม่เก็บค่าเข้าชม และไม่ขัดต่อการแสวงหาประโยชน์ตามปกติของเจ้าของลิขสิทธิ์ แต่ห้ามถ่ายเอกสารหนังสือโน้ตลิขสิทธิ์แจกทั้งเล่ม"
+    ],
+    "answerIndex": 3,
+    "legalRef": "พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537 และที่แก้ไขเพิ่มเติม มาตรา 32 และมาตรา 36 (ข้อยกเว้นการละเมิดลิขสิทธิ์เพื่อการศึกษา)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! ตามมาตรา 32 (Fair Use) และมาตรา 36 พ.ร.บ. ลิขสิทธิ์ฯ สถานศึกษาสามารถนำงานดนตรีมาใช้ในการเรียนการสอนหรือแสดงเผยแพร่ได้โดยไม่ละเมิดลิขสิทธิ์ 'เมื่อไม่หากำไร ไม่เก็บค่าเข้าชม และไม่กระทบสิทธิเจ้าของลิขสิทธิ์เกินสมควร' แต่การถ่ายเอกสารหนังสือโน้ตลิขสิทธิ์ทั้งเล่มแจกนักเรียน (ก.) เป็นการทำซ้ำที่ขัดต่อการจำหน่ายตามปกติของเจ้าของลิขสิทธิ์ ถือว่าละเมิดครับ!",
+      "trapCaught": "กับดักความคุ้นชินในโรงเรียนไทย! ครูจำนวนมากเข้าใจผิดว่า 'ใช้ในโรงเรียน = ก๊อปหนังสือโน้ตทั้งเล่มแจกได้ไม่ผิด' (ก.) ซึ่งผิดมาตรา 32 เต็มๆ ครับ!",
+      "tutorTrick": "สูตรจำลิขสิทธิ์ครูดนตรี (ม.32/36): 'สอน/แสดงฟรีไม่หากำไรใน รร. = ทำได้ | ถ่ายเอกสารหนังสือโน้ตทั้งเล่ม หรือเก็บเงินขาย = ละเมิด!'",
+      "keyConcept": "พ.ร.บ. ลิขสิทธิ์ ม.32/36: ใช้เพื่อการศึกษา/แสดงฟรีไม่หากำไรได้รับยกเว้น แต่ห้ามทำซ้ำหนังสือโน้ตทั้งเล่มหรือแสวงหากำไร"
+    },
+    "verified": true
+  },
+  {
+    "id": 350,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (กรณีศึกษาครูสอนดนตรีในโรงเรียน)",
+    "subtopic": "สุขอนามัยและความปลอดภัยในห้องซ้อมดนตรี",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "ในการจัดการเรียนการสอนเครื่องเป่า (เช่น ขลุ่ยรีคอร์เดอร์, เมโลเดียน) และการฝึกซ้อมวงโยธวาทิต/วงสตริงในห้องซ้อมปิดของโรงเรียน ครูสอนดนตรีต้องยึดหลักสุขอนามัยและความปลอดภัยข้อใดเป็นสำคัญ?",
+    "options": [
+      "ก. ห้ามใช้ปากเป่า (Mouthpiece) ร่วมกันโดยไม่ทำความสะอาดฆ่าเชื้อ และควบคุมระดับความดังในห้องซ้อมปิดพร้อมพักหูเป็นระยะ (หรือใช้อุปกรณ์ลดเสียงสำหรับกลุ่มกลอง/ทองเหลือง) เพื่อป้องกันภาวะประสาทหูเสื่อมจากเสียงดัง (NIHL)",
+      "ข. ให้นักเรียนใช้ปากเป่าเมโลเดียนสลับกันได้ทันทีเพียงแค่เช็ดด้วยผ้าแห้งเพื่อประหยัดงบประมาณ",
+      "ค. ปิดประตูหน้าต่างห้องซ้อมที่ผนังเป็นปูนเปลือยให้มิดชิดแล้วซ้อมกลองและแตรต่อเนื่อง 3 ชั่วโมงโดยไม่พักเพื่อสร้างความเคยชิน",
+      "ง. ให้นักเรียนเป่าเครื่องเป่าทองเหลืองด้วยระดับเสียง fff ตลอดการซ้อมในห้องขนาดเล็กเพื่อเพิ่มกำลังปอด"
+    ],
+    "answerIndex": 0,
+    "legalRef": "มาตรฐานความปลอดภัยและสุขอนามัยห้องปฏิบัติการดนตรีในสถานศึกษา (NIOSH / Music Education Health & Safety)",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! ความปลอดภัยในห้องดนตรีมี 2 เรื่องใหญ่ที่ห้ามละเลยคือ (1) สุขอนามัยทางเดินหายใจ: ปากเป่า/สายเป่าต้องเป็นของส่วนตัวหรือฆ่าเชื้ออย่างถูกวิธีทุกครั้ง และ (2) สุขภาพการได้ยิน: ห้องซ้อมวงโยธวาทิต/วงสตริงมักมีความดังเกิน 85–100 dB ต้องมีวัสดุดูดซับเสียง พักหู และป้องกันการสูญเสียการได้ยินจากเสียงดัง (Noise-Induced Hearing Loss: NIHL)!",
+      "trapCaught": "การซ้อมต่อเนื่อง 3 ชั่วโมงในห้องปูนเปลือยที่เสียงสะท้อนสูง (ค.) หรือใช้ปากเป่าร่วมกันโดยไม่ฆ่าเชื้อ (ข.) เป็นความเสี่ยงร้ายแรงต่อสุขภาพทั้งครูและนักเรียนครับ!",
+      "tutorTrick": "สูตรความปลอดภัยห้องดนตรี (2 ป้องกัน): 'ป้องกันเชื้อโรค (ไม่ใช้ปากเป่าร่วม) + ป้องกันหูเสื่อม (คุม dB / ซับเสียง / พักหู)!'",
+      "keyConcept": "ความปลอดภัยห้องดนตรี: ปากเป่าส่วนตัว/ฆ่าเชื้อ + ควบคุมระดับเสียงและพักหูเพื่อป้องกัน NIHL"
+    },
+    "verified": true
+  },
+  {
+    "id": 351,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (กรณีศึกษาครูสอนดนตรีในโรงเรียน)",
+    "subtopic": "Differentiated Instruction ในห้องเรียนดนตรี",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "ในห้องเรียนดนตรีชั้น ม.1 แบบคละความสามารถ มีทั้งนักเรียนที่เรียนเปียโนภายนอกจนสอบได้เกรด 5 และนักเรียนที่ไม่เคยอ่านโน้ตสากลเลย ครูควรใช้หลัก 'การจัดการเรียนรู้ที่ตอบสนองความแตกต่างระหว่างบุคคล (Differentiated Instruction)' อย่างไรจึงเหมาะสมที่สุด?",
+    "options": [
+      "ก. สอนเฉพาะพื้นฐานอ่านโน้ตอย่างช้าที่สุด และให้นักเรียนที่เก่งเปียโนนั่งทำการบ้านวิชาอื่นไปก่อน",
+      "ข. ออกแบบกิจกรรมรวมวงในชั้นเรียน (Classroom Ensemble) ที่แบ่งระดับความยากของแนวบรรเลง (Tiered Parts) ให้เด็กพื้นฐานเล่นแนว Ostinato/คอร์ดง่าย ส่วนเด็กที่เก่งกว่าเล่นแนวทำนองหลัก/ประสานเสียงหรือช่วยเป็นเพื่อนคู่คิด (Peer Coaching)",
+      "ค. สอนในระดับยากตามนักเรียนที่เก่งเปียโนเพื่อยกระดับมาตรฐานห้อง แล้วให้เด็กพื้นฐานไปเรียนพิเศษเพิ่มเอง",
+      "ง. แยกนักเรียนที่เล่นไม่เป็นออกไปนั่งจดทฤษฎีด้านหลังห้องและไม่ต้องให้จับเครื่องดนตรี"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ศาสตร์การสอนดนตรีแบบรวมกลุ่ม: Differentiated Instruction in the Music Classroom (Tomlinson / Standerfer)",
+    "aiExplanation": {
+      "correct": "เป๊ะระดับครูต้นแบบครับ! หัวใจของ Differentiated Instruction ในวิชาดนตรีคือการออกแบบ 'Tiered Parts / Multi-level Ensemble' ที่ทุกคนในห้องได้บรรเลงบทเพลงเดียวกันพร้อมกัน แต่รับผิดชอบพาร์ตที่ท้าทายพอดีกับ ZPD ของตนเอง พร้อมใช้พลัง Peer Coaching ทำให้ทั้งเด็กพื้นฐานและเด็กเก่งต่างเติบโตและภูมิใจร่วมกัน!",
+      "trapCaught": "ปล่อยเด็กเก่งนั่งว่าง (ก.) หรือทิ้งเด็กอ่อนไว้ข้างหลัง (ค., ง.) ล้วนขัดต่อหลักการจัดการเรียนรู้เชิงรุกและความเสมอภาคทางการศึกษาครับ!",
+      "tutorTrick": "สูตร DI ห้องเรียนดนตรี: 'เพลงเดียวกัน – หลายระดับพาร์ต (Tiered Parts) – เก่งช่วยอ่อน (Peer Coaching) – ทุกคนได้เล่นดนตรีจริง!'",
+      "keyConcept": "Differentiated Instruction ในห้องดนตรีใช้ Tiered Ensemble Parts + Peer Coaching ให้ผู้เรียนทุกระดับมีส่วนร่วม"
+    },
+    "verified": true
+  },
+  {
+    "id": 352,
+    "category": "เอกดนตรีสากล",
+    "subject": "วิชาเอกดนตรีสากล (กรณีศึกษาครูสอนดนตรีในโรงเรียน)",
+    "subtopic": "กลยุทธ์การฝึกซ้อมวงดนตรี (Rehearsal Technique)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "วงดุริยางค์โรงเรียนกำลังเตรียมซ้อมเพลงประกวดความยาว 5 นาที โดยพบว่านักเรียนเล่นได้ดีเกือบทั้งเพลง ยกเว้นยังมีจุดที่จังหวะไม่พร้อมและโน้ตเพี้ยนอยู่ 2 ช่วง (ห้องที่ 32–40 และห้องที่ 78–84) กลยุทธ์การควบคุมการซ้อม (Rehearsal Strategy) ข้อใดมีประสิทธิภาพสูงสุด?",
+    "options": [
+      "ก. สั่งให้นักเรียนเล่นวนตั้งแต่ห้องแรกจนจบเพลงซ้ำๆ 10 รอบเพื่อให้เกิดความเคยชิน",
+      "ข. เปลี่ยนเพลงประกวดใหม่ทั้งหมดทันทีเพราะจุดที่ผิดแก้ไม่ได้แล้ว",
+      "ค. ใช้เทคนิคซ้อมเจาะเฉพาะจุด (Spot Practice / Chunking) โดยลดความเร็วลง (Slow Practice) แยกซ้อมเฉพาะห้องที่มีปัญหา แยกกลุ่มเครื่อง (Sectional) เมื่อแม่นแล้วจึงเชื่อมต่อกลับเข้าประโยคและเร่งสู่ความเร็วจริง",
+      "ง. สั่งให้กลุ่มเครื่องที่เล่นผิดหยุดเล่นในช่วงห้องที่ 32–40 เพื่อให้วงฟังดูไม่เพี้ยน"
+    ],
+    "answerIndex": 2,
+    "legalRef": "จิตวิทยาการฝึกซ้อมและการอำนวยเพลง: Effective Rehearsal Strategies (Deliberate Practice in Music)",
+    "aiExplanation": {
+      "correct": "ปิดจบ 100 ข้ออย่างสง่างามครับ! การซ้อมแบบมืออาชีพ (Deliberate Practice) ใช้สูตร 'Whole – Part – Whole' และ 'Spot Practice / Chunking': เจาะแก้เฉพาะห้องที่มีปัญหา (32–40 และ 78–84) ด้วยความเร็วช้า + แยกกลุ่ม (Sectional) จนกล้ามเนื้อและหูจำได้แม่น แล้วจึงเชื่อมรอยต่อ (Transition) กลับเข้าเพลงเต็ม!",
+      "trapCaught": "กับดักความเคยชินของมือใหม่! การสั่งเล่นวนตั้งแต่ต้นจนจบซ้ำๆ (ก.) นอกจากจะเสียเวลาแล้วยังเป็นการ 'ตอกย้ำความผิดพลาดซ้ำๆ ให้กล้ามเนื้อจำ (Practicing Mistakes)' ทำให้แก้ยากขึ้นไปอีกครับ!",
+      "tutorTrick": "สูตรซ้อมวงระดับแชมป์: 'เจาะจุดผิด (Spot Practice) → ลดความเร็ว (Slow) → แยกกลุ่ม (Sectional) → เชื่อมกลับเพลงเต็ม (Whole–Part–Whole)!'",
+      "keyConcept": "Spot Practice / Chunking + Slow Practice + Sectional Rehearsal มีประสิทธิภาพสูงสุดในการแก้จุดผิดพลาดของวง"
     },
     "verified": true
   }
