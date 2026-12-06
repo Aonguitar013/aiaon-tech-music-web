@@ -20,8 +20,31 @@ function LoginPageContent() {
   const isKruRank = safeNext.startsWith("/krurank");
 
   const [isLogin, setIsLogin] = useState(true);
-  const [errorMsg, setErrorMsg] = useState("");
+  const urlError = searchParams.get("error");
+  const initialUrlError = (() => {
+    switch (urlError) {
+      case "line_cancelled":
+        return "ยกเลิกการเข้าสู่ระบบด้วย LINE แล้ว สามารถลองใหม่หรือเข้าด้วย Google ได้ครับ";
+      case "line_not_configured":
+        return "ระบบ LINE Login กำลังรอเปิดใช้งานค่าตัวแปรเซิร์ฟเวอร์ — ใช้ Google หรืออีเมลแทนได้ทันทีครับ";
+      case "line_invalid_state":
+        return "เซสชันการเข้าสู่ระบบ LINE หมดอายุ กรุณากดเข้าสู่ระบบด้วย LINE ใหม่อีกครั้งครับ";
+      case "line_confirm_required":
+      case "line_session_failed":
+      case "line_token_failed":
+      case "line_profile_failed":
+      case "line_unexpected_error":
+        return "ไม่สามารถเชื่อมต่อบัญชี LINE ได้ชั่วคราว กรุณาลองใหม่หรือเข้าด้วย Google แทนครับ";
+      case "auth-code-error":
+        return "ไม่สามารถยืนยันการเข้าสู่ระบบได้ กรุณาลองใหม่อีกครั้งครับ";
+      default:
+        return "";
+    }
+  })();
+  const [errorMsg, setErrorMsg] = useState(initialUrlError);
   const [loading, setLoading] = useState(false);
+
+  const lineLoginHref = `/api/auth/line/start?next=${encodeURIComponent(safeNext)}`;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -113,16 +136,28 @@ function LoginPageContent() {
 
           {isKruRank && (
             <>
-              <button
-                onClick={handleGoogleLogin}
-                type="button"
-                className="w-full min-h-[52px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-prompt font-bold text-[13px] sm:text-sm py-3 px-3.5 rounded-2xl transition-colors flex justify-center items-center gap-2.5 cursor-pointer shadow-sm whitespace-nowrap"
-              >
-                <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center shrink-0">
-                  <FcGoogle className="w-5 h-5" />
-                </span>
-                <span>เข้าสู่ระบบด้วย Google (แนะนำ · 1 คลิก)</span>
-              </button>
+              <div className="space-y-2.5">
+                <a
+                  href={lineLoginHref}
+                  className="w-full min-h-[52px] bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt font-extrabold text-[13px] sm:text-sm py-3 px-3.5 rounded-2xl transition-colors flex justify-center items-center gap-2.5 cursor-pointer shadow-sm whitespace-nowrap"
+                >
+                  <span className="w-7 h-7 rounded-full bg-white text-[#06C755] flex items-center justify-center shrink-0 font-extrabold text-xs">
+                    LINE
+                  </span>
+                  <span>เข้าสู่ระบบด้วย LINE (แนะนำ · 1 คลิก)</span>
+                </a>
+
+                <button
+                  onClick={handleGoogleLogin}
+                  type="button"
+                  className="w-full min-h-[52px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-prompt font-bold text-[13px] sm:text-sm py-3 px-3.5 rounded-2xl transition-colors flex justify-center items-center gap-2.5 cursor-pointer shadow-sm whitespace-nowrap"
+                >
+                  <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center shrink-0">
+                    <FcGoogle className="w-5 h-5" />
+                  </span>
+                  <span>เข้าสู่ระบบด้วย Google (1 คลิก)</span>
+                </button>
+              </div>
               <p className="text-center text-xs text-[#64748B] font-prompt mt-2.5">
                 ปลอดภัย ไม่ต้องจำรหัสผ่าน ผูกสิทธิ์ PRO / เครดิตถาวรทุกเครื่อง
               </p>
@@ -206,13 +241,22 @@ function LoginPageContent() {
                 </div>
               </div>
 
-              <button
-                onClick={handleGoogleLogin}
-                type="button"
-                className="mt-5 w-full bg-white hover:bg-[#FAF8F5] border border-[#E2E8F0] text-[#0F172A] font-prompt font-semibold py-3 rounded-xl transition-colors flex justify-center items-center gap-3 cursor-pointer shadow-2xs"
-              >
-                <FcGoogle className="w-5 h-5" /> Google (OAuth)
-              </button>
+              <div className="mt-5 space-y-2.5">
+                <a
+                  href={lineLoginHref}
+                  className="w-full bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt font-extrabold py-3 rounded-xl transition-colors flex justify-center items-center gap-2.5 cursor-pointer shadow-2xs text-sm"
+                >
+                  <span className="px-1.5 py-0.5 rounded bg-white text-[#06C755] text-[11px] font-extrabold">LINE</span>
+                  <span>เข้าสู่ระบบด้วย LINE</span>
+                </a>
+                <button
+                  onClick={handleGoogleLogin}
+                  type="button"
+                  className="w-full bg-white hover:bg-[#FAF8F5] border border-[#E2E8F0] text-[#0F172A] font-prompt font-semibold py-3 rounded-xl transition-colors flex justify-center items-center gap-3 cursor-pointer shadow-2xs"
+                >
+                  <FcGoogle className="w-5 h-5" /> Google (OAuth)
+                </button>
+              </div>
             </>
           )}
 

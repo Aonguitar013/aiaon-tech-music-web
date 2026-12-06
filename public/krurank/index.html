@@ -235,9 +235,9 @@
           <span id="backendStatusDot" class="w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
           <span id="backendStatusText">ต่อ Sheets</span>
         </button>
-        <a id="googleLoginPill" href="/login?next=/krurank" class="inline-flex items-center gap-1.5 bg-white hover:bg-[#EFF6FF] border border-[#CBD5E1] hover:border-[#2563EB] text-[#0F172A] font-semibold px-2.5 py-1 rounded-full transition-colors min-h-[28px]">
+        <a id="googleLoginPill" href="/login?next=/krurank" class="inline-flex items-center gap-1.5 bg-white hover:bg-[#EFF6FF] border border-[#CBD5E1] hover:border-[#2563EB] text-[#0F172A] font-semibold px-2.5 py-1 rounded-full transition-colors min-h-[28px] whitespace-nowrap">
           <span aria-hidden="true">🔐</span>
-          <span>เข้าสู่ระบบ Google</span>
+          <span>เข้าสู่ระบบ (LINE / Google)</span>
         </a>
         <span id="cloudSyncedPill" class="hidden inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold px-2.5 py-1 rounded-full min-h-[28px]">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
@@ -777,14 +777,19 @@
           </button>
         </div>
 
-        <!-- Guest Cloud Sync CTA (Hidden automatically once signed in with Google) -->
+        <!-- Guest Cloud Sync CTA (Hidden automatically once signed in with LINE or Google) -->
         <div id="weaknessCloudCta" class="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
           <div class="text-[#1E3A8A] leading-relaxed">
-            <strong>☁️ เก็บประวัติข้ามเครื่องฟรี:</strong> ล็อกอิน Google เพื่อซิงค์ข้อที่พลาดบ่อย คั่นหน้า และเครดิตไว้ใช้ได้ทั้งมือถือและคอมฯ
+            <strong>☁️ เก็บประวัติข้ามเครื่องฟรี:</strong> ล็อกอิน LINE หรือ Google เพื่อซิงค์ข้อที่พลาดบ่อย คั่นหน้า และเครดิตไว้ใช้ได้ทั้งมือถือและคอมฯ
           </div>
-          <a href="/login?next=/krurank" class="touch-btn min-h-[40px] bg-white hover:bg-[#F8FAFC] border border-[#BFDBFE] text-[#1D4ED8] font-bold px-3.5 py-2 rounded-xl inline-flex items-center justify-center gap-1.5 flex-shrink-0 whitespace-nowrap">
-            <span>🔐 เข้าสู่ระบบ Google</span>
-          </a>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <a href="/api/auth/line/start?next=/krurank" class="touch-btn min-h-[40px] bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold px-3 py-2 rounded-xl inline-flex items-center justify-center gap-1 whitespace-nowrap">
+              <span>LINE</span>
+            </a>
+            <a href="/login?next=/krurank" class="touch-btn min-h-[40px] bg-white hover:bg-[#F8FAFC] border border-[#BFDBFE] text-[#1D4ED8] font-bold px-3 py-2 rounded-xl inline-flex items-center justify-center gap-1 whitespace-nowrap">
+              <span>🔐 Google</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -930,19 +935,24 @@
 
         <!-- RIGHT COLUMN: Auth Gate + PromptPay QR + Slip Uploader -->
         <div class="space-y-3">
-          <!-- Guest Google Login Gate Banner (P0-2: Prevent Guest Slip Upload Before Login) -->
+          <!-- Guest Login Gate Banner (P0-2: Prevent Guest Slip Upload Before Login) -->
           <div id="guestPaymentGateBanner" class="bg-[#FEF9EF] border-2 border-[#F59E0B] rounded-2xl p-3 space-y-2 text-xs">
             <div class="flex items-start gap-2">
               <span class="text-base leading-none flex-shrink-0" aria-hidden="true">🔐</span>
               <div class="text-[#78350F] leading-relaxed">
-                <strong class="text-[#92400E] block text-xs sm:text-sm mb-0.5">กรุณาเข้าสู่ระบบ Google ก่อนโอน / แนบสลิป</strong>
+                <strong class="text-[#92400E] block text-xs sm:text-sm mb-0.5">กรุณาเข้าสู่ระบบ LINE หรือ Google ก่อนโอน / แนบสลิป</strong>
                 เพื่อให้สิทธิ์ PRO หรือเครดิต +100 ข้อ ผูกกับบัญชีของคุณครูถาวรและใช้งานข้ามเครื่องได้ทั้งมือถือและคอมฯ ไม่หายเมื่อเปลี่ยนเครื่องครับ
               </div>
             </div>
-            <a href="/login?next=/krurank" class="touch-btn w-full min-h-[42px] bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-xs sm:text-sm py-2 px-4 rounded-xl flex items-center justify-center gap-2 shadow-xs">
-              <span aria-hidden="true">🔐</span>
-              <span>เข้าสู่ระบบ Google ก่อนชำระเงิน</span>
-            </a>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <a href="/api/auth/line/start?next=/krurank" class="touch-btn w-full min-h-[42px] bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap">
+                <span>💬 เข้าด้วย LINE (1 คลิก)</span>
+              </a>
+              <a href="/login?next=/krurank" class="touch-btn w-full min-h-[42px] bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap">
+                <span aria-hidden="true">🔐</span>
+                <span>เข้าด้วย Google</span>
+              </a>
+            </div>
           </div>
 
           <!-- Signed-In Account Binding Confirmation (Shown when Google user is authenticated) -->
@@ -2083,6 +2093,9 @@
     function getWatermarkIdentityText() {
       const cleanName = (candidateName || 'คุณครู').replace(' (คุณเอง)', '').trim();
       if (cloudUser && cloudUser.email) {
+        if (String(cloudUser.email).endsWith('@line.aiaon.tech')) {
+          return `KruRank • ${cleanName} (LINE)`;
+        }
         return `KruRank • ${cleanName} (${cloudUser.email})`;
       }
       return `KruRank • ${cleanName} (${userId})`;
