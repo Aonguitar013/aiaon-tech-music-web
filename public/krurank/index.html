@@ -983,12 +983,12 @@
 
   <!-- ==================== STICKY NEXT-QUESTION ACTION BAR (Shown while Feedback Box is open) ==================== -->
   <div id="stickyNextBar" class="hidden fixed bottom-[65px] left-0 right-0 z-30 px-3 py-2 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] shadow-[0_-6px_18px_rgba(15,23,42,0.08)]">
-    <div class="max-w-lg mx-auto flex items-center justify-between gap-2.5">
-      <button type="button" id="stickyToggleBtn" onclick="toggleFeedbackQuestionView()" class="touch-btn min-h-[44px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] text-xs font-bold text-[#1E293B] min-w-0">
-        <span id="stickyNextStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 flex-shrink-0">✓ ถูกต้อง</span>
-        <span id="stickyToggleLabel" class="truncate text-[#1D4ED8] font-bold">อ่านเฉลย ↓</span>
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <span id="stickyNextStatusBadge" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 flex-shrink-0 whitespace-nowrap min-h-[44px]">✓ ถูกต้อง</span>
+      <button type="button" id="stickyToggleBtn" onclick="toggleFeedbackQuestionView()" class="touch-btn flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border-2 border-[#2563EB] text-[#1D4ED8] text-xs sm:text-sm font-extrabold shadow-xs whitespace-nowrap">
+        <span id="stickyToggleLabel">ดูคำถาม ↑</span>
       </button>
-      <button type="button" id="stickyNextBtn" onclick="nextQuestion()" class="touch-btn min-h-[44px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-extrabold px-5 py-2 rounded-xl flex items-center justify-center gap-1.5 shadow-sm flex-shrink-0 whitespace-nowrap">
+      <button type="button" id="stickyNextBtn" onclick="nextQuestion()" class="touch-btn min-h-[44px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-xl flex items-center justify-center gap-1 shadow-sm flex-shrink-0 whitespace-nowrap">
         <span id="stickyNextBtnText">ข้อถัดไป</span>
         <span aria-hidden="true">→</span>
       </button>
@@ -3278,17 +3278,25 @@
       showStickyNextBar(isCorrect, nextLabel);
 
       setTimeout(() => {
-        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }, 100);
+        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
     }
 
-    let stickyViewingFeedback = false;
+    let stickyViewingFeedback = true;
 
     function updateStickyToggleLabel(viewingFeedback) {
       stickyViewingFeedback = Boolean(viewingFeedback);
       const label = document.getElementById('stickyToggleLabel');
+      const btn = document.getElementById('stickyToggleBtn');
       if (label) {
         label.innerText = stickyViewingFeedback ? 'ดูคำถาม ↑' : 'อ่านเฉลย ↓';
+      }
+      if (btn) {
+        if (stickyViewingFeedback) {
+          btn.className = 'touch-btn flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#FEF9EF] hover:bg-[#FEF3C7] border-2 border-[#F59E0B] text-[#92400E] text-xs sm:text-sm font-extrabold shadow-xs whitespace-nowrap';
+        } else {
+          btn.className = 'touch-btn flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border-2 border-[#2563EB] text-[#1D4ED8] text-xs sm:text-sm font-extrabold shadow-xs whitespace-nowrap';
+        }
       }
     }
 
@@ -3300,15 +3308,15 @@
       if (!bar || (tabQuiz && tabQuiz.classList.contains('hidden'))) return;
       if (statusBadge) {
         if (isCorrect) {
-          statusBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 flex-shrink-0';
+          statusBadge.className = 'inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 flex-shrink-0 whitespace-nowrap min-h-[44px]';
           statusBadge.innerText = '✓ ถูกต้อง';
         } else {
-          statusBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-50 text-rose-800 border border-rose-200 flex-shrink-0';
+          statusBadge.className = 'inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl text-[11px] font-extrabold bg-rose-50 text-rose-800 border border-rose-200 flex-shrink-0 whitespace-nowrap min-h-[44px]';
           statusBadge.innerText = '✕ โดนดัก';
         }
       }
       if (btnText && nextLabel) btnText.innerText = nextLabel;
-      updateStickyToggleLabel(false);
+      updateStickyToggleLabel(true);
       bar.classList.remove('hidden');
     }
 
