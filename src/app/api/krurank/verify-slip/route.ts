@@ -12,9 +12,9 @@ const PLAN_CONFIG = {
     creditsBonus: 100,
     unlockPro: false,
   },
-  pro_390: {
-    amount: 390,
-    title: "KruRank แพ็กคู่หูสอบติด PRO + อัลบั้มเพลงช่วยจำ พ.ร.บ.",
+  pro_199: {
+    amount: 199,
+    title: "KruRank PRO ปลดล็อกไม่อั้น + ห้องสอบจำลองจับเวลา",
     creditsBonus: 0,
     unlockPro: true,
   },
@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
           success: false,
           verified: false,
           status: "invalid_plan",
-          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือก 59 ฿ หรือ 390 ฿ ใหม่อีกครั้งครับ",
+          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือก 59 ฿ หรือ 199 ฿ ใหม่อีกครั้งครับ",
         },
         { status: 400 }
       );
@@ -219,7 +219,7 @@ export async function POST(req: NextRequest) {
         bankName: verification.bankName || "",
         actualSlipAmount: verification.actualSlipAmount || plan.amount,
         message: plan.unlockPro
-          ? "👑 ตรวจสลิป 5 ชั้นผ่านแล้ว! เปิดสิทธิ์ PRO และปลดล็อกอัลบั้มเพลง พ.ร.บ. ให้บัญชีของคุณเรียบร้อยครับ"
+          ? "👑 ตรวจสลิป 5 ชั้นผ่านแล้ว! เปิดสิทธิ์ KruRank PRO + ห้องสอบจำลอง + ชีต 10 จุดหลอก PDF ให้บัญชีของคุณเรียบร้อยครับ"
           : "⚡ ตรวจสลิป 5 ชั้นผ่านแล้ว! เติมเครดิต +100 ข้อเข้าบัญชีของคุณเรียบร้อยครับ",
       });
     }
