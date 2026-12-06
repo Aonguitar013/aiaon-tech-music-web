@@ -12,4 +12,19 @@ create index if not exists idx_krurank_major_votes_major_key
   on public.krurank_major_votes(major_key);
 
 alter table public.krurank_major_votes enable row level security;
--- Managed server-side via Service Role API (/api/krurank/major-demand)
+
+drop policy if exists "Public can read major demand votes" on public.krurank_major_votes;
+create policy "Public can read major demand votes"
+  on public.krurank_major_votes for select
+  using (true);
+
+drop policy if exists "Public can insert major demand votes" on public.krurank_major_votes;
+create policy "Public can insert major demand votes"
+  on public.krurank_major_votes for insert
+  with check (char_length(voter_key) between 3 and 80 and char_length(major_key) between 2 and 40);
+
+drop policy if exists "Public can update major demand votes" on public.krurank_major_votes;
+create policy "Public can update major demand votes"
+  on public.krurank_major_votes for update
+  using (true)
+  with check (char_length(voter_key) between 3 and 80 and char_length(major_key) between 2 and 40);

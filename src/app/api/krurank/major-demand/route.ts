@@ -24,13 +24,15 @@ const ALLOWED_KEYS = new Set<string>(MAJOR_DEMAND_OPTIONS.map((m) => m.key));
 // In-memory fallback counter (used gracefully if Supabase table is not yet created)
 const memoryVotes = new Map<string, number>();
 
-function getAdminClient() {
+async function getDbClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceRole = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceRole) return null;
-  return createSupabaseAdmin(url, serviceRole, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
+  if (url && serviceRole) {
+    return createSupabaseAdmin(url, serviceRole, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+  }
+  return await createClient();
 }
 
 async function getAggregatedCounts(): Promise<{
@@ -41,9 +43,9 @@ async function getAggregatedCounts(): Promise<{
   const counts: Record<string, number> = {};
   for (const m of MAJOR_DEMAND_OPTIONS) counts[m.key] = 0;
 
-  const admin = getAdminClient();
-  if (admin) {
-    const { data, error } = await admin
+  const db = await getDbClient();
+  if (db) {
+    const { data, error } = await db
       .from("krurank_major_votes")
       .select("major_key")
       .limit(5000);
@@ -132,9 +134,9 @@ export async function POST(req: NextRequest) {
     }
 
     let persisted = false;
-    const admin = getAdminClient();
-    if (admin) {
-      const { error } = await admin.from("krurank_major_votes").upsert(
+    const db = await getDbClient();
+    if (db) {
+      const { error } = await db.from("krurank_major_votes").upsert(
         {
           voter_key: voterKey,
           user_id: userId,
