@@ -682,7 +682,7 @@
       </article>
 
       <!-- INSTANT AI TUTOR 4-DIMENSION FEEDBACK BOX (Anti-Copy + Dynamic Watermark) -->
-      <div id="aiFeedbackBox" class="hidden transition-all duration-300 no-copy-zone mb-16" aria-live="polite">
+      <div id="aiFeedbackBox" class="hidden transition-all duration-300 no-copy-zone mb-16 scroll-mt-32" aria-live="polite">
         <div class="editorial-card rounded-3xl p-5 relative overflow-hidden border-2" id="feedbackBorder">
           <!-- Dynamic Personalized Watermark -->
           <div class="feedback-watermark" aria-hidden="true">
@@ -992,9 +992,9 @@
   <!-- ==================== STICKY NEXT-QUESTION ACTION BAR (Shown while Feedback Box is open) ==================== -->
   <div id="stickyNextBar" class="hidden fixed bottom-[65px] left-0 right-0 z-30 px-3 py-2 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] shadow-[0_-6px_18px_rgba(15,23,42,0.08)]">
     <div class="max-w-lg mx-auto flex items-center justify-between gap-2.5">
-      <button type="button" onclick="scrollToFeedbackBox()" class="touch-btn min-h-[44px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] text-xs font-bold text-[#1E293B] min-w-0">
+      <button type="button" id="stickyToggleBtn" onclick="toggleFeedbackQuestionView()" class="touch-btn min-h-[44px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] text-xs font-bold text-[#1E293B] min-w-0">
         <span id="stickyNextStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 flex-shrink-0">✓ ถูกต้อง</span>
-        <span class="truncate text-[#475569] font-semibold">อ่านเฉลย ↓</span>
+        <span id="stickyToggleLabel" class="truncate text-[#1D4ED8] font-bold">อ่านเฉลย ↓</span>
       </button>
       <button type="button" id="stickyNextBtn" onclick="nextQuestion()" class="touch-btn min-h-[44px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-extrabold px-5 py-2 rounded-xl flex items-center justify-center gap-1.5 shadow-sm flex-shrink-0 whitespace-nowrap">
         <span id="stickyNextBtnText">ข้อถัดไป</span>
@@ -3294,6 +3294,16 @@
       }, 100);
     }
 
+    let stickyViewingFeedback = false;
+
+    function updateStickyToggleLabel(viewingFeedback) {
+      stickyViewingFeedback = Boolean(viewingFeedback);
+      const label = document.getElementById('stickyToggleLabel');
+      if (label) {
+        label.innerText = stickyViewingFeedback ? 'ดูคำถาม ↑' : 'อ่านเฉลย ↓';
+      }
+    }
+
     function showStickyNextBar(isCorrect, nextLabel) {
       const bar = document.getElementById('stickyNextBar');
       const statusBadge = document.getElementById('stickyNextStatusBadge');
@@ -3310,18 +3320,26 @@
         }
       }
       if (btnText && nextLabel) btnText.innerText = nextLabel;
+      updateStickyToggleLabel(false);
       bar.classList.remove('hidden');
     }
 
     function hideStickyNextBar() {
       const bar = document.getElementById('stickyNextBar');
       if (bar) bar.classList.add('hidden');
+      updateStickyToggleLabel(false);
     }
 
-    function scrollToFeedbackBox() {
+    function toggleFeedbackQuestionView() {
       const box = document.getElementById('aiFeedbackBox');
-      if (box && !box.classList.contains('hidden')) {
-        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!stickyViewingFeedback) {
+        if (box && !box.classList.contains('hidden')) {
+          box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          updateStickyToggleLabel(true);
+        }
+      } else {
+        scrollToExamSheet();
+        updateStickyToggleLabel(false);
       }
     }
 
