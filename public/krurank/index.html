@@ -1293,8 +1293,8 @@
         </h4>
         <button type="button" onclick="closeProfileModal()" aria-label="ปิดหน้าต่างข้อมูลโปรไฟล์" class="touch-btn w-10 h-10 rounded-full bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
       </div>
-      <p class="text-[#475569] text-xs mb-4 leading-relaxed">
-        บันทึกชื่อ สาขาวิชาเอก และเขตพื้นที่ที่จะสอบ เพื่อขึ้นทำเนียบจัดอันดับระดับประเทศ
+      <p id="profileModalDesc" class="text-[#475569] text-xs mb-4 leading-relaxed">
+        บันทึกชื่อเล่น วิชาเอก และเขตพื้นที่ที่จะสอบ เพื่อจัดชุดข้อสอบให้ตรงเอกและขึ้นทำเนียบจัดอันดับระดับประเทศ
       </p>
 
       <label for="inputProfileName" class="block text-xs text-[#0F172A] font-bold mb-1">ชื่อเล่น / ชื่อเรียกของคุณครู:</label>
@@ -1321,6 +1321,9 @@
       <button type="button" onclick="saveUserProfile()" class="touch-btn w-full min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-2.5 rounded-xl text-sm flex items-center justify-center gap-1.5 shadow-sm">
         <span>✓</span>
         <span>บันทึกข้อมูลและขึ้นทำเนียบ</span>
+      </button>
+      <button type="button" id="btnSkipProfileOnboarding" onclick="skipProfileOnboarding()" class="touch-btn w-full min-h-[40px] mt-2 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#64748B] font-semibold py-2 rounded-xl text-xs">
+        ข้ามไปก่อน (ตั้งค่าทีหลังได้)
       </button>
     </div>
   </div>
@@ -1715,6 +1718,7 @@
         wrapA.classList.add('hidden');
         label.innerHTML = '<span aria-hidden="true">🎓</span><span>เลือกวิชาเอกในภาค ข</span>';
         setQuizCategory(document.getElementById('majorSelect').value || 'music');
+        maybePromptOnboarding('partB');
       }
     }
 
@@ -1949,6 +1953,42 @@
       document.getElementById('inputProfileArea').value = candidateArea;
     }
 
+    let hasPromptedOnboardingThisSession = false;
+
+    const MAJOR_TO_SELECT_KEY = {
+      'เอกดนตรีสากล': 'music',
+      'เอกปฐมวัย': 'early',
+      'เอกภาษาไทย': 'thai',
+      'เอกคณิตศาสตร์': 'math',
+      'เอกคอมพิวเตอร์': 'comp'
+    };
+
+    function maybePromptOnboarding(reason) {
+      if (hasPromptedOnboardingThisSession) return;
+      if (localStorage.getItem('krurank_profile_onboarded') === 'true') return;
+      if (candidateName && candidateName !== 'คุณครู (คุณเอง)') {
+        localStorage.setItem('krurank_profile_onboarded', 'true');
+        return;
+      }
+      hasPromptedOnboardingThisSession = true;
+      const desc = document.getElementById('profileModalDesc');
+      if (desc) {
+        if (reason === 'partB') {
+          desc.innerText = 'เลือกวิชาเอกและเขตพื้นที่ของคุณครู (10 วินาที) เพื่อให้ระบบจัดชุดข้อสอบภาค ข และเทียบอันดับในเขตพื้นที่เดียวกันครับ';
+        } else if (reason === 'leaderboard') {
+          desc.innerText = 'ตั้งชื่อเล่น วิชาเอก และเขตพื้นที่ที่จะสอบ เพื่อเทียบอันดับจริงกับเพื่อนร่วมเอกและเขตพื้นที่เดียวกันครับ';
+        } else {
+          desc.innerText = 'ซ้อมครบ 3 ข้อแล้ว! ตั้งชื่อเล่น วิชาเอก และเขตพื้นที่ (10 วินาที) เพื่อจัดชุดข้อสอบให้ตรงเอกและขึ้นทำเนียบจริงครับ';
+        }
+      }
+      openProfileModal();
+    }
+
+    function skipProfileOnboarding() {
+      localStorage.setItem('krurank_profile_onboarded', 'true');
+      closeProfileModal();
+    }
+
     function openProfileModal() {
       document.getElementById('inputProfileName').value = (candidateName === 'คุณครู (คุณเอง)') ? '' : candidateName;
       document.getElementById('selectProfileMajor').value = candidateMajor;
@@ -1979,6 +2019,17 @@
       localStorage.setItem('krurank_user_name', candidateName);
       localStorage.setItem('krurank_user_major', candidateMajor);
       localStorage.setItem('krurank_user_area', candidateArea);
+      localStorage.setItem('krurank_profile_onboarded', 'true');
+
+      // Auto-sync Part B major selector when candidate picks one of the 5 supported majors
+      const mappedMajorKey = MAJOR_TO_SELECT_KEY[candidateMajor];
+      const majorSel = document.getElementById('majorSelect');
+      if (mappedMajorKey && majorSel) {
+        majorSel.value = mappedMajorKey;
+        if (activeExamPart === 'partB') {
+          setQuizCategory(mappedMajorKey);
+        }
+      }
 
       initUserProfile();
       renderLeaderboard(currentLeaderboardFilter);
@@ -2218,6 +2269,9 @@
         loadQuestion(0);
         showToast('🎉 ยินดีด้วยครับ! คุณครูฝึกทำข้อสอบหมวดนี้ครบแล้ว', 'success');
       }
+      if (myStats.answered >= 3) {
+        maybePromptOnboarding('after3');
+      }
     }
 
     // --- LEADERBOARD LOGIC ---
@@ -2283,9 +2337,9 @@
         const isCurrent = player.isCurrentPlayer;
         item.className = `editorial-card rounded-2xl p-3.5 flex items-center justify-between gap-2 text-xs ${isCurrent ? 'border-2 border-[#2563EB] bg-[#EFF6FF]/60' : ''}`;
 
-        const countLabel = isCurrent
-          ? (player.totalAnswered > 0 ? `ถูก ${player.totalCorrect}/${player.totalAnswered} ข้อ` : 'ยังไม่ได้ซ้อม')
-          : `ถูก ${player.totalCorrect} ข้อ`;
+        const countLabel = player.totalAnswered > 0
+          ? `ถูก ${player.totalCorrect}/${player.totalAnswered} ข้อ`
+          : (player.totalCorrect > 0 ? `ถูก ${player.totalCorrect} ข้อ` : 'ยังไม่ได้ซ้อม');
 
         item.innerHTML = `
           <div class="flex items-center gap-2.5 min-w-0">
@@ -2308,6 +2362,16 @@
         `;
         listContainer.appendChild(item);
       });
+
+      if (list.length <= 3) {
+        const liveNotice = document.createElement('div');
+        liveNotice.className = 'editorial-card rounded-2xl p-3.5 bg-[#FAF8F5] border border-dashed border-[#CBD5E1] text-center text-xs text-[#475569] leading-relaxed';
+        liveNotice.innerHTML = `
+          <div class="font-bold text-[#0F172A] mb-0.5">🏆 ทำเนียบสดจากผู้สอบจริง (อัปเดตเรียลไทม์)</div>
+          <div>ไม่มีรายชื่อจำลอง — เข้าสู่ระบบ Google และซ้อมข้อสอบเพื่อบันทึกคะแนนขึ้นอันดับจริงในเขตพื้นที่ของคุณครูครับ</div>
+        `;
+        listContainer.appendChild(liveNotice);
+      }
     }
 
     // --- TAB SWITCHING ---
@@ -2325,7 +2389,9 @@
         }
       });
       if (tabId === 'leaderboard') {
+        fetchLeaderboardFromBackend();
         renderLeaderboard(currentLeaderboardFilter);
+        maybePromptOnboarding('leaderboard');
       } else if (tabId === 'weakness') {
         renderWeaknessDashboard();
       }
@@ -3355,40 +3421,51 @@
     }
 
     async function fetchLeaderboardFromBackend() {
-      const url = localStorage.getItem('krurank_backend_url');
-      if (!url) return;
-
       try {
-        const fetchUrl = url.includes('?') ? `${url}&action=getLeaderboard` : `${url}?action=getLeaderboard`;
-        const res = await fetch(fetchUrl);
+        const res = await fetch('/api/krurank/leaderboard', { credentials: 'same-origin', cache: 'no-store' });
+        if (!res.ok) return;
         const resData = await res.json();
 
-        if (resData.status === 'success' && resData.data && resData.data.length > 0) {
-          resData.data.forEach((p, idx) => {
-            const existing = MOCK_LEADERBOARD.find(m => m.name === p.Name);
-            if (existing) {
-              existing.scoreRate = Number(p.ScoreRate);
-              existing.totalCorrect = Number(p.TotalCorrect);
-              existing.streak = Number(p.Streak);
-            } else {
-              MOCK_LEADERBOARD.push({
-                rank: idx + 1,
-                name: p.Name,
-                major: p.Major,
-                area: p.Area,
-                scoreRate: Number(p.ScoreRate),
-                totalCorrect: Number(p.TotalCorrect),
-                streak: Number(p.Streak),
-                badge: p.Badge || 'ว่าที่ครูผู้ช่วย',
-                isVIP: Boolean(p.IsVIP),
-                avatar: '👩‍🏫'
-              });
-            }
+        if (resData && Array.isArray(resData.data)) {
+          const currentEntry = MOCK_LEADERBOARD.find(m => m.isCurrentPlayer) || {
+            rank: 1,
+            name: candidateName,
+            major: candidateMajor,
+            area: candidateArea,
+            scoreRate: 0,
+            totalCorrect: 0,
+            totalAnswered: 0,
+            streak: userStreak,
+            badge: 'เริ่มต้นไต่อันดับครูผู้ช่วย',
+            isVIP: Boolean(isUserPro),
+            isCurrentPlayer: true,
+            avatar: '⭐'
+          };
+
+          // Replace board with real Supabase players + current local/cloud player (deduped)
+          const remoteOthers = resData.data.filter(p => !p.isCurrentPlayer && (!cloudUser || p.id !== cloudUser.id));
+          MOCK_LEADERBOARD.length = 0;
+          remoteOthers.forEach(p => {
+            MOCK_LEADERBOARD.push({
+              rank: Number(p.rank) || 1,
+              name: p.name || 'คุณครู',
+              major: p.major || 'เอกดนตรีสากล',
+              area: p.area || 'สพม.สงขลา สตูล',
+              scoreRate: Number(p.scoreRate) || 0,
+              totalCorrect: Number(p.totalCorrect) || 0,
+              totalAnswered: Number(p.totalAnswered) || 0,
+              streak: Number(p.streak) || 1,
+              badge: p.badge || 'ว่าที่ครูผู้ช่วย',
+              isVIP: Boolean(p.isVIP),
+              isCurrentPlayer: false,
+              avatar: p.avatar || '👩‍🏫'
+            });
           });
+          MOCK_LEADERBOARD.push(currentEntry);
           renderLeaderboard(currentLeaderboardFilter);
         }
       } catch (e) {
-        console.warn('Could not fetch leaderboard from backend:', e);
+        console.warn('Could not fetch live leaderboard:', e);
       }
     }
 
