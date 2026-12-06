@@ -119,6 +119,36 @@
       opacity: 0.045;
       color: #0F172A;
     }
+    /* Anti-Casual Copy Protection (Exam Stem & 4-Dimension Explanation) */
+    .no-copy-zone {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .feedback-watermark {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      transform: rotate(-18deg) scale(1.15);
+      opacity: 0.055;
+      color: #0F172A;
+    }
+    .feedback-watermark-line {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
     .omr-bubble {
       width: 28px;
       height: 28px;
@@ -282,32 +312,32 @@
     <!-- ==================== TAB 1: PRACTICE ARENA (ทำข้อสอบ) ==================== -->
     <section id="tab-quiz" class="block space-y-4">
 
-      <!-- PRO EXAM MODE & SUBJECT SELECTOR CARD (Default: ภาค ก + 4 วิชาย่อย | แยกโหมด ภาค ข) -->
+      <!-- PRO EXAM MODE & SUBJECT SELECTOR CARD (Core 220: ภาค ก กฎหมาย 120 ข้อ + ภาค ข วิชาการศึกษา 100 ข้อ) -->
       <div class="editorial-card rounded-3xl p-4 space-y-3">
-        <!-- Segmented Mode Switcher: ภาค ก vs ภาค ข -->
-        <div class="grid grid-cols-2 gap-1.5 bg-[#FAF8F5] p-1 rounded-2xl border border-[#E2E8F0]" role="tablist" aria-label="เลือกภาคการสอบ">
-          <button type="button" role="tab" aria-selected="true" id="modeBtn-partA" onclick="switchExamPart('partA')" class="touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold bg-[#2563EB] text-white shadow-xs transition-all">
-            📜 ภาค ก (ทุกเอก)
+        <!-- Segmented Mode Switcher: ภาค ก (กฎหมาย) vs ภาค ข (วิชาการศึกษา) -->
+        <div class="grid grid-cols-2 gap-1.5 bg-[#FAF8F5] p-1 rounded-2xl border border-[#E2E8F0]" role="tablist" aria-label="เลือกภาคการสอบแกนหลัก">
+          <button type="button" role="tab" aria-selected="true" id="modeBtn-partA" onclick="switchExamPart('partA')" class="touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold bg-[#2563EB] text-white shadow-xs transition-all px-2">
+            📘 ภาค ก (กฎหมาย)
           </button>
-          <button type="button" role="tab" aria-selected="false" id="modeBtn-partB" onclick="switchExamPart('partB')" class="touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] transition-all">
-            🎓 ภาค ข (วิชาเอก)
+          <button type="button" role="tab" aria-selected="false" id="modeBtn-partB" onclick="switchExamPart('partB')" class="touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] transition-all px-2">
+            📗 ภาค ข (วิชาการศึกษา)
           </button>
         </div>
 
         <div class="flex items-center justify-between gap-2">
           <label for="categorySelect" id="categorySelectLabel" class="flex items-center gap-1.5 text-sm font-bold text-[#0F172A] cursor-pointer">
             <span aria-hidden="true">📂</span>
-            <span>เลือกวิชาย่อยในภาค ก</span>
+            <span>เลือกวิชาย่อยในภาค ก (กฎหมาย)</span>
           </label>
-          <span id="catQuestionCountBadge" class="text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-1 rounded-full flex-shrink-0">
-            20 ข้อ
+          <span id="catQuestionCountBadge" class="text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-1 rounded-full flex-shrink-0 font-num tabular-nums">
+            120 ข้อ
           </span>
         </div>
 
         <!-- Dropdown for ภาค ก Sub-subjects -->
         <div id="partASelectWrap">
           <select id="categorySelect" onchange="setQuizCategory(this.value)" class="w-full min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-sm rounded-xl py-2.5 px-3.5 transition-all cursor-pointer">
-            <option value="partA_all" id="opt-cat-partA_all" selected>🌟 รวมภาค ก ทุกวิชา</option>
+            <option value="partA_all" id="opt-cat-partA_all" selected>📘 รวมภาค ก (กฎหมายการศึกษา) ทุกวิชา (120 ข้อ)</option>
             <option value="teacher_ethics" id="opt-cat-teacher_ethics">⚖️ วินัยข้าราชการครู / คุรุสภา / ลงโทษนักเรียน</option>
             <option value="edu_law" id="opt-cat-edu_law">🏫 พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก / คนพิการ</option>
             <option value="gov_law" id="opt-cat-gov_law">🏛️ กฎหมายราชการ (รธน. / ปกครอง / ละเมิด / ข้อมูลฯ)</option>
@@ -316,15 +346,22 @@
           </select>
         </div>
 
-        <!-- Dropdown for ภาค ข Majors (Hidden by default) -->
+        <!-- Dropdown for ภาค ข (วิชาการศึกษา 75 คะแนน — 100 ข้อ) -->
         <div id="partBSelectWrap" class="hidden">
-          <select id="majorSelect" onchange="setQuizCategory(this.value)" aria-label="เลือกสาขาวิชาเอก ภาค ข" class="w-full min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-sm rounded-xl py-2.5 px-3.5 transition-all cursor-pointer">
-            <option value="music" id="opt-cat-music">🎵 วิชาเอกดนตรีสากล</option>
-            <option value="early" id="opt-cat-early">🧸 วิชาเอกปฐมวัย</option>
-            <option value="thai" id="opt-cat-thai">📖 วิชาเอกภาษาไทย</option>
-            <option value="math" id="opt-cat-math">📐 วิชาเอกคณิตศาสตร์</option>
-            <option value="comp" id="opt-cat-comp">💻 วิชาเอกคอมพิวเตอร์</option>
+          <select id="partBSelect" onchange="setQuizCategory(this.value)" aria-label="เลือกวิชาย่อยในภาค ข วิชาการศึกษา" class="w-full min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-sm rounded-xl py-2.5 px-3.5 transition-all cursor-pointer">
+            <option value="partB_all" id="opt-cat-partB_all" selected>📗 รวมภาค ข (วิชาการศึกษา 75 คะแนน) ทุกหมวด (100 ข้อ)</option>
+            <option value="edu_curriculum" id="opt-cat-edu_curriculum">📚 หลักสูตรแกนกลางฯ &amp; ศาสตร์การสอน</option>
+            <option value="edu_psych" id="opt-cat-edu_psych">🧠 จิตวิทยาการศึกษา &amp; การจัดการชั้นเรียน</option>
+            <option value="edu_measure" id="opt-cat-edu_measure">📊 การวัดและประเมินผล &amp; สถิติการศึกษา</option>
+            <option value="edu_research_qa" id="opt-cat-edu_research_qa">🔬 วิจัยในชั้นเรียน &amp; ประกันคุณภาพการศึกษา</option>
+            <option value="edu_tech_world" id="opt-cat-edu_tech_world">💻 เทคโนโลยีดิจิทัล &amp; บริบทโลก/เศรษฐกิจพอเพียง</option>
           </select>
+        </div>
+
+        <!-- Core 220 Focus Pill -->
+        <div class="flex items-center justify-between gap-2 text-[11px] text-[#475569] bg-[#FAF8F5] border border-[#E2E8F0] rounded-xl px-3 py-2">
+          <span>🎯 คลังแกนหลักที่ทุกเอกต้องสอบ 100%</span>
+          <span class="font-bold text-[#1D4ED8] font-num tabular-nums flex-shrink-0" id="coreBankSummaryPill">รวม 220 ข้อ</span>
         </div>
 
         <!-- Mock Exam Entry Button (PRO) -->
@@ -380,13 +417,14 @@
         </div>
       </div>
 
-      <!-- DIGITAL OFFICIAL EXAM SHEET (Paper Precision × Modern AI Tech) -->
-      <article class="exam-sheet rounded-3xl p-4 sm:p-5">
-        <!-- Subtle Official Watermark -->
+      <!-- DIGITAL OFFICIAL EXAM SHEET (Paper Precision × Modern AI Tech • Anti-Copy Protected) -->
+      <article class="exam-sheet no-copy-zone rounded-3xl p-4 sm:p-5">
+        <!-- Subtle Official + Dynamic User Watermark -->
         <div class="exam-watermark" aria-hidden="true">
           <div class="exam-watermark-inner">
             <div class="font-extrabold text-3xl tracking-widest">KRURANK</div>
             <div class="font-exam font-bold text-base mt-0.5">แนวข้อสอบเสมือนจริง • ครูอ้น AiAon Tech</div>
+            <div class="text-xs font-bold mt-1 dynamic-watermark-id">KruRank Member</div>
           </div>
         </div>
 
@@ -437,9 +475,17 @@
         </div>
       </article>
 
-      <!-- INSTANT AI TUTOR FEEDBACK BOX -->
-      <div id="aiFeedbackBox" class="hidden transition-all duration-300" aria-live="polite">
-        <div class="editorial-card rounded-3xl p-5 relative border-2" id="feedbackBorder">
+      <!-- INSTANT AI TUTOR 4-DIMENSION FEEDBACK BOX (Anti-Copy + Dynamic Watermark) -->
+      <div id="aiFeedbackBox" class="hidden transition-all duration-300 no-copy-zone" aria-live="polite">
+        <div class="editorial-card rounded-3xl p-5 relative overflow-hidden border-2" id="feedbackBorder">
+          <!-- Dynamic Personalized Watermark -->
+          <div class="feedback-watermark" aria-hidden="true">
+            <div class="feedback-watermark-line dynamic-watermark-id">KruRank • Member</div>
+            <div class="feedback-watermark-line dynamic-watermark-id">KruRank • Member</div>
+            <div class="feedback-watermark-line dynamic-watermark-id">KruRank • Member</div>
+          </div>
+
+          <div class="relative z-10">
           <div class="flex items-start gap-3 mb-3">
             <!-- Kru Aon Avatar -->
             <div id="tutorAvatar" class="relative w-12 h-12 rounded-2xl p-0.5 bg-[#EFF6FF] border border-[#BFDBFE] shadow-xs flex-shrink-0">
@@ -468,7 +514,16 @@
             <p id="tutorTrickText" class="text-sm text-[#78350F] leading-relaxed font-medium"></p>
           </div>
 
-          <!-- Legal Reference -->
+          <!-- Key Concept (Dimension 3) -->
+          <div id="keyConceptBox" class="bg-[#EFF6FF]/75 rounded-2xl p-3 border border-[#BFDBFE] my-3">
+            <div class="flex items-center gap-1.5 text-[#1D4ED8] text-xs font-extrabold mb-1">
+              <span aria-hidden="true">🔑</span>
+              <span>แก่นความรู้ / คีย์เวิร์ดสำคัญ</span>
+            </div>
+            <p id="keyConceptText" class="text-xs sm:text-sm text-[#1E293B] leading-relaxed font-medium"></p>
+          </div>
+
+          <!-- Legal Reference (Dimension 4) -->
           <div class="text-xs text-[#475569] flex items-start gap-1.5 pt-2 border-t border-[#E2E8F0]">
             <span class="text-[#1D4ED8] font-bold flex-shrink-0">📌 ตัวบทอ้างอิง:</span>
             <span id="legalRefText" class="text-[#334155] leading-relaxed"></span>
@@ -481,8 +536,41 @@
               <span aria-hidden="true">→</span>
             </button>
           </div>
+          </div>
         </div>
       </div>
+
+      <!-- UPCOMING MAJOR ADD-ON DEMAND VOTE CARD (Collect Real Demand Before Producing Subject Majors) -->
+      <section id="majorDemandCard" class="editorial-card rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-[#FFFDF7] to-[#FFFFFF] border border-[#E2E8F0] space-y-3" aria-labelledby="majorDemandTitle">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] px-2.5 py-0.5 rounded-full">
+              🔒 เร็วๆ นี้ • Add-on จ่ายแยกเฉพาะเอกที่สอบ
+            </span>
+            <h3 id="majorDemandTitle" class="text-sm sm:text-base font-extrabold text-[#0F172A] mt-1.5 leading-snug">
+              🔒 คลังเจาะลึกวิชาเอก (เร็วๆ นี้ — จ่ายแยกเฉพาะเอกที่สอบ)
+            </h3>
+            <p class="text-xs text-[#475569] mt-1 leading-relaxed">
+              ตอนนี้ KruRank โฟกัส <strong>คลังแกนหลัก 220 ข้อ</strong> (ภาค ก กฎหมาย 120 ข้อ + ภาค ข วิชาการศึกษา 100 ข้อ) ที่ทุกเอกต้องสอบ 100% ก่อนครับ — คุณครูอยากให้ครูอ้นเปิดคลังวิชาเอกไหนก่อน กดโหวตไว้ได้เลย!
+            </p>
+          </div>
+        </div>
+
+        <div id="majorDemandPills" class="flex flex-wrap gap-1.5" role="group" aria-label="เลือกโหวตวิชาเอกที่ต้องการ">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div id="majorDemandStatsWrap" class="bg-[#FAF8F5] border border-[#E2E8F0] rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-[#0F172A]">📊 อันดับวิชาเอกที่ผู้สอบโหวตสูงสุด</span>
+            <span id="majorDemandTotalBadge" class="font-num tabular-nums text-[11px] font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 rounded-full">
+              กำลังโหลด...
+            </span>
+          </div>
+          <div id="majorDemandBars" class="space-y-1.5 text-xs"></div>
+          <p id="majorDemandMyVoteNote" class="text-[11px] text-[#475569] pt-1 border-t border-[#E2E8F0] hidden"></p>
+        </div>
+      </section>
 
       <!-- Duo Bundle Promo Strip (Hidden initially — shown when free quota <= 3 or 0/15, P1-5) -->
       <div id="duoPromoStrip" class="hidden editorial-card rounded-3xl p-4 bg-gradient-to-br from-[#FFFDF7] to-[#FEF9EF] border-[#FDE68A]">
@@ -1171,22 +1259,30 @@
           </button>
         </div>
 
-        <!-- Open Exam Envelope Buttons (Full PRO Mode) -->
+        <!-- Open Exam Envelope Buttons (Full PRO Mode — Core 220) -->
         <div id="mockFullStartBtns" class="space-y-2.5">
-          <button type="button" onclick="startMock('mine')" class="touch-btn w-full min-h-[60px] text-left bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+          <button type="button" onclick="startMock('partA')" class="touch-btn w-full min-h-[60px] text-left bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
             <div>
-              <div class="font-extrabold text-sm">เปิดซองข้อสอบ: ภาค ก + วิชาเอกของฉัน</div>
-              <div id="mockMineInfo" class="text-xs text-blue-100 mt-0.5"></div>
+              <div class="font-extrabold text-sm">เปิดซองข้อสอบ: 📘 ภาค ก (กฎหมายการศึกษา)</div>
+              <div id="mockPartAInfo" class="text-xs text-blue-100 mt-0.5">120 ข้อ • พ.ร.บ. / วินัยครู / คุรุสภา / กฎหมายราชการ</div>
             </div>
             <span class="text-lg font-bold flex-shrink-0" aria-hidden="true">→</span>
           </button>
 
-          <button type="button" onclick="startMock('all')" class="touch-btn w-full min-h-[60px] text-left editorial-card rounded-2xl p-4 hover:border-[#2563EB] flex items-center justify-between gap-3">
+          <button type="button" onclick="startMock('partB')" class="touch-btn w-full min-h-[60px] text-left editorial-card rounded-2xl p-4 hover:border-[#2563EB] flex items-center justify-between gap-3">
             <div>
-              <div class="font-extrabold text-[#0F172A] text-sm">เปิดซองข้อสอบ: ทั้งคลัง (ทุกวิชา)</div>
-              <div id="mockAllInfo" class="text-xs text-[#475569] mt-0.5"></div>
+              <div class="font-extrabold text-[#0F172A] text-sm">เปิดซองข้อสอบ: 📗 ภาค ข (วิชาการศึกษา 75 คะแนน)</div>
+              <div id="mockPartBInfo" class="text-xs text-[#475569] mt-0.5">100 ข้อ • หลักสูตร / จิตวิทยา / วัดผล / วิจัย / ประกันคุณภาพ</div>
             </div>
             <span class="text-lg font-bold text-[#2563EB] flex-shrink-0" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" onclick="startMock('core')" class="touch-btn w-full min-h-[60px] text-left editorial-card rounded-2xl p-4 hover:border-[#F59E0B] bg-[#FFFDF7] flex items-center justify-between gap-3">
+            <div>
+              <div class="font-extrabold text-[#0F172A] text-sm">เปิดซองข้อสอบ: 🏆 รวมแกนหลักครบทุกหมวด (Core)</div>
+              <div id="mockAllInfo" class="text-xs text-[#475569] mt-0.5">220 ข้อ • ภาค ก กฎหมาย + ภาค ข วิชาการศึกษา</div>
+            </div>
+            <span class="text-lg font-bold text-[#D97706] flex-shrink-0" aria-hidden="true">→</span>
           </button>
         </div>
       </div>
@@ -1196,14 +1292,15 @@
         <div class="flex items-center justify-between gap-2 mb-3 sticky top-0 bg-[#FAF8F5]/95 backdrop-blur-md py-2 z-10 border-b border-[#E2E8F0]">
           <div class="text-sm text-[#475569] font-semibold">ข้อ <span id="mockQNum" class="text-[#2563EB] font-extrabold font-num tabular-nums">1</span> / <span id="mockQTotal" class="font-num tabular-nums">0</span></div>
           <div id="mockTimer" class="font-num tabular-nums font-extrabold text-sm text-[#92400E] bg-[#FEF9EF] border border-[#FDE68A] px-3.5 py-1.5 rounded-full">00:00</div>
-          <button type="button" onclick="finishMock()" class="touch-btn min-h-[44px] text-xs bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold px-3.5 rounded-xl">ส่งข้อสอบ</button>
+          <button type="button" id="btnFinishMock" onclick="finishMock()" class="touch-btn min-h-[44px] text-xs bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold px-3.5 rounded-xl">ส่งข้อสอบ</button>
         </div>
 
-        <div class="exam-sheet rounded-3xl p-4 sm:p-5 mb-3">
+        <div class="exam-sheet no-copy-zone rounded-3xl p-4 sm:p-5 mb-3">
           <div class="exam-watermark" aria-hidden="true">
             <div class="exam-watermark-inner">
               <div class="font-extrabold text-2xl tracking-widest">MOCK EXAM</div>
               <div class="font-exam font-bold text-sm mt-0.5">KruRank • ห้องสอบเสมือนจริง</div>
+              <div class="text-xs font-bold mt-1 dynamic-watermark-id">KruRank Member</div>
             </div>
           </div>
           <div class="relative z-10">
@@ -1244,7 +1341,7 @@
             <div>
               <div class="font-extrabold text-sm text-[#0F172A]">ทดลอง Mini Mock 5 ข้อครบแล้ว — พร้อมลุยสนามใหญ่หรือยังครับ?</div>
               <p class="text-xs text-[#78350F] mt-0.5 leading-relaxed">
-                อัปเกรด <strong>แพ็ก KruRank PRO 199 ฿</strong> เพื่อปลดล็อกห้องสอบจำลองเต็มรูปแบบ (ครบ ภาค ก + 5 วิชาเอก) + ทำข้อสอบไม่อั้น + แถมฟรีชีต 10 จุดหลอก (PDF)
+                อัปเกรด <strong>แพ็ก KruRank PRO 199 ฿</strong> เพื่อปลดล็อกห้องสอบจำลองเต็มรูปแบบ (ครบแกนหลัก 220 ข้อ: ภาค ก กฎหมาย + ภาค ข วิชาการศึกษา) + ทำข้อสอบไม่อั้น + แถมฟรีชีต 10 จุดหลอก (PDF)
               </p>
             </div>
           </div>
@@ -1254,7 +1351,7 @@
         </div>
 
         <div class="text-sm font-extrabold text-[#0F172A]">ทบทวนข้อที่ผิด / ไม่ได้ตอบ</div>
-        <div id="mockReview" class="space-y-2.5"></div>
+        <div id="mockReview" class="space-y-2.5 no-copy-zone"></div>
         <button type="button" onclick="closeMock(false)" class="touch-btn w-full min-h-[48px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm py-3 rounded-2xl mb-6">กลับหน้าฝึกข้อสอบ</button>
       </div>
 
@@ -1376,8 +1473,7 @@
     </div>
   </div>
 
-  <!-- LOAD SCRIPTS -->
-  <script src="questions.js"></script>
+  <!-- LOAD SCRIPTS (Questions served securely via /api/krurank/questions — NEVER exposed in public/) -->
   <script src="leaderboard.js"></script>
 
   <!-- MAIN APP ENGINE -->
@@ -1428,12 +1524,20 @@
     let userId = localStorage.getItem('krurank_user_id') || 'USER_' + Math.floor(100000 + Math.random() * 900000);
     localStorage.setItem('krurank_user_id', userId);
 
-    // --- PART A SUB-SUBJECT CLASSIFIER ---
+    // --- PART A & PART B SUB-SUBJECT CLASSIFIERS (Core 220) ---
     const PART_A_GROUPS = [
       { key: 'teacher_ethics', label: 'วินัยข้าราชการครู / คุรุสภา / ลงโทษนักเรียน', shortLabel: 'วินัยครู & คุรุสภา' },
       { key: 'edu_law', label: 'พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก / คนพิการ', shortLabel: 'พ.ร.บ. การศึกษาฯ' },
       { key: 'gov_law', label: 'กฎหมายราชการ (รธน. / ปกครอง / ละเมิด / ข้อมูลฯ)', shortLabel: 'กฎหมายราชการ' },
       { key: 'general_pa', label: 'ความรอบรู้ / วิทยฐานะ ว.PA / จริยธรรม', shortLabel: 'ความรอบรู้ & ว.PA' }
+    ];
+
+    const PART_B_GROUPS = [
+      { key: 'edu_curriculum', label: 'หลักสูตรแกนกลางฯ & ศาสตร์การสอน', shortLabel: 'หลักสูตร & ศาสตร์การสอน' },
+      { key: 'edu_psych', label: 'จิตวิทยาการศึกษา & การจัดการชั้นเรียน', shortLabel: 'จิตวิทยา & ชั้นเรียน' },
+      { key: 'edu_measure', label: 'การวัดและประเมินผล & สถิติการศึกษา', shortLabel: 'การวัดผล & สถิติ' },
+      { key: 'edu_research_qa', label: 'วิจัยในชั้นเรียน & ประกันคุณภาพการศึกษา', shortLabel: 'วิจัย & ประกันคุณภาพ' },
+      { key: 'edu_tech_world', label: 'เทคโนโลยีดิจิทัล & บริบทโลก/เศรษฐกิจพอเพียง', shortLabel: 'เทคโนโลยี & บริบทโลก' }
     ];
 
     function getPartAGroup(q) {
@@ -1444,10 +1548,37 @@
       return 'general_pa';
     }
 
-    let activeExamPart = 'partA'; // Default: ภาค ก (ทุกเอก)
+    function getPartBGroup(q) {
+      const s = (q.subject || '') + ' ' + (q.subtopic || '');
+      if (s.includes('วัดและประเมินผล') || s.includes('สถิติเพื่อการวัดผล')) return 'edu_measure';
+      if (s.includes('วิจัยในชั้นเรียน') || s.includes('ประกันคุณภาพ')) return 'edu_research_qa';
+      if (s.includes('เทคโนโลยีดิจิทัล') || s.includes('บริบทโลก') || s.includes('เศรษฐกิจพอเพียง')) return 'edu_tech_world';
+      if (s.includes('หลักสูตรแกนกลาง') || s.includes('ศาสตร์การสอน')) return 'edu_curriculum';
+      return 'edu_psych';
+    }
+
+    let coreCounts = {
+      core_all: 220,
+      partA_all: 120,
+      teacher_ethics: 0,
+      edu_law: 0,
+      gov_law: 0,
+      general_pa: 0,
+      partB_all: 100,
+      edu_curriculum: 0,
+      edu_psych: 0,
+      edu_measure: 0,
+      edu_research_qa: 0,
+      edu_tech_world: 0
+    };
+    const questionCategoryCache = new Map();
+    let isCheckingAnswer = false;
+    let lastVerifiedResult = null;
+
+    let activeExamPart = 'partA'; // Default: ภาค ก (กฎหมาย)
     let activeCategory = 'partA_all';
     let activeDrillMode = null; // null | 'wrong' | 'bookmark'
-    let activeQuestions = KRU_QUESTIONS.filter(q => q.category.includes('ภาค ก'));
+    let activeQuestions = [];
     let currentQuestionIndex = 0;
     let userQuota = loadDailyQuota();
     let userCredits = parseInt(localStorage.getItem('krurank_credits') || '0', 10) || 0;
@@ -1688,7 +1819,7 @@
       else if (!document.getElementById('apiKeyModal').classList.contains('hidden')) closeApiKeyModal();
     });
 
-    // --- EXAM PART SWITCHER (ภาค ก vs ภาค ข) ---
+    // --- EXAM PART SWITCHER (Core 220: ภาค ก กฎหมาย 120 ข้อ vs ภาค ข วิชาการศึกษา 100 ข้อ) ---
     function switchExamPart(part) {
       activeExamPart = part;
       activeDrillMode = null;
@@ -1701,29 +1832,67 @@
       const label = document.getElementById('categorySelectLabel');
 
       if (part === 'partA') {
-        btnA.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold bg-[#2563EB] text-white shadow-xs transition-all';
+        btnA.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold bg-[#2563EB] text-white shadow-xs transition-all px-2';
         btnA.setAttribute('aria-selected', 'true');
-        btnB.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] transition-all';
+        btnB.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] transition-all px-2';
         btnB.setAttribute('aria-selected', 'false');
         wrapA.classList.remove('hidden');
         wrapB.classList.add('hidden');
-        label.innerHTML = '<span aria-hidden="true">📂</span><span>เลือกวิชาย่อยในภาค ก</span>';
-        setQuizCategory(document.getElementById('categorySelect').value || 'partA_all');
+        label.setAttribute('for', 'categorySelect');
+        label.innerHTML = '<span aria-hidden="true">📂</span><span>เลือกวิชาย่อยในภาค ก (กฎหมาย)</span>';
+        const valA = document.getElementById('categorySelect').value;
+        setQuizCategory(valA && valA !== '__drill__' ? valA : 'partA_all');
       } else {
-        btnB.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold bg-[#2563EB] text-white shadow-xs transition-all';
+        btnB.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold bg-[#2563EB] text-white shadow-xs transition-all px-2';
         btnB.setAttribute('aria-selected', 'true');
-        btnA.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] transition-all';
+        btnA.className = 'touch-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] transition-all px-2';
         btnA.setAttribute('aria-selected', 'false');
         wrapB.classList.remove('hidden');
         wrapA.classList.add('hidden');
-        label.innerHTML = '<span aria-hidden="true">🎓</span><span>เลือกวิชาเอกในภาค ข</span>';
-        setQuizCategory(document.getElementById('majorSelect').value || 'music');
-        maybePromptOnboarding('partB');
+        label.setAttribute('for', 'partBSelect');
+        label.innerHTML = '<span aria-hidden="true">📗</span><span>เลือกวิชาย่อยในภาค ข (วิชาการศึกษา)</span>';
+        const selB = document.getElementById('partBSelect');
+        setQuizCategory((selB && selB.value) || 'partB_all');
       }
     }
 
-    // --- QUIZ CATEGORY FILTER (ภาค ก แยก 4 วิชาย่อย | ภาค ข แยก 5 วิชาเอก) ---
-    function setQuizCategory(category) {
+    // --- SERVER-SIDE QUESTION FETCHER (/api/krurank/questions — Zero Answers Exposed) ---
+    async function fetchQuestionsFromApi({ category, ids, bypassCache } = {}) {
+      const cacheKey = ids ? `ids:${ids.join(',')}` : `cat:${category || 'partA_all'}`;
+      if (!bypassCache && questionCategoryCache.has(cacheKey)) {
+        return questionCategoryCache.get(cacheKey);
+      }
+
+      const params = new URLSearchParams();
+      if (ids && ids.length > 0) {
+        params.set('ids', ids.join(','));
+      } else {
+        params.set('category', category || 'partA_all');
+      }
+
+      const res = await fetch(`/api/krurank/questions?${params.toString()}`, {
+        credentials: 'same-origin',
+        cache: 'no-store'
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      if (!data || !data.ok || !Array.isArray(data.questions)) {
+        throw new Error(data?.error || 'Invalid question payload');
+      }
+      if (data.counts) {
+        coreCounts = { ...coreCounts, ...data.counts };
+        refreshCategoryCounts();
+      }
+      if (!bypassCache && !String(category || '').startsWith('mock_')) {
+        questionCategoryCache.set(cacheKey, data.questions);
+      }
+      return data.questions;
+    }
+
+    // --- QUIZ CATEGORY FILTER (Server-Side API • Core 220) ---
+    async function setQuizCategory(category) {
       if (category === '__drill__') return;
       activeCategory = category;
       activeDrillMode = null;
@@ -1733,36 +1902,36 @@
       if (catSel && ['partA_all', 'teacher_ethics', 'edu_law', 'gov_law', 'general_pa'].includes(category)) {
         catSel.value = category;
       }
+      const partBSel = document.getElementById('partBSelect');
+      if (partBSel && ['partB_all', 'edu_curriculum', 'edu_psych', 'edu_measure', 'edu_research_qa', 'edu_tech_world'].includes(category)) {
+        partBSel.value = category;
+      }
       const banner = document.getElementById('activeDrillBanner');
       if (banner) banner.classList.add('hidden');
 
-      const partAPool = KRU_QUESTIONS.filter(q => q.category.includes('ภาค ก'));
+      const qTextEl = document.getElementById('questionText');
+      const optBox = document.getElementById('optionsContainer');
+      if (qTextEl) qTextEl.innerText = 'กำลังโหลดข้อสอบจากเซิร์ฟเวอร์...';
+      if (optBox) optBox.innerHTML = '<div class="text-xs text-[#64748B] py-4 text-center">กำลังเตรียมชุดข้อสอบอย่างปลอดภัย...</div>';
 
-      if (category === 'partA_all') {
-        activeQuestions = [...partAPool];
-      } else if (['teacher_ethics', 'edu_law', 'gov_law', 'general_pa'].includes(category)) {
-        activeQuestions = partAPool.filter(q => getPartAGroup(q) === category);
-      } else if (category === 'music') {
-        activeQuestions = KRU_QUESTIONS.filter(q => q.category.includes('ดนตรี'));
-      } else if (category === 'early') {
-        activeQuestions = KRU_QUESTIONS.filter(q => q.category.includes('ปฐมวัย'));
-      } else if (category === 'thai') {
-        activeQuestions = KRU_QUESTIONS.filter(q => q.category.includes('ไทย'));
-      } else if (category === 'math') {
-        activeQuestions = KRU_QUESTIONS.filter(q => q.category.includes('คณิต'));
-      } else if (category === 'comp') {
-        activeQuestions = KRU_QUESTIONS.filter(q => q.category.includes('คอมพิวเตอร์'));
-      } else {
-        activeQuestions = [...partAPool];
+      try {
+        const list = await fetchQuestionsFromApi({ category });
+        activeQuestions = list;
+        const countBadge = document.getElementById('catQuestionCountBadge');
+        if (countBadge) {
+          countBadge.innerText = `${activeQuestions.length} ข้อ`;
+        }
+        currentQuestionIndex = 0;
+        if (activeQuestions.length > 0) {
+          loadQuestion(0);
+        } else if (qTextEl) {
+          qTextEl.innerText = 'ยังไม่มีข้อสอบในหมวดนี้ครับ';
+        }
+      } catch (err) {
+        console.error('Failed to load questions:', err);
+        if (qTextEl) qTextEl.innerText = 'โหลดข้อสอบไม่สำเร็จ กรุณารีเฟรชหน้าเว็บแล้วลองใหม่ครับ';
+        showToast('⚠️ โหลดข้อสอบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'warning');
       }
-
-      const countBadge = document.getElementById('catQuestionCountBadge');
-      if (countBadge) {
-        countBadge.innerText = `${activeQuestions.length} ข้อ`;
-      }
-
-      currentQuestionIndex = 0;
-      loadQuestion(0);
     }
 
     function exitPersonalDrill() {
@@ -1886,44 +2055,191 @@
     }
 
     function refreshCategoryCounts() {
-      const partAPool = KRU_QUESTIONS.filter(q => q.category.includes('ภาค ก'));
-      const counts = {
-        partA_all: partAPool.length,
-        teacher_ethics: partAPool.filter(q => getPartAGroup(q) === 'teacher_ethics').length,
-        edu_law: partAPool.filter(q => getPartAGroup(q) === 'edu_law').length,
-        gov_law: partAPool.filter(q => getPartAGroup(q) === 'gov_law').length,
-        general_pa: partAPool.filter(q => getPartAGroup(q) === 'general_pa').length,
-        music: KRU_QUESTIONS.filter(q => q.category.includes('ดนตรี')).length,
-        early: KRU_QUESTIONS.filter(q => q.category.includes('ปฐมวัย')).length,
-        thai: KRU_QUESTIONS.filter(q => q.category.includes('ไทย')).length,
-        math: KRU_QUESTIONS.filter(q => q.category.includes('คณิต')).length,
-        comp: KRU_QUESTIONS.filter(q => q.category.includes('คอมพิวเตอร์')).length
-      };
+      const c = coreCounts;
       const labels = {
-        partA_all: `🌟 รวมภาค ก ทุกวิชา (${counts.partA_all} ข้อ)`,
-        teacher_ethics: `⚖️ วินัยข้าราชการครู / คุรุสภา / ลงโทษนักเรียน (${counts.teacher_ethics} ข้อ)`,
-        edu_law: `🏫 พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก / คนพิการ (${counts.edu_law} ข้อ)`,
-        gov_law: `🏛️ กฎหมายราชการ (รธน. / ปกครอง / ละเมิด / ข้อมูลฯ) (${counts.gov_law} ข้อ)`,
-        general_pa: `🌟 ความรอบรู้ / วิทยฐานะ ว.PA / จริยธรรม (${counts.general_pa} ข้อ)`,
-        music: `🎵 วิชาเอกดนตรีสากล (${counts.music} ข้อ)`,
-        early: `🧸 วิชาเอกปฐมวัย (${counts.early} ข้อ)`,
-        thai: `📖 วิชาเอกภาษาไทย (${counts.thai} ข้อ)`,
-        math: `📐 วิชาเอกคณิตศาสตร์ (${counts.math} ข้อ)`,
-        comp: `💻 วิชาเอกคอมพิวเตอร์ (${counts.comp} ข้อ)`
+        partA_all: `📘 รวมภาค ก (กฎหมายการศึกษา) ทุกวิชา (${c.partA_all} ข้อ)`,
+        teacher_ethics: `⚖️ วินัยข้าราชการครู / คุรุสภา / ลงโทษนักเรียน (${c.teacher_ethics} ข้อ)`,
+        edu_law: `🏫 พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก / คนพิการ (${c.edu_law} ข้อ)`,
+        gov_law: `🏛️ กฎหมายราชการ (รธน. / ปกครอง / ละเมิด / ข้อมูลฯ) (${c.gov_law} ข้อ)`,
+        general_pa: `🌟 ความรอบรู้ / วิทยฐานะ ว.PA / จริยธรรม (${c.general_pa} ข้อ)`,
+        partB_all: `📗 รวมภาค ข (วิชาการศึกษา 75 คะแนน) ทุกหมวด (${c.partB_all} ข้อ)`,
+        edu_curriculum: `📚 หลักสูตรแกนกลางฯ & ศาสตร์การสอน (${c.edu_curriculum} ข้อ)`,
+        edu_psych: `🧠 จิตวิทยาการศึกษา & การจัดการชั้นเรียน (${c.edu_psych} ข้อ)`,
+        edu_measure: `📊 การวัดและประเมินผล & สถิติการศึกษา (${c.edu_measure} ข้อ)`,
+        edu_research_qa: `🔬 วิจัยในชั้นเรียน & ประกันคุณภาพการศึกษา (${c.edu_research_qa} ข้อ)`,
+        edu_tech_world: `💻 เทคโนโลยีดิจิทัล & บริบทโลก/เศรษฐกิจพอเพียง (${c.edu_tech_world} ข้อ)`
       };
       Object.entries(labels).forEach(([key, text]) => {
         const opt = document.getElementById(`opt-cat-${key}`);
         if (opt) opt.innerText = text;
       });
+      const pill = document.getElementById('coreBankSummaryPill');
+      if (pill) pill.innerText = `รวม ${c.core_all} ข้อ`;
       const badge = document.getElementById('catQuestionCountBadge');
-      if (badge) badge.innerText = `${activeQuestions.length} ข้อ`;
+      if (badge && activeQuestions.length > 0) badge.innerText = `${activeQuestions.length} ข้อ`;
+    }
+
+    // --- ANTI-CASUAL COPY GUARD & DYNAMIC WATERMARK ---
+    function getWatermarkIdentityText() {
+      const cleanName = (candidateName || 'คุณครู').replace(' (คุณเอง)', '').trim();
+      if (cloudUser && cloudUser.email) {
+        return `KruRank • ${cleanName} (${cloudUser.email})`;
+      }
+      return `KruRank • ${cleanName} (${userId})`;
+    }
+
+    function updateDynamicWatermarks() {
+      const text = getWatermarkIdentityText();
+      document.querySelectorAll('.dynamic-watermark-id').forEach(el => {
+        el.innerText = text;
+      });
+    }
+
+    function initAntiCopyGuard() {
+      document.querySelectorAll('.no-copy-zone').forEach(zone => {
+        zone.addEventListener('contextmenu', (e) => {
+          e.preventDefault();
+        });
+        zone.addEventListener('copy', (e) => {
+          e.preventDefault();
+          showToast('🔒 สงวนสิทธิ์คลังข้อสอบ KruRank เพื่อการฝึกทำในระบบเท่านั้นครับ', 'info');
+        });
+        zone.addEventListener('cut', (e) => {
+          e.preventDefault();
+        });
+      });
+    }
+
+    // --- MAJOR ADD-ON DEMAND VOTING WIDGET ---
+    const DEFAULT_MAJOR_OPTIONS = [
+      { key: 'ปฐมวัย', label: '🧸 ปฐมวัย' },
+      { key: 'ภาษาไทย', label: '📖 ภาษาไทย' },
+      { key: 'คณิตศาสตร์', label: '📐 คณิตศาสตร์' },
+      { key: 'ภาษาอังกฤษ', label: '🇬🇧 ภาษาอังกฤษ' },
+      { key: 'คอมพิวเตอร์', label: '💻 คอมพิวเตอร์' },
+      { key: 'วิทยาศาสตร์', label: '🔬 วิทยาศาสตร์' },
+      { key: 'สังคมศึกษา', label: '🏛️ สังคมศึกษา' },
+      { key: 'ดนตรีสากล', label: '🎵 ดนตรีสากล' },
+      { key: 'พลศึกษา', label: '🏃 พลศึกษา' },
+      { key: 'ศิลปศึกษา', label: '🎨 ศิลปศึกษา' },
+      { key: 'ประถมศึกษา', label: '🧑‍🏫 ประถมศึกษา' },
+      { key: 'อื่นๆ', label: '✨ เอกอื่นๆ' }
+    ];
+    let majorDemandState = {
+      counts: {},
+      totalVotes: 0,
+      myVote: localStorage.getItem('krurank_major_demand_vote') || ''
+    };
+
+    function renderMajorDemandWidget() {
+      const pillsEl = document.getElementById('majorDemandPills');
+      const barsEl = document.getElementById('majorDemandBars');
+      const totalEl = document.getElementById('majorDemandTotalBadge');
+      const noteEl = document.getElementById('majorDemandMyVoteNote');
+      if (!pillsEl || !barsEl) return;
+
+      pillsEl.innerHTML = '';
+      DEFAULT_MAJOR_OPTIONS.forEach(opt => {
+        const isVoted = majorDemandState.myVote === opt.key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => voteMajorDemand(opt.key);
+        btn.className = isVoted
+          ? 'touch-btn min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#2563EB] text-white border border-[#2563EB] shadow-xs'
+          : 'touch-btn min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-[#EFF6FF] text-[#1E293B] border border-[#E2E8F0] hover:border-[#2563EB]';
+        btn.innerText = isVoted ? `✓ ${opt.label}` : opt.label;
+        pillsEl.appendChild(btn);
+      });
+
+      if (totalEl) {
+        totalEl.innerText = `${majorDemandState.totalVotes} โหวต`;
+      }
+
+      const ranked = DEFAULT_MAJOR_OPTIONS
+        .map(o => ({ key: o.key, label: o.label, count: Number(majorDemandState.counts[o.key]) || 0 }))
+        .filter(o => o.count > 0)
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 4);
+
+      barsEl.innerHTML = '';
+      if (ranked.length === 0) {
+        barsEl.innerHTML = '<div class="text-xs text-[#64748B]">ยังไม่มีผลโหวต — เป็นคนแรกที่เลือกวิชาเอกที่อยากให้เปิดก่อนได้เลยครับ!</div>';
+      } else {
+        const denom = Math.max(1, majorDemandState.totalVotes);
+        ranked.forEach((item, idx) => {
+          const pct = Math.round((item.count / denom) * 100);
+          const row = document.createElement('div');
+          row.innerHTML = `
+            <div class="flex items-center justify-between gap-2 text-xs mb-1">
+              <span class="font-semibold text-[#0F172A] truncate">${idx + 1}. ${item.label}</span>
+              <span class="font-num tabular-nums font-bold text-[#1D4ED8] flex-shrink-0">${item.count} คน (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-[#E2E8F0] rounded-full overflow-hidden">
+              <div class="h-full rounded-full ${idx === 0 ? 'bg-[#2563EB]' : 'bg-[#F59E0B]'}" style="width:${Math.max(8, pct)}%"></div>
+            </div>
+          `;
+          barsEl.appendChild(row);
+        });
+      }
+
+      if (noteEl) {
+        if (majorDemandState.myVote) {
+          noteEl.classList.remove('hidden');
+          noteEl.innerHTML = `✓ บันทึกโหวตของคุณครูแล้ว: <strong class="text-[#1D4ED8]">วิชาเอก${majorDemandState.myVote}</strong> (เปลี่ยนเอกที่โหวตได้ตลอดครับ)`;
+        } else {
+          noteEl.classList.add('hidden');
+        }
+      }
+    }
+
+    async function initMajorDemandWidget() {
+      renderMajorDemandWidget();
+      try {
+        const res = await fetch('/api/krurank/major-demand', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.ok) {
+          majorDemandState.counts = data.counts || {};
+          majorDemandState.totalVotes = Number(data.totalVotes) || 0;
+          renderMajorDemandWidget();
+        }
+      } catch (e) {
+        console.warn('Major demand load skipped:', e);
+      }
+    }
+
+    async function voteMajorDemand(majorKey) {
+      majorDemandState.myVote = majorKey;
+      localStorage.setItem('krurank_major_demand_vote', majorKey);
+      renderMajorDemandWidget();
+      try {
+        const res = await fetch('/api/krurank/major-demand', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ majorKey, voterId: userId })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.ok) {
+            majorDemandState.counts = data.counts || majorDemandState.counts;
+            majorDemandState.totalVotes = Number(data.totalVotes) || majorDemandState.totalVotes;
+            renderMajorDemandWidget();
+          }
+        }
+        showToast(`🗳️ บันทึกโหวต "วิชาเอก${majorKey}" แล้วครับ — ครูอ้นจะเร่งผลิตเอกที่คนโหวตสูงสุดก่อน!`, 'success');
+      } catch (e) {
+        showToast(`🗳️ บันทึกโหวต "วิชาเอก${majorKey}" ในเครื่องแล้วครับ`, 'info');
+      }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       initAdminControls();
-      refreshCategoryCounts();
+      initAntiCopyGuard();
       initUserProfile();
+      updateDynamicWatermarks();
       setQuizCategory('partA_all');
+      initMajorDemandWidget();
       renderLeaderboard('all');
       renderWeaknessDashboard();
       renderPlanDetails(selectedAmount);
@@ -1951,6 +2267,7 @@
       document.getElementById('inputProfileName').value = (candidateName === 'คุณครู (คุณเอง)') ? '' : candidateName;
       document.getElementById('selectProfileMajor').value = candidateMajor;
       document.getElementById('inputProfileArea').value = candidateArea;
+      updateDynamicWatermarks();
     }
 
     let hasPromptedOnboardingThisSession = false;
@@ -2020,16 +2337,6 @@
       localStorage.setItem('krurank_user_major', candidateMajor);
       localStorage.setItem('krurank_user_area', candidateArea);
       localStorage.setItem('krurank_profile_onboarded', 'true');
-
-      // Auto-sync Part B major selector when candidate picks one of the 5 supported majors
-      const mappedMajorKey = MAJOR_TO_SELECT_KEY[candidateMajor];
-      const majorSel = document.getElementById('majorSelect');
-      if (mappedMajorKey && majorSel) {
-        majorSel.value = mappedMajorKey;
-        if (activeExamPart === 'partB') {
-          setQuizCategory(mappedMajorKey);
-        }
-      }
 
       initUserProfile();
       renderLeaderboard(currentLeaderboardFilter);
@@ -2116,12 +2423,13 @@
       });
     }
 
-    // --- SELECT OPTION & INSTANT AI FEEDBACK ---
-    function selectOption(selectedIndex) {
-      if (answeredCurrent) return;
+    // --- SELECT OPTION & INSTANT SERVER-SIDE VERIFICATION (/api/krurank/check-answer) ---
+    async function selectOption(selectedIndex) {
+      if (answeredCurrent || isCheckingAnswer) return;
 
       const q = activeQuestions[currentQuestionIndex];
-      const qIdStr = q ? String(q.id) : '';
+      if (!q) return;
+      const qIdStr = String(q.id);
       // P2-3: Reviewing an already-answered question today never double-deducts free quota
       const isAlreadyAnsweredToday = qIdStr && answeredTodayIds.includes(qIdStr);
       const isFreeReview = Boolean(isAlreadyAnsweredToday);
@@ -2133,7 +2441,77 @@
         return;
       }
 
+      isCheckingAnswer = true;
+      const clickedBubble = document.getElementById(`optBubble-${selectedIndex}`);
+      const origBubbleText = clickedBubble ? clickedBubble.innerText : '';
+      if (clickedBubble) {
+        clickedBubble.innerText = '…';
+        clickedBubble.className = 'omr-bubble bg-[#2563EB] border-[#2563EB] text-white mt-0.5 animate-pulse';
+      }
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`optBtn-${i}`);
+        if (btn) btn.disabled = true;
+      });
+
+      let verified = null;
+      try {
+        const res = await fetch('/api/krurank/check-answer', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            questionId: q.id,
+            selectedIndex,
+            isReview: isFreeReview
+          })
+        });
+        const data = await res.json().catch(() => null);
+
+        if (!res.ok || !data || !data.ok) {
+          if (clickedBubble) {
+            clickedBubble.innerText = origBubbleText;
+            clickedBubble.className = 'omr-bubble bg-white text-[#1E293B] group-hover:border-[#2563EB] group-hover:text-[#1D4ED8] mt-0.5';
+          }
+          q.options.forEach((_, i) => {
+            const btn = document.getElementById(`optBtn-${i}`);
+            if (btn) btn.disabled = false;
+          });
+          isCheckingAnswer = false;
+          if (res.status === 403 && data?.code === 'QUOTA_EXCEEDED') {
+            showToast(data.error || '⚡ สิทธิ์ซ้อมฟรีวันนี้ครบแล้วครับ', 'warning');
+            openProModal();
+          } else {
+            showToast(data?.error || '⚠️ ไม่สามารถตรวจคำตอบได้ในขณะนี้ กรุณาลองใหม่', 'warning');
+          }
+          return;
+        }
+        verified = data;
+      } catch (err) {
+        console.error('Check-answer error:', err);
+        if (clickedBubble) {
+          clickedBubble.innerText = origBubbleText;
+          clickedBubble.className = 'omr-bubble bg-white text-[#1E293B] group-hover:border-[#2563EB] group-hover:text-[#1D4ED8] mt-0.5';
+        }
+        q.options.forEach((_, i) => {
+          const btn = document.getElementById(`optBtn-${i}`);
+          if (btn) btn.disabled = false;
+        });
+        isCheckingAnswer = false;
+        showToast('⚠️ เชื่อมต่อเซิร์ฟเวอร์ตรวจคำตอบไม่ได้ กรุณาลองใหม่อีกครั้ง', 'warning');
+        return;
+      }
+
+      isCheckingAnswer = false;
       answeredCurrent = true;
+      lastVerifiedResult = verified;
+
+      const resolvedQ = {
+        ...q,
+        answerIndex: verified.answerIndex,
+        legalRef: verified.legalRef,
+        aiExplanation: verified.aiExplanation
+      };
+      q._verified = verified;
 
       if (!isUserPro && !isFreeReview) {
         if (userQuota > 0) {
@@ -2153,15 +2531,15 @@
         saveAnsweredTodayIds(answeredTodayIds);
       }
 
-      const isCorrect = (selectedIndex === q.answerIndex);
+      const isCorrect = Boolean(verified.isCorrect);
 
       myStats.answered += 1;
       if (isCorrect) myStats.correct += 1;
       saveStats();
       renderLeaderboard(currentLeaderboardFilter);
 
-      // Record Real Personal Weakness & Sub-Subject Mastery
-      const gKey = q.category.includes('ภาค ก') ? getPartAGroup(q) : 'partB_' + q.category;
+      // Record Real Personal Weakness & Sub-Subject Mastery (Part A + Part B Education)
+      const gKey = q.category.includes('ภาค ก') ? getPartAGroup(q) : getPartBGroup(q);
       if (!subjectStats[gKey]) subjectStats[gKey] = { ok: 0, n: 0 };
       subjectStats[gKey].n += 1;
       if (isCorrect) {
@@ -2193,7 +2571,7 @@
         const bubble = document.getElementById(`optBubble-${i}`);
         btn.disabled = true;
 
-        if (i === q.answerIndex) {
+        if (i === verified.answerIndex) {
           btn.className = 'touch-btn w-full min-h-[52px] text-left bg-emerald-50 border-2 border-emerald-500 text-emerald-950 font-exam text-[16px] sm:text-[17px] py-3 px-3.5 rounded-2xl flex items-start gap-3 font-bold shadow-xs';
           if (bubble) {
             bubble.className = 'omr-bubble bg-emerald-600 border-emerald-600 text-white mt-0.5';
@@ -2210,8 +2588,8 @@
         }
       });
 
-      showAiFeedback(isCorrect, q);
-      syncAnswerToBackend(isCorrect, selectedIndex, q);
+      showAiFeedback(isCorrect, resolvedQ);
+      syncAnswerToBackend(isCorrect, selectedIndex, resolvedQ);
     }
 
     function showAiFeedback(isCorrect, q) {
@@ -2220,25 +2598,37 @@
       const badge = document.getElementById('resultBadge');
       const reaction = document.getElementById('tutorReaction');
       const trick = document.getElementById('tutorTrickText');
+      const keyConceptBox = document.getElementById('keyConceptBox');
+      const keyConceptText = document.getElementById('keyConceptText');
       const legal = document.getElementById('legalRefText');
       const emojiBadge = document.getElementById('tutorEmojiBadge');
 
+      updateDynamicWatermarks();
+
       if (isCorrect) {
-        border.className = 'editorial-card rounded-3xl p-5 relative border-2 border-emerald-500';
+        border.className = 'editorial-card rounded-3xl p-5 relative overflow-hidden border-2 border-emerald-500';
         emojiBadge.innerText = '🎯';
         badge.className = 'text-xs px-3 py-1 rounded-full font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 flex-shrink-0';
         badge.innerText = '✓ ตอบถูกต้อง!';
         reaction.innerText = q.aiExplanation.correct;
       } else {
-        border.className = 'editorial-card rounded-3xl p-5 relative border-2 border-rose-500';
+        border.className = 'editorial-card rounded-3xl p-5 relative overflow-hidden border-2 border-rose-500';
         emojiBadge.innerText = '😱';
         badge.className = 'text-xs px-3 py-1 rounded-full font-bold bg-rose-50 text-rose-800 border border-rose-200 flex-shrink-0';
         badge.innerText = '✕ โดนดักเข้าแล้ว!';
         reaction.innerText = q.aiExplanation.trapCaught;
       }
 
-      trick.innerText = q.aiExplanation.tutorTrick;
-      legal.innerText = q.legalRef;
+      trick.innerText = q.aiExplanation.tutorTrick || '';
+      if (keyConceptBox && keyConceptText) {
+        if (q.aiExplanation.keyConcept) {
+          keyConceptText.innerText = q.aiExplanation.keyConcept;
+          keyConceptBox.classList.remove('hidden');
+        } else {
+          keyConceptBox.classList.add('hidden');
+        }
+      }
+      legal.innerText = q.legalRef || '';
 
       box.classList.remove('hidden');
 
@@ -2504,7 +2894,7 @@
           perksEl.innerHTML = `
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>เติมเครดิตซ้อมทำข้อสอบเพิ่มทันที <strong>+100 ข้อ</strong> (ใช้ได้ทั้งภาค ก และ 5 วิชาเอก)</span>
+              <span>เติมเครดิตซ้อมทำข้อสอบเพิ่มทันที <strong>+100 ข้อ</strong> (ใช้ได้ครบแกนหลัก 220 ข้อ: ภาค ก กฎหมาย + ภาค ข วิชาการศึกษา)</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
@@ -2540,7 +2930,7 @@
           perksEl.innerHTML = `
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อกทำข้อสอบ <strong>ไม่อั้น</strong> (ภาค ก + 5 วิชาเอก) ตลอดฤดูกาลสอบ</span>
+              <span>ปลดล็อกทำข้อสอบ <strong>ไม่อั้น</strong> (ครบแกนหลัก 220 ข้อ: ภาค ก กฎหมาย + ภาค ข วิชาการศึกษา) ตลอดฤดูกาลสอบ</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
@@ -3105,7 +3495,9 @@
     // --- ASK AI MORE MODAL ---
     function openAskAiModal() {
       const q = activeQuestions[currentQuestionIndex];
-      document.getElementById('modalQSummary').innerText = `${q.question} (เฉลย: ${q.options[q.answerIndex]})`;
+      const v = q && q._verified ? q._verified : null;
+      const ansText = v && q.options[v.answerIndex] ? ` (เฉลย: ${q.options[v.answerIndex]})` : '';
+      document.getElementById('modalQSummary').innerText = `${q ? q.question : ''}${ansText}`;
       document.getElementById('modalAiQuestion').value = '';
       document.getElementById('modalAiResponseBox').classList.add('hidden');
       document.getElementById('askAiModal').classList.remove('hidden');
@@ -3126,6 +3518,13 @@
       btn.innerText = '🤖 กำลังประมวลผลกับครูอ้น AI...';
 
       const q = activeQuestions[currentQuestionIndex];
+      const v = q && q._verified ? q._verified : null;
+      const resolvedQ = {
+        ...q,
+        answerIndex: v ? v.answerIndex : undefined,
+        legalRef: v ? v.legalRef : '',
+        aiExplanation: v ? v.aiExplanation : { trapCaught: '', tutorTrick: '', keyConcept: '' }
+      };
       let reply = '';
 
       try {
@@ -3135,14 +3534,14 @@
           body: JSON.stringify({
             prompt: userQuery,
             questionContext: {
-              question: q.question,
-              options: q.options,
-              answerIndex: q.answerIndex,
-              legalRef: q.legalRef,
-              trapCaught: q.aiExplanation ? q.aiExplanation.trapCaught : '',
-              tutorTrick: q.aiExplanation ? q.aiExplanation.tutorTrick : '',
-              keyConcept: q.aiExplanation ? q.aiExplanation.keyConcept : '',
-              subtopic: q.subtopic
+              question: resolvedQ.question,
+              options: resolvedQ.options,
+              answerIndex: resolvedQ.answerIndex,
+              legalRef: resolvedQ.legalRef,
+              trapCaught: resolvedQ.aiExplanation ? resolvedQ.aiExplanation.trapCaught : '',
+              tutorTrick: resolvedQ.aiExplanation ? resolvedQ.aiExplanation.tutorTrick : '',
+              keyConcept: resolvedQ.aiExplanation ? resolvedQ.aiExplanation.keyConcept : '',
+              subtopic: resolvedQ.subtopic
             }
           })
         });
@@ -3159,14 +3558,14 @@
         const apiKey = localStorage.getItem('gemini_api_key');
         if (apiKey) {
           try {
-            reply = await callGeminiApi(userQuery, q, apiKey);
+            reply = await callGeminiApi(userQuery, resolvedQ, apiKey);
           } catch (e) {
             console.error(e);
-            reply = fallbackAiAnswer(userQuery, q);
+            reply = fallbackAiAnswer(userQuery, resolvedQ);
           }
         } else {
           await new Promise(r => setTimeout(r, 500));
-          reply = fallbackAiAnswer(userQuery, q);
+          reply = fallbackAiAnswer(userQuery, resolvedQ);
         }
       }
 
@@ -3177,7 +3576,10 @@
     }
 
     function fallbackAiAnswer(query, q) {
-      return `[ครูอ้น AI ติวเตอร์ ตอบคำถาม: "${query}"]\n\nสำหรับข้อนี้ คีย์เวิร์ดสำคัญตาม ${q.legalRef} คือข้อสอบต้องการวัดความเข้าใจเรื่อง "${q.subtopic}" ครับ!\n\nจุดที่คนชอบจำสับสนคือ:\n${q.aiExplanation.keyConcept}\n\nจำทริคนี้ไว้เลยครับ: "${q.aiExplanation.tutorTrick}" ถ้าเจอช้อยส์ที่พยายามบิดคำ ให้ตัดตัวเลือกลวงออกทันทีครับคุณครู!`;
+      const legal = q.legalRef || 'หลักสูตรมาตรฐานครูผู้ช่วย';
+      const kc = (q.aiExplanation && q.aiExplanation.keyConcept) || 'จับคีย์เวิร์ดหลักของคำถามให้แม่นยำ';
+      const trick = (q.aiExplanation && q.aiExplanation.tutorTrick) || 'ตัดช้อยส์ที่บิดคำออกก่อนเสมอ';
+      return `[ครูอ้น AI ติวเตอร์ ตอบคำถาม: "${query}"]\n\nสำหรับข้อนี้ คีย์เวิร์ดสำคัญตาม ${legal} คือข้อสอบต้องการวัดความเข้าใจเรื่อง "${q.subtopic}" ครับ!\n\nจุดที่คนชอบจำสับสนคือ:\n${kc}\n\nจำทริคนี้ไว้เลยครับ: "${trick}" ถ้าเจอช้อยส์ที่พยายามบิดคำ ให้ตัดตัวเลือกลวงออกทันทีครับคุณครู!`;
     }
 
     // --- TUTOR AI CHAT TAB ---
@@ -3469,19 +3871,8 @@
       }
     }
 
-    // --- MOCK EXAM (Timed, no feedback until submit) ---
+    // --- MOCK EXAM (Timed, 100% Server-Side Questions & Server-Side Grading) ---
     let mock = null;
-
-    function mockPool(scope) {
-      if (scope === 'all') return [...KRU_QUESTIONS];
-      const cleanMajor = (candidateMajor || '').replace('เอก', '').trim();
-      return KRU_QUESTIONS.filter(q => {
-        if (q.category.includes('ภาค ก')) return true;
-        if (q.category === candidateMajor) return true;
-        if (cleanMajor && (q.category.includes(cleanMajor) || candidateMajor.includes(q.category.replace('เอก', '')))) return true;
-        return false;
-      });
-    }
 
     function showMockScreen(name) {
       ['mockSetup', 'mockExam', 'mockResult'].forEach(id => document.getElementById(id).classList.add('hidden'));
@@ -3536,13 +3927,17 @@
       const timerNote = document.getElementById('mockCoverTimerNote');
       const trialWrap = document.getElementById('mockTrialStartWrap');
       const fullBtns = document.getElementById('mockFullStartBtns');
-      if (badge) badge.innerText = '⏱️ ห้องสอบจำลองเสมือนจริง';
+      if (badge) badge.innerText = '⏱️ ห้องสอบจำลองเสมือนจริง (Core 220)';
       if (timerNote) timerNote.innerText = '( จับเวลาอัตโนมัติ ~72 วินาที/ข้อ • เสมือนห้องสอบจริง )';
       if (trialWrap) trialWrap.classList.add('hidden');
       if (fullBtns) fullBtns.classList.remove('hidden');
 
-      document.getElementById('mockMineInfo').innerText = `${mockPool('mine').length} ข้อ (ภาค ก + ${candidateMajor})`;
-      document.getElementById('mockAllInfo').innerText = `${KRU_QUESTIONS.length} ข้อ (ทุกหมวดวิชา)`;
+      const partAEl = document.getElementById('mockPartAInfo');
+      const partBEl = document.getElementById('mockPartBInfo');
+      const allEl = document.getElementById('mockAllInfo');
+      if (partAEl) partAEl.innerText = `${coreCounts.partA_all || 120} ข้อ • พ.ร.บ. / วินัยครู / คุรุสภา / กฎหมายราชการ`;
+      if (partBEl) partBEl.innerText = `${coreCounts.partB_all || 100} ข้อ • หลักสูตร / จิตวิทยา / วัดผล / วิจัย / ประกันคุณภาพ`;
+      if (allEl) allEl.innerText = `${coreCounts.core_all || 220} ข้อ • ภาค ก กฎหมาย + ภาค ข วิชาการศึกษา`;
       const signerInput = document.getElementById('mockCoverSignerInput');
       const meta = document.getElementById('mockCoverCandidateMeta');
       if (signerInput) signerInput.value = candidateName.replace(' (คุณเอง)', '');
@@ -3558,7 +3953,7 @@
       m.classList.add('hidden'); m.classList.remove('flex');
     }
 
-    function startMock(scope) {
+    async function startMock(scope) {
       // Save signed candidate name from cover sheet if user typed one
       const signerInput = document.getElementById('mockCoverSignerInput');
       let signedName = candidateName.replace(' (คุณเอง)', '');
@@ -3576,21 +3971,34 @@
       }
 
       const isTrial = (scope === 'mini_trial');
-      let pool = isTrial
-        ? KRU_QUESTIONS.filter(q => q.category.includes('ภาค ก'))
-        : mockPool(scope);
-      if (pool.length === 0) { showToast('ยังไม่มีข้อสอบในชุดนี้', 'warning'); return; }
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
+      const apiCat = isTrial
+        ? 'mock_mini'
+        : scope === 'partA'
+          ? 'mock_partA'
+          : scope === 'partB'
+            ? 'mock_partB'
+            : 'mock_core';
+
+      showToast('📄 กำลังเปิดซองข้อสอบจากเซิร์ฟเวอร์...', 'info');
+      let pool = [];
+      try {
+        pool = await fetchQuestionsFromApi({ category: apiCat, bypassCache: true });
+      } catch (err) {
+        console.error('Failed to start mock:', err);
+        showToast('⚠️ โหลดชุดข้อสอบจำลองไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'warning');
+        return;
       }
-      if (isTrial) {
-        pool = pool.slice(0, 5);
+
+      if (!pool || pool.length === 0) {
+        showToast('ยังไม่มีข้อสอบในชุดนี้', 'warning');
+        return;
       }
+
       const minutes = isTrial ? 3 : Math.max(1, Math.ceil(pool.length * 1.2));
-      mock = { qs: pool, answers: new Array(pool.length).fill(null), idx: 0, endAt: Date.now() + minutes * 60000, timerId: null, isTrial, signerName: signedName };
+      mock = { qs: pool, answers: new Array(pool.length).fill(null), idx: 0, endAt: Date.now() + minutes * 60000, timerId: null, isTrial, signerName: signedName, submitting: false };
       mock.timerId = setInterval(tickMock, 1000);
       document.getElementById('mockQTotal').innerText = pool.length;
+      updateDynamicWatermarks();
       showMockScreen('mockExam');
       tickMock();
       renderMock();
@@ -3647,42 +4055,82 @@
       if (n >= 0 && n < mock.qs.length) { mock.idx = n; renderMock(); }
     }
 
-    function finishMock(auto) {
-      if (!mock) return;
+    async function finishMock(auto) {
+      if (!mock || mock.submitting) return;
       const unanswered = mock.answers.filter(a => a === null).length;
       if (!auto && unanswered > 0 && !confirm(`ยังไม่ได้ตอบ ${unanswered} ข้อ ส่งข้อสอบเลยไหม?`)) return;
+
+      mock.submitting = true;
       clearInterval(mock.timerId);
-      const total = mock.qs.length;
-      let correct = 0;
-      const byCat = {};
-      const wrong = [];
-      mock.qs.forEach((q, i) => {
-        const ok = mock.answers[i] === q.answerIndex;
-        if (ok) correct++; else wrong.push({ q, picked: mock.answers[i] });
-        byCat[q.category] = byCat[q.category] || { ok: 0, n: 0 };
-        byCat[q.category].n++;
-        if (ok) byCat[q.category].ok++;
-      });
-      myStats.answered += total - unanswered;
+      const finishBtn = document.getElementById('btnFinishMock');
+      if (finishBtn) {
+        finishBtn.disabled = true;
+        finishBtn.innerText = 'กำลังตรวจ...';
+      }
+
+      let graded = null;
+      try {
+        const res = await fetch('/api/krurank/check-answer', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mode: 'mock',
+            isTrial: Boolean(mock.isTrial),
+            answers: mock.qs.map((q, i) => ({
+              questionId: q.id,
+              selectedIndex: mock.answers[i]
+            }))
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          showToast(data?.error || '⚠️ ไม่สามารถตรวจข้อสอบจำลองได้ กรุณาลองใหม่', 'warning');
+          mock.submitting = false;
+          if (finishBtn) { finishBtn.disabled = false; finishBtn.innerText = 'ส่งข้อสอบ'; }
+          return;
+        }
+        graded = data;
+      } catch (err) {
+        console.error('Mock grading error:', err);
+        showToast('⚠️ เชื่อมต่อเซิร์ฟเวอร์ตรวจข้อสอบไม่ได้ กรุณาลองใหม่', 'warning');
+        mock.submitting = false;
+        if (finishBtn) { finishBtn.disabled = false; finishBtn.innerText = 'ส่งข้อสอบ'; }
+        return;
+      }
+
+      if (finishBtn) { finishBtn.disabled = false; finishBtn.innerText = 'ส่งข้อสอบ'; }
+
+      const total = graded.total || mock.qs.length;
+      const correct = graded.correct || 0;
+      const srvUnanswered = typeof graded.unanswered === 'number' ? graded.unanswered : unanswered;
+      const byCat = graded.byCat || {};
+      const qById = new Map(mock.qs.map(q => [q.id, q]));
+      const wrong = (graded.wrong || [])
+        .map(w => ({ q: qById.get(w.questionId), ...w }))
+        .filter(w => Boolean(w.q));
+
+      myStats.answered += Math.max(0, total - srvUnanswered);
       myStats.correct += correct;
       saveStats();
+      scheduleCloudSync();
       renderLeaderboard(currentLeaderboardFilter);
 
-      const pct = Math.round((correct / total) * 1000) / 10;
+      const pct = typeof graded.pct === 'number' ? graded.pct : Math.round((correct / Math.max(1, total)) * 1000) / 10;
       const candEl = document.getElementById('mockResultCandidate');
       if (candEl) {
         candEl.innerText = `👤 ผู้เข้าสอบ: ${mock.signerName || candidateName.replace(' (คุณเอง)', '')}`;
       }
       document.getElementById('mockScorePct').innerText = pct + '%';
-      document.getElementById('mockScoreLine').innerText = `ถูก ${correct} / ${total} ข้อ • ไม่ได้ตอบ ${unanswered} ข้อ`;
+      document.getElementById('mockScoreLine').innerText = `ถูก ${correct} / ${total} ข้อ • ไม่ได้ตอบ ${srvUnanswered} ข้อ`;
       const v = document.getElementById('mockVerdict');
-      v.innerText = pct >= 60 ? '🎉 ผ่านเกณฑ์ 60% (เกณฑ์ภาค ก ทั่วไป)' : '📌 ยังต่ำกว่า 60% ทบทวนข้อที่ผิดด้านล่างแล้วลองใหม่';
+      v.innerText = pct >= 60 ? '🎉 ผ่านเกณฑ์ 60% (เกณฑ์สอบครูผู้ช่วย)' : '📌 ยังต่ำกว่า 60% ทบทวนข้อที่ผิดด้านล่างแล้วลองใหม่';
       v.className = 'text-sm font-bold mt-2 ' + (pct >= 60 ? 'text-emerald-700' : 'text-rose-700');
 
       const bd = document.getElementById('mockBreakdown');
       bd.innerHTML = '';
       Object.entries(byCat).forEach(([cat, s]) => {
-        const p = Math.round((s.ok / s.n) * 100);
+        const p = Math.round((s.ok / Math.max(1, s.n)) * 100);
         const row = document.createElement('div');
         const head = document.createElement('div');
         head.className = 'flex justify-between text-[#1E293B] font-semibold mb-1';
@@ -3701,14 +4149,14 @@
       if (wrong.length === 0) {
         rv.innerHTML = '<div class="editorial-card rounded-2xl p-4 text-sm text-emerald-700 font-bold">🎉 ถูกหมดทุกข้อ ยอดเยี่ยมมากครับคุณครู!</div>';
       }
-      wrong.forEach(({ q, picked }) => {
+      wrong.forEach(({ q, picked, answerIndex, legalRef, aiExplanation }) => {
         const c = document.createElement('div');
-        c.className = 'editorial-card rounded-2xl p-4 text-xs space-y-1.5';
+        c.className = 'editorial-card rounded-2xl p-4 text-xs space-y-1.5 relative overflow-hidden';
         const t = document.createElement('div'); t.className = 'text-[#0F172A] font-bold text-sm'; t.innerText = q.question;
-        const a = document.createElement('div'); a.className = 'text-emerald-700 font-semibold'; a.innerText = '✓ เฉลย: ' + q.options[q.answerIndex];
-        const y = document.createElement('div'); y.className = 'text-rose-700 font-medium'; y.innerText = picked === null ? '✕ คุณครูไม่ได้ตอบข้อนี้' : '✕ คุณครูตอบ: ' + q.options[picked];
-        const k = document.createElement('div'); k.className = 'text-[#78350F] bg-[#FEF9EF] border border-[#FDE68A] p-2.5 rounded-xl'; k.innerText = '💡 ' + q.aiExplanation.tutorTrick;
-        const r = document.createElement('div'); r.className = 'text-[#475569]'; r.innerText = '📌 ' + q.legalRef;
+        const a = document.createElement('div'); a.className = 'text-emerald-700 font-semibold'; a.innerText = '✓ เฉลย: ' + (q.options[answerIndex] || '');
+        const y = document.createElement('div'); y.className = 'text-rose-700 font-medium'; y.innerText = picked === null ? '✕ คุณครูไม่ได้ตอบข้อนี้' : '✕ คุณครูตอบ: ' + (q.options[picked] || '');
+        const k = document.createElement('div'); k.className = 'text-[#78350F] bg-[#FEF9EF] border border-[#FDE68A] p-2.5 rounded-xl'; k.innerText = '💡 ' + (aiExplanation ? aiExplanation.tutorTrick : '');
+        const r = document.createElement('div'); r.className = 'text-[#475569]'; r.innerText = '📌 ' + (legalRef || '');
         c.append(t, a, y, k, r);
         rv.appendChild(c);
       });
@@ -3717,6 +4165,7 @@
         trialUpgradeBox.classList.toggle('hidden', !mock.isTrial || isUserPro);
       }
       mock.timerId = null;
+      mock.submitting = false;
       showMockScreen('mockResult');
     }
 
@@ -4050,11 +4499,12 @@
 
       let weakestGroup = null;
       let lowestPct = 101;
-      let totalPartAAnswered = 0;
+      let totalCoreAnswered = 0;
 
-      PART_A_GROUPS.forEach(g => {
+      const allCoreGroups = [...PART_A_GROUPS, ...PART_B_GROUPS];
+      allCoreGroups.forEach(g => {
         const st = subjectStats[g.key] || { ok: 0, n: 0 };
-        totalPartAAnswered += st.n;
+        totalCoreAnswered += st.n;
         const pct = st.n > 0 ? Math.round((st.ok / st.n) * 100) : null;
         if (pct !== null && pct < lowestPct) {
           lowestPct = pct;
@@ -4088,8 +4538,8 @@
       });
 
       if (adviceEl) {
-        if (totalPartAAnswered === 0 && wrongIds.length === 0) {
-          adviceEl.innerText = 'ลองซ้อมทำข้อสอบภาค ก สัก 3–5 ข้อ ระบบจะเก็บข้อที่คุณครูตอบผิดและจัดชุดติวซ่อมเฉพาะบุคคลให้ทันทีครับ!';
+        if (totalCoreAnswered === 0 && wrongIds.length === 0) {
+          adviceEl.innerText = 'ลองซ้อมทำข้อสอบภาค ก หรือ ภาค ข (วิชาการศึกษา) สัก 3–5 ข้อ ระบบจะเก็บข้อที่คุณครูตอบผิดและจัดชุดติวซ่อมเฉพาะบุคคลให้ทันทีครับ!';
         } else if (weakestGroup && lowestPct < 70) {
           adviceEl.innerHTML = `จุดที่ควรรีบซ่อมตอนนี้คือ <strong class="text-rose-700">${weakestGroup.shortLabel}</strong> (แม่นยำ ${lowestPct}%) แนะนำกดปุ่มติวเฉพาะข้อที่พลาดบ่อยด้านล่างจนกว่าจะตอบถูกครบทุกข้อครับ!`;
         } else if (wrongIds.length > 0) {
@@ -4114,41 +4564,61 @@
       if (catSel) catSel.value = '__drill__';
     }
 
-    function startWeaknessDrill(mode = 'wrong') {
-      if (mode === 'bookmark') {
-        const pool = KRU_QUESTIONS.filter(q => bookmarkBank.includes(q.id));
-        if (pool.length === 0) {
-          showToast('🔖 ยังไม่มีข้อที่คั่นหน้าไว้ กดปุ่ม "คั่นหน้า" ใต้ข้อสอบที่อยากจำก่อนนะครับ', 'warning');
+    async function startWeaknessDrill(mode = 'wrong') {
+      try {
+        if (mode === 'bookmark') {
+          if (!bookmarkBank || bookmarkBank.length === 0) {
+            showToast('🔖 ยังไม่มีข้อที่คั่นหน้าไว้ กดปุ่ม "คั่นหน้า" ใต้ข้อสอบที่อยากจำก่อนนะครับ', 'warning');
+            return;
+          }
+          const pool = await fetchQuestionsFromApi({ ids: bookmarkBank, bypassCache: true });
+          if (pool.length === 0) {
+            showToast('🔖 ยังไม่มีข้อที่คั่นหน้าไว้ในคลังแกนหลักครับ', 'warning');
+            return;
+          }
+          activeDrillMode = 'bookmark';
+          activeQuestions = pool;
+          const lbl = `ทบทวนข้อที่คั่นหน้า (${pool.length} ข้อ)`;
+          document.getElementById('activeDrillLabel').innerText = lbl;
+          document.getElementById('activeDrillBanner').classList.remove('hidden');
+          document.getElementById('catQuestionCountBadge').innerText = `${pool.length} ข้อ`;
+          syncDrillDropdown(`🔖 ${lbl}`);
+          switchTab('quiz');
+          currentQuestionIndex = 0;
+          loadQuestion(0);
+          showToast(`🔖 เปิดชุดทบทวนข้อที่คั่นหน้าไว้ ${pool.length} ข้อแล้วครับ!`, 'info');
           return;
         }
-        activeDrillMode = 'bookmark';
-        activeQuestions = pool;
-        const lbl = `ทบทวนข้อที่คั่นหน้า (${pool.length} ข้อ)`;
-        document.getElementById('activeDrillLabel').innerText = lbl;
-        document.getElementById('activeDrillBanner').classList.remove('hidden');
-        document.getElementById('catQuestionCountBadge').innerText = `${pool.length} ข้อ`;
-        syncDrillDropdown(`🔖 ${lbl}`);
-        switchTab('quiz');
-        currentQuestionIndex = 0;
-        loadQuestion(0);
-        showToast(`🔖 เปิดชุดทบทวนข้อที่คั่นหน้าไว้ ${pool.length} ข้อแล้วครับ!`, 'info');
-        return;
-      }
 
-      const wrongIds = Object.keys(wrongBank)
-        .filter(id => wrongBank[id] > 0)
-        .sort((a, b) => wrongBank[b] - wrongBank[a]);
+        const wrongIds = Object.keys(wrongBank)
+          .filter(id => wrongBank[id] > 0)
+          .sort((a, b) => wrongBank[b] - wrongBank[a]);
 
-      let pool = wrongIds
-        .map(id => KRU_QUESTIONS.find(q => String(q.id) === String(id)))
-        .filter(Boolean);
+        let pool = [];
+        if (wrongIds.length > 0) {
+          pool = await fetchQuestionsFromApi({ ids: wrongIds, bypassCache: true });
+        }
 
-      if (pool.length === 0) {
-        // Fallback: High-trap Part A questions so user can drill immediately
-        pool = KRU_QUESTIONS.filter(q => q.category.includes('ภาค ก') && q.isTrap);
+        if (pool.length === 0) {
+          // Fallback: High-trap Core 220 questions so user can drill immediately
+          pool = await fetchQuestionsFromApi({ category: 'traps_core' });
+          activeDrillMode = 'wrong';
+          activeQuestions = pool;
+          const lbl = `ซ้อมจุดดักยอดฮิต แกนหลัก 220 (${pool.length} ข้อ)`;
+          document.getElementById('activeDrillLabel').innerText = lbl;
+          document.getElementById('activeDrillBanner').classList.remove('hidden');
+          document.getElementById('catQuestionCountBadge').innerText = `${pool.length} ข้อ`;
+          syncDrillDropdown(`🎯 ${lbl}`);
+          switchTab('quiz');
+          currentQuestionIndex = 0;
+          loadQuestion(0);
+          showToast('🎯 ยังไม่มีข้อที่เคยตอบผิด — เปิดชุดจุดดักยอดฮิตให้ซ้อมแทนครับ!', 'info');
+          return;
+        }
+
         activeDrillMode = 'wrong';
         activeQuestions = pool;
-        const lbl = `ซ้อมจุดดักยอดฮิต ภาค ก (${pool.length} ข้อ)`;
+        const lbl = `ติวข้อที่พลาดบ่อย (${pool.length} ข้อ)`;
         document.getElementById('activeDrillLabel').innerText = lbl;
         document.getElementById('activeDrillBanner').classList.remove('hidden');
         document.getElementById('catQuestionCountBadge').innerText = `${pool.length} ข้อ`;
@@ -4156,21 +4626,11 @@
         switchTab('quiz');
         currentQuestionIndex = 0;
         loadQuestion(0);
-        showToast('🎯 ยังไม่มีข้อที่เคยตอบผิด — เปิดชุดจุดดักยอดฮิต ภาค ก ให้ซ้อมแทนครับ!', 'info');
-        return;
+        showToast(`🎯 เปิดชุดติวซ่อมเฉพาะจุดอ่อนของคุณครู (${pool.length} ข้อ) — ตอบถูกแล้วระบบจะตัดออกจากรายการผิดอัตโนมัติ!`, 'info');
+      } catch (err) {
+        console.error('Failed to start drill:', err);
+        showToast('⚠️ โหลดชุดติวซ่อมไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'warning');
       }
-
-      activeDrillMode = 'wrong';
-      activeQuestions = pool;
-      const lbl = `ติวข้อที่พลาดบ่อย (${pool.length} ข้อ)`;
-      document.getElementById('activeDrillLabel').innerText = lbl;
-      document.getElementById('activeDrillBanner').classList.remove('hidden');
-      document.getElementById('catQuestionCountBadge').innerText = `${pool.length} ข้อ`;
-      syncDrillDropdown(`🎯 ${lbl}`);
-      switchTab('quiz');
-      currentQuestionIndex = 0;
-      loadQuestion(0);
-      showToast(`🎯 เปิดชุดติวซ่อมเฉพาะจุดอ่อนของคุณครู (${pool.length} ข้อ) — ตอบถูกแล้วระบบจะตัดออกจากรายการผิดอัตโนมัติ!`, 'info');
     }
   </script>
 
