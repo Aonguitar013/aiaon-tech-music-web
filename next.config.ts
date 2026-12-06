@@ -4,10 +4,38 @@ const nextConfig: NextConfig = {
   // Allow requests from local network IP (e.g. phone on same Wi-Fi)
   allowedDevOrigins: ['192.168.1.161'],
 
-  // KruRank AI: serve the standalone mobile app at /krurank
+  // KruRank: serve the standalone app at /krurank
   async rewrites() {
     return [
       { source: '/krurank', destination: '/krurank/index.html' },
+    ];
+  },
+
+  // Security headers for KruRank (Clickjacking, MIME sniffing & CSP protection)
+  async headers() {
+    const krurankCsp = [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' https://fonts.gstatic.com data:",
+      "img-src 'self' data: blob: https://promptpay.io https://www.aiaon.tech https://lh3.googleusercontent.com https://profile.line-scdn.net https://*.supabase.co",
+      "connect-src 'self' https://*.supabase.co",
+      "frame-ancestors 'self'",
+      "base-uri 'self'",
+      "form-action 'self'",
+    ].join('; ');
+
+    const securityHeaders = [
+      { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+      { key: 'Content-Security-Policy', value: krurankCsp },
+    ];
+
+    return [
+      { source: '/krurank', headers: securityHeaders },
+      { source: '/krurank/:path*', headers: securityHeaders },
     ];
   },
 

@@ -27,7 +27,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <!-- Compiled Static Tailwind CSS (Instant FCP/LCP, zero runtime JIT overhead) -->
-  <link rel="stylesheet" href="krurank.css?v=1">
+  <link rel="stylesheet" href="krurank.css?v=2">
 
   <style>
     html, body {
@@ -320,16 +320,12 @@
 
   <!-- TOP ECOSYSTEM UTILITY BAR -->
   <div class="relative z-40 bg-[#FFFDF7]/95 border-b border-[#E2E8F0] px-3 sm:px-4 py-0.5 backdrop-blur-md">
-    <div class="max-w-lg mx-auto flex items-center justify-between gap-2 text-xs">
+    <div class="max-w-lg lg:max-w-5xl mx-auto flex items-center justify-between gap-2 text-xs">
       <a href="/teacher-prep" class="inline-flex items-center gap-1.5 text-[#1D4ED8] hover:text-[#2563EB] font-semibold transition-colors min-h-[44px] min-w-0">
         <span aria-hidden="true" class="flex-shrink-0">←</span>
         <span class="truncate">หน้าติวสอบครูผู้ช่วย</span>
       </a>
       <div class="flex items-center gap-1.5 flex-shrink-0">
-        <button type="button" id="backendAdminBtn" data-admin-only="true" onclick="openBackendModal()" class="hidden inline-flex items-center gap-1.5 text-[#475569] hover:text-[#0F172A] font-medium transition-colors min-h-[44px]">
-          <span id="backendStatusDot" class="w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
-          <span id="backendStatusText">ต่อ Sheets</span>
-        </button>
         <a id="googleLoginPill" href="/login?next=/krurank" class="inline-flex items-center gap-1.5 bg-white hover:bg-[#EFF6FF] border border-[#CBD5E1] hover:border-[#2563EB] text-[#0F172A] font-semibold px-3 py-1 rounded-full transition-colors min-h-[44px] whitespace-nowrap">
           <span aria-hidden="true">🔐</span>
           <span>เข้าสู่ระบบ (LINE / Google)</span>
@@ -351,7 +347,7 @@
     <!-- Champagne Gold Prestige Accent Bar (Visible only for VERIFIED PRO) -->
     <div class="pro-accent-strip" aria-hidden="true"></div>
     <div class="px-3 sm:px-4 py-2">
-    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+    <div class="max-w-lg lg:max-w-5xl mx-auto flex items-center justify-between gap-2">
 
       <!-- Brand & Title -->
       <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
@@ -402,7 +398,7 @@
     </div>
 
     <!-- Daily Quota Energy Bar (15/15 Free Quota / Unlimited PRO Status) -->
-    <div id="quotaHeaderBarRow" class="max-w-lg mx-auto mt-1.5 pt-1.5 border-t border-[#E2E8F0] flex items-center justify-between gap-2 text-xs">
+    <div id="quotaHeaderBarRow" class="max-w-lg lg:max-w-5xl mx-auto mt-1.5 pt-1.5 border-t border-[#E2E8F0] flex items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-1.5 text-[#475569] min-w-0">
         <span id="quotaIcon" class="text-[#2563EB] flex-shrink-0" aria-hidden="true">⚡</span>
         <span id="quotaLabelPrefix" class="whitespace-nowrap flex-shrink-0">สิทธิ์ซ้อมฟรีวันนี้:</span>
@@ -415,11 +411,15 @@
     </div>
   </header>
 
-  <!-- MAIN CONTAINER -->
-  <main id="mainContent" class="relative z-10 max-w-lg mx-auto px-3 sm:px-4 pt-2.5">
+  <!-- MAIN CONTAINER (Mobile-First max-w-lg -> Desktop 2-Column SaaS max-w-5xl) -->
+  <main id="mainContent" class="relative z-10 max-w-lg lg:max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 lg:pt-4">
 
     <!-- ==================== TAB 1: PRACTICE ARENA (ทำข้อสอบ) ==================== -->
-    <section id="tab-quiz" class="block space-y-2.5">
+    <section id="tab-quiz" class="block">
+      <div class="space-y-2.5 lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start lg:space-y-0">
+
+      <!-- LEFT COLUMN (Desktop 7/12): Mode Selector, Alerts & Digital Exam Sheet -->
+      <div class="space-y-2.5 lg:space-y-3 lg:col-span-7">
 
       <!-- COMPACT EXAM MODE & SUBJECT SELECTOR CARD (Above-the-Fold Optimized) -->
       <div class="editorial-card rounded-2xl p-2.5 space-y-2">
@@ -514,53 +514,6 @@
           </button>
         </div>
       </div>
-
-      <!-- VIP PERKS STRIP (Shown only for VERIFIED PRO — Warm Ivory & Champagne Gold) -->
-      <section id="vipPerksStrip" class="hidden rounded-3xl p-3.5 sm:p-4 bg-gradient-to-br from-[#FFFDF7] via-[#FEF9EB] to-[#FFFFFF] border border-[#E7C97A] shadow-[0_8px_22px_rgba(180,130,24,0.08)] space-y-2.5" aria-label="สิทธิพิเศษสมาชิก KruRank PRO">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span class="text-base leading-none flex-shrink-0" aria-hidden="true">👑</span>
-            <h2 class="text-xs sm:text-sm font-extrabold text-[#78350F] whitespace-nowrap truncate">
-              สิทธิพิเศษ KruRank PRO
-            </h2>
-          </div>
-          <button type="button" onclick="openProWelcomeDialog(false)" class="touch-btn min-h-[30px] text-[11px] font-extrabold text-[#78350F] bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#D4AF37]/70 px-2.5 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
-            🪪 บัตร PRO Pass
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <!-- Perk 1: Major Add-on Special VIP Price 99 THB -->
-          <button type="button" onclick="switchExamPart('major'); document.getElementById('majorSelectWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' });" class="touch-btn min-h-[54px] text-left bg-white hover:bg-[#FFFDF7] border border-[#E7C97A]/80 hover:border-[#D4AF37] rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-[#0F172A] flex items-center gap-1">
-                <span aria-hidden="true">🎓</span>
-                <span class="truncate">วิชาเอก Add-on ราคาพิเศษ</span>
-              </div>
-              <div class="text-[11px] text-[#78350F] mt-0.5 flex items-center gap-1.5">
-                <span class="font-num tabular-nums font-extrabold text-[#92400E] text-xs">99 ฿</span>
-                <span class="font-num tabular-nums line-through text-[#64748B]">149 ฿</span>
-                <span class="bg-[#FEF3C7] text-[#92400E] px-1.5 py-0.2 rounded-full font-bold text-[10px]">ลด 50 ฿</span>
-              </div>
-            </div>
-            <span class="text-[#92400E] font-bold text-xs flex-shrink-0" aria-hidden="true">→</span>
-          </button>
-
-          <!-- Perk 2: 1-Click PDF Cheat Sheet Shortcut -->
-          <a href="/downloads/AiAon_10_Traps_Teacher_Prep_1Page.pdf" download class="touch-btn min-h-[54px] text-left bg-white hover:bg-[#EFF6FF]/60 border border-[#BFDBFE] hover:border-[#2563EB] rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-[#0F172A] flex items-center gap-1">
-                <span aria-hidden="true">📄</span>
-                <span class="truncate">ชีตสรุป 10 จุดหลอก (PDF)</span>
-              </div>
-              <div class="text-[11px] text-[#1D4ED8] font-semibold mt-0.5 truncate">
-                📥 แตะดาวน์โหลด A4 ฟรีทันที
-              </div>
-            </div>
-            <span class="text-[#1D4ED8] font-bold text-xs flex-shrink-0" aria-hidden="true">↓</span>
-          </a>
-        </div>
-      </section>
 
       <!-- Active Personal Drill Banner (Shown only when drilling wrong/bookmarked questions) -->
       <div id="activeDrillBanner" class="hidden editorial-card rounded-2xl p-3 bg-[#EFF6FF] border-[#BFDBFE] flex items-center justify-between gap-2 text-xs">
@@ -664,9 +617,34 @@
           </div>
         </div>
       </article>
+      </div><!-- END LEFT COLUMN -->
+
+      <!-- RIGHT COLUMN (Desktop 5/12 Sticky): 4-Dimension Tutor Feedback, VIP Perks & Trust -->
+      <div class="space-y-3 lg:col-span-5 lg:sticky lg:top-28">
+
+      <!-- Desktop Waiting Card before answering current question (Hidden on mobile & hidden once feedback opens) -->
+      <div class="hidden lg:block">
+        <div id="desktopFeedbackPlaceholder" class="editorial-card rounded-3xl p-5 bg-[#FFFDF7] border border-dashed border-[#CBD5E1] space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl p-0.5 bg-[#EFF6FF] border border-[#BFDBFE] flex-shrink-0">
+              <img src="assets/me.webp?v=2" width="48" height="48" loading="lazy" decoding="async" alt="ครูอ้น ติวเตอร์" class="w-full h-full object-cover rounded-[14px] bg-white" onerror="this.src='assets/me.png?v=2'">
+            </div>
+            <div>
+              <div class="font-extrabold text-sm text-[#0F172A]">ครูอ้น ติวเตอร์ • เฉลย 4 มิติ</div>
+              <div class="text-xs text-[#475569]">เลือกคำตอบด้านซ้าย เฉลยจะแสดงทันทีตรงนี้ครับ</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs text-[#475569]">
+            <div class="bg-[#FAF8F5] border border-[#E2E8F0] rounded-xl p-2.5"><strong class="text-[#0F172A] block">🎯 ชี้จุดดักหลอก</strong>รู้ทันตัวลวงที่คนพลาดบ่อย</div>
+            <div class="bg-[#FEF9EF] border border-[#FDE68A] rounded-xl p-2.5"><strong class="text-[#92400E] block">💡 สูตรจำด่วน</strong>คีย์เวิร์ดสั้นๆ เข้าห้องสอบ</div>
+            <div class="bg-[#EFF6FF]/70 border border-[#BFDBFE] rounded-xl p-2.5"><strong class="text-[#1D4ED8] block">🔑 แก่นความรู้</strong>สรุปหลักกฎหมายเข้าใจง่าย</div>
+            <div class="bg-[#FAF8F5] border border-[#E2E8F0] rounded-xl p-2.5"><strong class="text-[#0F172A] block">📌 ตัวบทอ้างอิง</strong>อ้างอิงมาตรา พ.ร.บ. จริง</div>
+          </div>
+        </div>
+      </div>
 
       <!-- INSTANT AI TUTOR 4-DIMENSION FEEDBACK BOX (Anti-Copy + Dynamic Watermark) -->
-      <div id="aiFeedbackBox" class="hidden transition-all duration-300 no-copy-zone mb-16 scroll-mt-24" aria-live="polite">
+      <div id="aiFeedbackBox" class="hidden transition-all duration-300 no-copy-zone mb-16 lg:mb-0 scroll-mt-24" aria-live="polite">
         <div class="editorial-card rounded-3xl p-4 sm:p-5 relative overflow-hidden border-2" id="feedbackBorder">
           <!-- Dynamic Personalized Watermark -->
           <div class="feedback-watermark" aria-hidden="true">
@@ -722,6 +700,53 @@
         </div>
       </div>
 
+      <!-- VIP PERKS STRIP (Shown only for VERIFIED PRO — Warm Ivory & Champagne Gold) -->
+      <section id="vipPerksStrip" class="hidden rounded-3xl p-3.5 sm:p-4 bg-gradient-to-br from-[#FFFDF7] via-[#FEF9EB] to-[#FFFFFF] border border-[#E7C97A] shadow-[0_8px_22px_rgba(180,130,24,0.08)] space-y-2.5" aria-label="สิทธิพิเศษสมาชิก KruRank PRO">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-base leading-none flex-shrink-0" aria-hidden="true">👑</span>
+            <h2 class="text-xs sm:text-sm font-extrabold text-[#78350F] whitespace-nowrap truncate">
+              สิทธิพิเศษ KruRank PRO
+            </h2>
+          </div>
+          <button type="button" onclick="openProWelcomeDialog(false)" class="touch-btn min-h-[34px] text-[11px] font-extrabold text-[#78350F] bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#D4AF37]/70 px-2.5 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
+            🪪 บัตร PRO Pass
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+          <!-- Perk 1: Major Add-on Special VIP Price 99 THB -->
+          <button type="button" onclick="switchExamPart('major'); document.getElementById('majorSelectWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' });" class="touch-btn min-h-[54px] text-left bg-white hover:bg-[#FFFDF7] border border-[#E7C97A]/80 hover:border-[#D4AF37] rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-[#0F172A] flex items-center gap-1">
+                <span aria-hidden="true">🎓</span>
+                <span class="truncate">วิชาเอก Add-on ราคาพิเศษ</span>
+              </div>
+              <div class="text-[11px] text-[#78350F] mt-0.5 flex items-center gap-1.5">
+                <span class="font-num tabular-nums font-extrabold text-[#92400E] text-xs">99 ฿</span>
+                <span class="font-num tabular-nums line-through text-[#64748B]">149 ฿</span>
+                <span class="bg-[#FEF3C7] text-[#92400E] px-1.5 py-0.2 rounded-full font-bold text-[10px]">ลด 50 ฿</span>
+              </div>
+            </div>
+            <span class="text-[#92400E] font-bold text-xs flex-shrink-0" aria-hidden="true">→</span>
+          </button>
+
+          <!-- Perk 2: 1-Click PDF Cheat Sheet Shortcut -->
+          <a href="/downloads/AiAon_10_Traps_Teacher_Prep_1Page.pdf" download class="touch-btn min-h-[54px] text-left bg-white hover:bg-[#EFF6FF]/60 border border-[#BFDBFE] hover:border-[#2563EB] rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-[#0F172A] flex items-center gap-1">
+                <span aria-hidden="true">📄</span>
+                <span class="truncate">ชีตสรุป 10 จุดหลอก (PDF)</span>
+              </div>
+              <div class="text-[11px] text-[#1D4ED8] font-semibold mt-0.5 truncate">
+                📥 แตะดาวน์โหลด A4 ฟรีทันที
+              </div>
+            </div>
+            <span class="text-[#1D4ED8] font-bold text-xs flex-shrink-0" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+
       <!-- Duo Bundle Promo Strip (Hidden initially — shown when free quota <= 3 or 0/15, P1-5) -->
       <div id="duoPromoStrip" class="hidden editorial-card rounded-3xl p-4 bg-gradient-to-br from-[#FFFDF7] to-[#FEF9EF] border-[#FDE68A]">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -765,10 +790,13 @@
         </div>
       </div>
 
+      </div><!-- END RIGHT COLUMN -->
+      </div><!-- END DESKTOP 2-COL GRID -->
+
     </section>
 
     <!-- ==================== TAB 2: LEADERBOARD (ทำเนียบจัดอันดับ) ==================== -->
-    <section id="tab-leaderboard" class="hidden space-y-4">
+    <section id="tab-leaderboard" class="hidden space-y-4 max-w-lg lg:max-w-2xl mx-auto">
 
       <!-- Leaderboard Header Banner -->
       <div class="editorial-card rounded-3xl p-5 text-center bg-gradient-to-b from-[#FFFDF7] to-white border-[#FDE68A]">
@@ -837,7 +865,7 @@
     </section>
 
     <!-- ==================== TAB 3: PERSONAL WEAKNESS RADAR (เจาะจุดอ่อนเฉพาะบุคคล) ==================== -->
-    <section id="tab-weakness" class="hidden space-y-4">
+    <section id="tab-weakness" class="hidden space-y-4 max-w-lg lg:max-w-2xl mx-auto">
 
       <div class="editorial-card rounded-3xl p-5 space-y-4">
         <div class="flex items-start justify-between gap-2">
@@ -915,7 +943,7 @@
     </section>
 
     <!-- ==================== TAB 4: TUTOR AI CHAT (คุยกับครูอ้น AI) ==================== -->
-    <section id="tab-chat" class="hidden">
+    <section id="tab-chat" class="hidden max-w-lg lg:max-w-2xl mx-auto">
 
       <div class="editorial-card rounded-3xl p-4 flex flex-col h-[68vh] min-h-[440px]">
         <!-- Chat Header -->
@@ -935,9 +963,6 @@
               </p>
             </div>
           </div>
-          <button type="button" id="apiKeyAdminBtn" data-admin-only="true" onclick="openApiKeyModal()" class="hidden touch-btn min-h-[44px] text-xs font-semibold text-[#475569] hover:text-[#0F172A] bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] px-3 rounded-xl flex-shrink-0">
-            🔑 ตั้งค่า API
-          </button>
         </div>
 
         <!-- Chat History -->
@@ -967,8 +992,8 @@
   </main>
 
   <!-- ==================== STICKY NEXT-QUESTION ACTION BAR (Shown while Feedback Box is open) ==================== -->
-  <div id="stickyNextBar" class="hidden fixed bottom-[65px] left-0 right-0 z-30 px-3 py-2 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] shadow-[0_-6px_18px_rgba(15,23,42,0.08)]">
-    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+  <div id="stickyNextBar" class="hidden fixed bottom-[65px] left-0 right-0 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 lg:w-full lg:max-w-2xl lg:bottom-[74px] lg:rounded-2xl lg:border z-30 px-3 py-2 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] shadow-[0_-6px_18px_rgba(15,23,42,0.08)] lg:shadow-[0_10px_28px_rgba(15,23,42,0.12)]">
+    <div class="max-w-lg lg:max-w-none mx-auto flex items-center justify-between gap-2">
       <span id="stickyNextStatusBadge" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 flex-shrink-0 whitespace-nowrap min-h-[44px]">✓ ถูกต้อง</span>
       <button type="button" id="stickyToggleBtn" onclick="toggleFeedbackQuestionView()" class="touch-btn flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border-2 border-[#2563EB] text-[#1D4ED8] text-xs sm:text-sm font-extrabold shadow-xs whitespace-nowrap">
         <span id="stickyToggleLabel">ดูคำถาม ↑</span>
@@ -1000,9 +1025,9 @@
     </div>
   </nav>
 
-  <!-- ==================== PRO UPGRADE MODAL (2-Column Desktop + Trust Upgrade — P1-4) ==================== -->
+  <!-- ==================== PRO UPGRADE MODAL (2-Column Desktop + Mobile Scroll Hint — P2-4) ==================== -->
   <div id="proModal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle" onclick="if(event.target===this) closeProModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4">
-    <div onclick="event.stopPropagation()" class="editorial-card rounded-3xl max-w-md md:max-w-3xl w-full p-4 pb-8 md:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto border-[#FDE68A]">
+    <div onclick="event.stopPropagation()" class="editorial-card rounded-3xl max-w-md md:max-w-3xl w-full p-4 pb-10 md:p-6 shadow-2xl relative max-h-[90dvh] overflow-y-auto overscroll-contain border-[#FDE68A]">
 
       <button type="button" onclick="closeProModal()" aria-label="ปิดหน้าต่างอัปเกรด" class="touch-btn absolute top-3 right-3 w-11 h-11 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] flex items-center justify-center text-base font-bold z-10">
         ✕
@@ -1065,6 +1090,11 @@
               <span>วิธีรับชีตสรุป 10 จุดหลอกข้อสอบครูผู้ช่วย (PDF)</span>
             </div>
             <p>หลังตรวจสลิปผ่าน ระบบจะเปิดสิทธิ์ PRO พร้อมปลดล็อกปุ่มดาวน์โหลด <strong>ชีต PDF A4</strong> ทันทีในหน้านี้ครับ</p>
+          </div>
+
+          <!-- Mobile-only Scroll Hint to QR & Slip section -->
+          <div class="md:hidden text-center text-[11px] font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl py-1.5 px-3">
+            ↓ เลื่อนลงเพื่อเข้าสู่ระบบ สแกน QR และแนบสลิป
           </div>
         </div>
 
@@ -1747,54 +1777,6 @@
     </div>
   </div>
 
-  <!-- ==================== BACKEND SETTINGS MODAL ==================== -->
-  <div id="backendModal" role="dialog" aria-modal="true" aria-labelledby="backendModalTitle" onclick="if(event.target===this) closeBackendModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="editorial-card rounded-3xl max-w-sm w-full p-5 shadow-2xl">
-      <div class="flex justify-between items-center mb-2">
-        <h4 id="backendModalTitle" class="font-extrabold text-[#0F172A] flex items-center gap-1.5 text-base">
-          <span aria-hidden="true">📊</span>
-          <span>เชื่อมต่อ Google Sheets</span>
-        </h4>
-        <button type="button" onclick="closeBackendModal()" aria-label="ปิดหน้าต่างตั้งค่า Google Sheets" class="touch-btn w-11 h-11 rounded-full bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
-      </div>
-      <p class="text-[#475569] text-xs mb-3 leading-relaxed">
-        วาง URL ของ Google Apps Script Web App (ลงท้ายด้วย <code class="text-[#1D4ED8] font-mono">/exec</code>) เพื่อซิงค์คะแนน ทำเนียบ และสิทธิ์ PRO อัตโนมัติ
-      </p>
-
-      <label for="gasBackendUrlInput" class="block text-xs text-[#0F172A] font-bold mb-1">Web App URL:</label>
-      <input type="text" id="gasBackendUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full min-h-[44px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#2563EB] rounded-xl px-3 py-2 text-[#0F172A] text-xs mb-3 font-mono focus:outline-none">
-
-      <div class="grid grid-cols-2 gap-2 mb-3">
-        <button type="button" onclick="testBackendConnection()" id="btnTestBackend" class="touch-btn min-h-[44px] bg-white hover:bg-[#FAF8F5] text-[#0F172A] border border-[#CBD5E1] py-2 rounded-xl text-xs font-bold">
-          ⚡ ทดสอบเชื่อมต่อ
-        </button>
-        <button type="button" onclick="saveBackendUrl()" class="touch-btn min-h-[44px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-2 rounded-xl text-xs">
-          ✓ บันทึก URL
-        </button>
-      </div>
-
-      <div id="backendTestResult" class="hidden p-2.5 rounded-xl text-xs border"></div>
-    </div>
-  </div>
-
-  <!-- ==================== GEMINI API KEY MODAL ==================== -->
-  <div id="apiKeyModal" role="dialog" aria-modal="true" aria-labelledby="apiKeyModalTitle" onclick="if(event.target===this) closeApiKeyModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="editorial-card rounded-3xl max-w-sm w-full p-5 shadow-2xl">
-      <div class="flex justify-between items-center mb-2">
-        <h4 id="apiKeyModalTitle" class="font-extrabold text-[#0F172A] text-base">🔑 ตั้งค่า Gemini API Key</h4>
-        <button type="button" onclick="closeApiKeyModal()" aria-label="ปิดหน้าต่างตั้งค่า API Key" class="touch-btn w-11 h-11 rounded-full bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
-      </div>
-      <p class="text-[#475569] text-xs mb-3 leading-relaxed">
-        ระบบเชื่อมต่อครูอ้น AI จากเซิร์ฟเวอร์อัตโนมัติอยู่แล้ว (สามารถใส่ API Key ส่วนตัวเพิ่มเพื่อใช้สำรองได้)
-      </p>
-      <label for="geminiApiKeyInput" class="sr-only">Gemini API Key</label>
-      <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..." class="w-full min-h-[44px] bg-[#FAF8F5] border border-[#CBD5E1] rounded-xl px-3 py-2 text-[#0F172A] mb-3 focus:outline-none focus:border-[#2563EB] font-mono text-xs">
-      <button type="button" onclick="saveApiKey()" class="touch-btn w-full min-h-[44px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-2 rounded-xl text-sm">
-        บันทึกการตั้งค่า
-      </button>
-    </div>
-  </div>
-
   <!-- LOAD SCRIPTS (Questions served securely via /api/krurank/questions — NEVER exposed in public/) -->
   <script src="thailand-edu-areas.js"></script>
   <script src="leaderboard.js"></script>
@@ -2270,8 +2252,6 @@
       else if (!document.getElementById('askAiModal').classList.contains('hidden')) closeAskAiModal();
       else if (!document.getElementById('shareModal').classList.contains('hidden')) closeShareModal();
       else if (!document.getElementById('profileModal').classList.contains('hidden')) closeProfileModal();
-      else if (!document.getElementById('backendModal').classList.contains('hidden')) closeBackendModal();
-      else if (!document.getElementById('apiKeyModal').classList.contains('hidden')) closeApiKeyModal();
     });
 
     // --- EXAM PART SWITCHER (Core 220: ภาค ก กฎหมาย | ภาค ข วิชาการศึกษา | วิชาเอก Add-on) ---
@@ -2788,7 +2768,6 @@
       updateProModalAuthGate();
       preloadQrCodes();
       generateQrCode(selectedAmount);
-      updateBackendStatusDot();
 
       // Zero-Trust: never trust raw localStorage for PRO — hydrate strictly from /api/krurank/sync
       isUserPro = false;
@@ -3027,38 +3006,8 @@
       initUserProfile();
       renderLeaderboard(currentLeaderboardFilter);
       closeProfileModal();
-      syncProfileToBackend();
       scheduleCloudSync();
       showToast(`👋 บันทึกข้อมูลเรียบร้อยครับ ${candidateName} — ครูอ้นขอให้สอบได้บรรจุสมความตั้งใจนะครับ!`, 'success');
-    }
-
-    async function syncProfileToBackend() {
-      const url = localStorage.getItem('krurank_backend_url');
-      if (!url) return;
-
-      const payload = {
-        action: 'submitAnswer',
-        userId: userId,
-        name: candidateName,
-        major: candidateMajor,
-        area: candidateArea,
-        questionId: 'PROFILE_INIT',
-        subject: 'ข้อมูลผู้สอบ',
-        isCorrect: true,
-        selectedIndex: 0,
-        correctIndex: 0
-      };
-
-      try {
-        fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      } catch (e) {
-        console.warn('Profile sync failed silently:', e);
-      }
     }
 
     // --- RENDER QUESTION ---
@@ -3086,6 +3035,8 @@
 
       const feedbackBox = document.getElementById('aiFeedbackBox');
       feedbackBox.classList.add('hidden');
+      const desktopPh = document.getElementById('desktopFeedbackPlaceholder');
+      if (desktopPh) desktopPh.classList.remove('hidden');
       hideStickyNextBar();
 
       const container = document.getElementById('optionsContainer');
@@ -3297,7 +3248,6 @@
       });
 
       showAiFeedback(isCorrect, resolvedQ);
-      syncAnswerToBackend(isCorrect, selectedIndex, resolvedQ);
     }
 
     function showAiFeedback(isCorrect, q) {
@@ -3339,14 +3289,18 @@
       legal.innerText = q.legalRef || '';
 
       box.classList.remove('hidden');
+      const desktopPh = document.getElementById('desktopFeedbackPlaceholder');
+      if (desktopPh) desktopPh.classList.add('hidden');
 
       const isOutOfQuota = !isUserPro && userQuota <= 0 && userCredits <= 0;
       const nextLabel = isOutOfQuota ? 'ปลดล็อกเพื่อทำข้อถัดไป 👑' : 'ข้อถัดไป';
       showStickyNextBar(isCorrect, nextLabel);
 
-      requestAnimationFrame(() => {
-        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+      if (window.innerWidth < 1024) {
+        requestAnimationFrame(() => {
+          box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
     }
 
     let stickyViewingFeedback = true;
@@ -4691,18 +4645,8 @@
       }
 
       if (!reply && !authBlocked) {
-        const apiKey = localStorage.getItem('gemini_api_key');
-        if (apiKey) {
-          try {
-            reply = await callGeminiApi(userQuery, resolvedQ, apiKey);
-          } catch (e) {
-            console.error(e);
-            reply = fallbackAiAnswer(userQuery, resolvedQ);
-          }
-        } else {
-          await new Promise(r => setTimeout(r, 500));
-          reply = fallbackAiAnswer(userQuery, resolvedQ);
-        }
+        await new Promise(r => setTimeout(r, 350));
+        reply = fallbackAiAnswer(userQuery, resolvedQ);
       }
 
       document.getElementById('modalAiResponseText').innerText = reply;
@@ -4792,178 +4736,6 @@
       tutorDiv.append(avatarWrap, replyBubble);
       history.appendChild(tutorDiv);
       history.scrollTop = history.scrollHeight;
-    }
-
-    // --- GEMINI API INTEGRATION ---
-    async function callGeminiApi(prompt, questionContext, apiKey) {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
-      const systemPrompt = `คุณคือ 'ครูอ้น AI ติวเตอร์' (จิรวัฒน์ เดชเส้ง) ผู้ก่อตั้ง AiAon Tech และเคยสอบติดอันดับ 1 ของประเทศ บุคลิกเป็นกันเอง สนุกสนาน คอยให้กำลังใจ แต่แม่นยำเรื่องกฎหมายการศึกษาและจุดหลอกในข้อสอบครูผู้ช่วย สพฐ. ตอบข้อสงสัยของผู้เรียนให้สั้นกระชับ ชี้จุดดัก และให้สูตรจำเร็ว 1 ประโยคเสมอ`;
-
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [
-            {
-              role: 'user',
-              parts: [
-                { text: `${systemPrompt}\n\nบริบทข้อสอบปัจจุบัน:\nข้อสอบ: ${questionContext.question}\nเฉลย: ${questionContext.options[questionContext.answerIndex]}\nอ้างอิง: ${questionContext.legalRef}\n\nคำถามจากคุณครู: ${prompt}` }
-              ]
-            }
-          ]
-        })
-      });
-
-      const data = await response.json();
-      return data.candidates[0].content.parts[0].text;
-    }
-
-    // --- API KEY MODAL ---
-    function openApiKeyModal() {
-      const key = localStorage.getItem('gemini_api_key') || '';
-      document.getElementById('geminiApiKeyInput').value = key;
-      document.getElementById('apiKeyModal').classList.remove('hidden');
-      document.getElementById('apiKeyModal').classList.add('flex');
-    }
-
-    function closeApiKeyModal() {
-      document.getElementById('apiKeyModal').classList.add('hidden');
-      document.getElementById('apiKeyModal').classList.remove('flex');
-    }
-
-    function saveApiKey() {
-      const key = document.getElementById('geminiApiKeyInput').value.trim();
-      localStorage.setItem('gemini_api_key', key);
-      closeApiKeyModal();
-      showToast('✓ บันทึก API Key เรียบร้อยแล้ว!', 'success');
-    }
-
-    // --- GOOGLE SHEETS BACKEND INTEGRATION ---
-    function openBackendModal() {
-      const url = localStorage.getItem('krurank_backend_url') || '';
-      document.getElementById('gasBackendUrlInput').value = url;
-      document.getElementById('backendTestResult').classList.add('hidden');
-      document.getElementById('backendModal').classList.remove('hidden');
-      document.getElementById('backendModal').classList.add('flex');
-    }
-
-    function closeBackendModal() {
-      document.getElementById('backendModal').classList.add('hidden');
-      document.getElementById('backendModal').classList.remove('flex');
-    }
-
-    function saveBackendUrl() {
-      const url = document.getElementById('gasBackendUrlInput').value.trim();
-      localStorage.setItem('krurank_backend_url', url);
-      updateBackendStatusDot();
-      closeBackendModal();
-      showToast('✓ บันทึก Web App URL เรียบร้อยแล้ว!', 'success');
-      if (url) fetchLeaderboardFromBackend();
-    }
-
-    function updateBackendStatusDot() {
-      const url = localStorage.getItem('krurank_backend_url');
-      const dot = document.getElementById('backendStatusDot');
-      const text = document.getElementById('backendStatusText');
-      if (url && url.startsWith('http')) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block';
-        text.className = 'text-emerald-700 font-semibold';
-        text.innerText = 'Sheets เชื่อมแล้ว';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-slate-400 inline-block';
-        text.className = 'text-[#475569]';
-        text.innerText = 'ต่อ Sheets';
-      }
-    }
-
-    async function testBackendConnection() {
-      const url = document.getElementById('gasBackendUrlInput').value.trim();
-      const resBox = document.getElementById('backendTestResult');
-      const btn = document.getElementById('btnTestBackend');
-
-      if (!url) {
-        showToast('⚠️ กรุณากรอก URL ของ Google Apps Script ก่อนครับ', 'warning');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerText = 'กำลังทดสอบ...';
-      resBox.className = 'p-2.5 rounded-xl text-xs border bg-[#FAF8F5] border-[#E2E8F0] text-[#475569] block';
-      resBox.innerText = 'กำลังส่ง Ping ไปยัง Google Apps Script...';
-
-      try {
-        const pingUrl = url.includes('?') ? `${url}&action=ping` : `${url}?action=ping`;
-        const res = await fetch(pingUrl);
-        const data = await res.json();
-
-        if (data.status === 'success') {
-          resBox.className = 'p-2.5 rounded-xl text-xs border bg-emerald-50 border-emerald-200 text-emerald-800 block';
-          resBox.innerText = `✓ เชื่อมต่อสำเร็จ! สถานะ: Online (${new Date().toLocaleTimeString('th-TH')})`;
-        } else {
-          resBox.className = 'p-2.5 rounded-xl text-xs border bg-rose-50 border-rose-200 text-rose-800 block';
-          resBox.innerText = `✕ พบปัญหา: ${data.message || 'Error'}`;
-        }
-      } catch (err) {
-        resBox.className = 'p-2.5 rounded-xl text-xs border bg-rose-50 border-rose-200 text-rose-800 block';
-        resBox.innerText = '✕ เชื่อมต่อไม่สำเร็จ: กรุณาตรวจสอบว่า Deploy สิทธิ์เป็น Anyone หรือยัง';
-      } finally {
-        btn.disabled = false;
-        btn.innerText = '⚡ ทดสอบเชื่อมต่อ';
-      }
-    }
-
-    async function syncAnswerToBackend(isCorrect, selectedIndex, q) {
-      const url = localStorage.getItem('krurank_backend_url');
-      if (!url) return;
-
-      const payload = {
-        action: 'submitAnswer',
-        userId: userId,
-        name: candidateName,
-        major: candidateMajor,
-        area: candidateArea,
-        questionId: q.id,
-        subject: q.subject,
-        isCorrect: isCorrect,
-        selectedIndex: selectedIndex,
-        correctIndex: q.answerIndex
-      };
-
-      try {
-        fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      } catch (e) {
-        console.warn('Backend sync failed silently:', e);
-      }
-    }
-
-    async function syncProUpgradeToBackend(amount) {
-      const url = localStorage.getItem('krurank_backend_url');
-      if (!url) return;
-
-      const payload = {
-        action: 'upgradePro',
-        userId: userId,
-        name: candidateName,
-        planType: amount === 59 ? 'CREDIT_TOPUP_100' : 'DUO_BUNDLE_PASS',
-        amount: amount,
-        slipHash: 'SLIP_' + Date.now()
-      };
-
-      try {
-        fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      } catch (e) {
-        console.warn('PRO backend sync failed silently:', e);
-      }
     }
 
     async function fetchLeaderboardFromBackend() {
