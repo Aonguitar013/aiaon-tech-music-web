@@ -603,6 +603,22 @@
 
       <!-- Unlocked PRO Album Download Card (Shown automatically once PRO is active — P0-3) -->
       <div id="proAlbumDownloadCard" class="hidden editorial-card rounded-3xl p-4 bg-gradient-to-br from-[#EFF6FF] to-[#FFFDF7] border-2 border-[#2563EB] space-y-3">
+        <!-- Warm Thank-You Note from Kru Aon for PRO Members -->
+        <div class="bg-[#FEF9EF] border border-[#FDE68A] rounded-2xl p-3 flex items-start gap-2.5">
+          <div class="w-10 h-10 rounded-xl p-0.5 bg-white border border-[#FDE68A] flex-shrink-0">
+            <img src="assets/me.png" alt="ครูอ้น จิรวัฒน์" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='https://www.aiaon.tech/me.png'">
+          </div>
+          <div class="min-w-0 flex-1 text-xs leading-relaxed">
+            <div class="font-extrabold text-[#92400E] flex items-center gap-1">
+              <span aria-hidden="true">💛</span>
+              <span>คำขอบคุณจากครูอ้น</span>
+            </div>
+            <p class="text-[#78350F] mt-0.5">
+              ขอบคุณที่สมัคร <strong>KruRank PRO</strong> และสนับสนุนครูอ้นนะครับ — ขอให้คุณครูซ้อมอย่างมั่นใจ อ่านจุดหลอกขาดทุกข้อ และ<strong>สอบได้บรรจุสมความตั้งใจนะคุณครู!</strong>
+            </p>
+          </div>
+        </div>
+
         <div class="flex items-start gap-3">
           <div class="w-11 h-11 rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center text-xl flex-shrink-0" aria-hidden="true">
             📄
@@ -1410,8 +1426,8 @@
   </div>
 
   <!-- ==================== PROFILE ONBOARDING MODAL ==================== -->
-  <div id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" onclick="if(event.target===this) closeProfileModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="editorial-card rounded-3xl max-w-sm w-full p-5 shadow-2xl">
+  <div id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" onclick="if(event.target===this) closeProfileModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="editorial-card rounded-3xl max-w-sm w-full p-5 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-2">
         <h4 id="profileModalTitle" class="font-extrabold text-[#0F172A] flex items-center gap-1.5 text-base">
           <span aria-hidden="true">👤</span>
@@ -1419,37 +1435,66 @@
         </h4>
         <button type="button" onclick="closeProfileModal()" aria-label="ปิดหน้าต่างข้อมูลโปรไฟล์" class="touch-btn w-10 h-10 rounded-full bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
       </div>
-      <p id="profileModalDesc" class="text-[#475569] text-xs mb-4 leading-relaxed">
-        บันทึกชื่อเล่น วิชาเอก และเขตพื้นที่ที่จะสอบ เพื่อจัดชุดข้อสอบให้ตรงเอกและขึ้นทำเนียบจัดอันดับระดับประเทศ
-      </p>
 
-      <label for="inputProfileName" class="block text-xs text-[#0F172A] font-bold mb-1">ชื่อเล่น / ชื่อเรียกของคุณครู:</label>
+      <!-- Warm Welcome Greeting from Kru Aon -->
+      <div id="profileKruAonGreeting" class="bg-[#FEF9EF] border border-[#FDE68A] rounded-2xl p-3 mb-3.5 flex items-start gap-2.5">
+        <div class="w-10 h-10 rounded-xl p-0.5 bg-white border border-[#FDE68A] flex-shrink-0">
+          <img src="assets/me.png" alt="ครูอ้น จิรวัฒน์" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='https://www.aiaon.tech/me.png'">
+        </div>
+        <div class="min-w-0 flex-1 text-xs leading-relaxed">
+          <div class="font-extrabold text-[#92400E]">👋 สวัสดีครับคุณครู! ครูอ้นยินดีต้อนรับครับ</div>
+          <p id="profileModalDesc" class="text-[#78350F] mt-0.5">
+            ตั้งชื่อในทำเนียบแรงก์ เลือกวิชาเอก และเขต สพม./สพป. แค่ครั้งเดียว (10 วินาที) ครั้งหน้าไม่ต้องกรอกซ้ำแล้ว ขอให้สอบได้บรรจุรอบนี้เลยนะครับ!
+          </p>
+        </div>
+      </div>
+
+      <label for="inputProfileName" class="block text-xs text-[#0F172A] font-bold mb-1">1. ชื่อที่ใช้แสดงในทำเนียบแรงก์:</label>
       <input type="text" id="inputProfileName" placeholder="เช่น ครูฟ้าใส, ครูอาร์ม, ว่าที่ครูแนน..." class="w-full min-h-[44px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#2563EB] rounded-xl px-3 py-2 text-[#0F172A] text-sm mb-3 focus:outline-none">
 
-      <label for="selectProfileMajor" class="block text-xs text-[#0F172A] font-bold mb-1">สาขาวิชาเอกของคุณครู:</label>
+      <label for="selectProfileMajor" class="block text-xs text-[#0F172A] font-bold mb-1">2. สาขาวิชาเอกที่ลงสอบ (ก.ค.ศ.):</label>
       <select id="selectProfileMajor" class="w-full min-h-[44px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#2563EB] rounded-xl px-3 py-2 text-[#0F172A] text-sm mb-3 focus:outline-none">
-        <option value="เอกดนตรีสากล">🎵 เอกดนตรีสากล</option>
-        <option value="เอกปฐมวัย">🧸 เอกปฐมวัย</option>
-        <option value="เอกภาษาไทย">📖 เอกภาษาไทย</option>
-        <option value="เอกคณิตศาสตร์">📐 เอกคณิตศาสตร์</option>
-        <option value="เอกภาษาอังกฤษ">🇬🇧 เอกภาษาอังกฤษ</option>
-        <option value="เอกคอมพิวเตอร์">💻 เอกคอมพิวเตอร์</option>
-        <option value="เอกวิทยาศาสตร์">🔬 เอกวิทยาศาสตร์ทั่วไป</option>
-        <option value="เอกสังคมศึกษา">🏛️ เอกสังคมศึกษา</option>
-        <option value="เอกพลศึกษา">🏃 เอกพลศึกษา</option>
-        <option value="เอกศิลปศึกษา">🎨 เอกศิลปศึกษา</option>
-        <option value="เอกประถมศึกษา">🧑‍🏫 เอกการประถมศึกษา</option>
+        <!-- Populated dynamically from thailand-edu-areas.js (24 majors) -->
       </select>
 
-      <label for="inputProfileArea" class="block text-xs text-[#0F172A] font-bold mb-1">เขตพื้นที่การศึกษาที่จะลงสอบ (สพม./สพป.):</label>
-      <input type="text" id="inputProfileArea" placeholder="เช่น สพม.สงขลา สตูล, สพป.หาดใหญ่..." class="w-full min-h-[44px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#2563EB] rounded-xl px-3 py-2 text-[#0F172A] text-sm mb-4 focus:outline-none">
+      <div class="mb-4 space-y-2">
+        <label class="block text-xs text-[#0F172A] font-bold">3. สังกัด &amp; เขตพื้นที่การศึกษาที่จะลงสอบ (ไม่ต้องพิมพ์เอง):</label>
+        <!-- Step 3A: Agency Toggle -->
+        <div class="grid grid-cols-3 gap-1.5 bg-[#FAF8F5] p-1 rounded-xl border border-[#E2E8F0]" role="group" aria-label="เลือกสังกัด">
+          <button type="button" id="agencyBtn-spm" onclick="setProfileAgency('spm')" class="touch-btn min-h-[36px] rounded-lg text-xs font-extrabold bg-[#2563EB] text-white shadow-xs transition-all">
+            สพม. (มัธยม)
+          </button>
+          <button type="button" id="agencyBtn-spp" onclick="setProfileAgency('spp')" class="touch-btn min-h-[36px] rounded-lg text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all">
+            สพป. (ประถม)
+          </button>
+          <button type="button" id="agencyBtn-other" onclick="setProfileAgency('other')" class="touch-btn min-h-[36px] rounded-lg text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all">
+            กทม./อปท.
+          </button>
+        </div>
+
+        <!-- Step 3B: Province Selector (77 provinces) -->
+        <div id="profileProvinceWrap">
+          <label for="selectProfileProvince" class="block text-[11px] text-[#475569] font-semibold mb-1">เลือกจังหวัด (ครบ 77 จังหวัด):</label>
+          <select id="selectProfileProvince" onchange="onProfileProvinceChange()" class="w-full min-h-[42px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#2563EB] rounded-xl px-3 py-2 text-[#0F172A] text-sm focus:outline-none">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <!-- Step 3C: Exact Area Selector (245 OBEC areas / Other agencies) -->
+        <div>
+          <label for="selectProfileArea" id="selectProfileAreaLabel" class="block text-[11px] text-[#475569] font-semibold mb-1">เลือกเขตพื้นที่ (สพม. 62 เขต / สพป. 183 เขต):</label>
+          <select id="selectProfileArea" class="w-full min-h-[42px] bg-white border-2 border-[#BFDBFE] focus:border-[#2563EB] rounded-xl px-3 py-2 text-[#0F172A] font-semibold text-sm focus:outline-none">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+      </div>
 
       <button type="button" onclick="saveUserProfile()" class="touch-btn w-full min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-2.5 rounded-xl text-sm flex items-center justify-center gap-1.5 shadow-sm">
         <span>✓</span>
-        <span>บันทึกข้อมูลและขึ้นทำเนียบ</span>
+        <span>บันทึกข้อมูลและเริ่มซ้อมเลย</span>
       </button>
       <button type="button" id="btnSkipProfileOnboarding" onclick="skipProfileOnboarding()" class="touch-btn w-full min-h-[40px] mt-2 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#64748B] font-semibold py-2 rounded-xl text-xs">
-        ข้ามไปก่อน (ตั้งค่าทีหลังได้)
+        ไว้ตั้งค่าทีหลัง
       </button>
 
       <!-- Account Channel Status & Switch Account Box -->
@@ -1531,6 +1576,7 @@
   </div>
 
   <!-- LOAD SCRIPTS (Questions served securely via /api/krurank/questions — NEVER exposed in public/) -->
+  <script src="thailand-edu-areas.js"></script>
   <script src="leaderboard.js"></script>
 
   <!-- MAIN APP ENGINE -->
@@ -1664,6 +1710,7 @@
     // --- LINE / GOOGLE AUTH + SUPABASE CLOUD SYNC (/api/krurank/sync) ---
     let cloudUser = null;
     let cloudSyncTimer = null;
+    let isProfileCompleted = localStorage.getItem('krurank_profile_onboarded') === 'true';
 
     function getAuthProviderMeta(user) {
       if (!user) return { key: 'guest', label: 'Guest', accountDisplay: 'Guest' };
@@ -1804,6 +1851,12 @@
           return;
         }
 
+        const cloudCompleted = Boolean(p.stats_json && p.stats_json.profile_completed);
+        if (cloudCompleted) {
+          isProfileCompleted = true;
+          localStorage.setItem('krurank_profile_onboarded', 'true');
+        }
+
         const cloudAnswered = (p.stats_json && p.stats_json.answered) || 0;
         // If user practiced as guest first and cloud is brand new, push local progress up to cloud
         if (cloudAnswered === 0 && myStats.answered > 0) {
@@ -1819,6 +1872,9 @@
           initUserProfile();
           updateQuotaDisplay();
           await syncToCloud();
+          if (!cloudCompleted && !isProfileCompleted) {
+            setTimeout(() => openFirstLoginOnboarding(), 350);
+          }
           return;
         }
 
@@ -1892,6 +1948,11 @@
         renderWeaknessDashboard();
         const curQ = activeQuestions[currentQuestionIndex];
         if (curQ) updateBookmarkButton(curQ.id);
+
+        // 1-Time Welcome Onboarding for first-time signed-in users (never asks again once saved in Supabase)
+        if (!cloudCompleted) {
+          setTimeout(() => openFirstLoginOnboarding(), 350);
+        }
       } catch (err) {
         console.warn('Cloud sync init skipped:', err);
       }
@@ -1918,13 +1979,19 @@
             credits: userCredits,
             daily_quota_date: new Date().toISOString().slice(0, 10),
             daily_quota_left: userQuota,
-            stats_json: { answered: myStats.answered, correct: myStats.correct, streak: userStreak },
+            stats_json: {
+              answered: myStats.answered,
+              correct: myStats.correct,
+              streak: userStreak,
+              profile_completed: isProfileCompleted
+            },
             wrong_bank_json: wrongBank,
             bookmarks_json: bookmarkBank,
             subject_stats_json: subjectStats
           })
         });
-        updateCloudAuthUI(true, res.ok ? 'ซิงค์ Cloud แล้ว' : 'ซิงค์ไม่สำเร็จ');
+        const providerMeta = getAuthProviderMeta(cloudUser);
+        updateCloudAuthUI(true, res.ok ? `ซิงค์ ${providerMeta.label} แล้ว` : 'ซิงค์ไม่สำเร็จ');
       } catch (err) {
         console.warn('Cloud sync failed:', err);
         updateCloudAuthUI(true, 'ออฟไลน์');
@@ -2429,10 +2496,122 @@
       'เอกคอมพิวเตอร์': 'comp'
     };
 
+    let selectedProfileAgency = 'spm';
+
+    function populateProfileSelectors(currentMajorVal, currentAreaVal) {
+      const edu = window.KRURANK_EDU_AREAS;
+      if (!edu) return;
+
+      const majorEl = document.getElementById('selectProfileMajor');
+      if (majorEl && majorEl.options.length === 0) {
+        edu.MAJORS.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m.value;
+          opt.textContent = m.label;
+          majorEl.appendChild(opt);
+        });
+      }
+      if (majorEl && currentMajorVal) {
+        const hasVal = [...majorEl.options].some(o => o.value === currentMajorVal);
+        majorEl.value = hasVal ? currentMajorVal : 'เอกอื่นๆ';
+      }
+
+      const provEl = document.getElementById('selectProfileProvince');
+      if (provEl && provEl.options.length === 0) {
+        edu.PROVINCES.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.province;
+          opt.textContent = p.province;
+          provEl.appendChild(opt);
+        });
+      }
+
+      const parsed = edu.parseAreaToSelection(currentAreaVal);
+      selectedProfileAgency = parsed.agency;
+      if (provEl) provEl.value = parsed.province;
+      renderProfileAgencyUI(parsed.area);
+    }
+
+    function setProfileAgency(agency) {
+      selectedProfileAgency = agency;
+      renderProfileAgencyUI(null);
+    }
+
+    function onProfileProvinceChange() {
+      renderProfileAgencyUI(null);
+    }
+
+    function renderProfileAgencyUI(preferredArea) {
+      const edu = window.KRURANK_EDU_AREAS;
+      if (!edu) return;
+
+      ['spm', 'spp', 'other'].forEach(key => {
+        const btn = document.getElementById(`agencyBtn-${key}`);
+        if (!btn) return;
+        if (key === selectedProfileAgency) {
+          btn.className = 'touch-btn min-h-[36px] rounded-lg text-xs font-extrabold bg-[#2563EB] text-white shadow-xs transition-all';
+        } else {
+          btn.className = 'touch-btn min-h-[36px] rounded-lg text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all';
+        }
+      });
+
+      const provWrap = document.getElementById('profileProvinceWrap');
+      const provEl = document.getElementById('selectProfileProvince');
+      const areaEl = document.getElementById('selectProfileArea');
+      const areaLabel = document.getElementById('selectProfileAreaLabel');
+      if (!areaEl) return;
+
+      let options = [];
+      if (selectedProfileAgency === 'other') {
+        if (provWrap) provWrap.classList.add('hidden');
+        if (areaLabel) areaLabel.innerText = 'เลือกสังกัดหน่วยงานที่จะลงสอบ:';
+        options = edu.OTHER_AGENCIES;
+      } else {
+        if (provWrap) provWrap.classList.remove('hidden');
+        const province = (provEl && provEl.value) || 'สงขลา';
+        if (selectedProfileAgency === 'spm') {
+          if (areaLabel) areaLabel.innerText = 'เขตพื้นที่มัธยมศึกษา (สพม. 62 เขตทั่วไทย):';
+          options = edu.getSpmOptionsForProvince(province);
+        } else {
+          if (areaLabel) areaLabel.innerText = 'เขตพื้นที่ประถมศึกษา (สพป. 183 เขตทั่วไทย):';
+          options = edu.getSppOptionsForProvince(province);
+        }
+      }
+
+      areaEl.innerHTML = '';
+      options.forEach(label => {
+        const opt = document.createElement('option');
+        opt.value = label;
+        opt.textContent = label;
+        areaEl.appendChild(opt);
+      });
+
+      if (preferredArea && options.includes(preferredArea)) {
+        areaEl.value = preferredArea;
+      } else if (options.length > 0) {
+        areaEl.value = options[0];
+      }
+    }
+
+    function openFirstLoginOnboarding() {
+      if (hasPromptedOnboardingThisSession || isProfileCompleted) return;
+      hasPromptedOnboardingThisSession = true;
+      const titleEl = document.getElementById('profileModalTitle');
+      const desc = document.getElementById('profileModalDesc');
+      if (titleEl) {
+        titleEl.innerHTML = '<span aria-hidden="true">🎉</span><span>ยินดีต้อนรับสู่ KruRank!</span>';
+      }
+      if (desc) {
+        desc.innerText = 'ตั้งชื่อในทำเนียบแรงก์ เลือกวิชาเอก และเขต สพม./สพป. แค่ครั้งเดียว (10 วินาที) ครั้งหน้าล็อกอินเข้ามาไม่ต้องกรอกซ้ำแล้ว ขอให้สอบได้บรรจุรอบนี้เลยนะครับ!';
+      }
+      openProfileModal();
+    }
+
     function maybePromptOnboarding(reason) {
       if (hasPromptedOnboardingThisSession) return;
-      if (localStorage.getItem('krurank_profile_onboarded') === 'true') return;
+      if (isProfileCompleted || localStorage.getItem('krurank_profile_onboarded') === 'true') return;
       if (candidateName && candidateName !== 'คุณครู (คุณเอง)') {
+        isProfileCompleted = true;
         localStorage.setItem('krurank_profile_onboarded', 'true');
         return;
       }
@@ -2440,25 +2619,30 @@
       const desc = document.getElementById('profileModalDesc');
       if (desc) {
         if (reason === 'partB') {
-          desc.innerText = 'เลือกวิชาเอกและเขตพื้นที่ของคุณครู (10 วินาที) เพื่อให้ระบบจัดชุดข้อสอบภาค ข และเทียบอันดับในเขตพื้นที่เดียวกันครับ';
+          desc.innerText = 'เลือกวิชาเอกและเขต สพม./สพป. ของคุณครู (10 วินาที) เพื่อให้ระบบเทียบอันดับในวิชาเอกและเขตพื้นที่เดียวกันครับ';
         } else if (reason === 'leaderboard') {
-          desc.innerText = 'ตั้งชื่อเล่น วิชาเอก และเขตพื้นที่ที่จะสอบ เพื่อเทียบอันดับจริงกับเพื่อนร่วมเอกและเขตพื้นที่เดียวกันครับ';
+          desc.innerText = 'ตั้งชื่อในทำเนียบแรงก์ เลือกวิชาเอก และเขต สพม./สพป. เพื่อเทียบอันดับจริงกับเพื่อนร่วมเอกและเขตเดียวกันครับ';
         } else {
-          desc.innerText = 'ซ้อมครบ 3 ข้อแล้ว! ตั้งชื่อเล่น วิชาเอก และเขตพื้นที่ (10 วินาที) เพื่อจัดชุดข้อสอบให้ตรงเอกและขึ้นทำเนียบจริงครับ';
+          desc.innerText = 'ซ้อมครบ 3 ข้อแล้ว! ตั้งชื่อในทำเนียบแรงก์ เลือกวิชาเอก และเขต สพม./สพป. (10 วินาที) ครั้งหน้าไม่ต้องกรอกซ้ำครับ';
         }
       }
       openProfileModal();
     }
 
     function skipProfileOnboarding() {
+      isProfileCompleted = true;
       localStorage.setItem('krurank_profile_onboarded', 'true');
       closeProfileModal();
+      if (cloudUser) scheduleCloudSync();
     }
 
     function openProfileModal() {
-      document.getElementById('inputProfileName').value = (candidateName === 'คุณครู (คุณเอง)') ? '' : candidateName;
-      document.getElementById('selectProfileMajor').value = candidateMajor;
-      document.getElementById('inputProfileArea').value = candidateArea;
+      const nameInput = document.getElementById('inputProfileName');
+      if (nameInput) {
+        const cleanName = (candidateName === 'คุณครู (คุณเอง)') ? (cloudUser && cloudUser.name ? cloudUser.name : '') : candidateName;
+        nameInput.value = cleanName;
+      }
+      populateProfileSelectors(candidateMajor, candidateArea);
       updateProfileAccountUI();
       document.getElementById('profileModal').classList.remove('hidden');
       document.getElementById('profileModal').classList.add('flex');
@@ -2472,16 +2656,18 @@
     function saveUserProfile() {
       const name = document.getElementById('inputProfileName').value.trim();
       const major = document.getElementById('selectProfileMajor').value;
-      const area = document.getElementById('inputProfileArea').value.trim();
+      const areaEl = document.getElementById('selectProfileArea');
+      const area = areaEl ? areaEl.value.trim() : 'สพม.สงขลา สตูล';
 
       if (!name) {
-        showToast('⚠️ กรุณากรอกชื่อของคุณครูก่อนครับ', 'warning');
+        showToast('⚠️ กรุณากรอกชื่อที่จะแสดงในทำเนียบก่อนครับ', 'warning');
         return;
       }
 
       candidateName = name;
       candidateMajor = major;
       candidateArea = area || 'สพม.สงขลา สตูล';
+      isProfileCompleted = true;
 
       localStorage.setItem('krurank_user_name', candidateName);
       localStorage.setItem('krurank_user_major', candidateMajor);
@@ -2493,8 +2679,7 @@
       closeProfileModal();
       syncProfileToBackend();
       scheduleCloudSync();
-
-      showToast('🎉 บันทึกข้อมูลเรียบร้อย! ชื่อของคุณขึ้นทำเนียบแล้วครับ', 'success');
+      showToast(`👋 บันทึกข้อมูลเรียบร้อยครับ ${candidateName} — ครูอ้นขอให้สอบได้บรรจุสมความตั้งใจนะครับ!`, 'success');
     }
 
     async function syncProfileToBackend() {
