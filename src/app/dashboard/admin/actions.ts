@@ -1,7 +1,78 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { createClient as createSupabaseAdmin } from '@supabase/supabase-js'
 import { createClient } from '@/utils/supabase/server'
+
+async function verifyAdminAndGetClient() {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { error: 'Unauthenticated' as const }
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single()
+
+  const isAdmin = profile?.role === 'admin' || user.email === process.env.NEXT_PUBLIC_ADMIN_EMAIL
+  if (!isAdmin) return { error: 'Unauthorized' as const }
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const db = url && serviceKey
+    ? createSupabaseAdmin(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } })
+    : supabase
+
+  return { db, supabase }
+}
+
+export async function toggleKruRankPro(targetUserId: string, nextIsPro: boolean) {
+  if (!targetUserId) return { error: 'Missing userId' }
+  const auth = await verifyAdminAndGetClient()
+  if ('error' in auth) return { error: auth.error }
+
+  const { error } = await auth.db
+    .from('krurank_profiles')
+    .update({
+      is_pro: Boolean(nextIsPro),
+      updated_at: new Date().toISOString(),
+    })
+    .eq('user_id', targetUserId)
+
+  if (error) return { error: error.message }
+
+  revalidatePath('/dashboard/admin')
+  return { success: true, is_pro: Boolean(nextIsPro) }
+}
+
+export async function addKruRankCredits(targetUserId: string, deltaCredits: number) {
+  if (!targetUserId || !Number.isFinite(deltaCredits)) return { error: 'Invalid input' }
+  const auth = await verifyAdminAndGetClient()
+  if ('error' in auth) return { error: auth.error }
+
+  const { data: existing, error: fetchErr } = await auth.db
+    .from('krurank_profiles')
+    .select('credits')
+    .eq('user_id', targetUserId)
+    .maybeSingle<{ credits: number }>()
+
+  if (fetchErr || !existing) return { error: fetchErr?.message || 'Profile not found' }
+
+  const nextCredits = Math.max(0, (existing.credits || 0) + Math.floor(deltaCredits))
+  const { error } = await auth.db
+    .from('krurank_profiles')
+    .update({
+      credits: nextCredits,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('user_id', targetUserId)
+
+  if (error) return { error: error.message }
+
+  revalidatePath('/dashboard/admin')
+  return { success: true, credits: nextCredits }
+}
 
 export async function approveOrder(orderId: string) {
   const supabase = await createClient()

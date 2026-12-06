@@ -1,6 +1,12 @@
 import { createClient } from "@/utils/supabase/server";
+import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import {
+  KruRankAdminPanel,
+  type KruRankAdminProfile,
+  type KruRankMajorVoteStat,
+} from "@/components/dashboard/KruRankAdminPanel";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -36,7 +42,14 @@ interface CustomerStat {
   isRepeatBuyer: boolean;
 }
 
-export default async function AdminPage() {
+export default async function AdminPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string }>;
+}) {
+  const params = await searchParams;
+  const activeTab = params?.tab === "orders" ? "orders" : "krurank";
+
   const supabase = await createClient();
   const {
     data: { user },
@@ -75,6 +88,96 @@ export default async function AdminPage() {
       </div>
     );
   }
+
+  // ── KRURANK ADMIN DATA (Service Role bypasses RLS after strict Admin RBAC) ──
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const adminDb =
+    supabaseUrl && serviceRoleKey
+      ? createSupabaseAdmin(supabaseUrl, serviceRoleKey, {
+          auth: { persistSession: false, autoRefreshToken: false },
+        })
+      : supabase;
+
+  const [kruProfilesRes, kruVotesRes, authUsersRes] = await Promise.all([
+    adminDb
+      .from("krurank_profiles")
+      .select(
+        "user_id, display_name, major, area, is_pro, credits, stats_json, updated_at"
+      )
+      .order("updated_at", { ascending: false })
+      .limit(300),
+    adminDb.from("krurank_major_votes").select("major_key"),
+    supabaseUrl && serviceRoleKey
+      ? createSupabaseAdmin(supabaseUrl, serviceRoleKey, {
+          auth: { persistSession: false, autoRefreshToken: false },
+        }).auth.admin.listUsers({ perPage: 300 })
+      : Promise.resolve({ data: { users: [] }, error: null }),
+  ]);
+
+  const authUserMap = new Map<
+    string,
+    { email?: string; provider: "line" | "google" | "email" }
+  >();
+  for (const u of authUsersRes?.data?.users ?? []) {
+    const email = u.email || undefined;
+    const providersList = Array.isArray(u.app_metadata?.providers)
+      ? (u.app_metadata.providers as string[])
+      : [];
+    const avatar =
+      (u.user_metadata?.avatar_url as string | undefined) ||
+      (u.user_metadata?.picture as string | undefined) ||
+      "";
+    const provider: "line" | "google" | "email" =
+      u.user_metadata?.auth_provider === "line" ||
+      Boolean(email && email.endsWith("@line.aiaon.tech"))
+        ? "line"
+        : u.app_metadata?.provider === "google" ||
+          providersList.includes("google") ||
+          avatar.includes("googleusercontent.com")
+        ? "google"
+        : "email";
+    authUserMap.set(u.id, { email, provider });
+  }
+
+  const kruRankProfiles: KruRankAdminProfile[] = (kruProfilesRes.data ?? []).map(
+    (row: {
+      user_id: string;
+      display_name?: string | null;
+      major?: string | null;
+      area?: string | null;
+      is_pro?: boolean | null;
+      credits?: number | null;
+      stats_json?: { answered?: number; correct?: number; streak?: number } | null;
+      updated_at?: string | null;
+    }) => {
+      const authInfo = authUserMap.get(row.user_id);
+      return {
+        user_id: row.user_id,
+        display_name: row.display_name || "คุณครู",
+        major: row.major || "เอกดนตรีสากล",
+        area: row.area || "สพม.สงขลา สตูล",
+        is_pro: Boolean(row.is_pro),
+        credits: Number(row.credits) || 0,
+        answered: Number(row.stats_json?.answered) || 0,
+        correct: Number(row.stats_json?.correct) || 0,
+        streak: Number(row.stats_json?.streak) || 1,
+        updated_at: row.updated_at || "",
+        provider: authInfo?.provider || "email",
+        email: authInfo?.email,
+      };
+    }
+  );
+
+  const voteCountsMap: Record<string, number> = {};
+  for (const v of kruVotesRes.data ?? []) {
+    const mk = String((v as { major_key?: string }).major_key || "").trim();
+    if (mk) voteCountsMap[mk] = (voteCountsMap[mk] || 0) + 1;
+  }
+  const kruRankMajorVotes: KruRankMajorVoteStat[] = Object.entries(voteCountsMap)
+    .map(([major, count]) => ({ major, count }))
+    .sort((a, b) => b.count - a.count);
+  const kruRankTotalVotes = (kruVotesRes.data ?? []).length;
 
   // Fetch ALL orders
   const { data: orders, error } = await supabase
@@ -232,6 +335,52 @@ export default async function AdminPage() {
         </div>
       </div>
 
+      {/* ── Mobile-First Admin Tab Switcher ───────────────────── */}
+      <div className="grid grid-cols-2 gap-2 bg-[#FAF8F5] border border-[#E2E8F0] p-1.5 rounded-2xl mb-6 max-w-md font-prompt">
+        <Link
+          href="/dashboard/admin?tab=krurank"
+          className={`min-h-[44px] rounded-xl px-3 py-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition-colors ${
+            activeTab === "krurank"
+              ? "bg-[#2563EB] text-white shadow-xs"
+              : "text-[#475569] hover:text-[#0F172A] hover:bg-white"
+          }`}
+        >
+          <span>🎯 KruRank Admin</span>
+          <span
+            className={`text-[11px] px-2 py-0.5 rounded-full tabular-nums ${
+              activeTab === "krurank"
+                ? "bg-white/20 text-white"
+                : "bg-[#EFF6FF] text-[#1D4ED8]"
+            }`}
+          >
+            {kruRankProfiles.length}
+          </span>
+        </Link>
+        <Link
+          href="/dashboard/admin?tab=orders"
+          className={`min-h-[44px] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-colors ${
+            activeTab === "orders"
+              ? "bg-[#0F172A] text-white shadow-xs"
+              : "text-[#475569] hover:text-[#0F172A] hover:bg-white"
+          }`}
+        >
+          <span>🧾 ออเดอร์ &amp; CRM</span>
+          {pendingOrders.length > 0 && (
+            <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-400 text-[#0F172A] font-extrabold tabular-nums">
+              {pendingOrders.length}
+            </span>
+          )}
+        </Link>
+      </div>
+
+      {activeTab === "krurank" ? (
+        <KruRankAdminPanel
+          initialProfiles={kruRankProfiles}
+          majorVotes={kruRankMajorVotes}
+          totalVotes={kruRankTotalVotes}
+        />
+      ) : (
+      <>
       {/* ── 4 Key Business Metric Cards ───────────────────────── */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
         {[
@@ -576,6 +725,8 @@ export default async function AdminPage() {
           </div>
         </div>
       </section>
+      </>
+      )}
     </div>
   );
 }

@@ -38,11 +38,16 @@ export async function GET() {
       (user.user_metadata?.avatar_url as string | undefined) ||
       (user.user_metadata?.picture as string | undefined) ||
       null;
+    const providersList = Array.isArray(user.app_metadata?.providers)
+      ? (user.app_metadata.providers as string[])
+      : [];
     const authProvider: "line" | "google" | "email" =
       user.user_metadata?.auth_provider === "line" ||
       Boolean(user.email?.endsWith("@line.aiaon.tech"))
         ? "line"
-        : user.app_metadata?.provider === "google"
+        : user.app_metadata?.provider === "google" ||
+          providersList.includes("google") ||
+          Boolean(avatarUrl && avatarUrl.includes("googleusercontent.com"))
         ? "google"
         : "email";
 
