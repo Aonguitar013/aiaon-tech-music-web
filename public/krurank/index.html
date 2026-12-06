@@ -2476,13 +2476,17 @@
     // --- CANDIDATE PROFILE MANAGEMENT ---
     function initUserProfile() {
       const displayName = candidateName.replace(' (คุณเอง)', '');
-      document.getElementById('headerUserName').innerText = displayName.split(' ')[0];
-      document.getElementById('stickyPlayerName').innerText = candidateName;
-      document.getElementById('stickyPlayerMajor').innerText = candidateMajor.replace('เอก', '');
-      document.getElementById('stickyPlayerArea').innerText = candidateArea;
-      document.getElementById('inputProfileName').value = (candidateName === 'คุณครู (คุณเอง)') ? '' : candidateName;
-      document.getElementById('selectProfileMajor').value = candidateMajor;
-      document.getElementById('inputProfileArea').value = candidateArea;
+      const headerNameEl = document.getElementById('headerUserName');
+      if (headerNameEl) headerNameEl.innerText = displayName.split(' ')[0];
+      const stickyNameEl = document.getElementById('stickyPlayerName');
+      if (stickyNameEl) stickyNameEl.innerText = candidateName;
+      const stickyMajorEl = document.getElementById('stickyPlayerMajor');
+      if (stickyMajorEl) stickyMajorEl.innerText = candidateMajor.replace('เอก', '');
+      const stickyAreaEl = document.getElementById('stickyPlayerArea');
+      if (stickyAreaEl) stickyAreaEl.innerText = candidateArea;
+      const nameInputEl = document.getElementById('inputProfileName');
+      if (nameInputEl) nameInputEl.value = (candidateName === 'คุณครู (คุณเอง)') ? '' : candidateName;
+      populateProfileSelectors(candidateMajor, candidateArea);
       updateDynamicWatermarks();
     }
 
