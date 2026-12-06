@@ -35,7 +35,7 @@ const GATEWAYS: Gateway[] = [
     id: "tech",
     title: "Tech Core",
     tag: "ระบบ & AI",
-    desc: "คลังระบบ Google Apps Script 0-Baht, KruRank AI และระบบอัตโนมัติสำหรับครูและธุรกิจ",
+    desc: "คลังระบบ Google Apps Script 0-Baht, KruRank และระบบอัตโนมัติสำหรับครูและธุรกิจ",
     href: "/digital-vault",
     cta: "เข้าสู่ Digital Vault",
     icon: Cpu,

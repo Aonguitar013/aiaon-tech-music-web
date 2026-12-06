@@ -116,12 +116,12 @@ function LoginPageContent() {
                     Kru<span className="text-[#2563EB]">Rank</span>
                   </div>
                   <div className="font-prompt text-[11px] text-[#475569] leading-tight">
-                    โดยครูอ้น AiAon Tech
+                    สนามซ้อมสอบครูผู้ช่วย • โดยครูอ้น AiAon Tech
                   </div>
                 </div>
               </div>
               <h1 className="font-prompt text-xl md:text-2xl font-extrabold text-[#0F172A] mb-2 leading-snug">
-                เข้าสู่ระบบเพื่อเก็บสถิติซ้อมสอบ KruRank ข้ามเครื่อง
+                KruRank — สนามซ้อมสอบครูผู้ช่วย
               </h1>
               <p className="text-[#475569] text-xs md:text-sm font-prompt leading-relaxed">
                 ซิงค์ประวัติการซ้อม ข้อที่พลาดบ่อย คั่นหน้า และสิทธิ์ PRO / เครดิตไว้ใช้งานได้ทั้งมือถือและคอมฯ

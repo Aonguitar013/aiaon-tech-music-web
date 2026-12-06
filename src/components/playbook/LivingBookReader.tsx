@@ -815,7 +815,7 @@ export function LivingBookReader() {
                         อยากได้ “ระบบโรงเรียนอัตโนมัติพร้อมใช้” โดยไม่ต้องนั่งประกอบโค้ดเองใช่ไหมครับ?
                       </h3>
                       <p className="pb-prose-text text-sm sm:text-base m-0" style={{ color: "var(--pb-muted)" }}>
-                        ต่อยอดจาก 100 คำสั่งในเล่มนี้ สู่คลัง <strong>20+ ระบบ Google Apps Script &amp; Web App สำเร็จรูป</strong> (ระบบแจ้งซ่อม QR Telegram, เช็กชื่อ/เผชิญเหตุ, พอร์ต ว.PA, ยานพาหนะ, คลังข้อสอบ KruRank AI) จ่ายครั้งเดียวจบ ไม่มีรายเดือน!
+                        ต่อยอดจาก 100 คำสั่งในเล่มนี้ สู่คลัง <strong>20+ ระบบ Google Apps Script &amp; Web App สำเร็จรูป</strong> (ระบบแจ้งซ่อม QR Telegram, เช็กชื่อ/เผชิญเหตุ, พอร์ต ว.PA, ยานพาหนะ, คลังข้อสอบ KruRank) จ่ายครั้งเดียวจบ ไม่มีรายเดือน!
                       </p>
                     </div>
 
@@ -868,7 +868,7 @@ export function LivingBookReader() {
                           lightLogo: "/brand/svg/aiaon-tech_lockup_horizontal_fullcolor-on-light.svg",
                           darkLogo: "/brand/svg/aiaon-tech_lockup_horizontal_fullcolor-on-dark.svg",
                           alt: "AiAon Tech",
-                          desc: "20+ ระบบโรงเรียนอัตโนมัติ 0฿ & KruRank AI",
+                          desc: "20+ ระบบโรงเรียนอัตโนมัติ 0฿ & KruRank",
                         },
                         {
                           href: "/edu",

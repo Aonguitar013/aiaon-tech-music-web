@@ -136,7 +136,7 @@ interface TeacherPrepJourneyStudioProps {
  * 3-Step Progressive Reveal Studio for /teacher-prep:
  * Step 1: Answer a real Daily Exam Question (with instant chime feedback)
  * Step 2: AI Trap Breakdown + Paired Mnemonic Song Hook auto-lights up (with melody preview)
- * Step 3: Unlock VIP All-in-One Bundle / KruRank AI Web App / Free Telegram Group
+ * Step 3: Unlock VIP All-in-One Bundle / KruRank Web App / Free Telegram Group
  */
 export function TeacherPrepJourneyStudio({
   onOpenVipDetail,
@@ -250,7 +250,7 @@ export function TeacherPrepJourneyStudio({
   };
 
   const freeGroupUrl = getLineOrderUrl(
-    `สวัสดีครับครูอ้น สนใจทดลองระบบเตรียมสอบครูผู้ช่วย (KruRank AI + อัลบั้มเพลงช่วยจำ พ.ร.บ.) และขอรับลิงก์กลุ่ม Telegram อัปเดตแนวข้อสอบครับ 🙏`
+    `สวัสดีครับครูอ้น สนใจทดลองระบบเตรียมสอบครูผู้ช่วย (KruRank + อัลบั้มเพลงช่วยจำ พ.ร.บ.) และขอรับลิงก์กลุ่ม Telegram อัปเดตแนวข้อสอบครับ 🙏`
   );
   const vipOrderUrl = getLineOrderUrl(PREP_DUO_BUNDLE_DATA.lineOrderMsg);
 
@@ -636,7 +636,7 @@ export function TeacherPrepJourneyStudio({
                 <p className="text-[11px] text-[#64748B] leading-snug">
                   {answeredCount === 0
                     ? "ลองตอบข้อสอบ 1 ข้อเพื่อเช็กจุดหลอก + ฟังเพลงช่วยจำได้เลย!"
-                    : "ในแพ็กคู่หู 390 ฿ ได้ครบทั้ง KruRank AI PRO ไม่อั้น + อัลบั้มเพลงช่วยจำ 10 เพลงเต็ม"}
+                    : "ในแพ็กคู่หู 390 ฿ ได้ครบทั้ง KruRank PRO ไม่อั้น + อัลบั้มเพลงช่วยจำ 10 เพลงเต็ม"}
                 </p>
               </div>
 
@@ -647,7 +647,7 @@ export function TeacherPrepJourneyStudio({
                   <span>แนะนำอันดับ 1 • โปรเปิดตัว (ปกติ 499 ฿)</span>
                 </div>
                 <p className="text-sm font-extrabold text-[#0F172A] leading-snug">
-                  แพ็กคู่หูสอบติด: KruRank AI PRO + เพลงช่วยจำเต็มชุด
+                  แพ็กคู่หูสอบติด: KruRank PRO + เพลงช่วยจำเต็มชุด
                 </p>
                 <div className="flex items-baseline gap-2">
                   <span className="text-2xl font-black text-[#0F172A]">390 ฿</span>
@@ -659,7 +659,7 @@ export function TeacherPrepJourneyStudio({
                 <ul className="space-y-1 pt-1 text-[11px] text-[#334155]">
                   <li className="flex items-start gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#0F766E] shrink-0 mt-0.5" />
-                    <span>KruRank AI PRO ทำไม่อั้น + AI ชี้จุดหลอก 24 ชม.</span>
+                    <span>KruRank PRO ทำไม่อั้น + AI ชี้จุดหลอก 24 ชม.</span>
                   </li>
                   <li className="flex items-start gap-1.5">
                     <Music className="w-3.5 h-3.5 text-[#7C3AED] shrink-0 mt-0.5" />
@@ -686,7 +686,7 @@ export function TeacherPrepJourneyStudio({
                   className="w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
                 >
                   <Gamepad2 className="w-4 h-4 shrink-0" />
-                  <span>เข้าซ้อม KruRank AI ฟรี 15 ข้อ/วัน</span>
+                  <span>เข้าซ้อม KruRank ฟรี 15 ข้อ/วัน</span>
                 </a>
 
                 <div className="grid grid-cols-2 gap-2">

@@ -68,12 +68,12 @@ const PREP_TIERS: PrepPricingTier[] = [
     isFreeStarter: true,
     productData: null,
     features: [
-      "🎮 ซ้อมทำข้อสอบบน KruRank AI ฟรีวันละ 15 ข้อ (เปิดผ่านมือถือได้เลย ไม่ต้องโหลดแอป)",
+      "🎮 ซ้อมทำข้อสอบบน KruRank ฟรีวันละ 15 ข้อ (เปิดผ่านมือถือได้เลย ไม่ต้องโหลดแอป)",
       "🎧 ทดลองฟังตัวอย่างเพลงช่วยจำกฎหมายครู (Mnemonic Songs Preview) พร้อมเนื้อร้องท่อนฮุก",
       "🤖 ลองระบบครูอ้น AI ชี้จุดดักหลอกและสูตรจำด่วนรายข้อบนหน้าเว็บ",
-      "🏆 ทดลองเช็กความแม่นยำและดูอันดับคะแนนบนทำเนียบ KruRank AI",
+      "🏆 ทดลองเช็กความแม่นยำและดูอันดับคะแนนบนทำเนียบ KruRank",
     ],
-    ctaText: "เข้าซ้อม KruRank AI ฟรีเลย",
+    ctaText: "เข้าซ้อม KruRank ฟรีเลย",
   },
   {
     id: "songs-only",
@@ -97,7 +97,7 @@ const PREP_TIERS: PrepPricingTier[] = [
   },
   {
     id: "duo-bundle-pass",
-    name: "แพ็กคู่หูสอบติด: KruRank AI PRO + อัลบั้มเพลงเต็ม",
+    name: "แพ็กคู่หูสอบติด: KruRank PRO + อัลบั้มเพลงเต็ม",
     price: "390 ฿",
     originalPrice: "499 ฿",
     unitAnchor: "ตกวันละไม่ถึง 2 บาท • จ่ายครั้งเดียวตลอดฤดูกาลสอบ",
@@ -109,9 +109,9 @@ const PREP_TIERS: PrepPricingTier[] = [
     isPopular: true,
     productData: PREP_DUO_BUNDLE_DATA,
     priceAnchorBanner:
-      "คอร์สติวทั่วไป 3,500–8,000 ฿ • ชุดคู่หู KruRank AI + เพลงช่วยจำ จ่ายครั้งเดียว 390 ฿ (ตกวันละไม่ถึง 2 บาท)",
+      "คอร์สติวทั่วไป 3,500–8,000 ฿ • ชุดคู่หู KruRank + เพลงช่วยจำ จ่ายครั้งเดียว 390 ฿ (ตกวันละไม่ถึง 2 บาท)",
     features: [
-      "🎮 ปลดล็อก KruRank AI PRO ทำข้อสอบไม่อั้น + AI ครูอ้นชี้จุดหลอก 24 ชม. + ทำเนียบจัดอันดับประเทศ (ตลอดฤดูกาลสอบ)",
+      "🎮 ปลดล็อก KruRank PRO ทำข้อสอบไม่อั้น + AI ครูอ้นชี้จุดหลอก 24 ชม. + ทำเนียบจัดอันดับประเทศ (ตลอดฤดูกาลสอบ)",
       "🎵 แถมครบ! อัลบั้มเพลงช่วยจำกฎหมายครู Vol.1 (MP3 + สมุดเนื้อร้อง PDF มูลค่า 199 ฿)",
       "🎁 โบนัสแถมฟรี: สิทธิ์เข้ากลุ่ม Telegram อัปเดตแนวข้อสอบเป็นรอบเวลา + ส่วนลด 50% ระบบแฟ้มประเมินครูผู้ช่วย (AONA08) เมื่อสอบติด",
       "📸 การ์ดคะแนนสวยพร้อมแชร์ลง TikTok / Reels / IG Story + โหมด Mock Exam จับเวลาเหมือนห้องสอบจริง",
@@ -127,7 +127,7 @@ export function TeacherPrepView() {
   const { openLineModal } = useLineModal();
 
   const consultLineMsg =
-    "สวัสดีครับครูอ้น สนใจเตรียมสอบครูผู้ช่วยชุด 'หูจำแม่น (อัลบั้มเพลงช่วยจำ พ.ร.บ.) + มือกาไว (KruRank AI)' รบกวนช่วยแนะนำแผนที่เหมาะกับผมหน่อยครับ 🙏";
+    "สวัสดีครับครูอ้น สนใจเตรียมสอบครูผู้ช่วยชุด 'หูจำแม่น (อัลบั้มเพลงช่วยจำ พ.ร.บ.) + มือกาไว (KruRank)' รบกวนช่วยแนะนำแผนที่เหมาะกับผมหน่อยครับ 🙏";
 
   const handleProductOrderClick = (
     e: React.MouseEvent,
@@ -172,7 +172,7 @@ export function TeacherPrepView() {
           >
             <GraduationCap className="w-4 h-4 text-[#2563EB] shrink-0" />
             <span>
-              AIAON PREP • สูตร &quot;หูจำแม่น (เพลงช่วยจำ พ.ร.บ.) + มือกาไว (KruRank AI)&quot;
+              AIAON PREP • สูตร &quot;หูจำแม่น (เพลงช่วยจำ พ.ร.บ.) + มือกาไว (KruRank)&quot;
             </span>
           </motion.div>
 
@@ -197,7 +197,7 @@ export function TeacherPrepView() {
             เปลี่ยนเวลาขับรถเป็นคะแนนสอบด้วย{" "}
             <strong className="text-[#6D28D9]">&apos;อัลบั้มเพลงช่วยจำ พ.ร.บ.&apos;</strong>{" "}
             + ซ้อมดักจุดหลอกวันละ 3 นาทีบนเว็บแอป{" "}
-            <strong className="text-[#1D4ED8]">KruRank AI</strong> โดย{" "}
+            <strong className="text-[#1D4ED8]">KruRank</strong> โดย{" "}
             <strong className="text-[#0F172A]">
               ครูอ้น (ครูดนตรีสากล ค.ศ.2 &amp; ผู้พัฒนาระบบ AI)
             </strong>
@@ -216,7 +216,7 @@ export function TeacherPrepView() {
             </span>
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] text-xs font-bold text-[#0F172A] shadow-2xs">
               <Gamepad2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
-              <span>มือกาไว: KruRank AI ซ้อมฟรีวันละ 15 ข้อ • ไม่ต้องโหลดแอป</span>
+              <span>มือกาไว: KruRank ซ้อมฟรีวันละ 15 ข้อ • ไม่ต้องโหลดแอป</span>
             </span>
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] text-xs font-bold text-[#0F172A] shadow-2xs">
               <ShieldCheck className="w-3.5 h-3.5 text-[#059669] shrink-0" />
@@ -286,7 +286,7 @@ export function TeacherPrepView() {
                   onClick={() => jumpToSection("pillar-krurank")}
                   className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB] text-xs font-bold text-[#334155] hover:text-[#1D4ED8] transition-colors cursor-pointer"
                 >
-                  🎮 อยากซ้อมดักจุดหลอกวันละ 3 นาที → KruRank AI
+                  🎮 อยากซ้อมดักจุดหลอกวันละ 3 นาที → KruRank
                 </button>
                 <button
                   type="button"
@@ -308,7 +308,7 @@ export function TeacherPrepView() {
         </section>
 
         {/* =================================================================
-            2. 2 FLAGSHIP HEROES SHOWCASE (หูจำแม่น: เพลงช่วยจำ + มือกาไว: KruRank AI)
+            2. 2 FLAGSHIP HEROES SHOWCASE (หูจำแม่น: เพลงช่วยจำ + มือกาไว: KruRank)
                + Compact Bonus Strip for Telegram Group
         ================================================================== */}
         <section className="space-y-6" aria-labelledby="pillars-heading">
@@ -324,7 +324,7 @@ export function TeacherPrepView() {
               สูตร &quot;หูจำแม่น + มือกาไว&quot; สำหรับคนทำงานประจำ
             </h2>
             <p className="text-xs sm:text-sm text-[#475569]">
-              ฟังเพลงจำกฎหมายตอนเดินทาง แล้วซ้อมดักจุดหลอกวันละ 3 นาทีบน KruRank AI สะสมความแม่นยำทุกวันโดยไม่ต้องอดนอนอ่านชีตเป็นปึก
+              ฟังเพลงจำกฎหมายตอนเดินทาง แล้วซ้อมดักจุดหลอกวันละ 3 นาทีบน KruRank สะสมความแม่นยำทุกวันโดยไม่ต้องอดนอนอ่านชีตเป็นปึก
             </p>
           </div>
 
@@ -399,7 +399,7 @@ export function TeacherPrepView() {
               </div>
             </article>
 
-            {/* FLAGSHIP 2: KRURANK AI (มือกาไว) */}
+            {/* FLAGSHIP 2: KRURANK (มือกาไว) */}
             <article
               id="pillar-krurank"
               className="scroll-mt-24 rounded-3xl bg-white border border-[#93C5FD] p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6 ring-2 ring-[#2563EB]/10"
@@ -407,7 +407,7 @@ export function TeacherPrepView() {
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#93C5FD] text-[#1D4ED8] text-xs font-extrabold whitespace-nowrap">
-                    เรือธงที่ 2 • มือกาไว (KruRank AI)
+                    เรือธงที่ 2 • มือกาไว (KruRank)
                   </span>
                   <span className="text-xs font-bold text-[#1D4ED8] whitespace-nowrap">
                     ซ้อมฟรีวันละ 15 ข้อ • ไม่ต้องโหลดแอป
@@ -420,7 +420,7 @@ export function TeacherPrepView() {
                   </div>
                   <div>
                     <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-snug">
-                      KruRank AI เว็บแอปซ้อมสอบสด &amp; ทำเนียบอันดับประเทศ
+                      KruRank — สนามซ้อมสอบครูผู้ช่วย &amp; ทำเนียบอันดับประเทศ
                     </h3>
                     <p className="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">
                       ซ้อมดักจุดหลอกวันละ 3 นาทีบนมือถือ มีครูอ้น AI ติวเตอร์ชี้จุดหลอก 24 ชม. + สูตรจำด่วนฟันธง 1 ประโยค
@@ -456,7 +456,7 @@ export function TeacherPrepView() {
                   className="w-full min-h-[44px] px-4 py-3 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <Gamepad2 className="w-4 h-4 shrink-0" />
-                  <span>เข้าซ้อม KruRank AI ฟรีเลย</span>
+                  <span>เข้าซ้อม KruRank ฟรีเลย</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </a>
                 <button
@@ -548,7 +548,7 @@ export function TeacherPrepView() {
               </div>
               <ul className="space-y-2 text-xs sm:text-sm text-[#1E293B]">
                 <li>• ขับรถเปิดฟังเพลงช่วยจำ พ.ร.บ. ซ้ำๆ จำตัวเลขและมาตราขึ้นใจไม่ลืม</li>
-                <li>• พักเที่ยง/ก่อนนอนซ้อม KruRank AI วันละ 3 นาที รู้จุดดักหลอกทันที</li>
+                <li>• พักเที่ยง/ก่อนนอนซ้อม KruRank วันละ 3 นาที รู้จุดดักหลอกทันที</li>
                 <li>• แพ็กคู่หูจ่ายครั้งเดียว 390 ฿ แถมฟรีกลุ่ม Telegram อัปเดตแนวข้อสอบ</li>
               </ul>
             </div>
@@ -559,8 +559,8 @@ export function TeacherPrepView() {
             {[
               {
                 stage: "STAGE 1 • ช่วงเตรียมสอบบรรจุ",
-                title: "หูจำแม่น (เพลง พ.ร.บ.) + มือกาไว (KruRank AI)",
-                desc: "ฟังเพลงช่วยจำตอนขับรถ + ซ้อมดักจุดหลอกบน KruRank AI ทุกวัน พร้อมกลุ่ม Telegram อัปเดตแนวข้อสอบจนมั่นใจเต็มร้อย",
+                title: "หูจำแม่น (เพลง พ.ร.บ.) + มือกาไว (KruRank)",
+                desc: "ฟังเพลงช่วยจำตอนขับรถ + ซ้อมดักจุดหลอกบน KruRank ทุกวัน พร้อมกลุ่ม Telegram อัปเดตแนวข้อสอบจนมั่นใจเต็มร้อย",
                 badge: "KruRank + เพลงช่วยจำ",
                 textColor: "text-[#1D4ED8]",
               },
@@ -615,7 +615,7 @@ export function TeacherPrepView() {
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A]">
               เลือกแผนเตรียมสอบ{" "}
-              <span className="text-[#D97706]">KruRank AI &amp; เพลงช่วยจำ</span>{" "}
+              <span className="text-[#D97706]">KruRank &amp; เพลงช่วยจำ</span>{" "}
               ที่ใช่สำหรับคุณ
             </h2>
             <p className="text-xs sm:text-sm text-[#475569]">
@@ -628,7 +628,7 @@ export function TeacherPrepView() {
             <p className="text-xs sm:text-sm font-extrabold text-[#92400E] leading-relaxed">
               💡 เทียบความคุ้มค่า: คอร์สติวทั่วไป{" "}
               <span className="line-through text-[#B45309]/80">3,500–8,000 ฿</span>{" "}
-              • ชุดคู่หู KruRank AI + เพลงช่วยจำ{" "}
+              • ชุดคู่หู KruRank + เพลงช่วยจำ{" "}
               <span className="text-[#0F172A] underline decoration-amber-400 decoration-2 underline-offset-2">
                 จ่ายครั้งเดียว 390 ฿ (ตกวันละไม่ถึง 2 บาท)
               </span>
@@ -783,7 +783,7 @@ export function TeacherPrepView() {
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
                   สรุปเทียบชัดๆ <strong className="text-[#0F172A]">&quot;ข้อสอบชอบหลอก vs คำตอบที่ถูกฟันธง&quot;</strong> ครบ 10 เรื่องออกสอบทุกปี
                   (โทษวินัย 5 สถาน, ใบประกอบวิชาชีพ 5 ปี/180 วัน, ประเมินครูผู้ช่วย 2 ปี 4 ครั้ง, Backward Design, จรรยาบรรณ 5 ด้าน, ระเบียบการลา ฯลฯ)
-                  พร้อม QR Code สแกนเข้าซ้อม KruRank AI ฟรีวันละ 15 ข้อ
+                  พร้อม QR Code สแกนเข้าซ้อม KruRank ฟรีวันละ 15 ข้อ
                 </p>
               </div>
 
@@ -845,12 +845,12 @@ export function TeacherPrepView() {
                 {
                   num: "ชั้นที่ 1",
                   title: "จ่ายครั้งเดียว ไม่มีรายเดือน 100%",
-                  desc: "ไฟล์เพลง MP3 + สมุดเนื้อร้อง PDF โหลดเก็บฟังออฟไลน์ตลอดชีพ และสิทธิ์ KruRank AI PRO ดูแลยาวตลอดฤดูกาลสอบ ไม่มีการตัดบัตรซ้ำรายเดือน",
+                  desc: "ไฟล์เพลง MP3 + สมุดเนื้อร้อง PDF โหลดเก็บฟังออฟไลน์ตลอดชีพ และสิทธิ์ KruRank PRO ดูแลยาวตลอดฤดูกาลสอบ ไม่มีการตัดบัตรซ้ำรายเดือน",
                 },
                 {
                   num: "ชั้นที่ 2",
                   title: "ลองใช้จริงได้ฟรีก่อนเสียเงิน",
-                  desc: "เข้าซ้อม KruRank AI ฟรีวันละ 15 ข้อได้ทันทีโดยไม่ต้องโหลดแอป และลองทำข้อสอบพร้อมฟังตัวอย่างเมโลดี้เพลงช่วยจำบนหน้านี้ได้เลย",
+                  desc: "เข้าซ้อม KruRank ฟรีวันละ 15 ข้อได้ทันทีโดยไม่ต้องโหลดแอป และลองทำข้อสอบพร้อมฟังตัวอย่างเมโลดี้เพลงช่วยจำบนหน้านี้ได้เลย",
                 },
                 {
                   num: "ชั้นที่ 3",

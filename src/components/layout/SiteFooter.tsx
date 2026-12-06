@@ -52,7 +52,7 @@ export function SiteFooter() {
             </li>
             <li>
               <a href="/krurank" className="hover:text-[#2563EB] transition-colors">
-                {t("01 ทำเนียบครูผู้ช่วย (KruRank AI)", "01 AI Exam Prep (KruRank AI)")}
+                {t("01 สนามซ้อมสอบครูผู้ช่วย (KruRank)", "01 Teacher Exam Prep (KruRank)")}
               </a>
             </li>
             <li>
