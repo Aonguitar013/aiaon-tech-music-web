@@ -624,7 +624,7 @@
       </div>
 
       <!-- DIGITAL OFFICIAL EXAM SHEET (Paper Precision × Modern AI Tech • Anti-Copy Protected) -->
-      <article class="exam-sheet no-copy-zone rounded-3xl p-4 sm:p-5">
+      <article id="examSheetCard" class="exam-sheet no-copy-zone rounded-3xl p-4 sm:p-5 scroll-mt-32">
         <!-- Subtle Official + Dynamic User Watermark -->
         <div class="exam-watermark" aria-hidden="true">
           <div class="exam-watermark-inner">
@@ -682,7 +682,7 @@
       </article>
 
       <!-- INSTANT AI TUTOR 4-DIMENSION FEEDBACK BOX (Anti-Copy + Dynamic Watermark) -->
-      <div id="aiFeedbackBox" class="hidden transition-all duration-300 no-copy-zone" aria-live="polite">
+      <div id="aiFeedbackBox" class="hidden transition-all duration-300 no-copy-zone mb-16" aria-live="polite">
         <div class="editorial-card rounded-3xl p-5 relative overflow-hidden border-2" id="feedbackBorder">
           <!-- Dynamic Personalized Watermark -->
           <div class="feedback-watermark" aria-hidden="true">
@@ -771,47 +771,7 @@
         </div>
       </div>
 
-      <!-- Unlocked PRO Album Download Card (Shown automatically once PRO is active — P0-3) -->
-      <div id="proAlbumDownloadCard" class="hidden editorial-card rounded-3xl p-4 bg-gradient-to-br from-[#EFF6FF] to-[#FFFDF7] border-2 border-[#2563EB] space-y-3">
-        <!-- Warm Thank-You Note from Kru Aon for PRO Members -->
-        <div class="bg-[#FEF9EF] border border-[#FDE68A] rounded-2xl p-3 flex items-start gap-2.5">
-          <div class="w-10 h-10 rounded-xl p-0.5 bg-white border border-[#FDE68A] flex-shrink-0">
-            <img src="assets/me.png" alt="ครูอ้น จิรวัฒน์" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='https://www.aiaon.tech/me.png'">
-          </div>
-          <div class="min-w-0 flex-1 text-xs leading-relaxed">
-            <div class="font-extrabold text-[#92400E] flex items-center gap-1">
-              <span aria-hidden="true">💛</span>
-              <span>คำขอบคุณจากครูอ้น</span>
-            </div>
-            <p class="text-[#78350F] mt-0.5">
-              ขอบคุณที่สมัคร <strong>KruRank PRO</strong> และสนับสนุนครูอ้นนะครับ — ขอให้คุณครูซ้อมอย่างมั่นใจ อ่านจุดหลอกขาดทุกข้อ และ<strong>สอบได้บรรจุสมความตั้งใจนะคุณครู!</strong>
-            </p>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center text-xl flex-shrink-0" aria-hidden="true">
-            📄
-          </div>
-          <div class="min-w-0 flex-1">
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">
-              ✓ ปลดล็อกสิทธิ์ PRO แล้ว
-            </span>
-            <h3 class="text-sm font-extrabold text-[#0F172A] mt-1">
-              ชีตสรุป 10 จุดหลอกข้อสอบครูผู้ช่วย (PDF A4)
-            </h3>
-            <p class="text-xs text-[#475569] mt-0.5 leading-relaxed">
-              ของแถมพิเศษสำหรับสมาชิก KruRank PRO กดดาวน์โหลดพิมพ์อ่านได้ทันทีครับ
-            </p>
-          </div>
-        </div>
-        <div>
-          <a href="/downloads/AiAon_10_Traps_Teacher_Prep_1Page.pdf" download class="touch-btn w-full min-h-[44px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl inline-flex items-center justify-center gap-1.5 shadow-xs">
-            <span aria-hidden="true">📥</span>
-            <span>ดาวน์โหลดชีต 10 จุดหลอก (PDF)</span>
-          </a>
-        </div>
-      </div>
+      <!-- (PRO Thank-You & 10 Traps PDF are accessible via #vipPerksStrip & PRO Pass modal for a distraction-free quiz flow) -->
 
       <!-- Creator Trust Card -->
       <div class="editorial-card rounded-3xl p-4 flex items-center gap-3">
@@ -1028,6 +988,20 @@
     </section>
 
   </main>
+
+  <!-- ==================== STICKY NEXT-QUESTION ACTION BAR (Shown while Feedback Box is open) ==================== -->
+  <div id="stickyNextBar" class="hidden fixed bottom-[65px] left-0 right-0 z-30 px-3 py-2 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] shadow-[0_-6px_18px_rgba(15,23,42,0.08)]">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2.5">
+      <button type="button" onclick="scrollToFeedbackBox()" class="touch-btn min-h-[44px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] text-xs font-bold text-[#1E293B] min-w-0">
+        <span id="stickyNextStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 flex-shrink-0">✓ ถูกต้อง</span>
+        <span class="truncate text-[#475569] font-semibold">อ่านเฉลย ↓</span>
+      </button>
+      <button type="button" id="stickyNextBtn" onclick="nextQuestion()" class="touch-btn min-h-[44px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-extrabold px-5 py-2 rounded-xl flex items-center justify-center gap-1.5 shadow-sm flex-shrink-0 whitespace-nowrap">
+        <span id="stickyNextBtnText">ข้อถัดไป</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
 
   <!-- ==================== BOTTOM STICKY NAVIGATION ==================== -->
   <nav aria-label="เมนูหลัก" class="fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] px-2 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
@@ -3075,6 +3049,7 @@
 
       const feedbackBox = document.getElementById('aiFeedbackBox');
       feedbackBox.classList.add('hidden');
+      hideStickyNextBar();
 
       const container = document.getElementById('optionsContainer');
       container.innerHTML = '';
@@ -3307,14 +3282,56 @@
       box.classList.remove('hidden');
 
       const nextBtnText = document.getElementById('nextQuestionBtnText');
+      const isOutOfQuota = !isUserPro && userQuota <= 0 && userCredits <= 0;
+      const nextLabel = isOutOfQuota ? 'ปลดล็อกเพื่อทำข้อถัดไป 👑' : 'ข้อถัดไป';
       if (nextBtnText) {
-        const isOutOfQuota = !isUserPro && userQuota <= 0 && userCredits <= 0;
-        nextBtnText.innerText = isOutOfQuota ? 'ปลดล็อกเพื่อทำข้อถัดไป 👑' : 'ข้อถัดไป';
+        nextBtnText.innerText = nextLabel;
       }
+      showStickyNextBar(isCorrect, nextLabel);
 
       setTimeout(() => {
         box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }, 100);
+    }
+
+    function showStickyNextBar(isCorrect, nextLabel) {
+      const bar = document.getElementById('stickyNextBar');
+      const statusBadge = document.getElementById('stickyNextStatusBadge');
+      const btnText = document.getElementById('stickyNextBtnText');
+      const tabQuiz = document.getElementById('tab-quiz');
+      if (!bar || (tabQuiz && tabQuiz.classList.contains('hidden'))) return;
+      if (statusBadge) {
+        if (isCorrect) {
+          statusBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 flex-shrink-0';
+          statusBadge.innerText = '✓ ถูกต้อง';
+        } else {
+          statusBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-50 text-rose-800 border border-rose-200 flex-shrink-0';
+          statusBadge.innerText = '✕ โดนดัก';
+        }
+      }
+      if (btnText && nextLabel) btnText.innerText = nextLabel;
+      bar.classList.remove('hidden');
+    }
+
+    function hideStickyNextBar() {
+      const bar = document.getElementById('stickyNextBar');
+      if (bar) bar.classList.add('hidden');
+    }
+
+    function scrollToFeedbackBox() {
+      const box = document.getElementById('aiFeedbackBox');
+      if (box && !box.classList.contains('hidden')) {
+        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function scrollToExamSheet() {
+      const sheet = document.getElementById('examSheetCard');
+      if (sheet) {
+        requestAnimationFrame(() => {
+          sheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
     }
 
     function nextQuestion() {
@@ -3325,6 +3342,7 @@
         openProModal();
         return;
       }
+      hideStickyNextBar();
       if (currentQuestionIndex < activeQuestions.length - 1) {
         currentQuestionIndex++;
         loadQuestion(currentQuestionIndex);
@@ -3333,6 +3351,7 @@
         loadQuestion(0);
         showToast('🎉 ยินดีด้วยครับ! คุณครูฝึกทำข้อสอบหมวดนี้ครบแล้ว', 'success');
       }
+      scrollToExamSheet();
       if (myStats.answered >= 3) {
         maybePromptOnboarding('after3');
       }
@@ -3469,11 +3488,19 @@
         }
       });
       if (tabId === 'leaderboard') {
+        hideStickyNextBar();
         fetchLeaderboardFromBackend();
         renderLeaderboard(currentLeaderboardFilter);
         maybePromptOnboarding('leaderboard');
       } else if (tabId === 'weakness') {
+        hideStickyNextBar();
         renderWeaknessDashboard();
+      } else if (tabId === 'quiz') {
+        const feedbackBox = document.getElementById('aiFeedbackBox');
+        if (answeredCurrent && feedbackBox && !feedbackBox.classList.contains('hidden')) {
+          const bar = document.getElementById('stickyNextBar');
+          if (bar) bar.classList.remove('hidden');
+        }
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -3488,8 +3515,8 @@
       const lowBanner = document.getElementById('quotaLowWarningBanner');
       const lowCountEl = document.getElementById('quotaLowRemainingCount');
       const nextBtnText = document.getElementById('nextQuestionBtnText');
+      const stickyNextBtnText = document.getElementById('stickyNextBtnText');
       const promoStrip = document.getElementById('duoPromoStrip');
-      const albumCard = document.getElementById('proAlbumDownloadCard');
 
       if (isUserPro) {
         if (quotaIcon) {
@@ -3505,8 +3532,8 @@
         if (exhaustedBanner) exhaustedBanner.classList.add('hidden');
         if (lowBanner) lowBanner.classList.add('hidden');
         if (promoStrip) promoStrip.classList.add('hidden');
-        if (albumCard) albumCard.classList.remove('hidden');
         if (nextBtnText) nextBtnText.innerText = 'ข้อถัดไป';
+        if (stickyNextBtnText) stickyNextBtnText.innerText = 'ข้อถัดไป';
         return;
       }
 
@@ -3517,8 +3544,6 @@
       if (quotaLabelPrefix) quotaLabelPrefix.innerText = 'สิทธิ์ซ้อมฟรีวันนี้:';
       quotaText.className = 'font-bold text-[#1D4ED8] font-num tabular-nums flex-shrink-0';
       quotaBar.style.background = '';
-
-      if (albumCard) albumCard.classList.add('hidden');
 
       if (userCredits > 0) {
         quotaText.innerText = `${userQuota}/${DAILY_FREE_QUOTA} (+${userCredits} เครดิต)`;
@@ -4197,7 +4222,6 @@
       const brandLogoCheck = document.getElementById('brandLogoCheck');
       const vipPerksStrip = document.getElementById('vipPerksStrip');
       const promoStrip = document.getElementById('duoPromoStrip');
-      const albumCard = document.getElementById('proAlbumDownloadCard');
       const mockProTag = document.getElementById('mockExamProTag');
       const mockUnlockedTag = document.getElementById('mockExamUnlockedTag');
       const stickyCard = document.getElementById('stickyPlayerCard');
@@ -4210,7 +4234,6 @@
       if (headerProUpgradeBtn) headerProUpgradeBtn.classList.toggle('hidden', Boolean(isPro));
       if (headerProPassBtn) headerProPassBtn.classList.toggle('hidden', !isPro);
       if (vipPerksStrip) vipPerksStrip.classList.toggle('hidden', !isPro);
-      if (albumCard) albumCard.classList.toggle('hidden', !isPro);
       if (mockProTag) mockProTag.classList.toggle('hidden', Boolean(isPro));
       if (mockUnlockedTag) mockUnlockedTag.classList.toggle('hidden', !isPro);
       if (stickyProBadge) stickyProBadge.classList.toggle('hidden', !isPro);
