@@ -244,24 +244,24 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
         isScrolled && "shadow-[0_8px_24px_rgba(15,23,42,0.07)] bg-[#F8FAFC]/98"
       )}
     >
-      <div className="max-w-[1240px] mx-auto flex h-[62px] lg:h-[74px] items-center justify-between gap-1.5 sm:gap-3 px-2.5 sm:px-6">
+      <div className="max-w-[1280px] mx-auto flex h-[62px] lg:h-[72px] items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-5">
         {/* Master Brand Logo (Official Outlined SVG — AiAon Brand Kit V2.0) */}
         <Link
           href="/"
           aria-label={t("AiAon Tech — หน้าแรก", "AiAon Tech — Home")}
-          className="shrink-0 inline-flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-xl py-1 pr-0 sm:pr-2"
+          className="shrink-0 inline-flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-xl py-1"
         >
           <img
             src="/brand/svg/aiaon-tech_lockup_horizontal_fullcolor-on-light.svg"
             alt="AiAon Tech"
-            className="h-6 sm:h-9 w-auto max-w-[132px] sm:max-w-none object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+            className="h-6 sm:h-8 w-auto max-w-[132px] sm:max-w-none object-contain transition-transform duration-200 group-hover:scale-[1.02]"
           />
         </Link>
 
         {/* Desktop 4-Flagship + More Navigation (>= 1024px) */}
         <nav
           aria-label={t("เมนูหลัก 4 เรือธง", "Main 4-flagship navigation")}
-          className="hidden lg:flex items-center gap-0.5 xl:gap-1"
+          className="hidden lg:flex items-center gap-0.5 min-w-0"
           onMouseLeave={scheduleCloseDesktopMenu}
         >
           {NAVIGATION_PILLARS.map((group) => {
@@ -274,14 +274,14 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                   onMouseEnter={() => setActivePillarId(null)}
                   onClick={() => setActivePillarId(null)}
                   className={cn(
-                    "inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-[13px] xl:text-sm font-prompt font-semibold transition-colors select-none whitespace-nowrap",
+                    "inline-flex items-center gap-1 px-2 xl:px-2.5 py-2 rounded-xl text-[13px] font-prompt font-semibold transition-colors select-none whitespace-nowrap",
                     isDirectActive
                       ? "bg-[#FAF5FF] text-[#6D28D9] ring-1 ring-[#DDD6FE] shadow-2xs"
                       : "text-[#0F172A] hover:text-[#6D28D9] hover:bg-[#FAF5FF]"
                   )}
                 >
                   {group.number && (
-                    <span className="text-[11px] font-mono font-bold text-[#7C3AED]">
+                    <span className="hidden xl:inline text-[11px] font-mono font-bold text-[#7C3AED]">
                       {group.number}
                     </span>
                   )}
@@ -306,7 +306,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                     setActivePillarId(isOpen ? null : group.id)
                   }
                   className={cn(
-                    "inline-flex items-center gap-1 xl:gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-[13px] xl:text-sm font-prompt transition-colors cursor-pointer select-none whitespace-nowrap",
+                    "inline-flex items-center gap-1 px-2 xl:px-2.5 py-2 rounded-xl text-[13px] font-prompt transition-colors cursor-pointer select-none whitespace-nowrap",
                     isMore ? "font-medium" : "font-semibold",
                     isOpen
                       ? "bg-white text-[#0F172A] shadow-xs ring-1 ring-[#E2E8F0]"
@@ -317,7 +317,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                 >
                   {group.number && (
                     <span
-                      className="text-[11px] font-mono font-bold"
+                      className="hidden xl:inline text-[11px] font-mono font-bold"
                       style={{ color: group.accentHex }}
                     >
                       {group.number}
@@ -337,18 +337,18 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
         </nav>
 
         {/* Right Action Controls (Desktop) */}
-        <div className="hidden lg:flex items-center gap-2 shrink-0">
+        <div className="hidden lg:flex items-center gap-1.5 shrink-0">
           {/* Global Language Switcher (TH | EN) */}
           <div
             role="group"
             aria-label="Language switcher"
-            className="inline-flex items-center rounded-xl bg-white border border-[#E2E8F0] p-0.5 text-xs font-bold shadow-2xs"
+            className="inline-flex items-center rounded-xl bg-white border border-[#E2E8F0] p-0.5 text-[11px] font-bold shadow-2xs"
           >
             <button
               type="button"
               onClick={() => setLang("th")}
               className={cn(
-                "px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer",
+                "px-2 py-1 rounded-lg transition-colors cursor-pointer",
                 lang === "th"
                   ? "bg-[#0F172A] text-white"
                   : "text-[#475569] hover:text-[#0F172A]"
@@ -360,7 +360,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
               type="button"
               onClick={() => setLang("en")}
               className={cn(
-                "px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer",
+                "px-2 py-1 rounded-lg transition-colors cursor-pointer",
                 lang === "en"
                   ? "bg-[#0F172A] text-white"
                   : "text-[#475569] hover:text-[#0F172A]"
@@ -375,10 +375,10 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
             type="button"
             onClick={openCommandMenu}
             aria-label={t("ค้นหาด่วน (Ctrl+K)", "Quick Search (Ctrl+K)")}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white hover:bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#2563EB]/40 text-[#475569] hover:text-[#0F172A] text-xs font-prompt transition-all cursor-pointer shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#2563EB]/40 text-[#475569] hover:text-[#0F172A] text-xs font-prompt transition-all cursor-pointer shadow-2xs shrink-0"
           >
             <Search className="w-3.5 h-3.5 text-[#2563EB]" />
-            <span className="hidden xl:inline">{t("ค้นหา...", "Search...")}</span>
+            <span className="hidden 2xl:inline">{t("ค้นหา...", "Search...")}</span>
             <kbd className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-[#64748B] bg-[#F8FAFC] border border-[#E2E8F0] rounded-md">
               ⌘K
             </kbd>
@@ -387,20 +387,20 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
           {/* 🎁 Freebies Lead Magnet CTA (WCAG AA 8.15:1) */}
           <Link
             href="/freebies"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#78350F] border border-[#FDE68A] text-sm font-prompt font-semibold transition-all whitespace-nowrap shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#78350F] border border-[#FDE68A] text-[13px] font-prompt font-semibold transition-all whitespace-nowrap shadow-2xs shrink-0"
           >
-            <Gift className="w-4 h-4 shrink-0" />
+            <Gift className="w-3.5 h-3.5 shrink-0" />
             <span>{t("แจกฟรี", "Freebies")}</span>
           </Link>
 
           {/* Auth-Aware Console CTA */}
           {user ? (
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 shrink-0">
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-sm font-prompt font-semibold transition-all whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-[13px] font-prompt font-semibold transition-all whitespace-nowrap"
               >
-                <LayoutDashboard className="w-4 h-4 shrink-0" />
+                <LayoutDashboard className="w-3.5 h-3.5 shrink-0" />
                 <span>{t("แผงควบคุม", "Console")}</span>
               </Link>
               <button
@@ -416,9 +416,9 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-sm font-prompt font-semibold transition-all whitespace-nowrap shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-[13px] font-prompt font-semibold transition-all whitespace-nowrap shadow-xs shrink-0"
             >
-              <LogIn className="w-4 h-4 shrink-0" />
+              <LogIn className="w-3.5 h-3.5 shrink-0" />
               <span>{t("เข้าสู่ระบบ", "Sign In")}</span>
             </Link>
           )}
