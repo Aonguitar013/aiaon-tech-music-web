@@ -12,28 +12,36 @@ import {
   isMajorFreeTrialQuestion,
   type MajorAddonKey,
 } from "@/data/krurank/majors";
+import {
+  GUEST_DAILY_SINGLE_LIMIT,
+  GUEST_DAILY_TRIAL_MOCK_LIMIT,
+  extractServerAnsweredToday,
+  getTodayDateStr,
+  readGuestQuotaCookie,
+  writeGuestQuotaCookie,
+} from "@/utils/krurank/quotaCookie";
 
 export const runtime = "nodejs";
 
-// --- IN-MEMORY RATE LIMITER & GUEST DAILY GUARD (Anti-Scraping) ---
+// --- IN-MEMORY RATE LIMITER & DAILY GUARD (Layered with Signed HttpOnly Cookie + Supabase) ---
 const SINGLE_WINDOW_MS = 60_000; // 1 minute
 const SINGLE_MAX_PER_MIN = 25; // Max 25 single answer checks / minute / key
 const MOCK_WINDOW_MS = 5 * 60_000; // 5 minutes
 const MOCK_MAX_PER_WINDOW = 6; // Max 6 mock exam submissions / 5 min
-const GUEST_DAILY_UNIQUE_LIMIT = 20; // 15 daily free + 5 free mini mock
 
 interface RateBucket {
   timestamps: number[];
 }
 
-interface GuestDailyBucket {
+interface DailyIdBucket {
   date: string;
   questionIds: Set<number>;
 }
 
 const singleRateMap = new Map<string, RateBucket>();
 const mockRateMap = new Map<string, RateBucket>();
-const guestDailyMap = new Map<string, GuestDailyBucket>();
+const guestDailyMap = new Map<string, DailyIdBucket>();
+const trialMockDailyMap = new Map<string, DailyIdBucket>();
 
 function getClientIp(req: NextRequest): string {
   const fwd = req.headers.get("x-forwarded-for");
@@ -75,39 +83,94 @@ function checkRateLimit(
   return { allowed: true, retryAfterSec: 0 };
 }
 
-function checkAndTrackGuestDaily(
-  ip: string,
-  questionId: number
-): { allowed: boolean; remaining: number } {
-  const today = new Date().toISOString().slice(0, 10);
-  let bucket = guestDailyMap.get(ip);
+function getOrCreateDailyBucket(
+  store: Map<string, DailyIdBucket>,
+  key: string,
+  today: string
+): DailyIdBucket {
+  let bucket = store.get(key);
   if (!bucket || bucket.date !== today) {
     bucket = { date: today, questionIds: new Set<number>() };
-    guestDailyMap.set(ip, bucket);
+    store.set(key, bucket);
   }
+  if (store.size > 5000) {
+    const firstKey = store.keys().next().value;
+    if (firstKey && firstKey !== key) store.delete(firstKey);
+  }
+  return bucket;
+}
 
-  if (bucket.questionIds.has(questionId)) {
+function checkAndTrackGuestSingle(
+  ip: string,
+  cookieSingleIds: number[],
+  questionId: number,
+  today: string
+): {
+  allowed: boolean;
+  isReview: boolean;
+  remaining: number;
+  nextSingleIds: number[];
+} {
+  const bucket = getOrCreateDailyBucket(guestDailyMap, ip, today);
+  const merged = new Set<number>(cookieSingleIds);
+  for (const id of bucket.questionIds) merged.add(id);
+
+  if (merged.has(questionId)) {
+    const nextSingleIds = Array.from(merged);
     return {
       allowed: true,
-      remaining: Math.max(0, GUEST_DAILY_UNIQUE_LIMIT - bucket.questionIds.size),
+      isReview: true,
+      remaining: Math.max(0, GUEST_DAILY_SINGLE_LIMIT - nextSingleIds.length),
+      nextSingleIds,
     };
   }
 
-  if (bucket.questionIds.size >= GUEST_DAILY_UNIQUE_LIMIT) {
-    return { allowed: false, remaining: 0 };
+  if (merged.size >= GUEST_DAILY_SINGLE_LIMIT) {
+    return {
+      allowed: false,
+      isReview: false,
+      remaining: 0,
+      nextSingleIds: Array.from(merged),
+    };
   }
 
+  merged.add(questionId);
   bucket.questionIds.add(questionId);
-
-  if (guestDailyMap.size > 5000) {
-    const firstKey = guestDailyMap.keys().next().value;
-    if (firstKey) guestDailyMap.delete(firstKey);
-  }
+  const nextSingleIds = Array.from(merged);
 
   return {
     allowed: true,
-    remaining: Math.max(0, GUEST_DAILY_UNIQUE_LIMIT - bucket.questionIds.size),
+    isReview: false,
+    remaining: Math.max(0, GUEST_DAILY_SINGLE_LIMIT - nextSingleIds.length),
+    nextSingleIds,
   };
+}
+
+function checkAndTrackTrialMock(
+  key: string,
+  cookieTrialIds: number[],
+  questionIds: number[],
+  today: string,
+  dailyLimit: number
+): { allowed: boolean; nextTrialIds: number[] } {
+  const bucket = getOrCreateDailyBucket(trialMockDailyMap, key, today);
+  const merged = new Set<number>(cookieTrialIds);
+  for (const id of bucket.questionIds) merged.add(id);
+
+  let newCount = 0;
+  for (const id of questionIds) {
+    if (!merged.has(id)) newCount++;
+  }
+
+  if (merged.size + newCount > dailyLimit) {
+    return { allowed: false, nextTrialIds: Array.from(merged) };
+  }
+
+  for (const id of questionIds) {
+    merged.add(id);
+    bucket.questionIds.add(id);
+  }
+  return { allowed: true, nextTrialIds: Array.from(merged) };
 }
 
 interface SingleCheckBody {
@@ -149,6 +212,7 @@ async function getUserEntitlement() {
 
     if (authError || !user) {
       return {
+        supabase,
         user: null,
         profile: null as ProfileEntitlement | null,
         unlockedMajors: [] as MajorAddonKey[],
@@ -162,12 +226,14 @@ async function getUserEntitlement() {
       .maybeSingle<ProfileEntitlement>();
 
     return {
+      supabase,
       user,
       profile: profile || null,
       unlockedMajors: extractUnlockedMajors(profile?.stats_json),
     };
   } catch {
     return {
+      supabase: null,
       user: null,
       profile: null as ProfileEntitlement | null,
       unlockedMajors: [] as MajorAddonKey[],
@@ -185,8 +251,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const today = getTodayDateStr();
     const ip = getClientIp(req);
-    const { user, profile, unlockedMajors } = await getUserEntitlement();
+    const { supabase, user, profile, unlockedMajors } = await getUserEntitlement();
     const rateKey = user ? `u:${user.id}` : `ip:${ip}`;
     const isPro = Boolean(profile?.is_pro);
 
@@ -281,6 +348,37 @@ export async function POST(req: NextRequest) {
         });
       }
 
+      // Prevent scraping core bank via repeated isTrial Mini Mock submissions
+      let guestCookieForTrial: ReturnType<typeof readGuestQuotaCookie> | null = null;
+      let nextGuestTrialIds: number[] | null = null;
+      if (!majorSpec && isTrial && !isPro) {
+        const requestedCoreIds = validItems
+          .map((item) => getQuestionById(item.questionId))
+          .filter((q): q is NonNullable<typeof q> => Boolean(q && isCoreQuestion(q)))
+          .map((q) => q.id);
+        guestCookieForTrial = user ? null : readGuestQuotaCookie(req);
+        const trialLimit = user ? 15 : GUEST_DAILY_TRIAL_MOCK_LIMIT;
+        const trialCheck = checkAndTrackTrialMock(
+          rateKey,
+          guestCookieForTrial ? guestCookieForTrial.trialMockIds : [],
+          requestedCoreIds,
+          today,
+          trialLimit
+        );
+        if (!trialCheck.allowed) {
+          return NextResponse.json(
+            {
+              ok: false,
+              code: "QUOTA_EXCEEDED",
+              error:
+                "สิทธิ์ทดลอง Mini Mock ฟรีวันนี้ครบแล้ว กรุณาอัปเกรด KruRank PRO เพื่อเข้าห้องสอบจำลองไม่อั้นครับ",
+            },
+            { status: 403 }
+          );
+        }
+        nextGuestTrialIds = trialCheck.nextTrialIds;
+      }
+
       let correct = 0;
       let unanswered = 0;
       const byCat: Record<string, { ok: number; n: number }> = {};
@@ -323,7 +421,7 @@ export async function POST(req: NextRequest) {
       const total = Object.values(byCat).reduce((sum, s) => sum + s.n, 0);
       const pct = total > 0 ? Math.round((correct / total) * 1000) / 10 : 0;
 
-      return NextResponse.json(
+      const mockRes = NextResponse.json(
         {
           ok: true,
           mode: "mock",
@@ -334,8 +432,28 @@ export async function POST(req: NextRequest) {
           byCat,
           wrong,
         },
-        { status: 200, headers: { "Cache-Control": "no-store" } }
+        {
+          status: 200,
+          headers: {
+            "Cache-Control": "no-store, no-cache, must-revalidate",
+            "X-Content-Type-Options": "nosniff",
+          },
+        }
       );
+
+      if (!user && guestCookieForTrial && nextGuestTrialIds) {
+        writeGuestQuotaCookie(
+          mockRes,
+          {
+            date: today,
+            singleIds: guestCookieForTrial.singleIds,
+            trialMockIds: nextGuestTrialIds,
+          },
+          req
+        );
+      }
+
+      return mockRes;
     }
 
     // =====================================================
@@ -409,14 +527,33 @@ export async function POST(req: NextRequest) {
     }
 
     // Server-side Free/PRO Quota Guard (bypassed if PRO or if user unlocked this major)
-    if (!isPro && !hasUnlockedThisMajor) {
-      if (user && profile) {
-        const today = new Date().toISOString().slice(0, 10);
-        const serverQuotaLeft =
-          profile.daily_quota_date === today ? profile.daily_quota_left : 15;
-        const serverCredits = profile.credits ?? 0;
+    let guestCookieToSet: {
+      date: string;
+      singleIds: number[];
+      trialMockIds: number[];
+    } | null = null;
+    let quotaInfo = {
+      left: 15,
+      credits: Math.max(0, Math.floor(profile?.credits ?? 0)),
+      isPro,
+      isGuest: !user,
+      isReview: false,
+    };
 
-        if (!isReview && serverQuotaLeft <= 0 && serverCredits <= 0) {
+    if (!isPro && !hasUnlockedThisMajor) {
+      if (user) {
+        const answeredTodayIds = extractServerAnsweredToday(
+          profile?.stats_json,
+          today
+        );
+        const isServerReview = answeredTodayIds.includes(questionId);
+        const currentQuotaLeft =
+          profile && profile.daily_quota_date === today
+            ? Math.max(0, Math.min(15, Math.floor(profile.daily_quota_left)))
+            : 15;
+        const currentCredits = Math.max(0, Math.floor(profile?.credits ?? 0));
+
+        if (!isServerReview && currentQuotaLeft <= 0 && currentCredits <= 0) {
           return NextResponse.json(
             {
               ok: false,
@@ -427,26 +564,129 @@ export async function POST(req: NextRequest) {
             { status: 403 }
           );
         }
+
+        let nextQuotaLeft = currentQuotaLeft;
+        let nextCredits = currentCredits;
+        if (!isServerReview) {
+          if (currentQuotaLeft > 0) {
+            nextQuotaLeft = currentQuotaLeft - 1;
+          } else {
+            nextQuotaLeft = 0;
+            nextCredits = Math.max(0, currentCredits - 1);
+          }
+
+          if (supabase) {
+            const existingStats =
+              profile?.stats_json && typeof profile.stats_json === "object"
+                ? (profile.stats_json as Record<string, unknown>)
+                : {};
+            const nextAnsweredIds = [...answeredTodayIds, questionId].slice(-250);
+            const updatedStats = {
+              ...existingStats,
+              answered_today: { date: today, ids: nextAnsweredIds },
+            };
+
+            if (profile) {
+              const { error: updErr } = await supabase
+                .from("krurank_profiles")
+                .update({
+                  daily_quota_date: today,
+                  daily_quota_left: nextQuotaLeft,
+                  credits: nextCredits,
+                  stats_json: updatedStats,
+                  updated_at: new Date().toISOString(),
+                })
+                .eq("user_id", user.id);
+              if (updErr) {
+                console.error(
+                  "[KruRank Check-Answer] Quota update failed:",
+                  updErr.message
+                );
+              }
+            } else {
+              const { error: upsertErr } = await supabase
+                .from("krurank_profiles")
+                .upsert(
+                  {
+                    user_id: user.id,
+                    display_name:
+                      (user.user_metadata?.full_name as string | undefined) ||
+                      (user.user_metadata?.name as string | undefined) ||
+                      "คุณครู",
+                    daily_quota_date: today,
+                    daily_quota_left: nextQuotaLeft,
+                    credits: nextCredits,
+                    stats_json: updatedStats,
+                    updated_at: new Date().toISOString(),
+                  },
+                  { onConflict: "user_id" }
+                );
+              if (upsertErr) {
+                console.error(
+                  "[KruRank Check-Answer] Profile quota upsert failed:",
+                  upsertErr.message
+                );
+              }
+            }
+          }
+        }
+
+        quotaInfo = {
+          left: nextQuotaLeft,
+          credits: nextCredits,
+          isPro: false,
+          isGuest: false,
+          isReview: isServerReview,
+        };
       } else {
-        // Unauthenticated guest: enforce per-IP daily unique question cap to prevent scraping
-        const guestCheck = checkAndTrackGuestDaily(ip, questionId);
+        // Unauthenticated guest: enforce BOTH signed HttpOnly cookie + per-IP daily unique cap (15/day)
+        const guestCookie = readGuestQuotaCookie(req);
+        const guestCheck = checkAndTrackGuestSingle(
+          ip,
+          guestCookie.singleIds,
+          questionId,
+          today
+        );
         if (!guestCheck.allowed) {
-          return NextResponse.json(
+          const deniedRes = NextResponse.json(
             {
               ok: false,
               code: "QUOTA_EXCEEDED",
               error:
-                "สิทธิ์ทดลองซ้อมฟรีวันนี้ครบแล้ว กรุณาเข้าสู่ระบบ Google หรืออัปเกรด KruRank PRO เพื่อซ้อมต่อไม่อั้นครับ",
+                "สิทธิ์ทดลองซ้อมฟรี 15 ข้อวันนี้ครบแล้ว กรุณาเข้าสู่ระบบ LINE หรือ Google หรืออัปเกรด KruRank PRO เพื่อซ้อมต่อไม่อั้นครับ",
             },
             { status: 403 }
           );
+          writeGuestQuotaCookie(
+            deniedRes,
+            {
+              date: today,
+              singleIds: guestCheck.nextSingleIds,
+              trialMockIds: guestCookie.trialMockIds,
+            },
+            req
+          );
+          return deniedRes;
         }
+
+        guestCookieToSet = {
+          date: today,
+          singleIds: guestCheck.nextSingleIds,
+          trialMockIds: guestCookie.trialMockIds,
+        };
+        quotaInfo = {
+          left: guestCheck.remaining,
+          credits: 0,
+          isPro: false,
+          isGuest: true,
+          isReview: guestCheck.isReview,
+        };
       }
     }
 
     const isCorrect = selectedIndex === q.answerIndex;
 
-    return NextResponse.json(
+    const singleRes = NextResponse.json(
       {
         ok: true,
         questionId: q.id,
@@ -454,6 +694,7 @@ export async function POST(req: NextRequest) {
         answerIndex: q.answerIndex,
         legalRef: q.legalRef,
         aiExplanation: q.aiExplanation,
+        quota: quotaInfo,
       },
       {
         status: 200,
@@ -463,6 +704,12 @@ export async function POST(req: NextRequest) {
         },
       }
     );
+
+    if (guestCookieToSet) {
+      writeGuestQuotaCookie(singleRes, guestCookieToSet, req);
+    }
+
+    return singleRes;
   } catch (err) {
     console.error("[KruRank Check-Answer API] Error:", err);
     return NextResponse.json(

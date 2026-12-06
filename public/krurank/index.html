@@ -1908,12 +1908,16 @@
     let activeQuestions = [];
     let currentQuestionIndex = 0;
     let userQuota = loadDailyQuota();
-    let userCredits = parseInt(localStorage.getItem('krurank_credits') || '0', 10) || 0;
+    let userCredits = 0; // Server-authoritative only (never trust tampered localStorage for guests)
     let userStreak = 5;
     let isUserPro = false;
     let selectedAmount = 199;
     let currentLeaderboardFilter = 'all';
     let answeredCurrent = false;
+    let isAdvancingQuestion = false;
+    let quizCategoryRequestSeq = 0;
+    let quizCategoryAbortController = null;
+    let isStartingMock = false;
 
     // --- PERSONAL LEARNING BANK (Real Wrong Answers, Bookmarks & Subject Mastery) ---
     let myStats = JSON.parse(localStorage.getItem('krurank_stats') || '{"answered":0,"correct":0}');
@@ -2057,7 +2061,19 @@
         const data = await res.json();
         if (!data || !data.authenticated) {
           isUserPro = false;
+          userCredits = 0;
+          unlockedMajors = [];
           localStorage.removeItem('krurank_pro');
+          localStorage.removeItem('krurank_credits');
+          if (typeof data?.guestQuotaLeft === 'number') {
+            userQuota = Math.max(0, Math.min(DAILY_FREE_QUOTA, data.guestQuotaLeft));
+            saveDailyQuota(userQuota);
+          }
+          if (Array.isArray(data?.guestAnsweredTodayIds) && data.guestAnsweredTodayIds.length > 0) {
+            const mergedIds = Array.from(new Set([...answeredTodayIds, ...data.guestAnsweredTodayIds.map(String)]));
+            answeredTodayIds = mergedIds;
+            saveAnsweredTodayIds(answeredTodayIds);
+          }
           applyProThemeUI(false);
           updateCloudAuthUI(false);
           updateQuotaDisplay();
@@ -2096,10 +2112,8 @@
             localStorage.setItem('krurank_user_name', candidateName);
           }
           if (p.is_pro) activateProState();
-          if (typeof p.credits === 'number' && p.credits > userCredits) {
-            userCredits = p.credits;
-            saveCredits();
-          }
+          userCredits = Math.max(0, Math.floor(typeof p.credits === 'number' ? p.credits : 0));
+          saveCredits();
           initUserProfile();
           updateQuotaDisplay();
           await syncToCloud();
@@ -2360,7 +2374,7 @@
     }
 
     // --- SERVER-SIDE QUESTION FETCHER (/api/krurank/questions — Zero Answers Exposed) ---
-    async function fetchQuestionsFromApi({ category, ids, bypassCache } = {}) {
+    async function fetchQuestionsFromApi({ category, ids, bypassCache, signal } = {}) {
       const cacheKey = ids ? `ids:${ids.join(',')}` : `cat:${category || 'partA_all'}`;
       if (!bypassCache && questionCategoryCache.has(cacheKey)) {
         return questionCategoryCache.get(cacheKey);
@@ -2375,12 +2389,18 @@
 
       const res = await fetch(`/api/krurank/questions?${params.toString()}`, {
         credentials: 'same-origin',
-        cache: 'no-store'
+        cache: 'no-store',
+        signal
       });
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}`);
       }
       const data = await res.json();
+      if (signal && signal.aborted) {
+        const abortErr = new Error('Aborted');
+        abortErr.name = 'AbortError';
+        throw abortErr;
+      }
       if (!data || !data.ok || !Array.isArray(data.questions)) {
         throw new Error(data?.error || 'Invalid question payload');
       }
@@ -2401,6 +2421,13 @@
     // --- QUIZ CATEGORY FILTER (Server-Side API • Core 220) ---
     async function setQuizCategory(category) {
       if (category === '__drill__') return;
+      const reqId = ++quizCategoryRequestSeq;
+      if (quizCategoryAbortController) {
+        try { quizCategoryAbortController.abort(); } catch {}
+      }
+      const controller = new AbortController();
+      quizCategoryAbortController = controller;
+
       activeCategory = category;
       activeDrillMode = null;
       const drillOpt = document.getElementById('opt-cat-drill');
@@ -2422,7 +2449,8 @@
       if (optBox) optBox.innerHTML = '<div class="text-xs text-[#64748B] py-4 text-center">กำลังเตรียมชุดข้อสอบอย่างปลอดภัย...</div>';
 
       try {
-        const list = await fetchQuestionsFromApi({ category });
+        const list = await fetchQuestionsFromApi({ category, signal: controller.signal });
+        if (reqId !== quizCategoryRequestSeq) return; // Discard stale response from rapid switching
         activeQuestions = list;
         const countBadge = document.getElementById('catQuestionCountBadge');
         if (countBadge) {
@@ -2435,9 +2463,14 @@
           qTextEl.innerText = 'ยังไม่มีข้อสอบในหมวดนี้ครับ';
         }
       } catch (err) {
+        if ((err && err.name === 'AbortError') || reqId !== quizCategoryRequestSeq) return;
         console.error('Failed to load questions:', err);
         if (qTextEl) qTextEl.innerText = 'โหลดข้อสอบไม่สำเร็จ กรุณารีเฟรชหน้าเว็บแล้วลองใหม่ครับ';
         showToast('⚠️ โหลดข้อสอบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'warning');
+      } finally {
+        if (quizCategoryAbortController === controller) {
+          quizCategoryAbortController = null;
+        }
       }
     }
 
@@ -3154,16 +3187,33 @@
       };
       q._verified = verified;
 
-      if (!isUserPro && !isFreeReview) {
+      const serverQuota = verified && verified.quota && typeof verified.quota === 'object' ? verified.quota : null;
+      const effectiveReview = serverQuota ? Boolean(serverQuota.isReview) : isFreeReview;
+
+      if (serverQuota && !serverQuota.isPro) {
+        if (typeof serverQuota.left === 'number') {
+          userQuota = Math.max(0, Math.min(DAILY_FREE_QUOTA, serverQuota.left));
+          saveDailyQuota(userQuota);
+        }
+        if (typeof serverQuota.credits === 'number') {
+          userCredits = Math.max(0, Math.floor(serverQuota.credits));
+          if (cloudUser) saveCredits();
+          else localStorage.removeItem('krurank_credits');
+        }
+        updateQuotaDisplay();
+        if (effectiveReview) {
+          showToast('♻️ ทบทวนข้อเดิมซ้ำฟรี — ไม่หักสิทธิ์รายวันครับ', 'info');
+        }
+      } else if (!isUserPro && !effectiveReview) {
         if (userQuota > 0) {
           userQuota--;
           saveDailyQuota(userQuota);
-        } else if (userCredits > 0) {
+        } else if (userCredits > 0 && cloudUser) {
           userCredits--;
           saveCredits();
         }
         updateQuotaDisplay();
-      } else if (!isUserPro && isFreeReview) {
+      } else if (!isUserPro && effectiveReview) {
         showToast('♻️ ทบทวนข้อเดิมซ้ำฟรี — ไม่หักสิทธิ์รายวันครับ', 'info');
       }
 
@@ -3304,6 +3354,7 @@
       const bar = document.getElementById('stickyNextBar');
       const statusBadge = document.getElementById('stickyNextStatusBadge');
       const btnText = document.getElementById('stickyNextBtnText');
+      const nextBtn = document.getElementById('stickyNextBtn');
       const tabQuiz = document.getElementById('tab-quiz');
       if (!bar || (tabQuiz && tabQuiz.classList.contains('hidden'))) return;
       if (statusBadge) {
@@ -3316,14 +3367,17 @@
         }
       }
       if (btnText && nextLabel) btnText.innerText = nextLabel;
+      if (nextBtn) nextBtn.disabled = false;
       updateStickyToggleLabel(true);
       bar.classList.remove('hidden');
+      syncToastPosition();
     }
 
     function hideStickyNextBar() {
       const bar = document.getElementById('stickyNextBar');
       if (bar) bar.classList.add('hidden');
       updateStickyToggleLabel(false);
+      syncToastPosition();
     }
 
     function toggleFeedbackQuestionView() {
@@ -3349,6 +3403,8 @@
     }
 
     function nextQuestion() {
+      if (isAdvancingQuestion || isCheckingAnswer) return;
+      if (!activeQuestions || activeQuestions.length === 0) return;
       const nextIdx = currentQuestionIndex < activeQuestions.length - 1 ? currentQuestionIndex + 1 : 0;
       const nextQ = activeQuestions[nextIdx];
       const isNextFreeReview = Boolean(nextQ && answeredTodayIds.includes(String(nextQ.id)));
@@ -3356,6 +3412,10 @@
         openProModal();
         return;
       }
+      isAdvancingQuestion = true;
+      const nextBtn = document.getElementById('stickyNextBtn');
+      if (nextBtn) nextBtn.disabled = true;
+
       hideStickyNextBar();
       if (currentQuestionIndex < activeQuestions.length - 1) {
         currentQuestionIndex++;
@@ -3369,6 +3429,10 @@
       if (myStats.answered >= 3) {
         maybePromptOnboarding('after3');
       }
+      setTimeout(() => {
+        isAdvancingQuestion = false;
+        if (nextBtn) nextBtn.disabled = false;
+      }, 350);
     }
 
     // --- LEADERBOARD LOGIC ---
@@ -3660,7 +3724,7 @@
       if (albumNoteEl) albumNoteEl.classList.add('hidden');
       if (step3Text) step3Text.innerText = `ชั้นที่ 5: บันทึกสิทธิ์ปลดล็อก${label}ลงบัญชี Supabase ทันที`;
       document.getElementById('payAmountText').innerText = price.toFixed(2);
-      generatePromptPayQR(price);
+      generateQrCode(price);
       updateProModalAuthGate();
     }
 
@@ -4449,6 +4513,15 @@
       }
     }
 
+    // Keep toast above #stickyNextBar whenever the sticky bar is visible (0px overlap)
+    function syncToastPosition() {
+      const toast = document.getElementById('editorialToast');
+      if (!toast) return;
+      const stickyBar = document.getElementById('stickyNextBar');
+      const stickyVisible = Boolean(stickyBar && !stickyBar.classList.contains('hidden'));
+      toast.style.bottom = stickyVisible ? '144px' : '82px';
+    }
+
     // Editorial Floating Toast Notification
     function showToast(message, type = 'info') {
       let toast = document.getElementById('editorialToast');
@@ -4460,14 +4533,17 @@
         document.body.appendChild(toast);
       }
 
-      const base = 'fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] max-w-sm w-[92%] px-4 py-3 rounded-2xl shadow-lg border transition-all duration-300 transform pointer-events-none text-xs sm:text-sm font-semibold flex items-center gap-2';
+      const base = 'fixed left-1/2 -translate-x-1/2 z-[70] max-w-sm w-[92%] px-4 py-3 rounded-2xl shadow-lg border transition-all duration-300 transform pointer-events-none text-xs sm:text-sm font-semibold flex items-center gap-2';
       if (type === 'success') {
         toast.className = `${base} bg-emerald-50 border-emerald-300 text-emerald-950`;
       } else if (type === 'warning') {
         toast.className = `${base} bg-[#FEF9EF] border-[#F59E0B] text-[#78350F]`;
+      } else if (type === 'error') {
+        toast.className = `${base} bg-rose-50 border-rose-300 text-rose-950`;
       } else {
         toast.className = `${base} bg-[#EFF6FF] border-[#BFDBFE] text-[#1E3A8A]`;
       }
+      syncToastPosition();
 
       toast.innerHTML = `<span class="flex-1">${message}</span>`;
 
@@ -4520,10 +4596,12 @@
         aiExplanation: v ? v.aiExplanation : { trapCaught: '', tutorTrick: '', keyConcept: '' }
       };
       let reply = '';
+      let authBlocked = false;
 
       try {
         const res = await fetch('/api/krurank/ask-ai', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             prompt: userQuery,
@@ -4540,15 +4618,21 @@
           })
         });
 
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.reply) reply = data.reply;
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && data.reply) {
+          reply = data.reply;
+        } else if (res.status === 401 || res.status === 429) {
+          authBlocked = true;
+          reply = data?.error || (res.status === 401
+            ? '🔐 กรุณาเข้าสู่ระบบด้วย LINE หรือ Google ก่อนใช้งานครูอ้น AI ติวเตอร์ครับ'
+            : '⏳ ใช้งานครูอ้น AI ถี่เกินไป กรุณารอสักครู่แล้วลองใหม่ครับ');
+          showToast(reply, 'warning');
         }
       } catch (err) {
         console.warn('Backend Ask-AI route error, falling back...', err);
       }
 
-      if (!reply) {
+      if (!reply && !authBlocked) {
         const apiKey = localStorage.getItem('gemini_api_key');
         if (apiKey) {
           try {
@@ -4610,21 +4694,29 @@
       history.scrollTop = history.scrollHeight;
 
       let tutorReply = '';
+      let chatAuthBlocked = false;
       try {
         const res = await fetch('/api/krurank/ask-ai', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ prompt: text })
         });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.reply) tutorReply = data.reply;
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && data.reply) {
+          tutorReply = data.reply;
+        } else if (res.status === 401 || res.status === 429) {
+          chatAuthBlocked = true;
+          tutorReply = data?.error || (res.status === 401
+            ? '🔐 กรุณาเข้าสู่ระบบด้วย LINE หรือ Google ก่อนใช้งานครูอ้น AI ติวเตอร์ครับ (กดปุ่มเข้าสู่ระบบที่มุมขวาบนได้เลย)'
+            : '⏳ ใช้งานครูอ้น AI ถี่เกินไป กรุณารอสักครู่แล้วลองใหม่ครับ');
+          showToast(tutorReply, 'warning');
         }
       } catch (e) {
         console.warn('Chat API error:', e);
       }
 
-      if (!tutorReply) {
+      if (!tutorReply && !chatAuthBlocked) {
         tutorReply = `เรื่องที่คุณครูถามมาออกข้อสอบครูผู้ช่วยบ่อยมากครับ! จำคีย์เวิร์ดสั้นๆ เข้าห้องสอบได้เลย:\n\n• วินัยไม่ร้ายแรง: ภาคทัณฑ์ ตัดเงินเดือน ลดเงินเดือน\n• วินัยร้ายแรง: ปลดออก (ได้เงินบำเหน็จบำนาญ) vs ไล่ออก (ไม่ได้เงินเลย)\n\nมีจุดไหนในวิชาเอกหรือวิชากฎหมายที่ยังไม่มั่นใจ บอกครูอ้นได้เลยนะครับ!`;
       }
 
@@ -4947,59 +5039,82 @@
       m.classList.add('hidden'); m.classList.remove('flex');
     }
 
+    function resumeMockTimerIfActive() {
+      if (!mock || mock.timerId) return;
+      if (mock.endAt > Date.now()) {
+        mock.timerId = setInterval(tickMock, 1000);
+        tickMock();
+      }
+    }
+
     async function startMock(scope) {
-      // Save signed candidate name from cover sheet if user typed one
-      const signerInput = document.getElementById('mockCoverSignerInput');
-      let signedName = candidateName.replace(' (คุณเอง)', '');
-      if (signerInput) {
-        const signed = signerInput.value.trim();
-        if (signed) {
-          signedName = signed;
-          if (signed !== candidateName.replace(' (คุณเอง)', '')) {
-            candidateName = signed;
-            localStorage.setItem('krurank_user_name', candidateName);
-            initUserProfile();
-            scheduleCloudSync();
+      if (isStartingMock) return;
+      isStartingMock = true;
+      try {
+        if (mock && mock.timerId) {
+          clearInterval(mock.timerId);
+          mock.timerId = null;
+        }
+
+        // Save signed candidate name from cover sheet if user typed one
+        const signerInput = document.getElementById('mockCoverSignerInput');
+        let signedName = candidateName.replace(' (คุณเอง)', '');
+        if (signerInput) {
+          const signed = signerInput.value.trim();
+          if (signed) {
+            signedName = signed;
+            if (signed !== candidateName.replace(' (คุณเอง)', '')) {
+              candidateName = signed;
+              localStorage.setItem('krurank_user_name', candidateName);
+              initUserProfile();
+              scheduleCloudSync();
+            }
           }
         }
+
+        const isTrial = (scope === 'mini_trial');
+        const isMajorMock = String(scope || '').startsWith('major_');
+        const majorKey = isMajorMock ? String(scope).replace(/^major_/, '') : '';
+        const apiCat = isMajorMock
+          ? `mock_major_${majorKey}`
+          : isTrial
+            ? 'mock_mini'
+            : scope === 'partA'
+              ? 'mock_partA'
+              : scope === 'partB'
+                ? 'mock_partB'
+                : 'mock_core';
+
+        showToast('📄 กำลังเปิดซองข้อสอบจากเซิร์ฟเวอร์...', 'info');
+        let pool = [];
+        try {
+          pool = await fetchQuestionsFromApi({ category: apiCat, bypassCache: true });
+        } catch (err) {
+          console.error('Failed to start mock:', err);
+          showToast('⚠️ โหลดชุดข้อสอบจำลองไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'warning');
+          return;
+        }
+
+        if (!pool || pool.length === 0) {
+          showToast('ยังไม่มีข้อสอบในชุดนี้', 'warning');
+          return;
+        }
+
+        if (mock && mock.timerId) {
+          clearInterval(mock.timerId);
+          mock.timerId = null;
+        }
+        const minutes = isTrial ? 3 : Math.max(1, Math.ceil(pool.length * 1.2));
+        mock = { qs: pool, answers: new Array(pool.length).fill(null), idx: 0, endAt: Date.now() + minutes * 60000, timerId: null, isTrial, majorKey, signerName: signedName, submitting: false };
+        mock.timerId = setInterval(tickMock, 1000);
+        document.getElementById('mockQTotal').innerText = pool.length;
+        updateDynamicWatermarks();
+        showMockScreen('mockExam');
+        tickMock();
+        renderMock();
+      } finally {
+        isStartingMock = false;
       }
-
-      const isTrial = (scope === 'mini_trial');
-      const isMajorMock = String(scope || '').startsWith('major_');
-      const majorKey = isMajorMock ? String(scope).replace(/^major_/, '') : '';
-      const apiCat = isMajorMock
-        ? `mock_major_${majorKey}`
-        : isTrial
-          ? 'mock_mini'
-          : scope === 'partA'
-            ? 'mock_partA'
-            : scope === 'partB'
-              ? 'mock_partB'
-              : 'mock_core';
-
-      showToast('📄 กำลังเปิดซองข้อสอบจากเซิร์ฟเวอร์...', 'info');
-      let pool = [];
-      try {
-        pool = await fetchQuestionsFromApi({ category: apiCat, bypassCache: true });
-      } catch (err) {
-        console.error('Failed to start mock:', err);
-        showToast('⚠️ โหลดชุดข้อสอบจำลองไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'warning');
-        return;
-      }
-
-      if (!pool || pool.length === 0) {
-        showToast('ยังไม่มีข้อสอบในชุดนี้', 'warning');
-        return;
-      }
-
-      const minutes = isTrial ? 3 : Math.max(1, Math.ceil(pool.length * 1.2));
-      mock = { qs: pool, answers: new Array(pool.length).fill(null), idx: 0, endAt: Date.now() + minutes * 60000, timerId: null, isTrial, majorKey, signerName: signedName, submitting: false };
-      mock.timerId = setInterval(tickMock, 1000);
-      document.getElementById('mockQTotal').innerText = pool.length;
-      updateDynamicWatermarks();
-      showMockScreen('mockExam');
-      tickMock();
-      renderMock();
     }
 
     function tickMock() {
@@ -5080,12 +5195,17 @@
       if (!auto && unanswered > 0 && !confirm(`ยังไม่ได้ตอบ ${unanswered} ข้อ ส่งข้อสอบเลยไหม?`)) return;
 
       mock.submitting = true;
-      clearInterval(mock.timerId);
+      if (mock.timerId) {
+        clearInterval(mock.timerId);
+        mock.timerId = null;
+      }
       const finishBtn = document.getElementById('btnFinishMock');
+      const mockNextBtn = document.getElementById('mockNextBtn');
       if (finishBtn) {
         finishBtn.disabled = true;
         finishBtn.innerText = 'กำลังตรวจ...';
       }
+      if (mockNextBtn) mockNextBtn.disabled = true;
 
       let graded = null;
       try {
@@ -5106,20 +5226,29 @@
         const data = await res.json().catch(() => null);
         if (!res.ok || !data || !data.ok) {
           showToast(data?.error || '⚠️ ไม่สามารถตรวจข้อสอบจำลองได้ กรุณาลองใหม่', 'warning');
-          mock.submitting = false;
+          if (mock) {
+            mock.submitting = false;
+            resumeMockTimerIfActive();
+          }
           if (finishBtn) { finishBtn.disabled = false; finishBtn.innerText = 'ส่งข้อสอบ'; }
+          if (mockNextBtn) mockNextBtn.disabled = false;
           return;
         }
         graded = data;
       } catch (err) {
         console.error('Mock grading error:', err);
         showToast('⚠️ เชื่อมต่อเซิร์ฟเวอร์ตรวจข้อสอบไม่ได้ กรุณาลองใหม่', 'warning');
-        mock.submitting = false;
+        if (mock) {
+          mock.submitting = false;
+          resumeMockTimerIfActive();
+        }
         if (finishBtn) { finishBtn.disabled = false; finishBtn.innerText = 'ส่งข้อสอบ'; }
+        if (mockNextBtn) mockNextBtn.disabled = false;
         return;
       }
 
       if (finishBtn) { finishBtn.disabled = false; finishBtn.innerText = 'ส่งข้อสอบ'; }
+      if (mockNextBtn) mockNextBtn.disabled = false;
 
       const total = graded.total || mock.qs.length;
       const correct = graded.correct || 0;
@@ -5585,6 +5714,11 @@
     }
 
     async function startWeaknessDrill(mode = 'wrong') {
+      const reqId = ++quizCategoryRequestSeq;
+      if (quizCategoryAbortController) {
+        try { quizCategoryAbortController.abort(); } catch {}
+        quizCategoryAbortController = null;
+      }
       try {
         if (mode === 'bookmark') {
           if (!bookmarkBank || bookmarkBank.length === 0) {
@@ -5592,6 +5726,7 @@
             return;
           }
           const pool = await fetchQuestionsFromApi({ ids: bookmarkBank, bypassCache: true });
+          if (reqId !== quizCategoryRequestSeq) return;
           if (pool.length === 0) {
             showToast('🔖 ยังไม่มีข้อที่คั่นหน้าไว้ในคลังแกนหลักครับ', 'warning');
             return;
@@ -5617,11 +5752,13 @@
         let pool = [];
         if (wrongIds.length > 0) {
           pool = await fetchQuestionsFromApi({ ids: wrongIds, bypassCache: true });
+          if (reqId !== quizCategoryRequestSeq) return;
         }
 
         if (pool.length === 0) {
           // Fallback: High-trap Core 220 questions so user can drill immediately
           pool = await fetchQuestionsFromApi({ category: 'traps_core' });
+          if (reqId !== quizCategoryRequestSeq) return;
           activeDrillMode = 'wrong';
           activeQuestions = pool;
           const lbl = `ซ้อมจุดดักยอดฮิต แกนหลัก 220 (${pool.length} ข้อ)`;

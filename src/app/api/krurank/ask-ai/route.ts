@@ -1,6 +1,66 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@/utils/supabase/server";
+import { getTodayDateStr } from "@/utils/krurank/quotaCookie";
 
 export const runtime = "nodejs";
+
+// --- SERVER-SIDE AUTH + RATE LIMITING (Protect Gemini API Quota) ---
+const AI_BURST_WINDOW_MS = 60_000; // 1 minute
+const AI_BURST_MAX_PER_MIN = 8;
+const AI_DAILY_FREE_LIMIT = 10;
+const AI_DAILY_PRO_LIMIT = 80;
+
+const aiBurstMap = new Map<string, number[]>();
+const aiDailyMap = new Map<string, { date: string; count: number }>();
+
+function checkAiRateLimit(
+  userId: string,
+  isPro: boolean
+): { allowed: boolean; retryAfterSec?: number; reason?: "burst" | "daily" } {
+  const now = Date.now();
+  const timestamps = (aiBurstMap.get(userId) || []).filter(
+    (t) => now - t < AI_BURST_WINDOW_MS
+  );
+  if (timestamps.length >= AI_BURST_MAX_PER_MIN) {
+    const oldest = timestamps[0];
+    aiBurstMap.set(userId, timestamps);
+    return {
+      allowed: false,
+      retryAfterSec: Math.max(
+        1,
+        Math.ceil((AI_BURST_WINDOW_MS - (now - oldest)) / 1000)
+      ),
+      reason: "burst",
+    };
+  }
+
+  const today = getTodayDateStr();
+  let daily = aiDailyMap.get(userId);
+  if (!daily || daily.date !== today) {
+    daily = { date: today, count: 0 };
+  }
+  const dailyLimit = isPro ? AI_DAILY_PRO_LIMIT : AI_DAILY_FREE_LIMIT;
+  if (daily.count >= dailyLimit) {
+    aiDailyMap.set(userId, daily);
+    return { allowed: false, reason: "daily" };
+  }
+
+  timestamps.push(now);
+  aiBurstMap.set(userId, timestamps);
+  daily.count += 1;
+  aiDailyMap.set(userId, daily);
+
+  if (aiBurstMap.size > 5000) {
+    const firstKey = aiBurstMap.keys().next().value;
+    if (firstKey && firstKey !== userId) aiBurstMap.delete(firstKey);
+  }
+  if (aiDailyMap.size > 5000) {
+    const firstKey = aiDailyMap.keys().next().value;
+    if (firstKey && firstKey !== userId) aiDailyMap.delete(firstKey);
+  }
+
+  return { allowed: true };
+}
 
 interface QuestionContext {
   question?: string;
@@ -37,12 +97,77 @@ const CANDIDATE_MODELS = [
 
 export async function POST(req: NextRequest) {
   try {
-    const body: RequestBody = await req.json();
+    // Require authenticated Supabase session (LINE or Google) to prevent unauthenticated API quota abuse
+    const supabase = await createClient();
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+
+    if (authError || !user) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "AUTH_REQUIRED",
+          error:
+            "กรุณาเข้าสู่ระบบด้วย LINE หรือ Google ก่อนใช้งานครูอ้น AI ติวเตอร์ครับ",
+        },
+        {
+          status: 401,
+          headers: {
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+          },
+        }
+      );
+    }
+
+    const { data: profile } = await supabase
+      .from("krurank_profiles")
+      .select("is_pro")
+      .eq("user_id", user.id)
+      .maybeSingle<{ is_pro: boolean }>();
+    const isPro = Boolean(profile?.is_pro);
+
+    const rl = checkAiRateLimit(user.id, isPro);
+    if (!rl.allowed) {
+      const msg =
+        rl.reason === "daily"
+          ? isPro
+            ? "วันนี้ใช้งานครูอ้น AI ติวเตอร์ครบโควตารายวันแล้ว พรุ่งนี้กลับมาถามต่อได้ครับ"
+            : "วันนี้ใช้งานครูอ้น AI ติวเตอร์ครบโควตาฟรี 10 ครั้งแล้ว อัปเกรด KruRank PRO เพื่อถามเพิ่มได้สูงสุด 80 ครั้ง/วันครับ"
+          : `ส่งคำถามถี่เกินไป กรุณารอ ${rl.retryAfterSec || 10} วินาทีแล้วลองใหม่ครับ`;
+      return NextResponse.json(
+        {
+          ok: false,
+          code: rl.reason === "daily" ? "AI_QUOTA_EXCEEDED" : "RATE_LIMITED",
+          error: msg,
+        },
+        {
+          status: 429,
+          headers: {
+            "Cache-Control": "no-store",
+            ...(rl.retryAfterSec
+              ? { "Retry-After": String(rl.retryAfterSec) }
+              : {}),
+          },
+        }
+      );
+    }
+
+    const body = (await req.json().catch(() => null)) as RequestBody | null;
+    if (!body || typeof body !== "object") {
+      return NextResponse.json(
+        { ok: false, error: "ข้อมูลคำขอไม่ถูกต้อง" },
+        { status: 400 }
+      );
+    }
+
     const userPrompt = (body.prompt || "").trim();
 
     if (!userPrompt) {
       return NextResponse.json(
-        { error: "กรุณาระบุคำถามที่ต้องการถามครูอ้น AI" },
+        { ok: false, error: "กรุณาระบุคำถามที่ต้องการถามครูอ้น AI" },
         { status: 400 }
       );
     }
@@ -55,10 +180,16 @@ export async function POST(req: NextRequest) {
       console.warn("[KruRank AI] GEMINI_API_KEY not found in environment.");
       return NextResponse.json(
         {
-          error: "ยังไม่ได้ตั้งค่า GEMINI_API_KEY ในระบบ",
           reply: generateRuleFallback(cleanPrompt, body.questionContext),
+          success: true,
         },
-        { status: 200 }
+        {
+          status: 200,
+          headers: {
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+          },
+        }
       );
     }
 
@@ -85,7 +216,6 @@ export async function POST(req: NextRequest) {
 
     // Call Gemini API with model fallback
     let replyText = "";
-    let usedModel = "";
 
     for (const model of CANDIDATE_MODELS) {
       try {
@@ -119,7 +249,6 @@ export async function POST(req: NextRequest) {
         const candidate = data?.candidates?.[0]?.content?.parts?.[0]?.text;
         if (candidate) {
           replyText = candidate.trim();
-          usedModel = model;
           break;
         }
       } catch (err) {
@@ -130,14 +259,21 @@ export async function POST(req: NextRequest) {
     if (!replyText) {
       // Fallback if all Gemini models failed/timed out
       replyText = generateRuleFallback(cleanPrompt, body.questionContext);
-      usedModel = "fallback-rule-engine";
     }
 
-    return NextResponse.json({
-      reply: replyText,
-      modelUsed: usedModel,
-      success: true,
-    });
+    return NextResponse.json(
+      {
+        reply: replyText,
+        success: true,
+      },
+      {
+        status: 200,
+        headers: {
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+        },
+      }
+    );
   } catch (error) {
     console.error("[KruRank AI] API Error:", error);
     return NextResponse.json(
