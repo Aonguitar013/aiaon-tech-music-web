@@ -12,7 +12,8 @@ import {
   X,
   ChevronRight,
   ExternalLink,
-  BookOpen,
+  Target,
+  Palette,
 } from "lucide-react";
 import { FaLine } from "react-icons/fa6";
 import { useCommandMenu } from "@/components/command-menu/CommandMenuProvider";
@@ -305,20 +306,36 @@ export function MobileStickyActionBar() {
 
               <div className="grid grid-cols-2 gap-2 pt-0.5">
                 <Link
-                  href="/playbook"
+                  href="/digital-vault"
                   onClick={() => setShowConcierge(false)}
-                  className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#E4EEFA] bg-white px-3 py-2.5 text-[12.5px] font-bold text-[#0F172A]"
+                  className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#DBEAFE] bg-white px-3 py-2.5 text-[12.5px] font-bold text-[#0F172A]"
                 >
-                  <BookOpen className="h-4 w-4 text-[#7C3AED]" />
-                  <span>{t("คู่มือ AI ฟรี", "Free AI Guide")}</span>
+                  <Database className="h-4 w-4 text-[#2563EB]" />
+                  <span>{t("ระบบงานครู", "Teacher Apps")}</span>
                 </Link>
                 <Link
-                  href="/bundles"
+                  href="/teacher-prep"
                   onClick={() => setShowConcierge(false)}
-                  className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#E4EEFA] bg-white px-3 py-2.5 text-[12.5px] font-bold text-[#0F172A]"
+                  className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#CCFBF1] bg-white px-3 py-2.5 text-[12.5px] font-bold text-[#0F172A]"
                 >
-                  <Gift className="h-4 w-4 text-[#2563EB]" />
-                  <span>{t("แพ็กเกจเหมา", "Bundles")}</span>
+                  <Target className="h-4 w-4 text-[#0F766E]" />
+                  <span>{t("สอบครูผู้ช่วย", "Exam Prep")}</span>
+                </Link>
+                <Link
+                  href="/edu"
+                  onClick={() => setShowConcierge(false)}
+                  className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#FDE68A] bg-white px-3 py-2.5 text-[12.5px] font-bold text-[#0F172A]"
+                >
+                  <PawPrint className="h-4 w-4 text-[#D97706]" />
+                  <span>{t("สื่อเด็กเล็ก", "Kids Media")}</span>
+                </Link>
+                <Link
+                  href="/line-stickers"
+                  onClick={() => setShowConcierge(false)}
+                  className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#DDD6FE] bg-white px-3 py-2.5 text-[12.5px] font-bold text-[#0F172A]"
+                >
+                  <Palette className="h-4 w-4 text-[#7C3AED]" />
+                  <span>{t("สติกเกอร์ 3D", "3D Stickers")}</span>
                 </Link>
               </div>
             </div>

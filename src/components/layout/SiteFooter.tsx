@@ -47,32 +47,37 @@ export function SiteFooter() {
           <ul className="space-y-2 text-[#475569] text-sm font-prompt">
             <li>
               <Link href="/digital-vault" className="hover:text-[#2563EB] transition-colors">
-                {t("01 คลังระบบโรงเรียน (Digital Vault)", "01 School Systems (Digital Vault)")}
+                {t("01 ระบบงานครู (Digital Vault 20 ระบบ)", "01 Teacher Systems (Digital Vault)")}
               </Link>
             </li>
             <li>
-              <a href="/krurank" className="hover:text-[#2563EB] transition-colors">
-                {t("01 สนามซ้อมสอบครูผู้ช่วย (KruRank)", "01 Teacher Exam Prep (KruRank)")}
+              <Link href="/ebooks" className="hover:text-[#2563EB] transition-colors">
+                {t("01 คลัง E-Book ครู AI & ว.PA", "01 AI Teacher E-Books & Research")}
+              </Link>
+            </li>
+            <li>
+              <a href="/krurank" className="hover:text-[#0F766E] transition-colors">
+                {t("02 สนามซ้อมสอบครูผู้ช่วย (KruRank)", "02 Teacher Exam Simulator (KruRank)")}
               </a>
             </li>
             <li>
+              <Link href="/teacher-prep" className="hover:text-[#0F766E] transition-colors">
+                {t("02 ติวสอบครูผู้ช่วย & เพลงจำ พ.ร.บ.", "02 Teacher Prep & Study Songs")}
+              </Link>
+            </li>
+            <li>
               <Link href="/edu" className="hover:text-[#92400E] font-medium text-[#0F172A] transition-colors">
-                {t("02 สื่อเด็กเล็ก Hybrid QR (AiAon Edu-Verse)", "02 Hybrid QR Kids Media (AiAon Edu-Verse)")}
+                {t("03 สื่อเด็กเล็ก Hybrid QR (AiAon Edu-Verse)", "03 Hybrid QR Kids Media (Edu-Verse)")}
               </Link>
             </li>
             <li>
-              <Link href="/ebooks" className="hover:text-[#92400E] transition-colors">
-                {t("02 คลัง E-Book ครูไทย & ติวสอบ", "02 AI Teacher E-Books & Research")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/line-stickers" className="hover:text-[#6D28D9] transition-colors">
-                {t("03 สติกเกอร์ LINE 3D & อิโมจิ (AiAon Studio)", "03 3D LINE Stickers & Emoji (AiAon Studio)")}
+              <Link href="/line-stickers" className="hover:text-[#6D28D9] font-medium text-[#0F172A] transition-colors">
+                {t("04 สติกเกอร์ LINE 3D ทุกวงการ (AiAon Studio)", "04 Custom 3D LINE Stickers (Studio)")}
               </Link>
             </li>
             <li>
               <Link href="/music-store" className="hover:text-[#0F766E] transition-colors">
-                {t("03 ร้านเพลงช่วยจำ & BGM (AiAon Audio)", "03 Royalty-Free BGM & Songs (AiAon Audio)")}
+                {t("ร้านเพลงเด็ก & BGM คลิป ว.PA (AiAon Audio)", "Royalty-Free BGM & Kids Songs (Audio)")}
               </Link>
             </li>
           </ul>

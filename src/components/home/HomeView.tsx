@@ -66,7 +66,6 @@ interface PillarWorldConfig {
   flagshipSubtitle: string;
   exploreAllHref: string;
   exploreAllLabel: string;
-  quickLinks: { label: string; href: string }[];
   products: PillarProductCard[];
   freebie: {
     boxStyle: string;
@@ -109,12 +108,6 @@ const PILLAR_WORLDS: Record<HomePillarId, PillarWorldConfig> = {
       "สร้างและใช้งานจริงในโรงเรียนใหญ่ จ่ายครั้งเดียวไม่มีค่ารายเดือน ข้อมูลอยู่บน Google Drive ของคุณ 100%",
     exploreAllHref: "/digital-vault",
     exploreAllLabel: "ดูระบบทั้งหมดใน Digital Vault",
-    quickLinks: [
-      { label: "Digital Vault (20+ ระบบ)", href: "/digital-vault" },
-      { label: "E-Book ครู AI (Vol. 1–5)", href: "/ebooks" },
-      { label: "แพ็กเหมา Bundles", href: "/bundles" },
-      { label: "รับทำระบบตามสั่ง", href: "/services" },
-    ],
     products: [
       {
         tag: "TEACHER FAVORITE • จ่ายครั้งเดียว",
@@ -188,13 +181,13 @@ const PILLAR_WORLDS: Record<HomePillarId, PillarWorldConfig> = {
     switcherCard: {
       pillBg: "bg-blue-50 text-[#1D4ED8] border-blue-200",
       borderHover: "hover:border-[#2563EB]/60",
-      audience: "ครู โรงเรียน & องค์กร",
+      audience: "01 ระบบงานครู (บรรจุแล้ว)",
     },
   },
 
   edu: {
     id: "edu",
-    number: "02",
+    number: "03",
     name: "AiAon Edu-Verse",
     shortDesc: "สื่อกิจกรรมเด็กเล็กไร้จอ 16 เล่ม + นิทาน 6 แมว + ฟรี 80 หน้า",
     logo: "/brand/svg/aiaon-edu_lockup_horizontal_fullcolor-on-light.svg",
@@ -208,12 +201,6 @@ const PILLAR_WORLDS: Record<HomePillarId, PillarWorldConfig> = {
       "ตรวจโจทย์และภาพทุกหน้าโดยครูจริง ปริ้นท์เล่นไร้จอคู่เว็บแอป QR ไร้โฆษณา พร้อมชุดทดลองฟรี 80 หน้า",
     exploreAllHref: "/edu",
     exploreAllLabel: "ดูครบทั้ง 16 เล่มใน Edu-Verse",
-    quickLinks: [
-      { label: "ครบ 16 เล่ม (ฟรี 80 หน้า)", href: "/edu" },
-      { label: "คัดลายมือ TR01 + เขียนนิ้ว", href: "/edu/tr01" },
-      { label: "สมุดระบายสี 40 หน้า (49฿)", href: "/edu/cb01" },
-      { label: "แฟลชการ์ดเสียง 48 ใบ (59฿)", href: "/edu/fc01" },
-    ],
     products: [
       {
         tag: "BEST SELLER • 16 เล่ม LIVE!",
@@ -285,32 +272,26 @@ const PILLAR_WORLDS: Record<HomePillarId, PillarWorldConfig> = {
     switcherCard: {
       pillBg: "bg-amber-50 text-[#92400E] border-amber-200",
       borderHover: "hover:border-[#F59E0B]/70",
-      audience: "พ่อแม่ & ครูอนุบาล (3–7 ปี)",
+      audience: "03 สื่อเด็กเล็ก (พ่อแม่ & ครูอนุบาล)",
     },
   },
 
   audio: {
     id: "audio",
-    number: "03",
-    name: "AiAon Audio",
-    shortDesc: "เพลงช่วยจำสอบครู, BGM ว.PA ปลอดลิขสิทธิ์ & เทมเพลตดนตรี",
+    number: "02",
+    name: "สอบครูผู้ช่วย & Audio",
+    shortDesc: "สนามซ้อม KruRank AI, แพ็กคู่หูสอบติด เพลงจำ พ.ร.บ. & BGM ว.PA",
     logo: "/brand/svg/aiaon-audio_lockup_horizontal_fullcolor-on-light.svg",
     logoAlt: "AiAon Audio by AiAon Tech",
     pageBg: "bg-[#FFFBF5]",
     sectionBorder: "border-orange-200/90",
     kickerColor: "text-[#C2410C]",
-    kickerLabel: "AIAON AUDIO • ดนตรีเพื่อการศึกษา & BGM ปลอดลิขสิทธิ์ 100%",
-    flagshipTitle: "3 คลังเสียงระดับสตูดิโอโดยครูดนตรีสากลตัวจริง",
+    kickerLabel: "TEACHER EXAM & AIAON AUDIO • สอบครูผู้ช่วย & คลังเพลงปลอดลิขสิทธิ์",
+    flagshipTitle: "3 ตัวช่วยสอบครูผู้ช่วย & คลังเสียงระดับสตูดิโอ",
     flagshipSubtitle:
-      "ใช้ประกอบคลิปการสอน ว.PA 60 นาที, เปิดฟังติวสอบครูผู้ช่วย หรือใช้ซ้อมวงดนตรีได้อย่างมั่นใจไม่ติดลิขสิทธิ์",
-    exploreAllHref: "/music-store",
-    exploreAllLabel: "เปิดร้านเพลง AiAon Audio ทั้งหมด",
-    quickLinks: [
-      { label: "ร้านเพลง & BGM ว.PA", href: "/music-store" },
-      { label: "เทมเพลตทำเพลง Cubase", href: "/music-templates" },
-      { label: "Band Grooving วงดนตรี", href: "/band-grooving" },
-      { label: "ติวสอบครูผู้ช่วย", href: "/teacher-prep" },
-    ],
+      "ซ้อมสอบครูผู้ช่วยผ่าน KruRank AI + เพลงช่วยจำ พ.ร.บ. และคลัง BGM ปลอดลิขสิทธิ์สำหรับคลิป ว.PA",
+    exploreAllHref: "/teacher-prep",
+    exploreAllLabel: "เข้าหน้าติวสอบครูผู้ช่วย & KruRank",
     products: [
       {
         tag: "ROYALTY-FREE 100% • คลิป ว.PA",
@@ -382,7 +363,7 @@ const PILLAR_WORLDS: Record<HomePillarId, PillarWorldConfig> = {
     switcherCard: {
       pillBg: "bg-orange-50 text-[#C2410C] border-orange-200",
       borderHover: "hover:border-[#EA580C]/60",
-      audience: "ผู้สอบครู นักดนตรี & ครีเอเตอร์",
+      audience: "02 สอบครูผู้ช่วย & เพลงจำ",
     },
   },
 
@@ -390,23 +371,18 @@ const PILLAR_WORLDS: Record<HomePillarId, PillarWorldConfig> = {
     id: "studio",
     number: "04",
     name: "AiAon Studio",
-    shortDesc: "รับทำสติกเกอร์ LINE 3D จากรูปจริง, อิโมจิ & พอร์ต TCAS 3D",
+    shortDesc: "รับทำสติกเกอร์ LINE 3D จากรูปจริง บุคคลทุกวงการ & อิโมจิ 3D",
     logo: "/brand/svg/aiaon-studio_lockup_horizontal_fullcolor-on-light.svg",
     logoAlt: "AiAon Studio by AiAon Tech",
     pageBg: "bg-[#FCFAFF]",
     sectionBorder: "border-purple-200/90",
     kickerColor: "text-[#6D28D9]",
-    kickerLabel: "AIAON STUDIO • สติกเกอร์ LINE 3D & งานครีเอทีฟส่วนตัว",
+    kickerLabel: "AIAON STUDIO • สติกเกอร์ LINE 3D บุคคลทุกวงการ",
     flagshipTitle: "3 บริการครีเอทีฟ 3D ที่ทำให้แบรนด์และตัวตนของคุณโดดเด่น",
     flagshipSubtitle:
       "ส่งรูปถ่ายจริงรูปเดียวจบ ดูแลครบวงจรจนอนุมัติขายจริงบน LINE STORE การันตีด้วยพอร์ตผลงานจริง 30+ ชุด On Sale",
     exploreAllHref: "/line-stickers",
     exploreAllLabel: "เข้าสตูดิโอสติกเกอร์ LINE 3D",
-    quickLinks: [
-      { label: "สั่งทำสติกเกอร์ LINE 3D", href: "/line-stickers" },
-      { label: "พอร์ตนักเรียน TCAS 3D", href: "/student-vault" },
-      { label: "สินค้าที่ระลึก Merch", href: "/merch" },
-    ],
     products: [
       {
         tag: "POPULAR SERVICE • 30+ ON SALE",
@@ -480,12 +456,12 @@ const PILLAR_WORLDS: Record<HomePillarId, PillarWorldConfig> = {
     switcherCard: {
       pillBg: "bg-purple-50 text-[#6D28D9] border-purple-200",
       borderHover: "hover:border-[#7C3AED]/60",
-      audience: "ร้านค้า ครู & บุคคลทั่วไป",
+      audience: "04 สติกเกอร์ 3D ทุกวงการ",
     },
   },
 };
 
-const PILLAR_ORDER: HomePillarId[] = ["tech", "edu", "audio", "studio"];
+const PILLAR_ORDER: HomePillarId[] = ["tech", "audio", "edu", "studio"];
 
 export function HomeView() {
   const { openLineModal } = useLineModal();
@@ -603,19 +579,6 @@ export function HomeView() {
                   <span>{world.exploreAllLabel}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-              </div>
-
-              {/* Quick Sub-Links Bar for Current Pillar */}
-              <div className="flex flex-wrap gap-2">
-                {world.quickLinks.map((ql) => (
-                  <Link
-                    key={ql.href + ql.label}
-                    href={ql.href}
-                    className="min-h-[38px] inline-flex items-center text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] text-[#0F172A] transition-colors"
-                  >
-                    {ql.label}
-                  </Link>
-                ))}
               </div>
 
               {/* 3 Pillar-Specific Product Cards */}

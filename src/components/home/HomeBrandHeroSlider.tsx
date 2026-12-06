@@ -46,44 +46,44 @@ const SLIDES: BrandSlideMeta[] = [
     logo: "/brand/svg/aiaon-tech_lockup_horizontal_fullcolor-on-light.svg",
     logoAlt: "AiAon Tech",
     shortName: "AiAon Tech",
-    audienceTh: "สำหรับครูข้าราชการ",
-    audienceEn: "For Teachers & Schools",
+    audienceTh: "01 ระบบงานครู (บรรจุแล้ว)",
+    audienceEn: "01 For Working Teachers",
     bgGradient: "from-[#F8FAFF] via-white to-[#EFF6FF]/90",
     borderTint: "border-blue-200/80",
     progressBar: "bg-linear-to-r from-[#2563EB] to-[#0EA5E9]",
     tabRing: "border-blue-400 bg-blue-50/80 shadow-blue-500/10",
   },
   {
-    id: "edu",
-    logo: "/brand/svg/aiaon-edu_lockup_horizontal_fullcolor-on-light.svg",
-    logoAlt: "AiAon Edu-Verse by AiAon Tech",
-    shortName: "Edu-Verse",
-    audienceTh: "สำหรับพ่อแม่ & เด็กเล็ก",
-    audienceEn: "For Parents & Kids",
-    bgGradient: "from-[#FEF9EF] via-white to-[#FFF1F2]/90",
-    borderTint: "border-amber-200/90",
-    progressBar: "bg-linear-to-r from-[#E11D48] to-[#F59E0B]",
-    tabRing: "border-amber-400 bg-amber-50/80 shadow-amber-500/10",
-  },
-  {
     id: "audio",
     logo: "/brand/svg/aiaon-audio_lockup_horizontal_fullcolor-on-light.svg",
     logoAlt: "AiAon Audio by AiAon Tech",
     shortName: "AiAon Audio",
-    audienceTh: "สำหรับครูกำลังสอบ & BGM",
-    audienceEn: "For Exam Prep & BGM",
+    audienceTh: "02 สอบครูผู้ช่วย & เพลงจำ",
+    audienceEn: "02 Teacher Exam & Songs",
     bgGradient: "from-[#FFF7ED] via-white to-[#FEF3C7]/70",
     borderTint: "border-orange-200/90",
     progressBar: "bg-linear-to-r from-[#EA580C] to-[#F59E0B]",
     tabRing: "border-orange-400 bg-orange-50/80 shadow-orange-500/10",
   },
   {
+    id: "edu",
+    logo: "/brand/svg/aiaon-edu_lockup_horizontal_fullcolor-on-light.svg",
+    logoAlt: "AiAon Edu-Verse by AiAon Tech",
+    shortName: "Edu-Verse",
+    audienceTh: "03 สื่อเด็กเล็ก (พ่อแม่ & ครูอนุบาล)",
+    audienceEn: "03 Kids Media (Ages 3–7)",
+    bgGradient: "from-[#FEF9EF] via-white to-[#FFF1F2]/90",
+    borderTint: "border-amber-200/90",
+    progressBar: "bg-linear-to-r from-[#E11D48] to-[#F59E0B]",
+    tabRing: "border-amber-400 bg-amber-50/80 shadow-amber-500/10",
+  },
+  {
     id: "studio",
     logo: "/brand/svg/aiaon-studio_lockup_horizontal_fullcolor-on-light.svg",
     logoAlt: "AiAon Studio by AiAon Tech",
     shortName: "AiAon Studio",
-    audienceTh: "สำหรับนักเรียน & 3D",
-    audienceEn: "For Students & 3D",
+    audienceTh: "04 สติกเกอร์ 3D ทุกวงการ",
+    audienceEn: "04 Custom 3D Stickers",
     bgGradient: "from-[#FAF5FF] via-white to-[#FDF2F8]/90",
     borderTint: "border-purple-200/90",
     progressBar: "bg-linear-to-r from-[#7C3AED] to-[#EC4899]",
@@ -511,18 +511,18 @@ export function HomeBrandHeroSlider({
 
                     <div className="flex flex-wrap gap-3 pt-1">
                       <Link
-                        href="/music-store"
+                        href="/teacher-prep"
                         className="inline-flex items-center justify-center gap-2 rounded-full bg-[#EA580C] hover:bg-[#C2410C] px-7 py-3.5 text-sm sm:text-base font-bold text-white shadow-md shadow-orange-500/20 transition-all hover:scale-[1.01]"
                       >
-                        <Play className="w-4 h-4 fill-white" />
-                        <span>{t("ทดลองฟังแทร็กทั้งหมด", "Preview All Audio Tracks")}</span>
+                        <Sparkles className="w-4 h-4" />
+                        <span>{t("เข้าติวสอบครูผู้ช่วย & KruRank", "Teacher Exam Prep & KruRank")}</span>
                       </Link>
                       <Link
                         href="/music-store"
                         className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-orange-50 border-2 border-orange-200 px-6 py-3.5 text-sm sm:text-base font-bold text-[#0F172A] transition-colors"
                       >
-                        <Sparkles className="w-4 h-4 text-orange-500" />
-                        <span>{t("เหมาคลังเพลงทั้งหมด 590 ฿", "Complete Audio Pack ($19)")}</span>
+                        <Play className="w-4 h-4 fill-orange-600 text-orange-600" />
+                        <span>{t("ทดลองฟังเพลง & BGM ว.PA", "Preview Songs & BGM")}</span>
                       </Link>
                     </div>
                   </div>

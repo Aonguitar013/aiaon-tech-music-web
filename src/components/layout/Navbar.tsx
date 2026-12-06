@@ -121,7 +121,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Single-open Mobile Accordion state (opening one collapses others)
-  const [openMobilePillar, setOpenMobilePillar] = useState<string | null>("products");
+  const [openMobilePillar, setOpenMobilePillar] = useState<string | null>("teacher-systems");
 
   // Resolve Supabase auth state client-side (gracefully clear expired refresh tokens)
   useEffect(() => {
@@ -258,14 +258,40 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
           />
         </Link>
 
-        {/* Desktop 4-Pillar Mega Navigation (>= 1024px) */}
+        {/* Desktop 4-Flagship + More Navigation (>= 1024px) */}
         <nav
-          aria-label={t("เมนูหลัก 4 เสาหลัก", "Main 4-pillar navigation")}
-          className="hidden lg:flex items-center gap-1"
+          aria-label={t("เมนูหลัก 4 เรือธง", "Main 4-flagship navigation")}
+          className="hidden lg:flex items-center gap-0.5 xl:gap-1"
           onMouseLeave={scheduleCloseDesktopMenu}
         >
           {NAVIGATION_PILLARS.map((group) => {
+            if (group.directHref) {
+              const isDirectActive = pathname.startsWith(group.directHref);
+              return (
+                <Link
+                  key={group.id}
+                  href={group.directHref}
+                  onMouseEnter={() => setActivePillarId(null)}
+                  onClick={() => setActivePillarId(null)}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-[13px] xl:text-sm font-prompt font-semibold transition-colors select-none whitespace-nowrap",
+                    isDirectActive
+                      ? "bg-[#FAF5FF] text-[#6D28D9] ring-1 ring-[#DDD6FE] shadow-2xs"
+                      : "text-[#0F172A] hover:text-[#6D28D9] hover:bg-[#FAF5FF]"
+                  )}
+                >
+                  {group.number && (
+                    <span className="text-[11px] font-mono font-bold text-[#7C3AED]">
+                      {group.number}
+                    </span>
+                  )}
+                  <span>{t(group.labelTh, group.label)}</span>
+                </Link>
+              );
+            }
+
             const isOpen = activePillarId === group.id;
+            const isMore = group.id === "more";
             return (
               <div
                 key={group.id}
@@ -280,16 +306,24 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                     setActivePillarId(isOpen ? null : group.id)
                   }
                   className={cn(
-                    "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-prompt font-medium transition-colors cursor-pointer select-none whitespace-nowrap",
+                    "inline-flex items-center gap-1 xl:gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-[13px] xl:text-sm font-prompt transition-colors cursor-pointer select-none whitespace-nowrap",
+                    isMore ? "font-medium" : "font-semibold",
                     isOpen
                       ? "bg-white text-[#0F172A] shadow-xs ring-1 ring-[#E2E8F0]"
-                      : "text-[#475569] hover:text-[#0F172A] hover:bg-white/70"
+                      : isMore
+                        ? "text-[#64748B] hover:text-[#0F172A] hover:bg-white/70"
+                        : "text-[#0F172A] hover:text-[#2563EB] hover:bg-white/80"
                   )}
                 >
-                  <span className="text-[11px] font-mono font-semibold text-[#475569]">
-                    {group.number}
-                  </span>
-                  <span>{group.label}</span>
+                  {group.number && (
+                    <span
+                      className="text-[11px] font-mono font-bold"
+                      style={{ color: group.accentHex }}
+                    >
+                      {group.number}
+                    </span>
+                  )}
+                  <span>{t(group.labelTh, group.label)}</span>
                   <ChevronDown
                     className={cn(
                       "w-3.5 h-3.5 text-[#64748B] transition-transform duration-200",
@@ -438,9 +472,54 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                 AiAon Universe
               </SheetTitle>
 
-              {/* Single-Open 4-Pillar Accordion */}
+              {/* Single-Open 4-Flagship + More Drawer */}
               <div className="flex flex-col gap-2.5 mt-4">
                 {NAVIGATION_PILLARS.map((group) => {
+                  if (group.directHref) {
+                    return (
+                      <Link
+                        key={group.id}
+                        href={group.directHref}
+                        className="rounded-2xl bg-[#FAF5FF] border border-[#DDD6FE] px-4 py-3.5 flex items-center justify-between gap-2 font-prompt shadow-2xs hover:bg-[#F3E8FF] transition-colors"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          {group.number && (
+                            <span
+                              className="text-xs font-mono font-bold shrink-0"
+                              style={{ color: group.accentHex }}
+                            >
+                              {group.number}
+                            </span>
+                          )}
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2">
+                              <span className="text-sm font-bold text-[#0F172A] truncate">
+                                {t(group.labelTh, group.label)}
+                              </span>
+                              {group.directBadge && (
+                                <span
+                                  className={cn(
+                                    "text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0",
+                                    getBadgeStyles(group.directBadgeTone)
+                                  )}
+                                >
+                                  {t(
+                                    group.directBadge,
+                                    group.directBadgeEn ?? group.directBadge
+                                  )}
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-[11px] text-[#64748B] truncate">
+                              {t(group.thaiLabel, group.enSubtitle)}
+                            </div>
+                          </div>
+                        </div>
+                        <ArrowUpRight className="w-4 h-4 text-[#6D28D9] shrink-0" />
+                      </Link>
+                    );
+                  }
+
                   const isExpanded = openMobilePillar === group.id;
                   return (
                     <div
@@ -456,12 +535,17 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                         className="w-full flex items-center justify-between px-4 py-3.5 text-left font-prompt cursor-pointer"
                       >
                         <div className="flex items-center gap-2.5">
-                          <span className="text-xs font-mono font-bold text-[#94A3B8]">
-                            {group.number}
-                          </span>
+                          {group.number && (
+                            <span
+                              className="text-xs font-mono font-bold"
+                              style={{ color: group.accentHex }}
+                            >
+                              {group.number}
+                            </span>
+                          )}
                           <div>
                             <div className="text-sm font-bold text-[#0F172A]">
-                              {group.label}
+                              {t(group.labelTh, group.label)}
                             </div>
                             <div className="text-[11px] text-[#64748B]">
                               {t(group.thaiLabel, group.enSubtitle)}
@@ -480,8 +564,10 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                         <div className="px-3 pb-3 pt-1 flex flex-col gap-1.5 border-t border-[#F1F5F9]">
                           {group.items.map((item) => {
                             const IconComp = ICON_MAP[item.icon];
+                            const isZip = item.href.endsWith(".zip");
+                            const isPdf = item.href.endsWith(".pdf");
                             const isStaticHtmlOrFile =
-                              item.href === "/krurank" || item.href.endsWith(".zip");
+                              item.href === "/krurank" || isZip || isPdf;
                             const inner = (
                               <>
                                 <div
@@ -518,7 +604,9 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                               <a
                                 key={item.id}
                                 href={item.href}
-                                download={item.href.endsWith(".zip") || undefined}
+                                download={isZip || undefined}
+                                target={isPdf ? "_blank" : undefined}
+                                rel={isPdf ? "noopener noreferrer" : undefined}
                                 className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F8FAFC] transition-colors"
                               >
                                 {inner}
@@ -595,11 +683,16 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
           <div className="max-w-[820px] mx-auto pointer-events-auto bg-white border border-[#E2E8F0] rounded-[20px] shadow-[0_20px_50px_rgba(15,23,42,0.10)] p-5 animate-in fade-in slide-in-from-top-1 duration-150">
             <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#F1F5F9]">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-[#94A3B8]">
-                  {activeGroup.number}
-                </span>
+                {activeGroup.number && (
+                  <span
+                    className="text-xs font-mono font-bold"
+                    style={{ color: activeGroup.accentHex }}
+                  >
+                    {activeGroup.number}
+                  </span>
+                )}
                 <span className="font-prompt text-sm font-bold text-[#0F172A]">
-                  {activeGroup.label}
+                  {t(activeGroup.labelTh, activeGroup.label)}
                 </span>
                 <span className="text-xs font-prompt text-[#64748B]">
                   · {t(activeGroup.thaiLabel, activeGroup.enSubtitle)}
@@ -613,8 +706,10 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
             <div className="grid grid-cols-2 gap-2.5">
               {activeGroup.items.map((item) => {
                 const IconComp = ICON_MAP[item.icon];
+                const isZip = item.href.endsWith(".zip");
+                const isPdf = item.href.endsWith(".pdf");
                 const isStaticHtmlOrFile =
-                  item.href === "/krurank" || item.href.endsWith(".zip");
+                  item.href === "/krurank" || isZip || isPdf;
                 const inner = (
                   <>
                     <div
@@ -651,7 +746,9 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                   <a
                     key={item.id}
                     href={item.href}
-                    download={item.href.endsWith(".zip") || undefined}
+                    download={isZip || undefined}
+                    target={isPdf ? "_blank" : undefined}
+                    rel={isPdf ? "noopener noreferrer" : undefined}
                     onClick={() => setActivePillarId(null)}
                     className="group flex items-start gap-3.5 p-3 rounded-2xl border border-transparent hover:border-[#E2E8F0] hover:bg-[#F8FAFC] transition-all"
                   >
