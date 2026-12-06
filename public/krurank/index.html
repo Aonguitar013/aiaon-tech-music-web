@@ -23,37 +23,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Canvas Confetti CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- Canvas Confetti CDN (Deferred so it never blocks First Paint) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Prompt', 'sans-serif'],
-            display: ['Prompt', 'sans-serif'],
-            exam: ['Sarabun', 'Prompt', 'sans-serif'],
-            num: ['Inter', 'Prompt', 'sans-serif']
-          },
-          colors: {
-            paper: '#FAF8F5',
-            cream: '#FFFDF7',
-            ink: '#0F172A',
-            body: '#1E293B',
-            muted: '#475569',
-            royal: '#2563EB',
-            royalDark: '#1D4ED8',
-            amberGold: '#F59E0B',
-            lineGreen: '#06C755',
-            lineInk: '#052E16'
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Compiled Static Tailwind CSS (Instant FCP/LCP, zero runtime JIT overhead) -->
+  <link rel="stylesheet" href="krurank.css?v=1">
 
   <style>
     html, body {
@@ -345,26 +319,26 @@
   <div class="editorial-bg" aria-hidden="true"></div>
 
   <!-- TOP ECOSYSTEM UTILITY BAR -->
-  <div class="relative z-40 bg-[#FFFDF7]/95 border-b border-[#E2E8F0] px-4 py-2 backdrop-blur-md">
+  <div class="relative z-40 bg-[#FFFDF7]/95 border-b border-[#E2E8F0] px-3 sm:px-4 py-0.5 backdrop-blur-md">
     <div class="max-w-lg mx-auto flex items-center justify-between gap-2 text-xs">
-      <a href="/teacher-prep" class="inline-flex items-center gap-1.5 text-[#1D4ED8] hover:text-[#2563EB] font-semibold transition-colors min-h-[28px] min-w-0">
+      <a href="/teacher-prep" class="inline-flex items-center gap-1.5 text-[#1D4ED8] hover:text-[#2563EB] font-semibold transition-colors min-h-[44px] min-w-0">
         <span aria-hidden="true" class="flex-shrink-0">←</span>
         <span class="truncate">หน้าติวสอบครูผู้ช่วย</span>
       </a>
       <div class="flex items-center gap-1.5 flex-shrink-0">
-        <button type="button" id="backendAdminBtn" data-admin-only="true" onclick="openBackendModal()" class="hidden inline-flex items-center gap-1.5 text-[#475569] hover:text-[#0F172A] font-medium transition-colors min-h-[28px]">
+        <button type="button" id="backendAdminBtn" data-admin-only="true" onclick="openBackendModal()" class="hidden inline-flex items-center gap-1.5 text-[#475569] hover:text-[#0F172A] font-medium transition-colors min-h-[44px]">
           <span id="backendStatusDot" class="w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
           <span id="backendStatusText">ต่อ Sheets</span>
         </button>
-        <a id="googleLoginPill" href="/login?next=/krurank" class="inline-flex items-center gap-1.5 bg-white hover:bg-[#EFF6FF] border border-[#CBD5E1] hover:border-[#2563EB] text-[#0F172A] font-semibold px-2.5 py-1 rounded-full transition-colors min-h-[28px] whitespace-nowrap">
+        <a id="googleLoginPill" href="/login?next=/krurank" class="inline-flex items-center gap-1.5 bg-white hover:bg-[#EFF6FF] border border-[#CBD5E1] hover:border-[#2563EB] text-[#0F172A] font-semibold px-3 py-1 rounded-full transition-colors min-h-[44px] whitespace-nowrap">
           <span aria-hidden="true">🔐</span>
           <span>เข้าสู่ระบบ (LINE / Google)</span>
         </a>
-        <button type="button" id="cloudSyncedPill" onclick="openProfileModal()" title="ดูข้อมูลบัญชีหรือสลับบัญชี" class="hidden touch-btn inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-semibold px-2.5 py-1 rounded-full min-h-[28px] whitespace-nowrap">
+        <button type="button" id="cloudSyncedPill" onclick="openProfileModal()" title="ดูข้อมูลบัญชีหรือสลับบัญชี" class="hidden touch-btn inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-semibold px-3 py-1 rounded-full min-h-[44px] whitespace-nowrap">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
           <span id="cloudSyncStatusText">ซิงค์ Cloud แล้ว</span>
         </button>
-        <button type="button" id="topLogoutPill" onclick="switchKruRankAccount()" title="ออกจากระบบ / สลับบัญชี" class="hidden touch-btn inline-flex items-center gap-1 bg-white hover:bg-rose-50 border border-[#CBD5E1] hover:border-rose-300 text-[#475569] hover:text-rose-700 font-semibold px-2.5 py-1 rounded-full min-h-[28px] whitespace-nowrap">
+        <button type="button" id="topLogoutPill" onclick="switchKruRankAccount()" title="ออกจากระบบ / สลับบัญชี" class="hidden touch-btn inline-flex items-center gap-1 bg-white hover:bg-rose-50 border border-[#CBD5E1] hover:border-rose-300 text-[#475569] hover:text-rose-700 font-semibold px-3 py-1 rounded-full min-h-[44px] whitespace-nowrap">
           <span class="sm:hidden">ออก</span>
           <span class="hidden sm:inline">ออกจากระบบ</span>
         </button>
@@ -376,13 +350,13 @@
   <header id="mainStickyHeader" class="sticky top-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-xl border-b border-[#E2E8F0] shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-colors duration-300">
     <!-- Champagne Gold Prestige Accent Bar (Visible only for VERIFIED PRO) -->
     <div class="pro-accent-strip" aria-hidden="true"></div>
-    <div class="px-4 py-3">
+    <div class="px-3 sm:px-4 py-2">
     <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
 
       <!-- Brand & Title -->
       <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
         <div id="brandLogoFrame" class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl p-0.5 bg-[#EFF6FF] border border-[#BFDBFE] shadow-sm flex-shrink-0 transition-colors">
-          <img src="assets/icon.png" alt="โลโก้ KruRank โดยครูอ้น AiAon Tech" class="w-full h-full object-cover rounded-[10px] bg-white" onerror="this.src='https://www.aiaon.tech/icon.png'">
+          <img src="assets/icon.webp" width="40" height="40" decoding="async" fetchpriority="high" alt="โลโก้ KruRank โดยครูอ้น AiAon Tech" class="w-full h-full object-cover rounded-[10px] bg-white" onerror="this.src='assets/icon.png'">
           <span id="brandLogoCheck" class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#2563EB] border-2 border-white flex items-center justify-center text-[9px] font-bold text-white" aria-hidden="true">✓</span>
         </div>
 
@@ -395,8 +369,8 @@
               <span class="hidden sm:inline">👑 </span>PRO
             </span>
           </div>
-          <p class="text-[10.5px] sm:text-xs text-[#475569] leading-tight whitespace-nowrap">
-            <span class="sm:hidden">สนามซ้อมสอบครู</span><span class="hidden sm:inline">สนามซ้อมสอบครูผู้ช่วย</span>
+          <p class="text-[10px] sm:text-xs text-[#475569] leading-tight whitespace-nowrap">
+            สนามซ้อมสอบครูผู้ช่วย
           </p>
         </div>
       </div>
@@ -428,13 +402,13 @@
     </div>
 
     <!-- Daily Quota Energy Bar (15/15 Free Quota / Unlimited PRO Status) -->
-    <div id="quotaHeaderBarRow" class="max-w-lg mx-auto mt-2.5 pt-2.5 border-t border-[#E2E8F0] flex items-center justify-between gap-2 text-xs">
+    <div id="quotaHeaderBarRow" class="max-w-lg mx-auto mt-1.5 pt-1.5 border-t border-[#E2E8F0] flex items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-1.5 text-[#475569] min-w-0">
         <span id="quotaIcon" class="text-[#2563EB] flex-shrink-0" aria-hidden="true">⚡</span>
         <span id="quotaLabelPrefix" class="whitespace-nowrap flex-shrink-0">สิทธิ์ซ้อมฟรีวันนี้:</span>
         <span id="quotaText" class="font-bold text-[#1D4ED8] font-num tabular-nums whitespace-nowrap">15/15 ข้อ</span>
       </div>
-      <div class="w-20 sm:w-36 bg-[#E2E8F0] h-2.5 rounded-full overflow-hidden flex-shrink-0" role="progressbar" aria-label="ความคืบหน้าสิทธิ์ซ้อมวันนี้">
+      <div class="w-20 sm:w-36 bg-[#E2E8F0] h-2 rounded-full overflow-hidden flex-shrink-0" role="progressbar" aria-label="ความคืบหน้าสิทธิ์ซ้อมวันนี้">
         <div id="quotaBar" class="bg-[#2563EB] h-full w-full rounded-full transition-all duration-300"></div>
       </div>
     </div>
@@ -442,63 +416,57 @@
   </header>
 
   <!-- MAIN CONTAINER -->
-  <main id="mainContent" class="relative z-10 max-w-lg mx-auto px-4 pt-4">
+  <main id="mainContent" class="relative z-10 max-w-lg mx-auto px-3 sm:px-4 pt-2.5">
 
     <!-- ==================== TAB 1: PRACTICE ARENA (ทำข้อสอบ) ==================== -->
-    <section id="tab-quiz" class="block space-y-4">
+    <section id="tab-quiz" class="block space-y-2.5">
 
-      <!-- PRO EXAM MODE & SUBJECT SELECTOR CARD (Core 220: ภาค ก กฎหมาย 120 ข้อ + ภาค ข วิชาการศึกษา 100 ข้อ) -->
-      <div class="editorial-card rounded-3xl p-4 space-y-3">
+      <!-- COMPACT EXAM MODE & SUBJECT SELECTOR CARD (Above-the-Fold Optimized) -->
+      <div class="editorial-card rounded-2xl p-2.5 space-y-2">
         <!-- Segmented Mode Switcher: ภาค ก (กฎหมาย) vs ภาค ข (วิชาการศึกษา) vs วิชาเอก -->
-        <div class="grid grid-cols-3 gap-1 bg-[#FAF8F5] p-1 rounded-2xl border border-[#E2E8F0]" role="tablist" aria-label="เลือกภาคการสอบ">
-          <button type="button" role="tab" aria-selected="true" id="modeBtn-partA" onclick="switchExamPart('partA')" class="touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-extrabold bg-[#2563EB] text-white shadow-xs transition-all px-1.5 whitespace-nowrap">
+        <div class="grid grid-cols-3 gap-1 bg-[#FAF8F5] p-1 rounded-xl border border-[#E2E8F0]" role="tablist" aria-label="เลือกภาคการสอบ">
+          <button type="button" role="tab" aria-selected="true" id="modeBtn-partA" onclick="switchExamPart('partA')" class="touch-btn min-h-[44px] rounded-lg text-[11px] sm:text-xs font-extrabold bg-[#2563EB] text-white shadow-xs transition-all px-1.5 whitespace-nowrap">
             📘 ภาค ก
           </button>
-          <button type="button" role="tab" aria-selected="false" id="modeBtn-partB" onclick="switchExamPart('partB')" class="touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1.5 whitespace-nowrap">
+          <button type="button" role="tab" aria-selected="false" id="modeBtn-partB" onclick="switchExamPart('partB')" class="touch-btn min-h-[44px] rounded-lg text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1.5 whitespace-nowrap">
             📗 ภาค ข
           </button>
-          <button type="button" role="tab" aria-selected="false" id="modeBtn-major" onclick="switchExamPart('major')" class="touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1.5 whitespace-nowrap">
+          <button type="button" role="tab" aria-selected="false" id="modeBtn-major" onclick="switchExamPart('major')" class="touch-btn min-h-[44px] rounded-lg text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1.5 whitespace-nowrap">
             🎓 วิชาเอก
           </button>
         </div>
 
-        <div class="flex items-center justify-between gap-2">
-          <label for="categorySelect" id="categorySelectLabel" class="flex items-center gap-1.5 text-sm font-bold text-[#0F172A] cursor-pointer">
-            <span aria-hidden="true">📂</span>
-            <span>เลือกวิชาย่อยในภาค ก (กฎหมาย)</span>
-          </label>
-          <span id="catQuestionCountBadge" class="text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-1 rounded-full flex-shrink-0 font-num tabular-nums">
-            120 ข้อ
-          </span>
-        </div>
+        <label for="categorySelect" id="categorySelectLabel" class="sr-only">
+          <span>เลือกวิชาย่อยในภาค ก (กฎหมาย)</span>
+        </label>
 
         <!-- Dropdown for ภาค ก Sub-subjects -->
         <div id="partASelectWrap">
-          <select id="categorySelect" onchange="setQuizCategory(this.value)" class="w-full min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-sm rounded-xl py-2.5 px-3.5 transition-all cursor-pointer">
-            <option value="partA_all" id="opt-cat-partA_all" selected>📘 รวมภาค ก (กฎหมายการศึกษา) ทุกวิชา (120 ข้อ)</option>
-            <option value="teacher_ethics" id="opt-cat-teacher_ethics">⚖️ วินัยข้าราชการครู / คุรุสภา / ลงโทษนักเรียน</option>
-            <option value="edu_law" id="opt-cat-edu_law">🏫 พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก / คนพิการ</option>
-            <option value="gov_law" id="opt-cat-gov_law">🏛️ กฎหมายราชการ (รธน. / ปกครอง / ละเมิด / ข้อมูลฯ)</option>
-            <option value="general_pa" id="opt-cat-general_pa">🌟 ความรอบรู้ / วิทยฐานะ ว.PA / จริยธรรม</option>
+          <select id="categorySelect" onchange="setQuizCategory(this.value)" class="w-full min-h-[44px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-xs sm:text-sm rounded-xl py-2 px-3 transition-all cursor-pointer">
+            <option value="partA_all" id="opt-cat-partA_all" selected>📘 รวมภาค ก ทุกวิชา (120 ข้อ)</option>
+            <option value="teacher_ethics" id="opt-cat-teacher_ethics">⚖️ วินัยครู / คุรุสภา / ลงโทษ นร.</option>
+            <option value="edu_law" id="opt-cat-edu_law">🏫 พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก</option>
+            <option value="gov_law" id="opt-cat-gov_law">🏛️ กฎหมายราชการ (รธน./ปกครอง)</option>
+            <option value="general_pa" id="opt-cat-general_pa">🌟 ความรอบรู้ / ว.PA / จริยธรรม</option>
             <option value="__drill__" id="opt-cat-drill" hidden>🎯 โหมดทบทวนเฉพาะบุคคล</option>
           </select>
         </div>
 
         <!-- Dropdown for ภาค ข (วิชาการศึกษา 75 คะแนน — 100 ข้อ) -->
         <div id="partBSelectWrap" class="hidden">
-          <select id="partBSelect" onchange="setQuizCategory(this.value)" aria-label="เลือกวิชาย่อยในภาค ข วิชาการศึกษา" class="w-full min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-sm rounded-xl py-2.5 px-3.5 transition-all cursor-pointer">
-            <option value="partB_all" id="opt-cat-partB_all" selected>📗 รวมภาค ข (วิชาการศึกษา 75 คะแนน) ทุกหมวด (100 ข้อ)</option>
+          <select id="partBSelect" onchange="setQuizCategory(this.value)" aria-label="เลือกวิชาย่อยในภาค ข วิชาการศึกษา" class="w-full min-h-[44px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-xs sm:text-sm rounded-xl py-2 px-3 transition-all cursor-pointer">
+            <option value="partB_all" id="opt-cat-partB_all" selected>📗 รวมภาค ข วิชาการศึกษา (100 ข้อ)</option>
             <option value="edu_curriculum" id="opt-cat-edu_curriculum">📚 หลักสูตรแกนกลางฯ &amp; ศาสตร์การสอน</option>
-            <option value="edu_psych" id="opt-cat-edu_psych">🧠 จิตวิทยาการศึกษา &amp; การจัดการชั้นเรียน</option>
-            <option value="edu_measure" id="opt-cat-edu_measure">📊 การวัดและประเมินผล &amp; สถิติการศึกษา</option>
-            <option value="edu_research_qa" id="opt-cat-edu_research_qa">🔬 วิจัยในชั้นเรียน &amp; ประกันคุณภาพการศึกษา</option>
-            <option value="edu_tech_world" id="opt-cat-edu_tech_world">💻 เทคโนโลยีดิจิทัล &amp; บริบทโลก/เศรษฐกิจพอเพียง</option>
+            <option value="edu_psych" id="opt-cat-edu_psych">🧠 จิตวิทยาการศึกษา &amp; ชั้นเรียน</option>
+            <option value="edu_measure" id="opt-cat-edu_measure">📊 การวัดผล &amp; สถิติการศึกษา</option>
+            <option value="edu_research_qa" id="opt-cat-edu_research_qa">🔬 วิจัยในชั้นเรียน &amp; ประกันคุณภาพ</option>
+            <option value="edu_tech_world" id="opt-cat-edu_tech_world">💻 เทคโนโลยีดิจิทัล &amp; บริบทโลก</option>
           </select>
         </div>
 
         <!-- Dropdown & Pay-Per-Major Status Bar for วิชาเอก Add-on -->
-        <div id="majorSelectWrap" class="hidden space-y-2.5">
-          <select id="majorAddonSelect" onchange="setQuizCategory(this.value)" aria-label="เลือกวิชาเอก Add-on" class="w-full min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-sm rounded-xl py-2.5 px-3.5 transition-all cursor-pointer">
+        <div id="majorSelectWrap" class="hidden space-y-2">
+          <select id="majorAddonSelect" onchange="setQuizCategory(this.value)" aria-label="เลือกวิชาเอก Add-on" class="w-full min-h-[44px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-xs sm:text-sm rounded-xl py-2 px-3 transition-all cursor-pointer">
             <option value="major_music" selected>🎵 วิชาเอกดนตรีสากล (ทดลองฟรี 5 ข้อ)</option>
             <option value="major_early">🧸 วิชาเอกปฐมวัย (ทดลองฟรี 5 ข้อ)</option>
             <option value="major_thai">📖 วิชาเอกภาษาไทย (ทดลองฟรี 5 ข้อ)</option>
@@ -506,29 +474,45 @@
             <option value="major_comp">💻 วิชาเอกคอมพิวเตอร์ (ทดลองฟรี 5 ข้อ)</option>
           </select>
 
-          <div id="majorAddonStatusBar" class="rounded-2xl p-3 bg-[#FEF9EF] border border-[#FDE68A] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div id="majorAddonStatusBar" class="rounded-2xl p-2.5 bg-[#FEF9EF] border border-[#FDE68A] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
             <div id="majorAddonStatusText" class="text-[#78350F] leading-snug">
               🎁 กำลังทดลองฟรี <strong>5 ข้อแรก</strong> — ปลดล็อกคลังเต็ม + ห้องสอบจำลองเฉพาะเอก
             </div>
-            <button type="button" id="majorAddonActionBtn" onclick="handleMajorAddonAction()" class="touch-btn min-h-[38px] px-3 py-1.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-xs whitespace-nowrap flex-shrink-0">
+            <button type="button" id="majorAddonActionBtn" onclick="handleMajorAddonAction()" class="touch-btn min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-xs whitespace-nowrap flex-shrink-0">
               🔓 ปลดล็อกเอกนี้ (149 ฿)
             </button>
           </div>
         </div>
 
-        <!-- Core 220 Focus Pill -->
-        <div class="flex items-center justify-between gap-2 text-[11px] text-[#475569] bg-[#FAF8F5] border border-[#E2E8F0] rounded-xl px-3 py-2">
-          <span>🎯 คลังแกนหลักที่ทุกเอกต้องสอบ 100%</span>
-          <span class="font-bold text-[#1D4ED8] font-num tabular-nums flex-shrink-0" id="coreBankSummaryPill">รวม 220 ข้อ</span>
+        <!-- Compact Summary + Mock Exam Action Row -->
+        <div class="flex items-center gap-2">
+          <span id="catQuestionCountBadge" class="min-h-[44px] inline-flex items-center justify-center text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 rounded-xl flex-shrink-0 font-num tabular-nums whitespace-nowrap">
+            120 ข้อ
+          </span>
+          <span id="coreBankSummaryPill" class="sr-only">รวม 220 ข้อ</span>
+          <button type="button" id="mockExamEntryBtn" onclick="openMockSetup()" class="touch-btn flex-1 min-h-[44px] bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] font-bold text-xs sm:text-sm py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 min-w-0">
+            <span aria-hidden="true" class="flex-shrink-0">⏱️</span>
+            <span class="truncate">ห้องสอบจำลองจับเวลา</span>
+            <span id="mockExamProTag" class="text-[11px] bg-[#F59E0B] text-[#0F172A] px-2 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0">ลองฟรี</span>
+            <span id="mockExamUnlockedTag" class="hidden text-[11px] bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0">✓ พร้อมใช้</span>
+          </button>
         </div>
+      </div>
 
-        <!-- Mock Exam Entry Button (PRO) -->
-        <button type="button" id="mockExamEntryBtn" onclick="openMockSetup()" class="touch-btn w-full min-h-[44px] bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] font-bold text-xs sm:text-sm py-2.5 px-3 sm:px-4 rounded-xl flex items-center justify-center gap-1.5 sm:gap-2">
-          <span aria-hidden="true" class="flex-shrink-0">⏱️</span>
-          <span class="truncate">ห้องสอบจำลองเสมือนจริง (จับเวลา)</span>
-          <span id="mockExamProTag" class="text-xs bg-[#F59E0B] text-[#0F172A] px-2 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0">PRO</span>
-          <span id="mockExamUnlockedTag" class="hidden text-[11px] bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0">✓ พร้อมใช้</span>
-        </button>
+      <!-- Non-Blocking Guest Profile Prompt Banner (Replaces interrupting #profileModal on Question 4 / Leaderboard — P1-4) -->
+      <div id="guestProfilePromptBanner" class="hidden editorial-card rounded-2xl p-3 bg-[#EFF6FF] border border-[#BFDBFE] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div class="flex items-start gap-2 text-[#1E3A8A] leading-snug">
+          <span class="text-base leading-none flex-shrink-0" aria-hidden="true">🏅</span>
+          <span id="guestProfilePromptText">ซ้อมครบ 3 ข้อแล้ว! ตั้งชื่อและเขต สพม./สพป. (10 วิ) เพื่อเทียบอันดับกับเพื่อนร่วมเอกครับ</span>
+        </div>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button type="button" onclick="dismissGuestProfileBanner(); openProfileModal();" class="touch-btn min-h-[44px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-3 rounded-xl whitespace-nowrap">
+            ตั้งชื่อเลย
+          </button>
+          <button type="button" onclick="dismissGuestProfileBanner(true)" class="touch-btn min-h-[44px] bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] text-[#475569] font-semibold px-3 rounded-xl whitespace-nowrap">
+            ไว้ทีหลัง
+          </button>
+        </div>
       </div>
 
       <!-- VIP PERKS STRIP (Shown only for VERIFIED PRO — Warm Ivory & Champagne Gold) -->
@@ -597,7 +581,7 @@
             เหลือสิทธิ์ซ้อมฟรีวันนี้อีก <strong id="quotaLowRemainingCount" class="text-[#92400E] font-num tabular-nums">3</strong> ข้อสุดท้าย — ซ้อมต่อได้ลื่นๆ ด้วยแพ็กเติมเครดิต <strong>59 ฿</strong> (+100 ข้อ) หรือ <strong>PRO 199 ฿</strong> ไม่อั้นครับ
           </span>
         </div>
-        <button type="button" onclick="openProModal()" class="touch-btn min-h-[36px] bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] border border-[#F59E0B]/40 font-bold px-3 py-1.5 rounded-xl flex-shrink-0 whitespace-nowrap">
+        <button type="button" onclick="openProModal()" class="touch-btn min-h-[44px] bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] border border-[#F59E0B]/40 font-bold px-3.5 py-2 rounded-xl flex-shrink-0 whitespace-nowrap">
           ดูแพ็กเกจ →
         </button>
       </div>
@@ -614,17 +598,17 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="openProModal(59)" class="touch-btn flex-1 min-h-[40px] bg-white hover:bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] font-bold px-2 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs whitespace-nowrap">
+          <button type="button" onclick="openProModal(59)" class="touch-btn flex-1 min-h-[44px] bg-white hover:bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] font-bold px-2 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs whitespace-nowrap">
             ⚡ เติม 100 ข้อ (59 ฿)
           </button>
-          <button type="button" onclick="openProModal(199)" class="touch-btn flex-1 min-h-[40px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold px-2 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs shadow-xs whitespace-nowrap">
+          <button type="button" onclick="openProModal(199)" class="touch-btn flex-1 min-h-[44px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold px-2 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs shadow-xs whitespace-nowrap">
             👑 อัปเกรด PRO (199 ฿)
           </button>
         </div>
       </div>
 
       <!-- DIGITAL OFFICIAL EXAM SHEET (Paper Precision × Modern AI Tech • Anti-Copy Protected) -->
-      <article id="examSheetCard" class="exam-sheet no-copy-zone rounded-3xl p-4 sm:p-5 scroll-mt-32">
+      <article id="examSheetCard" class="exam-sheet no-copy-zone rounded-3xl p-3.5 sm:p-4 scroll-mt-24">
         <!-- Subtle Official + Dynamic User Watermark -->
         <div class="exam-watermark" aria-hidden="true">
           <div class="exam-watermark-inner">
@@ -636,7 +620,7 @@
 
         <div class="relative z-10">
           <!-- Official Exam Paper Header Bar -->
-          <div class="border-b border-[#CBD5E1] pb-3 mb-4 space-y-2">
+          <div class="border-b border-[#CBD5E1] pb-2 mb-2.5 space-y-1.5">
             <div class="flex items-center justify-between gap-2 text-xs">
               <span class="font-exam font-bold text-[#0F172A] tracking-tight">
                 แบบทดสอบเสมือนจริง • ครูผู้ช่วย สพฐ.
@@ -646,13 +630,13 @@
               </span>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span id="qSubjectBadge" class="inline-flex items-center bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] text-xs px-2.5 py-0.5 rounded-full font-bold">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span id="qSubjectBadge" class="inline-flex items-center bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] text-[11px] sm:text-xs px-2 py-0.5 rounded-full font-bold">
                 พ.ร.บ. ระเบียบข้าราชการครูฯ 2547
               </span>
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span id="qSubtopic" class="text-xs bg-[#FAF8F5] text-[#475569] px-2.5 py-0.5 rounded-full border border-[#E2E8F0] font-medium">โทษทางวินัย</span>
-                <div id="qTrapWarning" class="inline-flex items-center gap-1 bg-rose-50 text-rose-700 border border-rose-200 text-xs px-2.5 py-0.5 rounded-full font-bold">
+                <span id="qSubtopic" class="text-[11px] sm:text-xs bg-[#FAF8F5] text-[#475569] px-2 py-0.5 rounded-full border border-[#E2E8F0] font-medium">โทษทางวินัย</span>
+                <div id="qTrapWarning" class="inline-flex items-center gap-1 bg-rose-50 text-rose-700 border border-rose-200 text-[11px] sm:text-xs px-2 py-0.5 rounded-full font-bold">
                   <span aria-hidden="true">⚠️</span>
                   <span>จุดดักผิด <span id="trapPercent" class="font-num tabular-nums">82%</span></span>
                 </div>
@@ -661,19 +645,19 @@
           </div>
 
           <!-- Formal Exam Question Stem (Sarabun Typography) -->
-          <h2 class="font-exam text-[17px] sm:text-[18px] font-bold text-[#0F172A] leading-[1.8] mb-4">
+          <h2 class="font-exam text-[16px] sm:text-[18px] font-bold text-[#0F172A] leading-[1.65] mb-3">
             <span id="questionInlineNum" class="font-num tabular-nums text-[#1D4ED8] mr-1">1.</span><span id="questionText">กำลังโหลดข้อสอบ...</span>
           </h2>
 
           <!-- 4 Choices in OMR 2B Bubble Style -->
-          <div id="optionsContainer" class="space-y-2" role="group" aria-label="ตัวเลือกคำตอบแบบฝนวงกลม">
+          <div id="optionsContainer" class="space-y-1.5" role="group" aria-label="ตัวเลือกคำตอบแบบฝนวงกลม">
             <!-- Generated Dynamically -->
           </div>
 
           <!-- Subtle Paper Footer Note + Bookmark Action -->
-          <div class="mt-4 pt-2.5 border-t border-dashed border-[#CBD5E1] flex items-center justify-between gap-2 text-xs text-[#64748B]">
+          <div class="mt-3 pt-2 border-t border-dashed border-[#CBD5E1] flex items-center justify-between gap-2 text-xs text-[#64748B]">
             <span class="font-exam leading-snug">✎ แตะฝนคำตอบที่ถูกต้องที่สุด</span>
-            <button type="button" id="bookmarkBtn" onclick="toggleCurrentBookmark()" class="touch-btn min-h-[36px] inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-[#E2E8F0] bg-[#FAF8F5] hover:bg-[#FEF9EF] text-[#475569] font-semibold flex-shrink-0">
+            <button type="button" id="bookmarkBtn" onclick="toggleCurrentBookmark()" class="touch-btn min-h-[44px] inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#E2E8F0] bg-[#FAF8F5] hover:bg-[#FEF9EF] text-[#475569] font-semibold flex-shrink-0">
               <span id="bookmarkIcon" aria-hidden="true">🔖</span>
               <span id="bookmarkLabel">คั่นหน้า</span>
             </button>
@@ -682,8 +666,8 @@
       </article>
 
       <!-- INSTANT AI TUTOR 4-DIMENSION FEEDBACK BOX (Anti-Copy + Dynamic Watermark) -->
-      <div id="aiFeedbackBox" class="hidden transition-all duration-300 no-copy-zone mb-16 scroll-mt-32" aria-live="polite">
-        <div class="editorial-card rounded-3xl p-5 relative overflow-hidden border-2" id="feedbackBorder">
+      <div id="aiFeedbackBox" class="hidden transition-all duration-300 no-copy-zone mb-16 scroll-mt-24" aria-live="polite">
+        <div class="editorial-card rounded-3xl p-4 sm:p-5 relative overflow-hidden border-2" id="feedbackBorder">
           <!-- Dynamic Personalized Watermark -->
           <div class="feedback-watermark" aria-hidden="true">
             <div class="feedback-watermark-line dynamic-watermark-id">KruRank • Member</div>
@@ -695,7 +679,7 @@
           <div class="flex items-start gap-3 mb-3">
             <!-- Kru Aon Avatar -->
             <div id="tutorAvatar" class="relative w-12 h-12 rounded-2xl p-0.5 bg-[#EFF6FF] border border-[#BFDBFE] shadow-xs flex-shrink-0">
-              <img src="assets/me.png?v=2" alt="ครูอ้น ติวเตอร์" class="w-full h-full object-cover rounded-[14px] bg-white" onerror="this.src='https://www.aiaon.tech/me.png'">
+              <img src="assets/me.webp?v=2" width="48" height="48" loading="lazy" decoding="async" alt="ครูอ้น ติวเตอร์" class="w-full h-full object-cover rounded-[14px] bg-white" onerror="this.src='assets/me.png?v=2'">
               <span id="tutorEmojiBadge" class="absolute -bottom-1 -right-1 text-sm" aria-hidden="true">👨‍🏫</span>
             </div>
 
@@ -749,15 +733,15 @@
               KruRank PRO: ซ้อมไม่อั้น + ห้องสอบจำลองจับเวลา
             </h3>
             <p class="text-xs text-[#475569]">
-              ทำข้อสอบไม่อั้นทุกวิชา + ห้องสอบเสมือนจริง + แถมฟรีชีต 10 จุดหลอก (PDF) จ่ายครั้งเดียวตลอดฤดูกาลสอบ
+              ทำข้อสอบแกนหลัก ภาค ก + ภาค ข ไม่อั้น (220 ข้อ • ไม่รวมวิชาเอก Add-on) + ห้องสอบเสมือนจริง + แถมฟรีชีต 10 จุดหลอก (PDF) ตลอดฤดูกาลสอบ 2569–2570
             </p>
           </div>
           <div class="flex sm:flex-col gap-2 flex-shrink-0">
             <button type="button" onclick="openProModal(199)" class="touch-btn flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold whitespace-nowrap">
               ปลดล็อก 199 ฿
             </button>
-            <a href="/teacher-prep" class="touch-btn flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-[#EFF6FF] border border-[#E2E8F0] text-[#1D4ED8] text-xs font-bold inline-flex items-center justify-center whitespace-nowrap">
-              ดูรายละเอียด
+            <a href="/refund" class="touch-btn flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-[#EFF6FF] border border-[#E2E8F0] text-[#1D4ED8] text-xs font-bold inline-flex items-center justify-center whitespace-nowrap">
+              เงื่อนไข / คืนเงิน
             </a>
           </div>
         </div>
@@ -768,7 +752,7 @@
       <!-- Creator Trust Card -->
       <div class="editorial-card rounded-3xl p-4 flex items-center gap-3">
         <div class="w-12 h-12 rounded-2xl p-0.5 bg-[#EFF6FF] border border-[#BFDBFE] flex-shrink-0">
-          <img src="assets/dev-aon.png" alt="ครูอ้น จิรวัฒน์ เดชเส้ง" class="w-full h-full object-cover rounded-[14px]" onerror="this.src='https://www.aiaon.tech/me.png'">
+          <img src="assets/dev-aon.webp" width="48" height="48" loading="lazy" decoding="async" alt="ครูอ้น จิรวัฒน์ เดชเส้ง" class="w-full h-full object-cover rounded-[14px]" onerror="this.src='assets/dev-aon.png'">
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
@@ -831,11 +815,12 @@
               <span id="stickyPlayerName" class="truncate">คุณครู (คุณเอง)</span>
               <span id="stickyPlayerProBadge" class="hidden inline-flex items-center gap-0.5 text-[11px] bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] text-[#78350F] border border-[#D4AF37]/70 px-2 py-0.5 rounded-full font-extrabold">👑 PRO</span>
               <span id="stickyPlayerMajor" class="text-xs bg-white border border-[#BFDBFE] px-2 py-0.5 rounded-full text-[#1D4ED8] font-semibold">ดนตรีสากล</span>
-              <button type="button" onclick="openProfileModal()" class="text-xs text-[#2563EB] hover:underline font-semibold">✏️ แก้ไข</button>
+              <button type="button" onclick="openProfileModal()" class="touch-btn min-h-[44px] px-2.5 -my-2 inline-flex items-center text-xs text-[#2563EB] hover:underline font-semibold">✏️ แก้ไข</button>
             </div>
             <div class="text-xs text-[#475569] mt-0.5">
               แม่นยำ <span id="stickyPlayerAcc" class="text-emerald-700 font-bold font-num tabular-nums">0%</span> (ถูก <span id="stickyPlayerCorrect" class="font-num tabular-nums font-bold">0/0</span> ข้อ) • <span id="stickyPlayerArea">สพม.สงขลา สตูล</span>
             </div>
+            <div id="stickyPlayerPodiumHint" class="hidden text-[11px] text-[#1D4ED8] font-semibold mt-0.5"></div>
           </div>
         </div>
         <button type="button" onclick="switchTab('quiz')" class="touch-btn min-h-[44px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-3.5 rounded-xl shadow-xs flex-shrink-0">
@@ -888,7 +873,7 @@
         <!-- Dynamic Personalized Advice Box -->
         <div class="bg-[#FAF8F5] rounded-2xl p-3.5 border border-[#E2E8F0] flex items-start gap-3">
           <div class="w-10 h-10 rounded-xl p-0.5 bg-[#EFF6FF] border border-[#BFDBFE] flex-shrink-0">
-            <img src="assets/me.png?v=2" alt="ครูอ้น" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='https://www.aiaon.tech/me.png'">
+            <img src="assets/me.webp?v=2" width="40" height="40" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/me.png?v=2'">
           </div>
           <div>
             <span class="text-xs font-extrabold text-[#1D4ED8]">คำแนะนำเฉพาะบุคคลจากครูอ้น</span>
@@ -917,10 +902,10 @@
             <strong>☁️ เก็บประวัติข้ามเครื่องฟรี:</strong> ล็อกอิน LINE หรือ Google เพื่อซิงค์ข้อที่พลาดบ่อย คั่นหน้า และเครดิตไว้ใช้ได้ทั้งมือถือและคอมฯ
           </div>
           <div class="flex items-center gap-2 flex-shrink-0">
-            <a href="/api/auth/line/start?next=/krurank" class="touch-btn min-h-[40px] bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold px-3 py-2 rounded-xl inline-flex items-center justify-center gap-1 whitespace-nowrap">
+            <a href="/api/auth/line/start?next=/krurank" class="touch-btn min-h-[44px] bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold px-3.5 py-2 rounded-xl inline-flex items-center justify-center gap-1 whitespace-nowrap">
               <span>LINE</span>
             </a>
-            <a href="/login?next=/krurank" class="touch-btn min-h-[40px] bg-white hover:bg-[#F8FAFC] border border-[#BFDBFE] text-[#1D4ED8] font-bold px-3 py-2 rounded-xl inline-flex items-center justify-center gap-1 whitespace-nowrap">
+            <a href="/login?next=/krurank" class="touch-btn min-h-[44px] bg-white hover:bg-[#F8FAFC] border border-[#BFDBFE] text-[#1D4ED8] font-bold px-3.5 py-2 rounded-xl inline-flex items-center justify-center gap-1 whitespace-nowrap">
               <span>🔐 Google</span>
             </a>
           </div>
@@ -937,7 +922,7 @@
         <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E2E8F0]">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-10 h-10 rounded-xl p-0.5 bg-[#EFF6FF] border border-[#BFDBFE] flex-shrink-0">
-              <img src="assets/me.png?v=2" alt="ครูอ้น" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='https://www.aiaon.tech/me.png'">
+              <img src="assets/me.webp?v=2" width="40" height="40" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/me.png?v=2'">
             </div>
             <div class="min-w-0">
               <h2 class="font-bold text-sm text-[#0F172A] flex items-center gap-1.5">
@@ -959,7 +944,7 @@
         <div id="chatHistory" class="flex-1 overflow-y-auto py-3.5 space-y-3 pr-1 text-sm">
           <div class="flex items-start gap-2.5">
             <div class="w-8 h-8 rounded-xl overflow-hidden flex-shrink-0 border border-[#BFDBFE]">
-              <img src="assets/me.png?v=2" alt="ครูอ้น" class="w-full h-full object-cover" onerror="this.src='https://www.aiaon.tech/me.png'">
+              <img src="assets/me.webp?v=2" width="32" height="32" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover" onerror="this.src='assets/me.png?v=2'">
             </div>
             <div class="bg-[#FAF8F5] text-[#1E293B] p-3.5 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed border border-[#E2E8F0]">
               สวัสดีครับคุณครู! ครูอ้นพร้อมช่วยตอบทุกข้อสงสัยเกี่ยวกับข้อสอบครูผู้ช่วย สพฐ. ภาค ก และวิชาเอกครับ สงสัยกฎหมายมาตราไหน หรืออยากได้สูตรจำจุดหลอก พิมพ์ถามครูอ้นได้เลยครับ!
@@ -1019,7 +1004,7 @@
   <div id="proModal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle" onclick="if(event.target===this) closeProModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4">
     <div onclick="event.stopPropagation()" class="editorial-card rounded-3xl max-w-md md:max-w-3xl w-full p-4 pb-8 md:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto border-[#FDE68A]">
 
-      <button type="button" onclick="closeProModal()" aria-label="ปิดหน้าต่างอัปเกรด" class="touch-btn absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] flex items-center justify-center text-base font-bold z-10">
+      <button type="button" onclick="closeProModal()" aria-label="ปิดหน้าต่างอัปเกรด" class="touch-btn absolute top-3 right-3 w-11 h-11 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] flex items-center justify-center text-base font-bold z-10">
         ✕
       </button>
 
@@ -1044,7 +1029,7 @@
             <button type="button" onclick="selectPlan(59)" id="plan-59" class="touch-btn border border-[#E2E8F0] bg-white p-3 rounded-2xl hover:border-[#2563EB] transition-all text-center">
               <div class="text-xs text-[#1D4ED8] font-bold">⚡ โควตาซ้อมเพิ่ม</div>
               <div class="text-lg font-extrabold text-[#0F172A] font-num tabular-nums my-0.5">59 ฿</div>
-              <div class="text-[11px] text-[#475569] font-medium">+100 ข้อ ใช้ได้ทุกวิชา</div>
+              <div class="text-[11px] text-[#475569] font-medium">+100 ข้อ แกนหลัก ภาค ก+ข</div>
             </button>
 
             <button type="button" onclick="selectPlan(199)" id="plan-199" class="touch-btn border-2 border-[#F59E0B] bg-[#FEF9EF] p-3 rounded-2xl transition-all shadow-sm relative text-center">
@@ -1056,13 +1041,21 @@
                 <span class="text-lg font-extrabold text-[#0F172A] font-num tabular-nums">199 ฿</span>
                 <span class="text-xs text-[#64748B] line-through font-num">399</span>
               </div>
-              <div class="text-xs text-emerald-700 font-bold">ไม่อั้น + ห้องสอบจำลอง</div>
+              <div class="text-xs text-emerald-700 font-bold">ภาค ก+ข ไม่อั้น + สอบจำลอง</div>
             </button>
           </div>
 
-          <!-- Dynamic Perks List (Updates when switching 59 THB vs 390 THB — P0-1) -->
+          <!-- Dynamic Perks List (Updates when switching 59 THB vs 199 THB vs Major Add-on) -->
           <div id="proModalPerks" class="bg-[#FAF8F5] rounded-2xl p-3.5 border border-[#E2E8F0] text-xs space-y-2 text-[#1E293B]">
             <!-- Rendered dynamically by renderPlanDetails() -->
+          </div>
+
+          <!-- Clear 3-Tier Pricing Clarification Box (P1-3: Zero ambiguity between 59 / 199 / Major Add-on) -->
+          <div class="bg-white rounded-2xl p-3 border border-[#E2E8F0] text-[11px] text-[#475569] space-y-1">
+            <div class="font-extrabold text-[#0F172A] text-xs mb-1">📋 เทียบแพ็กเกจ KruRank ชัดเจน</div>
+            <div class="flex justify-between gap-2"><span>• <strong>59 ฿:</strong> เครดิต +100 ข้อ (ภาค ก+ข)</span><span class="font-semibold text-[#1D4ED8] flex-shrink-0">ไม่หมดอายุ</span></div>
+            <div class="flex justify-between gap-2"><span>• <strong>PRO 199 ฿:</strong> ภาค ก+ข ไม่อั้น + สอบจำลอง + PDF</span><span class="font-semibold text-[#92400E] flex-shrink-0">ฤดูกาล 69–70</span></div>
+            <div class="flex justify-between gap-2"><span>• <strong>วิชาเอก Add-on:</strong> 100 ข้อ/เอก + สอบเฉพาะเอก</span><span class="font-semibold text-emerald-700 flex-shrink-0">149 ฿ (PRO 99 ฿)</span></div>
           </div>
 
           <!-- Bonus PDF Delivery Instructions (Visible for 199 THB PRO — P0-3) -->
@@ -1087,11 +1080,11 @@
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <a href="/api/auth/line/start?next=/krurank" onclick="saveLastAuthProvider('line')" id="proGateLineBtn" class="touch-btn w-full min-h-[42px] bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap">
+              <a href="/api/auth/line/start?next=/krurank" onclick="saveLastAuthProvider('line')" id="proGateLineBtn" class="touch-btn w-full min-h-[44px] bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap">
                 <span>💬 เข้าด้วย LINE (1 คลิก)</span>
                 <span id="proGateLastLineBadge" class="hidden text-[10px] bg-[#052E16] text-white px-1.5 py-0.5 rounded-full">ล่าสุด</span>
               </a>
-              <a href="/login?next=/krurank" id="proGateGoogleBtn" class="touch-btn w-full min-h-[42px] bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap">
+              <a href="/login?next=/krurank" id="proGateGoogleBtn" class="touch-btn w-full min-h-[44px] bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap">
                 <span aria-hidden="true">🔐</span>
                 <span>เข้าด้วย Google</span>
                 <span id="proGateLastGoogleBadge" class="hidden text-[10px] bg-[#FEF3C7] text-[#78350F] px-1.5 py-0.5 rounded-full font-extrabold">ล่าสุด</span>
@@ -1142,11 +1135,11 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2 mt-2.5 pt-2.5 border-t border-[#E2E8F0]">
-              <button type="button" onclick="copyPromptPayNumber()" class="touch-btn min-h-[42px] bg-white hover:bg-[#F1F5F9] text-[#0F172A] font-semibold text-[11px] sm:text-xs py-2 px-2 rounded-xl flex items-center justify-center gap-1 border border-[#CBD5E1] whitespace-nowrap">
+              <button type="button" onclick="copyPromptPayNumber()" class="touch-btn min-h-[44px] bg-white hover:bg-[#F1F5F9] text-[#0F172A] font-semibold text-[11px] sm:text-xs py-2 px-2 rounded-xl flex items-center justify-center gap-1 border border-[#CBD5E1] whitespace-nowrap">
                 <span aria-hidden="true">📋</span>
                 <span>คัดลอกพร้อมเพย์</span>
               </button>
-              <button type="button" onclick="downloadQrCode()" class="touch-btn min-h-[42px] bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] font-semibold text-[11px] sm:text-xs py-2 px-2 rounded-xl flex items-center justify-center gap-1 border border-[#BFDBFE] whitespace-nowrap">
+              <button type="button" onclick="downloadQrCode()" class="touch-btn min-h-[44px] bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] font-semibold text-[11px] sm:text-xs py-2 px-2 rounded-xl flex items-center justify-center gap-1 border border-[#BFDBFE] whitespace-nowrap">
                 <span aria-hidden="true">💾</span>
                 <span>บันทึกภาพ QR</span>
               </button>
@@ -1162,7 +1155,7 @@
               <span class="text-emerald-700 font-bold whitespace-nowrap">ตรวจสลิปอัตโนมัติ 5 ชั้น</span>
             </div>
 
-            <input type="file" id="slipFileInput" accept="image/*" class="hidden" onchange="handleSlipFileSelect(event)">
+            <input type="file" id="slipFileInput" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleSlipFileSelect(event)">
 
             <!-- State 1: Dropzone -->
             <button type="button" id="slipDropzone" onclick="handleSlipDropzoneClick()" class="touch-btn w-full border-2 border-dashed border-[#CBD5E1] hover:border-[#2563EB] bg-[#FAF8F5] hover:bg-[#EFF6FF]/40 rounded-2xl p-3.5 text-center transition-all">
@@ -1223,8 +1216,11 @@
       </div>
 
       <!-- Footer Links -->
-      <div class="flex items-center justify-between mt-4 pt-3 border-t border-[#E2E8F0] text-xs">
-        <a href="/teacher-prep" class="text-[#1D4ED8] hover:underline font-semibold">ดูรายละเอียดแพ็กเกจทั้งหมด →</a>
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-[#E2E8F0] text-xs">
+        <div class="flex items-center gap-3 flex-wrap">
+          <a href="/refund" target="_blank" rel="noopener noreferrer" class="text-[#475569] hover:text-[#0F172A] hover:underline font-semibold">🛡️ นโยบายการคืนเงิน</a>
+          <a href="/teacher-prep" class="text-[#1D4ED8] hover:underline font-semibold">ดูชุดติว PDF/E-Book เพิ่มเติม →</a>
+        </div>
         <button type="button" id="devResetBtn" data-admin-only="true" onclick="devResetProState()" class="hidden text-[#64748B] hover:text-[#92400E] underline">
           รีเซ็ตสถานะฟรี
         </button>
@@ -1235,7 +1231,7 @@
   <!-- ==================== PRO WELCOME CELEBRATION & DIGITAL PRO PASS MODAL (Native <dialog> • Warm Ivory & Champagne Gold) ==================== -->
   <dialog id="proWelcomeDialog" closedby="any" aria-labelledby="proWelcomeTitle" class="krurank-dialog">
     <div class="editorial-card rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-[#E7C97A] bg-[#FFFDF7] relative max-h-[90dvh] overflow-y-auto space-y-4">
-      <button type="button" onclick="closeProWelcomeDialog()" aria-label="ปิดหน้าต่างบัตรสมาชิก PRO" class="touch-btn absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-[#FAF8F5] hover:bg-[#FEF3C7] border border-[#E7C97A] text-[#78350F] flex items-center justify-center text-base font-bold z-10">
+      <button type="button" onclick="closeProWelcomeDialog()" aria-label="ปิดหน้าต่างบัตรสมาชิก PRO" class="touch-btn absolute top-3 right-3 w-11 h-11 rounded-full bg-[#FAF8F5] hover:bg-[#FEF3C7] border border-[#E7C97A] text-[#78350F] flex items-center justify-center text-base font-bold z-10">
         ✕
       </button>
 
@@ -1248,7 +1244,7 @@
           ปลดล็อก KruRank PRO สำเร็จ!
         </h1>
         <p id="proWelcomeSubtitle" class="text-xs text-[#475569] mt-1 leading-relaxed">
-          สิทธิ์ของคุณครูเปิดใช้งานถาวรแล้วทั้งมือถือและคอมพิวเตอร์
+          สิทธิ์ของคุณครูเปิดใช้งานตลอดฤดูกาลสอบ 2569–2570 แล้ว (ผูกบัญชีถาวรข้ามเครื่อง)
         </p>
       </div>
 
@@ -1257,7 +1253,7 @@
         <div class="flex items-center justify-between gap-2 relative z-10">
           <div class="flex items-center gap-2 min-w-0">
             <div class="w-9 h-9 rounded-xl bg-white/95 border border-[#D4AF37] p-0.5 shadow-xs flex-shrink-0">
-              <img src="assets/icon.png" alt="KruRank PRO" class="w-full h-full object-cover rounded-[9px]" onerror="this.src='https://www.aiaon.tech/icon.png'">
+              <img src="assets/icon.webp" width="36" height="36" loading="lazy" decoding="async" alt="KruRank PRO" class="w-full h-full object-cover rounded-[9px]" onerror="this.src='assets/icon.png'">
             </div>
             <div class="min-w-0">
               <div class="text-[11px] font-extrabold tracking-wider text-[#92400E] uppercase">
@@ -1307,7 +1303,7 @@
       <!-- Warm Kru Aon Blessing -->
       <div class="bg-[#FAF8F5] border border-[#E2E8F0] rounded-2xl p-3 flex items-center gap-2.5 text-xs">
         <div class="w-9 h-9 rounded-xl p-0.5 bg-white border border-[#E7C97A] flex-shrink-0">
-          <img src="assets/me.png?v=2" alt="ครูอ้น" class="w-full h-full object-cover rounded-[9px]" onerror="this.src='https://www.aiaon.tech/me.png'">
+          <img src="assets/me.webp?v=2" width="36" height="36" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover rounded-[9px]" onerror="this.src='assets/me.png?v=2'">
         </div>
         <p class="text-[#1E293B] leading-snug">
           <strong class="text-[#92400E]">ครูอ้น:</strong> ขอบคุณที่ร่วมเดินทางไปด้วยกันครับ ขอให้คุณครูซ้อมอย่างมั่นใจและ<strong>สอบได้บรรจุสมความตั้งใจนะครับ!</strong>
@@ -1331,11 +1327,11 @@
   <!-- ==================== ASK AI MORE MODAL ==================== -->
   <div id="askAiModal" role="dialog" aria-modal="true" aria-labelledby="askAiModalTitle" onclick="if(event.target===this) closeAskAiModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="editorial-card rounded-3xl max-w-md w-full p-5 shadow-2xl relative">
-      <button type="button" onclick="closeAskAiModal()" aria-label="ปิดหน้าต่างถามครูอ้น AI" class="touch-btn absolute top-4 right-4 w-10 h-10 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
+      <button type="button" onclick="closeAskAiModal()" aria-label="ปิดหน้าต่างถามครูอ้น AI" class="touch-btn absolute top-3.5 right-3.5 w-11 h-11 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
 
-      <div class="flex items-center gap-2.5 mb-3 pr-10">
+      <div class="flex items-center gap-2.5 mb-3 pr-12">
         <div class="w-10 h-10 rounded-xl p-0.5 bg-[#EFF6FF] border border-[#BFDBFE] flex-shrink-0">
-          <img src="assets/me.png?v=2" alt="ครูอ้น" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='https://www.aiaon.tech/me.png'">
+          <img src="assets/me.webp?v=2" width="40" height="40" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/me.png?v=2'">
         </div>
         <h3 id="askAiModalTitle" class="font-extrabold text-base text-[#0F172A]">ถามครูอ้น AI เฉพาะข้อนี้</h3>
       </div>
@@ -1365,7 +1361,7 @@
   <!-- ==================== MOCK EXAM MINI-PREVIEW MODAL (For Free Users — P1-1) ==================== -->
   <div id="mockPreviewModal" role="dialog" aria-modal="true" aria-labelledby="mockPreviewTitle" onclick="if(event.target===this) closeMockPreviewModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4">
     <div class="editorial-card rounded-3xl max-w-md w-full p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto border-[#FDE68A]">
-      <button type="button" onclick="closeMockPreviewModal()" aria-label="ปิดตัวอย่างห้องสอบจำลอง" class="touch-btn absolute top-4 right-4 w-10 h-10 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] flex items-center justify-center text-base font-bold">
+      <button type="button" onclick="closeMockPreviewModal()" aria-label="ปิดตัวอย่างห้องสอบจำลอง" class="touch-btn absolute top-3.5 right-3.5 w-11 h-11 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] flex items-center justify-center text-base font-bold">
         ✕
       </button>
 
@@ -1461,7 +1457,7 @@
           <span id="mockSetupBadge" class="text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-3 py-1 rounded-full">
             ⏱️ ห้องสอบจำลองเสมือนจริง
           </span>
-          <button type="button" onclick="closeMock(true)" aria-label="ปิดห้องสอบจำลอง" class="touch-btn w-10 h-10 rounded-full bg-white border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
+          <button type="button" onclick="closeMock(true)" aria-label="ปิดห้องสอบจำลอง" class="touch-btn w-11 h-11 rounded-full bg-white border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
         </div>
 
         <!-- Official A4-Inspired Exam Cover Sheet -->
@@ -1591,7 +1587,7 @@
       <div id="mockResult" class="hidden space-y-4">
         <div class="flex justify-between items-center">
           <h3 class="font-extrabold text-lg text-[#0F172A]">📊 ผลสอบจำลอง</h3>
-          <button type="button" onclick="closeMock(false)" aria-label="ปิดผลสอบจำลอง" class="touch-btn w-10 h-10 rounded-full bg-white border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
+          <button type="button" onclick="closeMock(false)" aria-label="ปิดผลสอบจำลอง" class="touch-btn w-11 h-11 rounded-full bg-white border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
         </div>
         <div class="editorial-card rounded-3xl p-6 text-center border-2 border-[#BFDBFE]">
           <div id="mockResultCandidate" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-3 py-1 rounded-full mb-2.5">
@@ -1632,7 +1628,7 @@
     <div class="editorial-card rounded-3xl max-w-sm w-full p-5 shadow-2xl max-h-[94vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-3">
         <h4 id="shareModalTitle" class="font-extrabold text-[#0F172A] text-base">📸 การ์ดคะแนนของคุณครู</h4>
-        <button type="button" onclick="closeShareModal()" aria-label="ปิดหน้าต่างการ์ดคะแนน" class="touch-btn w-10 h-10 rounded-full bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
+        <button type="button" onclick="closeShareModal()" aria-label="ปิดหน้าต่างการ์ดคะแนน" class="touch-btn w-11 h-11 rounded-full bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
       </div>
       <div class="relative mb-3 rounded-2xl overflow-hidden border border-[#E2E8F0] bg-[#FAF8F5]" style="aspect-ratio:1080/1920; max-height:56vh; margin-left:auto; margin-right:auto;">
         <div id="shareCanvasLoading" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-[#FAF8F5]/95 text-[#475569] text-xs font-semibold p-4 text-center">
@@ -1657,13 +1653,13 @@
           <span aria-hidden="true">👤</span>
           <span>ข้อมูลว่าที่ครูผู้ช่วยของคุณ</span>
         </h4>
-        <button type="button" onclick="closeProfileModal()" aria-label="ปิดหน้าต่างข้อมูลโปรไฟล์" class="touch-btn w-10 h-10 rounded-full bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
+        <button type="button" onclick="closeProfileModal()" aria-label="ปิดหน้าต่างข้อมูลโปรไฟล์" class="touch-btn w-11 h-11 rounded-full bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
       </div>
 
       <!-- Warm Welcome Greeting from Kru Aon -->
       <div id="profileKruAonGreeting" class="bg-[#FEF9EF] border border-[#FDE68A] rounded-2xl p-3 mb-3.5 flex items-start gap-2.5">
         <div class="w-10 h-10 rounded-xl p-0.5 bg-white border border-[#FDE68A] flex-shrink-0">
-          <img src="assets/me.png?v=2" alt="ครูอ้น จิรวัฒน์" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='https://www.aiaon.tech/me.png'">
+          <img src="assets/me.webp?v=2" width="40" height="40" loading="lazy" decoding="async" alt="ครูอ้น จิรวัฒน์" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/me.png?v=2'">
         </div>
         <div class="min-w-0 flex-1 text-xs leading-relaxed">
           <div class="font-extrabold text-[#92400E]">👋 สวัสดีครับคุณครู! ยินดีต้อนรับสู่ KruRank</div>
@@ -1759,7 +1755,7 @@
           <span aria-hidden="true">📊</span>
           <span>เชื่อมต่อ Google Sheets</span>
         </h4>
-        <button type="button" onclick="closeBackendModal()" aria-label="ปิดหน้าต่างตั้งค่า Google Sheets" class="touch-btn w-10 h-10 rounded-full bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
+        <button type="button" onclick="closeBackendModal()" aria-label="ปิดหน้าต่างตั้งค่า Google Sheets" class="touch-btn w-11 h-11 rounded-full bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
       </div>
       <p class="text-[#475569] text-xs mb-3 leading-relaxed">
         วาง URL ของ Google Apps Script Web App (ลงท้ายด้วย <code class="text-[#1D4ED8] font-mono">/exec</code>) เพื่อซิงค์คะแนน ทำเนียบ และสิทธิ์ PRO อัตโนมัติ
@@ -1786,7 +1782,7 @@
     <div class="editorial-card rounded-3xl max-w-sm w-full p-5 shadow-2xl">
       <div class="flex justify-between items-center mb-2">
         <h4 id="apiKeyModalTitle" class="font-extrabold text-[#0F172A] text-base">🔑 ตั้งค่า Gemini API Key</h4>
-        <button type="button" onclick="closeApiKeyModal()" aria-label="ปิดหน้าต่างตั้งค่า API Key" class="touch-btn w-10 h-10 rounded-full bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
+        <button type="button" onclick="closeApiKeyModal()" aria-label="ปิดหน้าต่างตั้งค่า API Key" class="touch-btn w-11 h-11 rounded-full bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
       </div>
       <p class="text-[#475569] text-xs mb-3 leading-relaxed">
         ระบบเชื่อมต่อครูอ้น AI จากเซิร์ฟเวอร์อัตโนมัติอยู่แล้ว (สามารถใส่ API Key ส่วนตัวเพิ่มเพื่อใช้สำรองได้)
@@ -2257,7 +2253,11 @@
     }
     function myOverallRank() {
       syncCurrentPlayerLeaderboardEntry();
-      const all = [...MOCK_LEADERBOARD].sort((a, b) => b.scoreRate - a.scoreRate || b.totalCorrect - a.totalCorrect);
+      const MIN_PODIUM_ANSWERED = 15;
+      if ((myStats.answered || 0) < MIN_PODIUM_ANSWERED) return null;
+      const all = [...MOCK_LEADERBOARD]
+        .filter(p => (p.totalAnswered || 0) >= MIN_PODIUM_ANSWERED)
+        .sort((a, b) => b.scoreRate - a.scoreRate || b.totalCorrect - a.totalCorrect);
       const idx = all.findIndex(p => p.isCurrentPlayer);
       return idx >= 0 ? idx + 1 : null;
     }
@@ -2291,10 +2291,10 @@
         bar.className = 'rounded-2xl p-3 bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
         txt.className = 'text-emerald-900 leading-snug';
         txt.innerHTML = `✓ <strong>ปลดล็อก${MAJOR_ADDON_LABELS[mKey] || 'วิชาเอกนี้'}แล้ว</strong> — ซ้อมไม่อั้น + เข้าห้องสอบจำลองเฉพาะเอกได้เลยครับ`;
-        btn.className = 'touch-btn min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs whitespace-nowrap flex-shrink-0';
+        btn.className = 'touch-btn min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs whitespace-nowrap flex-shrink-0';
         btn.innerText = '⏱️ สอบจำลองเอกนี้';
       } else {
-        bar.className = 'rounded-2xl p-3 bg-[#FEF9EF] border border-[#FDE68A] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
+        bar.className = 'rounded-2xl p-2.5 bg-[#FEF9EF] border border-[#FDE68A] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
         txt.className = 'text-[#78350F] leading-snug';
         const lockedNote = lastMajorMeta && lastMajorMeta.key === mKey && lastMajorMeta.lockedCount > 0
           ? ` (ซ่อนอีก ${lastMajorMeta.lockedCount} ข้อ)`
@@ -2302,7 +2302,7 @@
         txt.innerHTML = isUserPro
           ? `🎁 ทดลองฟรี <strong>5 ข้อแรก</strong>${lockedNote} • สมาชิก PRO ได้สิทธิ์ปลดล็อกพิเศษ <strong>99 ฿</strong> (จาก 149 ฿)`
           : `🎁 ทดลองฟรี <strong>5 ข้อแรก</strong>${lockedNote} — ปลดล็อกคลังเต็ม + ห้องสอบจำลองเอกนี้ <strong>149 ฿</strong>`;
-        btn.className = 'touch-btn min-h-[38px] px-3 py-1.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-xs whitespace-nowrap flex-shrink-0';
+        btn.className = 'touch-btn min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-xs whitespace-nowrap flex-shrink-0';
         btn.innerText = `🔓 ปลดล็อกเอกนี้ (${price} ฿)`;
       }
     }
@@ -2489,10 +2489,10 @@
       if (!btn || !lab) return;
       const saved = bookmarkBank.includes(qId);
       if (saved) {
-        btn.className = 'touch-btn min-h-[36px] inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-[#F59E0B] bg-[#FEF3C7] text-[#78350F] font-bold flex-shrink-0';
+        btn.className = 'touch-btn min-h-[44px] inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#F59E0B] bg-[#FEF3C7] text-[#78350F] font-bold flex-shrink-0';
         lab.innerText = 'คั่นหน้าแล้ว';
       } else {
-        btn.className = 'touch-btn min-h-[36px] inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-[#E2E8F0] bg-[#FAF8F5] hover:bg-[#FEF9EF] text-[#475569] font-semibold flex-shrink-0';
+        btn.className = 'touch-btn min-h-[44px] inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#E2E8F0] bg-[#FAF8F5] hover:bg-[#FEF9EF] text-[#475569] font-semibold flex-shrink-0';
         lab.innerText = 'คั่นหน้า';
       }
     }
@@ -2597,17 +2597,17 @@
     function refreshCategoryCounts() {
       const c = coreCounts;
       const labels = {
-        partA_all: `📘 รวมภาค ก (กฎหมายการศึกษา) ทุกวิชา (${c.partA_all} ข้อ)`,
-        teacher_ethics: `⚖️ วินัยข้าราชการครู / คุรุสภา / ลงโทษนักเรียน (${c.teacher_ethics} ข้อ)`,
-        edu_law: `🏫 พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก / คนพิการ (${c.edu_law} ข้อ)`,
-        gov_law: `🏛️ กฎหมายราชการ (รธน. / ปกครอง / ละเมิด / ข้อมูลฯ) (${c.gov_law} ข้อ)`,
-        general_pa: `🌟 ความรอบรู้ / วิทยฐานะ ว.PA / จริยธรรม (${c.general_pa} ข้อ)`,
-        partB_all: `📗 รวมภาค ข (วิชาการศึกษา 75 คะแนน) ทุกหมวด (${c.partB_all} ข้อ)`,
+        partA_all: `📘 รวมภาค ก ทุกวิชา (${c.partA_all} ข้อ)`,
+        teacher_ethics: `⚖️ วินัยครู / คุรุสภา / ลงโทษ นร. (${c.teacher_ethics} ข้อ)`,
+        edu_law: `🏫 พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก (${c.edu_law} ข้อ)`,
+        gov_law: `🏛️ กฎหมายราชการ (รธน./ปกครอง) (${c.gov_law} ข้อ)`,
+        general_pa: `🌟 ความรอบรู้ / ว.PA / จริยธรรม (${c.general_pa} ข้อ)`,
+        partB_all: `📗 รวมภาค ข วิชาการศึกษา (${c.partB_all} ข้อ)`,
         edu_curriculum: `📚 หลักสูตรแกนกลางฯ & ศาสตร์การสอน (${c.edu_curriculum} ข้อ)`,
-        edu_psych: `🧠 จิตวิทยาการศึกษา & การจัดการชั้นเรียน (${c.edu_psych} ข้อ)`,
-        edu_measure: `📊 การวัดและประเมินผล & สถิติการศึกษา (${c.edu_measure} ข้อ)`,
-        edu_research_qa: `🔬 วิจัยในชั้นเรียน & ประกันคุณภาพการศึกษา (${c.edu_research_qa} ข้อ)`,
-        edu_tech_world: `💻 เทคโนโลยีดิจิทัล & บริบทโลก/เศรษฐกิจพอเพียง (${c.edu_tech_world} ข้อ)`
+        edu_psych: `🧠 จิตวิทยาการศึกษา & ชั้นเรียน (${c.edu_psych} ข้อ)`,
+        edu_measure: `📊 การวัดผล & สถิติการศึกษา (${c.edu_measure} ข้อ)`,
+        edu_research_qa: `🔬 วิจัยในชั้นเรียน & ประกันคุณภาพ (${c.edu_research_qa} ข้อ)`,
+        edu_tech_world: `💻 เทคโนโลยีดิจิทัล & บริบทโลก (${c.edu_tech_world} ข้อ)`
       };
       Object.entries(labels).forEach(([key, text]) => {
         const opt = document.getElementById(`opt-cat-${key}`);
@@ -2945,6 +2945,16 @@
       openProfileModal();
     }
 
+    function dismissGuestProfileBanner(persistSkip) {
+      const banner = document.getElementById('guestProfilePromptBanner');
+      if (banner) banner.classList.add('hidden');
+      if (persistSkip) {
+        isProfileCompleted = true;
+        localStorage.setItem('krurank_profile_onboarded', 'true');
+        if (cloudUser) scheduleCloudSync();
+      }
+    }
+
     function maybePromptOnboarding(reason) {
       if (hasPromptedOnboardingThisSession) return;
       if (isProfileCompleted || localStorage.getItem('krurank_profile_onboarded') === 'true') return;
@@ -2954,17 +2964,19 @@
         return;
       }
       hasPromptedOnboardingThisSession = true;
-      const desc = document.getElementById('profileModalDesc');
-      if (desc) {
+      // P1-4: Non-blocking inline banner instead of interrupting full-screen #profileModal mid-quiz
+      const banner = document.getElementById('guestProfilePromptBanner');
+      const txt = document.getElementById('guestProfilePromptText');
+      if (txt) {
         if (reason === 'partB') {
-          desc.innerText = 'เลือกวิชาเอกและเขต สพม./สพป. ของคุณครู (10 วินาที) เพื่อให้ระบบเทียบอันดับในวิชาเอกและเขตพื้นที่เดียวกันครับ';
+          txt.innerText = 'ตั้งชื่อและเลือกวิชาเอก/เขต สพม. (10 วิ) เพื่อเทียบอันดับในวิชาเอกเดียวกันครับ';
         } else if (reason === 'leaderboard') {
-          desc.innerText = 'ตั้งชื่อในทำเนียบแรงก์ เลือกวิชาเอก และเขต สพม./สพป. เพื่อเทียบอันดับจริงกับเพื่อนร่วมเอกและเขตเดียวกันครับ';
+          txt.innerText = 'ตั้งชื่อในทำเนียบแรงก์และเลือกเขต สพม./สพป. (10 วิ) เพื่อเทียบอันดับจริงกับเพื่อนร่วมเอกครับ';
         } else {
-          desc.innerText = 'ซ้อมครบ 3 ข้อแล้ว! ตั้งชื่อในทำเนียบแรงก์ เลือกวิชาเอก และเขต สพม./สพป. (10 วินาที) ครั้งหน้าไม่ต้องกรอกซ้ำครับ';
+          txt.innerText = 'ซ้อมครบ 3 ข้อแล้ว! ตั้งชื่อและเขต สพม./สพป. (10 วิ) เพื่อเก็บอันดับในทำเนียบครับ';
         }
       }
-      openProfileModal();
+      if (banner) banner.classList.remove('hidden');
     }
 
     function skipProfileOnboarding() {
@@ -3082,7 +3094,7 @@
       q.options.forEach((optText, i) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'touch-btn group w-full min-h-[52px] text-left bg-[#FAF8F5]/70 hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB] text-[#0F172A] font-exam text-[16px] sm:text-[17px] py-3 px-3.5 rounded-2xl flex items-start gap-3 transition-all duration-150';
+        btn.className = 'touch-btn group w-full min-h-[46px] text-left bg-[#FAF8F5]/70 hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB] text-[#0F172A] font-exam text-[15.5px] sm:text-[17px] py-2.5 px-3 rounded-2xl flex items-start gap-2.5 transition-all duration-150';
         btn.id = `optBtn-${i}`;
         btn.onclick = () => selectOption(i);
 
@@ -3091,7 +3103,7 @@
           <span id="optBubble-${i}" class="omr-bubble bg-white text-[#1E293B] group-hover:border-[#2563EB] group-hover:text-[#1D4ED8] mt-0.5">
             ${prefix}
           </span>
-          <span class="leading-[1.65] flex-1 font-medium">${optText.replace(/^[ก-ง]\.\s*/, '')}</span>
+          <span class="leading-[1.55] flex-1 font-medium">${optText.replace(/^[ก-ง]\.\s*/, '')}</span>
         `;
         container.appendChild(btn);
       });
@@ -3116,8 +3128,13 @@
       }
 
       isCheckingAnswer = true;
+      const clickedBtn = document.getElementById(`optBtn-${selectedIndex}`);
       const clickedBubble = document.getElementById(`optBubble-${selectedIndex}`);
       const origBubbleText = clickedBubble ? clickedBubble.innerText : '';
+      // P1-6: Instant 0ms tactile feedback so the user never feels a 500ms freeze
+      if (clickedBtn) {
+        clickedBtn.className = 'touch-btn w-full min-h-[46px] text-left bg-[#EFF6FF] border-2 border-[#2563EB] text-[#0F172A] font-exam text-[15.5px] sm:text-[17px] py-2.5 px-3 rounded-2xl flex items-start gap-2.5 transition-all duration-100';
+      }
       if (clickedBubble) {
         clickedBubble.innerText = '…';
         clickedBubble.className = 'omr-bubble bg-[#2563EB] border-[#2563EB] text-white mt-0.5 animate-pulse';
@@ -3263,19 +3280,19 @@
         btn.disabled = true;
 
         if (i === verified.answerIndex) {
-          btn.className = 'touch-btn w-full min-h-[52px] text-left bg-emerald-50 border-2 border-emerald-500 text-emerald-950 font-exam text-[16px] sm:text-[17px] py-3 px-3.5 rounded-2xl flex items-start gap-3 font-bold shadow-xs';
+          btn.className = 'touch-btn w-full min-h-[46px] text-left bg-emerald-50 border-2 border-emerald-500 text-emerald-950 font-exam text-[15.5px] sm:text-[17px] py-2.5 px-3 rounded-2xl flex items-start gap-2.5 font-bold shadow-xs';
           if (bubble) {
-            bubble.className = 'omr-bubble bg-emerald-600 border-emerald-600 text-white mt-0.5';
+            bubble.className = 'omr-bubble bg-emerald-700 border-emerald-700 text-white mt-0.5';
             bubble.innerText = '✓';
           }
         } else if (i === selectedIndex && !isCorrect) {
-          btn.className = 'touch-btn w-full min-h-[52px] text-left bg-rose-50 border-2 border-rose-500 text-rose-950 font-exam text-[16px] sm:text-[17px] py-3 px-3.5 rounded-2xl flex items-start gap-3 font-semibold';
+          btn.className = 'touch-btn w-full min-h-[46px] text-left bg-rose-50 border-2 border-rose-500 text-rose-950 font-exam text-[15.5px] sm:text-[17px] py-2.5 px-3 rounded-2xl flex items-start gap-2.5 font-semibold';
           if (bubble) {
             bubble.className = 'omr-bubble bg-rose-600 border-rose-600 text-white mt-0.5';
             bubble.innerText = '✕';
           }
         } else {
-          btn.className = 'touch-btn w-full min-h-[52px] text-left bg-white border border-[#E2E8F0] text-[#64748B] font-exam text-[16px] sm:text-[17px] py-3 px-3.5 rounded-2xl flex items-start gap-3 opacity-50';
+          btn.className = 'touch-btn w-full min-h-[46px] text-left bg-white border border-[#E2E8F0] text-[#64748B] font-exam text-[15.5px] sm:text-[17px] py-2.5 px-3 rounded-2xl flex items-start gap-2.5 opacity-50';
         }
       });
 
@@ -3327,9 +3344,9 @@
       const nextLabel = isOutOfQuota ? 'ปลดล็อกเพื่อทำข้อถัดไป 👑' : 'ข้อถัดไป';
       showStickyNextBar(isCorrect, nextLabel);
 
-      setTimeout(() => {
+      requestAnimationFrame(() => {
         box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 120);
+      });
     }
 
     let stickyViewingFeedback = true;
@@ -3453,6 +3470,7 @@
       syncCurrentPlayerLeaderboardEntry();
       updateStickyStats();
 
+      const MIN_PODIUM_ANSWERED = 15;
       let list = [...MOCK_LEADERBOARD];
 
       if (filter === 'major') {
@@ -3461,46 +3479,76 @@
         list = list.filter(item => item.area.includes(candidateArea.substring(0, 4)) || item.isCurrentPlayer);
       }
 
-      list.sort((a, b) => b.scoreRate - a.scoreRate || b.totalCorrect - a.totalCorrect);
-      list = list.map((p, i) => ({ ...p, rank: i + 1 }));
+      const qualifiedList = list
+        .filter(item => (item.totalAnswered || 0) >= MIN_PODIUM_ANSWERED)
+        .sort((a, b) => b.scoreRate - a.scoreRate || b.totalCorrect - a.totalCorrect)
+        .map((p, i) => ({ ...p, rank: i + 1 }));
+
+      const practicingList = list
+        .filter(item => (item.totalAnswered || 0) < MIN_PODIUM_ANSWERED && !item.isCurrentPlayer && (item.totalAnswered || 0) > 0)
+        .sort((a, b) => b.totalAnswered - a.totalAnswered || b.scoreRate - a.scoreRate);
 
       const podium = document.getElementById('podiumContainer');
       podium.innerHTML = '';
-      const top3 = list.slice(0, 3);
+      const top3 = qualifiedList.slice(0, 3);
 
-      const podiumOrder = [top3[1], top3[0], top3[2]];
-      const ranks = [2, 1, 3];
-      const heights = ['h-24', 'h-28', 'h-20'];
-      const medals = ['🥈', '🥇', '🥉'];
-
-      podiumOrder.forEach((player, idx) => {
-        if (!player) return;
-        const col = document.createElement('div');
-        col.className = 'flex flex-col items-center justify-end text-center min-w-0';
-        const isFirst = ranks[idx] === 1;
-        const podiumSurface = isFirst
-          ? 'bg-gradient-to-b from-[#FFFDF7] to-[#FEF3C7] border-2 border-[#D4AF37] shadow-[0_6px_18px_rgba(180,130,24,0.14)]'
-          : (player.isVIP
-            ? 'bg-gradient-to-b from-[#FFFDF7] to-[#FEF9EB] border border-[#E7C97A] shadow-xs'
-            : 'bg-white border border-[#E2E8F0] shadow-xs');
-        col.innerHTML = `
-          <div class="text-xs mb-0.5 font-bold truncate w-full ${isFirst || player.isVIP ? 'text-[#92400E]' : 'text-[#0F172A]'}">
-            ${player.avatar} ${player.name.split(' ')[0]}
-          </div>
-          ${player.isVIP ? '<span class="inline-flex items-center gap-0.5 text-[10px] bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] text-[#78350F] border border-[#D4AF37]/70 px-1.5 py-0.2 rounded-full font-extrabold mb-1">👑 PRO</span>' : ''}
-          <div class="text-xs text-[#1D4ED8] font-extrabold mb-1.5 font-num tabular-nums">${player.scoreRate}%</div>
-          <div class="w-full ${heights[idx]} ${podiumSurface} rounded-t-2xl flex flex-col items-center justify-center p-2">
-            <span class="text-2xl">${medals[idx]}</span>
-            <span class="text-xs font-bold text-[#0F172A] mt-1">อันดับ ${ranks[idx]}</span>
+      if (top3.length === 0) {
+        podium.className = 'pt-1';
+        podium.innerHTML = `
+          <div class="editorial-card rounded-2xl p-4 bg-[#FFFDF7] border border-dashed border-[#FDE68A] text-center text-xs text-[#78350F] space-y-1">
+            <div class="text-xl" aria-hidden="true">🏆</div>
+            <div class="font-extrabold text-[#92400E]">เกณฑ์ขึ้นโพเดียมทำเนียบประเทศ: ซ้อมครบ 15 ข้อขึ้นไป</div>
+            <div class="text-[#475569]">ยังไม่มีผู้สอบครบ 15 ข้อในตัวกรองนี้ — ซ้อมครบ 15 ข้อเป็นคนแรกเพื่อขึ้นครองอันดับ #1 ได้เลยครับ!</div>
           </div>
         `;
-        podium.appendChild(col);
-      });
+      } else {
+        podium.className = 'grid grid-cols-3 gap-2.5 pt-2';
+        const podiumOrder = [top3[1], top3[0], top3[2]];
+        const ranks = [2, 1, 3];
+        const heights = ['h-24', 'h-28', 'h-20'];
+        const medals = ['🥈', '🥇', '🥉'];
+
+        podiumOrder.forEach((player, idx) => {
+          if (!player) {
+            const emptyCol = document.createElement('div');
+            emptyCol.className = 'flex flex-col items-center justify-end text-center min-w-0 opacity-60';
+            emptyCol.innerHTML = `
+              <div class="text-[11px] text-[#64748B] font-semibold mb-1.5">ว่าง (ครบ 15 ข้อ)</div>
+              <div class="w-full ${heights[idx]} bg-white/70 border border-dashed border-[#CBD5E1] rounded-t-2xl flex flex-col items-center justify-center p-2">
+                <span class="text-xl">${medals[idx]}</span>
+                <span class="text-[11px] font-bold text-[#64748B] mt-1">อันดับ ${ranks[idx]}</span>
+              </div>
+            `;
+            podium.appendChild(emptyCol);
+            return;
+          }
+          const col = document.createElement('div');
+          col.className = 'flex flex-col items-center justify-end text-center min-w-0';
+          const isFirst = ranks[idx] === 1;
+          const podiumSurface = isFirst
+            ? 'bg-gradient-to-b from-[#FFFDF7] to-[#FEF3C7] border-2 border-[#D4AF37] shadow-[0_6px_18px_rgba(180,130,24,0.14)]'
+            : (player.isVIP
+              ? 'bg-gradient-to-b from-[#FFFDF7] to-[#FEF9EB] border border-[#E7C97A] shadow-xs'
+              : 'bg-white border border-[#E2E8F0] shadow-xs');
+          col.innerHTML = `
+            <div class="text-xs mb-0.5 font-bold truncate w-full ${isFirst || player.isVIP ? 'text-[#92400E]' : 'text-[#0F172A]'}">
+              ${player.avatar} ${player.name.split(' ')[0]}
+            </div>
+            ${player.isVIP ? '<span class="inline-flex items-center gap-0.5 text-[10px] bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] text-[#78350F] border border-[#D4AF37]/70 px-1.5 py-0.2 rounded-full font-extrabold mb-1">👑 PRO</span>' : ''}
+            <div class="text-xs text-[#1D4ED8] font-extrabold mb-1.5 font-num tabular-nums">${player.scoreRate}%</div>
+            <div class="w-full ${heights[idx]} ${podiumSurface} rounded-t-2xl flex flex-col items-center justify-center p-2">
+              <span class="text-2xl">${medals[idx]}</span>
+              <span class="text-xs font-bold text-[#0F172A] mt-1">อันดับ ${ranks[idx]}</span>
+            </div>
+          `;
+          podium.appendChild(col);
+        });
+      }
 
       const listContainer = document.getElementById('leaderboardList');
       listContainer.innerHTML = '';
 
-      list.slice(3).forEach((player) => {
+      qualifiedList.slice(3).forEach((player) => {
         const item = document.createElement('div');
         const isCurrent = player.isCurrentPlayer;
         const isVip = Boolean(player.isVIP);
@@ -3540,12 +3588,12 @@
         listContainer.appendChild(item);
       });
 
-      if (list.length <= 3) {
+      if (qualifiedList.length <= 3) {
         const liveNotice = document.createElement('div');
         liveNotice.className = 'editorial-card rounded-2xl p-3.5 bg-[#FAF8F5] border border-dashed border-[#CBD5E1] text-center text-xs text-[#475569] leading-relaxed';
         liveNotice.innerHTML = `
-          <div class="font-bold text-[#0F172A] mb-0.5">🏆 ทำเนียบสดจากผู้สอบจริง (อัปเดตเรียลไทม์)</div>
-          <div>ไม่มีรายชื่อจำลอง — เข้าสู่ระบบ Google และซ้อมข้อสอบเพื่อบันทึกคะแนนขึ้นอันดับจริงในเขตพื้นที่ของคุณครูครับ</div>
+          <div class="font-bold text-[#0F172A] mb-0.5">🏆 ทำเนียบสดจากผู้สอบจริง (เกณฑ์จัดอันดับ: ซ้อมครบ 15 ข้อขึ้นไป)</div>
+          <div>ไม่มีรายชื่อจำลอง — เข้าสู่ระบบ LINE หรือ Google และซ้อมครบ 15 ข้อขึ้นไปเพื่อบันทึกคะแนนขึ้นอันดับจริงในเขตพื้นที่ของคุณครูครับ${practicingList.length > 0 ? ` (มีเพื่อนครูกำลังซ้อมสะสมอีก ${practicingList.length} คน)` : ''}</div>
         `;
         listContainer.appendChild(liveNotice);
       }
@@ -3793,7 +3841,7 @@
           perksEl.innerHTML = `
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อกทำข้อสอบ <strong>ไม่อั้น</strong> (ครบแกนหลัก 220 ข้อ: ภาค ก กฎหมาย + ภาค ข วิชาการศึกษา) ตลอดฤดูกาลสอบ</span>
+              <span>ปลดล็อกทำข้อสอบแกนหลัก <strong>ไม่อั้น</strong> (ภาค ก กฎหมาย 120 ข้อ + ภาค ข วิชาการศึกษา 100 ข้อ • ไม่รวมวิชาเอก Add-on ซึ่งสมาชิก PRO ซื้อเพิ่มได้ในราคาพิเศษ 99 ฿) ตลอดฤดูกาลสอบ 2569–2570</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
@@ -3805,7 +3853,7 @@
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span><strong>ตรามงกุฎ PRO</strong> ในทำเนียบประเทศ + ซิงค์สถิติข้ามเครื่องถาวรด้วยบัญชี Google</span>
+              <span><strong>ตรามงกุฎ PRO</strong> ในทำเนียบประเทศ + ซิงค์สถิติข้ามเครื่องถาวรด้วยบัญชี LINE หรือ Google</span>
             </div>
           `;
         }
@@ -3990,14 +4038,24 @@
     function handleSlipFileSelect(event) {
       if (!cloudUser) {
         event.target.value = '';
-        showToast('🔐 กรุณาเข้าสู่ระบบ Google ก่อนแนบสลิป เพื่อผูกสิทธิ์เข้าบัญชีถาวรครับ', 'warning');
+        showToast('🔐 กรุณาเข้าสู่ระบบ LINE หรือ Google ก่อนแนบสลิป เพื่อผูกสิทธิ์เข้าบัญชีถาวรครับ', 'warning');
         return;
       }
       const file = event.target.files && event.target.files[0];
       if (!file) return;
 
-      if (!file.type.startsWith('image/')) {
-        showToast('⚠️ กรุณาเลือกไฟล์รูปภาพ (JPG, PNG) เท่านั้น', 'warning');
+      const ALLOWED_SLIP_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+      const MAX_SLIP_BYTES = 10 * 1024 * 1024; // 10 MB
+
+      if (!ALLOWED_SLIP_TYPES.includes(file.type)) {
+        event.target.value = '';
+        showToast('⚠️ รองรับเฉพาะไฟล์รูปภาพ JPG, PNG หรือ WebP เท่านั้นครับ', 'error');
+        return;
+      }
+
+      if (file.size > MAX_SLIP_BYTES) {
+        event.target.value = '';
+        showToast('⚠️ ไฟล์สลิปใหญ่เกิน 10 MB กรุณาแคปหน้าจอสลิปแล้วลองแนบใหม่อีกครั้งครับ', 'error');
         return;
       }
 
@@ -4683,7 +4741,7 @@
       typingDiv.className = 'flex items-start gap-2.5';
       typingDiv.innerHTML = `
         <div class="w-8 h-8 rounded-xl overflow-hidden flex-shrink-0 border border-[#BFDBFE]">
-          <img src="assets/me.png?v=2" alt="ครูอ้น" class="w-full h-full object-cover" onerror="this.src='https://www.aiaon.tech/me.png'">
+          <img src="assets/me.webp?v=2" width="32" height="32" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover" onerror="this.src='assets/me.png?v=2'">
         </div>
         <div class="bg-[#FAF8F5] text-[#1D4ED8] text-xs font-semibold p-3 rounded-2xl rounded-tl-none border border-[#E2E8F0] flex items-center gap-2">
           <span class="inline-block w-2 h-2 rounded-full bg-[#2563EB] animate-ping"></span>
@@ -4727,7 +4785,7 @@
       tutorDiv.className = 'flex items-start gap-2.5';
       const avatarWrap = document.createElement('div');
       avatarWrap.className = 'w-8 h-8 rounded-xl overflow-hidden flex-shrink-0 border border-[#BFDBFE]';
-      avatarWrap.innerHTML = '<img src="assets/me.png?v=2" alt="ครูอ้น" class="w-full h-full object-cover" onerror="this.src=\'https://www.aiaon.tech/me.png\'">';
+      avatarWrap.innerHTML = '<img src="assets/me.webp?v=2" width="32" height="32" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover" onerror="this.src=\'assets/me.png?v=2\'">';
       const replyBubble = document.createElement('div');
       replyBubble.className = 'bg-[#FAF8F5] text-[#1E293B] p-3.5 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed border border-[#E2E8F0] whitespace-pre-line';
       replyBubble.innerText = tutorReply;
@@ -5320,18 +5378,30 @@
 
     // --- SOCIAL VIRAL SHARE CARD (HTML5 Canvas 1080x1920 • Warm Premium Editorial) ---
     function updateStickyStats() {
+      const MIN_PODIUM_ANSWERED = 15;
       const acc = myAccuracy();
       const accEl = document.getElementById('stickyPlayerAcc');
       const corEl = document.getElementById('stickyPlayerCorrect');
       const rankEl = document.getElementById('stickyPlayerRank');
+      const hintEl = document.getElementById('stickyPlayerPodiumHint');
+      const answered = myStats.answered || 0;
       if (accEl) {
         accEl.innerText = (acc !== null ? acc : 0) + '%';
       }
       if (corEl) {
-        corEl.innerText = `${myStats.correct || 0}/${myStats.answered || 0}`;
+        corEl.innerText = `${myStats.correct || 0}/${answered}`;
       }
-      const r = myOverallRank();
-      if (r && rankEl) rankEl.innerText = r;
+      if (answered < MIN_PODIUM_ANSWERED) {
+        if (rankEl) rankEl.innerText = '—';
+        if (hintEl) {
+          hintEl.innerText = `ซ้อมอีก ${MIN_PODIUM_ANSWERED - answered} ข้อ เพื่อขึ้นโพเดียมจัดอันดับประเทศ`;
+          hintEl.classList.remove('hidden');
+        }
+      } else {
+        const r = myOverallRank();
+        if (rankEl) rankEl.innerText = r || '—';
+        if (hintEl) hintEl.classList.add('hidden');
+      }
     }
 
     function openShareModal() {

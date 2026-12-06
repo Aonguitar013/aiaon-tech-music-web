@@ -53,7 +53,7 @@ export default function RefundPage() {
               ผู้ให้บริการ: <strong className="text-[#0F172A]">AiAon (AiAon Tech • Edu-Verse • Audio • Studio) โดย นายจิรวัฒน์ เดชเส้ง</strong> | มาตรฐานการดูแลลูกค้าหลังการขาย
             </p>
             <p className="text-[#64748B] text-xs mt-2">
-              อัปเดตล่าสุด: 27 พฤศจิกายน 2026 (ครอบคลุมสินค้าดิจิทัลและงานออกแบบสั่งทำครบทั้ง 4 เสาหลัก)
+              อัปเดตล่าสุด: 6 ธันวาคม 2026 (ครอบคลุม KruRank และสินค้าดิจิทัลครบทั้ง 4 เสาหลัก)
             </p>
           </div>
 
@@ -76,8 +76,20 @@ export default function RefundPage() {
               </p>
             </section>
 
-            {/* Pillar-Specific Notes: Edu-Verse & Studio */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Pillar-Specific Notes: KruRank, Edu-Verse & Studio */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <section className="bg-[#EFF6FF]/75 p-6 rounded-3xl border border-[#BFDBFE] shadow-xs">
+                <h3 className="text-base font-bold text-[#1D4ED8] mb-2.5 flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-[#2563EB] shrink-0" />
+                  <span>เงื่อนไขเฉพาะ KruRank (สนามซ้อมสอบครูผู้ช่วย)</span>
+                </h3>
+                <ul className="space-y-1.5 text-xs md:text-sm text-[#475569]">
+                  <li>• ทดลองใช้งานฟรีได้ก่อนตัดสินใจซื้อที่ <Link href="/krurank" className="text-[#1D4ED8] font-semibold hover:underline">/krurank</Link> (ฟรีวันละ 15 ข้อ + Mini Mock 5 ข้อ + ลองฟรีวิชาเอกละ 5 ข้อ)</li>
+                  <li>• ครอบคลุมแพ็กเติมเครดิต <strong>59 ฿</strong> (+100 ข้อ แกนหลัก ภาค ก+ข ไม่มีวันหมดอายุ), <strong>PRO 199 ฿</strong> (แกนหลัก ภาค ก+ข ไม่อั้น + ห้องสอบจำลอง + ชีต PDF ตลอดฤดูกาลสอบ 2569–2570) และ <strong>วิชาเอก Add-on 149 ฿ / PRO 99 ฿</strong> (ซื้อแยกตามเอก)</li>
+                  <li>• กรณีโอนยอดซ้ำ, โอนผิดยอด หรือระบบไม่เปิดสิทธิ์หลังตรวจสลิป แจ้ง LINE <code className="text-[#1D4ED8] font-semibold">@deu6776s</code> ครูอ้นตรวจสอบและแก้ไข/คืนเงินส่วนเกินให้ภายใน 24 ชม. – 7 วันทำการ</li>
+                </ul>
+              </section>
+
               <section className="bg-[#FFFDF7] p-6 rounded-3xl border border-[#FDE68A] shadow-xs">
                 <h3 className="text-base font-bold text-[#92400E] mb-2.5 flex items-center gap-2">
                   <BookOpen className="w-5 h-5 text-[#D97706] shrink-0" />
