@@ -1,4 +1,4 @@
-// SERVER-ONLY KruRank Question Bank (628 Verified Questions)
+// SERVER-ONLY KruRank Question Bank (720 Verified Questions)
 // WARNING: NEVER import this file from any Client Component ('use client') or public/ asset.
 // Only import from Next.js API Route Handlers under src/app/api/krurank/**.
 
@@ -15201,6 +15201,2214 @@ export const KRU_QUESTIONS: readonly KruQuestion[] = [
       "trapCaught": "ข้อ ก. สุดโต่งแบบปิดกั้นเทคโนโลยี ส่วนข้อ ข. ปล่อยปละละเลยจนเกิดการคัดลอกโดยไม่เรียนรู้ ทางสายกลางเชิงสร้างสรรค์คือใช้เทคโนโลยีเสริมการคิดขั้นสูงและสอนให้เด็กตรวจทานคำตอบเสมอ!",
       "tutorTrick": "สูตรจำใช้เทคโนโลยี/AI ในคาบคณิต: 'เข้าใจแก่นก่อน → ใช้เทคฯ ลดงานคำนวณซ้ำซ้อน → โฟกัสวิเคราะห์/สร้างแบบจำลอง + ตรวจความสมเหตุสมผลเสมอ!'",
       "keyConcept": "Strategic Use of Technology: ใช้เครื่องมือดิจิทัลและ AI เสริมการคิดขั้นสูงควบคู่การตรวจสอบความสมเหตุสมผล"
+    },
+    "verified": true
+  },
+  {
+    "id": 629,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (สถาปัตยกรรมคอมพิวเตอร์)",
+    "subtopic": "สถาปัตยกรรม Von Neumann และวงรอบคำสั่ง (Machine Cycle)",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "ในสถาปัตยกรรมคอมพิวเตอร์แบบ Von Neumann และวงรอบการทำงานของซีพียู (Machine Cycle: Fetch–Decode–Execute–Store) หน่วยย่อยใดทำหน้าที่ 'ดึงคำสั่งจากหน่วยความจำหลักและถอดรหัสคำสั่ง' พร้อมส่งสัญญาณควบคุมการทำงานของอุปกรณ์อื่น?",
+    "options": [
+      "ก. หน่วยควบคุม (Control Unit: CU)",
+      "ข. หน่วยคำนวณและตรรกะ (Arithmetic Logic Unit: ALU)",
+      "ค. หน่วยความจำแคชระดับ 1 (L1 Cache)",
+      "ง. บัสข้อมูล (Data Bus)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "สถาปัตยกรรมคอมพิวเตอร์แบบ Von Neumann (Control Unit vs ALU)",
+    "aiExplanation": {
+      "correct": "เป๊ะมากครับ! Control Unit (CU) เปรียบเสมือน 'วาทยกร' ประจำซีพียู ทำหน้าที่ดึงคำสั่ง (Fetch) ถอดรหัสคำสั่ง (Decode) และส่งสัญญาณควบคุมจังหวะให้ทุกหน่วยทำงานประสานกัน ส่วน ALU ทำหน้าที่คำนวณเลขและเปรียบเทียบทางตรรกะในขั้น Execute!",
+      "trapCaught": "ข้อ ข. (ALU) เป็นตัวลวงคลาสสิกครับ หลายคนจำแค่ว่า CPU = คำนวณ เลยเหมาให้ ALU ทำทุกอย่าง แต่การ 'ดึงและถอดรหัสคำสั่ง + คุมจังหวะ' เป็นหน้าที่ของ CU 100%!",
+      "tutorTrick": "สูตรจำ CPU 2 เกลอ: 'CU = คุมจังหวะ-ดึง-ถอดรหัส (Fetch/Decode) | ALU = คิดเลข-เทียบตรรกะ (Execute)'!",
+      "keyConcept": "Von Neumann Architecture: แยกบทบาท CU (ควบคุม/ถอดรหัส) และ ALU (คำนวณ/ตรรกะ) บนวงรอบ Fetch–Decode–Execute–Store"
+    },
+    "verified": true
+  },
+  {
+    "id": 630,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (สถาปัตยกรรมคอมพิวเตอร์)",
+    "subtopic": "ลำดับชั้นหน่วยความจำ (Memory Hierarchy: Register / Cache / RAM)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "พิจารณาสมบัติของหน่วยความจำตามลำดับชั้น (Memory Hierarchy) ในระบบคอมพิวเตอร์ ข้อใดกล่าว 'ถูกต้องที่สุด'?",
+    "options": [
+      "ก. หน่วยความจำหลัก (DRAM) มีความเร็วในการเข้าถึงข้อมูลสูงกว่าหน่วยความจำแคช (SRAM) และ Register",
+      "ข. หน่วยความจำรอม (ROM) เป็นหน่วยความจำแบบลบเลือนได้ (Volatile) ข้อมูลจะหายไปทันทีเมื่อปิดเครื่อง",
+      "ค. ลำดับความเร็วจากมากไปน้อยคือ Register → Cache (SRAM) → Main Memory (DRAM) → SSD/HDD โดย SRAM เร็วกว่าและไม่ต้องรีเฟรชประจุซ้ำเหมือน DRAM",
+      "ง. หน่วยความจำที่อยู่ใกล้ซีพียูที่สุดจะมีขนาดความจุมากที่สุดและราคาต่อไบต์ถูกที่สุด"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักการออกแบบระบบคอมพิวเตอร์ — Memory Hierarchy (SRAM vs DRAM)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! ยิ่งอยู่ใกล้ CPU ยิ่ง 'เร็วขึ้น-แพงขึ้น-ความจุน้อยลง' เรียงจากเร็วสุดไปช้าสุดคือ Register → Cache (ใช้ SRAM ที่ไม่ต้อง Refresh ประจุ) → RAM หลัก (ใช้ DRAM ที่ต้อง Refresh ตลอด) → หน่วยเก็บข้อมูลสำรอง (SSD/HDD)!",
+      "trapCaught": "ข้อ ข. สลับ Volatile กับ Non-volatile (RAM ต่างหากที่เป็น Volatile ไฟดับข้อมูลหาย ส่วน ROM เป็น Non-volatile เก็บเฟิร์มแวร์ถาวร) และข้อ ง. กลับทิศความจุกับราคาครับ!",
+      "tutorTrick": "สูตรจำพีระมิดความจำ: 'ยอดสุด (Register/Cache SRAM) = เร็ว-เล็ก-แพง | ฐานล่าง (SSD/HDD) = ช้า-ใหญ่-ถูก'!",
+      "keyConcept": "Memory Hierarchy: ความเร็วผกผันกับความจุและแปรผันตรงกับราคาต่อไบต์ (Register > SRAM Cache > DRAM > Secondary Storage)"
+    },
+    "verified": true
+  },
+  {
+    "id": 631,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบคอมพิวเตอร์และการแทนข้อมูล)",
+    "subtopic": "หน่วยวัดข้อมูลและความเร็วเครือข่าย (Bit vs Byte / Mbps vs MB/s)",
+    "isTrap": true,
+    "trapRate": "81%",
+    "question": "โรงเรียนติดตั้งอินเทอร์เน็ตความเร็ว 400 Mbps (Megabits per second) หากครูต้องการดาวน์โหลดไฟล์วิดีโอสื่อการสอนขนาด 1,000 MB (Megabytes) ในสภาวะอุดมคติที่ความเร็วเต็มสปีดตลอดเวลา จะใช้เวลาดาวน์โหลดกี่วินาที?",
+    "options": [
+      "ก. 2.5 วินาที",
+      "ข. 4 วินาที",
+      "ค. 10 วินาที",
+      "ง. 20 วินาที"
+    ],
+    "answerIndex": 3,
+    "legalRef": "มาตรฐานหน่วยวัดข้อมูลดิจิทัล (1 Byte = 8 bits)",
+    "aiExplanation": {
+      "correct": "คิดเลขไม่ติดกับดักเยี่ยมมากครับ! ความเร็วเน็ต 400 Mbps มีหน่วยเป็น 'เมกะบิตต่อวินาที (b เล็ก)' ต้องหาร 8 ก่อนเพื่อแปลงเป็น 'เมกะไบต์ต่อวินาที (B ใหญ่)' ได้ 400 ÷ 8 = 50 MB/s จากนั้นเอาขนาดไฟล์ 1,000 MB ÷ 50 MB/s = 20 วินาทีเป๊ะ!",
+      "trapCaught": "ข้อ ก. (2.5 วินาที) คือกับดักที่คนพลาดเกิน 80%! เผลอเอา 1,000 ÷ 400 โดยลืมดูตัวพิมพ์เล็ก-ใหญ่ของ 'b' (bit) กับ 'B' (Byte)!",
+      "tutorTrick": "สูตรจำความเร็วเน็ต: 'b เล็ก = bit | B ใหญ่ = Byte — แปลง Mbps เป็น MB/s ต้องหาร 8 เสมอ!'",
+      "keyConcept": "Data Rate Conversion: 1 Byte = 8 bits ดังนั้น Bandwidth (MB/s) = Speed (Mbps) / 8"
+    },
+    "verified": true
+  },
+  {
+    "id": 632,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบจำนวนและเลขฐาน)",
+    "subtopic": "การแปลงเลขฐานสิบเป็นเลขฐานสิบหก (Decimal to Hexadecimal)",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "เลขฐานสิบ 213₁₀ เมื่อแปลงเป็นเลขฐานสิบหก (Hexadecimal) จะมีค่าตรงกับข้อใด?",
+    "options": [
+      "ก. 5D₁₆",
+      "ข. D5₁₆",
+      "ค. C5₁₆",
+      "ง. E5₁₆"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ระบบจำนวนและเลขฐานคอมพิวเตอร์ (Base-10 to Base-16 Conversion)",
+    "aiExplanation": {
+      "correct": "แม่นยำครับ! ตั้งหารสั้นด้วย 16: 213 ÷ 16 ได้ผลหาร 13 เศษ 5 จากนั้น 13 ÷ 16 ได้ผลหาร 0 เศษ 13 ซึ่งในฐานสิบหก 13 = D (A=10, B=11, C=12, D=13) อ่านเศษจากล่างขึ้นบนจึงได้ D5₁₆ (ตรวจคำตอบ: 13×16 + 5 = 208 + 5 = 213 เป๊ะ)!",
+      "trapCaught": "ข้อ ก. (5D₁₆) ดักคนที่หารถูกแต่เรียงเศษจากบนลงล่างแทนที่จะเรียงจากล่างขึ้นบน ส่วนข้อ ค. (C5₁₆) ดักคนที่นับตัวอักษรผิดคิดว่า C = 13!",
+      "tutorTrick": "สูตรจำเลขฐาน 16: 'A=10, B=11, C=12, D=13, E=14, F=15' และหารสั้นเสร็จให้ 'อ่านเศษล่างขึ้นบน' เสมอ!",
+      "keyConcept": "Decimal to Hexadecimal: หารด้วย 16 ต่อเนื่อง แปลงเศษ 10–15 เป็น A–F แล้วเรียงย้อนกลับจากเศษตัวสุดท้าย"
+    },
+    "verified": true
+  },
+  {
+    "id": 633,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบจำนวนและเลขฐาน)",
+    "subtopic": "การแปลงเลขฐานสองเป็นฐานสิบหกแบบจัดกลุ่มบิต (Binary to Hex)",
+    "isTrap": true,
+    "trapRate": "68%",
+    "question": "เลขฐานสอง 11011010₂ มีค่าเท่ากับข้อใดในระบบเลขฐานสิบหก?",
+    "options": [
+      "ก. DA₁₆",
+      "ข. CA₁₆",
+      "ค. DB₁₆",
+      "ง. 332₁₆"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ระบบจำนวนและเลขฐานคอมพิวเตอร์ (4-bit Grouping for Hexadecimal)",
+    "aiExplanation": {
+      "correct": "เร็วและแม่นมากครับ! เพราะ 16 = 2⁴ จึงจัดกลุ่มเลขฐานสองทีละ 4 บิตจากขวาไปซ้ายได้เป็น '1101' กับ '1010' → 1101₂ = 8+4+0+1 = 13 (D) และ 1010₂ = 8+0+2+0 = 10 (A) รวมกันเป็น DA₁₆!",
+      "trapCaught": "ข้อ ง. (332) คือค่าในระบบ 'ฐานแปด (Octal)' ที่เกิดจากการแบ่งทีละ 3 บิต (011 011 010) ระวังโจทย์ถามฐาน 16 แต่เผลอจัดกลุ่ม 3 บิตของฐาน 8!",
+      "tutorTrick": "สูตรจำจัดกลุ่มบิต: 'ฐาน 8 = กลุ่มละ 3 บิต (2³) | ฐาน 16 = กลุ่มละ 4 บิต (2⁴) — เริ่มนับจากขวาเสมอ!'",
+      "keyConcept": "Binary-Hex Conversion: 1 หลักฐานสิบหกแทนข้อมูลได้พอดี 4 บิต (1 Nibble)"
+    },
+    "verified": true
+  },
+  {
+    "id": 634,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบจำนวนและเลขฐาน)",
+    "subtopic": "การแทนจำนวนเต็มติดลบแบบ Two's Complement (8-bit)",
+    "isTrap": true,
+    "trapRate": "84%",
+    "question": "การแทนจำนวนเต็มติดลบ -18 ในระบบ Two's Complement ขนาด 8 บิต ตรงกับรหัสเลขฐานสองในข้อใด?",
+    "options": [
+      "ก. 10010010",
+      "ข. 11101101",
+      "ค. 00010010",
+      "ง. 11101110"
+    ],
+    "answerIndex": 3,
+    "legalRef": "การแทนข้อมูลจำนวนเต็มมีเครื่องหมาย (Signed Integer — Two's Complement)",
+    "aiExplanation": {
+      "correct": "สุดยอดครับ! ขั้นที่ 1 เขียน +18 แบบ 8 บิตได้ 00010010 (16+2) → ขั้นที่ 2 กลับบิตทุกตัว (One's Complement) ได้ 11101101 → ขั้นที่ 3 บวก 1 เข้าไปได้ 11101110 (ตรวจคำตอบ: -128 + 64 + 32 + 8 + 4 + 2 = -18 เป๊ะ)!",
+      "trapCaught": "ข้อ ข. (11101101) คือกับดักระดับตำนาน! มันคือ One's Complement ที่ 'ลืมบวก 1' ส่วนข้อ ก. (10010010) คือแบบ Sign-Magnitude ที่เปลี่ยนแค่บิตซ้ายสุดเป็น 1!",
+      "tutorTrick": "สูตรจำ Two's Complement: 'เขียนบวกก่อน → กลับบิตให้หมด (1's) → บวก 1 ตบท้าย (2's) ห้ามลืม +1 เด็ดขาด!'",
+      "keyConcept": "Two's Complement Representation: มาตรฐานเก็บจำนวนเต็มติดลบในคอมพิวเตอร์ยุคใหม่เพราะไม่มีปัญหา +0 กับ -0 ซ้ำซ้อน"
+    },
+    "verified": true
+  },
+  {
+    "id": 635,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบคอมพิวเตอร์และการแทนข้อมูล)",
+    "subtopic": "รหัสแทนอักขระ (ASCII vs Unicode / UTF-8)",
+    "isTrap": true,
+    "trapRate": "69%",
+    "question": "เหตุใดมาตรฐานการเข้ารหัสอักขระ 'UTF-8' (Unicode) จึงถูกใช้เป็นมาตรฐานหลักของเว็บไซต์และซอฟต์แวร์ทั่วโลกแทนที่รหัส ASCII แบบดั้งเดิม?",
+    "options": [
+      "ก. เพราะ ASCII ใช้ขนาดคงที่ถึง 32 บิตต่อตัวอักษร ทำให้เปลืองพื้นที่จัดเก็บมากกว่า UTF-8",
+      "ข. เพราะ ASCII มาตรฐานใช้เพียง 7 บิต (รองรับได้ 128 อักขระ ไม่ครอบคลุมภาษาไทยและภาษาอื่นทั่วโลก) ขณะที่ UTF-8 ใช้ความยาวผันแปร 1–4 ไบต์ รองรับทุกภาษาทั่วโลกและเข้ากันได้กับ ASCII ใน 128 ตัวแรก",
+      "ค. เพราะ UTF-8 ใช้ความยาวคงที่ 1 ไบต์สำหรับทุกภาษาทั่วโลก รวมถึงภาษาไทย จีน และอีโมจิ",
+      "ง. เพราะ UTF-8 เป็นการเข้ารหัสเพื่อความปลอดภัยทางไซเบอร์ที่ใช้แทนรหัสผ่านได้โดยตรง"
+    ],
+    "answerIndex": 1,
+    "legalRef": "มาตรฐานรหัสแทนอักขระ (ASCII 7-bit และ Unicode UTF-8)",
+    "aiExplanation": {
+      "correct": "ชัดเจนครับ! ASCII มาตรฐานมีแค่ 7 บิต (2⁷ = 128 ตัว) พอแค่ภาษาอังกฤษและสัญลักษณ์พื้นฐาน แต่ UTF-8 ออกแบบแบบ Variable-length (1–4 ไบต์): อังกฤษใช้ 1 ไบต์เท่า ASCII เดิมเป๊ะ ส่วนภาษาไทยใช้ 3 ไบต์ และอีโมจิใช้ 4 ไบต์ จึงรองรับทุกภาษาและประหยัดพื้นที่!",
+      "trapCaught": "ข้อ ค. หลอกว่า UTF-8 ยาวคงที่ 1 ไบต์ทุกภาษา (1 ไบต์เก็บได้แค่ 256 ตัว ไม่มีทางพอสำหรับภาษาจีนและอีโมจิ!) ส่วนข้อ ง. สับสน Character Encoding กับ Encryption!",
+      "tutorTrick": "สูตรจำรหัสอักขระ: 'ASCII = 7 บิต (128 ตัว อังกฤษล้วน) | UTF-8 = 1–4 ไบต์ ผันแปรได้ คุมครบทุกภาษา+อีโมจิ'!",
+      "keyConcept": "UTF-8 (Unicode Transformation Format 8-bit): Variable-length encoding ที่ Backward-compatible กับ ASCII"
+    },
+    "verified": true
+  },
+  {
+    "id": 636,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ตรรกะดิจิทัล)",
+    "subtopic": "ลอจิกเกตพื้นฐานและเกตสากล (Universal Gates: NAND / NOR)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "ในวิชาวงจรดิจิทัล ลอจิกเกตคู่ใดที่จัดเป็น 'เกตสากล (Universal Gates)' ซึ่งสามารถนำมาต่อประกอบกันเพื่อสร้างฟังก์ชันของลอจิกเกตอื่นได้ครบทุกชนิด (NOT, AND, OR, XOR)?",
+    "options": [
+      "ก. AND Gate และ OR Gate",
+      "ข. XOR Gate และ XNOR Gate",
+      "ค. NAND Gate และ NOR Gate",
+      "ง. NOT Gate และ Buffer Gate"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ตรรกะดิจิทัลและวงจรลอจิก (Universal Logic Gates)",
+    "aiExplanation": {
+      "correct": "แม่นยำครับ! เกตสากล (Universal Gates) มีเพียง 2 ตัวคือ **NAND** และ **NOR** เท่านั้น เพราะแต่ละตัวสามารถต่อขาอินพุตรวมกันเป็น NOT ได้ และอาศัยกฎเดอมอร์แกนสร้างทั้ง AND, OR และ XOR ได้ครบทั้งหมด จึงนิยมใช้ผลิตชิป IC ราคาประหยัด!",
+      "trapCaught": "ข้อ ก. (AND และ OR) คือกับดักยอดฮิต เพราะไม่มีความสามารถในการกลับค่า (Inversion/NOT) จึงไม่สามารถสร้าง NOT Gate จาก AND หรือ OR ล้วนๆ ได้ครับ!",
+      "tutorTrick": "สูตรจำ Universal Gate: 'ต้องมีตัว N นำหน้า (มี NOT ในตัว) = NAND กับ NOR เท่านั้นที่สร้างได้ทุกเกต!'",
+      "keyConcept": "Universal Gates (NAND, NOR): เกตที่มีความสมบูรณ์เชิงฟังก์ชัน (Functionally Complete) ใช้สร้างวงจรดิจิทัลใดๆ ก็ได้"
+    },
+    "verified": true
+  },
+  {
+    "id": 637,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ตรรกะดิจิทัล)",
+    "subtopic": "พีชคณิตบูลีนและกฎเดอมอร์แกน (De Morgan's Laws)",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "ตามกฎเดอมอร์แกน (De Morgan's Laws) ในพีชคณิตบูลีน นิพจน์ (A + B')' มีค่าสมมูล (Equivalent) กับนิพจน์ในข้อใด?",
+    "options": [
+      "ก. A' · B",
+      "ข. A' + B",
+      "ค. A' · B'",
+      "ง. A · B'"
+    ],
+    "answerIndex": 0,
+    "legalRef": "พีชคณิตบูลีน (Boolean Algebra — De Morgan's Theorem)",
+    "aiExplanation": {
+      "correct": "เป๊ะทุกตัวอักษรครับ! ใช้กฎเดอมอร์แกนกระจายคอมพลีเมนต์เข้าไปพร้อมเปลี่ยนเครื่องหมาย `+` เป็น `·`: (A + B')' = A' · (B')' และนิเสธซ้อนนิเสธ (B')' = B จึงได้คำตอบคือ A' · B!",
+      "trapCaught": "ข้อ ข. (A' + B) ดักคนที่กระจายคอมพลีเมนต์เข้าไปแล้ว 'ลืมเปลี่ยน + เป็น ·' ส่วนข้อ ค. (A' · B') ดักคนที่ลืมว่า B เดิมมีเครื่องหมาย ' อยู่แล้ว พอกระจายซ้ำต้องหักล้างกันกลายเป็น B!",
+      "tutorTrick": "สูตรจำกฎเดอมอร์แกน: 'ตัดขีดบนแล้วเปลี่ยนเครื่องหมาย (+ ↔ ·) และขีดซ้อนสองที (B'') = หายเกลี้ยงเหลือ B'!",
+      "keyConcept": "De Morgan's Laws: (X + Y)' = X' · Y' และ (X · Y)' = X' + Y' ร่วมกับกฎ Double Negation (X'' = X)"
+    },
+    "verified": true
+  },
+  {
+    "id": 638,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ตรรกะดิจิทัล)",
+    "subtopic": "วงจรคอมบิเนชันนัล (Half/Full Adder) และวงจรซีเควนเชียล (Flip-Flop)",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "ข้อใดอธิบายความแตกต่างระหว่าง 'วงจรคอมบิเนชันนัล (Combinational Circuit)' และ 'วงจรซีเควนเชียล (Sequential Circuit)' รวมถึงตัวอย่างวงจรได้ถูกต้อง?",
+    "options": [
+      "ก. วงจรคอมบิเนชันนัลต้องใช้สัญญาณนาฬิกา (Clock) และมีหน่วยความจำเก็บสถานะเดิม เช่น Flip-Flop",
+      "ข. วงจร Half Adder รับอินพุต 3 ตัว (A, B และ Carry-in) ส่วน Full Adder รับอินพุตเพียง 2 ตัว",
+      "ค. วงจรคอมบิเนชันนัลให้เอาต์พุตขึ้นกับอินพุตปัจจุบันเท่านั้น (เช่น Half Adder ที่ใช้เกต XOR กับ AND) ส่วนวงจรซีเควนเชียลมีหน่วยความจำเก็บสถานะเดิมร่วมกำหนดเอาต์พุต (เช่น Flip-Flop, Register)",
+      "ง. วงจร Flip-Flop สามารถเก็บข้อมูลได้ครั้งละ 1 ไบต์ (8 บิต) โดยไม่ต้องใช้ไฟฟ้าเลี้ยง"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักการออกแบบวงจรดิจิทัล (Combinational vs Sequential Logic Circuits)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! Combinational Circuit (เช่น Half Adder, Full Adder, Multiplexer) เอาต์พุตขึ้นกับอินพุต ณ ขณะนั้นล้วนๆ ไม่มีหน่วยความจำ ส่วน Sequential Circuit (เช่น Flip-Flop, Counter, Register) มี Feedback/Memory เก็บสถานะก่อนหน้ามาร่วมคำนวณด้วย!",
+      "trapCaught": "ข้อ ข. สลับ Half Adder (2 อินพุต A, B ไม่มี Carry-in) กับ Full Adder (3 อินพุต A, B, Carry-in) และข้อ ง. หลอกขนาด Flip-Flop (1 ตัวเก็บได้แค่ 1 บิต ไม่ใช่ 1 ไบต์)!",
+      "tutorTrick": "สูตรจำวงจรดิจิทัล: 'Combinational = ไม่จำอดีต (Adder/MUX) | Sequential = มีความจำ (Flip-Flop เก็บ 1 บิต)'!",
+      "keyConcept": "Combinational vs Sequential Circuits: ความต่างหลักคือการมีอยู่ของ Memory Element (Flip-Flop)"
+    },
+    "verified": true
+  },
+  {
+    "id": 639,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบปฏิบัติการ)",
+    "subtopic": "หน้าที่หลักของระบบปฏิบัติการ (OS), Kernel และ System Call",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "เมื่อโปรแกรมประยุกต์ทั่วไป (User Application) ต้องการอ่านไฟล์จากฮาร์ดดิสก์หรือส่งข้อมูลออกเครื่องพิมพ์ ระบบปฏิบัติการ (OS) ยุคใหม่จัดการสิทธิ์การเข้าถึงฮาร์ดดิสก์/ฮาร์ดแวร์อย่างไรเพื่อความปลอดภัยของระบบ?",
+    "options": [
+      "ก. อนุญาตให้โปรแกรมประยุกต์สั่งงานฮาร์ดแวร์ได้โดยตรงใน User Mode เพื่อความเร็วสูงสุด",
+      "ข. บังคับให้โปรแกรมประยุกต์เขียนคำสั่งทับลงใน BIOS/UEFI ทุกครั้งที่ต้องการอ่านไฟล์",
+      "ค. ปิดการทำงานของซีพียูชั่วคราวแล้วให้ผู้ใช้กดยืนยันผ่าน Command Prompt เองทุกไฟล์",
+      "ง. ให้โปรแกรมประยุกต์ส่งคำร้องผ่าน System Call เพื่อให้ OS สลับเข้าสู่ Kernel Mode แล้วให้ Kernel เป็นผู้สั่งงานฮาร์ดแวร์แทนอย่างปลอดภัย"
+    ],
+    "answerIndex": 3,
+    "legalRef": "Operating System Concepts — Dual-Mode Operation (User Mode / Kernel Mode) & System Calls",
+    "aiExplanation": {
+      "correct": "ถูกต้องตามตำราระบบปฏิบัติการเป๊ะครับ! OS แยกการทำงานเป็น 2 โหมด (Dual-Mode): โปรแกรมทั่วไปรันใน User Mode ไม่มีสิทธิ์แตะฮาร์ดแวร์ตรงๆ ต้องขอผ่าน **System Call** เพื่อให้ CPU สลับเข้า **Kernel Mode** ให้ Kernel ตรวจสอบสิทธิ์และสั่งฮาร์ดแวร์แทน ป้องกันโปรแกรมพังหรือมัลแวร์ทำลายระบบ!",
+      "trapCaught": "ข้อ ก. อันตรายมากในทางระบบปฏิบัติการ เพราะถ้าปล่อย User App แตะฮาร์ดแวร์ตรงได้ โปรแกรมเดียวอาจเขียนทับหน่วยความจำของโปรแกรมอื่นหรือทำทั้งเครื่องล่มได้ทันที!",
+      "tutorTrick": "สูตรจำ OS Dual-Mode: 'User Mode ห้ามแตะของหลวง → อยากใช้ฮาร์ดแวร์ต้องยื่นใบขอผ่าน System Call ให้ Kernel ทำให้!'",
+      "keyConcept": "Dual-Mode Operation & System Call: กลไกคุ้มครองฮาร์ดแวร์และเสถียรภาพของระบบปฏิบัติการ"
+    },
+    "verified": true
+  },
+  {
+    "id": 640,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบปฏิบัติการ)",
+    "subtopic": "สถานะของโพรเซส (Process State Transition Diagram)",
+    "isTrap": true,
+    "trapRate": "82%",
+    "question": "ในแผนภาพการเปลี่ยนสถานะของโพรเซสแบบ 5 สถานะมาตรฐาน (New, Ready, Running, Waiting/Blocked, Terminated) การเปลี่ยนสถานะในข้อใด 'ไม่สามารถเกิดขึ้นได้โดยตรง'?",
+    "options": [
+      "ก. Running → Ready (เมื่อหมดเวลา Time Quantum หรือถูกแทรกโดยโพรเซสที่สำคัญกว่า)",
+      "ข. Ready → Waiting/Blocked (เปลี่ยนจากคิวรอซีพียูไปรอ I/O โดยตรง)",
+      "ค. Waiting/Blocked → Ready (เมื่อการทำงานของ I/O เสร็จสิ้นแล้ว)",
+      "ง. Running → Waiting/Blocked (เมื่อโพรเซสที่กำลังรันร้องขอการทำงานของ I/O)"
+    ],
+    "answerIndex": 1,
+    "legalRef": "Operating System Concepts — 5-State Process Lifecycle",
+    "aiExplanation": {
+      "correct": "จับจุดหลอกได้เฉียบขาดมากครับ! โพรเซสที่อยู่ในสถานะ **Ready** ยังไม่ได้รับการจัดสรร CPU จึงยังไม่ได้รันคำสั่งใดๆ และไม่มีทางสั่งร้องขอ I/O เพื่อกระโดดข้ามไป **Waiting** ได้โดยตรง ต้องเข้าสู่สถานะ Running ก่อนเท่านั้น!",
+      "trapCaught": "ข้อ ค. (Waiting → Ready) มักทำให้หลายคนลังเลเพราะคิดว่าทำไมไม่ไป Running เลย — คำตอบคือเมื่อ I/O เสร็จ ต้องกลับไป 'ต่อคิว Ready' ก่อน ไม่สามารถแย่ง CPU มา Running ทันทีได้ ดังนั้นข้อ ค. ถูกต้องตามแผนภาพ ส่วนข้อ ข. ต่างหากที่เป็นไปไม่ได้!",
+      "tutorTrick": "สูตรจำเส้นทาง Process 5 สถานะ: 'Ready ข้ามไป Waiting ไม่ได้ (ยังไม่ได้รันจะรอ I/O ได้ไง!) และ Waiting เสร็จต้องกลับคิว Ready ก่อนเสมอ!'",
+      "keyConcept": "5-State Process Model: Ready ↔ Running → Waiting → Ready (ไม่มีเส้นตรง Ready → Waiting และไม่มี Waiting → Running)"
+    },
+    "verified": true
+  },
+  {
+    "id": 641,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบปฏิบัติการ)",
+    "subtopic": "อัลกอริทึมจัดตารางซีพียู (CPU Scheduling: Round Robin vs FCFS/SJF)",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "อัลกอริทึมการจัดตารางซีพียู (CPU Scheduling) แบบใดที่ออกแบบมาสำหรับระบบแบ่งเวลา (Time-Sharing) โดยกำหนดช่วงเวลาสั้นๆ ที่เท่ากัน (Time Quantum) สลับให้ทุกโพรเซสทำงานแบบชิงสิทธิ์ได้ (Preemptive) ช่วยป้องกันปัญหาโพรเซสรอคิวจนอดตาย (Starvation)?",
+    "options": [
+      "ก. First-Come, First-Served (FCFS)",
+      "ข. Shortest Job First (SJF) แบบ Non-preemptive",
+      "ค. Round Robin (RR)",
+      "ง. Priority Scheduling แบบ Non-preemptive (ไม่มี Aging)"
+    ],
+    "answerIndex": 2,
+    "legalRef": "Operating System Concepts — CPU Scheduling Algorithms",
+    "aiExplanation": {
+      "correct": "ถูกต้อง 100% ครับ! **Round Robin (RR)** แจกเวลาเท่ากันทุกโพรเซสเป็นรอบๆ ตามค่า Time Quantum พอหมดเวลาก็สลับไปต่อท้ายคิว Ready ทำให้ทุกโพรเซสได้ตอบสนองไว ยุติธรรม และไม่มีทางเกิด Starvation!",
+      "trapCaught": "ข้อ ก. (FCFS) เกิดปัญหา Convoy Effect (งานใหญ่ขวางหน้าทำให้งานเล็กค้างหมด), ข้อ ข. (SJF) และข้อ ง. (Priority ไม่มี Aging) เสี่ยงเกิด Starvation คืองานใหญ่หรืองานสำคัญน้อยอาจไม่ได้คิวเลยตลอดกาล!",
+      "tutorTrick": "สูตรจำ CPU Scheduling: 'FCFS = Convoy | SJF/Priority = เสี่ยง Starvation (แก้ด้วย Aging) | Round Robin = Time Quantum ยุติธรรม!'",
+      "keyConcept": "Round Robin Scheduling: Preemptive scheduling ด้วย Time Quantum ที่เหมาะกับระบบ Interactive / Time-Sharing"
+    },
+    "verified": true
+  },
+  {
+    "id": 642,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบปฏิบัติการ)",
+    "subtopic": "ภาวะติดตาย (Deadlock) และเงื่อนไข Coffman 4 ข้อ",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "ภาวะติดตาย (Deadlock) ในระบบปฏิบัติการจะเกิดขึ้นได้ก็ต่อเมื่อมีเงื่อนไข Coffman ทั้ง 4 ข้อเกิดขึ้นพร้อมกัน ข้อใด 'ไม่ใช่' หนึ่งใน 4 เงื่อนไขที่ก่อให้เกิด Deadlock?",
+    "options": [
+      "ก. Preemption (ระบบสามารถแย่งชิงทรัพยากรคืนจากโพรเซสที่ถือครองอยู่ได้ตลอดเวลา)",
+      "ข. Mutual Exclusion (ทรัพยากรใช้ร่วมกันไม่ได้ ต้องถือครองทีละโพรเซส)",
+      "ค. Hold and Wait (ถือครองทรัพยากรหนึ่งไว้ขณะรอขอทรัพยากรอื่นเพิ่ม)",
+      "ง. Circular Wait (การรอคอยทรัพยากรเป็นวงกลมระหว่างโพรเซส)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "Operating System Concepts — Coffman's 4 Necessary Conditions for Deadlock",
+    "aiExplanation": {
+      "correct": "ตาไวมากครับ! เงื่อนไขที่ 3 ของ Coffman คือ **No Preemption** (ห้ามแย่งชิงทรัพยากรคืน ต้องรอให้โพรเซสปล่อยเอง) ไม่ใช่ Preemption! ในทางกลับกัน หากระบบทำ 'Preemption' แย่งชิงทรัพยากรคืนได้ จะกลายเป็นการ 'ป้องกันหรือแก้' Deadlock แทนครับ!",
+      "trapCaught": "โจทย์ชอบตัดคำว่า 'No' หน้าคำว่า Preemption ออกดื้อๆ เลยครับ ใครอ่านผ่านๆ เห็นคำคุ้นหูว่า Preemption แล้วข้ามไปกาข้ออื่นจะตกหลุมพรางทันที!",
+      "tutorTrick": "สูตรจำ 4 เงื่อนไข Deadlock: 'หวงของ (Mutual) + กั๊กแล้วขอเพิ่ม (Hold & Wait) + ห้ามแย่งคืน (NO Preemption) + รอเป็นวง (Circular)'!",
+      "keyConcept": "Coffman Conditions: Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait (ทำลายข้อเดียวก็กัน Deadlock ได้)"
+    },
+    "verified": true
+  },
+  {
+    "id": 643,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบปฏิบัติการ)",
+    "subtopic": "หน่วยความจำเสมือน (Virtual Memory), Page Fault และ Thrashing",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "เมื่อเปิดโปรแกรมพร้อมกันมากเกินกว่าขนาด RAM จริงที่มี จนระบบปฏิบัติการต้องสลับหน้าข้อมูล (Paging/Swapping) เข้า-ออกระหว่าง RAM กับฮาร์ดดิสก์ตลอดเวลา ทำให้เกิด Page Fault ถี่ยิบและซีพียูทำงานจริงได้น้อยลงอย่างมาก ภาวะนี้เรียกว่าอะไร?",
+    "options": [
+      "ก. Overclocking",
+      "ข. Caching",
+      "ค. Spooling",
+      "ง. Thrashing"
+    ],
+    "answerIndex": 3,
+    "legalRef": "Operating System Concepts — Virtual Memory Management (Thrashing)",
+    "aiExplanation": {
+      "correct": "เป๊ะมากครับ! **Thrashing** คือภาวะที่ระบบมัวแต่เสียเวลา Swap หน้าข้อมูลไปมาระหว่าง RAM กับ Disk (Paging Activity สูงจัด) จนประสิทธิภาพการใช้ CPU ดิ่งเหว เครื่องค้างอืด วิธีแก้คือเพิ่ม RAM จริงหรือลดจำนวนโพรเซสที่รันพร้อมกัน!",
+      "trapCaught": "ข้อ ค. (Spooling) คือการพักคิวงานส่งออกอุปกรณ์ช้าๆ เช่น เครื่องพิมพ์ (Print Spooler) ส่วนข้อ ก. (Overclocking) คือการเร่งสัญญาณนาฬิกา CPU ไม่เกี่ยวกับ Virtual Memory ครับ!",
+      "tutorTrick": "สูตรจำ Virtual Memory: 'หาหน้าใน RAM ไม่เจอ = Page Fault | Swap หน้าเข้า-ออกถี่ยิบจนเครื่องอืด = Thrashing!'",
+      "keyConcept": "Thrashing: ภาวะเสื่อมสมรรถนะรุนแรงในระบบ Virtual Memory เมื่อจำนวน Page Frame ใน RAM ไม่พอกับ Working Set"
+    },
+    "verified": true
+  },
+  {
+    "id": 644,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบปฏิบัติการ)",
+    "subtopic": "ความแตกต่างระหว่าง Process และ Thread",
+    "isTrap": true,
+    "trapRate": "80%",
+    "question": "เมื่อเธรด (Thread) หลายตัวทำงานอยู่ภายในโพรเซส (Process) เดียวกัน ข้อใดระบุทรัพยากรที่ 'แชร์ร่วมกัน' และทรัพยากรที่ 'แยกเป็นของแต่ละเธรด' ได้ถูกต้อง?",
+    "options": [
+      "ก. แชร์ Stack และ Register ร่วมกัน แต่แยก Code และ Heap ออกจากกัน",
+      "ข. แชร์ Code, Data และ Heap ร่วมกัน แต่แต่ละเธรดมี Stack, Register และ Program Counter แยกของตนเอง",
+      "ค. แยกทรัพยากรทุกอย่างออกจากกัน 100% เหมือนเป็นคนละโพรเซส",
+      "ง. แชร์ทุกอย่างร่วมกันทั้งหมดรวมถึง Program Counter และ Stack เพื่อให้ทำงานบรรทัดเดียวกันพร้อมกัน"
+    ],
+    "answerIndex": 1,
+    "legalRef": "Operating System Concepts — Multithreading Architecture (Process vs Thread)",
+    "aiExplanation": {
+      "correct": "แม่นยำระดับวิศวกรซอฟต์แวร์ครับ! Thread ใน Process เดียวกันจะแชร์พื้นที่หน่วยความจำหลัก (**Code, Data, Heap, Open Files**) ร่วมกันทำให้สื่อสารไวและประหยัด RAM แต่แต่ละ Thread ต้องมี **Stack, Register และ Program Counter (PC)** แยกของใครของมัน เพื่อจำว่าตัวเองกำลังรันถึงคำสั่งไหนและมีตัวแปรท้องถิ่นอะไรอยู่!",
+      "trapCaught": "ข้อ ก. สลับขั้วทั้งหมด และข้อ ง. ผิดหลักการทำงานจริง เพราะถ้าแชร์ Program Counter กับ Stack ร่วมกัน เธรดจะตีกันพังทันทีเวลาเรียกฟังก์ชันคนละตัว!",
+      "tutorTrick": "สูตรจำ Thread: 'แชร์บ้านเดียวกัน (Code/Data/Heap) แต่แยกสมุดจดส่วนตัว (Stack/Register/PC)!'",
+      "keyConcept": "Thread Resource Sharing: Shared (Code, Data, Heap, Files) vs Private per Thread (Stack, Registers, PC)"
+    },
+    "verified": true
+  },
+  {
+    "id": 645,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ภาษาโปรแกรมและตัวแปลภาษา)",
+    "subtopic": "ตัวแปลภาษาคอมพิวเตอร์ (Compiler vs Interpreter vs Assembler)",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "ข้อใดเปรียบเทียบการทำงานของ 'คอมไพเลอร์ (Compiler)' และ 'อินเทอร์พรีเตอร์ (Interpreter)' ได้ถูกต้องที่สุด?",
+    "options": [
+      "ก. Compiler แปลและสั่งทำงานทีละบรรทัด ส่วน Interpreter แปลทั้งโปรแกรมเป็นไฟล์ภาษาเครื่อง (.exe) ก่อนแล้วจึงรัน",
+      "ข. Compiler ใช้แปลเฉพาะภาษาแอสเซมบลี (Assembly) เท่านั้น ไม่สามารถแปลภาษาระดับสูงได้",
+      "ค. Interpreter ใช้เวลารันโปรแกรมที่ทำงานซ้ำๆ (Loop) ได้เร็วกว่าโปรแกรมที่ผ่านการ Compile แล้วเสมอ",
+      "ง. Compiler แปลซอร์สโค้ดทั้งโปรแกรมเป็นภาษาเครื่องก่อนรัน (รายงาน Syntax Error รวมทั้งหมด) ส่วน Interpreter แปลและรันทีละคำสั่ง (หยุดทันทีเมื่อพบบรรทัดที่ผิดพลาด)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักการภาษาโปรแกรม (Language Translators: Compiler, Interpreter, Assembler)",
+    "aiExplanation": {
+      "correct": "ชัดเจนครบถ้วนครับ! **Compiler** (เช่น C, C++) แปลทั้งไฟล์ให้เสร็จเป็น Machine Code ก่อนรัน (รันเร็วมากเมื่อแปลเสร็จ) ส่วน **Interpreter** (เช่น Python/JS โหมดตีความ) แปลและรันทีละบรรทัด เหมาะกับการทดสอบแก้โค้ดไวๆ แต่ตอนรันจริงจะช้ากว่าโค้ดที่ Compile แล้ว!",
+      "trapCaught": "ข้อ ก. สลับนิยามตรงข้ามกัน และข้อ ข. สับสนกับ **Assembler** (ตัวแปลภาษาแอสเซมบลี) ครับ!",
+      "tutorTrick": "สูตรจำ 3 ตัวแปลภาษา: 'Assembler = แปล Assembly | Compiler = แปลรวดเดียวทั้งเล่ม (รันไว) | Interpreter = ล่ามแปลทีละบรรทัด (เจอพังหยุดปั๊บ)'!",
+      "keyConcept": "Language Translators: ความต่างเชิงสถาปัตยกรรมระหว่าง Compilation และ Interpretation"
+    },
+    "verified": true
+  },
+  {
+    "id": 646,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบปฏิบัติการและหน่วยจัดเก็บข้อมูล)",
+    "subtopic": "ระบบไฟล์ (File System: FAT32 vs NTFS vs exFAT)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "ครูอ้นมีแฟลชไดรฟ์ความจุ 64 GB ที่ยังมีพื้นที่ว่างเหลือถึง 50 GB แต่เมื่อพยายามคัดลอกไฟล์วิดีโอบันทึกการสอนขนาด 5.5 GB ลงไป ระบบกลับแจ้งเตือนว่า 'The file is too large for the destination file system' สาเหตุหลักและวิธีแก้ไขที่เหมาะสมที่สุดคือข้อใด?",
+    "options": [
+      "ก. แฟลชไดรฟ์ถูกฟอร์แมตเป็นระบบไฟล์ FAT32 ซึ่งจำกัดขนาดไฟล์เดี่ยวสูงสุดไม่เกิน 4 GB ควรสำรองข้อมูลแล้วฟอร์แมตใหม่เป็น exFAT หรือ NTFS",
+      "ข. แฟลชไดรฟ์ถูกฟอร์แมตเป็นระบบไฟล์ NTFS ซึ่งไม่รองรับไฟล์วิดีโอที่มีขนาดเกิน 2 GB ควรฟอร์แมตกลับเป็น FAT32",
+      "ค. พอร์ต USB ของเครื่องคอมพิวเตอร์เป็นเวอร์ชัน USB 2.0 จึงไม่สามารถส่งไฟล์ขนาดเกิน 4 GB ได้",
+      "ง. แฟลชไดรฟ์ติดไวรัส Ransomware ต้องซื้อแฟลชไดรฟ์ความจุ 128 GB ขึ้นไปเท่านั้นจึงจะเก็บไฟล์ 5.5 GB ได้"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ระบบไฟล์ของระบบปฏิบัติการ (File System Limits: FAT32 4 GB Limit vs exFAT/NTFS)",
+    "aiExplanation": {
+      "correct": "เจอจริงในโรงเรียนบ่อยมากครับข้อนี้! ระบบไฟล์ **FAT32** มีข้อจำกัดทางโครงสร้างคือเก็บไฟล์เดี่ยวได้ใหญ่สุดแค่ **4 GB** แม้พื้นที่ว่างจะเหลือ 50 GB ก็ตาม ทางแก้ที่ถูกต้องคือสำรองข้อมูลแล้วฟอร์แมตเป็น **exFAT** (รองรับทั้ง Windows และ macOS) หรือ **NTFS** (รองรับสิทธิ์ไฟล์บน Windows)!",
+      "trapCaught": "ข้อ ข. สลับ FAT32 กับ NTFS และข้อ ค. หลอกเรื่องความเร็ว USB 2.0 ซึ่งทำให้โอนถ่ายช้าลงเฉยๆ ไม่ได้ห้ามไฟล์เกิน 4 GB ครับ!",
+      "tutorTrick": "สูตรจำระบบไฟล์: 'FAT32 = ตันที่ไฟล์ละ 4 GB | exFAT = แฟลชไดรฟ์ยุคใหม่ข้าม Windows/Mac สบาย | NTFS = วินโดวส์สายโปรคุมสิทธิ์ไฟล์ได้'!",
+      "keyConcept": "File System Limitations: FAT32 Max File Size = 4 GB (2³² - 1 bytes)"
+    },
+    "verified": true
+  },
+  {
+    "id": 647,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ฮาร์ดแวร์และโครงสร้างพื้นฐาน)",
+    "subtopic": "การบูตเครื่อง (POST/UEFI) และเทคโนโลยี RAID (RAID 0 vs RAID 1)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "โรงเรียนต้องการตั้งเซิร์ฟเวอร์เก็บฐานข้อมูลผลการเรียนของนักเรียนโดยใช้ฮาร์ดดิสก์ 2 ลูกขนาดลูกละ 2 TB และต้องการให้ระบบ 'ทนทานต่อความเสียหายของฮาร์ดดิสก์ 1 ลูก' โดยไม่สูญเสียข้อมูลแม้แต่น้อย ควรเลือกตั้งค่า RAID ระดับใด และจะได้พื้นที่ใช้งานสุทธิกี่ TB?",
+    "options": [
+      "ก. RAID 0 (Striping) — ได้พื้นที่ใช้งานสุทธิ 4 TB และทนพังได้ 1 ลูก",
+      "ข. RAID 0 (Striping) — ได้พื้นที่ใช้งานสุทธิ 2 TB และทนพังได้ 1 ลูก",
+      "ค. RAID 1 (Mirroring) — ได้พื้นที่ใช้งานสุทธิ 2 TB และทนพังได้ 1 ลูก",
+      "ง. RAID 5 (Parity) — ใช้ดิสก์เพียง 2 ลูก ได้พื้นที่ใช้งานสุทธิ 4 TB"
+    ],
+    "answerIndex": 2,
+    "legalRef": "มาตรฐานการจัดเก็บข้อมูลแบบ RAID (Redundant Array of Independent Disks)",
+    "aiExplanation": {
+      "correct": "ออกแบบเซิร์ฟเวอร์ได้เป๊ะมากครับ! **RAID 1 (Mirroring)** เขียนข้อมูลชุดเดียวกันเป๊ะลงดิสก์ทั้ง 2 ลูก หากลูกใดลูกหนึ่งพัง อีกลูกยังทำงานต่อได้ทันทีไม่มีข้อมูลหาย โดยแลกกับพื้นที่ใช้งานสุทธิเหลือเท่ากับ 1 ลูก (2 TB)!",
+      "trapCaught": "ข้อ ก. คือหลุมพรางสุดอันตราย! **RAID 0 (Striping)** แบ่งเขียนข้อมูลเพื่อความเร็วและได้ 4 TB จริง แต่ 'ไม่มีความทนทานเลย' (Zero Fault Tolerance) พังลูกเดียวข้อมูลหายเกลี้ยงทั้ง 2 ลูก! ส่วนข้อ ง. **RAID 5** ต้องใช้ดิสก์อย่างน้อย **3 ลูกขึ้นไป** ครับ!",
+      "tutorTrick": "สูตรจำ RAID 3 ตัวฮิต: 'RAID 0 = ศูนย์ความปลอดภัย (เร็วแต่พังหมด) | RAID 1 = กระจกคู่แฝด (2 ลูก ใช้ได้ 1) | RAID 5 = อย่างน้อย 3 ลูก!'",
+      "keyConcept": "RAID Levels: RAID 0 (Striping/No Redundancy), RAID 1 (Mirroring/50% Usable), RAID 5 (Striping with Parity/Min 3 Disks)"
+    },
+    "verified": true
+  },
+  {
+    "id": 648,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (สถาปัตยกรรมคอมพิวเตอร์ยุคใหม่)",
+    "subtopic": "ความแตกต่างระหว่าง CPU และ GPU (Serial vs Parallel Processing)",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "เหตุใดหน่วยประมวลผลกราฟิก (GPU) จึงมีประสิทธิภาพสูงกว่าซีพียู (CPU) อย่างมากในงานฝึกสอนโมเดลปัญญาประดิษฐ์ (AI/Deep Learning) และการประมวลผลภาพความละเอียดสูง?",
+    "options": [
+      "ก. เพราะ GPU มีขนาดหน่วยความจำแคช L1/L2 ใหญ่กว่าและมีสัญญาณนาฬิกาต่อคอร์สูงกว่า CPU หลายเท่า",
+      "ข. เพราะ GPU มีแกนประมวลผลขนาดเล็กจำนวนมาก (หลายพันคอร์) ออกแบบมาเพื่อการประมวลผลแบบขนาน (Parallel Processing) เช่น การคูณเมทริกซ์จำนวนมหาศาลพร้อมกัน",
+      "ค. เพราะ GPU สามารถทำงานแทนระบบปฏิบัติการ (OS) และรันคำสั่งที่มีเงื่อนไขซับซ้อนตามลำดับได้ดีกว่า CPU ทุกกรณี",
+      "ง. เพราะ GPU ใช้ระบบเลขฐานสิบในการคำนวณโดยตรงจึงไม่ต้องแปลงเป็นเลขฐานสองเหมือน CPU"
+    ],
+    "answerIndex": 1,
+    "legalRef": "สถาปัตยกรรมคอมพิวเตอร์ยุคใหม่ — CPU vs GPU Parallel Computing",
+    "aiExplanation": {
+      "correct": "เข้าใจแก่นสถาปัตยกรรม AI ยุคใหม่เลยครับ! CPU เปรียบเหมือน 'ศาสตราจารย์ไม่กี่คน' เก่งงานซับซ้อนตามลำดับ (Serial/Low-Latency) ส่วน GPU เปรียบเหมือน 'นักเรียนหลายพันคนช่วยกันคิดเลขง่ายๆ พร้อมกัน' (Massively Parallel Processing) ซึ่งตรงกับงานคูณเมทริกซ์ใน AI และพิกเซลกราฟิกเป๊ะ!",
+      "trapCaught": "ข้อ ก. หลอกกลับหัว เพราะความจริง CPU ต่างหากที่มี Cache ใหญ่และ Clock Speed ต่อคอร์สูงกว่า GPU ครับ!",
+      "tutorTrick": "สูตรจำ CPU vs GPU: 'CPU = คอร์น้อยแต่เก่งงานซับซ้อนทีละขั้น | GPU = คอร์เป็นพันเน้นทำพร้อมกัน (Parallel) สายกราฟิกและ AI!'",
+      "keyConcept": "Parallel Processing Architecture: GPU โดดเด่นด้าน Throughput สูงจากแกนประมวลผลจำนวนมาก (SIMD/SIMT)"
+    },
+    "verified": true
+  },
+  {
+    "id": 649,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (กราฟิกและมัลติมีเดีย)",
+    "subtopic": "กราฟิกแบบ Raster vs Vector และระบบสี RGB vs CMYK",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "นักเรียนได้รับมอบหมายให้ออกแบบ 'ตราสัญลักษณ์งานวันวิชาการของโรงเรียน' เพื่อนำไปพิมพ์ลงป้ายไวนิลขนาดใหญ่ 6 × 3 เมตร โดยต้องการให้ภาพคมชัดไม่แตกเมื่อขยายใหญ่และได้สีงานพิมพ์ใกล้เคียงต้นฉบับที่สุด ควรเลือกใช้ประเภทภาพและโหมดสีใด?",
+    "options": [
+      "ก. ภาพแบบ Raster (เช่น .jpg) และโหมดสี RGB",
+      "ข. ภาพแบบ Raster (เช่น .bmp) และโหมดสี CMYK",
+      "ค. ภาพแบบ Vector (เช่น .svg/.ai) และโหมดสี RGB",
+      "ง. ภาพแบบ Vector (เช่น .svg/.ai) และโหมดสี CMYK"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักการออกแบบกราฟิกดิจิทัลและระบบสี (Vector/Raster & RGB/CMYK)",
+    "aiExplanation": {
+      "correct": "มืออาชีพงานกราฟิก 100% ครับ! โลโก้ที่ต้องขยายขึ้นป้ายยักษ์ 6 เมตรต้องใช้ **Vector** (คำนวณด้วยสมการคณิตศาสตร์/จุดพิกัด ขยายใหญ่แค่ไหนขอบก็ไม่แตก) และงานส่งโรงพิมพ์ต้องตั้งค่าโหมดสี **CMYK** (Cyan, Magenta, Yellow, Key/Black — สีระบบหมึกพิมพ์) เพื่อไม่ให้สีเพี้ยนตุ่นตอนพิมพ์จริง!",
+      "trapCaught": "ข้อ ค. เกือบถูกแต่ตกม้าตายที่โหมดสี RGB! จำไว้ว่า RGB (Red-Green-Blue) คือ 'สีของแสง' ใช้แสดงผลบนหน้าจอมอนิเตอร์/มือถือเท่านั้น ถ้าส่งโรงพิมพ์สีจะเพี้ยนหม่นลงครับ!",
+      "tutorTrick": "สูตรจำกราฟิก 2 คู่: 'ขยายไม่แตก = Vector (สมการ) | พิมพ์หมึก = CMYK | ดูบนจอ = RGB'!",
+      "keyConcept": "Digital Graphics & Color Models: Vector (Resolution-independent) + CMYK (Subtractive color for printing)"
+    },
+    "verified": true
+  },
+  {
+    "id": 650,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (กราฟิกและมัลติมีเดีย)",
+    "subtopic": "การบีบอัดข้อมูลแบบ Lossless vs Lossy Compression",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "กลุ่มของรูปแบบไฟล์ในข้อใดใช้ 'การบีบอัดข้อมูลแบบไม่สูญเสียรายละเอียด (Lossless Compression)' ทั้งหมด ซึ่งสามารถคลายไฟล์กลับมาให้เหมือนต้นฉบับได้ 100% ทุกบิต?",
+    "options": [
+      "ก. JPEG, MP3, MP4",
+      "ข. PNG, MP3, ZIP",
+      "ค. PNG, FLAC, ZIP",
+      "ง. GIF, JPEG, AAC"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักการบีบอัดข้อมูลมัลติมีเดีย (Lossless vs Lossy Data Compression)",
+    "aiExplanation": {
+      "correct": "แม่นยำทุกนามสกุลครับ! **PNG** (ภาพไม่เสียคุณภาพ รองรับพื้นหลังโปร่งใส), **FLAC** (เสียงคุณภาพสตูดิโอไม่ตัดย่านความถี่), และ **ZIP** (บีบอัดไฟล์เอกสาร/โปรแกรมที่ห้ามเพี้ยนแม้แต่บิตเดียว) ล้วนเป็น **Lossless Compression** ทั้งหมด!",
+      "trapCaught": "ข้อ ข. มี MP3 แอบแฝงอยู่ (MP3 ตัดย่านความถี่ที่หูมนุษย์ไม่ค่อยได้ยินทิ้ง เป็น Lossy!) ส่วน JPEG, MP4 และ AAC ก็เป็น Lossy ทั้งหมดครับ!",
+      "tutorTrick": "สูตรจำ Lossless vs Lossy: 'ห้ามเพี้ยนสักบิต (PNG, FLAC, WAV, ZIP) = Lossless | ยอมตัดทิ้งให้ไฟล์เล็ก (JPEG, MP3, MP4, AAC) = Lossy'!",
+      "keyConcept": "Data Compression: Lossless รักษาความสมบูรณ์ของข้อมูล 100% ส่วน Lossy ลดขนาดไฟล์มากโดยตัดรายละเอียดที่ประสาทสัมผัสแยกยาก"
+    },
+    "verified": true
+  },
+  {
+    "id": 651,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (กฎหมายและสัญญาอนุญาตซอฟต์แวร์)",
+    "subtopic": "ซอฟต์แวร์โอเพนซอร์ส (Open Source), Freeware และ Creative Commons",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "ครูอ้นพบสื่อภาพประกอบการสอนบนเว็บไซต์ที่ติดป้ายสัญญาอนุญาต Creative Commons แบบ 'CC BY-NC-SA' หากครูปรับปรุงแก้ไขภาพดังกล่าวเพื่อนำไปใช้ต่อ ข้อใดปฏิบัติได้ 'ถูกต้องตามเงื่อนไข' มากที่สุด?",
+    "options": [
+      "ก. นำไปดัดแปลงใช้ประกอบการสอนได้ฟรี โดยต้องระบุชื่อเจ้าของผลงานเดิม (BY), ห้ามนำไปใช้เพื่อการค้า/ขายหากำไร (NC), และต้องเผยแพร่งานที่ดัดแปลงภายใต้สัญญาอนุญาต CC BY-NC-SA เหมือนเดิม (SA)",
+      "ข. นำไปดัดแปลงและพิมพ์เป็นหนังสือขายเชิงพาณิชย์ได้ทันที ขอแค่ใส่ชื่อเจ้าของผลงานเดิมไว้ท้ายเล่ม",
+      "ค. ห้ามนำไปดัดแปลงหรือแก้ไขภาพใดๆ ทั้งสิ้น ต้องนำไปใช้ตามต้นฉบับเดิมเท่านั้น",
+      "ง. สามารถนำไปใช้โดยไม่ต้องระบุเครดิตเจ้าของผลงาน เพราะเป็นสาธารณสมบัติ (Public Domain) แล้ว"
+    ],
+    "answerIndex": 0,
+    "legalRef": "สัญญาอนุญาตครีเอทีฟคอมมอนส์ (Creative Commons License: BY-NC-SA)",
+    "aiExplanation": {
+      "correct": "เป๊ะทุกสัญลักษณ์ครับ! แกะรหัสทีละตัว: **BY** (Attribution) = ต้องให้เครดิตเจ้าของเดิม, **NC** (NonCommercial) = ห้ามใช้เพื่อการค้า, **SA** (ShareAlike) = ดัดแปลงได้แต่ต้องแชร์ต่อด้วยสัญญาอนุญาตแบบเดียวกัน!",
+      "trapCaught": "ข้อ ค. เป็นเงื่อนไขของ **ND (NoDerivatives = ห้ามดัดแปลง)** ซึ่งไม่มีใน CC BY-NC-SA ส่วนข้อ ง. คือ **CC0 (Public Domain)** ครับ! ระวังสับสนระหว่าง SA (ดัดแปลงได้แต่แชร์แบบเดิม) กับ ND (ห้ามดัดแปลง)!",
+      "tutorTrick": "สูตรจำ 4 รหัส CC: 'BY = บอกชื่อ | NC = โนคอมเมิร์ซ (ห้ามขาย) | SA = แชร์ต่อแบบเดิม | ND = โนดัดแปลง'!",
+      "keyConcept": "Creative Commons Licenses: เข้าใจเงื่อนไขพื้นฐาน 4 ตัว (BY, NC, SA, ND) และการแยก Freeware vs Open Source"
+    },
+    "verified": true
+  },
+  {
+    "id": 652,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (การเขียนโปรแกรม)",
+    "subtopic": "ตัวดำเนินการและลำดับความสำคัญในภาษา Python (//, %, **)",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "ผลลัพธ์ของนิพจน์ `17 // 5 + 2 ** 3 % 5` ในภาษา Python มีค่าเท่ากับข้อใด?",
+    "options": [
+      "ก. 5",
+      "ข. 6",
+      "ค. 6.4",
+      "ง. 9"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักการเขียนโปรแกรมภาษา Python — Operator Precedence (**, //, %, +)",
+    "aiExplanation": {
+      "correct": "ไล่ลำดับความสำคัญได้เป๊ะมากครับ! ใน Python ยกกำลัง `**` ทำก่อน (`2 ** 3 = 8`) → จากนั้น `//` และ `%` มีศักดิ์เท่ากันทำจากซ้ายไปขวา (`17 // 5 = 3` หารปัดเศษทิ้ง, `8 % 5 = 3` เศษจากการหาร) → สุดท้ายค่อยบวก `3 + 3 = 6`!",
+      "trapCaught": "ข้อ ค. (6.4) ดักคนที่สับสนระหว่าง `/` (หารทศนิยมได้ `3.4`) กับ `//` (Floor Division ปัดเศษลงได้จำนวนเต็ม `3`) ส่วนข้อ ง. ดักคนที่บวกก่อนแล้วค่อยหารเอาเศษ!",
+      "tutorTrick": "สูตรจำลำดับ Python: 'วงเล็บ () → ยกกำลัง ** → คูณ/หาร/ปัดเศษ/เอาเศษ (* / // %) → บวก/ลบ (+ -)'!",
+      "keyConcept": "Python Operator Precedence & Floor Division: `//` คืนผลหารจำนวนเต็ม, `%` คืนเศษ, `**` มีลำดับสูงกว่าคูณหาร"
+    },
+    "verified": true
+  },
+  {
+    "id": 653,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (การเขียนโปรแกรม)",
+    "subtopic": "ชนิดข้อมูล Mutable vs Immutable และการอ้างอิง List (Aliasing)",
+    "isTrap": true,
+    "trapRate": "83%",
+    "question": "พิจารณาโค้ดภาษา Python ต่อไปนี้:\n`a = [10, 20, 30]`\n`b = a`\n`b.append(40)`\n`print(len(a))`\nเมื่อรันโปรแกรมจะแสดงผลลัพธ์ใด?",
+    "options": [
+      "ก. 1",
+      "ข. 3",
+      "ค. เกิด Error เพราะแก้ไขตัวแปร a ไม่ได้",
+      "ง. 4"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักการเขียนโปรแกรมภาษา Python — Object Reference & Mutable List Aliasing",
+    "aiExplanation": {
+      "correct": "ไม่ติดกับดัก Aliasing เยี่ยมมากครับ! ใน Python ตัวแปร `list` เป็น Mutable Object คำสั่ง `b = a` ไม่ได้สร้างสำเนาใหม่ แต่ให้ `b` ชี้ไปยัง List ก้อนเดียวกันในหน่วยความจำ ดังนั้นพอ `b.append(40)` ข้อมูลใน `a` จึงกลายเป็น `[10, 20, 30, 40]` และ `len(a)` = `4` (หากอยากคัดลอกแยกต้องใช้ `b = a.copy()` หรือ `a[:]`)!",
+      "trapCaught": "ข้อ ข. (3) คือหลุมพรางที่คนพลาดเกิน 80%! เข้าใจผิดว่า `b = a` เหมือนการคัดลอกตัวเลข `int` แยกก้อนกัน!",
+      "tutorTrick": "สูตรจำ List Python: 'b = a คือชี้กล่องเดียวกัน (แก้ b กระเทือน a) | อยากแยกกล่องต้องใช้ a.copy()!'",
+      "keyConcept": "Reference Aliasing in Python: List/Dict/Set เป็น Mutable การกำหนดค่าด้วย `=` เป็นการแชร์ Reference"
+    },
+    "verified": true
+  },
+  {
+    "id": 654,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (การเขียนโปรแกรม)",
+    "subtopic": "โครงสร้างทำซ้ำและการควบคุมลูป (for, range, break vs continue)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "พิจารณาโค้ดภาษา Python ต่อไปนี้:\n`total = 0`\n`for i in range(1, 6):`\n`    if i == 3: continue`\n`    total += i`\n`print(total)`\nผลลัพธ์ที่แสดงทางหน้าจอคือข้อใด?",
+    "options": [
+      "ก. 12",
+      "ข. 3",
+      "ค. 15",
+      "ง. 18"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักการเขียนโปรแกรมภาษา Python — Loop Control Statements (range, continue vs break)",
+    "aiExplanation": {
+      "correct": "ไล่ลูปได้แม่น 100% ครับ! `range(1, 6)` สร้างตัวเลข `1, 2, 3, 4, 5` (ไม่รวมเลขตัวท้าย `6`) เมื่อ `i == 3` คำสั่ง `continue` จะข้ามรอบนั้นไปทำรอบถัดไปทันที ไม่บวก 3 ดังนั้น `total = 1 + 2 + 4 + 5 = 12`!",
+      "trapCaught": "ข้อ ข. (3) คือผลของคำสั่ง `break` (หยุดลูปทิ้งเลยตอนเจอ 3 เหลือแค่ `1+2 = 3`), ข้อ ค. (15) คือลืมข้าม 3, และข้อ ง. (18) คือเผลอนับเลข `6` เข้าไปด้วย!",
+      "tutorTrick": "สูตรจำลูป Python: 'range(start, stop) = ไม่เอาตัวท้าย | break = โดดออกนอกลูปเลย | continue = ข้ามแค่รอบนี้แล้ววนต่อ!'",
+      "keyConcept": "Loop Control & Half-Open Range: `range(1, 6)` = {1,2,3,4,5} และ `continue` ข้ามเฉพาะรอบปัจจุบัน"
+    },
+    "verified": true
+  },
+  {
+    "id": 655,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (การเขียนโปรแกรม)",
+    "subtopic": "ความแตกต่างระหว่างลูป while (Pre-test) และ do-while (Post-test)",
+    "isTrap": true,
+    "trapRate": "69%",
+    "question": "ในการเขียนโปรแกรมภาษา C หรือ Java ข้อใดอธิบายความแตกต่างสำคัญระหว่างโครงสร้างทำซ้ำแบบ `while` และ `do-while` ได้ถูกต้อง?",
+    "options": [
+      "ก. `while` ใช้ได้กับตัวแปรจำนวนเต็มเท่านั้น ส่วน `do-while` ใช้กับตัวแปรทศนิยมได้",
+      "ข. `while` จะทำงานภายในลูปอย่างน้อย 1 ครั้งเสมอ แม้เงื่อนไขจะเป็นเท็จตั้งแต่เริ่มต้น",
+      "ค. `do-while` ตรวจสอบเงื่อนไขหลังจบคำสั่งในลูป (Post-test) จึงทำงานอย่างน้อย 1 ครั้งเสมอ แม้เงื่อนไขเป็นเท็จตั้งแต่แรก ส่วน `while` ตรวจก่อนทำ (Pre-test) จึงอาจไม่ทำงานเลย (0 ครั้ง)",
+      "ง. `do-while` ไม่สามารถใช้คำสั่ง `break` เพื่อออกจากลูปก่อนกำหนดได้"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักการเขียนโปรแกรมเชิงโครงสร้าง (Pre-test Loop vs Post-test Loop)",
+    "aiExplanation": {
+      "correct": "เป๊ะครับ! `while` เป็น **Pre-test Loop** (เช็กเงื่อนไขก่อนเข้าบ้าน ถ้าเท็จตั้งแต่แรกทำ 0 รอบ) ส่วน `do-while` เป็น **Post-test Loop** (ทำก่อน 1 รอบแล้วค่อยเช็กเงื่อนไขตอนออก จึงรับประกันการทำงานอย่างน้อย 1 รอบเสมอ เช่น เมนูรับค่าจากผู้ใช้)!",
+      "trapCaught": "ข้อ ข. สลับคุณสมบัติของ `while` กับ `do-while` ตรงข้ามกันเป๊ะครับ!",
+      "tutorTrick": "สูตรจำ 2 ลูป: 'while = เช็กก่อนทำ (0 รอบได้) | do-while = ทำก่อนค่อยเช็ก (อย่างน้อย 1 รอบเสมอ!)'",
+      "keyConcept": "Pre-test vs Post-test Iteration: การเลือกลูปให้เหมาะกับเงื่อนไขการทำงานขั้นต่ำ"
+    },
+    "verified": true
+  },
+  {
+    "id": 656,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (การเขียนโปรแกรมและอัลกอริทึม)",
+    "subtopic": "ฟังก์ชันเวียนบังเกิด (Recursion) และ Base Case",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "พิจารณาฟังก์ชันเวียนบังเกิด (Recursive Function):\n`def f(n):`\n`    if n <= 1: return 1`\n`    return n * f(n - 1)`\nหากเรียกใช้งาน `f(4)` จะได้ค่าคืนกลับเท่าใด และหากลืมเขียนเงื่อนไข `if n <= 1: return 1` จะเกิดผลลัพธ์ใด?",
+    "options": [
+      "ก. ได้ค่า 12 และหากไม่มี Base Case โปรแกรมจะคืนค่า 0 อัตโนมัติ",
+      "ข. ได้ค่า 24 และหากไม่มี Base Case ฟังก์ชันจะเรียกตัวเองไม่รู้จบจนเกิด Stack Overflow / RecursionError",
+      "ค. ได้ค่า 10 และหากไม่มี Base Case โปรแกรมจะแจ้ง Syntax Error ตั้งแต่ก่อนรัน",
+      "ง. ได้ค่า 24 และหากไม่มี Base Case โปรแกรมจะหยุดเมื่อ n เท่ากับ 0 โดยอัตโนมัติ"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักการเขียนโปรแกรม — Recursion, Call Stack & Base Case",
+    "aiExplanation": {
+      "correct": "แม่นยำครับ! `f(4)` คือการคำนวณ `4! = 4 × 3 × 2 × 1 = 24` และเงื่อนไข `if n <= 1: return 1` คือ **Base Case** (จุดหยุดการเรียกตัวเอง) หากขาด Base Case ฟังก์ชันจะเรียก `f(0), f(-1), f(-2)...` ยัดลง Call Stack ไม่รู้จบจนหน่วยความจำ Stack เต็มเกิด **Stack Overflow (หรือ RecursionError ใน Python)**!",
+      "trapCaught": "ข้อ ค. หลอกว่าเกิด Syntax Error ตั้งแต่ก่อนรัน (ผิด! ไวยากรณ์ถูกต้อง 100% แต่จะพังตอน Runtime เพราะ Stack เต็ม) ส่วนข้อ ง. หลอกว่าหยุดที่ 0 เอง!",
+      "tutorTrick": "สูตรจำ Recursion: 'ต้องมี Base Case (เบรกหยุด) เสมอ — ไม่มีเบรก = เรียกซ้ำจน Call Stack ล้น (Stack Overflow)!'",
+      "keyConcept": "Recursion & Call Stack: องค์ประกอบสำคัญ 2 ส่วนคือ Base Case (เงื่อนไขหยุด) และ Recursive Case (ลดขนาดปัญหา)"
+    },
+    "verified": true
+  },
+  {
+    "id": 657,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (การเขียนโปรแกรมเชิงวัตถุ - OOP)",
+    "subtopic": "การห่อหุ้มข้อมูล (Encapsulation) และ Access Modifiers",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "ในการเขียนโปรแกรมเชิงวัตถุ (OOP) การกำหนดตัวแปร `balance` (ยอดเงินในบัญชี) ให้เป็น `private` เพื่อไม่ให้คลาสภายนอกแก้ไขค่าได้โดยตรง แต่ให้เข้าถึงและตรวจสอบเงื่อนไขผ่านเมธอด `deposit()` และ `getBalance()` เท่านั้น ตรงกับเสาหลักใดของ OOP?",
+    "options": [
+      "ก. การห่อหุ้มข้อมูล (Encapsulation)",
+      "ข. การสืบทอดคุณสมบัติ (Inheritance)",
+      "ค. พหุสัณฐาน (Polymorphism)",
+      "ง. การคอมไพล์แบบไดนามิก (Dynamic Compilation)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักการเขียนโปรแกรมเชิงวัตถุ (Object-Oriented Programming — 4 Pillars)",
+    "aiExplanation": {
+      "correct": "ตรงเป๊ะ 100% ครับ! **Encapsulation (การห่อหุ้ม)** คือการรวมข้อมูล (Attributes) และเมธอดไว้ในคลาสเดียวกัน พร้อมซ่อนข้อมูลสำคัญ (Data Hiding ด้วย `private`) แล้วเปิดช่องทางเข้าถึงอย่างปลอดภัยผ่านเมธอดสาธารณะ (Getter/Setter) เพื่อป้องกันการแก้ค่าผิดเงื่อนไข เช่น โอนเงินติดลบ!",
+      "trapCaught": "ข้อ ข. (Inheritance) คือการสืบทอดจากคลาสแม่สู่คลาสลูก ส่วนข้อ ค. (Polymorphism) คือเมธอดชื่อเดียวแต่พฤติกรรมหลากหลายครับ!",
+      "tutorTrick": "สูตรจำ Encapsulation: 'แคปซูลยา = ซ่อนตัวยาข้างใน (private) เปิดให้กินผ่านเปลือกแคปซูล (getter/setter) อย่างปลอดภัย!'",
+      "keyConcept": "OOP Encapsulation: การซ่อนรายละเอียดภายใน (Information Hiding) เพื่อคุ้มครองความถูกต้องของสถานะวัตถุ"
+    },
+    "verified": true
+  },
+  {
+    "id": 658,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (การเขียนโปรแกรมเชิงวัตถุ - OOP)",
+    "subtopic": "พหุสัณฐาน (Polymorphism) และ Method Overriding",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "คลาสแม่ `Shape` มีเมธอด `area()` โดยคลาสลูก `Circle` และ `Rectangle` ต่างเขียนทับ (Override) เมธอด `area()` ด้วยสูตรคำนวณเฉพาะของตนเอง ทำให้โปรแกรมหลักสามารถสั่ง `shape.area()` ชื่อเดียวกันได้กับทุกรูปทรงแต่ได้ผลลัพธ์ต่างกันตามชนิดวัตถุ คุณสมบัตินี้เรียกว่าอะไร?",
+    "options": [
+      "ก. Encapsulation",
+      "ข. Normalization",
+      "ค. Instantiation",
+      "ง. Polymorphism"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักการเขียนโปรแกรมเชิงวัตถุ (OOP — Runtime Polymorphism & Method Overriding)",
+    "aiExplanation": {
+      "correct": "แม่นยำครับ! **Polymorphism (พหุสัณฐาน = หลายรูปแบบ)** คือการที่คำสั่งหรือเมธอดชื่อเดียวกัน (เช่น `area()`) สามารถแสดงพฤติกรรมต่างกันไปตามชนิดของวัตถุที่ถูกเรียกใช้งาน (ผ่าน Method Overriding หรือ Interface) ช่วยให้โค้ดยืดหยุ่นและขยายเพิ่มรูปทรงใหม่ได้ง่าย!",
+      "trapCaught": "ข้อ ค. (Instantiation) คือการสร้างวัตถุ (Object) ขึ้นมาจากคลาส (เช่น `c = Circle()`) ไม่ใช่การเขียนทับเมธอดให้ทำงานหลากหลายรูปแบบครับ!",
+      "tutorTrick": "สูตรจำ Polymorphism: 'Poly = หลาย, Morph = รูป → เมธอดชื่อเดียวกันเป๊ะ แต่แต่ละคลาสลูกทำงานคนละแบบ!'",
+      "keyConcept": "OOP Polymorphism: หนึ่งอินเทอร์เฟซ หลายพฤติกรรม (One Interface, Multiple Implementations)"
+    },
+    "verified": true
+  },
+  {
+    "id": 659,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (โครงสร้างข้อมูลและขั้นตอนวิธี)",
+    "subtopic": "โครงสร้างข้อมูลคิว (Queue: FIFO — Enqueue / Dequeue)",
+    "isTrap": true,
+    "trapRate": "68%",
+    "question": "โครงสร้างข้อมูลชนิดใดทำงานตามหลักการ 'เข้าก่อนออกก่อน (First-In, First-Out: FIFO)' โดยเพิ่มข้อมูลเข้าทางด้านท้าย (Rear/Enqueue) และนำข้อมูลออกทางด้านหน้า (Front/Dequeue) นิยมใช้จัดการคิวงานพิมพ์เอกสาร (Print Spooler) และคิวจัดตาราง CPU แบบ FCFS?",
+    "options": [
+      "ก. สแต็ก (Stack)",
+      "ข. ต้นไม้ทวิภาค (Binary Tree)",
+      "ค. คิว (Queue)",
+      "ง. ตารางแฮช (Hash Table)"
+    ],
+    "answerIndex": 2,
+    "legalRef": "โครงสร้างข้อมูลพื้นฐาน (Linear Data Structures — Queue FIFO)",
+    "aiExplanation": {
+      "correct": "แม่นยำครับ! **Queue (คิว)** ทำงานเหมือนแถวต่อคิวซื้ออาหาร ใครมาก่อนได้บริการก่อน (**FIFO**: First-In, First-Out) โดยเพิ่มข้อมูลท้ายแถวเรียกว่า `Enqueue` และดึงข้อมูลหัวแถวออกเรียกว่า `Dequeue`!",
+      "trapCaught": "ข้อ ก. (Stack) เป็น **LIFO** (เข้าทีหลังออกก่อน เช่น Undo หรือ Call Stack) อย่าสับสนคู่ Stack (LIFO) กับ Queue (FIFO) เด็ดขาด!",
+      "tutorTrick": "สูตรจำ 2 เกลอ: 'Stack = ซ้อนจาน (LIFO: Push/Pop) | Queue = ต่อแถว (FIFO: Enqueue/Dequeue)'!",
+      "keyConcept": "Queue Data Structure: โครงสร้างข้อมูลเชิงเส้นแบบ FIFO สำหรับงานที่ต้องรักษาลำดับก่อน-หลัง"
+    },
+    "verified": true
+  },
+  {
+    "id": 660,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (โครงสร้างข้อมูลและขั้นตอนวิธี)",
+    "subtopic": "เปรียบเทียบ Array และ Linked List (Random Access vs Dynamic Insert)",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "ข้อใดเปรียบเทียบประสิทธิภาพเชิงเวลา (Time Complexity) ระหว่าง 'อาเรย์ (Array)' และ 'ลิงก์ลิสต์ทางเดียว (Singly Linked List)' ได้ถูกต้องที่สุด?",
+    "options": [
+      "ก. Array เข้าถึงสมาชิกตามดัชนี (Index) ได้เร็วกว่าด้วยเวลา O(1) ส่วน Singly Linked List ต้องไล่จากโหนดแรกใช้เวลา O(n) แต่แทรก/ลบที่ตำแหน่งหัวลิสต์ได้เร็วกว่าด้วยเวลา O(1)",
+      "ข. Singly Linked List เข้าถึงสมาชิกตำแหน่งที่ k ได้ทันทีด้วยเวลา O(1) เหมือน Array",
+      "ค. Array ใช้พื้นที่หน่วยความจำเพิ่มเติมสำหรับเก็บ Pointer ชี้ไปยังสมาชิกถัดไปทุกช่อง",
+      "ง. การแทรกข้อมูลไว้ตำแหน่งแรกสุด (Index 0) ของ Array ใช้เวลา O(1) โดยไม่ต้องเลื่อนสมาชิกเดิม"
+    ],
+    "answerIndex": 0,
+    "legalRef": "โครงสร้างข้อมูลพื้นฐาน — Array vs Linked List Time & Space Complexity",
+    "aiExplanation": {
+      "correct": "แม่นยำระดับตำรา CLRS ครับ! **Array** จองหน่วยความจำติดกันเป็นผืนเดียวจึงคำนวณตำแหน่ง `arr[i]` ได้ทันทีใน **O(1)** แต่ถ้าแทรกหน้าสุดต้องเลื่อนทุกตัวเป็น O(n) ส่วน **Linked List** เก็บกระจายและเชื่อมด้วย Pointer จึงแทรก/ลบหัวลิสต์ได้ใน **O(1)** แต่การหาตัวที่ `k` ต้องเดินไล่ทีละโหนดเป็น **O(n)**!",
+      "trapCaught": "ข้อ ข. ผิดเพราะ Linked List ไม่มี Random Access และข้อ ง. ผิดเพราะแทรกหัว Array ต้องขยับสมาชิกเดิมทั้งหมดไปทางขวา 1 ช่อง ใช้เวลา O(n)!",
+      "tutorTrick": "สูตรจำ Array vs Linked List: 'Array = สุ่มหยิบไว O(1) แต่แทรกหัวช้า O(n) | Linked List = แทรกหัวไว O(1) แต่สุ่มหยิบช้า O(n)!'",
+      "keyConcept": "Contiguous vs Linked Memory: Trade-off ระหว่าง Random Access (Array) และ Dynamic Insertion/Deletion (Linked List)"
+    },
+    "verified": true
+  },
+  {
+    "id": 661,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (โครงสร้างข้อมูลและขั้นตอนวิธี)",
+    "subtopic": "การท่องต้นไม้ทวิภาค (Binary Search Tree — In-order Traversal)",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "กำหนดต้นไม้ค้นหาทวิภาค (Binary Search Tree: BST) ที่มีโหนดรากคือ 50, ลูกซ้ายของ 50 คือ 30 (โดย 30 มีลูกซ้ายคือ 20 และลูกขวาคือ 40), และลูกขวาของ 50 คือ 70 หากทำการท่องต้นไม้แบบ 'In-order Traversal (ซ้าย → ราก → ขวา)' จะได้ลำดับตัวเลขในข้อใด?",
+    "options": [
+      "ก. 50, 30, 20, 40, 70",
+      "ข. 20, 30, 40, 50, 70",
+      "ค. 20, 40, 30, 70, 50",
+      "ง. 70, 50, 40, 30, 20"
+    ],
+    "answerIndex": 1,
+    "legalRef": "โครงสร้างข้อมูลแบบต้นไม้ (Binary Search Tree & Tree Traversals)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! กฎทองของ **Binary Search Tree (BST)** คือเมื่อท่องแบบ **In-order (ซ้าย → ราก → ขวา)** ผลลัพธ์จะเรียงลำดับจาก **น้อยไปมากเสมอ**! ไล่ดูทีละขั้น: ซ้ายสุด 20 → รากย่อย 30 → ขวาของ 30 คือ 40 → รากใหญ่ 50 → ขวา 70 ได้ `20, 30, 40, 50, 70` เป๊ะ!",
+      "trapCaught": "ข้อ ก. (`50, 30, 20, 40, 70`) คือแบบ **Pre-order** (ราก → ซ้าย → ขวา) และข้อ ค. (`20, 40, 30, 70, 50`) คือแบบ **Post-order** (ซ้าย → ขวา → ราก) ครับ!",
+      "tutorTrick": "สูตรจำ 3 การท่อง Tree (ดูตำแหน่ง 'ราก'): 'Pre = รากขึ้นก่อน | In = รากอยู่กลาง (ใน BST เรียงน้อย→มากเสมอ!) | Post = รากปิดท้าย!'",
+      "keyConcept": "BST In-order Property: การท่อง In-order บน Binary Search Tree ให้ลำดับข้อมูลแบบเรียงจากน้อยไปมากเสมอ"
+    },
+    "verified": true
+  },
+  {
+    "id": 662,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (โครงสร้างข้อมูลและขั้นตอนวิธี)",
+    "subtopic": "การค้นหาในกราฟ (BFS vs DFS และโครงสร้างข้อมูลที่ใช้)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "อัลกอริทึมการท่องกราฟแบบ 'ค้นหาตามแนวกว้าง (Breadth-First Search: BFS)' ใช้โครงสร้างข้อมูลหลักใดในการช่วยทำงาน และมีจุดเด่นสำคัญในด้านใด?",
+    "options": [
+      "ก. ใช้ Stack และเหมาะสำหรับการหาเส้นทางที่ยาวที่สุดในกราฟมีน้ำหนัก",
+      "ข. ใช้ Stack และเจาะลึกไปตามกิ่งเดียวจนสุดทางก่อนย้อนกลับ",
+      "ค. ใช้ Priority Queue และใช้เฉพาะกับต้นไม้ทวิภาคเท่านั้น",
+      "ง. ใช้ Queue ขยายการค้นหาทีละระดับชั้น และรับประกันการหาเส้นทางที่สั้นที่สุด (จำนวนเส้นเชื่อมน้อยสุด) ในกราฟที่ไม่มีน้ำหนัก (Unweighted Graph)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "โครงสร้างข้อมูลกราฟและขั้นตอนวิธี (Graph Traversal: BFS vs DFS)",
+    "aiExplanation": {
+      "correct": "เป๊ะมากครับ! **BFS (Breadth-First Search)** ใช้ **Queue (FIFO)** เก็บโหนดเพื่อนบ้านรอบตัวแล้วขยายออกเป็นวงคลื่นทีละระดับชั้น (Level-by-Level) จึงรับประกันว่าโหนดเป้าหมายที่เจอครั้งแรกคือ **เส้นทางที่สั้นที่สุด** ในกราฟที่ไม่มีน้ำหนัก (Unweighted Graph)!",
+      "trapCaught": "ข้อ ข. คือคำนิยามของ **DFS (Depth-First Search)** ที่ใช้ **Stack** (หรือ Recursion) เจาะลึกทีละกิ่งครับ อย่าสลับ BFS (Queue/กว้าง) กับ DFS (Stack/ลึก)!",
+      "tutorTrick": "สูตรจำกราฟ 2 คู่: 'BFS = กว้างเป็นวงคลื่น + Queue + หาทางสั้นสุดไร้น้ำหนัก | DFS = ลึกสุดซอย + Stack/Recursion!'",
+      "keyConcept": "BFS vs DFS: BFS ใช้ Queue หา Unweighted Shortest Path ส่วน DFS ใช้ Stack เหมาะกับ Backtracking/Cycle Detection"
+    },
+    "verified": true
+  },
+  {
+    "id": 663,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (โครงสร้างข้อมูลและขั้นตอนวิธี)",
+    "subtopic": "ตารางแฮช (Hash Table), การชนกันของคีย์ (Collision) และ O(1)",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "ในโครงสร้างข้อมูลแบบ 'ตารางแฮช (Hash Table)' ประสิทธิภาพการค้นหาข้อมูลในกรณีเฉลี่ย (Average Case) เป็นเท่าใด และหากมีคีย์ที่ต่างกัน 2 ตัวผ่านฟังก์ชันแฮชแล้วได้ตำแหน่งดัชนีเดียวกัน ปรากฏการณ์นี้เรียกว่าอะไร?",
+    "options": [
+      "ก. O(n) และเรียกว่า Deadlock",
+      "ข. O(log n) และเรียกว่า Overflow",
+      "ค. O(1) และเรียกว่าการชนกัน (Collision) ซึ่งแก้ไขได้ด้วยวิธี Chaining หรือ Open Addressing",
+      "ง. O(n²) และเรียกว่า Thrashing"
+    ],
+    "answerIndex": 2,
+    "legalRef": "โครงสร้างข้อมูล — Hash Table & Collision Resolution Techniques",
+    "aiExplanation": {
+      "correct": "แม่นยำครับ! จุดขายของ **Hash Table** (เช่น `dict` ใน Python) คือการค้นหา เพิ่ม ลบ ในกรณีเฉลี่ยเร็วระดับ **O(1)** (เข้าถึงตำแหน่งตรงจาก Hash Function) และเมื่อคีย์ต่างกัน 2 ตัวตกช่องเดียวกันเรียกว่า **Collision** ซึ่งแก้ได้ 2 แนวทางหลักคือ **Separate Chaining** (ต่อเป็น Linked List ในช่องนั้น) หรือ **Open Addressing** (หาช่องว่างถัดไปเช่น Linear Probing)!",
+      "trapCaught": "ข้อ ก., ข. และ ง. นำศัพท์ของ OS (Deadlock, Thrashing) และความซับซ้อนของ Binary Search (O(log n)) มาปะปนหลอกครับ!",
+      "tutorTrick": "สูตรจำ Hash Table: 'ค้นไวเฉลี่ย O(1) | คีย์ต่างแต่ตกช่องเดียวกัน = Collision (แก้ด้วย Chaining หรือ Open Addressing)'!",
+      "keyConcept": "Hash Table Performance: Average O(1) lookup และกลไกจัดการ Collision"
+    },
+    "verified": true
+  },
+  {
+    "id": 664,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (การวิเคราะห์อัลกอริทึม)",
+    "subtopic": "การเรียงลำดับ Big-O Time Complexity",
+    "isTrap": true,
+    "trapRate": "80%",
+    "question": "ข้อใดเรียงลำดับความซับซ้อนเชิงเวลา (Time Complexity) ในสัญกรณ์ Big-O จาก 'ทำงานเร็วที่สุด (เติบโตช้าสุด)' ไปยัง 'ทำงานช้าที่สุด (เติบโตเร็วสุด)' เมื่อขนาดข้อมูล n มีค่ามากได้อย่างถูกต้อง?",
+    "options": [
+      "ก. O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ)",
+      "ข. O(1) < O(n) < O(log n) < O(n log n) < O(n²) < O(2ⁿ)",
+      "ค. O(log n) < O(1) < O(n) < O(n²) < O(n log n) < O(2ⁿ)",
+      "ง. O(1) < O(log n) < O(n log n) < O(n) < O(2ⁿ) < O(n²)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "การวิเคราะห์ความซับซ้อนของขั้นตอนวิธี (Asymptotic Analysis — Big-O Notation)",
+    "aiExplanation": {
+      "correct": "เรียงลำดับได้แม่นยำ 100% ครับ! จากเร็วสุดไปช้าสุดคือ คงที่ `O(1)` < ลอการิทึม `O(log n)` < เชิงเส้น `O(n)` < ลิเนียริทึมิก `O(n log n)` < กำลังสอง `O(n²)` < เลขชี้กำลัง `O(2ⁿ)` (เมื่อ n ใหญ่ `2ⁿ` โตระเบิดเร็วกว่าพหุนาม `n²` มหาศาล)!",
+      "trapCaught": "ข้อ ข. สลับ `O(n)` กับ `O(log n)` (จำไว้ว่า log n เล็กกว่า n มาก เช่น n=1024 แต่ log₂ n แค่ 10!) และข้อ ค. สลับ `O(n²)` กับ `O(n log n)`!",
+      "tutorTrick": "สูตรจำบันได Big-O: '1 → log n → n → n log n → n² → 2ⁿ → n!' (ยิ่งไปทางขวายิ่งช้าลง!)",
+      "keyConcept": "Big-O Growth Hierarchy: เปรียบเทียบประสิทธิภาพอัลกอริทึมเมื่อขนาดอินพุตเข้าใกล้อนันต์"
+    },
+    "verified": true
+  },
+  {
+    "id": 665,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (การวิเคราะห์อัลกอริทึม)",
+    "subtopic": "การค้นหาแบบทวิภาค (Binary Search) เงื่อนไขบังคับและประสิทธิภาพ",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "ข้อใดกล่าวถูกต้องเกี่ยวกับขั้นตอนวิธีการค้นหาแบบทวิภาค (Binary Search) เมื่อเทียบกับการค้นหาแบบเชิงเส้น (Linear Search)?",
+    "options": [
+      "ก. Binary Search ใช้ได้กับข้อมูลที่ยังไม่ได้เรียงลำดับ และมี Time Complexity เป็น O(1)",
+      "ข. Binary Search จำเป็นต้องใช้กับข้อมูลที่เรียงลำดับแล้ว (Sorted) เท่านั้น และมี Time Complexity กรณีแย่ที่สุดเป็น O(log n) จึงค้นหาในข้อมูล 1,024 ตัวได้ด้วยการเปรียบเทียบเพียงประมาณ 10–11 ครั้ง",
+      "ค. Linear Search เร็วกว่า Binary Search เสมอเมื่อข้อมูลมีขนาดใหญ่มากกว่า 10,000 รายการ",
+      "ง. Binary Search ตัดข้อมูลทิ้งทีละ 1 ตัวในแต่ละรอบ จึงมี Time Complexity เป็น O(n)"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ขั้นตอนวิธีการค้นหา (Binary Search vs Linear Search)",
+    "aiExplanation": {
+      "correct": "แม่นยำครบทุกประเด็นครับ! เงื่อนไขเหล็กของ **Binary Search** คือข้อมูลต้อง **เรียงลำดับ (Sorted)** มาก่อน เพราะทุกรอบจะเปรียบเทียบตัวกลางแล้วตัดข้อมูลทิ้งทีละครึ่ง (`n/2 → n/4 → ...`) จึงมี Time Complexity เป็น **O(log n)** เช่น `n = 1,024` ใช้ไม่เกิน `⌊log₂ 1024⌋ + 1 = 11` ครั้ง เทียบกับ Linear Search ที่อาจต้องหาถึง 1,024 ครั้ง!",
+      "trapCaught": "ข้อ ก. คือจุดหลอกอันดับ 1 ของ Binary Search — ถ้าข้อมูลยังไม่เรียง Binary Search จะพังทันทีหาของไม่เจอ! ต้องเรียงก่อนเสมอครับ!",
+      "tutorTrick": "สูตรจำ Binary Search: 'ต้องเรียงก่อน (Sorted) → ผ่าครึ่งทุกรอบ → เร็วระดับ O(log n)!'",
+      "keyConcept": "Binary Search Precondition & Complexity: อาศัยข้อมูลเรียงลำดับเพื่อลดขนาดปัญหาทีละครึ่งเป็น O(log n)"
+    },
+    "verified": true
+  },
+  {
+    "id": 666,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (การวิเคราะห์อัลกอริทึม)",
+    "subtopic": "อัลกอริทึมการเรียงลำดับ (Merge Sort vs Quick Sort vs Bubble Sort)",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "อัลกอริทึมการเรียงลำดับ (Sorting Algorithm) ใดที่ใช้แนวคิดแบบแบ่งแยกและเอาชนะ (Divide and Conquer) และ 'รับประกัน' ความซับซ้อนเชิงเวลาในกรณีแย่ที่สุด (Worst-Case Time Complexity) ไว้ที่ O(n log n) เสมอ ไม่ตกไปเป็น O(n²)?",
+    "options": [
+      "ก. Bubble Sort",
+      "ข. Selection Sort",
+      "ค. Quick Sort (แบบเลือก Pivot ตัวแรกเสมอ)",
+      "ง. Merge Sort"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ขั้นตอนวิธีการเรียงลำดับ (Sorting Algorithms — Worst-Case Analysis)",
+    "aiExplanation": {
+      "correct": "เฉียบมากครับ! **Merge Sort** แบ่งข้อมูลออกเป็น 2 ซีกเท่าๆ กันเสมอแล้วผสานกลับ (Merge) ทำให้ทั้ง Best, Average และ **Worst Case** อยู่ที่ **O(n log n)** คงที่ 100% (แลกกับการใช้พื้นที่เสริม O(n))!",
+      "trapCaught": "ข้อ ค. (Quick Sort) คือกับดักระดับเซียน! แม้ Quick Sort จะใช้ Divide and Conquer และเร็วมากใน Average Case `O(n log n)` แต่ถ้าข้อมูลเรียงมาอยู่แล้วและเลือก Pivot ตัวแรก Worst Case จะพังลงไปเป็น **O(n²)** ทันที! ส่วน Bubble/Selection Sort เป็น O(n²) อยู่แล้วครับ!",
+      "tutorTrick": "สูตรจำ Sorting Worst-Case: 'Bubble/Selection/Insertion = O(n²) | Quick Sort = เฉลี่ยไวแต่ Worst ตก O(n²) | Merge Sort = การันตี O(n log n) ทุกเคส!'",
+      "keyConcept": "Merge Sort vs Quick Sort: Merge Sort รับประกัน Worst-case O(n log n) และเป็น Stable Sort"
+    },
+    "verified": true
+  },
+  {
+    "id": 667,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (การวิเคราะห์อัลกอริทึม)",
+    "subtopic": "การออกแบบอัลกอริทึม: Greedy Algorithm vs Dynamic Programming",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "ข้อใดอธิบายความแตกต่างระหว่างแนวคิด 'อัลกอริทึมละโมบ (Greedy Algorithm)' และ 'กำหนดการพลวัต (Dynamic Programming: DP)' ได้ถูกต้องที่สุด?",
+    "options": [
+      "ก. Greedy เลือกทางเลือกที่ดีที่สุดเฉพาะหน้าในแต่ละขั้นโดยไม่ย้อนกลับ (อาจไม่ได้คำตอบดีที่สุดเสมอไปทุกปัญหา) ส่วน Dynamic Programming แบ่งเป็นปัญหาย่อยที่ซ้ำซ้อนและจดจำผลลัพธ์ (Memoization/Tabulation) เพื่อหาคำตอบที่ดีที่สุด",
+      "ข. Greedy รับประกันคำตอบที่ดีที่สุด (Global Optimum) สำหรับทุกปัญหาการหาค่าเหมาะที่สุดเสมอ",
+      "ค. Dynamic Programming ไม่มีการเก็บผลลัพธ์ของปัญหาย่อยไว้ใช้ซ้ำ แต่ใช้วิธีสุ่มคำตอบจนกว่าจะเจอ",
+      "ง. Greedy และ Dynamic Programming ใช้แก้ได้เฉพาะปัญหาการเรียงลำดับตัวเลขเท่านั้น"
+    ],
+    "answerIndex": 0,
+    "legalRef": "เทคนิคการออกแบบขั้นตอนวิธี (Algorithm Design Paradigms: Greedy vs Dynamic Programming)",
+    "aiExplanation": {
+      "correct": "เข้าใจแก่นการออกแบบอัลกอริทึมชัดเจนครับ! **Greedy** ตัดสินใจเลือกสิ่งที่ดีที่สุดเฉพาะหน้าทีละขั้น (Local Optimum) ทำงานไวแต่ไม่รับประกันคำตอบดีที่สุดในบางโจทย์ (เช่น ทอนเงิน 6 บาทด้วยเหรียญ {4, 3, 1}: Greedy หยิบ 4+1+1=3 เหรียญ แต่คำตอบดีสุดคือ 3+3=2 เหรียญ!) ส่วน **Dynamic Programming (DP)** จดจำผลปัญหาย่อยที่ซ้ำกันเพื่อคำนวณหา Global Optimum ได้แม่นยำ!",
+      "trapCaught": "ข้อ ข. เป็นความเชื่อผิดยอดฮิตที่คิดว่า Greedy ให้คำตอบดีที่สุดทุกปัญหา ทั้งที่จริงใช้ได้เฉพาะปัญหาที่มีคุณสมบัติ Greedy-Choice Property เท่านั้น!",
+      "tutorTrick": "สูตรจำ 2 เทคนิค: 'Greedy = หยิบดีสุดตรงหน้าไวๆ (ไม่การันตีทุกโจทย์) | DP = จดจำปัญหาย่อยซ้ำซ้อน (Memoization) การันตีคำตอบดีสุด!'",
+      "keyConcept": "Greedy vs Dynamic Programming: Overlapping Subproblems + Optimal Substructure คือหัวใจของ DP"
+    },
+    "verified": true
+  },
+  {
+    "id": 668,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบฐานข้อมูล)",
+    "subtopic": "แผนภาพ ER Diagram และการแปลงความสัมพันธ์แบบ Many-to-Many (M:N)",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "ในการออกแบบฐานข้อมูลโรงเรียน มีความสัมพันธ์แบบหลายต่อหลาย (Many-to-Many: M:N) ระหว่างเอนทิตี 'นักเรียน (Student)' และ 'รายวิชา (Course)' (นักเรียน 1 คนลงเรียนได้หลายวิชา และ 1 วิชามีนักเรียนได้หลายคน) เมื่อแปลงเป็นตารางฐานข้อมูลเชิงสัมพันธ์ (Relational Schema) ต้องดำเนินการอย่างไรจึงจะถูกต้อง?",
+    "options": [
+      "ก. ยุบรวมตาราง Student และ Course ให้เหลือเพียงตารางเดียว",
+      "ข. เพิ่มคอลัมน์ Course1, Course2, Course3... ไว้ในตาราง Student โดยตรง",
+      "ค. สร้างตารางเชื่อมกลาง (Associative / Junction Table) เช่น `Enrollment` โดยนำ Primary Key ของทั้งสองตาราง (`StudentID`, `CourseID`) มาเป็น Foreign Key และใช้ร่วมกันเป็น Composite Primary Key",
+      "ง. ลบ Primary Key ของตาราง Course ออกเพื่อให้เก็บชื่อวิชาซ้ำได้ไม่จำกัด"
+    ],
+    "answerIndex": 2,
+    "legalRef": "การออกแบบระบบฐานข้อมูลเชิงสัมพันธ์ (ER-to-Relational Mapping: M:N Relationship)",
+    "aiExplanation": {
+      "correct": "ออกแบบฐานข้อมูลได้มาตรฐานระดับสากลครับ! ความสัมพันธ์แบบ **M:N** ไม่สามารถเก็บตรงๆ ใน 2 ตารางได้ ต้องแตกออกเป็น **ตารางเชื่อมกลาง (Junction/Associative Table)** เช่น `Enrollment(StudentID, CourseID, Grade)` โดยดึง PK ของสองฝั่งมาเป็น FK เชื่อม 1:N สองข้าง!",
+      "trapCaught": "ข้อ ข. (เพิ่ม Course1, Course2, Course3...) เป็นกับดักมือใหม่ที่ทำให้เกิด Repeating Groups ผิดตั้งแต่กฎ 1NF และขยายจำนวนวิชาเพิ่มไม่ได้ครับ!",
+      "tutorTrick": "สูตรจำแปลง ER: 'เจอความสัมพันธ์ M:N เมื่อไหร่ → แตกสร้างตารางกลาง (Junction Table) ทันที 100%!'",
+      "keyConcept": "Many-to-Many Resolution: การแปลง M:N เป็น 1:N สองฝั่งผ่าน Associative Entity"
+    },
+    "verified": true
+  },
+  {
+    "id": 669,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบฐานข้อมูล)",
+    "subtopic": "คีย์หลัก (Primary Key), คีย์นอก (Foreign Key) และ Referential Integrity",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "ข้อใดกล่าวถูกต้องเกี่ยวกับคุณสมบัติของ 'คีย์หลัก (Primary Key)' และ 'คีย์นอก (Foreign Key)' ในระบบฐานข้อมูลเชิงสัมพันธ์ (RDBMS)?",
+    "options": [
+      "ก. Primary Key สามารถมีค่าว่าง (NULL) ได้ไม่เกิน 1 แถว ส่วน Foreign Key ห้ามมีค่าซ้ำกันเด็ดขาด",
+      "ข. Primary Key ต้องมีค่าไม่ซ้ำกัน (Unique) และห้ามเป็นค่าว่าง (NOT NULL) เพื่อรักษา Entity Integrity ส่วน Foreign Key ใช้อ้างอิงไปยัง Primary Key ของตารางอื่นเพื่อรักษา Referential Integrity และสามารถมีค่าซ้ำกันได้",
+      "ค. หนึ่งตารางสามารถมี Primary Key ได้หลายตัว แต่มี Foreign Key ได้เพียงตัวเดียวเท่านั้น",
+      "ง. Foreign Key ไม่จำเป็นต้องมีชนิดข้อมูล (Data Type) ที่เข้ากันได้กับ Primary Key ที่อ้างอิง"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ทฤษฎีฐานข้อมูลเชิงสัมพันธ์ — Entity Integrity & Referential Integrity Constraints",
+    "aiExplanation": {
+      "correct": "แม่นยำทุกคำจำกัดความครับ! **Primary Key (PK)** บังคับ 2 กฎเหล็กคือ `UNIQUE` + `NOT NULL` (รักษา Entity Integrity) และมีได้ 1 ชุดต่อตาราง ส่วน **Foreign Key (FK)** เชื่อมโยงไปหา PK ตารางแม่เพื่อรักษา **Referential Integrity** (ป้องกันข้อมูลลอยแพ) โดย FK ซ้ำกันได้ (เช่น นักเรียน 40 คนในห้องเดียวกันมี `RoomID` ซ้ำกันได้)!",
+      "trapCaught": "ข้อ ก. สลับกฎ NULL/ซ้ำกันหมดเลย และข้อ ค. กลับด้านความจริง (หนึ่งตารางมี PK ได้แค่ 1 ชุด แต่มี FK เชื่อมหลายตารางได้หลายตัว)!",
+      "tutorTrick": "สูตรจำ PK vs FK: 'PK = ห้ามซ้ำ ห้ามว่าง มีชุดเดียว (Entity) | FK = อ้างตารางอื่น ซ้ำได้ มีหลายตัวได้ (Referential)'!",
+      "keyConcept": "Relational Integrity Constraints: Entity Integrity (PK) และ Referential Integrity (FK)"
+    },
+    "verified": true
+  },
+  {
+    "id": 670,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบฐานข้อมูล)",
+    "subtopic": "การทำบรรทัดฐานระดับ 2NF และ 3NF (Transitive Dependency)",
+    "isTrap": true,
+    "trapRate": "82%",
+    "question": "ตาราง `Students(StudentID, StudentName, DeptID, DeptName)` มี `StudentID` เป็น Primary Key เดี่ยว และพบว่า `StudentID → DeptID` และ `DeptID → DeptName` (คอลัมน์ที่ไม่ใช่คีย์ขึ้นต่อคอลัมน์ที่ไม่ใช่คีย์ด้วยกัน เรียกว่า Transitive Dependency) ตารางนี้ 'ไม่ผ่าน' กฎบรรทัดฐานระดับใด และควรแก้ไขอย่างไร?",
+    "options": [
+      "ก. ไม่ผ่าน 1NF ต้องลบคอลัมน์ DeptID ทิ้ง",
+      "ข. ไม่ผ่าน 2NF เพราะมี Partial Dependency บนคีย์ผสม",
+      "ค. ผ่านถึงระดับ 3NF แล้ว ไม่จำเป็นต้องแก้ไข",
+      "ง. ไม่ผ่าน 3NF เพราะมี Transitive Dependency ควรแยกตาราง `Departments(DeptID, DeptName)` ออกมาต่างหาก"
+    ],
+    "answerIndex": 3,
+    "legalRef": "การออกแบบฐานข้อมูลเชิงสัมพันธ์ — Database Normalization (2NF vs 3NF)",
+    "aiExplanation": {
+      "correct": "จับประเด็น Normalization ได้ขาดลอยครับ! ตารางนี้มี PK ตัวเดียว (`StudentID`) จึงผ่าน 1NF และ 2NF แล้ว (ไม่มี Partial Dependency) แต่ติด **Transitive Dependency** (`StudentID → DeptID → DeptName`) คือคอลัมน์ที่ไม่ใช่คีย์ (`DeptName`) ดันไปขึ้นกับคอลัมน์ที่ไม่ใช่คีย์ (`DeptID`) จึง **ไม่ผ่าน 3NF** ต้องแยก `Departments(DeptID, DeptName)` ออกไป!",
+      "trapCaught": "ข้อ ข. (2NF / Partial Dependency) คือตัวลวงสุดคลาสสิก! จำไว้ว่า **Partial Dependency (2NF)** เกิดได้เฉพาะตารางที่มี **คีย์ผสม (Composite PK)** เท่านั้น ถ้า PK มีคอลัมน์เดียวแล้วมีลูกโซ่ `PK → A → B` นั่นคือ **3NF (Transitive)**!",
+      "tutorTrick": "สูตรจำ 1NF–3NF: '1NF = ค่าเดี่ยวไม่ซ้ำกลุ่ม | 2NF = กำจัด Partial (คีย์ผสม) | 3NF = กำจัด Transitive (ไม่ใช่คีย์ขึ้นต่อกันเอง)!'",
+      "keyConcept": "Third Normal Form (3NF): อยู่ใน 2NF และไม่มี Transitive Dependency ของ Non-key Attribute"
+    },
+    "verified": true
+  },
+  {
+    "id": 671,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบฐานข้อมูลและ SQL)",
+    "subtopic": "หมวดหมู่คำสั่ง SQL (DDL vs DML vs DCL)",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "ข้อใดจำแนกหมวดหมู่คำสั่งภาษา SQL (DDL, DML, DCL) ได้ถูกต้องครบถ้วน?",
+    "options": [
+      "ก. DDL: `CREATE, ALTER, DROP` (จัดการโครงสร้าง) | DML: `INSERT, UPDATE, DELETE` (จัดการข้อมูล) | DCL: `GRANT, REVOKE` (จัดการสิทธิ์)",
+      "ข. DDL: `INSERT, UPDATE, DELETE` | DML: `CREATE, ALTER, DROP` | DCL: `SELECT, FROM, WHERE`",
+      "ค. DDL: `GRANT, REVOKE` | DML: `COMMIT, ROLLBACK` | DCL: `CREATE, DROP`",
+      "ง. DDL: `SELECT, JOIN` | DML: `CREATE TABLE` | DCL: `UPDATE, DELETE`"
+    ],
+    "answerIndex": 0,
+    "legalRef": "มาตรฐานภาษา SQL — DDL, DML, DCL และ TCL",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! แยกตามตัวอักษรกลางง่ายนิดเดียว: **D`D`L** (Definition = นิยามโครงสร้างตาราง: `CREATE, ALTER, DROP, TRUNCATE`), **D`M`L** (Manipulation = จัดการเนื้อข้อมูล: `INSERT, UPDATE, DELETE, SELECT`), **D`C`L** (Control = คุมสิทธิ์เข้าถึง: `GRANT, REVOKE`) และ **T`C`L** (`COMMIT, ROLLBACK`)!",
+      "trapCaught": "ข้อ ข. สลับ DDL กับ DML ตรงข้ามกัน (ระวัง `DROP` ลบทั้งตาราง = DDL ส่วน `DELETE` ลบแค่แถวข้อมูล = DML)!",
+      "tutorTrick": "สูตรจำหมวด SQL: 'DDL = สร้าง/ทุบตึก (CREATE/ALTER/DROP) | DML = จัดของในห้อง (INSERT/UPDATE/DELETE) | DCL = แจก/ยึดกุญแจ (GRANT/REVOKE)!'",
+      "keyConcept": "SQL Sublanguages: DDL (Schema), DML (Data), DCL (Permissions), TCL (Transactions)"
+    },
+    "verified": true
+  },
+  {
+    "id": 672,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบฐานข้อมูลและ SQL)",
+    "subtopic": "คำสั่ง SQL: WHERE vs HAVING ร่วมกับ GROUP BY",
+    "isTrap": true,
+    "trapRate": "81%",
+    "question": "ต้องการเขียนคำสั่ง SQL เพื่อแสดงรหัสห้องเรียน (`room_id`) ที่มีจำนวนนักเรียนที่ยังศึกษาอยู่ (`status = 'Active'`) 'มากกว่า 35 คน' คำสั่งในข้อใดเขียนได้ถูกต้องตามหลัก SQL?",
+    "options": [
+      "ก. `SELECT room_id FROM students WHERE COUNT(*) > 35 GROUP BY room_id;`",
+      "ข. `SELECT room_id, COUNT(*) FROM students WHERE status = 'Active' GROUP BY room_id HAVING COUNT(*) > 35;`",
+      "ค. `SELECT room_id, COUNT(*) FROM students HAVING status = 'Active' GROUP BY room_id WHERE COUNT(*) > 35;`",
+      "ง. `SELECT room_id FROM students GROUP BY room_id WHERE status = 'Active' AND COUNT(*) > 35;`"
+    ],
+    "answerIndex": 1,
+    "legalRef": "มาตรฐานภาษา SQL — Execution Order of WHERE, GROUP BY และ HAVING",
+    "aiExplanation": {
+      "correct": "โปร SQL ตัวจริงครับ! ลำดับการทำงานของ SQL คือ `FROM` → `WHERE` (กรองแถวทีละคนก่อน เช่น `status = 'Active'`) → `GROUP BY` (จับกลุ่มตามห้อง) → `HAVING` (กรองผลลัพธ์ของฟังก์ชันรวมกลุ่ม เช่น `COUNT(*) > 35`) → `SELECT`!",
+      "trapCaught": "ข้อ ก. และ ง. พังทันทีเพราะเอาฟังก์ชันรวมกลุ่ม `COUNT(*)` ไปใส่ใน `WHERE`! จำไว้ว่า `WHERE` ใช้กับ Aggregate Function (`COUNT, SUM, AVG`) ไม่ได้ ต้องใช้ `HAVING` หลัง `GROUP BY` เท่านั้น!",
+      "tutorTrick": "สูตรจำ SQL กรองข้อมูล: 'WHERE = กรองแถวเดี่ยวก่อนจัดกลุ่ม | HAVING = กรองยอดรวม (COUNT/SUM/AVG) หลัง GROUP BY!'",
+      "keyConcept": "SQL WHERE vs HAVING: `WHERE` filters rows pre-aggregation; `HAVING` filters groups post-aggregation"
+    },
+    "verified": true
+  },
+  {
+    "id": 673,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบฐานข้อมูลและ SQL)",
+    "subtopic": "การเชื่อมตาราง SQL (INNER JOIN vs LEFT JOIN)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "ครูต้องการออกรายงานรายชื่อนักเรียน 'ทุกคน' จากตาราง `Students` คู่กับคะแนนสอบจากตาราง `Scores` โดยมีเงื่อนไขว่านักเรียนที่ขาดสอบ (ยังไม่มีข้อมูลในตาราง `Scores`) จะต้องยังปรากฏชื่ออยู่ในรายงานด้วย (ให้ช่องคะแนนเป็น `NULL`) ควรใช้คำสั่งเชื่อมตารางแบบใด?",
+    "options": [
+      "ก. `Students INNER JOIN Scores`",
+      "ข. `Students RIGHT JOIN Scores`",
+      "ค. `Students LEFT JOIN Scores`",
+      "ง. `Students CROSS JOIN Scores`"
+    ],
+    "answerIndex": 2,
+    "legalRef": "มาตรฐานภาษา SQL — Relational Joins (INNER JOIN vs LEFT OUTER JOIN)",
+    "aiExplanation": {
+      "correct": "เลือก JOIN ได้ตรงโจทย์ 100% ครับ! **`Students LEFT JOIN Scores`** (หรือ `LEFT OUTER JOIN`) จะดึงแถวทั้งหมดจากตารางฝั่งซ้าย (`Students`) มาครบทุกคน หากใครมีคะแนนใน `Scores` ก็นำมาจับคู่ให้ ส่วนคนที่ขาดสอบไม่มีคู่ก็จะยังแสดงชื่อพร้อมค่า `NULL` ในช่องคะแนน!",
+      "trapCaught": "ข้อ ก. (`INNER JOIN`) จะตัดชื่อนักเรียนที่ขาดสอบทิ้งหายไปจากรายงานเลย ส่วนข้อ ง. (`CROSS JOIN`) จะจับคู่คูณไขว้ทุกแถวแบบ Cartesian Product ทำให้ข้อมูลบวมมั่วไปหมด!",
+      "tutorTrick": "สูตรจำ SQL JOIN: 'เอาเฉพาะคนมีคู่ทั้งสองฝั่ง = INNER | เอาฝั่งซ้ายครบทุกคนแม้ไร้คู่ (NULL) = LEFT JOIN!'",
+      "keyConcept": "SQL Outer Joins: LEFT JOIN รักษาข้อมูลทั้งหมดของตารางฝั่งซ้ายไว้ครบถ้วน"
+    },
+    "verified": true
+  },
+  {
+    "id": 674,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ระบบฐานข้อมูล)",
+    "subtopic": "คุณสมบัติ ACID ของ Transaction ในระบบจัดการฐานข้อมูล",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "ในระบบโอนเงินออนไลน์ หากขั้นตอน 'หักเงินจากบัญชีผู้โอน' สำเร็จแล้ว แต่เกิดไฟดับกลางคันก่อนขั้นตอน 'เพิ่มเงินเข้าบัญชีผู้รับ' ระบบฐานข้อมูลต้องยกเลิกการหักเงินกลับคืนสู่สภาพเดิม (Rollback) เพื่อให้รายการโอนเงิน 'สำเร็จครบทั้งหมด หรือไม่เกิดขึ้นเลยทั้งหมด' หลักการนี้ตรงกับคุณสมบัติใดของ ACID?",
+    "options": [
+      "ก. Consistency (ความสอดคล้องคงที่)",
+      "ข. Isolation (ความแยกอิสระ)",
+      "ค. Durability (ความคงทนถาวร)",
+      "ง. Atomicity (ความเป็นหน่วยเดียวแบ่งแยกไม่ได้)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ระบบจัดการฐานข้อมูล — ACID Transaction Properties (Atomicity)",
+    "aiExplanation": {
+      "correct": "เป๊ะมากครับ! **Atomicity (A)** แปลว่า 'เป็นอะตอมเดียวแบ่งครึ่งไม่ได้' ยึดหลัก **All-or-Nothing** (ทำสำเร็จครบทุกคำสั่งใน Transaction จึง Commit หรือถ้าพังแม้แต่ขั้นเดียวต้อง Rollback กลับทั้งหมด) ป้องกันปัญหาเงินหายกลางอากาศ!",
+      "trapCaught": "ข้อ ค. (Durability) คือเมื่อ Commit สำเร็จแล้วต่อให้ไฟดับข้อมูลต้องไม่หาย, ข้อ ข. (Isolation) คือหลาย Transaction รันพร้อมกันต้องไม่กวนกัน, และข้อ ก. (Consistency) คือข้อมูลต้องถูกกฎเกณฑ์ฐานข้อมูลทั้งก่อนและหลังจบ Transaction ครับ!",
+      "tutorTrick": "สูตรจำ ACID 4 ตัว: 'A = All-or-Nothing (ไม่ครบก็ Rollback) | C = ถูกกฎสอดคล้อง | I = แยกไม่กวนกัน | D = Commit แล้วถาวรไม่หาย!'",
+      "keyConcept": "ACID Properties: Atomicity รับประกันความเป็นหน่วยเดียวของ Transaction ด้วยกลไก Commit/Rollback"
+    },
+    "verified": true
+  },
+  {
+    "id": 675,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (เครือข่ายคอมพิวเตอร์)",
+    "subtopic": "แบบจำลอง OSI Layer 2 (Data Link Layer, Switch และ MAC Address)",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "ในแบบจำลอง OSI 7 Layers อุปกรณ์ 'Switch' (Layer 2) ที่ใช้เชื่อมต่อเครื่องคอมพิวเตอร์ภายในห้องปฏิบัติการคอมพิวเตอร์ของโรงเรียน ทำงานหลักอยู่ในชั้นใด และใช้ที่อยู่ชนิดใดในการส่งต่อเฟรมข้อมูล (Frame)?",
+    "options": [
+      "ก. Layer 2: Data Link Layer โดยใช้ MAC Address ขนาด 48 บิต",
+      "ข. Layer 1: Physical Layer โดยใช้สัญญาณไฟฟ้าและกระจายข้อมูลทุกพอร์ตแบบ Hub",
+      "ค. Layer 3: Network Layer โดยใช้ IP Address ขนาด 32 บิต",
+      "ง. Layer 4: Transport Layer โดยใช้หมายเลขพอร์ต (Port Number)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "มาตรฐานเครือข่ายคอมพิวเตอร์ — ISO/OSI 7-Layer Reference Model (Layer 2)",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! **Switch** มาตรฐานทำงานใน **Layer 2 (Data Link Layer)** โดยจำตาราง **MAC Address (48 บิต / เลขฐาน 16 จำนวน 6 คู่)** ของแต่ละพอร์ต ทำให้ส่งเฟรมข้อมูลตรงไปยังเครื่องปลายทางได้โดยไม่กระจายมั่วเหมือน Hub (Layer 1)!",
+      "trapCaught": "ข้อ ข. คือการทำงานของ **Hub** (Layer 1 Physical), ข้อ ค. คือ **Router** (Layer 3 Network ใช้ IP Address), และข้อ ง. คือ TCP/UDP (Layer 4 Transport ใช้ Port) ครับ!",
+      "tutorTrick": "สูตรจำอุปกรณ์ 3 ชั้นล่าง OSI: 'L1 Physical = Hub/สาย | L2 Data Link = Switch/MAC (48-bit) | L3 Network = Router/IP!'",
+      "keyConcept": "OSI Data Link Layer (L2): การส่งต่อเฟรม (Frame) ภายใน LAN ด้วย MAC Address ผ่าน Switch"
+    },
+    "verified": true
+  },
+  {
+    "id": 676,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (เครือข่ายคอมพิวเตอร์)",
+    "subtopic": "โปรโตคอลชั้นขนส่ง (TCP vs UDP และ 3-Way Handshake)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "ข้อใดเปรียบเทียบโปรโตคอล 'TCP' และ 'UDP' ในชั้น Transport Layer (OSI Layer 4) ได้ถูกต้องที่สุด?",
+    "options": [
+      "ก. UDP ใช้กระบวนการ 3-Way Handshake (SYN, SYN-ACK, ACK) เพื่อรับประกันความถูกต้องของข้อมูลทุกแพ็กเก็ต",
+      "ข. TCP เหมาะกับการถ่ายทอดสดวิดีโอ (Live Streaming) และโทรศัพท์ผ่านเน็ต (VoIP) มากกว่า UDP เพราะไม่ต้องรอตรวจสอบข้อผิดพลาด",
+      "ค. TCP เป็นแบบ Connection-oriented ที่รับประกันความถูกต้องและการเรียงลำดับข้อมูล (เหมาะกับเว็บ/อีเมล/โอนไฟล์) ส่วน UDP เป็นแบบ Connectionless ที่เร็วและ Overhead ต่ำ (เหมาะกับ Streaming/VoIP/เกมออนไลน์)",
+      "ง. TCP และ UDP ทำงานอยู่ใน Layer 7 (Application Layer) เหมือนกับโปรโตคอล HTTP"
+    ],
+    "answerIndex": 2,
+    "legalRef": "มาตรฐานโปรโตคอล TCP/IP — Transport Layer (RFC 793 TCP & RFC 768 UDP)",
+    "aiExplanation": {
+      "correct": "เข้าใจแก่นเครือข่ายชัดเจนครับ! **TCP** เน้นชัวร์ 100% (Connection-oriented, 3-Way Handshake, ส่งซ้ำเมื่อหาย) เหมาะกับงานที่ข้อมูลห้ามเพี้ยนเช่น โอนไฟล์/เว็บ/อีเมล ส่วน **UDP** เน้นเร็วแบบเรียลไทม์ (Connectionless, ไม่รอส่งซ้ำ) เหมาะกับ Live Video, VoIP, เกมออนไลน์ และ DNS Query!",
+      "trapCaught": "ข้อ ก. และ ข. สลับคุณสมบัติของ TCP กับ UDP ตรงข้ามกันทั้งหมดครับ! จำง่ายๆ ว่าถ้าดูบอลสดแล้วเฟรมหาย 1 วินาที เราไม่อยากให้มันค้างรอโหลดเฟรมเก่า (ต้องใช้ UDP)!",
+      "tutorTrick": "สูตรจำ TCP vs UDP: 'TCP = ส่ง EMS มีใบเซ็นรับ (3-Way Handshake ชัวร์แต่ช้ากว่า) | UDP = โยนจดหมายหน้าบ้าน (ไวสุด เหมาะ Live/VoIP/เกม)!'",
+      "keyConcept": "Transport Layer Trade-off: Reliability (TCP) vs Low Latency (UDP)"
+    },
+    "verified": true
+  },
+  {
+    "id": 677,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (เครือข่ายคอมพิวเตอร์)",
+    "subtopic": "IPv4 Private IP Address (RFC 1918) vs Public IP & Loopback",
+    "isTrap": true,
+    "trapRate": "81%",
+    "question": "ตามมาตรฐาน RFC 1918 ที่อยู่ IPv4 ในข้อใดจัดเป็น 'Private IP Address' ที่ใช้กำหนดให้เครื่องคอมพิวเตอร์ภายในเครือข่ายโรงเรียนได้ทั้งหมด โดยไม่ชนกับ Public IP บนอินเทอร์เน็ต?",
+    "options": [
+      "ก. 10.0.1.5, 172.32.0.10 และ 192.168.1.25",
+      "ข. 10.20.30.40, 172.16.5.1 และ 192.168.100.1",
+      "ค. 127.0.0.1, 192.168.0.1 และ 8.8.8.8",
+      "ง. 172.15.1.1, 192.169.1.1 และ 10.1.1.1"
+    ],
+    "answerIndex": 1,
+    "legalRef": "มาตรฐานเครือข่ายอินเทอร์เน็ต RFC 1918 — Address Allocation for Private Internets",
+    "aiExplanation": {
+      "correct": "ตาคมมากครับ! ช่วง Private IPv4 ทั้ง 3 คลาสตาม RFC 1918 คือ:\n• Class A: `10.0.0.0 – 10.255.255.255`\n• Class B: `172.16.0.0 – 172.31.255.255`\n• Class C: `192.168.0.0 – 192.168.255.255`\nซึ่งข้อ ข. (`10.20.30.40`, `172.16.5.1`, `192.168.100.1`) อยู่ในช่วง Private ทั้ง 3 ตัวเป๊ะ!",
+      "trapCaught": "ข้อ ก. แอบใส่ `172.32.0.10` (เกินขอบ `172.31` เป็น Public IP!), ข้อ ค. ใส่ `127.0.0.1` (Loopback) กับ `8.8.8.8` (Google Public DNS), และข้อ ง. ใส่ `172.15` กับ `192.169` ซึ่งเป็น Public IP!",
+      "tutorTrick": "สูตรจำ Private IP 3 ช่วง: '10.x.x.x | 172.16 ถึง 172.31 | 192.168.x.x' (นอกเหนือจากนี้คือ Public หรือ Special IP!)",
+      "keyConcept": "RFC 1918 Private IPv4 Ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+    },
+    "verified": true
+  },
+  {
+    "id": 678,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (เครือข่ายคอมพิวเตอร์)",
+    "subtopic": "การแบ่งเครือข่ายย่อย (Subnetting & CIDR Notation)",
+    "isTrap": true,
+    "trapRate": "84%",
+    "question": "ผู้ดูแลระบบเครือข่ายโรงเรียนแบ่งเครือข่ายย่อยเป็น `192.168.10.0/26` (Subnet Mask `255.255.255.192`) เครือข่ายย่อยนี้สามารถกำหนด IP ให้เครื่องคอมพิวเตอร์ใช้งานจริง (Usable Host IPs) ได้สูงสุดกี่เครื่อง?",
+    "options": [
+      "ก. 26 เครื่อง",
+      "ข. 30 เครื่อง",
+      "ค. 64 เครื่อง",
+      "ง. 62 เครื่อง"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักการแบ่งเครือข่ายย่อย IPv4 (CIDR & Subnetting: Usable Hosts = 2ʰ - 2)",
+    "aiExplanation": {
+      "correct": "คำนวณ Subnet ได้เป๊ะระดับ CCNA ครับ! IPv4 มีทั้งหมด 32 บิต เมื่อใช้ Network Prefix `/26` จะเหลือ Host Bits = `32 - 26 = 6` บิต → จำนวน IP ทั้งหมด = `2⁶ = 64` หมายเลข → หักออก 2 หมายเลข (Network Address `.0` และ Broadcast Address `.63`) เหลือใช้งานจริง `64 - 2 = 62` เครื่อง!",
+      "trapCaught": "ข้อ ค. (64 เครื่อง) คือกับดักที่คนพลาดมากที่สุดเพราะลืมลบ 2 (Network ID + Broadcast ID) ส่วนข้อ ข. (30 เครื่อง) เป็นคำตอบของ `/27` (2⁵ - 2) ครับ!",
+      "tutorTrick": "สูตรจำ Subnetting ไวแสง: 'Host Bits (h) = 32 - Prefix → จำนวนเครื่องใช้จริง = 2ʰ - 2 (ห้ามลืมลบ 2 เด็ดขาด!)'",
+      "keyConcept": "IPv4 CIDR Calculation: `/26` เหลือ 6 host bits → 64 addresses → 62 usable hosts"
+    },
+    "verified": true
+  },
+  {
+    "id": 679,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (เครือข่ายคอมพิวเตอร์)",
+    "subtopic": "ความแตกต่างระหว่าง IPv4 และ IPv6",
+    "isTrap": true,
+    "trapRate": "68%",
+    "question": "ข้อใดระบุขนาดบิตและรูปแบบการเขียนของที่อยู่ 'IPv6' ที่พัฒนาขึ้นมาแก้ปัญหาการขาดแคลนที่อยู่ IPv4 ได้ถูกต้อง?",
+    "options": [
+      "ก. ขนาด 128 บิต เขียนด้วยเลขฐานสิบหก 8 ชุด คั่นด้วยเครื่องหมายโคลอน (:)",
+      "ข. ขนาด 64 บิต เขียนด้วยเลขฐานสิบ 4 ชุด คั่นด้วยเครื่องหมายจุด (.)",
+      "ค. ขนาด 128 บิต เขียนด้วยเลขฐานสิบ 8 ชุด คั่นด้วยเครื่องหมายจุด (.)",
+      "ง. ขนาด 48 บิต เขียนด้วยเลขฐานสิบหก 6 ชุด คั่นด้วยเครื่องหมายขีด (-)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "มาตรฐานโปรโตคอลอินเทอร์เน็ต รุ่นที่ 6 (IPv6 — RFC 8200)",
+    "aiExplanation": {
+      "correct": "แม่นยำครับ! **IPv6** ขยายจาก IPv4 (32 บิต) เป็น **128 บิต** (มีจำนวนแอดเดรสมากถึง 2¹²⁸ หมายเลข เพียงพอสำหรับอุปกรณ์ IoT ทั่วโลก) และเขียนเป็น **เลขฐานสิบหก 8 ชุด** คั่นด้วยเครื่องหมายโคลอน `:` (เช่น `2001:0db8:85a3::8a2e:0370:7334`)!",
+      "trapCaught": "ข้อ ข. หลอกว่า 64 บิต (คิดแค่ 2 เท่าของ IPv4) และข้อ ง. (48 บิต ฐานสิบหก 6 ชุด) นั่นคือรูปแบบของ **MAC Address** ไม่ใช่ IPv6 ครับ!",
+      "tutorTrick": "สูตรจำขนาดแอดเดรส 3 ตัว: 'IPv4 = 32 บิต (ฐาน 10 คั่นจุด) | MAC = 48 บิต (ฐาน 16) | IPv6 = 128 บิต (ฐาน 16 คั่นโคลอน :)'!",
+      "keyConcept": "IPv6 Specification: 128-bit hexadecimal address format แก้ปัญหา IPv4 exhaustion"
+    },
+    "verified": true
+  },
+  {
+    "id": 680,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (เครือข่ายคอมพิวเตอร์)",
+    "subtopic": "โปรโตคอลประยุกต์และหมายเลขพอร์ตมาตรฐาน (Well-known Ports)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "ข้อใดจับคู่โปรโตคอลเครือข่ายกับหมายเลขพอร์ตมาตรฐาน (Default Port) ได้ถูกต้อง 'ทั้งหมด'?",
+    "options": [
+      "ก. HTTP = 443, HTTPS = 80, SSH = 23, DNS = 53",
+      "ข. HTTP = 80, HTTPS = 443, SSH = 22, DNS = 53",
+      "ค. HTTP = 80, HTTPS = 443, SSH = 25, DNS = 21",
+      "ง. HTTP = 21, HTTPS = 443, SSH = 22, DNS = 80"
+    ],
+    "answerIndex": 1,
+    "legalRef": "มาตรฐานหมายเลขพอร์ต IANA (Well-Known TCP/UDP Ports 0–1023)",
+    "aiExplanation": {
+      "correct": "จำพอร์ตมาตรฐานได้เป๊ะทุกตัวครับ! `HTTP = 80`, `HTTPS = 443`, `SSH = 22` (รีโมตเข้ารหัสปลอดภัย), และ `DNS = 53`!",
+      "trapCaught": "ข้อ ก. สลับ HTTP (80) กับ HTTPS (443) และเอาพอร์ต 23 ซึ่งเป็นของ Telnet (ไม่เข้ารหัส) มาใส่แทน SSH (22) ส่วนข้อ ค. เอา 25 (SMTP ส่งเมล) และ 21 (FTP โอนไฟล์) มาสลับหลอกครับ!",
+      "tutorTrick": "สูตรจำ 6 พอร์ตออกสอบบ่อย: 'FTP 21 | SSH 22 | SMTP 25 | DNS 53 | HTTP 80 | HTTPS 443'!",
+      "keyConcept": "Well-Known Network Ports: หมายเลขพอร์ตมาตรฐานที่ใช้กำหนดกฎ Firewall และบริการเซิร์ฟเวอร์"
+    },
+    "verified": true
+  },
+  {
+    "id": 681,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (เครือข่ายคอมพิวเตอร์)",
+    "subtopic": "หน้าที่ของ DNS, DHCP และ NAT ในเครือข่ายองค์กร",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "เมื่อนักเรียนนำโน้ตบุ๊กมาเชื่อมต่อ Wi-Fi ของโรงเรียนแล้วเครื่องได้รับ IP Address, Subnet Mask และ Default Gateway โดยอัตโนมัติโดยไม่ต้องตั้งค่าเอง จากนั้นพิมพ์ `www.aiaon.tech` เพื่อเข้าเว็บ บริการเครือข่ายคู่ใดทำหน้าที่ตามลำดับข้างต้น?",
+    "options": [
+      "ก. DNS แจก IP อัตโนมัติ และ DHCP แปลงชื่อโดเมนเป็น IP",
+      "ข. NAT แจก IP อัตโนมัติ และ ARP แปลงชื่อโดเมนเป็น IP",
+      "ค. HTTP แจก IP อัตโนมัติ และ SMTP แปลงชื่อโดเมนเป็น IP",
+      "ง. DHCP แจก IP อัตโนมัติ และ DNS แปลงชื่อโดเมนเป็น IP"
+    ],
+    "answerIndex": 3,
+    "legalRef": "บริการโครงสร้างพื้นฐานเครือข่าย TCP/IP (DHCP, DNS, NAT)",
+    "aiExplanation": {
+      "correct": "เป๊ะทั้งสองหน้าที่ครับ! **DHCP** (Dynamic Host Configuration Protocol) ทำหน้าที่แจก IP, Subnet Mask, Gateway และ DNS Server ให้เครื่องลูกข่ายอัตโนมัติ จากนั้น **DNS** (Domain Name System) ทำหน้าที่เหมือนสมุดโทรศัพท์ แปลงชื่อโดเมน `www.aiaon.tech` เป็นหมายเลข IP ของเซิร์ฟเวอร์!",
+      "trapCaught": "ข้อ ก. สลับหน้าที่ของ DHCP กับ DNS ตรงข้ามกัน ส่วน **NAT** ในข้อ ข. ทำหน้าที่แปลง Private IP ภายในให้แชร์ Public IP ออกอินเทอร์เน็ตครับ!",
+      "tutorTrick": "สูตรจำ 3 บริการหลัก: 'DHCP = แจก IP ออโต้ | DNS = สมุดหน้าเหลืองแปลงชื่อเว็บเป็น IP | NAT = พา Private IP ออกเน็ต!'",
+      "keyConcept": "Core Network Services: DHCP (Dynamic IP Assignment), DNS (Name Resolution), NAT (Address Translation)"
+    },
+    "verified": true
+  },
+  {
+    "id": 682,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (เครือข่ายคอมพิวเตอร์)",
+    "subtopic": "สื่อกลางส่งข้อมูล (สาย UTP Cat6 vs Fiber Optic)",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "โรงเรียนต้องการเดินสายเครือข่ายเชื่อมระหว่างอาคารอำนวยการกับอาคารเรียนใหม่ซึ่งอยู่ห่างกัน 450 เมตร และมีแนวสายไฟฟ้าแรงสูงพาดผ่านใกล้เคียง ควรเลือกใช้สื่อกลางส่งข้อมูลชนิดใดจึงเหมาะสมและเสถียรที่สุด?",
+    "options": [
+      "ก. สายคู่บิดเกลียวไม่หุ้มฉนวน UTP Cat6 เพราะรองรับระยะทางสูงสุด 1,000 เมตรโดยไม่ต้องมีตัวทวนสัญญาณ",
+      "ข. สายโคแอกเชียล (Coaxial Cable) เพราะส่งข้อมูลด้วยคลื่นแสงไม่ถูกรบกวนจากไฟฟ้าแรงสูง",
+      "ค. สายใยแก้วนำแสง (Fiber Optic Cable) เพราะส่งข้อมูลด้วยสัญญาณแสง ไม่ถูกรบกวนจากคลื่นแม่เหล็กไฟฟ้า (EMI) และเดินสายระยะไกลเกิน 100 เมตรได้ดีมาก",
+      "ง. เทคโนโลยี Bluetooth 5.0 เพราะส่งข้อมูลทะลุอาคารระยะ 450 เมตรได้ด้วยความเร็ว 10 Gbps"
+    ],
+    "answerIndex": 2,
+    "legalRef": "มาตรฐานสายสัญญาณเครือข่าย (TIA/EIA-568 UTP 100m Limit vs Fiber Optic)",
+    "aiExplanation": {
+      "correct": "ออกแบบระบบเครือข่ายโรงเรียนได้มืออาชีพมากครับ! สายทองแดง **UTP (Cat5e/Cat6)** มีระยะมาตรฐานสูงสุดแค่ **100 เมตร** และถูกรบกวนจากคลื่นแม่เหล็กไฟฟ้า (EMI) จากสายไฟแรงสูงได้ ดังนั้นระยะ 450 เมตรต้องใช้ **สายใยแก้วนำแสง (Fiber Optic)** ที่ส่งด้วยแสง ปลอด EMI และส่งได้ไกลหลายกิโลเมตร!",
+      "trapCaught": "ข้อ ก. หลอกระยะสาย UTP เป็น 1,000 เมตร (ความจริง UTP ตันที่ **100 เมตร** เท่านั้น เกินนี้สัญญาณตก!) และข้อ ข. หลอกว่าสาย Coaxial ส่งด้วยแสง (Coaxial เป็นทองแดงครับ)!",
+      "tutorTrick": "สูตรจำสายแลน: 'UTP ทองแดง = ตันที่ 100 เมตร แพ้สนามแม่เหล็ก | Fiber Optic = ส่งด้วยแสง ไกลเป็นกิโล ไม่กลัวไฟแรงสูง (EMI)!'",
+      "keyConcept": "Transmission Media: UTP (Max 100m, susceptible to EMI) vs Fiber Optic (Long distance, immune to EMI)"
+    },
+    "verified": true
+  },
+  {
+    "id": 683,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ความมั่นคงปลอดภัยไซเบอร์)",
+    "subtopic": "หลักความมั่นคงปลอดภัยสารสนเทศ (CIA Triad)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "หากผู้ไม่หวังดีเจาะระบบงานทะเบียนวัดผลของโรงเรียนแล้วแอบ 'แก้ไขเกรดวิชาคอมพิวเตอร์จาก 1 เป็น 4' โดยไม่ได้รับอนุญาต เหตุการณ์นี้เป็นการละเมิดเสาหลักใดของหลักความมั่นคงปลอดภัยสารสนเทศ (CIA Triad) โดยตรงที่สุด?",
+    "options": [
+      "ก. ความถูกต้องสมบูรณ์ของข้อมูล (Integrity)",
+      "ข. ความลับของข้อมูล (Confidentiality)",
+      "ค. ความพร้อมใช้งานของระบบ (Availability)",
+      "ง. การปฏิเสธความรับผิดชอบ (Non-repudiation)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "มาตรฐานความมั่นคงปลอดภัยสารสนเทศ ISO/IEC 27001 — CIA Triad",
+    "aiExplanation": {
+      "correct": "แยกเสาหลัก CIA Triad ได้แม่นยำครับ! การแอบเปลี่ยนแปลงแก้ไขข้อมูลโดยไม่ได้รับอนุญาตทำลาย **Integrity (ความถูกต้องสมบูรณ์ของข้อมูล)** โดยตรง!",
+      "trapCaught": "ระวังสับสน 3 เสาหลัก: หากแฮกเกอร์แค่ 'แอบขโมยดูข้อมูล' = ละเมิด **Confidentiality (C)** | หาก 'แอบแก้ข้อมูลให้เพี้ยน' = ละเมิด **Integrity (I)** | หาก 'ยิง DDoS จนเว็บล่มเข้าไม่ได้' = ละเมิด **Availability (A)**!",
+      "tutorTrick": "สูตรจำ CIA Triad: 'C = ความลับ (ห้ามแอบดู) | I = ความถูกต้อง (ห้ามแอบแก้) | A = พร้อมใช้ (ห้ามทำล่ม)!'",
+      "keyConcept": "CIA Triad: Confidentiality (การปกปิดความลับ), Integrity (ความถูกต้องไม่ถูกแก้ไข), Availability (ความพร้อมใช้งาน)"
+    },
+    "verified": true
+  },
+  {
+    "id": 684,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ความมั่นคงปลอดภัยไซเบอร์)",
+    "subtopic": "การเข้ารหัสแบบสมมาตร (Symmetric), อสมมาตร (Asymmetric) และ Hashing",
+    "isTrap": true,
+    "trapRate": "80%",
+    "question": "ข้อใดอธิบายความแตกต่างระหว่าง 'Symmetric Encryption', 'Asymmetric Encryption' และ 'Cryptographic Hash Function (เช่น SHA-256)' ได้ถูกต้องที่สุด?",
+    "options": [
+      "ก. Hash Function เช่น SHA-256 สามารถถอดรหัสย้อนกลับเป็นรหัสผ่านต้นฉบับได้หากมี Private Key",
+      "ข. Symmetric ใช้กุญแจดอกเดียวกันทั้งเข้ารหัสและถอดรหัส (เร็วมาก เช่น AES), Asymmetric ใช้คู่ Public/Private Key (เช่น RSA), ส่วน Hash เป็นการแปลงทางเดียวที่ไม่สามารถถอดรหัสย้อนกลับได้",
+      "ค. Asymmetric Encryption ใช้กุญแจดอกเดียวกันทั้งสองฝั่งและทำงานเร็วกว่า Symmetric Encryption เสมอ",
+      "ง. ระบบเว็บสมัยใหม่ควรเก็บรหัสผ่านผู้ใช้ลงฐานข้อมูลด้วยข้อความธรรมดา (Plaintext) เพื่อให้ตรวจสอบได้เร็วที่สุด"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักการวิทยาการเข้ารหัสลับ (Cryptography: AES, RSA และ SHA-256 Hashing)",
+    "aiExplanation": {
+      "correct": "แม่นยำระดับสาย Security ครับ! **Symmetric (AES)** = กุญแจดอกเดียวเร็วมาก, **Asymmetric (RSA)** = คู่ Public/Private Key ปลอดภัยตอนแลกกุญแจและทำลายเซ็นดิจิทัล, ส่วน **Hash (SHA-256/bcrypt)** = ฟังก์ชันทางเดียว (One-way) แปลงกลับเป็นข้อความเดิมไม่ได้ จึงใช้เก็บรหัสผ่าน (คู่กับ Salt) และเช็กว่าไฟล์ถูกแก้ไขหรือไม่!",
+      "trapCaught": "ข้อ ก. คือความเข้าใจผิดอันดับ 1 ที่คิดว่า Hash ถอดรหัสกลับได้! จำไว้ว่า Encryption = เข้ารหัสแล้วถอดกลับได้ ส่วน Hashing = บดละเอียดทางเดียวถอดกลับไม่ได้!",
+      "tutorTrick": "สูตรจำ Crypto 3 แบบ: 'Symmetric (AES) = กุญแจดอกเดียวไวมาก | Asymmetric (RSA) = กุญแจคู่ Public/Private | Hash (SHA-256) = ทางเดียวถอดกลับไม่ได้!'",
+      "keyConcept": "Cryptographic Primitives: แยกความต่างระหว่าง Encryption (Reversible) และ Hashing (One-way)"
+    },
+    "verified": true
+  },
+  {
+    "id": 685,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ความมั่นคงปลอดภัยไซเบอร์)",
+    "subtopic": "ช่องโหว่เว็บแอปพลิเคชัน: SQL Injection และการป้องกัน",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "ผู้โจมตีพิมพ์ข้อความ `' OR '1'='1` ลงในช่องชื่อผู้ใช้ (Username) ของระบบเว็บโรงเรียน แล้วสามารถล็อกอินเข้าสู่ระบบในฐานะผู้ดูแลระบบได้โดยไม่ต้องรู้รหัสผ่าน ช่องโหว่นี้คืออะไร และแนวทางป้องกันระดับโค้ดที่มีประสิทธิภาพสูงสุดคือข้อใด?",
+    "options": [
+      "ก. Cross-Site Scripting (XSS) — ป้องกันด้วยการเปลี่ยนมาใช้พอร์ต HTTP 80",
+      "ข. DDoS Attack — ป้องกันด้วยการเพิ่มขนาด RAM ของเซิร์ฟเวอร์",
+      "ค. Phishing — ป้องกันด้วยการติดตั้งโปรแกรม Antivirus บนเครื่องนักเรียน",
+      "ง. SQL Injection (SQLi) — ป้องกันด้วยการใช้ Parameterized Queries / Prepared Statements เพื่อแยกคำสั่ง SQL ออกจากข้อมูลอินพุต"
+    ],
+    "answerIndex": 3,
+    "legalRef": "OWASP Top 10 Web Application Security Risks — Injection (SQL Injection Prevention)",
+    "aiExplanation": {
+      "correct": "แม่นยำตามมาตรฐาน OWASP 100% ครับ! การแทรก `' OR '1'='1` เพื่อทำให้เงื่อนไข `WHERE` เป็นจริงเสมอคือ **SQL Injection (SQLi)** ซึ่งวิธีป้องกันที่ได้ผลที่สุดคือ **Parameterized Queries / Prepared Statements** (หรือ ORM ที่ปลอดภัย) เพราะระบบจะมองอินพุตเป็นเพียง 'ค่าข้อมูล' ไม่ใช่ 'คำสั่ง SQL'!",
+      "trapCaught": "ข้อ ก. (XSS) คือการฝังโค้ด JavaScript (`<script>...</script>`) ให้ไปรันบนเบราว์เซอร์เหยื่อ ไม่ใช่การหลอกฐานข้อมูล SQL ครับ!",
+      "tutorTrick": "สูตรจำช่องโหว่เว็บ 2 ตัวฮิต: 'แทรกคำสั่งฐานข้อมูล (`' OR '1'='1`) = SQL Injection (แก้ด้วย Prepared Statements) | แทรก JS รันบนเบราว์เซอร์เหยื่อ = XSS!'",
+      "keyConcept": "SQL Injection Mitigation: ใช้ Prepared Statements / Parameterized Queries แทนการต่อสตริง SQL โดยตรง"
+    },
+    "verified": true
+  },
+  {
+    "id": 686,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ความมั่นคงปลอดภัยไซเบอร์)",
+    "subtopic": "มัลแวร์เรียกค่าไถ่ (Ransomware) และกฎสำรองข้อมูล 3-2-1",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "คอมพิวเตอร์ฝ่ายการเงินของโรงเรียนเปิดไฟล์แนบอีเมลปลอม จนไฟล์เอกสารทั้งหมดถูกเข้ารหัสเปลี่ยนนามสกุลเปิดไม่ได้ พร้อมข้อความเรียกร้องให้โอนเงินสกุลคริปโตเพื่อแลกรหัสปลดล็อก ภัยคุกคามนี้เรียกว่าอะไร และมาตรการป้องกันล่วงหน้าที่ดีที่สุดในการกู้คืนข้อมูลโดยไม่ต้องยอมจ่ายค่าไถ่คือข้อใด?",
+    "options": [
+      "ก. Spyware — ป้องกันด้วยการปิดเครื่องทิ้งไว้ 24 ชั่วโมงแล้วเปิดใหม่",
+      "ข. Adware — ป้องกันด้วยการลบคุกกี้ในเว็บเบราว์เซอร์",
+      "ค. Ransomware — ป้องกันล่วงหน้าด้วยการสำรองข้อมูลตามกฎ 3-2-1 ที่มีสำเนาแบบ Offline/Immutable แยกจากเครือข่ายหลัก",
+      "ง. Keylogger — ป้องกันด้วยการยอมโอนเงินค่าไถ่ทันทีเพื่อให้ได้ข้อมูลคืน 100%"
+    ],
+    "answerIndex": 2,
+    "legalRef": "แนวปฏิบัติการรับมือภัยคุกคามไซเบอร์ สกมช. (NCSA) — Ransomware & 3-2-1 Backup Rule",
+    "aiExplanation": {
+      "correct": "ถูกต้องตามแนวทาง สกมช. เป๊ะครับ! มัลแวร์ที่เข้ารหัสไฟล์เพื่อเรียกค่าไถ่คือ **Ransomware** ซึ่งห้ามจ่ายค่าไถ่ (ไม่มีหลักประกันว่าจะได้ไฟล์คืนและเป็นการสนับสนุนอาชญากร) เกราะป้องกันที่ดีที่สุดคือ **กฎสำรองข้อมูล 3-2-1** (มีข้อมูล 3 ชุด, เก็บบนสื่อต่างกัน 2 ชนิด, อย่างน้อย 1 ชุดเก็บแยกนอกสถานที่/Offline ไม่เสียบคาไว้กับเครื่อง)!",
+      "trapCaught": "ข้อ ง. หลอกให้ยอมจ่ายค่าไถ่ (ผิดหลักปฏิบัติไซเบอร์สากล 100%) และ Keylogger คือมัลแวร์ดักจับการพิมพ์แป้นพิมพ์ ไม่ใช่ตัวล็อกไฟล์เรียกค่าไถ่ครับ!",
+      "tutorTrick": "สูตรจำ Ransomware: 'ล็อกไฟล์เรียกค่าไถ่ = Ransomware | วัคซีนกันตาย = สำรองข้อมูล 3-2-1 (ต้องมีตัว Offline แยกไว้!)'",
+      "keyConcept": "Ransomware Resilience: 3-2-1 Backup Strategy (3 Copies, 2 Media Types, 1 Offsite/Offline Copy)"
+    },
+    "verified": true
+  },
+  {
+    "id": 687,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ความมั่นคงปลอดภัยไซเบอร์)",
+    "subtopic": "การยืนยันตัวตนหลายปัจจัย (Multi-Factor Authentication: MFA / 2FA)",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "ตามหลักการยืนยันตัวตนแบบหลายปัจจัย (MFA / 2FA) การยืนยันตัวตนในข้อใดถือเป็น '2FA ที่แท้จริง' (ใช้ปัจจัยต่างประเภทกันอย่างน้อย 2 ประเภท)?",
+    "options": [
+      "ก. กรอกรหัสผ่าน (Something you know) ร่วมกับรหัส OTP จากแอป Authenticator บนมือถือ (Something you have)",
+      "ข. กรอกรหัสผ่าน (Password) ร่วมกับรหัส PIN 6 หลักที่ผู้ใช้จำไว้ในใจ",
+      "ค. กรอกรหัสผ่าน (Password) ร่วมกับคำตอบคำถามกันลืม 'ชื่อสัตว์เลี้ยงตัวแรกของคุณคืออะไร'",
+      "ง. สแกนลายนิ้วมือ (Fingerprint) ร่วมกับการสแกนใบหน้า (Face ID) บนเครื่องเดียวกัน"
+    ],
+    "answerIndex": 0,
+    "legalRef": "มาตรฐานการยืนยันตัวตน NIST SP 800-63B — Multi-Factor Authentication (MFA)",
+    "aiExplanation": {
+      "correct": "จับจุดหลอกได้เฉียบคมมากครับ! การจะเป็น **2FA/MFA ที่แท้จริง** ต้องใช้ปัจจัย **ต่างประเภทกัน** จาก 3 หมวด: (1) สิ่งที่คุณรู้ (Knowledge: Password/PIN), (2) สิ่งที่คุณมี (Possession: OTP/มือถือ/Hardware Key), (3) สิ่งที่คุณเป็น (Inherence: ลายนิ้วมือ/ใบหน้า) — ข้อ ก. ใช้ 'รู้ + มี' จึงเป็น 2FA แท้ 100%!",
+      "trapCaught": "ข้อ ข. และ ค. ใช้ 'สิ่งที่รู้ + สิ่งที่รู้' เหมือนกันทั้งคู่ (ยังเป็นแค่ 1FA!) ส่วนข้อ ง. ใช้ 'สิ่งที่เป็น + สิ่งที่เป็น' (Biometric ทั้งคู่) จึงไม่ใช่ปัจจัยต่างประเภทครับ!",
+      "tutorTrick": "สูตรจำ 3 ปัจจัย MFA: 'รู้ (Password) + มี (OTP/Token) + เป็น (ลายนิ้วมือ/หน้า) → ต้องจับคู่ต่างหมวดเท่านั้นถึงจะเป็น 2FA แท้!'",
+      "keyConcept": "MFA Factors: Knowledge (Know) + Possession (Have) + Inherence (Are)"
+    },
+    "verified": true
+  },
+  {
+    "id": 688,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ความมั่นคงปลอดภัยไซเบอร์)",
+    "subtopic": "กลไกป้องกันเครือข่าย: VPN, Firewall และ IDS/IPS",
+    "isTrap": true,
+    "trapRate": "69%",
+    "question": "ครูจำเป็นต้องใช้งานระบบงานทะเบียนโรงเรียนผ่านเครือข่าย Wi-Fi สาธารณะในร้านกาแฟ เพื่อป้องกันการถูกดักฟังข้อมูลระหว่างทาง (Man-in-the-Middle) เทคโนโลยีใดที่ช่วยสร้าง 'อุโมงค์สื่อสารที่เข้ารหัส (Encrypted Tunnel)' ผ่านเครือข่ายสาธารณะได้อย่างปลอดภัย?",
+    "options": [
+      "ก. Hub",
+      "ข. VPN (Virtual Private Network)",
+      "ค. DHCP Relay",
+      "ง. Telnet"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ความมั่นคงปลอดภัยเครือข่าย (Network Security — VPN Encrypted Tunneling)",
+    "aiExplanation": {
+      "correct": "แม่นยำครับ! **VPN (Virtual Private Network)** ทำหน้าที่สร้างอุโมงค์เสมือนที่เข้ารหัสข้อมูลทั้งหมดตั้งแต่ต้นทางถึงปลายทางผ่านเครือข่ายสาธารณะที่ไม่น่าเชื่อถือ ทำให้ถึงแม้จะมีคนแอบดักจับแพ็กเก็ตบน Wi-Fi สาธารณะ ก็ไม่สามารถอ่านข้อมูลจริงได้!",
+      "trapCaught": "ข้อ ง. (**Telnet**) อันตรายตรงข้ามเลยครับ เพราะ Telnet ส่งข้อมูลและรหัสผ่านแบบ Plaintext (ไม่เข้ารหัสเลย) ในยุคปัจจุบันต้องใช้ SSH หรือ VPN แทนเท่านั้น!",
+      "tutorTrick": "สูตรจำอุปกรณ์/เครื่องมือ Security: 'Firewall = ยามคัดกรองพอร์ต/แพ็กเก็ต | VPN = อุโมงค์เข้ารหัสบนเน็ตสาธารณะ | IDS = กล้องแจ้งเตือน | IPS = แจ้งเตือนพร้อมบล็อก!'",
+      "keyConcept": "VPN (Virtual Private Network): การเข้ารหัสการสื่อสารแบบ End-to-End Tunnel บนเครือข่ายสาธารณะ"
+    },
+    "verified": true
+  },
+  {
+    "id": 689,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (กฎหมายดิจิทัล)",
+    "subtopic": "พ.ร.บ. คอมพิวเตอร์ฯ มาตรา 5 และมาตรา 7 (การเข้าถึงระบบ/ข้อมูลโดยมิชอบ)",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "ตาม พ.ร.บ. ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550 (และที่แก้ไขเพิ่มเติม พ.ศ. 2560) หากบุคคลภายนอกแอบเดารหัสผ่านแล้วล็อกอินเข้าไปดู 'ข้อมูลคะแนนสอบ' ในเครื่องคอมพิวเตอร์ของครูที่มีการตั้งรหัสผ่านป้องกันไว้โดยมิชอบ จะมีความผิดและระวางโทษตามมาตราใด?",
+    "options": [
+      "ก. ไม่มีความผิดเพราะไม่ได้ลบหรือแก้ไขข้อมูลคะแนนสอบ เพียงแค่เข้าไปเปิดดูเฉยๆ",
+      "ข. ผิดเฉพาะมาตรา 11 เรื่องการส่งข้อมูลรบกวนผู้อื่น มีโทษปรับอย่างเดียว",
+      "ค. ผิดมาตรา 14 เรื่องนำเข้าข้อมูลเท็จ มีโทษจำคุกไม่เกิน 5 ปี",
+      "ง. ผิดฐานเข้าถึงระบบคอมพิวเตอร์โดยมิชอบ (มาตรา 5 จำคุกไม่เกิน 6 เดือน ปรับไม่เกิน 10,000 บาท) และเข้าถึงข้อมูลคอมพิวเตอร์โดยมิชอบ (มาตรา 7 จำคุกไม่เกิน 2 ปี ปรับไม่เกิน 40,000 บาท)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "พ.ร.บ. ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550 มาตรา 5 และมาตรา 7",
+    "aiExplanation": {
+      "correct": "แม่นยำทั้งเลขมาตราและอัตราโทษครับ! แค่แอบเจาะเข้าไปในระบบที่มีมาตรการป้องกัน (เช่น รหัสผ่าน) โดยไม่มีสิทธิ์ก็ผิด **มาตรา 5** (เข้าถึงระบบฯ จำคุกไม่เกิน 6 เดือน / ปรับไม่เกิน 10,000 บาท) และถ้าเข้าไปเปิดดูข้อมูลที่มีมาตรการป้องกันก็ผิด **มาตรา 7** (เข้าถึงข้อมูลฯ จำคุกไม่เกิน 2 ปี / ปรับไม่เกิน 40,000 บาท) แม้จะไม่ได้ลบหรือแก้ข้อมูลก็ตาม!",
+      "trapCaught": "ข้อ ก. คือความเข้าใจผิดที่อันตรายมากในโรงเรียน! หลายคนคิดว่า 'แค่แอบดูไม่ได้แก้' คงไม่ผิดกฎหมาย แต่ พ.ร.บ.คอมฯ ม.5 และ ม.7 เอาผิดตั้งแต่ 'การเข้าถึงโดยมิชอบ' แล้วครับ!",
+      "tutorTrick": "สูตรจำ ม.5–7–9 พ.ร.บ.คอมฯ: 'ม.5 แอบเข้าระบบ (คุก 6 ด./หมื่น) | ม.7 แอบเข้าดูข้อมูล (คุก 2 ปี/สี่หมื่น) | ม.9 แอบแก้/ลบข้อมูล (คุก 5 ปี/แสน)!'",
+      "keyConcept": "พ.ร.บ.คอมฯ ม.5 (Unauthorized System Access) และ ม.7 (Unauthorized Data Access)"
+    },
+    "verified": true
+  },
+  {
+    "id": 690,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (กฎหมายดิจิทัล)",
+    "subtopic": "พ.ร.บ. คอมพิวเตอร์ฯ (ฉบับที่ 2) พ.ศ. 2560 มาตรา 14(1)",
+    "isTrap": true,
+    "trapRate": "82%",
+    "question": "ตาม พ.ร.บ. ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ (ฉบับที่ 2) พ.ศ. 2560 มาตรา 14(1) การทุจริตหรือหลอกลวงนำเข้าสู่ระบบคอมพิวเตอร์ซึ่งข้อมูลคอมพิวเตอร์ที่บิดเบือนหรือปลอม หรือข้อมูลอันเป็นเท็จโดยประการที่น่าจะเกิดความเสียหายแก่ประชาชน มีข้อกำหนดสำคัญและโทษสูงสุดตามข้อใด?",
+    "options": [
+      "ก. ต้องระวางโทษจำคุกไม่เกิน 5 ปี หรือปรับไม่เกิน 100,000 บาท หรือทั้งจำทั้งปรับ โดยมาตรา 14(1) ไม่ใช้บังคับกับความผิดฐานหมิ่นประมาทตามประมวลกฎหมายอาญา",
+      "ข. ต้องระวางโทษปรับไม่เกิน 200,000 บาท โดยไม่มีโทษจำคุก",
+      "ค. ใช้บังคับกับการโพสต์ด่าทอหมิ่นประมาทส่วนบุคคลเป็นหลักเพื่อให้มีโทษจำคุก 10 ปี",
+      "ง. ยอมความไม่ได้และมีโทษจำคุกตั้งแต่ 3 ปี ถึง 15 ปี เฉพาะกรณีสร้างความเสียหายแก่เอกชนรายบุคคล"
+    ],
+    "answerIndex": 0,
+    "legalRef": "พ.ร.บ. ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ (ฉบับที่ 2) พ.ศ. 2560 มาตรา 14(1)",
+    "aiExplanation": {
+      "correct": "แม่นยำระดับนักกฎหมายไอทีครับ! พ.ร.บ.คอมฯ ฉบับที่ 2 พ.ศ. 2560 แก้ไข **มาตรา 14(1)** ชัดเจนว่ามีโทษสูงสุด **จำคุกไม่เกิน 5 ปี หรือปรับไม่เกิน 100,000 บาท หรือทั้งจำทั้งปรับ** และระบุชัดว่า **'อันมิใช่การกระทำความผิดฐานหมิ่นประมาทตามประมวลกฎหมายอาญา'** เพื่อไม่ให้เอา ม.14 ไปฟ้องกลั่นแกล้งคดีหมิ่นประมาทส่วนบุคคล (ต้องไปฟ้องหมิ่นประมาท ป.อาญา แทน)!",
+      "trapCaught": "ข้อ ค. เป็นความเข้าใจผิดที่ตกค้างมาจาก พ.ร.บ. ปี 2550 ฉบับเก่าก่อนแก้ปี 2560 ครับ ส่วนข้อ ข. (ปรับไม่เกิน 200,000 ไม่มีจำคุก) เป็นโทษของ Spam Mail ตาม ม.11 วรรคสอง!",
+      "tutorTrick": "สูตรจำ ม.14(1) พ.ร.บ.คอมฯ 60: 'นำเข้าข้อมูลเท็จกระทบประชาชน = คุก 5 ปี / ปรับ 1 แสน — และแยกขาดไม่ใช้กับคดีหมิ่นประมาทส่วนบุคคล!'",
+      "keyConcept": "พ.ร.บ.คอมฯ 2560 มาตรา 14(1): โทษสูงสุดจำคุก 5 ปี ปรับ 100,000 บาท และไม่ครอบคลุมหมิ่นประมาทตาม ป.อาญา"
+    },
+    "verified": true
+  },
+  {
+    "id": 691,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (กฎหมายดิจิทัล)",
+    "subtopic": "พ.ร.บ. คอมพิวเตอร์ฯ มาตรา 26 (การเก็บรักษาข้อมูลจราจรทางคอมพิวเตอร์ Log File)",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "ตามมาตรา 26 แห่ง พ.ร.บ. ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550 (และที่แก้ไขเพิ่มเติม พ.ศ. 2560) โรงเรียนในฐานะผู้ให้บริการเครือข่ายอินเทอร์เน็ต/Wi-Fi แก่ครูและนักเรียน ต้องเก็บรักษาข้อมูลจราจรทางคอมพิวเตอร์ (Log File) ไว้ไม่น้อยกว่ากี่วัน?",
+    "options": [
+      "ก. ไม่น้อยกว่า 30 วัน",
+      "ข. ไม่น้อยกว่า 60 วัน",
+      "ค. ไม่น้อยกว่า 90 วัน (และกรณีจำเป็นพนักงานเจ้าหน้าที่อาจสั่งให้เก็บเกิน 90 วันแต่ไม่เกิน 2 ปี)",
+      "ง. ไม่น้อยกว่า 365 วัน (1 ปี) ทุกกรณี"
+    ],
+    "answerIndex": 2,
+    "legalRef": "พ.ร.บ. ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ (ฉบับที่ 2) พ.ศ. 2560 มาตรา 26",
+    "aiExplanation": {
+      "correct": "จำตัวเลขกฎหมายได้เป๊ะมากครับ! **มาตรา 26** กำหนดให้ผู้ให้บริการ (รวมถึงโรงเรียนที่มีระบบ Wi-Fi/อินเทอร์เน็ตให้ผู้ใช้งาน) ต้องเก็บรักษาข้อมูลจราจรทางคอมพิวเตอร์ (**Log File**) ไว้ **ไม่น้อยกว่า 90 วัน** นับแต่วันที่ข้อมูลเข้าสู่ระบบ และในกรณีจำเป็นพนักงานเจ้าหน้าที่สั่งขยายได้ไม่เกิน **2 ปี** (ฉบับ 2560 ขยายจากเดิม 1 ปีเป็น 2 ปี) หากฝ่าฝืนมีโทษปรับไม่เกิน 500,000 บาท!",
+      "trapCaught": "ข้อ ก. (30 วัน) และข้อ ง. (365 วัน) เป็นตัวเลขหลอกยอดฮิต! ครูคอมพิวเตอร์ที่ดูแลระบบเน็ตโรงเรียนต้องจำเลข **90 วัน** (ขั้นต่ำ) และ **2 ปี** (สั่งเก็บเพิ่มสูงสุด) ให้แม่น 100%!",
+      "tutorTrick": "สูตรจำ ม.26 เก็บ Log: 'ขั้นต่ำ 90 วัน (3 เดือน) | เจ้าหน้าที่สั่งเก็บเพิ่มได้สูงสุด 2 ปี | ไม่เก็บโดนปรับสูงสุด 5 แสน!'",
+      "keyConcept": "พ.ร.บ.คอมฯ มาตรา 26: หน้าที่จัดเก็บข้อมูลจราจรทางคอมพิวเตอร์ (Traffic Data / Log) ขั้นต่ำ 90 วัน"
+    },
+    "verified": true
+  },
+  {
+    "id": 692,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (กฎหมายดิจิทัลและ PDPA)",
+    "subtopic": "พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (Data Controller vs Data Processor)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "โรงเรียนจัดเก็บข้อมูลนักเรียนและว่าจ้างบริษัทเอกชนภายนอกให้ดูแลระบบซอฟต์แวร์ฐานข้อมูลทะเบียนวัดผลตามคำสั่งและขอบเขตที่โรงเรียนกำหนด ตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) 'โรงเรียน' และ 'บริษัทเอกชน' มีสถานะตามกฎหมายตรงกับข้อใดตามลำดับ?",
+    "options": [
+      "ก. โรงเรียน = Data Subject | บริษัทเอกชน = Data Controller",
+      "ข. โรงเรียน = ผู้ควบคุมข้อมูลส่วนบุคคล (Data Controller) | บริษัทเอกชน = ผู้ประมวลผลข้อมูลส่วนบุคคล (Data Processor)",
+      "ค. โรงเรียน = ผู้ประมวลผลข้อมูลส่วนบุคคล (Data Processor) | บริษัทเอกชน = เจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล (DPO)",
+      "ง. โรงเรียน = Data Processor | บริษัทเอกชน = Data Controller"
+    ],
+    "answerIndex": 1,
+    "legalRef": "พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 มาตรา 6 (นิยามผู้ควบคุมและผู้ประมวลผลข้อมูล)",
+    "aiExplanation": {
+      "correct": "แยกบทบาท PDPA ได้ชัดเจน 100% ครับ! **โรงเรียน** เป็นผู้มีอำนาจตัดสินใจกำหนดวัตถุประสงค์และวิธีการเก็บใช้ข้อมูลนักเรียนจึงเป็น **ผู้ควบคุมข้อมูลส่วนบุคคล (Data Controller)** ส่วน **บริษัทเอกชน** ที่รับจ้างทำระบบประมวลผลตามคำสั่งของโรงเรียนคือ **ผู้ประมวลผลข้อมูลส่วนบุคคล (Data Processor)** (ส่วนนักเรียนคือ เจ้าของข้อมูลส่วนบุคคล / Data Subject)!",
+      "trapCaught": "ข้อ ง. สลับตำแหน่งกัน เพราะหลายคนเห็นบริษัทเป็นคนคุมเซิร์ฟเวอร์เลยเผลอคิดว่าเป็น Controller! กฎเหล็ก PDPA คือ 'ใครเป็นคนสั่งว่าจะเก็บข้อมูลไปทำอะไร คนนั้นคือ Controller'!",
+      "tutorTrick": "สูตรจำ 3 บทบาท PDPA: 'เจ้าของตัวจริง = Data Subject (นักเรียน) | คนสั่งว่าจะเก็บไปทำอะไร = Controller (โรงเรียน) | ลูกจ้างทำตามคำสั่ง = Processor (บริษัทซอฟต์แวร์)!'",
+      "keyConcept": "PDPA Roles (ม.6): Data Subject, Data Controller (ผู้ตัดสินใจวัตถุประสงค์) และ Data Processor (ผู้ทำตามคำสั่ง)"
+    },
+    "verified": true
+  },
+  {
+    "id": 693,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (กฎหมายดิจิทัลและ PDPA)",
+    "subtopic": "พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 — ฐานทางกฎหมาย (Lawful Basis)",
+    "isTrap": true,
+    "trapRate": "83%",
+    "question": "ในการเก็บข้อมูลประวัติการศึกษาและเลขประจำตัวประชาชนของนักเรียนเพื่อออกเอกสาร ปพ.1 ตามระเบียบกระทรวงศึกษาธิการ โรงเรียนจำเป็นต้องขอ 'ความยินยอม (Consent)' จากผู้ปกครองตามกฎหมาย PDPA หรือไม่?",
+    "options": [
+      "ก. จำเป็นต้องขอความยินยอม (Consent) เป็นลายลักษณ์อักษรทุกครั้ง มิฉะนั้นโรงเรียนจะไม่สามารถออก ปพ.1 ได้",
+      "ข. ต้องขอความยินยอมทุกปีการศึกษา และหากผู้ปกครองถอนความยินยอม โรงเรียนต้องลบข้อมูล ปพ.1 ทิ้งทันที",
+      "ค. โรงเรียนได้รับยกเว้นไม่ต้องปฏิบัติตาม พ.ร.บ. PDPA ทุกมาตราเพราะเป็นหน่วยงานรัฐ",
+      "ง. ไม่จำเป็นต้องขอความยินยอม (Consent) เพราะสามารถใช้ฐานการปฏิบัติตามกฎหมาย (Legal Obligation) หรือฐานภารกิจเพื่อประโยชน์สาธารณะ (Public Task) ได้ แต่ยังต้องแจ้งประกาศความเป็นส่วนตัว (Privacy Notice) ให้ทราบ"
+    ],
+    "answerIndex": 3,
+    "legalRef": "พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 มาตรา 23 และมาตรา 24",
+    "aiExplanation": {
+      "correct": "เคลียร์ความเข้าใจผิดเรื่อง PDPA ได้ยอดเยี่ยมมากครับ! ตาม **มาตรา 24** การเก็บข้อมูลส่วนบุคคลไม่ได้ต้องขอ Consent เสมอไป หากเป็นการทำตามหน้าที่กฎหมาย (**Legal Obligation**) หรือภารกิจเพื่อประโยชน์สาธารณะ (**Public Task**) เช่น การออก ปพ.1 โรงเรียนสามารถดำเนินการได้เลยโดยไม่ต้องขอ Consent แต่ต้องแจ้ง **Privacy Notice (มาตรา 23)** ให้ผู้ปกครอง/นักเรียนทราบอย่างโปร่งใส!",
+      "trapCaught": "ข้อ ก. คือกับดักความเชื่อผิดที่คนส่วนใหญ่หลงคิดว่า 'PDPA = ต้องขอ Consent ทุกเรื่อง!' ส่วนข้อ ค. ก็ผิดเพราะโรงเรียนไม่ได้รับยกเว้นจาก PDPA ทั้งฉบับครับ!",
+      "tutorTrick": "สูตรจำ PDPA โรงเรียน: 'งานตามกฎหมาย/ปพ.1 = ไม่ต้องขอ Consent (ใช้ฐาน Legal Obligation / Public Task) แต่ต้องมี Privacy Notice แจ้งให้ทราบเสมอ!'",
+      "keyConcept": "PDPA Lawful Bases (ม.24): Consent เป็นเพียง 1 ในหลายฐานกฎหมาย ไม่ใช่ฐานเดียว"
+    },
+    "verified": true
+  },
+  {
+    "id": 694,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (คลาวด์คอมพิวติ้งและเทคโนโลยีอุบัติใหม่)",
+    "subtopic": "รูปแบบบริการคลาวด์ (IaaS vs PaaS vs SaaS)",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "โรงเรียนใช้งานระบบ Google Workspace for Education (Gmail, Google Docs, Google Classroom) และ Canva for Education ผ่านเว็บเบราว์เซอร์โดยไม่ต้องติดตั้งเซิร์ฟเวอร์ จัดการระบบปฏิบัติการ หรือเขียนโค้ดบำรุงรักษาแอปพลิเคชันเอง จัดเป็นการใช้บริการคลาวด์คอมพิวติ้งในรูปแบบใด?",
+    "options": [
+      "ก. SaaS (Software as a Service)",
+      "ข. PaaS (Platform as a Service)",
+      "ค. IaaS (Infrastructure as a Service)",
+      "ง. On-Premise Bare Metal"
+    ],
+    "answerIndex": 0,
+    "legalRef": "สถาปัตยกรรมคลาวด์คอมพิวติ้ง NIST SP 800-145 — Cloud Service Models",
+    "aiExplanation": {
+      "correct": "แม่นยำครับ! **SaaS (Software as a Service)** คือบริการซอฟต์แวร์สำเร็จรูปพร้อมใช้งานผ่านเบราว์เซอร์หรือแอปทันที (เช่น Google Workspace, Microsoft 365, Canva, Zoom) ผู้ใช้ไม่ต้องดูแลเซิร์ฟเวอร์ OS หรือโค้ดเลย!",
+      "trapCaught": "แยก 3 ชั้นคลาวด์ให้ชัด: **IaaS** = เช่าโครงสร้างพื้นฐาน/เครื่องเสมือน VM (เช่น AWS EC2, Azure VM) | **PaaS** = เช่าแพลตฟอร์มพร้อม Deploy โค้ด (เช่น Vercel, Firebase, Heroku) | **SaaS** = แอปสำเร็จรูปพร้อมใช้ทันที!",
+      "tutorTrick": "สูตรจำคลาวด์ 3 ชั้น (เทียบพิซซ่า): 'IaaS = เช่าเตาอบ+ห้องครัว | PaaS = ส่งแป้งให้เราแต่งหน้าเอง | SaaS = สั่งพิซซ่าสำเร็จรูปมากินได้เลย!'",
+      "keyConcept": "Cloud Service Models: IaaS (Infrastructure), PaaS (Platform), SaaS (Ready-to-use Software)"
+    },
+    "verified": true
+  },
+  {
+    "id": 695,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ปัญญาประดิษฐ์และวิทยาการข้อมูล)",
+    "subtopic": "การเรียนรู้ของเครื่อง (Supervised vs Unsupervised vs Reinforcement Learning)",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "นักเรียนทำโครงงานวิทยาการข้อมูลโดยรวบรวมภาพถ่ายใบไม้ที่เป็นโรคพืชจำนวน 2,000 ภาพ แล้วติด 'ป้ายกำกับคำตอบ (Label)' ให้ทุกภาพว่าเป็นโรคชนิด A, B หรือใบปกติ เพื่อนำไปฝึกสอนโมเดล AI ให้จำแนกโรคพืชจากภาพถ่ายใหม่ได้ (Classification) จัดเป็นการเรียนรู้ของเครื่องประเภทใด?",
+    "options": [
+      "ก. การเรียนรู้แบบไม่มีผู้สอน (Unsupervised Learning)",
+      "ข. การเรียนรู้แบบมีผู้สอน (Supervised Learning)",
+      "ค. การเรียนรู้แบบเสริมกำลัง (Reinforcement Learning)",
+      "ง. การเขียนโปรแกรมแบบกำหนดกฎตายตัว (Rule-based Hardcoding)"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักการปัญญาประดิษฐ์และการเรียนรู้ของเครื่อง (Machine Learning Paradigms)",
+    "aiExplanation": {
+      "correct": "เป๊ะ 100% ครับ! คีย์เวิร์ดชี้ขาดคือมี **'ป้ายกำกับคำตอบ (Labeled Data)'** ให้โมเดลเรียนเพื่อจำแนกประเภท (Classification) หรือทำนายตัวเลข (Regression) ซึ่งตรงกับนิยามของ **Supervised Learning (การเรียนรู้แบบมีผู้สอน)**!",
+      "trapCaught": "ข้อ ก. (**Unsupervised Learning**) ใช้ข้อมูลที่ **ไม่มีป้ายกำกับ (Unlabeled)** เพื่อให้ AI หาแพตเทิร์นจัดกลุ่มเอง (Clustering เช่น K-Means) ส่วนข้อ ค. (**Reinforcement Learning**) เรียนรู้จากการลองผิดลองถูกและรับรางวัล/บทลงโทษ (Reward/Penalty) เช่น AI เล่นเกมหมากล้อมครับ!",
+      "tutorTrick": "สูตรจำ ML 3 สาย: 'มีเฉลย/Label = Supervised | ไม่มีเฉลยให้จับกลุ่มเอง = Unsupervised | ลองผิดลองถูกเก็บแต้มรางวัล = Reinforcement!'",
+      "keyConcept": "Machine Learning Paradigms: Supervised (Labeled Classification/Regression) vs Unsupervised (Clustering)"
+    },
+    "verified": true
+  },
+  {
+    "id": 696,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ปัญญาประดิษฐ์และจริยธรรม AI)",
+    "subtopic": "Generative AI / LLM และปรากฏการณ์ AI Hallucination",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "เมื่อครูใช้ Generative AI ประเภท Large Language Model (LLM) ช่วยร่างใบความรู้เรื่องกฎหมายคอมพิวเตอร์ แล้วพบว่า AI เขียนคำตอบได้สละสลวยน่าเชื่อถือมาก แต่กลับแต่ง 'เลขมาตราและชื่อหนังสืออ้างอิงที่ไม่มีอยู่จริง' ขึ้นมาเอง ปรากฏการณ์นี้เรียกว่าอะไร?",
+    "options": [
+      "ก. Overclocking",
+      "ข. Data Normalization",
+      "ค. AI Hallucination (อาการหลอนของปัญญาประดิษฐ์)",
+      "ง. Phishing Attack"
+    ],
+    "answerIndex": 2,
+    "legalRef": "แนวทางการใช้ Generative AI ในการศึกษา (UNESCO Guidance for Generative AI in Education)",
+    "aiExplanation": {
+      "correct": "ทันสมัยและตรงประเด็นสอบยุคใหม่มากครับ! **AI Hallucination** เกิดจากธรรมชาติของ LLM ที่ทำนายคำถัดไปตามความน่าจะเป็นทางสถิติ ไม่ได้ค้นความจริงจากฐานข้อมูลทุกครั้ง จึงอาจสร้างข้อมูล ข้ออ้างอิง หรือเลขมาตราที่ 'ฟังดูน่าเชื่อถือแต่ไม่เป็นความจริง' ขึ้นมาเอง ครูและนักเรียนจึงต้องตรวจสอบข้อเท็จจริง (Fact-Checking) เสมอ!",
+      "trapCaught": "ข้อ ก., ข. และ ง. เป็นศัพท์คนละหมวด (ฮาร์ดแวร์, ฐานข้อมูล, ไซเบอร์) — จำไว้ว่าข้อสอบครูยุคใหม่มักออกเรื่อง AI Literacy ได้แก่ Hallucination, AI Bias และ Prompt Engineering!",
+      "tutorTrick": "สูตรจำความเสี่ยง AI: 'แต่งเรื่อง/มั่วอ้างอิงเนียนๆ = Hallucination | ลำเอียงตามข้อมูลเทรน = AI Bias → ต้อง Fact-Check ก่อนใช้สอนเสมอ!'",
+      "keyConcept": "AI Literacy & Hallucination: ข้อจำกัดของโมเดลภาษาขนาดใหญ่ (LLM) และความจำเป็นในการตรวจสอบข้อเท็จจริงโดยมนุษย์ (Human-in-the-Loop)"
+    },
+    "verified": true
+  },
+  {
+    "id": 697,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (วิทยาการข้อมูลและ IoT)",
+    "subtopic": "คุณลักษณะของข้อมูลขนาดใหญ่ (Big Data 5Vs)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "ในคุณลักษณะ 5 ประการของข้อมูลขนาดใหญ่ (Big Data 5Vs: Volume, Velocity, Variety, Veracity, Value) คุณลักษณะใดที่หมายถึง 'ความถูกต้อง น่าเชื่อถือ และความสมบูรณ์ปราศจากความคลาดเคลื่อนของข้อมูล' ก่อนนำไปวิเคราะห์ตัดสินใจ?",
+    "options": [
+      "ก. Volume",
+      "ข. Velocity",
+      "ค. Variety",
+      "ง. Veracity"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักการวิทยาการข้อมูลและข้อมูลขนาดใหญ่ (Big Data 5Vs Framework)",
+    "aiExplanation": {
+      "correct": "แม่นยำทั้ง 5V ครับ! **Veracity** (มาจากรากศัพท์เดียวกับ Verify = ความจริง/ความถูกต้อง) หมายถึงความน่าเชื่อถือ ความแม่นยำ และความสะอาดของข้อมูล (หากข้อมูลขยะเยอะจะเกิด Garbage In, Garbage Out)!",
+      "trapCaught": "คำศัพท์ขึ้นต้นด้วย V คล้ายกันมากจนสับสนบ่อย! แยกให้ขาด: **Volume** = ปริมาณมหาศาล, **Velocity** = ความเร็วในการเกิด/ไหลของข้อมูล, **Variety** = ความหลากหลายรูปแบบ (ข้อความ/ภาพ/เสียง/วิดีโอ), **Veracity** = ความถูกต้องน่าเชื่อถือ, **Value** = คุณค่าที่สร้างประโยชน์ได้จริง!",
+      "tutorTrick": "สูตรจำ 5V: 'Volume = เยอะ | Velocity = เร็ว | Variety = หลายแบบ | Veracity (Verify) = จริง/แม่น | Value = มีคุณค่า!'",
+      "keyConcept": "Big Data 5Vs: Veracity คือมิติคุณภาพและความน่าเชื่อถือของข้อมูล"
+    },
+    "verified": true
+  },
+  {
+    "id": 698,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (หลักสูตรวิทยาการคำนวณ)",
+    "subtopic": "โครงสร้างกลุ่มสาระวิทยาศาสตร์และเทคโนโลยี (ฉบับปรับปรุง 2560) — สาระที่ 4 เทคโนโลยี",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "ตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) วิชาเทคโนโลยีและวิทยาการคำนวณถูกย้ายมาสังกัดกลุ่มสาระการเรียนรู้ใด และประกอบด้วยมาตรฐานการเรียนรู้ใดบ้าง?",
+    "options": [
+      "ก. กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี (สาระที่ 4 เทคโนโลยี) มี 2 มาตรฐาน คือ ว 4.1 (การออกแบบและเทคโนโลยี) และ ว 4.2 (วิทยาการคำนวณ)",
+      "ข. กลุ่มสาระการเรียนรู้การงานอาชีพและเทคโนโลยี (สาระที่ 3) มี 1 มาตรฐาน คือ ง 3.1",
+      "ค. กลุ่มสาระการเรียนรู้คณิตศาสตร์และเทคโนโลยี มี 2 มาตรฐาน คือ ค 4.1 และ ค 4.2",
+      "ง. กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี (สาระที่ 4 เทคโนโลยี) มี 3 มาตรฐาน คือ ว 4.1, ว 4.2 และ ว 4.3"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) กลุ่มสาระวิทยาศาสตร์และเทคโนโลยี",
+    "aiExplanation": {
+      "correct": "แม่นยำ 100% ครับ! ฉบับปรับปรุง พ.ศ. 2560 ย้ายเทคโนโลยีออกจากกลุ่มสาระการงานอาชีพฯ มาอยู่ **กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี** เป็น **สาระที่ 4 เทคโนโลยี** มี **2 มาตรฐาน** คือ **ว 4.1 การออกแบบและเทคโนโลยี** และ **ว 4.2 วิทยาการคำนวณ**!",
+      "trapCaught": "ข้อ ข. (ง 3.1) คือรหัสหลักสูตรเก่าปี 2551 ก่อนปรับปรุงปี 2560! ส่วนข้อ ง. หลอกว่ามี 3 มาตรฐาน (ความจริงสาระที่ 4 มีแค่ 2 มาตรฐานเท่านั้น)!",
+      "tutorTrick": "สูตรจำหลักสูตร 2560: 'สาระที่ 4 เทคโนโลยี (กลุ่มวิทย์ฯ) มี 2 มาตรฐาน: ว 4.1 ออกแบบฯ + ว 4.2 วิทยาการคำนวณ!'",
+      "keyConcept": "สาระที่ 4 เทคโนโลยี (2560): ว 4.1 (Design & Technology) และ ว 4.2 (Computing Science)"
+    },
+    "verified": true
+  },
+  {
+    "id": 699,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (หลักสูตรวิทยาการคำนวณ)",
+    "subtopic": "องค์ความรู้ 3 ด้านของมาตรฐาน ว 4.2 วิทยาการคำนวณ",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "มาตรฐานการเรียนรู้ ว 4.2 (วิทยาการคำนวณ) ตามกรอบ สสวท. มุ่งพัฒนาผู้เรียนครอบคลุมองค์ความรู้หลัก 3 ด้านในข้อใด?",
+    "options": [
+      "ก. การพิมพ์ดีดสัมผัส, การซ่อมบำรุงฮาร์ดแวร์ และการใช้โปรแกรมสำนักงาน",
+      "ข. การออกแบบเชิงวิศวกรรม, การสร้างหุ่นยนต์ และอิเล็กทรอนิกส์กำลัง",
+      "ค. วิทยาการคอมพิวเตอร์ (Computer Science), เทคโนโลยีสารสนเทศและการสื่อสาร (ICT) และการรู้ดิจิทัล (Digital Literacy)",
+      "ง. พีชคณิตบูลีน, การเขียนภาษาแอสเซมบลี และการติดตั้งระบบเครือข่าย LAN"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ตัวชี้วัดและสาระการเรียนรู้แกนกลาง กลุ่มสาระวิทยาศาสตร์และเทคโนโลยี (ฉบับปรับปรุง 2560) — สสวท.",
+    "aiExplanation": {
+      "correct": "เป๊ะตามกรอบ สสวท. 100% ครับ! มาตรฐาน **ว 4.2 วิทยาการคำนวณ** ประกอบด้วย 3 องค์ความรู้หลักคือ: (1) **วิทยาการคอมพิวเตอร์ (CS)** — คิดเชิงคำนวณและเขียนโปรแกรม, (2) **เทคโนโลยีสารสนเทศและการสื่อสาร (ICT)** — จัดการและประมวลผลข้อมูล, และ (3) **การรู้ดิจิทัล (Digital Literacy)** — ใช้เทคโนโลยีอย่างปลอดภัย มีจริยธรรม และรู้เท่าทันสื่อ!",
+      "trapCaught": "ข้อ ก. เป็นแนวคิดวิชาคอมพิวเตอร์ยุคเก่าที่เน้นแค่ฝึกทักษะใช้โปรแกรมสำนักงาน (Software Skill) ไม่ใช่แก่นของวิทยาการคำนวณยุค 2560 ครับ!",
+      "tutorTrick": "สูตรจำ 3 เสาหลัก ว 4.2: 'CS (คิด/โค้ด) + ICT (จัดการข้อมูล) + Digital Literacy (ปลอดภัย/รู้เท่าทัน)!'",
+      "keyConcept": "Computing Science Curriculum (ว 4.2): CS + ICT + Digital Literacy"
+    },
+    "verified": true
+  },
+  {
+    "id": 700,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (หลักสูตรวิทยาการคำนวณ)",
+    "subtopic": "ความแตกต่างระหว่างมาตรฐาน ว 4.1 และ ว 4.2 (ระดับชั้นที่เริ่มเรียน)",
+    "isTrap": true,
+    "trapRate": "81%",
+    "question": "ข้อใดกล่าวถูกต้องเกี่ยวกับความแตกต่างด้าน 'จุดเน้นและระดับชั้นที่กำหนดตัวชี้วัดพื้นฐาน' ระหว่างมาตรฐาน ว 4.1 (การออกแบบและเทคโนโลยี) และ ว 4.2 (วิทยาการคำนวณ)?",
+    "options": [
+      "ก. ทั้ง ว 4.1 และ ว 4.2 กำหนดตัวชี้วัดบังคับตั้งแต่ชั้น ป.1 ถึง ม.6 เหมือนกัน",
+      "ข. ว 4.2 (วิทยาการคำนวณ) กำหนดตัวชี้วัดตั้งแต่ชั้น ป.1–ม.6 เน้นการคิดเชิงคำนวณและการเขียนโปรแกรม ส่วน ว 4.1 (การออกแบบและเทคโนโลยี) กำหนดตัวชี้วัดตั้งแต่ชั้น ม.1–ม.6 เน้นกระบวนการออกแบบเชิงวิศวกรรมสร้างชิ้นงานแก้ปัญหา",
+      "ค. ว 4.1 เน้นการเขียนโปรแกรม Python เป็นหลัก ส่วน ว 4.2 เน้นงานช่างและอิเล็กทรอนิกส์",
+      "ง. ว 4.2 เป็นรายวิชาเพิ่มเติมที่โรงเรียนจะเลือกเปิดสอนหรือไม่เปิดก็ได้"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ตัวชี้วัดและสาระการเรียนรู้แกนกลาง สาระที่ 4 เทคโนโลยี (พ.ศ. 2560) — สสวท.",
+    "aiExplanation": {
+      "correct": "แม่นยำมากครับ! จุดที่ข้อสอบชอบดักที่สุดคือ **ระดับชั้น**: มาตรฐาน **ว 4.2 (วิทยาการคำนวณ)** เรียนเป็นวิชาพื้นฐานตั้งแต่ **ป.1 ถึง ม.6** ส่วนมาตรฐาน **ว 4.1 (การออกแบบและเทคโนโลยี)** เริ่มกำหนดตัวชี้วัดตั้งแต่ระดับ **ม.1 ถึง ม.6** (เน้นระบบทางเทคโนโลยีและกระบวนการออกแบบเชิงวิศวกรรม)!",
+      "trapCaught": "ข้อ ก. คือหลุมพรางระดับชาติ! หลายคนเข้าใจว่าทั้ง ว 4.1 และ ว 4.2 มีตั้งแต่ ป.1 แต่ความจริงระดับประถมศึกษา (ป.1–ป.6) มีเฉพาะ **ว 4.2** เท่านั้นครับ!",
+      "tutorTrick": "สูตรจำระดับชั้นสาระที่ 4: 'ว 4.2 วิทยาการคำนวณ = ป.1–ม.6 (ครบ 12 ชั้น) | ว 4.1 ออกแบบฯ = ม.1–ม.6 (เริ่มมัธยม!)'",
+      "keyConcept": "Scope of ว 4.1 vs ว 4.2: ว 4.2 (ป.1–ม.6, Computational Thinking) vs ว 4.1 (ม.1–ม.6, Engineering Design Process)"
+    },
+    "verified": true
+  },
+  {
+    "id": 701,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (หลักสูตรวิทยาการคำนวณ)",
+    "subtopic": "ขอบเขตตัวชี้วัด ว 4.2 ระดับประถมศึกษาตอนต้น (ป.1–ป.3)",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "การจัดกิจกรรมการเรียนรู้ตามตัวชี้วัด ว 4.2 สำหรับนักเรียนระดับ 'ประถมศึกษาตอนต้น (ป.1–ป.3)' ข้อใดสอดคล้องกับพัฒนาการและหลักสูตรแกนกลางฯ มากที่สุด?",
+    "options": [
+      "ก. ให้นักเรียนเขียนโค้ดภาษา C จัดการ Pointer และโครงสร้าง Linked List",
+      "ข. ให้นักเรียนออกแบบระบบฐานข้อมูลเชิงสัมพันธ์และเขียนคำสั่ง SQL JOIN",
+      "ค. ให้นักเรียนพัฒนาโมเดล Machine Learning ด้วย Python บน Google Colab",
+      "ง. ให้นักเรียนฝึกแก้ปัญหาอย่างง่ายด้วยการลองผิดลองถูก เปรียบเทียบ แสดงลำดับขั้นตอนด้วยภาพ/สัญลักษณ์/บัตรคำสั่ง และเขียนโปรแกรมอย่างง่ายด้วยสื่อบล็อกคำสั่ง (เช่น Code.org / ScratchJr)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ตัวชี้วัดและสาระการเรียนรู้แกนกลาง ว 4.2 ระดับชั้น ป.1–ป.3 (สสวท.)",
+    "aiExplanation": {
+      "correct": "ตรงตัวชี้วัด ป.1–ป.3 เป๊ะครับ! ช่วง ป.1–ป.3 เน้นการแก้ปัญหาอย่างง่ายแบบลองผิดลองถูก เปรียบเทียบ การแสดงอัลกอริทึมด้วยภาพ/สัญลักษณ์/ข้อความ (Unplugged) และการเขียนโปรแกรมอย่างง่ายด้วยบัตรคำสั่งหรือบล็อกคำสั่ง รวมถึงการใช้เทคโนโลยีเบื้องต้นอย่างปลอดภัย!",
+      "trapCaught": "ข้อ ก.–ค. เกินวัยและเกินตัวชี้วัดประถมต้นไปไกลมาก (Text-based เริ่มที่ ม.1 และ Data Science เริ่มที่ ม.5 ครับ)!",
+      "tutorTrick": "สูตรจำบันได ว 4.2: 'ป.1–3 = ลองผิดลองถูก/บัตรคำสั่ง | ป.4–6 = เหตุผลเชิงตรรกะ/Scratch | ม.1–3 = Text-based/แอป | ม.4–6 = โครงงาน/Data Science!'",
+      "keyConcept": "Curriculum Progression (ป.1–ป.3): Concrete & Visual Algorithms + Simple Block Coding"
+    },
+    "verified": true
+  },
+  {
+    "id": 702,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (หลักสูตรวิทยาการคำนวณ)",
+    "subtopic": "ขอบเขตตัวชี้วัด ว 4.2 ระดับประถมศึกษาตอนปลาย (ป.4–ป.6)",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "ข้อใดคือหัวใจสำคัญที่เพิ่มขึ้นอย่างชัดเจนในตัวชี้วัดมาตรฐาน ว 4.2 ระดับ 'ประถมศึกษาตอนปลาย (ป.4–ป.6)'?",
+    "options": [
+      "ก. การใช้เหตุผลเชิงตรรกะ (Logical Reasoning) ในการแก้ปัญหา การออกแบบและเขียนโปรแกรมที่มีเงื่อนไข/ทำซ้ำ (เช่น Scratch) พร้อมตรวจหาและแก้ไขข้อผิดพลาด (Debugging) และการประเมินความน่าเชื่อถือของข้อมูล",
+      "ข. การติดตั้งระบบปฏิบัติการ Linux Server และการทำ Subnetting IPv4",
+      "ค. การฝึกจับเมาส์และเปิด-ปิดเครื่องคอมพิวเตอร์อย่างเดียวโดยไม่ต้องเขียนโปรแกรม",
+      "ง. การสร้างโมเดล Deep Learning และวิเคราะห์ Big Data ด้วย Hadoop"
+    ],
+    "answerIndex": 0,
+    "legalRef": "ตัวชี้วัดและสาระการเรียนรู้แกนกลาง ว 4.2 ระดับชั้น ป.4–ป.6 (สสวท.)",
+    "aiExplanation": {
+      "correct": "แม่นยำตามหลักสูตร สสวท. ครับ! ระดับ ป.4–ป.6 ยกระดับจากการลองผิดลองถูกใน ป.1–3 มาสู่ **การใช้เหตุผลเชิงตรรกะ (Logical Reasoning)**, ออกแบบโปรแกรมที่มีตัวแปร/เงื่อนไข/ทำซ้ำ (เช่น Scratch), ฝึก **Debugging (ตรวจหาและแก้ข้อผิดพลาด)**, และการค้นหาพร้อมประเมินความน่าเชื่อถือของข้อมูลบนอินเทอร์เน็ต!",
+      "trapCaught": "ข้อ ค. ต่ำกว่ามาตรฐาน ป.4–ป.6 (ไม่ฝึกเขียนโปรแกรมและตรรกะ) ส่วนข้อ ข. และ ง. เกินระดับประถมไปมากครับ!",
+      "tutorTrick": "สูตรจำ ป.4–ป.6 ว 4.2: 'เหตุผลเชิงตรรกะ + โค้ดบล็อกมีเงื่อนไข/วนซ้ำ + Debugging + ค้นและเช็กความน่าเชื่อถือข้อมูล!'",
+      "keyConcept": "Curriculum Progression (ป.4–ป.6): Logical Reasoning, Conditionals/Loops, Debugging & Information Evaluation"
+    },
+    "verified": true
+  },
+  {
+    "id": 703,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (หลักสูตรวิทยาการคำนวณ)",
+    "subtopic": "ขอบเขตตัวชี้วัด ว 4.2 ระดับมัธยมศึกษาตอนต้น (ม.1–ม.3)",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "ตามหลักสูตรแกนกลางฯ มาตรฐาน ว 4.2 ระดับ 'มัธยมศึกษาตอนต้น (ม.1–ม.3)' ผู้เรียนจะเริ่มเปลี่ยนผ่านจากการเขียนโปรแกรมแบบบล็อก (Block-based) ไปสู่ทักษะสำคัญใด และมีจุดหมายปลายทางในชั้น ม.3 คือข้อใด?",
+    "options": [
+      "ก. เน้นเฉพาะกิจกรรม Unplugged บนกระดาษโดยห้ามใช้คอมพิวเตอร์จนกว่าจะขึ้น ม.4",
+      "ข. เน้นการประกอบเครื่องคอมพิวเตอร์และซ่อมเมนบอร์ดเป็นหลัก",
+      "ค. เปลี่ยนผ่านสู่การออกแบบและเขียนโปรแกรมเชิงข้อความ (Text-based เช่น Python) การแก้ปัญหาทางคณิตศาสตร์/วิทยาศาสตร์ และพัฒนาแอปพลิเคชันที่บูรณาการกับวิชาอื่นอย่างสร้างสรรค์ในชั้น ม.3",
+      "ง. เน้นการออกแบบวงจร VLSI และเขียนคอมไพเลอร์ด้วยภาษาเครื่อง"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ตัวชี้วัดและสาระการเรียนรู้แกนกลาง ว 4.2 ระดับชั้น ม.1–ม.3 (สสวท.)",
+    "aiExplanation": {
+      "correct": "เป๊ะตามแนวทาง สสวท. ครับ! ม.1 เริ่มแนวคิดเชิงนามธรรมและเขียนโปรแกรมแก้ปัญหา (เริ่มเข้าสู่ Text-based เช่น Python), ม.2 ออกแบบอัลกอริทึมด้วยแนวคิดเชิงคำนวณและระบบคอมพิวเตอร์/เครือข่าย, และ ม.3 พัฒนา **แอปพลิเคชันที่มีการบูรณาการกับวิชาอื่นอย่างสร้างสรรค์** (เช่น IoT / Web App)!",
+      "trapCaught": "ข้อ ก. ผิดเพราะ ม.ต้นต้องลงมือเขียนโปรแกรมจริงแก้ปัญหาและพัฒนาแอปพลิเคชันแล้ว ส่วนข้อ ข. และ ง. ไม่ใช่เป้าหมายของ ว 4.2 ม.ต้นครับ!",
+      "tutorTrick": "สูตรจำ ม.ต้น ว 4.2: 'ม.1 โค้ดแก้ปัญหา (Python) → ม.2 ระบบคอมฯ/อัลกอริทึม → ม.3 พัฒนาแอปบูรณาการวิชาอื่น!'",
+      "keyConcept": "Curriculum Progression (ม.1–ม.3): Transition to Text-based Programming & Integrated App Development"
+    },
+    "verified": true
+  },
+  {
+    "id": 704,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (หลักสูตรวิทยาการคำนวณ)",
+    "subtopic": "ขอบเขตตัวชี้วัด ว 4.2 ระดับมัธยมศึกษาตอนปลาย (ม.4–ม.6)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "ในระดับมัธยมศึกษาตอนปลาย (ม.4–ม.6) ตัวชี้วัด ว 4.2 ของชั้น 'มัธยมศึกษาปีที่ 5' มุ่งเน้นสาระการเรียนรู้ใดเป็นแกนหลัก?",
+    "options": [
+      "ก. การใช้โปรแกรมวาดภาพ Paint และฝึกพิมพ์เอกสารราชการ",
+      "ข. การเรียนเฉพาะกฎจราจรและการใช้สื่อสังคมออนไลน์เบื้องต้น",
+      "ค. การเขียนโปรแกรมควบคุมหุ่นยนต์ด้วยบัตรคำสั่งแบบ Unplugged",
+      "ง. วิทยาการข้อมูล (Data Science) — การรวบรวม วิเคราะห์ข้อมูล และใช้ความรู้ด้านวิทยาการคอมพิวเตอร์สื่อสาร/นำเสนอเพื่อสร้างมูลค่าเพิ่มให้บริการหรือผลิตภัณฑ์"
+    ],
+    "answerIndex": 3,
+    "legalRef": "ตัวชี้วัดและสาระการเรียนรู้แกนกลาง ว 4.2 ชั้น ม.4–ม.6 (สสวท.)",
+    "aiExplanation": {
+      "correct": "จำโครงสร้าง ม.ปลายได้เป๊ะเลยครับ! แบ่ง 3 ชั้นชัดเจน:\n• **ม.4:** ประยุกต์ใช้แนวคิดเชิงคำนวณพัฒนาโครงงานบูรณาการกับวิชาอื่น\n• **ม.5:** **วิทยาการข้อมูล (Data Science)** เก็บรวบรวม สำรวจ วิเคราะห์ และทำ Data Visualization เพื่อสร้างมูลค่าเพิ่ม\n• **ม.6:** ใช้เทคโนโลยีสารสนเทศนำเสนอและแบ่งปันข้อมูล/นวัตกรรมอย่างปลอดภัย มีจริยธรรม และวิเคราะห์การเปลี่ยนแปลงของเทคโนโลยี!",
+      "trapCaught": "ข้อสอบชอบสลับแกนหลักของ ม.4 (โครงงานแนวคิดเชิงคำนวณ) กับ ม.5 (วิทยาการข้อมูล) และ ม.6 (แบ่งปันนวัตกรรม/จริยธรรมดิจิทัล) ครับ!",
+      "tutorTrick": "สูตรจำ ม.ปลาย ว 4.2: 'ม.4 = โครงงานเชิงคำนวณ | ม.5 = Data Science (วิทยาการข้อมูล) | ม.6 = แบ่งปันนวัตกรรมอย่างปลอดภัย!'",
+      "keyConcept": "ว 4.2 ม.5 Core Focus: กระบวนการวิทยาการข้อมูล (Data Science Process) เพื่อสร้างมูลค่าเพิ่ม"
+    },
+    "verified": true
+  },
+  {
+    "id": 705,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (แนวคิดเชิงคำนวณ)",
+    "subtopic": "การแบ่งแยกส่วนของปัญหา (Decomposition)",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "นักเรียนกำลังวางแผนพัฒนา 'ระบบจัดการร้านสหกรณ์โรงเรียน' ซึ่งมีขนาดใหญ่และซับซ้อน จึงแบ่งระบบใหญ่ออกเป็นโมดูลย่อย 4 ส่วน ได้แก่ ระบบสแกนบาร์โค้ด, ระบบคำนวณเงินทอน, ระบบตัดสต็อกสินค้า และระบบออกรายงานยอดขาย เพื่อให้ง่ายต่อการออกแบบและแบ่งงานกันทำ ตรงกับองค์ประกอบใดของแนวคิดเชิงคำนวณ?",
+    "options": [
+      "ก. การคิดเชิงนามธรรม (Abstraction)",
+      "ข. การแบ่งแยกส่วนของปัญหา (Decomposition)",
+      "ค. การจดจำรูปแบบ (Pattern Recognition)",
+      "ง. การออกแบบขั้นตอนวิธี (Algorithm Design)"
+    ],
+    "answerIndex": 1,
+    "legalRef": "แนวคิดเชิงคำนวณ 4 องค์ประกอบ (Computational Thinking — Decomposition)",
+    "aiExplanation": {
+      "correct": "แม่นยำครับ! **Decomposition (การแบ่งแยกส่วนของปัญหา)** คือการแตกปัญหาใหญ่ที่ซับซ้อนออกเป็นปัญหาย่อยๆ ที่เล็กลง จัดการได้ง่ายขึ้น และแจกจ่ายให้ทีมช่วยกันพัฒนาทีละส่วนได้อย่างเป็นระบบ!",
+      "trapCaught": "แยก 4 องค์ประกอบให้ขาด: แตกปัญหาใหญ่เป็นย่อย = **Decomposition** | หาความเหมือนซ้ำๆ = **Pattern Recognition** | คัดเอาเฉพาะสาระสำคัญตัดสิ่งไม่เกี่ยว = **Abstraction** | เรียงลำดับวิธีทำทีละขั้น = **Algorithm**!",
+      "tutorTrick": "สูตรจำ Decomposition: 'De-compose = ย่อยสลายงานยักษ์ให้เป็นชิ้นเล็กๆ จะได้ทำง่ายและแบ่งงานกันได้!'",
+      "keyConcept": "Decomposition: การแยกย่อยระบบซับซ้อนออกเป็นโมดูลย่อยที่แก้ปัญหาและทดสอบได้ง่ายขึ้น"
+    },
+    "verified": true
+  },
+  {
+    "id": 706,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (แนวคิดเชิงคำนวณ)",
+    "subtopic": "การจดจำรูปแบบ (Pattern Recognition)",
+    "isTrap": true,
+    "trapRate": "69%",
+    "question": "ครูให้นักเรียนสังเกตพฤติกรรมการสั่งซื้ออาหารกลางวันในโรงอาหารตลอด 1 เดือน แล้วพบว่า 'ทุกวันจันทร์และวันศุกร์ที่มีฝนตก เมนูก๋วยเตี๋ยวร้อนจะขายหมดเร็วกว่าปกติ 2 เท่า' จึงนำความสม่ำเสมอนี้ไปวางแผนเตรียมวัตถุดิบ ตรงกับองค์ประกอบใดของแนวคิดเชิงคำนวณ?",
+    "options": [
+      "ก. การจดจำรูปแบบ (Pattern Recognition)",
+      "ข. การแบ่งแยกส่วนของปัญหา (Decomposition)",
+      "ค. การคิดเชิงนามธรรม (Abstraction)",
+      "ง. การตรวจหาข้อผิดพลาด (Debugging)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "แนวคิดเชิงคำนวณ 4 องค์ประกอบ (Computational Thinking — Pattern Recognition)",
+    "aiExplanation": {
+      "correct": "ตรงนิยาม 100% ครับ! **Pattern Recognition (การจดจำรูปแบบ)** คือการมองหาความเหมือน แนวโน้ม หรือรูปแบบที่เกิดขึ้นซ้ำๆ ภายในข้อมูลหรือปัญหา เพื่อนำไปคาดการณ์และแก้ปัญหาซ้ำได้อย่างมีประสิทธิภาพ!",
+      "trapCaught": "ข้อ ค. (Abstraction) คือการตัดรายละเอียดที่ไม่จำเป็นออกเหลือแต่แก่น ไม่ใช่การจับแนวโน้มซ้ำๆ จากข้อมูลครับ!",
+      "tutorTrick": "สูตรจำ Pattern Recognition: 'เห็นความซ้ำ เห็นแนวโน้ม เห็นรูปแบบที่เกิดเหมือนเดิม = Pattern Recognition!'",
+      "keyConcept": "Pattern Recognition: การวิเคราะห์หาความคล้ายคลึงและรูปแบบซ้ำซ้อนเพื่อคาดการณ์หรือใช้ซ้ำวิธีแก้ปัญหา"
+    },
+    "verified": true
+  },
+  {
+    "id": 707,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (แนวคิดเชิงคำนวณและอัลกอริทึม)",
+    "subtopic": "การออกแบบขั้นตอนวิธี (Algorithm Design) และสัญลักษณ์ผังงาน (Flowchart)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "ในการเขียนผังงาน (Flowchart) เพื่อแสดงขั้นตอนวิธี (Algorithm) ข้อใดจับคู่ 'รูปทรงสัญลักษณ์' กับ 'ความหมายมาตรฐาน' ได้ถูกต้องทั้งหมด?",
+    "options": [
+      "ก. สี่เหลี่ยมผืนผ้า = การตัดสินใจ/เงื่อนไข (Decision) | สี่เหลี่ยมข้าวหลามตัด = การประมวลผล (Process)",
+      "ข. วงรี/แคปซูล = การรับข้อมูล (Input) | สี่เหลี่ยมด้านขนาน = เริ่มต้นและสิ้นสุด (Start/End)",
+      "ค. วงรี/แคปซูล = เริ่มต้น/สิ้นสุด (Terminator) | สี่เหลี่ยมด้านขนาน = รับ/แสดงผลข้อมูล (Input/Output) | สี่เหลี่ยมผืนผ้า = ประมวลผล (Process) | สี่เหลี่ยมข้าวหลามตัด = ตัดสินใจตามเงื่อนไข (Decision)",
+      "ง. สี่เหลี่ยมข้าวหลามตัด = แสดงผลทางเครื่องพิมพ์ | สี่เหลี่ยมผืนผ้า = จุดเชื่อมต่อในหน้าเดียวกัน"
+    ],
+    "answerIndex": 2,
+    "legalRef": "มาตรฐานสัญลักษณ์ผังงาน ISO 5807 (Flowchart Standard Symbols)",
+    "aiExplanation": {
+      "correct": "แม่นยำตามมาตรฐาน ISO 5807 ครบทั้ง 4 สัญลักษณ์หลักครับ! แคปซูล/วงรี = Start/End, ด้านขนาน = Input/Output, ผืนผ้า = Process (คำนวณ/กำหนดค่า), และข้าวหลามตัด (Diamond) = Decision (เงื่อนไขจริง/เท็จ ที่มีทางออก 2 ทาง)!",
+      "trapCaught": "ข้อ ก. สลับ Process (ผืนผ้า) กับ Decision (ข้าวหลามตัด) และข้อ ข. สลับ Terminator (แคปซูล) กับ Input/Output (ด้านขนาน) ซึ่งเป็นจุดที่เด็กและผู้เข้าสอบสับสนบ่อยที่สุด!",
+      "tutorTrick": "สูตรจำผังงาน 4 รูปหลัก: 'แคปซูล = เริ่ม/จบ | ด้านขนานเอียงๆ = รับ/ส่งข้อมูล | ผืนผ้าตั้งตรง = คำนวณประมวลผล | ข้าวหลามตัด 4 มุม = แยกทางตัดสินใจ!'",
+      "keyConcept": "ISO 5807 Flowchart Symbols: สัญลักษณ์มาตรฐานสากลสำหรับสื่อสารขั้นตอนวิธีอย่างไม่กำกวม"
+    },
+    "verified": true
+  },
+  {
+    "id": 708,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ศาสตร์การสอนวิทยาการคำนวณ)",
+    "subtopic": "การจัดการเรียนรู้แบบ Unplugged Coding",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "ข้อใดอธิบายความหมายและจุดเด่นสำคัญของการจัดการเรียนรู้วิทยาการคำนวณแบบ 'Unplugged Coding' ได้ถูกต้องที่สุด?",
+    "options": [
+      "ก. การสอนเขียนโปรแกรมโดยถอดปลั๊กไฟและใช้แบตเตอรี่โน้ตบุ๊กแทนเท่านั้น",
+      "ข. การสอนที่เหมาะกับโรงเรียนที่ไม่มีไฟฟ้าใช้เท่านั้น ไม่เหมาะกับโรงเรียนที่มีห้องคอมพิวเตอร์พร้อม",
+      "ค. การสอนให้นักเรียนท่องจำคำสั่งภาษา Python จากหนังสือโดยห้ามทำกิจกรรมกลุ่ม",
+      "ง. การจัดกิจกรรมฝึกแนวคิดเชิงคำนวณและตรรกะการเขียนโปรแกรม 'โดยไม่ใช้เครื่องคอมพิวเตอร์' (เช่น บัตรคำสั่ง เกมกระดาน บทบาทสมมติ) ช่วยให้ผู้เรียนโฟกัสที่กระบวนการคิดได้เต็มที่โดยไม่ติดขัดเรื่องไวยากรณ์หรืออุปกรณ์"
+    ],
+    "answerIndex": 3,
+    "legalRef": "แนวทางการจัดการเรียนรู้ CS Unplugged และ สสวท. (Unplugged Coding)",
+    "aiExplanation": {
+      "correct": "เข้าใจปรัชญา Unplugged Coding 100% ครับ! **Unplugged Coding** ไม่ใช่แค่ทางแก้ขัดเวลาไม่มีคอมพิวเตอร์ แต่เป็นยุทธศาสตร์การสอนระดับโลก (CS Unplugged) ที่ดึงผู้เรียนออกจากหน้าจอมาลงมือเล่นเกม/บัตรคำสั่ง/บทบาทสมมติ เพื่อเข้าใจแก่นของอัลกอริทึม การเรียงลำดับ หรือเลขฐานอย่างเป็นรูปธรรมก่อนลงมือโค้ดจริง!",
+      "trapCaught": "ข้อ ข. คือความเข้าใจผิดที่พบบ่อยมาก แม้โรงเรียนจะมีคอมพิวเตอร์ครบ 1:1 ครูก็ยังควรใช้ Unplugged Coding นำเข้าสู่บทเรียนเพื่อสร้างความเข้าใจเชิงมโนทัศน์ก่อนเสมอครับ!",
+      "tutorTrick": "สูตรจำ Unplugged Coding: 'ไม่พึ่งจอ-เน้นลงมือจับต้อง (บัตรคำสั่ง/เกม) → เข้าใจตรรกะและอัลกอริทึมลึกซึ้ง ใช้ได้ทุกโรงเรียน!'",
+      "keyConcept": "CS Unplugged Pedagogy: การสอนวิทยาการคอมพิวเตอร์ผ่านกิจกรรมเชิงกายภาพโดยไม่ใช้คอมพิวเตอร์"
+    },
+    "verified": true
+  },
+  {
+    "id": 709,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ศาสตร์การสอนวิทยาการคำนวณ)",
+    "subtopic": "Block-based Coding (Scratch) และ Physical Computing (KidBright / micro:bit)",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "เหตุใดหลักสูตรวิทยาการคำนวณจึงนิยมใช้เครื่องมือแบบ 'Block-based Coding (เช่น Scratch / MakeCode)' สำหรับผู้เรียนระดับเริ่มต้น ก่อนเปลี่ยนผ่านสู่ภาษาแบบข้อความ (Text-based เช่น Python)?",
+    "options": [
+      "ก. เพราะ Block-based Coding ไม่สามารถสร้างโครงสร้างเงื่อนไข (if-else) และทำซ้ำ (loop) ได้",
+      "ข. เพราะช่วยลดภาระการจำไวยากรณ์และลดข้อผิดพลาดจากการพิมพ์ผิด (Syntax Error) ทำให้ผู้เรียนมุ่งความสนใจไปที่ตรรกะและการแก้ปัญหา (Logic & Computational Thinking) ได้เต็มที่",
+      "ค. เพราะโปรแกรมที่เขียนด้วย Scratch ทำงานได้เร็วกว่าภาษา C++ บนระดับเครื่องเซิร์ฟเวอร์",
+      "ง. เพราะ Block-based Coding ไม่ต้องใช้แนวคิดเรื่องตัวแปรและอัลกอริทึม"
+    ],
+    "answerIndex": 1,
+    "legalRef": "ศาสตร์การสอนวิทยาการคอมพิวเตอร์ (Block-based to Text-based Scaffolding)",
+    "aiExplanation": {
+      "correct": "แม่นยำตามหลัก Cognitive Load Theory ครับ! ผู้เริ่มต้นเขียนโค้ดมักท้อเพราะลืมเซมิโคลอน พิมพ์ผิดตัวเล็ก-ใหญ่ (Syntax Error) เครื่องมือแบบ **Block-based (Scratch/MakeCode)** จึงออกแบบบล็อกให้ต่อกันได้เฉพาะโครงสร้างที่ถูกไวยากรณ์ ช่วยขจัด Syntax Error ออกไป ให้เด็กโฟกัสที่ตรรกะ เงื่อนไข ลูป และตัวแปรได้อย่างสนุกสนาน!",
+      "trapCaught": "ข้อ ก. และ ง. ผิดเพราะ Scratch/MakeCode มีครบทั้งตัวแปร เงื่อนไข ลูป ฟังก์ชัน และลิสต์ เพียงแต่เปลี่ยนรูปแบบจากการพิมพ์เป็นการต่อบล็อกครับ!",
+      "tutorTrick": "สูตรจำ Block-based Coding: 'ตัดภาระ Syntax Error ทิ้ง → เปิดสมองให้เด็กโฟกัสที่ Logic เต็ม 100%!'",
+      "keyConcept": "Scaffolding in Programming Education: Block-based coding reduces extraneous cognitive load (Syntax)"
+    },
+    "verified": true
+  },
+  {
+    "id": 710,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ศาสตร์การสอนคอมพิวเตอร์)",
+    "subtopic": "รูปแบบการสอนเขียนโปรแกรม PRIMM",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "รูปแบบการสอนเขียนโปรแกรมแบบ 'PRIMM' (พัฒนาโดย Sue Sentance) ซึ่งมี 5 ขั้นตอนคือ Predict → Run → Investigate → Modify → Make มีจุดเด่นและขั้นตอนเริ่มต้นที่สำคัญอย่างไร?",
+    "options": [
+      "ก. เริ่มจากการให้ผู้เรียนอ่านโค้ดตัวอย่างแล้ว 'คาดเดาผลลัพธ์ก่อนรัน (Predict)' จากนั้นทดลองรัน สืบค้น ดัดแปลงโค้ดเดิม แล้วจึงค่อยสร้างโปรแกรมใหม่เอง (Make) ช่วยลดความกลัวหน้าจอว่างเปล่า",
+      "ข. เริ่มจากการสั่งให้นักเรียนเขียนโปรแกรมขนาดใหญ่จากหน้าจอว่างเปล่าทันทีโดยห้ามดูโค้ดตัวอย่าง",
+      "ค. เป็นรูปแบบการประเมินผลปลายภาคแบบข้อสอบปรนัย 5 ตัวเลือกเท่านั้น",
+      "ง. เป็นชื่อภาษาโปรแกรมรุ่นใหม่ที่ใช้แทน Python ในระดับมัธยมศึกษา"
+    ],
+    "answerIndex": 0,
+    "legalRef": "Computer Science Education Research — PRIMM Pedagogy (Sue Sentance, 2019)",
+    "aiExplanation": {
+      "correct": "อัปเดตศาสตร์การสอนคอมพิวเตอร์ระดับโลกมากครับ! **PRIMM** (**P**redict → **R**un → **I**nvestigate → **M**odify → **M**ake) ยึดหลัก 'อ่านและเข้าใจโค้ดคนอื่นก่อนสร้างเอง' เริ่มจากให้เด็ก **เดาผลลัพธ์ (Predict)** ก่อนกดรันจริง แล้วค่อยสืบค้นโครงสร้าง (Investigate) ลองแก้บางจุด (Modify) จนมั่นใจค่อยสร้างชิ้นงานใหม่เอง (Make) แก้ปัญหาเด็กนั่งจ้องหน้าจอว่างไม่รู้จะเริ่มพิมพ์อะไรได้ชะงัด!",
+      "trapCaught": "ข้อ ข. คือการสอนแบบโยนลงน้ำ (Blank Screen Syndrome) ซึ่งตรงข้ามกับปรัชญาของ PRIMM ที่ค่อยๆ วางนั่งร้าน (Scaffolding) จากการอ่าน-แก้-สร้างครับ!",
+      "tutorTrick": "สูตรจำ PRIMM 5 ขั้น: 'P เดาผล → R รันดู → I แกะโค้ด → M ลองแก้ → M สร้างเอง!'",
+      "keyConcept": "PRIMM Pedagogical Framework: Structured scaffolding from reading/predicting code to creating original programs"
+    },
+    "verified": true
+  },
+  {
+    "id": 711,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ศาสตร์การสอนคอมพิวเตอร์)",
+    "subtopic": "การเขียนโปรแกรมแบบคู่ (Pair Programming: Driver & Navigator)",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "ในการจัดกิจกรรมการเรียนรู้แบบ 'Pair Programming' (การเขียนโปรแกรมแบบคู่) ข้อใดระบุบทบาทหน้าที่ของ 'Driver' และ 'Navigator' รวมถึงหลักปฏิบัติที่ถูกต้องที่สุด?",
+    "options": [
+      "ก. Driver นั่งดูเฉยๆ ห้ามจับเมาส์ ส่วน Navigator เป็นคนพิมพ์โค้ดทั้งหมดตลอดคาบโดยไม่ต้องสลับกัน",
+      "ข. ทั้งสองคนแบ่งกันเขียนคนละไฟล์แยกเครื่องกันทำ แล้วค่อยนำมาต่อกันตอนจบภาคเรียน",
+      "ค. Driver เป็นผู้ควบคุมคีย์บอร์ดและพิมพ์โค้ด ส่วน Navigator เป็นผู้คอยวางแผน อ่านโจทย์ และตรวจจับข้อผิดพลาดแบบเรียลไทม์ โดยทั้งคู่ต้องสื่อสารกันตลอดและสลับบทบาทกันเป็นระยะ",
+      "ง. ให้คนที่เขียนโค้ดเก่งที่สุดเป็น Driver ตลอดทั้งเทอม เพื่อให้งานเสร็จเร็วและได้คะแนนสูงสุด"
+    ],
+    "answerIndex": 2,
+    "legalRef": "แนวปฏิบัติ Pair Programming ในชั้นเรียนวิทยาการคอมพิวเตอร์ (Agile & CS Pedagogy)",
+    "aiExplanation": {
+      "correct": "แม่นยำทั้งชื่อบทบาทและหัวใจการจัดการชั้นเรียนครับ! **Driver** = คนขับ (จับคีย์บอร์ดพิมพ์โค้ด) ส่วน **Navigator** = คนบอกทาง (ดูภาพรวม อ่านโจทย์ คอยเช็กบักและเสนอไอเดีย) และกฎเหล็กคือ **ต้องสลับบทบาทกันทุก 10–15 นาที** เพื่อไม่ให้คนเก่งผูกขาดคีย์บอร์ดอยู่คนเดียว!",
+      "trapCaught": "ข้อ ง. คือความผิดพลาดที่เกิดบ่อยที่สุดในห้องคอมฯ จริง! ถ้าไม่ตั้งเวลาให้สลับบทบาท เด็กเก่งจะพิมพ์คนเดียวจนเสร็จ ส่วนเพื่อนอีกคนจะไม่ได้เรียนรู้อะไรเลยครับ!",
+      "tutorTrick": "สูตรจำ Pair Programming: 'Driver = จับพวงมาลัย (พิมพ์โค้ด) | Navigator = ดูแผนที่ช่วยเช็กบัก | กฎเหล็ก = ต้องสลับที่นั่งกันเป็นระยะ!'",
+      "keyConcept": "Pair Programming Pedagogy: Active collaboration with rotating Driver/Navigator roles"
+    },
+    "verified": true
+  },
+  {
+    "id": 712,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (ศาสตร์การสอนคอมพิวเตอร์)",
+    "subtopic": "กิจกรรม Parsons Problems เพื่อลด Cognitive Load ในการเรียนเขียนโค้ด",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "ครูเตรียมบรรทัดโค้ดภาษา Python ที่ถูกต้องครบถ้วนแต่ 'สลับลำดับบรรทัดไว้' แล้วให้นักเรียนลากเรียงลำดับ (และจัดย่อหน้า Indentation) ให้โปรแกรมทำงานได้ถูกต้องตามโจทย์ กิจกรรมการสอนแบบนี้เรียกว่าอะไร และมีประโยชน์หลักด้านใด?",
+    "options": [
+      "ก. Rote Memorization — ฝึกให้เด็กท่องจำโค้ดทีละตัวอักษรโดยไม่ต้องเข้าใจ",
+      "ข. Reverse Engineering — ฝึกแฮกเจาะระบบปฏิบัติการ",
+      "ค. Unplugged Binary — ฝึกแปลงเลขฐานสองโดยไม่ใช้คอมพิวเตอร์",
+      "ง. Parsons Problems — ช่วยลดภาระทางปัญญา (Cognitive Load) เรื่องการพิมพ์ไวยากรณ์ ให้ผู้เรียนฝึกโครงสร้างตรรกะและลำดับขั้นตอนของโค้ดได้อย่างมีประสิทธิภาพ"
+    ],
+    "answerIndex": 3,
+    "legalRef": "Computer Science Education Research — Parsons Problems (Parsons & Haden, 2006)",
+    "aiExplanation": {
+      "correct": "เจ๋งมากครับ! **Parsons Problems** คือกิจกรรมเรียงบรรทัดโค้ดที่ถูกสลับตำแหน่ง (และอาจมีบรรทัดตัวลวง Distractor ผสมอยู่ด้วย) มีงานวิจัยยืนยันว่าช่วยให้ผู้เรียนเข้าใจโครงสร้างอัลกอริทึมและลำดับการทำงานได้เร็วเทียบเท่าการเขียนเอง แต่ใช้เวลาน้อยกว่าและลดความเครียดจาก Syntax Error ได้ดีมาก!",
+      "trapCaught": "ข้อ ก.–ค. เป็นคำศัพท์คนละเรื่อง ครูคอมฯ ยุคใหม่ควรรู้จักคู่หูสอนโค้ดระดับโลกคือ **PRIMM**, **Pair Programming** และ **Parsons Problems** ครับ!",
+      "tutorTrick": "สูตรจำ Parsons Problems: 'โค้ดจิ๊กซอว์สลับบรรทัด → ฝึกเรียงตรรกะ+ย่อหน้า ลดภาระ Syntax ก่อนเขียนเองจากศูนย์!'",
+      "keyConcept": "Parsons Problems: Scaffolded programming puzzles focusing on algorithmic structure and logic"
+    },
+    "verified": true
+  },
+  {
+    "id": 713,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (กระบวนการออกแบบและนวัตกรรม)",
+    "subtopic": "กระบวนการคิดเชิงออกแบบ (Design Thinking 5 ขั้นตอน)",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "ในการนำกระบวนการคิดเชิงออกแบบ (Design Thinking 5 ขั้นตอน: Empathize, Define, Ideate, Prototype, Test) มาใช้สอนนักเรียนทำโครงงานพัฒนาแอปพลิเคชันแก้ปัญหาในชุมชน ขั้นตอนแรกสุดที่สำคัญที่สุดเพื่อให้ได้ชิ้นงานที่ตอบโจทย์ผู้ใช้จริงคือข้อใด?",
+    "options": [
+      "ก. Prototype — รีบเขียนโค้ดสร้างแอปพลิเคชันตัวเต็มทันทีในสัปดาห์แรก",
+      "ข. Empathize — ลงพื้นที่สังเกต สัมภาษณ์ และทำความเข้าใจความรู้สึก/ปัญหาที่แท้จริงของกลุ่มเป้าหมายอย่างลึกซึ้ง",
+      "ค. Test — นำแอปพลิเคชันไปให้กรรมการตัดสินให้คะแนน",
+      "ง. Ideate — ระดมสมองเลือกเทคโนโลยีที่ทันสมัยที่สุดโดยไม่ต้องถามผู้ใช้"
+    ],
+    "answerIndex": 1,
+    "legalRef": "Stanford d.school — 5-Stage Design Thinking Process",
+    "aiExplanation": {
+      "correct": "ตรงหลัก Human-Centered Design 100% ครับ! ขั้นแรกสุดของ Design Thinking คือ **Empathize (เข้าใจผู้ใช้ด้วยความเข้าอกเข้าใจ)** ผ่านการสังเกตและสัมภาษณ์จริง เพื่อไม่ให้เด็ก 'มโนปัญหาเองแล้วสร้างแอปที่ไม่มีใครอยากใช้' จากนั้นจึงค่อยสรุปกรอบปัญหา (Define) → ระดมไอเดีย (Ideate) → สร้างต้นแบบเร็วๆ (Prototype) → ทดสอบรับฟีดแบ็ก (Test)!",
+      "trapCaught": "ข้อ ก. คือจุดตายของโครงงานคอมพิวเตอร์จำนวนมาก! ครูและเด็กมักรีบข้ามไปเขียนโค้ด (Prototype) ทั้งที่ยังไม่เคยคุยกับผู้ใช้จริงเลย!",
+      "tutorTrick": "สูตรจำ Design Thinking 5 ขั้น: 'E เข้าใจคน (Empathize) → D ชี้ปัญหาชัด (Define) → I คิดไอเดีย (Ideate) → P ปั้นต้นแบบ (Prototype) → T ลองใช้จริง (Test)!'",
+      "keyConcept": "Design Thinking (EDIPT): Human-centered innovation starting with deep user empathy"
+    },
+    "verified": true
+  },
+  {
+    "id": 714,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (การวัดและประเมินผลการเรียนรู้คอมพิวเตอร์)",
+    "subtopic": "การประเมินโครงงานคอมพิวเตอร์ตามสภาพจริง (Authentic Assessment & Analytic Rubric)",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "ในการวัดและประเมินผลโครงงานพัฒนาเว็บไซต์หรือแอปพลิเคชันของนักเรียนชั้น ม.3 แนวทางการประเมินข้อใดสอดคล้องกับหลักการประเมินตามสภาพจริง (Authentic Assessment) และให้ข้อมูลป้อนกลับเพื่อพัฒนาผู้เรียนได้ดีที่สุด?",
+    "options": [
+      "ก. ประเมินทั้งกระบวนการทำงาน (Process) และคุณภาพชิ้นงาน (Product) ด้วยเกณฑ์การให้คะแนนแบบแยกองค์ประกอบ (Analytic Rubric) เช่น การออกแบบ UX, ความถูกต้องของโค้ด, การทำงานร่วมกัน และการนำเสนอ",
+      "ข. ประเมินเฉพาะคะแนนสอบข้อเขียนปรนัย 4 ตัวเลือกปลายภาคเพียงอย่างเดียวเพื่อให้ยุติธรรมที่สุด",
+      "ค. ให้คะแนนจากความสวยงามของหน้าปกเล่มรายงานและจำนวนหน้ากระดาษเป็นเกณฑ์หลัก",
+      "ง. ประเมินแบบองค์รวม (Holistic Rubric) โดยให้เกรดรวมอย่างเดียวไม่ต้องแจ้งจุดเด่นหรือจุดที่ควรปรับปรุง"
+    ],
+    "answerIndex": 0,
+    "legalRef": "แนวทางการวัดและประเมินผลการเรียนรู้ หลักสูตรแกนกลางฯ 2551 (Authentic Assessment & Analytic Rubric)",
+    "aiExplanation": {
+      "correct": "ตรงมาตรฐานการวัดผลคอมพิวเตอร์ 100% ครับ! โครงงานคอมพิวเตอร์ต้องประเมินทั้ง **กระบวนการ (Process)** (การวางแผน, ดีบัก, ทำงานเป็นทีม) และ **ผลผลิต (Product)** (โค้ดรันได้จริง, ใช้งานง่าย) โดยใช้ **Analytic Rubric** ที่แยกเกณฑ์ชัดเป็นรายมิติ เพื่อให้นักเรียนรู้ทันทีว่าเก่งด้านไหนและต้องแก้ด้านไหน!",
+      "trapCaught": "ข้อ ง. (Holistic Rubric) แม้จะให้คะแนนเร็ว แต่ให้ข้อมูลป้อนกลับเชิงพัฒนา (Diagnostic Feedback) ได้น้อยกว่า **Analytic Rubric** ครับ!",
+      "tutorTrick": "สูตรจำประเมินโครงงานคอมฯ: 'วัดครบ Process + Product ด้วย Analytic Rubric แยกด้านชัด เพื่อให้ฟีดแบ็กพัฒนาเด็กได้ตรงจุด!'",
+      "keyConcept": "Authentic Assessment in CS: Process + Product evaluation using Analytic Rubrics"
+    },
+    "verified": true
+  },
+  {
+    "id": 715,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (กรณีศึกษาครูคอมพิวเตอร์ยุค AI)",
+    "subtopic": "การจัดการเรียนรู้เมื่อนักเรียนใช้ Generative AI (ChatGPT) สร้างโค้ดส่งงาน",
+    "isTrap": true,
+    "trapRate": "80%",
+    "question": "[กรณีศึกษา] ครูสั่งงานเขียนโปรแกรม Python ให้แก้นักเรียนชั้น ม.4 แล้วพบว่านักเรียนหลายคนส่งโค้ดที่ซับซ้อนเกินระดับที่สอนและมีโครงสร้างเหมือนให้ ChatGPT เขียนให้ทั้งหมดโดยที่ตัวนักเรียนเองอธิบายไม่ได้ ครูคอมพิวเตอร์ควรจัดการและปรับการสอนอย่างไรจึงจะเหมาะสมที่สุด?",
+    "options": [
+      "ก. ห้ามนักเรียนใช้ AI ทุกกรณีตลอดชีวิต และยึดมือถือทุกคนก่อนเข้าเรียน",
+      "ข. ปล่อยผ่านและให้คะแนนเต็มทุกคนเพราะในโลกการทำงานจริงก็ใช้ AI เขียนโค้ดกันหมดแล้ว",
+      "ค. ปรับวิธีประเมินผลให้มี 'การอธิบายโค้ดปากเปล่า/ดัดแปลงโค้ดสดในห้องเรียน (Code Walkthrough & Live Modification)' ควบคู่กับการสอนวิธีใช้ AI เป็นผู้ช่วยเรียนรู้ (AI Tutor) อย่างมีจริยธรรมและตรวจสอบความถูกต้อง",
+      "ง. ยกเลิกการสอนเขียนโปรแกรมทั้งหมดแล้วเปลี่ยนไปสอนคัดลายมือแทน"
+    ],
+    "answerIndex": 2,
+    "legalRef": "UNESCO Guidance for Generative AI in Education & Assessment Integrity in CS",
+    "aiExplanation": {
+      "correct": "ทางออกระดับครูคอมฯ มือโปรยุค AI ครับ! การห้ามแบบสุดโต่ง (ข้อ ก.) ฝืนกระแสโลก ส่วนการปล่อยลอก (ข้อ ข.) ทำลายการเรียนรู้ ทางสายกลางเชิงสร้างสรรค์คือเปลี่ยนการวัดผลมาเน้น **Code Walkthrough** (ให้เด็กอธิบายลอจิกและลองแก้เงื่อนไขโค้ดสดๆ) พร้อมสอนให้ใช้ AI ช่วยอธิบายแนวคิดและดีบัก ไม่ใช่ก๊อปวางแบบไม่คิด!",
+      "trapCaught": "ข้อ ก. สุดโต่งแบบปิดกั้น ส่วนข้อ ข. ปล่อยปละละเลยจนเด็กไม่มีพื้นฐานตรรกะ — ข้อสอบครูยุคใหม่จะเลือกคำตอบที่ 'บูรณาการ AI อย่างมีจริยธรรม + ปรับวิธีวัดผลให้พิสูจน์ความเข้าใจจริง' เสมอ!",
+      "tutorTrick": "สูตรจำเคสเด็กใช้ AI ลอกโค้ด: 'ไม่แบนสุดโต่ง ไม่ปล่อยลอก → ใช้ Code Walkthrough/แก้สดในห้อง + สอนใช้ AI เป็นติวเตอร์!'",
+      "keyConcept": "AI-Resilient Assessment: ใช้ Code Walkthrough, Live Modification และ AI Literacy รับมือการคัดลอกโค้ด"
+    },
+    "verified": true
+  },
+  {
+    "id": 716,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (กรณีศึกษาครูคอมพิวเตอร์)",
+    "subtopic": "การบริหารจัดการห้องปฏิบัติการเมื่อคอมพิวเตอร์ไม่เพียงพอต่อจำนวนนักเรียน",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "[กรณีศึกษา] ในคาบปฏิบัติการเขียนโปรแกรม ชั้น ม.2 มีนักเรียน 40 คน แต่คอมพิวเตอร์ในห้องปฏิบัติการที่ใช้งานได้จริงมีเพียง 20 เครื่อง ครูควรออกแบบการจัดการเรียนรู้อย่างไรให้ผู้เรียนทุกคนมีส่วนร่วมและเกิดทักษะอย่างทั่วถึงที่สุด?",
+    "options": [
+      "ก. ให้เด็กเก่ง 20 คนแรกนั่งทำหน้าคอมพิวเตอร์ตลอดเทอม ส่วนอีก 20 คนนั่งจดทฤษฎีอยู่หลังห้อง",
+      "ข. ยกเลิกคาบปฏิบัติการทั้งหมดและเปลี่ยนเป็นบรรยายหน้ากระดานแทน",
+      "ค. สั่งให้นักเรียนทุกคนซื้อโน้ตบุ๊กส่วนตัวมาโรงเรียนเองหากไม่ซื้อจะตัดคะแนน",
+      "ง. จัดกิจกรรมแบบ Pair Programming (จับคู่ Driver–Navigator สลับบทบาททุก 10–15 นาที) หรือจัดฐานการเรียนรู้แบบ Station Rotation (ฐานปฏิบัติหน้าเครื่องสลับกับฐานออกแบบผังงาน/Unplugged)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "การจัดการชั้นเรียนคอมพิวเตอร์เชิงรุก (Pair Programming & Station Rotation Model)",
+    "aiExplanation": {
+      "correct": "แก้ปัญหาหน้างานได้ยอดเยี่ยมและสร้างความเสมอภาค 100% ครับ! คอมฯ 20 เครื่องต่อเด็ก 40 คนคืออัตราส่วน **1:2** ที่ลงตัวพอดีกับ **Pair Programming** (จับคู่ Driver–Navigator สลับหน้าที่ตามเวลา) หรือ **Station Rotation** (ครึ่งห้องออกแบบอัลกอริทึม/ผังงาน อีกครึ่งห้องโค้ด แล้วสลับรอบกัน) ทำให้เด็กทุกคนได้ลงมือจริง!",
+      "trapCaught": "ข้อ ก. สร้างความเหลื่อมล้ำทางการเรียนรู้ และข้อ ค. สร้างภาระค่าใช้จ่ายให้ผู้ปกครองขัดหลักความเสมอภาคทางการศึกษาครับ!",
+      "tutorTrick": "สูตรจำเคสเครื่องไม่พอ 1:2: 'Pair Programming (สลับ Driver/Navigator) หรือ Station Rotation (สลับฐานคอมฯ-ฐานผังงาน)!'",
+      "keyConcept": "Resource-Constrained CS Teaching: Pair Programming และ Station Rotation เพิ่มการมีส่วนร่วมอย่างเท่าเทียม"
+    },
+    "verified": true
+  },
+  {
+    "id": 717,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (กรณีศึกษาครูคอมพิวเตอร์)",
+    "subtopic": "การแก้ปัญหาเฉพาะหน้าเมื่อระบบอินเทอร์เน็ตล่มกลางคาบเรียน",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "[กรณีศึกษา] ขณะครูวางแผนจะสอนการเขียนโปรแกรมผ่านเว็บไซต์ออนไลน์ (เช่น Code.org / Scratch Online) ปรากฏว่าระบบอินเทอร์เน็ตของโรงเรียนขัดข้องกะทันหันตลอดคาบเรียน ครูคอมพิวเตอร์ควรแก้ปัญหาเฉพาะหน้าอย่างไรจึงจะเหมาะสมและเป็นมืออาชีพที่สุด?",
+    "options": [
+      "ก. ปรับแผนมาใช้ซอฟต์แวร์แบบ Offline ในเครื่อง (เช่น Scratch Desktop / Thonny Python) หรือจัดกิจกรรม Unplugged Coding / เขียนผังงานและ Parsons Problems บนกระดาษ เพื่อให้ผู้เรียนบรรลุตัวชี้วัดเดิมได้ต่อเนื่อง",
+      "ข. ปล่อยนักเรียนนั่งเล่นเกมออฟไลน์ในเครื่องคอมพิวเตอร์จนหมดคาบเพื่อรอช่างมาซ่อมเน็ต",
+      "ค. ยกเลิกการเรียนการสอนและปล่อยนักเรียนกลับไปนั่งคุยกันที่อาคารเรียนอื่น",
+      "ง. สั่งให้นักเรียนทุกคนเปิดฮอตสปอตจากอินเทอร์เน็ตมือถือส่วนตัวมาแชร์ให้คอมพิวเตอร์โรงเรียน"
+    ],
+    "answerIndex": 0,
+    "legalRef": "สมรรถนะครูคอมพิวเตอร์ — การจัดการชั้นเรียนและแผนสำรองด้านเทคโนโลยี (Instructional Continuity)",
+    "aiExplanation": {
+      "correct": "มืออาชีพตัวจริงต้องมีแผน B เสมอครับ! เมื่อเน็ตล่ม ครูคอมฯ ต้องรักษาความต่อเนื่องของการเรียนรู้ (Instructional Continuity) ให้บรรลุตัวชี้วัดเดิมได้ด้วยการสลับไปใช้ **Offline IDE/Tools** (Scratch Desktop, Thonny, Notepad++) หรือกิจกรรม **Unplugged Coding / Flowchart / Parsons Problems** ทันที!",
+      "trapCaught": "ข้อ ข. และ ค. ละทิ้งเป้าหมายการเรียนรู้และปล่อยคาบว่าง ส่วนข้อ ง. ผลักภาระค่าอินเทอร์เน็ตส่วนตัวให้ผู้เรียนครับ!",
+      "tutorTrick": "สูตรจำเคสเน็ตล่มกลางคาบ: 'รักษาตัวชี้วัดเดิมด้วย แผน B = Offline Software (Scratch Desktop/Thonny) หรือ Unplugged Coding!'",
+      "keyConcept": "Instructional Continuity: การออกแบบแผนสำรองแบบ Offline & Unplugged เพื่อรับมือข้อจำกัดทางโครงสร้างพื้นฐาน"
+    },
+    "verified": true
+  },
+  {
+    "id": 718,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (กรณีศึกษาครูคอมพิวเตอร์ & ความเป็นพลเมืองดิจิทัล)",
+    "subtopic": "การรับมือเหตุการณ์ Cyberbullying และการละเมิดสิทธิส่วนบุคคลในโรงเรียน",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "[กรณีศึกษา] นักเรียนชั้น ม.2 ถูกเพื่อนในห้องแอบถ่ายภาพตอนเผลอแล้วนำไปตัดต่อล้อเลียนโพสต์ในกลุ่มแชทออนไลน์จนผู้เสียหายอับอายและไม่อยากมาโรงเรียน หากนักเรียนมาปรึกษาครูคอมพิวเตอร์ ครูควรดำเนินการตามแนวทางใดเป็นลำดับแรกและครอบคลุมที่สุด?",
+    "options": [
+      "ก. แนะนำให้นักเรียนตัดต่อภาพเพื่อนคนนั้นกลับคืนเพื่อเอาคืนให้สาสม",
+      "ข. รับฟังและคุ้มครองจิตใจผู้เสียหายทันที เก็บหลักฐานภาพหน้าจอ ประสานครูแนะแนว/ฝ่ายปกครองและผู้ปกครองเพื่อให้หยุดและลบเนื้อหาโดยด่วน พร้อมจัดกิจกรรมเสริมสร้างความเป็นพลเมืองดิจิทัล (Digital Citizenship) และความรู้เรื่อง PDPA/พ.ร.บ.คอมฯ โดยไม่ประจานผู้ก่อเหตุซ้ำ",
+      "ค. แชร์ภาพตัดต่อนั้นลงเพจสาธารณะของโรงเรียนเพื่อประจานผู้ก่อเหตุให้เป็นเยี่ยงอย่าง",
+      "ง. บอกนักเรียนว่าเรื่องในโซเชียลอยู่นอกเวลาราชการ โรงเรียนไม่สามารถเข้าไปยุ่งเกี่ยวได้"
+    ],
+    "answerIndex": 1,
+    "legalRef": "แนวทางคุ้มครองเด็กจาก Cyberbullying, ระบบดูแลช่วยเหลือนักเรียน และ Digital Citizenship",
+    "aiExplanation": {
+      "correct": "อบอุ่น รอบคอบ และถูกหลักกฎหมาย-ระบบดูแลช่วยเหลือ 100% ครับ! ขั้นแรกต้อง **คุ้มครองและรับฟังเหยื่อ** + เก็บหลักฐาน (Screenshot) + ประสานฝ่ายปกครอง/แนะแนว/ผู้ปกครองหยุดความเสียหาย (ลบโพสต์) + ใช้เหตุการณ์นี้เป็นบทเรียนสร้าง **Digital Citizenship** (เคารพสิทธิส่วนบุคคล/PDPA/พ.ร.บ.คอมฯ) โดยไม่ใช้ความรุนแรงหรือประจานซ้ำ!",
+      "trapCaught": "ข้อ ค. (ประจานเด็กผ่านเพจโรงเรียน) เสี่ยงผิด พ.ร.บ.คุ้มครองเด็ก พ.ศ. 2546 มาตรา 27 และ PDPA ซ้ำสองทันที! ส่วนข้อ ง. ละเลยหน้าที่การคุ้มครองสวัสดิภาพผู้เรียนครับ!",
+      "tutorTrick": "สูตรจำเคส Cyberbullying: 'โอบอุ้มเหยื่อ + เก็บหลักฐาน + ประสานลบโพสต์ + สอน Digital Citizenship (ห้ามประจานซ้ำและห้ามปล่อยผ่าน!)'",
+      "keyConcept": "Digital Citizenship & Student Safety: การจัดการเหตุ Cyberbullying อย่างสร้างสรรค์ คุ้มครองสิทธิ และสอดคล้องกฎหมาย"
+    },
+    "verified": true
+  },
+  {
+    "id": 719,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (กรณีศึกษาครูคอมพิวเตอร์ & Active Learning)",
+    "subtopic": "การออกแบบโครงงานวิทยาการข้อมูล (Data Science PBL) เชื่อมโยงบริบทโรงเรียน",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "[กรณีศึกษา] ครูต้องการจัดการเรียนรู้เชิงรุก (Project-Based Learning) ให้ตรงตัวชี้วัด ว 4.2 ชั้น ม.5 เรื่อง 'วิทยาการข้อมูล (Data Science)' โดยเชื่อมโยงกับชีวิตจริงในโรงเรียน กิจกรรมในข้อใดออกแบบได้ครบกระบวนการวิทยาการข้อมูลและเกิดคุณค่ามากที่สุด?",
+    "options": [
+      "ก. ให้นักเรียนคัดลอกตารางสถิติจากหนังสือเรียนลงสมุดแล้ววาดกราฟแท่งด้วยไม้บรรทัดส่งท้ายคาบ",
+      "ข. ให้นักเรียนจำสูตรคณิตศาสตร์ของส่วนเบี่ยงเบนมาตรฐานเพื่อสอบเก็บคะแนนโดยไม่ต้องใช้ข้อมูลจริง",
+      "ค. ให้นักเรียนตั้งคำถามจากปัญหาจริงในโรงเรียน (เช่น ปริมาณขยะอาหารในโรงอาหารแต่ละวัน) วางแผนเก็บข้อมูล ทำความสะอาดข้อมูล วิเคราะห์หาแนวโน้ม สร้างแดชบอร์ดนำเสนอ (Data Visualization) และเสนอแนวทางลดขยะแก่ผู้บริหาร",
+      "ง. ให้นักเรียนออกแบบโปสเตอร์รณรงค์ลดขยะใน Canva โดยไม่มีการเก็บหรือวิเคราะห์ข้อมูลใดๆ"
+    ],
+    "answerIndex": 2,
+    "legalRef": "ตัวชี้วัด ว 4.2 ม.5 (สสวท.) — กระบวนการวิทยาการข้อมูล 5 ขั้นตอน (Data Science Process)",
+    "aiExplanation": {
+      "correct": "ออกแบบ Active Learning ได้ระดับครูต้นแบบเลยครับ! ข้อ ค. ครบกระบวนการ **Data Science** ทั้งหมด: (1) ตั้งคำถามจากปัญหาจริง → (2) เก็บรวบรวมข้อมูล → (3) สำรวจและทำความสะอาดข้อมูล (Data Cleaning) → (4) วิเคราะห์หาแพตเทิร์น → (5) สื่อสารด้วย Data Visualization เพื่อนำไปตัดสินใจแก้ปัญหาในโรงเรียนได้จริง!",
+      "trapCaught": "ข้อ ง. ขาดกระบวนการเก็บและวิเคราะห์ข้อมูล (เป็นแค่งานกราฟิกทั่วไป ไม่ใช่ Data Science) ส่วนข้อ ก. และ ข. เป็นการเรียนแบบตั้งรับ (Passive Learning) ไม่ได้แก้ปัญหาจริงครับ!",
+      "tutorTrick": "สูตรจำโครงงาน Data Science ม.5: 'ตั้งคำถามปัญหาจริง → เก็บข้อมูล → คลีนข้อมูล → วิเคราะห์ → ทำ Dashboard เสนอทางออก!'",
+      "keyConcept": "Data Science PBL: การเรียนรู้ผ่านปัญหาจริงด้วยวงจรข้อมูลครบขั้นตอนเพื่อสร้างคุณค่า (Value)"
+    },
+    "verified": true
+  },
+  {
+    "id": 720,
+    "category": "เอกคอมพิวเตอร์",
+    "subject": "วิชาเอกคอมพิวเตอร์ (กรณีศึกษาครูคอมพิวเตอร์ยุคดิจิทัล)",
+    "subtopic": "บทบาทของครูคอมพิวเตอร์ในยุคปัญญาประดิษฐ์ (AI Era Educator Role)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "[กรณีศึกษา] ในยุคที่เครื่องมือปัญญาประดิษฐ์ (AI) สามารถเขียนโค้ด สร้างเว็บไซต์ และสรุปเนื้อหาได้ภายในไม่กี่วินาที บทบาทที่สำคัญและยั่งยืนที่สุดของ 'ครูคอมพิวเตอร์' ในสถานศึกษาควรปรับเปลี่ยนไปในทิศทางใด?",
+    "options": [
+      "ก. เน้นให้นักเรียนท่องจำไวยากรณ์คำสั่งโปรแกรมทุกบรรทัดเพื่อแข่งขันความเร็วกับ AI",
+      "ข. ปล่อยให้ AI สอนและตรวจงานนักเรียนแทนครูทั้งหมด 100% เพื่อลดภาระงานสอน",
+      "ค. ปิดกั้นไม่ให้นักเรียนรู้จักหรือทดลองใช้เครื่องมือ AI ใดๆ จนกว่าจะจบมัธยมศึกษาปีที่ 6",
+      "ง. ทำหน้าที่เป็นผู้ออกแบบประสบการณ์การเรียนรู้ (Learning Designer) ที่บ่มเพาะการคิดเชิงคำนวณ การตั้งโจทย์แก้ปัญหาจริง การตรวจสอบวิพากษ์ความถูกต้องของผลลัพธ์จาก AI (Critical Verification) และจริยธรรมดิจิทัล เพื่อให้ผู้เรียนเป็นผู้ควบคุมเทคโนโลยีอย่างสร้างสรรค์"
+    ],
+    "answerIndex": 3,
+    "legalRef": "UNESCO AI Competency Framework for Teachers & มาตรฐานวิชาชีพครูยุคดิจิทัล",
+    "aiExplanation": {
+      "correct": "ปิดจบ 100 ข้อวิชาเอกคอมพิวเตอร์ (และครบ 5 เอกนำร่อง 720 ข้อทั้งระบบ!) ได้อย่างสมบูรณ์แบบครับ! ในยุค AI บทบาทครูคอมพิวเตอร์ไม่ได้หายไป แต่ยกระดับเป็น **Learning Designer & Human Mentor** ที่ฝึกให้เด็กคิดเป็นระบบ ตั้งโจทย์เป็น ตรวจสอบความถูกต้อง/จับอาการหลอนของ AI ได้ และใช้เทคโนโลยีอย่างมีจริยธรรมเพื่อสร้างสรรค์คุณค่าให้สังคม!",
+      "trapCaught": "ข้อ ก. แข่งจำไวยากรณ์กับ AI ซึ่งเป็นจุดที่เครื่องจักรเร็วกว่ามนุษย์, ข้อ ข. ละทิ้งบทบาทการดูแลจิตใจและคุณธรรมของครู, ส่วนข้อ ค. ปิดกั้นเด็กจากทักษะแห่งอนาคตครับ!",
+      "tutorTrick": "สูตรจำครูคอมฯ ยุค AI: 'ไม่แข่งจำกับ AI ไม่ปล่อย AI คุมเด็ก → ปั้นเด็กให้คิดเชิงคำนวณ + ตรวจทาน AI เป็น + มีจริยธรรมดิจิทัล!'",
+      "keyConcept": "AI Era CS Educator: Human-centered mentorship focusing on Computational Thinking, Critical Verification, and Digital Ethics"
     },
     "verified": true
   }
