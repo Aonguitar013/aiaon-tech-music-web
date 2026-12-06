@@ -734,14 +734,6 @@
             <span class="text-[#1D4ED8] font-bold flex-shrink-0">📌 ตัวบทอ้างอิง:</span>
             <span id="legalRefText" class="text-[#334155] leading-relaxed"></span>
           </div>
-
-          <!-- Action Button -->
-          <div class="mt-4 pt-3 border-t border-[#E2E8F0]">
-            <button type="button" id="nextQuestionBtn" onclick="nextQuestion()" class="touch-btn w-full min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
-              <span id="nextQuestionBtnText">ข้อถัดไป</span>
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
           </div>
         </div>
       </div>
@@ -3281,12 +3273,8 @@
 
       box.classList.remove('hidden');
 
-      const nextBtnText = document.getElementById('nextQuestionBtnText');
       const isOutOfQuota = !isUserPro && userQuota <= 0 && userCredits <= 0;
       const nextLabel = isOutOfQuota ? 'ปลดล็อกเพื่อทำข้อถัดไป 👑' : 'ข้อถัดไป';
-      if (nextBtnText) {
-        nextBtnText.innerText = nextLabel;
-      }
       showStickyNextBar(isCorrect, nextLabel);
 
       setTimeout(() => {
@@ -3532,7 +3520,6 @@
       const exhaustedBanner = document.getElementById('quotaExhaustedBanner');
       const lowBanner = document.getElementById('quotaLowWarningBanner');
       const lowCountEl = document.getElementById('quotaLowRemainingCount');
-      const nextBtnText = document.getElementById('nextQuestionBtnText');
       const stickyNextBtnText = document.getElementById('stickyNextBtnText');
       const promoStrip = document.getElementById('duoPromoStrip');
 
@@ -3550,7 +3537,6 @@
         if (exhaustedBanner) exhaustedBanner.classList.add('hidden');
         if (lowBanner) lowBanner.classList.add('hidden');
         if (promoStrip) promoStrip.classList.add('hidden');
-        if (nextBtnText) nextBtnText.innerText = 'ข้อถัดไป';
         if (stickyNextBtnText) stickyNextBtnText.innerText = 'ข้อถัดไป';
         return;
       }
@@ -3570,7 +3556,7 @@
         if (exhaustedBanner) exhaustedBanner.classList.add('hidden');
         if (lowBanner) lowBanner.classList.add('hidden');
         if (promoStrip) promoStrip.classList.add('hidden');
-        if (nextBtnText) nextBtnText.innerText = 'ข้อถัดไป';
+        if (stickyNextBtnText) stickyNextBtnText.innerText = 'ข้อถัดไป';
         return;
       }
 
@@ -3597,8 +3583,8 @@
       if (promoStrip) {
         promoStrip.classList.toggle('hidden', userQuota > 3);
       }
-      if (nextBtnText) {
-        nextBtnText.innerText = isOutOfQuota ? 'ปลดล็อกเพื่อทำข้อถัดไป 👑' : 'ข้อถัดไป';
+      if (stickyNextBtnText) {
+        stickyNextBtnText.innerText = isOutOfQuota ? 'ปลดล็อกเพื่อทำข้อถัดไป 👑' : 'ข้อถัดไป';
       }
     }
 
