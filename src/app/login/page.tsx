@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { Mail, Lock, User, ArrowRight, ArrowLeft } from "lucide-react";
@@ -43,6 +43,26 @@ function LoginPageContent() {
   })();
   const [errorMsg, setErrorMsg] = useState(initialUrlError);
   const [loading, setLoading] = useState(false);
+  const [lastProvider, setLastProvider] = useState<"line" | "google" | "email" | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("krurank_last_auth_provider");
+      if (saved === "line" || saved === "google" || saved === "email") {
+        setLastProvider(saved);
+      }
+    } catch {
+      // Ignore storage access errors in private browsing
+    }
+  }, []);
+
+  const rememberProvider = (provider: "line" | "google" | "email") => {
+    try {
+      window.localStorage.setItem("krurank_last_auth_provider", provider);
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   const lineLoginHref = `/api/auth/line/start?next=${encodeURIComponent(safeNext)}`;
 
@@ -50,6 +70,7 @@ function LoginPageContent() {
     e.preventDefault();
     setLoading(true);
     setErrorMsg("");
+    rememberProvider("email");
 
     const formData = new FormData(e.currentTarget);
 
@@ -63,6 +84,7 @@ function LoginPageContent() {
   };
 
   const handleGoogleLogin = async () => {
+    rememberProvider("google");
     const supabase = createClient();
     await supabase.auth.signInWithOAuth({
       provider: "google",
@@ -136,30 +158,58 @@ function LoginPageContent() {
 
           {isKruRank && (
             <>
+              {lastProvider && (
+                <div className="mb-3.5 rounded-2xl bg-[#FEF9EF] border border-[#FDE68A] px-3.5 py-2.5 text-xs text-[#78350F] font-prompt leading-relaxed flex items-start gap-2">
+                  <span aria-hidden="true" className="shrink-0">💡</span>
+                  <span>
+                    ล่าสุดเครื่องนี้เข้าสู่ระบบด้วย{" "}
+                    <strong className="text-[#92400E]">
+                      {lastProvider === "line" ? "LINE" : lastProvider === "google" ? "Google" : "อีเมล"}
+                    </strong>{" "}
+                    — แนะนำใช้ช่องทางเดิมเพื่อให้สิทธิ์ PRO และสถิติต่อเนื่องครับ
+                  </span>
+                </div>
+              )}
+
               <div className="space-y-2.5">
                 <a
                   href={lineLoginHref}
-                  className="w-full min-h-[52px] bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt font-extrabold text-[13px] sm:text-sm py-3 px-3.5 rounded-2xl transition-colors flex justify-center items-center gap-2.5 cursor-pointer shadow-sm whitespace-nowrap"
+                  onClick={() => rememberProvider("line")}
+                  className={`relative w-full min-h-[52px] bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-prompt font-extrabold text-[13px] sm:text-sm py-3 px-3.5 rounded-2xl transition-colors flex justify-center items-center gap-2 cursor-pointer shadow-sm whitespace-nowrap ${
+                    lastProvider === "line" ? "ring-2 ring-[#052E16] ring-offset-2" : ""
+                  }`}
                 >
                   <span className="w-7 h-7 rounded-full bg-white text-[#06C755] flex items-center justify-center shrink-0 font-extrabold text-xs">
                     LINE
                   </span>
                   <span>เข้าสู่ระบบด้วย LINE (แนะนำ · 1 คลิก)</span>
+                  {lastProvider === "line" && (
+                    <span className="ml-1 text-[10px] font-extrabold bg-[#052E16] text-white px-2 py-0.5 rounded-full">
+                      ล่าสุด
+                    </span>
+                  )}
                 </a>
 
                 <button
                   onClick={handleGoogleLogin}
                   type="button"
-                  className="w-full min-h-[52px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-prompt font-bold text-[13px] sm:text-sm py-3 px-3.5 rounded-2xl transition-colors flex justify-center items-center gap-2.5 cursor-pointer shadow-sm whitespace-nowrap"
+                  className={`relative w-full min-h-[52px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-prompt font-bold text-[13px] sm:text-sm py-3 px-3.5 rounded-2xl transition-colors flex justify-center items-center gap-2 cursor-pointer shadow-sm whitespace-nowrap ${
+                    lastProvider === "google" ? "ring-2 ring-[#F59E0B] ring-offset-2" : ""
+                  }`}
                 >
                   <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center shrink-0">
                     <FcGoogle className="w-5 h-5" />
                   </span>
                   <span>เข้าสู่ระบบด้วย Google (1 คลิก)</span>
+                  {lastProvider === "google" && (
+                    <span className="ml-1 text-[10px] font-extrabold bg-[#FEF3C7] text-[#78350F] px-2 py-0.5 rounded-full">
+                      ล่าสุด
+                    </span>
+                  )}
                 </button>
               </div>
-              <p className="text-center text-xs text-[#64748B] font-prompt mt-2.5">
-                ปลอดภัย ไม่ต้องจำรหัสผ่าน ผูกสิทธิ์ PRO / เครดิตถาวรทุกเครื่อง
+              <p className="text-center text-xs text-[#64748B] font-prompt mt-2.5 leading-relaxed">
+                ปลอดภัย ไม่ต้องจำรหัสผ่าน • สิทธิ์ PRO / เครดิตผูกตามช่องทางที่เข้าสู่ระบบ (LINE และ Google แยกบัญชีกัน)
               </p>
 
               <div className="my-6 relative">

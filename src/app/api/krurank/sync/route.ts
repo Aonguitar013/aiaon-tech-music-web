@@ -38,6 +38,21 @@ export async function GET() {
       (user.user_metadata?.avatar_url as string | undefined) ||
       (user.user_metadata?.picture as string | undefined) ||
       null;
+    const authProvider: "line" | "google" | "email" =
+      user.user_metadata?.auth_provider === "line" ||
+      Boolean(user.email?.endsWith("@line.aiaon.tech"))
+        ? "line"
+        : user.app_metadata?.provider === "google"
+        ? "google"
+        : "email";
+
+    const userPayload = {
+      id: user.id,
+      email: user.email,
+      name: googleName,
+      avatarUrl,
+      provider: authProvider,
+    };
 
     const { data: existing, error: fetchError } = await supabase
       .from("krurank_profiles")
@@ -51,12 +66,7 @@ export async function GET() {
         {
           authenticated: true,
           syncReady: false,
-          user: {
-            id: user.id,
-            email: user.email,
-            name: googleName,
-            avatarUrl,
-          },
+          user: userPayload,
           profile: null,
         },
         { status: 200 }
@@ -67,17 +77,12 @@ export async function GET() {
       return NextResponse.json({
         authenticated: true,
         syncReady: true,
-        user: {
-          id: user.id,
-          email: user.email,
-          name: googleName,
-          avatarUrl,
-        },
+        user: userPayload,
         profile: existing,
       });
     }
 
-    // Create initial profile row on first KruRank visit after Google login
+    // Create initial profile row on first KruRank visit after login
     const today = new Date().toISOString().slice(0, 10);
     const { data: created, error: insertError } = await supabase
       .from("krurank_profiles")
@@ -95,12 +100,7 @@ export async function GET() {
       return NextResponse.json({
         authenticated: true,
         syncReady: false,
-        user: {
-          id: user.id,
-          email: user.email,
-          name: googleName,
-          avatarUrl,
-        },
+        user: userPayload,
         profile: null,
       });
     }
@@ -108,12 +108,7 @@ export async function GET() {
     return NextResponse.json({
       authenticated: true,
       syncReady: true,
-      user: {
-        id: user.id,
-        email: user.email,
-        name: googleName,
-        avatarUrl,
-      },
+      user: userPayload,
       profile: created,
     });
   } catch (err) {

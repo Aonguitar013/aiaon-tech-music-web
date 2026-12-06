@@ -239,10 +239,10 @@
           <span aria-hidden="true">🔐</span>
           <span>เข้าสู่ระบบ (LINE / Google)</span>
         </a>
-        <span id="cloudSyncedPill" class="hidden inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold px-2.5 py-1 rounded-full min-h-[28px]">
+        <button type="button" id="cloudSyncedPill" onclick="openProfileModal()" title="ดูข้อมูลบัญชีหรือสลับบัญชี" class="hidden touch-btn inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-semibold px-2.5 py-1 rounded-full min-h-[28px] whitespace-nowrap">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
           <span id="cloudSyncStatusText">ซิงค์ Cloud แล้ว</span>
-        </span>
+        </button>
       </div>
     </div>
   </div>
@@ -945,20 +945,35 @@
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <a href="/api/auth/line/start?next=/krurank" class="touch-btn w-full min-h-[42px] bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap">
+              <a href="/api/auth/line/start?next=/krurank" onclick="saveLastAuthProvider('line')" id="proGateLineBtn" class="touch-btn w-full min-h-[42px] bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap">
                 <span>💬 เข้าด้วย LINE (1 คลิก)</span>
+                <span id="proGateLastLineBadge" class="hidden text-[10px] bg-[#052E16] text-white px-1.5 py-0.5 rounded-full">ล่าสุด</span>
               </a>
-              <a href="/login?next=/krurank" class="touch-btn w-full min-h-[42px] bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap">
+              <a href="/login?next=/krurank" id="proGateGoogleBtn" class="touch-btn w-full min-h-[42px] bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap">
                 <span aria-hidden="true">🔐</span>
                 <span>เข้าด้วย Google</span>
+                <span id="proGateLastGoogleBadge" class="hidden text-[10px] bg-[#FEF3C7] text-[#78350F] px-1.5 py-0.5 rounded-full font-extrabold">ล่าสุด</span>
               </a>
             </div>
+            <p class="text-[11px] text-[#92400E] leading-relaxed">
+              💡 <strong>หมายเหตุ:</strong> LINE และ Google แยกบัญชีกัน กรุณาเลือกช่องทางที่ใช้งานประจำเพื่อไม่ให้สิทธิ์ PRO แยกบัญชีครับ
+            </p>
           </div>
 
-          <!-- Signed-In Account Binding Confirmation (Shown when Google user is authenticated) -->
-          <div id="signedInPaymentBadge" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl px-3.5 py-2.5 text-xs text-emerald-900 flex items-center gap-2">
-            <span class="text-emerald-600 font-extrabold flex-shrink-0" aria-hidden="true">✓</span>
-            <span class="truncate">สิทธิ์จะผูกถาวรกับบัญชี <strong id="signedInPaymentEmail">Google</strong> (ใช้ได้ทุกเครื่อง)</span>
+          <!-- Signed-In Account Binding Confirmation -->
+          <div id="signedInPaymentBadge" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl px-3.5 py-2.5 text-xs text-emerald-900 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-emerald-600 font-extrabold flex-shrink-0" aria-hidden="true">✓</span>
+                <span class="truncate">สิทธิ์ผูกถาวรกับ <strong id="signedInPaymentEmail">LINE</strong></span>
+              </div>
+              <button type="button" onclick="switchKruRankAccount()" class="touch-btn flex-shrink-0 text-[11px] font-bold text-emerald-800 hover:text-[#0F172A] bg-white border border-emerald-200 px-2 py-0.5 rounded-lg whitespace-nowrap">
+                สลับบัญชี
+              </button>
+            </div>
+            <p class="text-[11px] text-emerald-800/90 leading-snug">
+              ครั้งหน้ากรุณาเข้าสู่ระบบด้วย <strong id="signedInPaymentProviderNote">ช่องทางเดิมนี้</strong> ทุกครั้งครับ
+            </p>
           </div>
 
           <!-- PromptPay Dynamic QR -->
@@ -1432,6 +1447,34 @@
       <button type="button" id="btnSkipProfileOnboarding" onclick="skipProfileOnboarding()" class="touch-btn w-full min-h-[40px] mt-2 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#64748B] font-semibold py-2 rounded-xl text-xs">
         ข้ามไปก่อน (ตั้งค่าทีหลังได้)
       </button>
+
+      <!-- Account Channel Status & Switch Account Box -->
+      <div id="profileAccountBox" class="mt-4 pt-3.5 border-t border-[#E2E8F0] space-y-2">
+        <div id="profileSignedInInfo" class="hidden rounded-2xl bg-[#FAF8F5] border border-[#E2E8F0] p-3 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span id="profileAuthProviderBadge" class="inline-flex items-center gap-1 font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200">
+              LINE
+            </span>
+            <span id="profileAuthIdentityText" class="text-[#334155] font-semibold truncate">กำลังโหลด...</span>
+          </div>
+          <p class="text-[11px] text-[#475569] leading-relaxed">
+            💡 สิทธิ์ PRO / เครดิต และสถิติผูกกับช่องทางนี้ กรุณาใช้ช่องทางเดิมเข้าสู่ระบบครั้งถัดไปครับ
+          </p>
+          <button type="button" id="btnSwitchAccount" onclick="switchKruRankAccount()" class="touch-btn w-full min-h-[38px] bg-white hover:bg-rose-50 border border-[#CBD5E1] hover:border-rose-300 text-[#475569] hover:text-rose-700 font-bold py-1.5 px-3 rounded-xl text-xs">
+            🔄 ออกจากระบบ / สลับบัญชี
+          </button>
+        </div>
+
+        <div id="profileGuestInfo" class="rounded-2xl bg-[#EFF6FF]/60 border border-[#BFDBFE] p-3 text-xs space-y-2">
+          <div class="text-[#1E3A8A] leading-relaxed">
+            <strong class="block mb-0.5">🔐 ยังไม่ได้เชื่อมต่อบัญชี Cloud</strong>
+            <span id="profileGuestLastHint">เข้าสู่ระบบด้วย LINE หรือ Google เพื่อเก็บสถิติข้ามเครื่องและผูกสิทธิ์ PRO ถาวร</span>
+          </div>
+          <a href="/login?next=/krurank" class="touch-btn w-full min-h-[38px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-1.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
+            <span>เข้าสู่ระบบ (LINE / Google)</span>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1614,9 +1657,89 @@
     }
     function saveCredits() { localStorage.setItem('krurank_credits', String(userCredits)); }
 
-    // --- GOOGLE AUTH + SUPABASE CLOUD SYNC (/api/krurank/sync) ---
+    // --- LINE / GOOGLE AUTH + SUPABASE CLOUD SYNC (/api/krurank/sync) ---
     let cloudUser = null;
     let cloudSyncTimer = null;
+
+    function getAuthProviderMeta(user) {
+      if (!user) return { key: 'guest', label: 'Guest', accountDisplay: 'Guest' };
+      const isLine = user.provider === 'line' || Boolean(user.email && String(user.email).endsWith('@line.aiaon.tech'));
+      if (isLine) {
+        const display = user.name || candidateName || 'บัญชี LINE';
+        return { key: 'line', label: 'LINE', accountDisplay: `LINE · ${display}` };
+      }
+      if (user.provider === 'google') {
+        return { key: 'google', label: 'Google', accountDisplay: `Google · ${user.email || user.name || 'Google'}` };
+      }
+      return { key: 'email', label: 'อีเมล', accountDisplay: user.email || user.name || 'บัญชีอีเมล' };
+    }
+
+    function saveLastAuthProvider(providerKey) {
+      if (providerKey === 'line' || providerKey === 'google' || providerKey === 'email') {
+        try { localStorage.setItem('krurank_last_auth_provider', providerKey); } catch {}
+      }
+    }
+
+    function getLastAuthProvider() {
+      try {
+        const v = localStorage.getItem('krurank_last_auth_provider');
+        return (v === 'line' || v === 'google' || v === 'email') ? v : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function updateProfileAccountUI() {
+      const signedBox = document.getElementById('profileSignedInInfo');
+      const guestBox = document.getElementById('profileGuestInfo');
+      const providerBadge = document.getElementById('profileAuthProviderBadge');
+      const identityText = document.getElementById('profileAuthIdentityText');
+      const guestHint = document.getElementById('profileGuestLastHint');
+
+      if (cloudUser) {
+        const meta = getAuthProviderMeta(cloudUser);
+        if (signedBox) signedBox.classList.remove('hidden');
+        if (guestBox) guestBox.classList.add('hidden');
+        if (providerBadge) {
+          providerBadge.innerText = meta.key === 'line' ? '💬 LINE' : meta.key === 'google' ? '🔐 Google' : '✉️ อีเมล';
+          providerBadge.className = meta.key === 'line'
+            ? 'inline-flex items-center gap-1 font-extrabold px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#14532D] border border-[#86EFAC]'
+            : meta.key === 'google'
+            ? 'inline-flex items-center gap-1 font-extrabold px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]'
+            : 'inline-flex items-center gap-1 font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200';
+        }
+        if (identityText) {
+          identityText.innerText = meta.key === 'line'
+            ? (cloudUser.name || candidateName || 'บัญชี LINE')
+            : (cloudUser.email || cloudUser.name || 'บัญชีของคุณ');
+        }
+      } else {
+        if (signedBox) signedBox.classList.add('hidden');
+        if (guestBox) guestBox.classList.remove('hidden');
+        const last = getLastAuthProvider();
+        if (guestHint) {
+          guestHint.innerText = last
+            ? `ล่าสุดเครื่องนี้เข้าสู่ระบบด้วย ${last === 'line' ? 'LINE' : last === 'google' ? 'Google' : 'อีเมล'} — กดเข้าด้วยช่องทางเดิมเพื่อให้สิทธิ์ PRO และสถิติต่อเนื่องครับ`
+            : 'เข้าสู่ระบบด้วย LINE หรือ Google เพื่อเก็บสถิติข้ามเครื่องและผูกสิทธิ์ PRO ถาวร';
+        }
+      }
+    }
+
+    async function switchKruRankAccount() {
+      const btn = document.getElementById('btnSwitchAccount');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'กำลังออกจากระบบ...';
+      }
+      try {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+      } catch (err) {
+        console.warn('Logout request note:', err);
+      }
+      localStorage.removeItem('krurank_pro');
+      localStorage.removeItem('krurank_credits');
+      window.location.href = '/login?next=/krurank';
+    }
 
     function updateCloudAuthUI(isSignedIn, statusText) {
       const loginPill = document.getElementById('googleLoginPill');
@@ -1633,6 +1756,7 @@
         if (syncPill) syncPill.classList.add('hidden');
         if (weakCta) weakCta.classList.remove('hidden');
       }
+      updateProfileAccountUI();
       if (typeof updateProModalAuthGate === 'function') {
         updateProModalAuthGate();
       }
@@ -1656,7 +1780,12 @@
         }
 
         cloudUser = data.user;
-        updateCloudAuthUI(true, data.syncReady ? 'ซิงค์ Cloud แล้ว' : 'เชื่อมต่อ Google แล้ว');
+        const providerMeta = getAuthProviderMeta(cloudUser);
+        saveLastAuthProvider(providerMeta.key);
+        updateCloudAuthUI(
+          true,
+          data.syncReady ? `ซิงค์ ${providerMeta.label} แล้ว` : `เชื่อมต่อ ${providerMeta.label} แล้ว`
+        );
 
         const p = data.profile;
         if (!p) {
@@ -2323,6 +2452,7 @@
       document.getElementById('inputProfileName').value = (candidateName === 'คุณครู (คุณเอง)') ? '' : candidateName;
       document.getElementById('selectProfileMajor').value = candidateMajor;
       document.getElementById('inputProfileArea').value = candidateArea;
+      updateProfileAccountUI();
       document.getElementById('profileModal').classList.remove('hidden');
       document.getElementById('profileModal').classList.add('flex');
     }
@@ -2986,9 +3116,12 @@
       const submitText = document.getElementById('submitSlipBtnText');
 
       if (isSignedIn) {
+        const meta = getAuthProviderMeta(cloudUser);
+        const providerNote = document.getElementById('signedInPaymentProviderNote');
         if (guestBanner) guestBanner.classList.add('hidden');
         if (signedBadge) signedBadge.classList.remove('hidden');
-        if (signedEmail) signedEmail.innerText = cloudUser.email || cloudUser.name || 'Google';
+        if (signedEmail) signedEmail.innerText = meta.accountDisplay;
+        if (providerNote) providerNote.innerText = `ช่องทาง ${meta.label}`;
         if (dropzone) {
           dropzone.className = 'touch-btn w-full border-2 border-dashed border-[#CBD5E1] hover:border-[#2563EB] bg-[#FAF8F5] hover:bg-[#EFF6FF]/40 rounded-2xl p-4 text-center transition-all';
           dropzone.removeAttribute('aria-disabled');
@@ -3009,6 +3142,11 @@
             : 'อัปโหลดสลิป & ตรวจสอบอัตโนมัติ';
         }
       } else {
+        const last = getLastAuthProvider();
+        const lastLineBadge = document.getElementById('proGateLastLineBadge');
+        const lastGoogleBadge = document.getElementById('proGateLastGoogleBadge');
+        if (lastLineBadge) lastLineBadge.classList.toggle('hidden', last !== 'line');
+        if (lastGoogleBadge) lastGoogleBadge.classList.toggle('hidden', last !== 'google');
         if (guestBanner) guestBanner.classList.remove('hidden');
         if (signedBadge) signedBadge.classList.add('hidden');
         if (dropzone) {
@@ -3017,7 +3155,7 @@
         }
         if (dzIcon) dzIcon.innerText = '🔒';
         if (dzTitle) {
-          dzTitle.innerText = 'กรุณาเข้าสู่ระบบ Google ก่อนแนบสลิป';
+          dzTitle.innerText = 'กรุณาเข้าสู่ระบบ LINE หรือ Google ก่อนแนบสลิป';
           dzTitle.className = 'text-xs font-bold text-[#64748B]';
         }
         if (dzDesc) dzDesc.innerText = 'เพื่อผูกสิทธิ์ PRO / เครดิตกับบัญชีถาวร ใช้งานได้ทุกเครื่อง';
@@ -3025,13 +3163,13 @@
           submitBtn.disabled = true;
           submitBtn.className = 'w-full min-h-[46px] bg-[#E2E8F0] text-[#64748B] font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 cursor-not-allowed';
         }
-        if (submitText) submitText.innerText = 'เข้าสู่ระบบ Google ก่อนอัปโหลดสลิป';
+        if (submitText) submitText.innerText = 'เข้าสู่ระบบ LINE หรือ Google ก่อนอัปโหลดสลิป';
       }
     }
 
     function handleSlipDropzoneClick() {
       if (!cloudUser) {
-        showToast('🔐 กรุณาเข้าสู่ระบบ Google ก่อนแนบสลิป เพื่อให้สิทธิ์ผูกกับบัญชีถาวรทุกเครื่องครับ', 'warning');
+        showToast('🔐 กรุณาเข้าสู่ระบบ LINE หรือ Google ก่อนแนบสลิป เพื่อให้สิทธิ์ผูกกับบัญชีถาวรทุกเครื่องครับ', 'warning');
         const banner = document.getElementById('guestPaymentGateBanner');
         if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
@@ -3242,7 +3380,7 @@
 
     async function submitAndVerifySlip() {
       if (!cloudUser) {
-        showToast('🔐 กรุณาเข้าสู่ระบบ Google ก่อนอัปโหลดสลิป เพื่อให้สิทธิ์ผูกกับบัญชีถาวรทุกเครื่องครับ', 'warning');
+        showToast('🔐 กรุณาเข้าสู่ระบบ LINE หรือ Google ก่อนอัปโหลดสลิป เพื่อให้สิทธิ์ผูกกับบัญชีถาวรทุกเครื่องครับ', 'warning');
         const banner = document.getElementById('guestPaymentGateBanner');
         if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;

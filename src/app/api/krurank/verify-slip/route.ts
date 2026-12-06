@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
           verified: false,
           status: "unauthenticated",
           error:
-            "กรุณาเข้าสู่ระบบ Google ก่อนอัปโหลดสลิป เพื่อให้สิทธิ์ผูกกับบัญชีของคุณถาวรครับ",
+            "กรุณาเข้าสู่ระบบ LINE หรือ Google ก่อนอัปโหลดสลิป เพื่อให้สิทธิ์ผูกกับบัญชีของคุณถาวรครับ",
         },
         { status: 401 }
       );
