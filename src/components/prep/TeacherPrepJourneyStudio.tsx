@@ -20,7 +20,11 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
-import { PREP_DUO_BUNDLE_DATA, PrepVipProduct } from "@/components/prep/prepDataHelper";
+import {
+  KRURANK_AI_PRO_DATA,
+  KRURANK_TELEGRAM_FREE_URL,
+  PrepVipProduct,
+} from "@/components/prep/prepDataHelper";
 import { getLineOrderUrl } from "@/lib/line";
 
 interface PrepJourneyItem {
@@ -249,18 +253,15 @@ export function TeacherPrepJourneyStudio({
     });
   };
 
-  const freeGroupUrl = getLineOrderUrl(
-    `สวัสดีครับครูอ้น สนใจทดลองระบบเตรียมสอบครูผู้ช่วย (KruRank + อัลบั้มเพลงช่วยจำ พ.ร.บ.) และขอรับลิงก์กลุ่ม Telegram อัปเดตแนวข้อสอบครับ 🙏`
-  );
-  const vipOrderUrl = getLineOrderUrl(PREP_DUO_BUNDLE_DATA.lineOrderMsg);
+  const vipOrderUrl = getLineOrderUrl(KRURANK_AI_PRO_DATA.lineOrderMsg);
 
   const handleVipClick = (e: React.MouseEvent) => {
     if (!isMobileDevice()) {
       e.preventDefault();
       openLineModal({
-        title: PREP_DUO_BUNDLE_DATA.title,
-        price: PREP_DUO_BUNDLE_DATA.price,
-        message: PREP_DUO_BUNDLE_DATA.lineOrderMsg,
+        title: KRURANK_AI_PRO_DATA.title,
+        price: KRURANK_AI_PRO_DATA.price,
+        message: KRURANK_AI_PRO_DATA.lineOrderMsg,
       });
     }
   };
@@ -636,7 +637,7 @@ export function TeacherPrepJourneyStudio({
                 <p className="text-[11px] text-[#64748B] leading-snug">
                   {answeredCount === 0
                     ? "ลองตอบข้อสอบ 1 ข้อเพื่อเช็กจุดหลอก + ฟังเพลงช่วยจำได้เลย!"
-                    : "ในแพ็กคู่หู 390 ฿ ได้ครบทั้ง KruRank PRO ไม่อั้น + อัลบั้มเพลงช่วยจำ 10 เพลงเต็ม"}
+                    : "ใน KruRank มีคลัง 1,920 ข้อครบ 14 วิชาเอก ซ้อมฟรีวันละ 15 ข้อ หรืออัปเกรด PRO 199 ฿ ตลอดฤดูกาล!"}
                 </p>
               </div>
 
@@ -644,26 +645,26 @@ export function TeacherPrepJourneyStudio({
               <div className="p-3.5 rounded-2xl bg-[#FEF9EF] border border-[#FDE68A] space-y-1.5 flex-1">
                 <div className="inline-flex items-center gap-1 text-[10px] font-black text-[#92400E] uppercase">
                   <Sparkles className="w-3 h-3 text-[#D97706]" />
-                  <span>แนะนำอันดับ 1 • โปรเปิดตัว (ปกติ 499 ฿)</span>
+                  <span>แนะนำอันดับ 1 • ฤดูกาล 2569–2570</span>
                 </div>
                 <p className="text-sm font-extrabold text-[#0F172A] leading-snug">
-                  แพ็กคู่หูสอบติด: KruRank PRO + เพลงช่วยจำเต็มชุด
+                  KruRank PRO — แกนหลัก 520 ข้อไม่อั้น + ห้องสอบ OMR 2B
                 </p>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-black text-[#0F172A]">390 ฿</span>
-                  <span className="text-xs text-[#94A3B8] line-through">499 ฿</span>
+                  <span className="text-2xl font-black text-[#0F172A]">199 ฿</span>
+                  <span className="text-xs text-[#94A3B8] line-through">390 ฿</span>
                   <span className="text-xs font-semibold text-[#0F766E]">
-                    ตกวันละไม่ถึง 2 บาท
+                    วิชาเอกลดเหลือ 99 ฿
                   </span>
                 </div>
                 <ul className="space-y-1 pt-1 text-[11px] text-[#334155]">
                   <li className="flex items-start gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#0F766E] shrink-0 mt-0.5" />
-                    <span>KruRank PRO ทำไม่อั้น + AI ชี้จุดหลอก 24 ชม.</span>
+                    <span>ภาค ก 4 วิชา (420) + ภาค ข (100) + เฉลย 4 มิติ</span>
                   </li>
                   <li className="flex items-start gap-1.5">
                     <Music className="w-3.5 h-3.5 text-[#7C3AED] shrink-0 mt-0.5" />
-                    <span>แถมครบ! อัลบั้มเพลงช่วยจำ MP3 + PDF + กลุ่ม Telegram</span>
+                    <span>ห้องสอบ OMR 2B + ชีต 10 จุดหลอก PDF ตลอดฤดูกาล</span>
                   </li>
                 </ul>
               </div>
@@ -671,45 +672,45 @@ export function TeacherPrepJourneyStudio({
               {/* 3 Clear CTAs */}
               <div className="space-y-2 pt-1">
                 <a
-                  href={vipOrderUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleVipClick}
-                  className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
-                >
-                  <Crown className="w-4 h-4 shrink-0" />
-                  <span>สมัครแพ็กคู่หูสอบติด (390 ฿)</span>
-                </a>
-
-                <a
                   href="/krurank"
-                  className="w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
+                  className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all"
                 >
                   <Gamepad2 className="w-4 h-4 shrink-0" />
                   <span>เข้าซ้อม KruRank ฟรี 15 ข้อ/วัน</span>
                 </a>
 
+                <a
+                  href={vipOrderUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleVipClick}
+                  className="w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-black text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                >
+                  <Crown className="w-4 h-4 shrink-0" />
+                  <span>อัปเกรด KruRank PRO (199 ฿)</span>
+                </a>
+
                 <div className="grid grid-cols-2 gap-2">
                   <a
-                    href={freeGroupUrl}
+                    href={KRURANK_TELEGRAM_FREE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] px-2 py-2 rounded-xl bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-[#A7F3D0] text-[#047857] font-bold text-xs flex items-center justify-center gap-1 transition-all"
+                    className="min-h-[44px] px-2 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] font-bold text-xs flex items-center justify-center gap-1 transition-all"
                   >
                     <Send className="w-3.5 h-3.5 shrink-0" />
-                    <span>ถามทาง LINE</span>
+                    <span>Telegram ฟรี</span>
                   </a>
                   {onOpenVipDetail ? (
                     <button
                       type="button"
-                      onClick={() => onOpenVipDetail(PREP_DUO_BUNDLE_DATA)}
+                      onClick={() => onOpenVipDetail(KRURANK_AI_PRO_DATA)}
                       className="min-h-[44px] px-2 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] font-bold text-xs flex items-center justify-center gap-1 transition-all cursor-pointer"
                     >
-                      <span>เจาะลึก 7 ข้อ</span>
+                      <span>เจาะลึก PRO</span>
                     </button>
                   ) : (
                     <a
-                      href="#join-telegram"
+                      href="#krurank-pricing"
                       className="min-h-[44px] px-2 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] font-bold text-xs flex items-center justify-center gap-1 transition-all"
                     >
                       <span>เทียบแพ็กเกจ</span>

@@ -18,9 +18,11 @@ import {
   Gift,
   Play,
   Pause,
-  Sliders,
-  Headphones,
   ExternalLink,
+  Trophy,
+  CheckCircle2,
+  FileCheck2,
+  Music,
 } from "lucide-react";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
 import { CountUpMetric } from "@/components/home/HomeInteractiveWidgets";
@@ -327,7 +329,19 @@ export function HomeBrandHeroSlider({
                       </Link>
                     </div>
 
-                    <div className="pt-0.5">
+                    <div className="pt-0.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+                      <a
+                        href="/krurank"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] px-3.5 py-1.5 text-xs sm:text-sm font-extrabold text-[#1D4ED8] transition-colors"
+                      >
+                        <Trophy className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
+                        <span>
+                          {t(
+                            "🎯 สอบครูผู้ช่วย: KruRank 1,920 ข้อ (14 เอก) ซ้อมฟรี 15 ข้อ/วัน →",
+                            "🎯 KruRank Teacher Exam 1,920 Qs (14 Majors) • 15 Free/day →"
+                          )}
+                        </span>
+                      </a>
                       <Link
                         href="/student-vault"
                         className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#475569] hover:text-[#1D4ED8] underline underline-offset-4 transition-colors"
@@ -471,41 +485,47 @@ export function HomeBrandHeroSlider({
               )}
 
               {/* ------------------------------------------------------
-                  SLIDE 3: AIAON AUDIO (Warm Orange Studio + Turntable Deck)
+                  SLIDE 2: KRURANK & AIAON AUDIO (1,920 ข้อ 14 วิชาเอก + เพลงช่วยจำ)
               ------------------------------------------------------ */}
               {current.id === "audio" && (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                   <div className="lg:col-span-7 space-y-5">
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <img
-                        src="/brand/svg/aiaon-audio_lockup_horizontal_fullcolor-on-light.svg"
-                        alt="AiAon Audio"
-                        className="h-9 sm:h-11 w-auto"
+                        src="/krurank/assets/icon.webp"
+                        alt="KruRank — สนามซ้อมสอบครูผู้ช่วย"
+                        className="h-10 w-10 rounded-xl shadow-xs border border-blue-100"
                       />
-                      <span className="rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1 text-xs font-mono font-bold text-orange-800">
-                        CUBASE 12 STUDIO • 100% ROYALTY-FREE
+                      <span className="rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-extrabold text-[#1D4ED8]">
+                        {t(
+                          "LIVE 1,920 ข้อ • ครบ ภาค ก 4 วิชา + ภาค ข + 14 วิชาเอก",
+                          "LIVE 1,920 Qs • Full Part A + Part B + 14 Majors"
+                        )}
+                      </span>
+                      <span className="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-extrabold text-[#92400E]">
+                        {t("ซ้อมฟรี 15 ข้อ/วัน", "15 Free Qs/Day")}
                       </span>
                     </div>
 
-                    <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[#0F172A] leading-[1.16] tracking-tight">
-                      {t("เพลงช่วยจำติดหู &", "Catchy Study Songs &")}{" "}
-                      <span className="text-[#EA580C]">
-                        {t("BGM คลิป ว.PA ปลอดลิขสิทธิ์", "Royalty-Free BGM")}
+                    <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#0F172A] leading-[1.16] tracking-tight">
+                      {t("KruRank สนามซ้อมสอบครูผู้ช่วย", "KruRank Teacher Exam Arena")}{" "}
+                      <span className="text-[#2563EB]">
+                        {t("ครบ 1,920 ข้อ 14 วิชาเอก", "1,920 Qs · 14 Majors")}
                       </span>
                     </h1>
 
                     <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-2xl">
                       {t(
-                        "บันทึกเสียงและมิกซ์มาสเตอร์จริงบน Steinberg Cubase 12 โดยครูอ้น (ครูดนตรีสากล ค.ศ.2 รร.หาดใหญ่วิทยาลัย) ออกแบบย่านความถี่หลบเสียงพูดครูโดยเฉพาะ ใส่คลิปส่ง ว.PA ลง YouTube / TikTok ได้สบายใจไม่โดนเคลมเสียง",
-                        "Recorded and mastered in Steinberg Cubase 12 by a real music educator. Frequency-carved specifically for clear voiceovers — safe for YouTube, TikTok & classrooms."
+                        "คลังแกนหลัก 520 ข้อ (ภาค ก 4 วิชา + ภาค ข) + 14 วิชาเอก 1,400 ข้อ เฉลยเจาะลึก 4 มิติทุกข้อ พร้อมห้องสอบจำลอง OMR 2B จับเวลาจริง และคลังเพลงช่วยจำ พ.ร.บ. + BGM ว.PA ปลอดลิขสิทธิ์ โดยครูอ้น",
+                        "520 Core questions + 1,400 across 14 Majors with 4D trap breakdowns, realistic OMR 2B timed mock exams, national leaderboard, plus royalty-free mnemonic songs & BGM."
                       )}
                     </p>
 
                     <div className="flex flex-wrap gap-2.5">
                       {[
-                        { icon: ShieldCheck, text: t("มีใบรับรองลิขสิทธิ์ 100%", "100% Royalty-Free License"), color: "text-emerald-600" },
-                        { icon: Sliders, text: t("มิกซ์หลบเสียงพูดครู", "Voiceover-Safe Mix"), color: "text-blue-600" },
-                        { icon: Headphones, text: t("กดฟังตัวอย่างสดได้ทุกชุด", "Instant Web Previews"), color: "text-orange-600" },
+                        { icon: CheckCircle2, text: t("เฉลย 4 มิติชี้จุดหลอกทุกข้อ", "4D Trap Explanations"), color: "text-blue-600" },
+                        { icon: FileCheck2, text: t("ห้องสอบ OMR 2B + ทำเนียบประเทศ", "OMR 2B + Leaderboard"), color: "text-amber-600" },
+                        { icon: ShieldCheck, text: t("ไม่ต้องโหลดแอป • PRO 199฿", "No App Needed • PRO 199฿"), color: "text-emerald-600" },
                       ].map((pill) => {
                         const Icon = pill.icon;
                         return (
@@ -520,60 +540,114 @@ export function HomeBrandHeroSlider({
                       })}
                     </div>
 
-                    <div className="flex flex-wrap gap-3 pt-1">
+                    <div className="flex flex-wrap gap-2.5 pt-1">
+                      <a
+                        href="/krurank"
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] px-6 py-3 text-sm sm:text-base font-extrabold text-white shadow-md shadow-blue-500/20 transition-all hover:scale-[1.01]"
+                      >
+                        <Trophy className="w-4 h-4 text-amber-300 shrink-0" />
+                        <span>{t("เข้าซ้อมสอบฟรี 15 ข้อ/วัน", "Practice Free (15 Qs/Day)")}</span>
+                        <ArrowRight className="w-4 h-4 shrink-0" />
+                      </a>
                       <Link
                         href="/teacher-prep"
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-[#EA580C] hover:bg-[#C2410C] px-7 py-3.5 text-sm sm:text-base font-bold text-white shadow-md shadow-orange-500/20 transition-all hover:scale-[1.01]"
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-white hover:bg-[#FFFBEB] border-2 border-[#F59E0B] px-5 py-3 text-sm sm:text-base font-bold text-[#92400E] transition-colors"
                       >
-                        <Sparkles className="w-4 h-4" />
-                        <span>{t("เข้าติวสอบครูผู้ช่วย & KruRank", "Teacher Exam Prep & KruRank")}</span>
+                        <Sparkles className="w-4 h-4 text-[#D97706] shrink-0" />
+                        <span>{t("ดู 14 วิชาเอก & แพ็กเกจ", "14 Majors & Plans")}</span>
                       </Link>
+                    </div>
+
+                    <div className="pt-0.5">
                       <Link
                         href="/music-store"
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-orange-50 border-2 border-orange-200 px-6 py-3.5 text-sm sm:text-base font-bold text-[#0F172A] transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#C2410C] hover:text-[#9A3412] underline underline-offset-4 transition-colors"
                       >
-                        <Play className="w-4 h-4 fill-orange-600 text-orange-600" />
-                        <span>{t("ทดลองฟังเพลง & BGM ว.PA", "Preview Songs & BGM")}</span>
+                        <Music className="w-4 h-4 shrink-0" />
+                        <span>
+                          {t(
+                            "🎵 หรือดูคลังเพลงช่วยจำ พ.ร.บ. & BGM ว.PA ปลอดลิขสิทธิ์ ➔",
+                            "🎵 Or explore Mnemonic Law Songs & Royalty-Free BGM ➔"
+                          )}
+                        </span>
                       </Link>
                     </div>
                   </div>
 
                   <div className="lg:col-span-5">
-                    <Link
-                      href="/music-store"
-                      className="block rounded-3xl border border-orange-200/80 bg-white p-4 shadow-lg hover:shadow-xl transition-all group"
+                    <a
+                      href="/krurank"
+                      className="block rounded-3xl border-2 border-[#BFDBFE] bg-white p-5 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all group"
                     >
-                      <div className="flex items-center justify-between text-[11px] font-mono font-bold text-slate-500 mb-3">
-                        <span className="inline-flex items-center gap-1.5 text-slate-800">
-                          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                          STUDIO TURNTABLE DECK
-                        </span>
-                        <span>MUS-01 • 105–120 BPM</span>
-                      </div>
-                      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#FEF9EF]">
-                        <Image
-                          src="/brand/visuals/hero_aiaon_audio.webp"
-                          alt="AiAon Audio Studio Turntable"
-                          fill
-                          className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                          sizes="(max-width: 1024px) 100vw, 500px"
-                        />
-                      </div>
-                      <div className="mt-3.5 flex items-center justify-between gap-3">
-                        <div className="min-w-0">
-                          <div className="text-sm font-extrabold text-[#0F172A] truncate">
-                            {t("อัลบั้ม Vol.1: เพลงจำกฎหมายครู & BGM", "Vol.1 Study Songs & Classroom BGM")}
-                          </div>
-                          <div className="text-xs text-slate-500">
-                            10 Tracks • MP3 320kbps / WAV 24-bit
+                      <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-slate-100">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <img
+                            src="/krurank/assets/icon.webp"
+                            alt="KruRank Icon"
+                            className="w-10 h-10 rounded-xl shadow-2xs shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <div className="text-sm font-extrabold text-[#0F172A] truncate">
+                              KruRank — สนามซ้อมสอบครูผู้ช่วย
+                            </div>
+                            <div className="text-[11px] font-bold text-[#2563EB]">
+                              www.aiaon.tech/krurank
+                            </div>
                           </div>
                         </div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F172A] px-4 py-2 text-xs font-bold text-white shrink-0">
-                          <Play className="w-3 h-3 fill-white" />
-                          <span>{t("กดฟังสด", "Listen")}</span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-extrabold text-emerald-700 shrink-0">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                          LIVE
                         </span>
                       </div>
-                    </Link>
+
+                      <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+                        <div className="rounded-2xl bg-[#EFF6FF] border border-blue-100 p-2.5">
+                          <div className="text-lg font-black text-[#1D4ED8] tabular-nums">1,920</div>
+                          <div className="text-[11px] font-bold text-[#475569]">{t("ข้อสอบเต็ม", "Questions")}</div>
+                        </div>
+                        <div className="rounded-2xl bg-[#FFFBEB] border border-amber-200 p-2.5">
+                          <div className="text-lg font-black text-[#B45309] tabular-nums">14 เอก</div>
+                          <div className="text-[11px] font-bold text-[#475569]">{t("ครบ 19 หมวด", "19 Topics")}</div>
+                        </div>
+                        <div className="rounded-2xl bg-[#ECFDF5] border border-emerald-200 p-2.5">
+                          <div className="text-lg font-black text-[#047857] tabular-nums">4 มิติ</div>
+                          <div className="text-[11px] font-bold text-[#475569]">{t("เฉลยจุดหลอก", "4D Review")}</div>
+                        </div>
+                      </div>
+
+                      <div className="mt-3.5 rounded-2xl bg-[#FAF8F5] border border-[#E2E8F0] p-3.5 space-y-2">
+                        <div className="flex items-center justify-between text-[11px] font-extrabold text-[#0F172A]">
+                          <span>📝 ห้องสอบจำลอง OMR 2B จับเวลาจริง</span>
+                          <span className="text-[#2563EB]">LINE / Google Sync</span>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {["ภาค ก 4 วิชา (420)", "ภาค ข (100)", "14 วิชาเอก (1,400)", "Mini Mock ฟรี"].map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-full bg-white border border-slate-200 px-2.5 py-0.5 text-[10.5px] font-bold text-[#334155]"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-4 flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="text-xs font-extrabold text-[#0F172A]">
+                            {t("ฟรี 15 ข้อ/วัน • PRO 199฿ • เอก 99–149฿", "Free 15/day • PRO 199฿ • Majors 99–149฿")}
+                          </div>
+                          <div className="text-[11px] text-[#64748B]">
+                            {t("ลองฟรีวิชาเอกละ 5 ข้อ + Telegram 4 รอบ/วัน", "5 free Qs per major + 4x daily Telegram")}
+                          </div>
+                        </div>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#2563EB] group-hover:bg-[#1D4ED8] px-3.5 py-2 text-xs font-extrabold text-white shrink-0 transition-colors">
+                          <span>{t("เข้าซ้อม", "Start")}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                    </a>
                   </div>
                 </div>
               )}
@@ -680,9 +754,9 @@ export function HomeBrandHeroSlider({
             BOTTOM VERIFIED METRICS STRIP (COUNT-UP)
         ============================================================ */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 rounded-2xl bg-white/85 backdrop-blur-xs border border-[#E2E8F0] px-5 py-4 shadow-2xs">
+          <CountUpMetric target={1920} suffix={t(" ข้อ", " Qs")} label={t("KruRank (14 วิชาเอก)", "KruRank (14 Majors)")} />
           <CountUpMetric target={20} suffix="+" label={t("ระบบโรงเรียน GAS", "School GAS Systems")} />
           <CountUpMetric target={16} suffix={t(" เล่ม", " Kits")} label={t("Edu-Verse (ฟรี 80 หน้า)", "Edu-Verse (80 Free Pgs)")} />
-          <CountUpMetric target={30} suffix="+" label={t("LINE Store On Sale", "LINE Store Releases")} />
           <CountUpMetric target={4000} suffix="+" label={t("นร.ใช้งานจริง", "Active Students")} />
         </div>
       </div>

@@ -23,6 +23,7 @@ export interface HomeFlagshipPick {
   image: string;
   imageClass?: string;
   href: string;
+  fullNav?: boolean;
   ctaTh: string;
   ctaEn: string;
 }
@@ -37,12 +38,31 @@ export const HOME_ANNOUNCEMENT = {
 
 export const HOME_PILLAR_COUNTS = {
   tech: { th: "20+ ระบบ", en: "20+ Apps" },
+  prep: { th: "1,920 ข้อ", en: "1,920 Qs" },
   edu: { th: "16 เล่ม + 9 เพลง", en: "16 Books + 9 Songs" },
   ebooks: { th: "30+ เล่ม", en: "30+ Books" },
   studio: { th: "Audio & 3D", en: "Audio & 3D" },
 } as const;
 
 export const HOME_FLAGSHIP_PICKS: HomeFlagshipPick[] = [
+  {
+    id: "krurank",
+    category: "audio",
+    badgeTh: "LIVE 1,920 ข้อ • 14 วิชาเอก",
+    badgeEn: "LIVE 1,920 Qs • 14 Majors",
+    badgeClass: "bg-[#DBEAFE] text-[#1D4ED8]",
+    titleTh: "KruRank — สนามซ้อมสอบครูผู้ช่วย",
+    titleEn: "KruRank — Teacher Exam Arena",
+    subtitleTh: "ครบ ภาค ก 4 วิชา + ภาค ข + 14 วิชาเอก • เฉลย 4 มิติ + OMR 2B",
+    subtitleEn: "Full Part A (4 subjects) + Part B + 14 Majors • 4D review & OMR",
+    price: "ฟรี 15 ข้อ/วัน",
+    image: "/krurank/assets/icon.webp",
+    imageClass: "object-contain p-2.5 bg-[#EFF6FF]",
+    href: "/krurank",
+    fullNav: true,
+    ctaTh: "ซ้อมฟรี",
+    ctaEn: "Practice",
+  },
   {
     id: "digital-vault",
     category: "tech",

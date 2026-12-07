@@ -27,6 +27,8 @@ import {
   Wrench,
   Palette,
   Award,
+  Trophy,
+  Send,
 } from "lucide-react";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
 import { useCommandMenu } from "@/components/command-menu/CommandMenuProvider";
@@ -130,10 +132,10 @@ export function GoMobileHubView({
   );
 
   const impactStats = [
+    { value: "1,920", label: t("ข้อ KruRank", "KruRank Qs") },
     { value: "20+", label: t("ระบบ GAS", "GAS Apps") },
-    { value: "30+", label: t("อีบุ๊กครู", "E-Books") },
     { value: "16", label: t("สื่อเด็ก", "Kids Kits") },
-    { value: "9", label: t("เพลงเด็ก", "Songs") },
+    { value: "30+", label: t("อีบุ๊กครู", "E-Books") },
   ];
 
   const pillarCards = [
@@ -153,14 +155,14 @@ export function GoMobileHubView({
       id: "prep",
       href: "/teacher-prep",
       audience: t("02 สอบครู", "02 Exam Prep"),
-      title: t("สนามซ้อมสอบ & เพลงจำ", "Exam Prep & Songs"),
+      title: t("KruRank สอบครูผู้ช่วย", "KruRank Exam Arena"),
       subtitle: t(
-        "KruRank AI + เพลงจำ พ.ร.บ.",
-        "KruRank AI & law songs"
+        "1,920 ข้อ • 14 เอก • ฟรี 15 ข้อ/วัน",
+        "1,920 Qs • 14 Majors • 15/day"
       ),
-      count: t("KruRank AI", "KruRank AI"),
-      thumb: "/brand/visuals/hero_aiaon_audio.webp",
-      thumbAlt: "สนามซ้อมสอบ KruRank AI และอัลบั้มเพลงช่วยจำ พ.ร.บ.",
+      count: t("ฟรี 15 ข้อ/วัน", "15 Free/Day"),
+      thumb: "/krurank/assets/icon.webp",
+      thumbAlt: "KruRank — สนามซ้อมสอบครูผู้ช่วย 1,920 ข้อ 14 วิชาเอก",
       bg: "bg-[#EEFBF7]",
       pillBg: "bg-[#CCFBF1] text-[#0F766E]",
     },
@@ -231,17 +233,18 @@ export function GoMobileHubView({
 
   const notifications = [
     {
-      tag: t("ใหม่ล่าสุด", "NEW"),
+      tag: t("LIVE 1,920 ข้อ", "LIVE 1,920 Qs"),
       tagColor: "bg-[#DBEAFE] text-[#1D4ED8]",
       title: t(
-        "เปิดตัว 9 เพลงเด็กเล็ก + ชีตเนื้อเพลงแจกฟรี!",
-        "9 Kids Action Songs + Free Lyric Sheets!"
+        "KruRank ครบ 1,920 ข้อ • 14 วิชาเอกแล้ว!",
+        "KruRank 1,920 Qs • 14 Majors LIVE!"
       ),
       desc: t(
-        "ฟังท่อนฮุค 35 วิ พร้อมดาวน์โหลดชีตและคลังเพลงลิขสิทธิ์",
-        "Preview 35s hooks & explore our music store."
+        "ซ้อมฟรีวันละ 15 ข้อ + เฉลย 4 มิติ + ห้องสอบจำลอง OMR 2B (ไม่ต้องลงแอป)",
+        "15 free Qs/day + 4D explanations + OMR 2B timed mock exam."
       ),
-      href: "/music-store",
+      href: "/krurank",
+      fullNav: true,
     },
     {
       tag: t("แจกฟรี 0฿", "FREE"),
@@ -255,19 +258,21 @@ export function GoMobileHubView({
         "Read online, 1-click copy prompts, or print A4."
       ),
       href: "/playbook",
+      fullNav: false,
     },
     {
-      tag: t("เบิกงบได้", "SCHOOL"),
+      tag: t("ใหม่ล่าสุด", "NEW"),
       tagColor: "bg-[#DCFCE7] text-[#15803D]",
       title: t(
-        "ออกใบเสร็จรับเงิน / ใบเสนอราคาให้โรงเรียน & SME",
-        "Official Receipts & Quotations for Schools"
+        "เปิดตัว 9 เพลงเด็กเล็ก + ชีตเนื้อเพลงแจกฟรี!",
+        "9 Kids Action Songs + Free Lyric Sheets!"
       ),
       desc: t(
-        "รองรับชุดระบบ GAS 20 ระบบ และ Boxset ครู AI Vol. 1–5",
-        "Available for all GAS systems & Mastery E-Books."
+        "ฟังท่อนฮุค 35 วิ พร้อมดาวน์โหลดชีตและคลังเพลงลิขสิทธิ์",
+        "Preview 35s hooks & explore our music store."
       ),
-      href: "/bundles",
+      href: "/music-store",
+      fullNav: false,
     },
   ];
 
@@ -398,8 +403,8 @@ export function GoMobileHubView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t(
-                "ค้นหา ใบงาน, เช็กชื่อ, ว.PA, เพลง...",
-                "Search worksheets, GAS, E-books..."
+                "ค้นหา KruRank, ใบงาน, เช็กชื่อ, ว.PA...",
+                "Search KruRank, worksheets, GAS..."
               )}
               className="ml-2.5 w-full bg-transparent text-[13px] font-medium text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none"
             />
@@ -527,6 +532,68 @@ export function GoMobileHubView({
                 </div>
               </Link>
             ))}
+          </div>
+        </section>
+
+        {/* ============================================================
+            BLOCK 2.5. KRURANK 1-CLICK MOBILE SPOTLIGHT (FOR TIKTOK / LINE / BIO)
+        ============================================================ */}
+        <section className="mt-5 px-5" aria-label="KruRank สนามซ้อมสอบครูผู้ช่วย 1,920 ข้อ">
+          <div className="rounded-[24px] border-2 border-[#BFDBFE] bg-gradient-to-br from-[#EFF6FF] via-white to-[#FFFBEB] p-4 shadow-[0_10px_26px_-8px_rgba(37,99,235,0.14)]">
+            <div className="flex items-start gap-3">
+              <img
+                src="/krurank/assets/icon.webp"
+                alt="KruRank"
+                className="h-12 w-12 shrink-0 rounded-2xl border border-blue-100 shadow-xs"
+              />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#2563EB] px-2.5 py-0.5 text-[10.5px] font-extrabold text-white">
+                    <Trophy className="h-3 w-3 text-amber-300" />
+                    <span>{t("LIVE 1,920 ข้อ", "LIVE 1,920 Qs")}</span>
+                  </span>
+                  <span className="rounded-full bg-[#FEF3C7] border border-[#FDE68A] px-2 py-0.5 text-[10.5px] font-extrabold text-[#92400E]">
+                    {t("14 วิชาเอก • ฟรี 15 ข้อ/วัน", "14 Majors • 15 Free/Day")}
+                  </span>
+                </div>
+                <h2 className="mt-1 text-[15px] font-extrabold leading-snug text-[#0F172A]">
+                  {t("KruRank — สนามซ้อมสอบครูผู้ช่วย", "KruRank — Teacher Exam Arena")}
+                </h2>
+                <p className="mt-0.5 text-[12px] font-medium leading-snug text-[#475569]">
+                  {t(
+                    "ครบ ภาค ก 4 วิชา + ภาค ข + 14 วิชาเอก • เฉลย 4 มิติ + OMR 2B ไม่ต้องโหลดแอป",
+                    "Full Part A + Part B + 14 Majors • 4D review + OMR 2B, no app needed"
+                  )}
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="/krurank"
+              className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-2xl bg-[#2563EB] px-4 py-2.5 text-[13px] font-extrabold text-white shadow-[0_6px_16px_-3px_rgba(37,99,235,0.40)] transition hover:bg-[#1D4ED8] active:scale-[0.98]"
+            >
+              <span>{t("🎯 เข้าซ้อมสอบฟรี 15 ข้อ/วัน (/krurank)", "🎯 Practice Free 15 Qs/Day (/krurank)")}</span>
+              <ChevronRight className="h-4 w-4 shrink-0" />
+            </a>
+
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <Link
+                href="/teacher-prep"
+                className="flex min-h-[40px] items-center justify-center gap-1 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-2.5 text-[11.5px] font-bold text-[#92400E] transition hover:bg-[#FEF3C7]"
+              >
+                <span>{t("ดู 14 เอก & PRO 199฿", "14 Majors & PRO")}</span>
+                <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+              </Link>
+              <a
+                href="https://t.me/krurank_free"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[40px] items-center justify-center gap-1 rounded-xl border border-[#BFDBFE] bg-white px-2.5 text-[11.5px] font-bold text-[#1D4ED8] transition hover:bg-[#EFF6FF]"
+              >
+                <Send className="h-3.5 w-3.5 shrink-0" />
+                <span>{t("Telegram ฟรี 4 รอบ", "Free Telegram 4x")}</span>
+              </a>
+            </div>
           </div>
         </section>
 
@@ -810,7 +877,7 @@ export function GoMobileHubView({
                 { id: "tech", label: t("ระบบ GAS", "GAS") },
                 { id: "edu", label: t("สื่อเด็ก", "Kids") },
                 { id: "ebooks", label: t("อีบุ๊ก", "E-Books") },
-                { id: "audio", label: t("เพลงเด็ก", "Music") },
+                { id: "audio", label: t("สอบครู/เพลง", "Exam/Music") },
               ] as { id: FlagshipCategoryId; label: string }[]
             ).map((tab) => {
               const active = activeFlagshipTab === tab.id;
@@ -833,51 +900,62 @@ export function GoMobileHubView({
 
           {/* Flagship Product Cards List */}
           <div className="mt-3 space-y-3">
-            {filteredFlagshipPicks.map((item) => (
-              <Link
-                key={item.id}
-                href={item.href}
-                className="group flex items-center gap-3 rounded-[24px] border border-[#E4EEFA] bg-white p-3 shadow-[0_10px_26px_-8px_rgba(37,99,235,0.09)] transition hover:-translate-y-0.5 active:scale-[0.99]"
-              >
-                <div className="relative h-[84px] w-[96px] shrink-0 overflow-hidden rounded-[18px] bg-[#F4F8FE] border border-[#EEF4FC]">
-                  <img
-                    src={item.image}
-                    alt={t(item.titleTh, item.titleEn)}
-                    className={`h-full w-full object-cover transition duration-300 group-hover:scale-105 ${item.imageClass ?? "object-center"}`}
-                  />
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <span
-                    className={`inline-block rounded-full px-2 py-0.5 text-[10.5px] font-bold ${item.badgeClass}`}
-                  >
-                    {t(item.badgeTh, item.badgeEn)}
-                  </span>
-                  <h3 className="mt-1 line-clamp-1 text-[13.5px] font-bold text-[#0F172A]">
-                    {t(item.titleTh, item.titleEn)}
-                  </h3>
-                  <p className="mt-0.5 line-clamp-1 text-[12px] text-[#64748B]">
-                    {t(item.subtitleTh, item.subtitleEn)}
-                  </p>
-                  <div className="mt-2 flex items-center justify-between gap-1.5">
-                    <div className="flex items-baseline gap-1 min-w-0">
-                      <span className="text-[13.5px] font-extrabold text-[#165DFC] tabular-nums whitespace-nowrap">
-                        {item.price}
-                      </span>
-                      {item.oldPrice && (
-                        <span className="text-[11px] font-medium text-[#94A3B8] line-through tabular-nums whitespace-nowrap">
-                          {item.oldPrice}
-                        </span>
-                      )}
-                    </div>
-                    <span className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full bg-[#EFF5FF] px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8] group-hover:bg-[#165DFC] group-hover:text-white transition">
-                      {t(item.ctaTh, item.ctaEn)}
-                      <ChevronRight className="h-3 w-3 shrink-0" />
-                    </span>
+            {filteredFlagshipPicks.map((item) => {
+              const cardInner = (
+                <>
+                  <div className="relative h-[84px] w-[96px] shrink-0 overflow-hidden rounded-[18px] bg-[#F4F8FE] border border-[#EEF4FC]">
+                    <img
+                      src={item.image}
+                      alt={t(item.titleTh, item.titleEn)}
+                      className={`h-full w-full transition duration-300 group-hover:scale-105 ${item.imageClass?.includes("object-contain") ? "" : "object-cover"} ${item.imageClass ?? "object-center"}`}
+                    />
                   </div>
-                </div>
-              </Link>
-            ))}
+
+                  <div className="min-w-0 flex-1">
+                    <span
+                      className={`inline-block rounded-full px-2 py-0.5 text-[10.5px] font-bold ${item.badgeClass}`}
+                    >
+                      {t(item.badgeTh, item.badgeEn)}
+                    </span>
+                    <h3 className="mt-1 line-clamp-1 text-[13.5px] font-bold text-[#0F172A]">
+                      {t(item.titleTh, item.titleEn)}
+                    </h3>
+                    <p className="mt-0.5 line-clamp-1 text-[12px] text-[#64748B]">
+                      {t(item.subtitleTh, item.subtitleEn)}
+                    </p>
+                    <div className="mt-2 flex items-center justify-between gap-1.5">
+                      <div className="flex items-baseline gap-1 min-w-0">
+                        <span className="text-[13.5px] font-extrabold text-[#165DFC] tabular-nums whitespace-nowrap">
+                          {item.price}
+                        </span>
+                        {item.oldPrice && (
+                          <span className="text-[11px] font-medium text-[#94A3B8] line-through tabular-nums whitespace-nowrap">
+                            {item.oldPrice}
+                          </span>
+                        )}
+                      </div>
+                      <span className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full bg-[#EFF5FF] px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8] group-hover:bg-[#165DFC] group-hover:text-white transition">
+                        {t(item.ctaTh, item.ctaEn)}
+                        <ChevronRight className="h-3 w-3 shrink-0" />
+                      </span>
+                    </div>
+                  </div>
+                </>
+              );
+
+              const cardClassName =
+                "group flex items-center gap-3 rounded-[24px] border border-[#E4EEFA] bg-white p-3 shadow-[0_10px_26px_-8px_rgba(37,99,235,0.09)] transition hover:-translate-y-0.5 active:scale-[0.99]";
+
+              return item.fullNav ? (
+                <a key={item.id} href={item.href} className={cardClassName}>
+                  {cardInner}
+                </a>
+              ) : (
+                <Link key={item.id} href={item.href} className={cardClassName}>
+                  {cardInner}
+                </Link>
+              );
+            })}
           </div>
         </section>
 
@@ -1103,24 +1181,43 @@ export function GoMobileHubView({
               </div>
 
               <div className="mt-4 space-y-2.5">
-                {notifications.map((n, idx) => (
-                  <Link
-                    key={idx}
-                    href={n.href}
-                    onClick={() => setShowNotifModal(false)}
-                    className="block rounded-2xl border border-[#E4EEFA] bg-white p-3.5 transition hover:border-[#BFDBFE]"
-                  >
-                    <span
-                      className={`inline-block rounded-full px-2.5 py-0.5 text-[10.5px] font-bold ${n.tagColor}`}
+                {notifications.map((n, idx) =>
+                  n.fullNav ? (
+                    <a
+                      key={idx}
+                      href={n.href}
+                      onClick={() => setShowNotifModal(false)}
+                      className="block rounded-2xl border border-[#E4EEFA] bg-white p-3.5 transition hover:border-[#BFDBFE]"
                     >
-                      {n.tag}
-                    </span>
-                    <p className="mt-1.5 text-[13.5px] font-bold text-[#0F172A]">
-                      {n.title}
-                    </p>
-                    <p className="mt-0.5 text-[12px] text-[#64748B]">{n.desc}</p>
-                  </Link>
-                ))}
+                      <span
+                        className={`inline-block rounded-full px-2.5 py-0.5 text-[10.5px] font-bold ${n.tagColor}`}
+                      >
+                        {n.tag}
+                      </span>
+                      <p className="mt-1.5 text-[13.5px] font-bold text-[#0F172A]">
+                        {n.title}
+                      </p>
+                      <p className="mt-0.5 text-[12px] text-[#64748B]">{n.desc}</p>
+                    </a>
+                  ) : (
+                    <Link
+                      key={idx}
+                      href={n.href}
+                      onClick={() => setShowNotifModal(false)}
+                      className="block rounded-2xl border border-[#E4EEFA] bg-white p-3.5 transition hover:border-[#BFDBFE]"
+                    >
+                      <span
+                        className={`inline-block rounded-full px-2.5 py-0.5 text-[10.5px] font-bold ${n.tagColor}`}
+                      >
+                        {n.tag}
+                      </span>
+                      <p className="mt-1.5 text-[13.5px] font-bold text-[#0F172A]">
+                        {n.title}
+                      </p>
+                      <p className="mt-0.5 text-[12px] text-[#64748B]">{n.desc}</p>
+                    </Link>
+                  )
+                )}
               </div>
             </div>
           </div>
@@ -1171,6 +1268,18 @@ export function GoMobileHubView({
               </div>
 
               <div className="mt-4 grid grid-cols-1 gap-2">
+                <a
+                  href="/krurank"
+                  onClick={() => setShowConciergeModal(false)}
+                  className="flex min-h-[44px] items-center justify-between rounded-2xl border border-[#93C5FD] bg-[#EFF6FF] px-4 py-3 text-[13.5px] font-bold text-[#1D4ED8]"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Trophy className="h-4 w-4 text-[#D97706] shrink-0" />
+                    {t("ซ้อมสอบครูผู้ช่วย KruRank (1,920 ข้อ ฟรี)", "KruRank Exam Arena (1,920 Qs Free)")}
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0" />
+                </a>
+
                 <Link
                   href="/freebies"
                   onClick={() => setShowConciergeModal(false)}

@@ -12,6 +12,7 @@ import {
   Download,
   Award,
   Layers,
+  Trophy,
 } from "lucide-react";
 import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
 import { getLineOrderUrl } from "@/lib/line";
@@ -48,6 +49,7 @@ interface PillarProductCard {
   imageFit?: "cover" | "contain";
   imageBg?: string;
   href: string;
+  fullNav?: boolean;
   cta: string;
 }
 
@@ -73,8 +75,8 @@ interface PillarWorldConfig {
     badgeText: string;
     title: string;
     desc: string;
-    primaryCta: { label: string; href: string; style: string };
-    secondaryCta: { label: string; href: string; style: string };
+    primaryCta: { label: string; href: string; style: string; fullNav?: boolean };
+    secondaryCta: { label: string; href: string; style: string; fullNav?: boolean };
   };
   finalCta: {
     title: string;
@@ -280,19 +282,49 @@ const PILLAR_WORLDS: Record<HomePillarId, PillarWorldConfig> = {
     id: "audio",
     number: "02",
     name: "สอบครูผู้ช่วย & Audio",
-    shortDesc: "สนามซ้อม KruRank AI, แพ็กคู่หูสอบติด เพลงจำ พ.ร.บ. & BGM ว.PA",
+    shortDesc: "KruRank 1,920 ข้อ (14 วิชาเอก • ฟรี 15 ข้อ/วัน), เพลงจำ พ.ร.บ. & BGM ว.PA",
     logo: "/brand/svg/aiaon-audio_lockup_horizontal_fullcolor-on-light.svg",
     logoAlt: "AiAon Audio by AiAon Tech",
     pageBg: "bg-[#FFFBF5]",
     sectionBorder: "border-orange-200/90",
     kickerColor: "text-[#C2410C]",
-    kickerLabel: "TEACHER EXAM & AIAON AUDIO • สอบครูผู้ช่วย & คลังเพลงปลอดลิขสิทธิ์",
+    kickerLabel: "KRURANK & AIAON AUDIO • สนามซ้อมสอบครูผู้ช่วย 1,920 ข้อ & คลังเพลง",
     flagshipTitle: "3 ตัวช่วยสอบครูผู้ช่วย & คลังเสียงระดับสตูดิโอ",
     flagshipSubtitle:
-      "ซ้อมสอบครูผู้ช่วยผ่าน KruRank AI + เพลงช่วยจำ พ.ร.บ. และคลัง BGM ปลอดลิขสิทธิ์สำหรับคลิป ว.PA",
+      "ซ้อมสอบครูผู้ช่วยบน KruRank — สนามซ้อมสอบครูผู้ช่วย ครบ 1,920 ข้อ (19 หมวดเต็ม) + เพลงช่วยจำ พ.ร.บ. และคลัง BGM ปลอดลิขสิทธิ์",
     exploreAllHref: "/teacher-prep",
-    exploreAllLabel: "เข้าหน้าติวสอบครูผู้ช่วย & KruRank",
+    exploreAllLabel: "ดูครบ 14 วิชาเอก & แพ็กเกจ KruRank",
     products: [
+      {
+        tag: "LIVE 1,920 ข้อ • ครบ 14 วิชาเอก",
+        tagColor: "bg-blue-100 text-blue-900 border border-blue-200",
+        cardAccent: "border-blue-300 hover:border-blue-500 ring-1 ring-blue-100",
+        ctaAccent: "bg-[#2563EB] hover:bg-[#1D4ED8] text-white",
+        title: "KruRank — สนามซ้อมสอบครูผู้ช่วย (1,920 ข้อ)",
+        subtitle:
+          "ครบ ภาค ก 4 วิชา + ภาค ข + 14 วิชาเอก เฉลยเจาะลึก 4 มิติทุกข้อ + ห้องสอบจำลอง OMR 2B ซ้อมฟรีวันละ 15 ข้อ",
+        price: "ฟรี 0 ฿ • PRO 199 ฿",
+        image: "/krurank/assets/icon.webp",
+        imageFit: "contain",
+        imageBg: "bg-[#EFF6FF]",
+        href: "/krurank",
+        fullNav: true,
+        cta: "เข้าซ้อมฟรี 15 ข้อ/วัน (/krurank)",
+      },
+      {
+        tag: "EXAM MEMORY • หูจำแม่น พ.ร.บ.",
+        tagColor: "bg-teal-100 text-teal-900 border border-teal-200",
+        cardAccent: "border-teal-200 hover:border-teal-400",
+        ctaAccent: "bg-[#0F766E] hover:bg-[#115E59] text-white",
+        title: "เพลงช่วยจำกฎหมายการศึกษา & แพ็กติวสอบ",
+        subtitle:
+          "เปลี่ยน พ.ร.บ. และวินัยครูเป็นเมโลดี้ติดหูฟังตอนขับรถ พร้อมชีต 10 จุดหลอก PDF และรายละเอียดครบ 14 วิชาเอก",
+        price: "เริ่ม 199 ฿",
+        oldPrice: "390 ฿",
+        image: "/images/mockups/indie_folk_guitar_cover.png",
+        href: "/teacher-prep",
+        cta: "ดู 14 วิชาเอก & เพลงช่วยจำ",
+      },
       {
         tag: "ROYALTY-FREE 100% • คลิป ว.PA",
         tagColor: "bg-orange-100 text-orange-900 border border-orange-200",
@@ -300,69 +332,44 @@ const PILLAR_WORLDS: Record<HomePillarId, PillarWorldConfig> = {
         ctaAccent: "bg-[#EA580C] hover:bg-[#C2410C] text-white",
         title: "คลัง BGM ปลอดลิขสิทธิ์สำหรับคลิปการสอน",
         subtitle:
-          "ดนตรีอบอุ่นฟังสบายระดับสตูดิโอ ใส่คลิป ว.PA / YouTube / TikTok ได้ตลอดชีพไม่โดนเคลม",
+          "ดนตรีอบอุ่นฟังสบายระดับสตูดิโอ ใส่คลิป ว.PA / YouTube / TikTok ได้ตลอดชีพไม่โดนเคลม พร้อมเทมเพลต Cubase",
         price: "เริ่ม 199 ฿",
         oldPrice: "390 ฿",
         image: "/images/v2/audio-banner-16x9-01.webp",
         href: "/music-store",
         cta: "ฟังตัวอย่าง & เลือกเพลง",
       },
-      {
-        tag: "EXAM MEMORY • สอบครูผู้ช่วย",
-        tagColor: "bg-teal-100 text-teal-900 border border-teal-200",
-        cardAccent: "border-teal-200 hover:border-teal-400",
-        ctaAccent: "bg-[#0F766E] hover:bg-[#115E59] text-white",
-        title: "เพลงช่วยจำกฎหมายการศึกษา & เพลงเด็ก",
-        subtitle:
-          "เปลี่ยนเนื้อหายากให้เป็นเมโลดี้ติดหู ฟังวนระหว่างขับรถหรือเปิดประกอบกิจกรรมในห้องเรียน",
-        price: "เริ่ม 199 ฿",
-        image: "/images/mockups/indie_folk_guitar_cover.png",
-        href: "/music-store",
-        cta: "เปิดคลังเพลงช่วยจำ",
-      },
-      {
-        tag: "STUDIO PRO • CUBASE & BAND",
-        tagColor: "bg-amber-100 text-amber-900 border border-amber-200",
-        cardAccent: "border-amber-200 hover:border-amber-400",
-        ctaAccent: "bg-[#0F172A] hover:bg-slate-800 text-white",
-        title: "เทมเพลตสตูดิโอ & Band Grooving",
-        subtitle:
-          "เทมเพลตมิกซ์เสียง Cubase, Backing Track ซ้อมวง และรับทำเพลงประจำโรงเรียน/องค์กร",
-        price: "เริ่ม 390 ฿",
-        image: "/brand/visuals/hero_aiaon_audio.webp",
-        href: "/music-templates",
-        cta: "ดูเทมเพลต & งานวงดนตรี",
-      },
     ],
     freebie: {
-      boxStyle: "bg-[#FFF7ED] border-orange-200",
-      badgeStyle: "bg-orange-100 text-orange-900",
-      badgeText: "TRY AIAON AUDIO FREE • 0 BAHT",
-      title: "ทดลองฟังและโหลดแทร็ก BGM ปลอดลิขสิทธิ์ไปลองใส่คลิปฟรีก่อนได้เลย 0 ฿",
-      desc: "พิสูจน์คุณภาพเสียงสตูดิโอจากครูอ้นก่อนสั่งซื้อชุดเต็ม พร้อมรับคำแนะนำการเลือกเพลงให้เหมาะกับคลิปสอน ว.PA หรือสั่งแต่งเพลงประจำโรงเรียนเฉพาะทาง",
+      boxStyle: "bg-[#EFF6FF] border-blue-200",
+      badgeStyle: "bg-blue-100 text-blue-900",
+      badgeText: "TRY KRURANK FREE • 1,920 ข้อ LIVE",
+      title: "ลองซ้อมสอบครูผู้ช่วย KruRank ฟรีวันละ 15 ข้อ + Mini Mock 5 ข้อ + ลองฟรีวิชาเอกละ 5 ข้อ!",
+      desc: "เปิดเล่นบนมือถือได้ทันทีไม่ต้องโหลดแอป พร้อมเฉลย 4 มิติทุกข้อ ห้องสอบจำลอง OMR 2B และช่อง Telegram @krurank_free ซ้อมฟรีวันละ 4 รอบ",
       primaryCta: {
-        label: "เปิดร้านเพลง & ฟังตัวอย่างฟรี",
-        href: "/music-store",
-        style: "bg-[#0F766E] hover:bg-[#115E59] text-white",
+        label: "เข้าซ้อม KruRank ฟรีทันที (/krurank)",
+        href: "/krurank",
+        fullNav: true,
+        style: "bg-[#2563EB] hover:bg-[#1D4ED8] text-white",
       },
       secondaryCta: {
-        label: "โหลดไฟล์ฟรีในคลัง Freebies",
-        href: "/freebies",
-        style: "bg-white hover:bg-orange-50 text-[#0F172A] border border-orange-300",
+        label: "ดูจุดเด่น 14 วิชาเอก & ชีตฟรี PDF",
+        href: "/teacher-prep",
+        style: "bg-white hover:bg-blue-50 text-[#0F172A] border border-blue-300",
       },
     },
     finalCta: {
-      title: "มองหา BGM ปลอดลิขสิทธิ์ หรืออยากสั่งแต่งเพลงประจำโรงเรียน/องค์กร?",
-      desc: "ทักคุยโจทย์สไตล์เพลง ฟังตัวอย่าง หรือสั่งซื้อชุดเพลงพร้อมใบรับรองการใช้งานได้ที่ LINE OA",
-      lineButtonLabel: "สอบถามเพลง / สั่งทำเพลง (@deu6776s)",
-      lineModalTitle: "สั่งซื้อเพลง & จ้างทำเพลง (AiAon Audio)",
+      title: "เตรียมสอบครูผู้ช่วย 1,920 ข้อ หรือมองหาเพลงช่วยจำ & BGM ว.PA?",
+      desc: "เข้าซ้อม KruRank ฟรีได้ทันที หรือทักสอบถามแพ็กเกจ KruRank PRO / วิชาเอก Add-on / เพลงช่วยจำ ได้โดยตรงที่ LINE OA",
+      lineButtonLabel: "สอบถาม KruRank & เพลงช่วยจำ (@deu6776s)",
+      lineModalTitle: "สอบถาม KruRank & เพลงช่วยจำสอบครูผู้ช่วย",
       lineMessage:
-        "สวัสดีครับครูอ้น สนใจสั่งซื้อเพลงลิขสิทธิ์ BGM ว.PA / เพลงช่วยจำ / สอบถามเรทสั่งทำเพลงประจำโรงเรียนครับ 🎵🙏",
-      secondaryCta: { label: "ดูเทมเพลตทำเพลง & งานวงดนตรี", href: "/music-templates" },
+        "สวัสดีครับครูอ้น สนใจสอบถาม KruRank 1,920 ข้อ (PRO / วิชาเอก Add-on) หรือเพลงช่วยจำ พ.ร.บ. / BGM ว.PA ครับ 🎯🙏",
+      secondaryCta: { label: "ดูรายละเอียด KruRank 14 วิชาเอก", href: "/teacher-prep" },
     },
     switcherCard: {
-      pillBg: "bg-orange-50 text-[#C2410C] border-orange-200",
-      borderHover: "hover:border-[#EA580C]/60",
+      pillBg: "bg-blue-50 text-[#1D4ED8] border-blue-200",
+      borderHover: "hover:border-[#2563EB]/60",
       audience: "02 สอบครูผู้ช่วย & เพลงจำ",
     },
   },
@@ -538,6 +545,65 @@ export function HomeView() {
       <LiveShowcaseMarquee />
 
       {/* =================================================================
+          BLOCK 1.75: KRURANK 1,920-QUESTION COMPACT FLAGSHIP SPOTLIGHT
+      ================================================================= */}
+      <section
+        aria-label="KruRank — สนามซ้อมสอบครูผู้ช่วย 1,920 ข้อ"
+        className="py-5 sm:py-6 bg-[#FAF8F5] border-b border-[#E2E8F0]"
+      >
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+          <div className="rounded-3xl border-2 border-[#BFDBFE] bg-linear-to-r from-[#EFF6FF] via-white to-[#FFFBEB] px-5 py-4 sm:px-7 sm:py-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex items-start sm:items-center gap-4 min-w-0">
+              <img
+                src="/krurank/assets/icon.webp"
+                alt="KruRank — สนามซ้อมสอบครูผู้ช่วย"
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl shadow-sm border border-blue-100 shrink-0"
+              />
+              <div className="space-y-1 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#2563EB] px-2.5 py-0.5 text-[11px] font-extrabold text-white">
+                    <Trophy className="w-3 h-3 text-amber-300" />
+                    <span>{t("LIVE 1,920 ข้อ • 19 หมวดเต็ม", "LIVE 1,920 Qs • 19 Categories")}</span>
+                  </span>
+                  <span className="rounded-full bg-[#FEF3C7] border border-[#FDE68A] px-2.5 py-0.5 text-[11px] font-extrabold text-[#92400E]">
+                    {t("ซ้อมฟรีวันละ 15 ข้อ • ไม่ต้องโหลดแอป", "15 Free Qs/Day • No App Needed")}
+                  </span>
+                </div>
+                <h2 className="text-base sm:text-xl font-extrabold text-[#0F172A] leading-snug">
+                  {t(
+                    "KruRank — สนามซ้อมสอบครูผู้ช่วย (ครบ ภาค ก 4 วิชา + ภาค ข + 14 วิชาเอก)",
+                    "KruRank — Teacher Exam Arena (Full Part A + Part B + 14 Majors)"
+                  )}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  {t(
+                    "เฉลยเจาะลึก 4 มิติทุกข้อ • ห้องสอบจำลอง OMR 2B จับเวลาจริง • ลองฟรีวิชาเอกละ 5 ข้อ • PRO 199฿",
+                    "4D trap explanations • Timed OMR 2B mock exams • 5 free Qs per major • PRO 199 THB"
+                  )}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+              <a
+                href="/krurank"
+                className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-sm transition-colors whitespace-nowrap"
+              >
+                <span>{t("เข้าซ้อมฟรีเลย (/krurank)", "Practice Free (/krurank)")}</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </a>
+              <Link
+                href="/teacher-prep"
+                className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-white hover:bg-[#FFFBEB] border border-[#F59E0B] text-[#92400E] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+              >
+                <span>{t("ดู 14 วิชาเอก & ราคา", "14 Majors & Pricing")}</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================================
           DYNAMIC PILLAR WORLD CONTENT (100% TAILORED TO SELECTED PILLAR)
       ================================================================= */}
       <motion.div
@@ -589,22 +655,41 @@ export function HomeView() {
                     key={item.title}
                     className={`group rounded-3xl bg-white border-2 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all overflow-hidden flex flex-col ${item.cardAccent}`}
                   >
-                    <Link
-                      href={item.href}
-                      className={`relative aspect-[16/10] ${item.imageBg || "bg-[#F8FAFC]"} overflow-hidden border-b border-[#E2E8F0] block`}
-                    >
-                      <Image
-                        src={item.image}
-                        alt={item.title}
-                        fill
-                        className={`${
-                          item.imageFit === "contain"
-                            ? "object-contain p-4"
-                            : "object-cover"
-                        } group-hover:scale-[1.04] transition-transform duration-500`}
-                        sizes="(max-width: 768px) 100vw, 400px"
-                      />
-                    </Link>
+                    {item.fullNav ? (
+                      <a
+                        href={item.href}
+                        className={`relative aspect-[16/10] ${item.imageBg || "bg-[#F8FAFC]"} overflow-hidden border-b border-[#E2E8F0] block`}
+                      >
+                        <Image
+                          src={item.image}
+                          alt={item.title}
+                          fill
+                          className={`${
+                            item.imageFit === "contain"
+                              ? "object-contain p-4"
+                              : "object-cover"
+                          } group-hover:scale-[1.04] transition-transform duration-500`}
+                          sizes="(max-width: 768px) 100vw, 400px"
+                        />
+                      </a>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className={`relative aspect-[16/10] ${item.imageBg || "bg-[#F8FAFC]"} overflow-hidden border-b border-[#E2E8F0] block`}
+                      >
+                        <Image
+                          src={item.image}
+                          alt={item.title}
+                          fill
+                          className={`${
+                            item.imageFit === "contain"
+                              ? "object-contain p-4"
+                              : "object-cover"
+                          } group-hover:scale-[1.04] transition-transform duration-500`}
+                          sizes="(max-width: 768px) 100vw, 400px"
+                        />
+                      </Link>
+                    )}
                     <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                       <div className="space-y-2.5">
                         <span
@@ -631,13 +716,23 @@ export function HomeView() {
                             </span>
                           )}
                         </div>
-                        <Link
-                          href={item.href}
-                          className={`w-full min-h-[44px] py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-2xs ${item.ctaAccent}`}
-                        >
-                          <span>{item.cta}</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </Link>
+                        {item.fullNav ? (
+                          <a
+                            href={item.href}
+                            className={`w-full min-h-[44px] py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-2xs ${item.ctaAccent}`}
+                          >
+                            <span>{item.cta}</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </a>
+                        ) : (
+                          <Link
+                            href={item.href}
+                            className={`w-full min-h-[44px] py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-2xs ${item.ctaAccent}`}
+                          >
+                            <span>{item.cta}</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </Link>
+                        )}
                       </div>
                     </div>
                   </article>
@@ -680,13 +775,23 @@ export function HomeView() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
-                  <Link
-                    href={world.freebie.primaryCta.href}
-                    className={`min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl font-bold text-sm shadow-sm transition-all ${world.freebie.primaryCta.style}`}
-                  >
-                    <Download className="w-4 h-4" />
-                    <span>{world.freebie.primaryCta.label}</span>
-                  </Link>
+                  {world.freebie.primaryCta.fullNav ? (
+                    <a
+                      href={world.freebie.primaryCta.href}
+                      className={`min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl font-bold text-sm shadow-sm transition-all ${world.freebie.primaryCta.style}`}
+                    >
+                      <Trophy className="w-4 h-4" />
+                      <span>{world.freebie.primaryCta.label}</span>
+                    </a>
+                  ) : (
+                    <Link
+                      href={world.freebie.primaryCta.href}
+                      className={`min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl font-bold text-sm shadow-sm transition-all ${world.freebie.primaryCta.style}`}
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>{world.freebie.primaryCta.label}</span>
+                    </Link>
+                  )}
                   <Link
                     href={world.freebie.secondaryCta.href}
                     className={`min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-sm transition-all ${world.freebie.secondaryCta.style}`}
