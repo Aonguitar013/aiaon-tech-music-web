@@ -1,4 +1,4 @@
-// SERVER-ONLY KruRank Question Bank (920 Verified Questions)
+// SERVER-ONLY KruRank Question Bank (1020 Verified Questions)
 // WARNING: NEVER import this file from any Client Component ('use client') or public/ asset.
 // Only import from Next.js API Route Handlers under src/app/api/krurank/**.
 
@@ -22209,6 +22209,2406 @@ export const KRU_QUESTIONS: readonly KruQuestion[] = [
       "trapCaught": "ข้อ ก. ใช้ภาษาพูดและคำลงท้ายแบบสนทนา ('ยังไง', 'นะครับ'), ข้อ ข. ใช้ถ้อยคำไม่เป็นทางการเชิงวิงวอน ('ใจดี'), และข้อ ค. ใช้ถ้อยคำเชิงบังคับเร่งรัดไม่สุภาพ ('รีบพิจารณา')",
       "tutorTrick": "หัวใจภาษาหนังสือราชการ 4 คำ: 'สุภาพ เป็นทางการ กระชับ ชัดเจน' ตัดภาษาพูดและคำใส่อารมณ์ออกให้หมด ประโยคทองจำง่าย: 'จึงเรียนมาเพื่อโปรดพิจารณา... และขอขอบคุณมา ณ โอกาสนี้'",
       "keyConcept": "หลักการใช้ถ้อยคำและระดับภาษาที่เป็นแบบแผนในหนังสือราชการ"
+    },
+    "verified": true
+  },
+  {
+    "id": 921,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "การทักทายอย่างเป็นทางการ (Formal Greetings)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "Situation: At a formal education seminar, Dr. Somchai introduces Mr. Brown to Ms. Malee.\nMr. Brown: \"How do you do, Ms. Malee?\"\nMs. Malee: \"________\"",
+    "options": [
+      "ก. I'm doing great, thank you.",
+      "ข. I'm a high school teacher.",
+      "ค. How do you do?",
+      "ง. Very well, and you?"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ค. \"How do you do?\" เป็นสำนวนทักทายอย่างเป็นทางการเมื่อพบกันครั้งแรก ไม่ใช่คำถามถามสารทุกข์สุกดิบ วิธีตอบที่ถูกต้องตามมารยาทสากลคือพูดทวนกลับว่า \"How do you do?\" เหมือนกัน",
+      "trapCaught": "ข้อสอบดักคนที่แปลตรงตัวว่า 'คุณสบายดีไหม' แล้วเผลอไปเลือก ก. หรือ ง. หรือเข้าใจผิดว่าถามอาชีพเลยไปตอบ ข.",
+      "tutorTrick": "จำสูตรครูอ้น: เจอ 'How do you do?' ให้สะท้อนกลับเหมือนกระจกเงา 'How do you do?' ทันที ห้ามตอบว่าสบายดีเด็ดขาด!",
+      "keyConcept": "How do you do? = ยินดีที่ได้รู้จัก (ทางการ ใช้ครั้งแรกที่พบกัน) ใช้ถามและตอบด้วยประโยคเดียวกัน"
+    },
+    "verified": true
+  },
+  {
+    "id": 922,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "การถามอาชีพ vs การถามสิ่งที่กำลังทำ",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "Situation: Two strangers are chatting on a train to Chiang Mai.\nAnna: \"By the way, what do you do?\"\nNattapong: \"________\"",
+    "options": [
+      "ก. I work as an English teacher at a public school.",
+      "ข. I am reading a book about Thai history.",
+      "ค. I'm doing very well, thanks for asking.",
+      "ง. I'm going to visit my grandparents."
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ก. ประโยค \"What do you do?\" (หรือ What do you do for a living?) ใช้ถาม 'อาชีพ' ดังนั้นคำตอบต้องระบุอาชีพหรือหน้าที่การงาน คือ \"I work as an English teacher...\"",
+      "trapCaught": "ผู้เข้าสอบจำนวนมากสับสนระหว่าง \"What do you do?\" (ทำงานอะไร/อาชีพอะไร) กับ \"What are you doing?\" (กำลังทำอะไรอยู่) จึงเผลอเลือก ข.",
+      "tutorTrick": "ดูที่ Verb! Present Simple (do you do) = ทำเป็นประจำคือ 'อาชีพ' แต่ถ้ามี -ing (are you doing) = กำลังทำอยู่ตอนนี้",
+      "keyConcept": "What do you do? = ถามอาชีพ (Occupation) ต่างจาก What are you doing? = ถามการกระทำ ณ ขณะนั้น"
+    },
+    "verified": true
+  },
+  {
+    "id": 923,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "การขอความช่วยเหลือด้วย Would you mind...?",
+    "isTrap": true,
+    "trapRate": "84%",
+    "question": "Situation: The classroom is quite stuffy during a meeting.\nTeacher A: \"Would you mind opening the window?\"\nTeacher B: \"________\" (Teacher B is happy to open it.)",
+    "options": [
+      "ก. Yes, I would be glad to.",
+      "ข. Not at all.",
+      "ค. Yes, please go ahead.",
+      "ง. Never mind, I'll do it."
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ข. \"Not at all.\" (ไม่รังเกียจเลย/ยินดีมาก) เพราะคำถาม \"Would you mind...?\" แปลว่า 'คุณจะรังเกียจไหมถ้า...' หากเรายินดีทำให้ ต้องตอบปฏิเสธความรังเกียจ เช่น Not at all / Of course not / No, not at all",
+      "trapCaught": "จุดหลอกอันดับ 1 ของข้อสอบ ก.ค.ศ.! คนไทยชอบแปลว่า 'ช่วยเปิดให้หน่อยได้ไหม' แล้วเผลอตอบ Yes (ก. หรือ ค.) ซึ่งในภาษาอังกฤษการตอบ Yes แปลว่า 'ใช่ ฉันรังเกียจ (ไม่ทำให้)'",
+      "tutorTrick": "สูตรจำตายตัวครูอ้น: เจอคำว่า 'mind' (รังเกียจ) ถ้ายินดีทำให้ ต้องตอบแนวปฏิเสธ (No / Not at all / Of course not) เสมอ!",
+      "keyConcept": "Would you mind + V.ing? = คุณจะรังเกียจไหมที่จะ... | ตอบรับอย่างยินดี = Not at all / No problem / Certainly not"
+    },
+    "verified": true
+  },
+  {
+    "id": 924,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "การขออนุญาตด้วย Do you mind if...?",
+    "isTrap": true,
+    "trapRate": "81%",
+    "question": "Situation: In a crowded library, a student sees an empty chair next to another person.\nStudent: \"Excuse me, do you mind if I sit here?\"\nPerson: \"________\"",
+    "options": [
+      "ก. Yes, you can sit here.",
+      "ข. Yes, please take a seat.",
+      "ค. No, I'm waiting for my friend.",
+      "ง. No, not at all. Please go ahead."
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ง. \"No, not at all. Please go ahead.\" แปลว่า 'ไม่รังเกียจเลย เชิญนั่งได้เลยครับ' เป็นการอนุญาตที่ถูกต้องทั้งไวยากรณ์และความหมาย",
+      "trapCaught": "ข้อ ก. และ ข. ตอบ Yes ซึ่งขัดแย้งกับคำอนุญาตด้านหลัง ส่วนข้อ ค. ตอบ No (ไม่รังเกียจ) แต่กลับบอกว่า 'รอเพื่อนอยู่' ทำให้ความหมายย้อนแย้งกันเอง",
+      "tutorTrick": "เช็กความสอดคล้อง 2 ท่อน! ท่อนหน้า No (ไม่รังเกียจ) + ท่อนหลังเชิญนั่ง (Please go ahead) = อนุญาต | ท่อนหน้า I'm afraid / Actually... + เหตุผล = ปฏิเสธสุภาพ",
+      "keyConcept": "Do you mind if I + V.1? = การขออนุญาตอย่างสุภาพ | อนุญาต: No, not at all / Go ahead | ไม่อนุญาต: Actually, someone is sitting here"
+    },
+    "verified": true
+  },
+  {
+    "id": 925,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "การแสดงความเสียใจและเห็นอกเห็นใจ (Sympathy)",
+    "isTrap": false,
+    "trapRate": "35%",
+    "question": "Situation: Pim tells her colleague that she failed her driving test for the second time.\nPim: \"I didn't pass my driving test again. I feel so disappointed.\"\nColleague: \"________. Better luck next time!\"",
+    "options": [
+      "ก. It's none of my business",
+      "ข. Serve you right",
+      "ค. I'm sorry to hear that",
+      "ง. Don't mention it"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ค. \"I'm sorry to hear that.\" แปลว่า 'เสียใจด้วยนะที่ได้ยินแบบนั้น' ใช้แสดงความเห็นอกเห็นใจเมื่อคู่สนทนาเจอเรื่องผิดหวังหรือข่าวร้าย",
+      "trapCaught": "ข้อ ข. \"Serve you right\" แปลว่า 'สมน้ำหน้า' ซึ่งหยาบคายมาก ส่วน ง. \"Don't mention it\" ใช้ตอบรับคำขอบคุณ ไม่ใช่แสดงความเสียใจ",
+      "tutorTrick": "ได้ยินข่าวร้าย = 'I'm sorry to hear that.' หรือ 'That's too bad.' อย่าจำสับสนกับ 'I'm sorry' ที่แปลว่าขอโทษเมื่อเราทำผิด",
+      "keyConcept": "Expressing Sympathy: I'm sorry to hear that / That's a pity / Cheer up / Better luck next time"
+    },
+    "verified": true
+  },
+  {
+    "id": 926,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "การแสดงความยินดี (Congratulations)",
+    "isTrap": false,
+    "trapRate": "32%",
+    "question": "Situation: Kanya just found out that she passed the civil service teacher examination.\nKanya: \"Guess what! I passed the Kru Phuchuai exam!\"\nSuda: \"________\"",
+    "options": [
+      "ก. Congratulations! You really deserve it.",
+      "ข. Good luck with your preparation!",
+      "ค. Keep your fingers crossed!",
+      "ง. I hope you pass it soon."
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ก. \"Congratulations! You really deserve it.\" แปลว่า 'ยินดีด้วยนะ! เธอสมควรได้รับมันจริงๆ' เหมาะกับข่าวดีที่เกิดขึ้นและสำเร็จแล้ว (passed)",
+      "trapCaught": "ข้อ ข., ค., ง. เป็นประโยคอวยพรสำหรับเหตุการณ์ที่ 'ยังไม่เกิดขึ้น' (กำลังจะสอบหรือรอผล) ไม่เข้ากับกริยาช่อง 2 'passed' ที่สอบผ่านไปแล้ว",
+      "tutorTrick": "สังเกต Tense ในโจทย์! ถ้าสอบผ่านแล้ว (passed/got promoted) ให้ใช้ Congratulations! แต่ถ้ากำลังจะสอบ ค่อยใช้ Good luck! หรือ Break a leg!",
+      "keyConcept": "Congratulating on success: Congratulations! / Well done! / I'm so happy for you / You deserve it"
+    },
+    "verified": true
+  },
+  {
+    "id": 927,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "การสนทนาทางโทรศัพท์ (Telephone Etiquette)",
+    "isTrap": true,
+    "trapRate": "64%",
+    "question": "Situation: A parent calls the school office to speak with the Vice Principal.\nParent: \"Hello, could I speak to Mr. Prasert, please?\"\nSecretary: \"________ I'll put you through to his office.\"",
+    "options": [
+      "ก. Hang up the phone, please.",
+      "ข. Take your time, please.",
+      "ค. Call back later, please.",
+      "ง. Hold the line, please."
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ง. \"Hold the line, please.\" (หรือ Hold on, please.) แปลว่า 'กรุณาถือสายรอสักครู่' ซึ่งสอดคล้องกับประโยคถัดไป \"I'll put you through...\" (ดิฉันจะโอนสายไปยังห้องท่านให้ค่ะ)",
+      "trapCaught": "ข้อ ก. \"Hang up\" แปลว่า 'วางสาย' ซึ่งตรงข้ามกับความหมายที่ต้องการมาก และหลายคนสับสนคำว่า Hang on (รอสักครู่) กับ Hang up (วางสาย)",
+      "tutorTrick": "จำคำศัพท์โทรศัพท์คู่แฝด: Hold on / Hold the line / Hang on = ถือสายรอ | Put through = โอนสาย | Hang up = วางสาย",
+      "keyConcept": "Telephone Phrasal Verbs: hold on (รอสาย), put through (โอนสาย), hang up (วางสาย), get through (ติดต่อได้)"
+    },
+    "verified": true
+  },
+  {
+    "id": 928,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "การรับโทรศัพท์กรณีโทรผิด (Wrong Number)",
+    "isTrap": false,
+    "trapRate": "41%",
+    "question": "Situation: Sompong answers his phone at home.\nCaller: \"Hello, is this Pizza Express? I'd like to order a large pepperoni.\"\nSompong: \"________ This is a private residence.\"",
+    "options": [
+      "ก. Speaking. How can I help you?",
+      "ข. I'm afraid you've got the wrong number.",
+      "ค. He's not available at the moment.",
+      "ง. Would you like to leave a message?"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ข. \"I'm afraid you've got the wrong number.\" แปลว่า 'เกรงว่าคุณจะโทรผิดเบอร์นะครับ' การขึ้นต้นด้วย I'm afraid เป็นการแจ้งข่าวหรือปฏิเสธอย่างสุภาพ และสอดคล้องกับประโยคหลังที่เป็นบ้านพักส่วนตัว",
+      "trapCaught": "ข้อ ก. \"Speaking\" ใช้เมื่อคนที่โทรหาขอสายตัวเราเอง ส่วน ค. และ ง. ใช้เมื่อโทรถูกเบอร์แต่เจ้าตัวไม่อยู่รับสาย",
+      "tutorTrick": "เจอคำว่า 'I'm afraid...' ในบทสนทนา ไม่ได้แปลว่า 'ฉันกลัว' แต่แปลว่า 'เกรงว่า.../ขอโทษด้วยนะ...' เป็นคำเปิดประโยคสุภาพมาก!",
+      "keyConcept": "Polite Telephone Phrases: I'm afraid you've got the wrong number = เกรงว่าคุณจะโทรผิดเบอร์"
+    },
+    "verified": true
+  },
+  {
+    "id": 929,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "สถานการณ์ในร้านอาหาร (Ordering Food)",
+    "isTrap": true,
+    "trapRate": "58%",
+    "question": "Situation: At a restaurant, a customer orders a beef steak.\nWaiter: \"How would you like your steak, sir?\"\nCustomer: \"________\"",
+    "options": [
+      "ก. Yes, I like steak very much.",
+      "ข. With a fork and a knife, please.",
+      "ค. Medium well, please.",
+      "ง. It tastes really delicious."
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ค. \"Medium well, please.\" เพราะคำถาม \"How would you like your steak?\" ในร้านอาหารหมายถึง 'คุณต้องการความสุกของสเต๊กระดับไหนครับ' (Rare / Medium rare / Medium / Medium well / Well done)",
+      "trapCaught": "กับดักการแปลตรงตัว! ผู้สอบมักเห็นคำว่า 'like' แล้วคิดว่าถามว่า 'ชอบสเต็กไหม' (ก.) หรือเห็น 'How' แล้วคิดว่าถามรสชาติ (ง.)",
+      "tutorTrick": "สูตรร้านอาหาร: 'How would you like your [steak/eggs/coffee]?' = ถามรูปแบบการปรุง (สุกแค่ไหน/ไข่ดาวหรือไข่คน/กาแฟดำหรือใส่นม)",
+      "keyConcept": "Restaurant English: How would you like your steak? -> Rare, Medium rare, Medium, Medium well, Well done"
+    },
+    "verified": true
+  },
+  {
+    "id": 930,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "สถานการณ์ในร้านอาหารและการเลี้ยงอาหาร (Paying the Bill)",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "Situation: After lunch, Mana reaches for his wallet to pay, but Chai stops him because it's Mana's birthday.\nMana: \"Let's split the bill.\"\nChai: \"No, put your wallet away. ________ Happy birthday!\"",
+    "options": [
+      "ก. It's on me.",
+      "ข. Let's go Dutch.",
+      "ค. Keep the change.",
+      "ง. Check, please."
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ก. \"It's on me.\" (หรือ My treat!) แปลว่า 'มื้อนี้ฉันเลี้ยงเอง' ซึ่งตรงกับบริบทที่ชัยห้ามมานะไม่ให้หยิบกระเป๋าตังค์เพราะเป็นวันเกิดมานะ",
+      "trapCaught": "ข้อ ข. \"Let's go Dutch.\" แปลว่า 'หารกัน/อเมริกันแชร์' ซึ่งความหมายเหมือน \"Let's split the bill\" ที่มานะพูดไปแล้ว จึงขัดกับคำว่า \"No, put your wallet away\"",
+      "tutorTrick": "จำสำนวนจ่ายเงิน 2 คู่ตรงข้าม: It's on me / My treat = ฉันเลี้ยงเอง | Go Dutch / Split the bill = หารกันจ่าย",
+      "keyConcept": "Dining Idioms: It's on me (ฉันเลี้ยงเอง) vs Go Dutch / Split the bill (หารค่าอาหารกัน)"
+    },
+    "verified": true
+  },
+  {
+    "id": 931,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "สถานการณ์ที่สนามบิน (At the Airport Check-in)",
+    "isTrap": false,
+    "trapRate": "44%",
+    "question": "Situation: At the airport check-in counter.\nStaff: \"Would you prefer a window seat or an aisle seat?\"\nPassenger: \"________ I like looking at the clouds.\"",
+    "options": [
+      "ก. An aisle seat, please.",
+      "ข. A window seat, please.",
+      "ค. Here is my boarding pass.",
+      "ง. I have two pieces of luggage."
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ข. \"A window seat, please.\" เพราะผู้โดยสารให้เหตุผลต่อท้ายว่า \"I like looking at the clouds.\" (ฉันชอบมองก้อนเมฆ) จึงต้องเลือกที่นั่งริมหน้าต่าง",
+      "trapCaught": "ผู้สอบที่ไม่รู้ศัพท์คำว่า 'aisle' (อ่านว่า อายล์ = ทางเดิน) อาจเดาผิดไปเลือก ก. หรือไม่อ่านประโยคบอกใบ้ด้านหลัง",
+      "tutorTrick": "เทคนิคทำข้อสอบบทสนทนา: อย่าเพิ่งตอบจนกว่าจะอ่านประโยค 'หลังช่องว่าง' เสมอ เพราะเบาะแส (Clue) เช่น 'looking at the clouds' ซ่อนอยู่ตรงนั้น!",
+      "keyConcept": "Airport Vocabulary: window seat (ที่นั่งริมหน้าต่าง), aisle seat (ที่นั่งริมทางเดิน), boarding pass (บัตรขึ้นเครื่อง)"
+    },
+    "verified": true
+  },
+  {
+    "id": 932,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "สถานการณ์ที่โรงพยาบาล/คลินิก (At the Clinic)",
+    "isTrap": false,
+    "trapRate": "38%",
+    "question": "Situation: A patient walks into the doctor's examination room.\nDoctor: \"Good morning. ________\"\nPatient: \"I've had a terrible sore throat and a fever since yesterday.\"",
+    "options": [
+      "ก. How old are you?",
+      "ข. Have you paid the bill yet?",
+      "ค. What do you do for a living?",
+      "ง. What seems to be the problem?"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ง. \"What seems to be the problem?\" (หรือ What's the matter? / What brings you here today?) เป็นคำถามมาตรฐานที่แพทย์ใช้ถามอาการเบื้องต้นของผู้ป่วย",
+      "trapCaught": "บางคนอาจมองว่า 'problem' แปลว่าปัญหาทั่วไป ไม่เกี่ยวกับโรค แต่ในบริบทแพทย์ 'What seems to be the problem?' แปลว่า 'มีอาการเป็นอะไรมาครับ'",
+      "tutorTrick": "คำถามยอดฮิตของหมอในข้อสอบ: What seems to be the problem? / What's wrong with you? / How are you feeling today?",
+      "keyConcept": "At the Doctor's: What seems to be the problem? (เป็นอะไรมาครับ) -> ตอบด้วยอาการ (sore throat, fever, headache)"
+    },
+    "verified": true
+  },
+  {
+    "id": 933,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "สถานการณ์ในโรงเรียน: การขอโทษและตอบรับคำขอโทษ",
+    "isTrap": true,
+    "trapRate": "62%",
+    "question": "Situation: A student arrives 10 minutes late for English class.\nStudent: \"I'm really sorry I'm late, Teacher. The bus broke down.\"\nTeacher: \"________ Please take your seat quietly.\"",
+    "options": [
+      "ก. You're welcome.",
+      "ข. My pleasure.",
+      "ค. That's all right this time.",
+      "ง. Don't mention it."
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ค. \"That's all right this time.\" แปลว่า 'ครั้งนี้ไม่เป็นไร' เป็นการตอบรับคำขอโทษที่เหมาะสมในบริบทครูกับนักเรียน",
+      "trapCaught": "กับดักคลาสสิก! ช้อยส์ ก., ข., ง. (You're welcome / My pleasure / Don't mention it) ล้วนแปลว่า 'ไม่เป็นไร/ด้วยความยินดี' สำหรับตอบรับคำ 'ขอบคุณ (Thank you)' ไม่ใช่คำ 'ขอโทษ (Sorry)'",
+      "tutorTrick": "แยกให้ขาดในห้องสอบ! ตอบรับ Thank you -> You're welcome / Don't mention it / My pleasure | ตอบรับ Sorry -> That's all right / Never mind / No worries",
+      "keyConcept": "Responding to Apologies: That's all right / Never mind / It doesn't matter / Forget it (ห้ามใช้ You're welcome)"
+    },
+    "verified": true
+  },
+  {
+    "id": 934,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "สถานการณ์ในโรงเรียน: การขออนุญาตผู้บังคับบัญชาอย่างสุภาพ",
+    "isTrap": false,
+    "trapRate": "45%",
+    "question": "Situation: A teacher needs to leave school one hour early for a dental appointment and talks to the school director.\nTeacher: \"Excuse me, Director. ________ I have an urgent dental appointment at 4 p.m.\"\nDirector: \"Sure, go ahead. Take care of yourself.\"",
+    "options": [
+      "ก. May I leave early today?",
+      "ข. Must I leave early today?",
+      "ค. Should you let me go now?",
+      "ง. Will you leave early today?"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ก. \"May I leave early today?\" ใช้ Modal Verb 'May I...?' เพื่อขออนุญาตอย่างสุภาพและเป็นทางการ เหมาะสมที่สุดเมื่อพูดกับผู้อำนวยการโรงเรียน",
+      "trapCaught": "ข้อ ข. ใช้ Must I (ฉันจำเป็นต้องออกใช่ไหม) ผิดเจตนา ข้อ ค. ใช้ Should you ฟังดูเหมือนสั่งหรือต่อว่าผู้อำนวยการ และ ง. ถามว่าผู้อำนวยการจะกลับก่อนไหม",
+      "tutorTrick": "ระดับความสุภาพการขออนุญาต: Can I...? (กันเอง) < Could I...? (สุภาพ) < May I...? (สุภาพ/เป็นทางการ ใช้กับผู้ใหญ่และเจ้านาย)",
+      "keyConcept": "Formal Permission: May I + V.1...? / Could I possibly + V.1...? ใช้ขออนุญาตผู้บังคับบัญชาอย่างสุภาพ"
+    },
+    "verified": true
+  },
+  {
+    "id": 935,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "สถานการณ์ในที่ทำงาน: การเสนอแนะ (Making Suggestions)",
+    "isTrap": true,
+    "trapRate": "61%",
+    "question": "Situation: Two teachers are discussing how to help students improve their reading skills.\nTeacher A: \"Many students struggle with long reading passages.\"\nTeacher B: \"________ That might make it more engaging.\"",
+    "options": [
+      "ก. How about use short stories with pictures?",
+      "ข. Why don't we use short stories with pictures?",
+      "ค. Let's using short stories with pictures.",
+      "ง. Why not to use short stories with pictures?"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ข. \"Why don't we use short stories with pictures?\" โครงสร้างการชักชวน/เสนอแนะที่ถูกต้องคือ Why don't we + V.infinitive (use) แปลว่า 'ทำไมเราไม่ลองใช้เรื่องสั้นที่มีภาพประกอบดูล่ะ'",
+      "trapCaught": "ข้อนี้หลอกโครงสร้างไวยากรณ์ในบทสนทนา! ก. How about ต้องตามด้วย V.ing (using) | ค. Let's ต้องตามด้วย V.infinitive (use) | ง. Why not ต้องตามด้วย V.infinitive ไม่มี to (Why not use...)",
+      "tutorTrick": "ท่องสูตรชวนเพื่อน 4 แพ็ก: Let's + V.1 | Why don't we + V.1 | Why not + V.1 | How/What about + V.ing (มี -ing แค่ตัวเดียว!)",
+      "keyConcept": "Making Suggestions: Why don't we + V.inf / Let's + V.inf / Why not + V.inf / How about + V.ing"
+    },
+    "verified": true
+  },
+  {
+    "id": 936,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "การปฏิเสธคำเชิญอย่างสุภาพ (Declining Invitations Politely)",
+    "isTrap": false,
+    "trapRate": "40%",
+    "question": "Situation: A colleague invites Nida to dinner after work, but Nida already has plans with her family.\nColleague: \"Would you like to join us for dinner tonight?\"\nNida: \"________ I'm having dinner with my parents.\"",
+    "options": [
+      "ก. No, I don't want to go with you.",
+      "ข. Yes, I'd love to. See you there!",
+      "ค. That sounds boring to me.",
+      "ง. I'd love to, but I have a prior engagement."
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ง. \"I'd love to, but I have a prior engagement.\" แปลว่า 'อยากไปมากเลย แต่ฉันติดนัดไว้ก่อนแล้ว' เป็นการปฏิเสธคำเชิญที่รักษาน้ำใจและสุภาพมากตามหลักมารยาทสากล",
+      "trapCaught": "ข้อ ก. และ ค. ปฏิเสธตรงเกินไปจนเสียมารยาท ส่วนข้อ ข. ตอบตกลงซึ่งขัดแย้งกับสถานการณ์ที่โจทย์ระบุว่ามีนัดกับครอบครัวแล้ว",
+      "tutorTrick": "สูตรปฏิเสธอย่างผู้ดี: [แสดงความอยากไป: I'd love to / Thanks for asking] + [but] + [เหตุผล: I'm busy / I have a prior engagement]",
+      "keyConcept": "Polite Refusal: I'd love to, but... / I wish I could, but... / Thanks for inviting me, but..."
+    },
+    "verified": true
+  },
+  {
+    "id": 937,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "สำนวนในบทสนทนา (Conversation Idioms: Break a leg)",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "Situation: Right before a student goes on stage for a speech competition.\nStudent: \"I'm so nervous! My hands are shaking.\"\nTeacher: \"Take a deep breath and ________! You've practiced so hard.\"",
+    "options": [
+      "ก. bite your tongue",
+      "ข. pull my leg",
+      "ค. break a leg",
+      "ง. cost an arm and a leg"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ค. \"break a leg\" เป็นสำนวนที่แปลว่า 'ขอให้โชคดีนะ!' (Good luck!) นิยมใช้มากก่อนขึ้นเวทีแสดง แข่งขัน หรือเข้าห้องสอบ",
+      "trapCaught": "คนที่ไม่รู้จักสำนวนนี้จะไม่กล้าตอบเพราะแปลตรงตัวว่า 'ขอให้ขาหัก' แล้วอาจไปเดาข้ออื่นแทน ทั้งที่ ก. bite your tongue = อดกลั้นไม่พูด, ข. pull one's leg = ล้อเล่น/อำ, ง. cost an arm and a leg = แพงมาก",
+      "tutorTrick": "จำสำนวนตระกูลอวัยวะออกสอบบ่อย: Break a leg = โชคดีนะ! | Pull someone's leg = อำเล่น | Cost an arm and a leg = แพงหูฉี่",
+      "keyConcept": "Idiom: Break a leg = Good luck! (มักใช้ก่อนขึ้นเวทีหรือทำภารกิจสำคัญ)"
+    },
+    "verified": true
+  },
+  {
+    "id": 938,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "สำนวนในบทสนทนา (Conversation Idioms: Under the weather)",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "Situation: Somchai notices that his coworker looks pale and tired at her desk.\nSomchai: \"Are you okay, Ploy? You don't look well today.\"\nPloy: \"Actually, I'm feeling a bit ________. I think I'm catching a cold.\"",
+    "options": [
+      "ก. under the weather",
+      "ข. over the moon",
+      "ค. on cloud nine",
+      "ง. out of the blue"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ก. \"under the weather\" แปลว่า 'รู้สึกไม่ค่อยสบาย/ครั่นเนื้อครั่นตัว' ซึ่งเข้ากับบริบทที่หน้าซีดและกำลังจะเป็นหวัด (catching a cold)",
+      "trapCaught": "ข้อ ข. over the moon และ ค. on cloud nine ทั้งคู่แปลว่า 'ดีใจสุดๆ/มีความสุขมาก' ส่วน ง. out of the blue แปลว่า 'เกิดขึ้นอย่างไม่คาดฝัน'",
+      "tutorTrick": "จำภาพง่ายๆ: อากาศเปลี่ยนแปลงอยู่ใต้ฟ้าฝน (under the weather) = ไม่สบาย | ลอยอยู่บนเมฆ/ดวงจันทร์ (cloud nine / over the moon) = ดีใจสุดขีด!",
+      "keyConcept": "Idiom: Feel under the weather = รู้สึกไม่สบายตัว, ป่วยเล็กน้อย"
+    },
+    "verified": true
+  },
+  {
+    "id": 939,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "สำนวนในบทสนทนา (Conversation Idioms: A piece of cake)",
+    "isTrap": false,
+    "trapRate": "36%",
+    "question": "Situation: Two candidates are talking after finishing the English test.\nA: \"How was the exam? Did you find it difficult?\"\nB: \"Not at all! It was ________ because I practiced every day.\"",
+    "options": [
+      "ก. a hard nut to crack",
+      "ข. a piece of cake",
+      "ค. a cup of tea",
+      "ง. a couch potato"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ข. \"a piece of cake\" แปลว่า 'ง่ายมาก / เรื่องกล้วยๆ' สอดคล้องกับ \"Not at all!\" (ไม่ยากเลย) เพราะฝึกทำข้อสอบทุกวัน",
+      "trapCaught": "ข้อ ก. \"a hard nut to crack\" แปลว่า 'เรื่องยากมาก' (ตรงข้ามกับโจทย์) | ค. \"my cup of tea\" แปลว่า 'สิ่งที่ชอบ/ถูกจริต' | ง. \"a couch potato\" แปลว่า 'คนขี้เกียจเอาแต่นอนดูทีวี'",
+      "tutorTrick": "เค้กชิ้นเดียวกินง่ายนิดเดียว -> a piece of cake = ง่ายเหมือนปอกกล้วยเข้าปาก!",
+      "keyConcept": "Idiom: A piece of cake = Very easy (ง่ายมาก)"
+    },
+    "verified": true
+  },
+  {
+    "id": 940,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "สำนวนในบทสนทนา (Conversation Idioms: Call it a day)",
+    "isTrap": true,
+    "trapRate": "69%",
+    "question": "Situation: It is 7:30 p.m. and two teachers have been grading exam papers for five hours.\nTeacher 1: \"My eyes are hurting and I can barely focus anymore.\"\nTeacher 2: \"Me too. Let's ________ and finish the rest tomorrow morning.\"",
+    "options": [
+      "ก. make a long story short",
+      "ข. hit the books",
+      "ค. burn the midnight oil",
+      "ง. call it a day"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ง. \"call it a day\" แปลว่า 'พอแค่นี้ก่อนสำหรับวันนี้ / เลิกงานกลับบ้านกันเถอะ' เข้ากับประโยค \"and finish the rest tomorrow morning\" (ค่อยมาทำที่เหลือพรุ่งนี้เช้า)",
+      "trapCaught": "ข้อ ค. \"burn the midnight oil\" แปลว่า 'ทำงานหรืออ่านหนังสือโต้รุ่งจนดึก' และ ข. \"hit the books\" แปลว่า 'ตั้งใจอ่านหนังสืออย่างหนัก' ซึ่งตรงข้ามกับบริบทที่กำลังจะหยุดพักแล้ว",
+      "tutorTrick": "จำคู่ตรงข้ามสายทำงาน: Call it a day = พอก่อนวันนี้ เลิกงาน! vs Burn the midnight oil = ลุยโต้รุ่งยันดึก!",
+      "keyConcept": "Idiom: Call it a day = Stop working for the rest of the day (หยุดพักงานสำหรับวันนี้)"
+    },
+    "verified": true
+  },
+  {
+    "id": 941,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "การขอให้พูดซ้ำเมื่อฟังไม่ชัด (Asking for Clarification)",
+    "isTrap": false,
+    "trapRate": "42%",
+    "question": "Situation: During an online meeting, the internet connection cuts out briefly.\nSpeaker: \"So, the deadline for the report is... [static noise]...\"\nListener: \"Excuse me, ________ The connection broke up.\"",
+    "options": [
+      "ก. speak louder, you're too quiet!",
+      "ข. I don't care what you said.",
+      "ค. could you repeat that, please? I didn't quite catch the deadline.",
+      "ง. never mind, I'll guess the date myself."
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ค. \"could you repeat that, please? I didn't quite catch the deadline.\" แปลว่า 'รบกวนพูดซ้ำอีกครั้งได้ไหมครับ ผมฟังกำหนดส่งไม่ทัน' สุภาพ เป็นมืออาชีพ และใช้สำนวน 'catch' (ฟังทัน/จับใจความได้) ได้อย่างเป็นธรรมชาติ",
+      "trapCaught": "ข้อ ก. เป็นประโยคคำสั่งที่แข็งกระด้างและไม่สุภาพในที่ประชุม ส่วน ข. และ ง. แสดงความไม่รับผิดชอบต่องาน",
+      "tutorTrick": "สำนวนฟังไม่ทันที่ออกสอบบ่อย: 'I didn't quite catch that.' / 'Could you say that again, please?' / 'Pardon me?'",
+      "keyConcept": "Asking for Repetition Politely: Could you repeat that? / I didn't catch that / Say that again, please?"
+    },
+    "verified": true
+  },
+  {
+    "id": 942,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "การตอบรับคำขอบคุณ (Responding to Thanks)",
+    "isTrap": true,
+    "trapRate": "66%",
+    "question": "Situation: A tourist asks a local teacher for help translating a Thai menu, and the teacher gladly helps.\nTourist: \"Thank you so much for your help! I really appreciate it.\"\nTeacher: \"________ Enjoy your meal!\"",
+    "options": [
+      "ก. Don't mention it.",
+      "ข. Never mind.",
+      "ค. Forget about it.",
+      "ง. It doesn't matter."
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ก. \"Don't mention it.\" แปลว่า 'ไม่ต้องเกรงใจ / ไม่เป็นไรเลยครับ' เป็นสำนวนตอบรับคำขอบคุณที่สุภาพและนิยมใช้มากในข้อสอบ ก.ค.ศ.",
+      "trapCaught": "จุดหลอกยอดฮิต! คนไทยแปล \"Never mind\" (ข.) และ \"It doesn't matter\" (ง.) ว่า 'ไม่เป็นไร' เหมือนกันหมด แต่ในภาษาอังกฤษ 2 คำนี้ใช้ตอบรับคำ 'ขอโทษ (Sorry)' เท่านั้น ห้ามใช้ตอบ Thank you!",
+      "tutorTrick": "ท่องให้ขึ้นใจ: Thank you -> Don't mention it / You're welcome / My pleasure / Anytime (ห้ามตอบ Never mind เด็ดขาด!)",
+      "keyConcept": "Responding to Thank you: You're welcome / Don't mention it / Not at all / My pleasure / Happy to help"
+    },
+    "verified": true
+  },
+  {
+    "id": 943,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "การถามและบอกเส้นทาง (Asking for & Giving Directions)",
+    "isTrap": false,
+    "trapRate": "39%",
+    "question": "Situation: A visitor is looking for the school auditorium.\nVisitor: \"Excuse me, could you tell me how to get to the auditorium?\"\nStudent: \"Sure! ________ You'll see it right across from the library.\"",
+    "options": [
+      "ก. It takes about ten minutes by plane.",
+      "ข. Go straight ahead and turn left at the second building.",
+      "ค. You can buy tickets at the entrance.",
+      "ง. The auditorium was built five years ago."
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ข. \"Go straight ahead and turn left at the second building.\" แปลว่า 'เดินตรงไปข้างหน้าแล้วเลี้ยวซ้ายที่อาคารหลังที่สอง' ตอบตรงคำถามการบอกเส้นทาง (how to get to...)",
+      "trapCaught": "ข้อ ก. ไม่สมเหตุสมผลในบริบทโรงเรียน (by plane) ส่วน ค. และ ง. ไม่ได้บอกเส้นทางตามที่ผู้ถามต้องการ",
+      "tutorTrick": "คีย์เวิร์ดบอกทาง: Go straight ahead (ตรงไป) / Turn left-right (เลี้ยวซ้าย-ขวา) / Across from (ตรงข้ามกับ) / Next to (ติดกับ)",
+      "keyConcept": "Giving Directions: Go straight ahead, turn left/right, walk past, on your left, across from"
+    },
+    "verified": true
+  },
+  {
+    "id": 944,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "สถานการณ์การซื้อของ (Shopping)",
+    "isTrap": true,
+    "trapRate": "55%",
+    "question": "Situation: A customer enters a bookstore and wants to browse alone without assistance.\nSalesperson: \"Good afternoon. May I help you find anything?\"\nCustomer: \"________\"",
+    "options": [
+      "ก. Yes, I'm just looking around.",
+      "ข. No, you can't help me at all.",
+      "ค. Yes, I don't need any help.",
+      "ง. No, thank you. I'm just browsing."
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ง. \"No, thank you. I'm just browsing.\" (หรือ No, thanks. I'm just looking.) แปลว่า 'ไม่เป็นไรครับ ขอบคุณ ขอเดินดูไปเรื่อยๆ ก่อนนะ' เป็นประโยคปฏิเสธความช่วยเหลือจากพนักงานขายอย่างสุภาพ",
+      "trapCaught": "ข้อ ก. และ ค. ใช้ Yes แต่ประโยคหลังกลับสื่อว่าไม่ต้องการความช่วยเหลือ จึงขัดแย้งกัน ส่วนข้อ ข. ใช้ถ้อยคำแข็งกระด้างไม่สุภาพ",
+      "tutorTrick": "เจอพนักงานถาม 'May I help you?' ถ้าจะเดินดูเอง ให้ตอบ 'No, thanks. I'm just looking / browsing.' เสมอ จำคำว่า browse = เดินดูของเพลินๆ",
+      "keyConcept": "Shopping Dialogue: No, thank you. I'm just looking/browsing = ขอบคุณ ขอเดินดูก่อนนะครับ"
+    },
+    "verified": true
+  },
+  {
+    "id": 945,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Conversation & Situational Dialogues",
+    "subtopic": "การเห็นด้วยอย่างยิ่ง (Strong Agreement Trap)",
+    "isTrap": true,
+    "trapRate": "82%",
+    "question": "Situation: Two educators are talking about integrating AI tools into the classroom.\nEducator A: \"I think AI should be used as a teaching assistant, not a replacement for human teachers.\"\nEducator B: \"________ Human empathy can never be replaced.\"",
+    "options": [
+      "ก. I strongly disagree with you.",
+      "ข. I don't think that's true.",
+      "ค. I couldn't agree more.",
+      "ง. I'm afraid you're mistaken."
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — ภาษาอังกฤษเพื่อการสื่อสาร",
+    "aiExplanation": {
+      "correct": "ตอบ ค. \"I couldn't agree more.\" แปลว่า 'ฉันเห็นด้วยอย่างที่สุด (ไม่สามารถเห็นด้วยไปมากกว่านี้ได้อีกแล้ว)' สอดคล้องกับประโยคสนับสนุนด้านหลัง \"Human empathy can never be replaced.\"",
+      "trapCaught": "กับดักระดับตำนาน! ผู้สอบเห็นคำว่า 'couldn't' (รูปปฏิเสธ) เลยเข้าใจผิดว่าแปลว่า 'ไม่เห็นด้วย' ทั้งที่ความจริงแปลว่า 'เห็นด้วย 100% เต็มเพดานจนเห็นด้วยกว่านี้ไม่ได้แล้ว!'",
+      "tutorTrick": "จำให้แม่นเข้าห้องสอบ: I couldn't agree more = เห็นด้วยสุดๆ (100% Agree) มีคำว่า couldn't แต่ความหมายเป็นบวกเต็มร้อย!",
+      "keyConcept": "Strong Agreement Idiom: I couldn't agree more = ฉันเห็นด้วยอย่างยิ่ง (ห้ามแปลว่าไม่เห็นด้วย)"
+    },
+    "verified": true
+  },
+  {
+    "id": 946,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Context Clues (Contrast Clue)",
+    "isTrap": true,
+    "trapRate": "68%",
+    "question": "Although the new curriculum seemed ________ at first, the teachers quickly realized it was actually very practical and easy to apply in class.",
+    "options": [
+      "ก. straightforward",
+      "ข. daunting",
+      "ค. beneficial",
+      "ง. flexible"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. daunting (น่าหวั่นใจ/ดูยากเกินรับมือ) เพราะประโยคขึ้นต้นด้วยคำเชื่อมขัดแย้ง 'Although' (แม้ว่า) โดยครึ่งหลังบอกว่าเป็นเรื่อง 'practical and easy to apply' (ใช้ได้จริงและนำไปใช้ง่าย) ดังนั้นคำที่หายไปจึงต้องมีความหมายตรงข้าม คือดูยากหรือน่ากลัวในตอนแรก",
+      "trapCaught": "หลายคนรีบอ่านแค่ครึ่งหลังแล้วเห็นคำว่า 'easy' เลยเผลอเลือก ก. straightforward (ตรงไปตรงมา/ง่าย) หรือ ค. beneficial (เป็นประโยชน์) โดยลืมสังเกตคำเชื่อมขัดแย้ง Although",
+      "tutorTrick": "สูตรครูอ้น: เจอ Although / Though / Even though ให้ขีดเส้นใต้แล้วใส่เครื่องหมาย '≠' ไว้กลางประโยคทันที ความหมายหน้า-หลังต้องสวนทางกันเสมอ!",
+      "keyConcept": "Contrast Context Clues — การเดาศัพท์จากคำเชื่อมความขัดแย้ง (Although, However, Whereas, Despite)"
+    },
+    "verified": true
+  },
+  {
+    "id": 947,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Context Clues (Cause and Effect)",
+    "isTrap": false,
+    "trapRate": "54%",
+    "question": "Because the rural school had ________ funding, the principal had to prioritize buying essential textbooks over new sports equipment.",
+    "options": [
+      "ก. abundant",
+      "ข. excessive",
+      "ค. generous",
+      "ง. scarce"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. scarce (ขาดแคลน/มีจำกัด) เพราะประโยคเป็นเหตุและผล (Because) ผลคือ ผอ.ต้องจัดลำดับความสำคัญซื้อแค่หนังสือเรียนที่จำเป็นก่อนอุปกรณ์กีฬา แสดงว่างบประมาณต้องมีอยู่อย่างจำกัด",
+      "trapCaught": "ข้อสอบมักใส่ศัพท์กลุ่มความหมายตรงข้ามแต่ดูหรูอย่าง ก. abundant (อุดมสมบูรณ์) และ ข. excessive (มากเกินพอดี) มาหลอกคนที่แปลศัพท์ไม่ออก",
+      "tutorTrick": "จำคำว่า 'scarce' คู่กับ 'scarcity' (ความขาดแคลน) เทียบง่ายๆ ว่า 'สแกร์ซ = แทบไม่เหลือ' มักออกสอบคู่กับทรัพยากรหรือเงินงบประมาณ (funding/resources)",
+      "keyConcept": "Cause-and-Effect Context Clues — การวิเคราะห์เหตุและผลจากคำเชื่อม Because / Since / Therefore"
+    },
+    "verified": true
+  },
+  {
+    "id": 948,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Context Clues (Restatement / Definition)",
+    "isTrap": false,
+    "trapRate": "49%",
+    "question": "The ministry plans to ________ the old examination rules, meaning they will officially cancel them before the next academic year.",
+    "options": [
+      "ก. abolish",
+      "ข. enforce",
+      "ค. preserve",
+      "ง. expand"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. abolish (ยกเลิก/ล้มเลิกอย่างเป็นทางการ) เพราะประโยคให้คำนิยามซ้ำไว้ชัดเจนหลังคำว่า 'meaning they will officially cancel them' ซึ่งแปลว่ายกเลิกอย่างเป็นทางการ",
+      "trapCaught": "ผู้เข้าสอบบางคนเห็นคำว่า rules (กฎระเบียบ) เลยคุ้นชินกับคำว่า ข. enforce (บังคับใช้) โดยไม่ได้อ่านคำขยายความด้านหลังคอมมา",
+      "tutorTrick": "เจอคำใบ้ 'meaning...', 'that is...', 'in other words...' ให้ยิ้มได้เลย เพราะข้อสอบแอบเฉลยคำแปลเป็นภาษาง่ายๆ ไว้ข้างหลังแล้ว!",
+      "keyConcept": "Definition / Restatement Context Clues — การเดาศัพท์จากข้อความขยายความหรือคำนิยามในประโยค"
+    },
+    "verified": true
+  },
+  {
+    "id": 949,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Context Clues (Example Clue)",
+    "isTrap": false,
+    "trapRate": "42%",
+    "question": "Effective teachers use various ________ aids, such as colorful charts, short videos, and real objects, to help young learners understand abstract ideas.",
+    "options": [
+      "ก. invisible",
+      "ข. verbal",
+      "ค. visual",
+      "ง. silent"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. visual (เกี่ยวกับการมองเห็น/สื่อภาพ) เพราะตัวอย่างหลังคำว่า 'such as' คือ แผนภูมิสีสันสดใส วิดีโอสั้น และของจริง ซึ่งล้วนเป็นสื่อที่ใช้ตาดู (visual aids)",
+      "trapCaught": "บางคนสับสนระหว่าง ข. verbal (เกี่ยวกับคำพูด/วาจา) กับ ค. visual (เกี่ยวกับภาพ/การมองเห็น) เพราะคำหน้าตาคล้ายกัน",
+      "tutorTrick": "จำรากศัพท์ง่ายๆ: vis- / vid- แปลว่า 'มองเห็น' (เช่น video, vision, visual) ส่วน verb- แปลว่า 'คำพูด' (เช่น verbal)",
+      "keyConcept": "Example Context Clues — การเดาคำศัพท์จากกลุ่มตัวอย่างหลังคำว่า such as / for example / including"
+    },
+    "verified": true
+  },
+  {
+    "id": 950,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Context Clues (Contrast Transition)",
+    "isTrap": true,
+    "trapRate": "64%",
+    "question": "Some students were reluctant to speak English in front of the class. However, after several group games, they became much more ________ to participate.",
+    "options": [
+      "ก. hesitant",
+      "ข. eager",
+      "ค. anxious",
+      "ง. passive"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. eager (กระตือรือร้น/อยากทำ) เพราะประโยคแรกบอกว่านักเรียน 'reluctant' (ลังเล/ไม่เต็มใจพูด) จากนั้นมีคำเชื่อมกลับทิศ 'However' (อย่างไรก็ตาม) จึงต้องเปลี่ยนเป็นความหมายเชิงบวกคือกระตือรือร้นที่จะมีส่วนร่วม",
+      "trapCaught": "จุดหลอกคือ ก. hesitant (ลังเล) ซึ่งเป็นคำความหมายเหมือนกับ reluctant ไม่ใช่คำตรงข้าม ใครไม่รู้ความหมายของ reluctant หรือมองข้าม However จะตกหลุมทันที",
+      "tutorTrick": "สังเกตตัวเลือกทั้ง 4 ข้อ: hesitant (ลังเล), anxious (กังวล), passive (เฉยเมย) เป็นคำความหมาย 'ลบ' หมดเลย มีแค่ 'eager' ตัวเดียวที่เป็น 'บวก' — เทคนิคตัดช้อยส์กลุ่มเดียวกันช่วยชีวิตได้ในห้องสอบ!",
+      "keyConcept": "Contrast Transition (However) & Positive/Negative Tone Analysis"
+    },
+    "verified": true
+  },
+  {
+    "id": 951,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Context Clues (Inference)",
+    "isTrap": false,
+    "trapRate": "56%",
+    "question": "To prevent burnout among staff, the school director decided to ________ the administrative workload more evenly across all departments.",
+    "options": [
+      "ก. distribute",
+      "ข. accumulate",
+      "ค. conceal",
+      "ง. neglect"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. distribute (กระจาย/แบ่งสรร) เพราะบริบทระบุเป้าหมายว่า 'prevent burnout' (ป้องกันภาวะหมดไฟ) และมีคำขยายว่า 'more evenly across all departments' (อย่างเท่าเทียมกันมากขึ้นทั่วทุกฝ่าย)",
+      "trapCaught": "หลายคนสับสนคำว่า ข. accumulate (สะสม/กองรวมกัน) ซึ่งความหมายตรงข้ามกับการกระจายงาน",
+      "tutorTrick": "เห็นคำว่า 'evenly across...' (อย่างทั่วถึง/เท่าเทียมกัน) ให้พุ่งเป้าไปที่คำกลุ่ม 'แบ่งปัน/กระจาย' คือ distribute หรือ allocate ทันที",
+      "keyConcept": "Inference Context Clues — การอนุมานคำศัพท์จากบริบทและคำขยายกริยา (Adverbial Clues)"
+    },
+    "verified": true
+  },
+  {
+    "id": 952,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Context Clues (Result Clause)",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "The workshop speaker's explanation was so ________ that even first-year student teachers could grasp the complex legal framework immediately.",
+    "options": [
+      "ก. ambiguous",
+      "ข. tedious",
+      "ค. vague",
+      "ง. lucid"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. lucid (ชัดเจน/แจ่มแจ้ง/เข้าใจง่าย) เพราะโครงสร้าง 'so ... that' บอกผลลัพธ์ว่า แม้แต่นักศึกษาครูปี 1 ยังเข้าใจ (grasp) กฎหมายที่ซับซ้อนได้ทันที แสดงว่าวิทยากรอธิบายได้ชัดเจนมาก",
+      "trapCaught": "คำว่า lucid เป็นคำศัพท์ระดับสูงที่หลายคนไม่คุ้น แต่ตัวเลือกอื่นอีก 3 ข้อล้วนแปลว่าคลุมเครือหรือน่าเบื่อทั้งหมด (ambiguous = กำกวม, tedious = น่าเบื่อ, vague = ไม่ชัดเจน)",
+      "tutorTrick": "จำสูตรครูอ้น: 'luc-' แปลว่า 'แสงสว่าง' (เหมือน Lucifer / translucent) คำอธิบายที่มีแสงสว่าง = lucid = ชัดเจนแจ่มแจ้ง! และเช็กโทนบวก-ลบจะเห็นว่า ก, ข, ค เป็นลบหมด มี ง เป็นบวกตัวเดียว",
+      "keyConcept": "Result Context Clues (so + adj + that) & Vocabulary Tone Elimination"
+    },
+    "verified": true
+  },
+  {
+    "id": 953,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Context Clues (Concession)",
+    "isTrap": false,
+    "trapRate": "51%",
+    "question": "Despite facing ________ setbacks during the flood, the community worked together tirelessly and reopened the school within two weeks.",
+    "options": [
+      "ก. trivial",
+      "ข. minor",
+      "ค. severe",
+      "ง. pleasant"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. severe (รุนแรง/หนักหน่วง) เพราะคำว่า 'Despite' (แม้จะ) แสดงความขัดแย้งกับการที่ชุมชนร่วมมือกันจนเปิดโรงเรียนได้ใน 2 สัปดาห์ แสดงว่าอุปสรรค (setbacks) จากน้ำท่วมต้องหนักหน่วงมาก",
+      "trapCaught": "ก. trivial (เล็กน้อย/ไม่สำคัญ) กับ ข. minor (เล็กน้อย) มีความหมายใกล้เคียงกันมาก ซึ่งถ้าตัวเลือก 2 ข้อแปลเหมือนกัน มักจะไม่ใช่คำตอบทั้งคู่",
+      "tutorTrick": "กฎเหล็กตัดช้อยส์ข้อสอบ ก.ค.ศ.: ถ้าเห็นคำความหมายเหมือนกันเป๊ะ 2 ข้อ (เช่น trivial = minor = เล็กน้อย) ให้ขีดฆ่าทิ้งทั้งคู่ได้เลย เพราะข้อสอบมีคำตอบถูกได้ข้อเดียว!",
+      "keyConcept": "Concession Clues (Despite / In spite of) & Synonym-Pair Elimination"
+    },
+    "verified": true
+  },
+  {
+    "id": 954,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Synonyms (Education & Civil Service)",
+    "isTrap": false,
+    "trapRate": "52%",
+    "question": "Attendance at the teacher ethics seminar is \"mandatory\" for all newly appointed civil servants. Which word is closest in meaning to the quoted word?",
+    "options": [
+      "ก. optional",
+      "ข. compulsory",
+      "ค. temporary",
+      "ง. voluntary"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. compulsory (บังคับ/จำเป็นต้องทำ) ซึ่งเป็นคำพ้องความหมาย (Synonym) โดยตรงกับ mandatory (บังคับตามกฎระเบียบ)",
+      "trapCaught": "หลายคนสับสนระหว่าง mandatory กับ voluntary (สมัครใจ) หรือ optional (เลือกได้) ซึ่งเป็นคำตรงข้ามทั้งหมด",
+      "tutorTrick": "ท่องเป็นชุดคำออกสอบ ก.ค.ศ. ประจำปี: mandatory = compulsory = obligatory = required (บังคับ/ต้องทำ) ตรงข้ามกับ optional = voluntary (ไม่บังคับ/สมัครใจ)",
+      "keyConcept": "High-Frequency Synonyms in Official & Educational Contexts"
+    },
+    "verified": true
+  },
+  {
+    "id": 955,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Synonyms (Academic Vocabulary)",
+    "isTrap": true,
+    "trapRate": "66%",
+    "question": "The new digital grading tool was designed to \"alleviate\" teachers' paperwork burden. Which word is closest in meaning to the quoted word?",
+    "options": [
+      "ก. intensify",
+      "ข. complicate",
+      "ค. trigger",
+      "ง. ease"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. ease (บรรเทา/ทำให้เบาลง) ซึ่งมีความหมายตรงกับ alleviate (บรรเทา/ลดความหนักหน่วง) เข้ากับบริบทการสร้างเครื่องมือดิจิทัลเพื่อลดภาระงานเอกสารของครู",
+      "trapCaught": "ผู้เข้าสอบที่ไม่คุ้นคำว่า alleviate มักสับสนกับคำว่า elevate (ยกระดับ/ทำให้สูงขึ้น) เลยเผลอไปเลือก ก. intensify (ทำให้รุนแรง/เข้มข้นขึ้น)",
+      "tutorTrick": "ระวังฝาแฝดคำศัพท์! 'elevate' (ขึ้นลิฟต์ elevator = ยกสูงขึ้น) ส่วน 'alleviate' (อลี-วิ-เอต = บรรเทา/ลดภาระ เช่น alleviate pain, alleviate burden)",
+      "keyConcept": "Synonym Recognition & Distinguishing Confusable Roots (alleviate vs. elevate)"
+    },
+    "verified": true
+  },
+  {
+    "id": 956,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Antonyms (Workplace & Discipline)",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "While the former head of department was quite \"lenient\" with late submissions, the new one is completely the opposite. Which word is OPPOSITE in meaning to the quoted word?",
+    "options": [
+      "ก. strict",
+      "ข. forgiving",
+      "ค. gentle",
+      "ง. tolerant"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. strict (เข้มงวด/เคร่งครัด) เพราะคำว่า lenient แปลว่า ผ่อนปรน ใจดี ไม่เข้มงวด โจทย์ถามหาคำตรงข้าม (OPPOSITE) จึงต้องตอบ strict",
+      "trapCaught": "กับดักใหญ่ของข้อสอบ Antonym คือคนสอบอ่านโจทย์ไม่จบ ลืมดูคำว่า OPPOSITE เลยเผลอไปตอบคำพ้องความหมายอย่าง ข. forgiving หรือ ง. tolerant",
+      "tutorTrick": "เทคนิค 3 วิ: เช็กคำว่า OPPOSITE ให้ตัวโตๆ แล้วดูช้อยส์จะเห็นว่า forgiving (ให้อภัย), gentle (อ่อนโยน), tolerant (อดทน/ผ่อนปรน) เป็นพวกเดียวกันหมด มี 'strict' โดดเดี่ยวอยู่ตัวเดียว — ตอบตัวที่แปลกแยกได้เลย!",
+      "keyConcept": "Antonyms — การหาคำตรงข้ามและเทคนิค Odd-One-Out Elimination"
+    },
+    "verified": true
+  },
+  {
+    "id": 957,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Synonyms (Skills & Competency)",
+    "isTrap": false,
+    "trapRate": "48%",
+    "question": "Candidates who are \"proficient\" in educational technology often adapt faster to hybrid classrooms. Which word is closest in meaning to the quoted word?",
+    "options": [
+      "ก. careless",
+      "ข. reluctant",
+      "ค. skilled",
+      "ง. unfamiliar"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. skilled (ชำนาญ/มีทักษะสูง) เพราะ proficient แปลว่า เชี่ยวชาญ ชำนาญ (มักใช้คู่กับบุพบท in เช่น proficient in English / technology)",
+      "trapCaught": "บางคนสับสนคำว่า proficient (ชำนาญ) กับ sufficient (เพียงพอ) เพราะลงท้ายด้วย -ficient เหมือนกัน",
+      "tutorTrick": "แยกง่ายๆ สไตล์ครูอ้น: 'Pro-ficient' ขึ้นต้นด้วย Pro = มือโปร = ชำนาญ (skilled) ส่วน 'Suf-ficient' = เพียงพอ (enough) ห้ามจำสลับเด็ดขาด!",
+      "keyConcept": "Synonyms for Competency (proficient = skilled = competent = adept)"
+    },
+    "verified": true
+  },
+  {
+    "id": 958,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Antonyms (Governance & Ethics)",
+    "isTrap": true,
+    "trapRate": "62%",
+    "question": "Public school procurement must remain \"transparent\" so that parents and taxpayers can trust the budget process. Which word is OPPOSITE in meaning to the quoted word?",
+    "options": [
+      "ก. honest",
+      "ข. secretive",
+      "ค. obvious",
+      "ง. clear"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. secretive (ปกปิด/เป็นความลับ/ไม่เปิดเผย) ซึ่งเป็นคำตรงข้าม (OPPOSITE) ของคำว่า transparent (โปร่งใส/ตรวจสอบได้) ในบริบทการจัดซื้อจัดจ้างภาครัฐ",
+      "trapCaught": "คนที่อ่านโจทย์เร็วเกินไปจะเห็นคำว่า transparent แล้วรีบกา ง. clear (ชัดเจน) ซึ่งเป็น Synonym แทนที่จะเป็น Antonym",
+      "tutorTrick": "ทุกครั้งที่เจอโจทย์ถามคำศัพท์ ให้วงกลมคำสั่งก่อนเลยว่า 'closest in meaning' (เหมือน) หรือ 'OPPOSITE in meaning' (ตรงข้าม) จะได้ไม่เสียคะแนนฟรี!",
+      "keyConcept": "Antonyms in Good Governance Vocabulary (transparent <-> secretive / opaque)"
+    },
+    "verified": true
+  },
+  {
+    "id": 959,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Confusing Words (affect vs. effect)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "Prolonged screen time late at night can negatively ________ students' sleep quality and classroom concentration.",
+    "options": [
+      "ก. affect",
+      "ข. effect",
+      "ค. effective",
+      "ง. affection"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. affect (v. ส่งผลกระทบ) เพราะตำแหน่งช่องว่างอยู่หลังกริยาช่วย 'can' และกริยาวิเศษณ์ 'negatively' จึงต้องการกริยาแท้รูปไม่ผัน (V.inf)",
+      "trapCaught": "คนไทยเกินครึ่งสับสนระหว่าง affect กับ effect เพราะแปลว่าผลกระทบเหมือนกัน แต่ในข้อสอบมาตรฐาน effect มักใช้เป็นคำนาม (have an effect on)",
+      "tutorTrick": "สูตรทองครูอ้น: 'A = Action (กริยา)' -> Affect เป็น Verb ส่วน 'E = End result (ผลลัพธ์)' -> Effect เป็น Noun! จำว่า 'can + Action = affect' ถูก 100%",
+      "keyConcept": "Confusing Words: affect (verb: ส่งผลกระทบ) vs. effect (noun: ผลกระทบ)"
+    },
+    "verified": true
+  },
+  {
+    "id": 960,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Confusing Words (borrow vs. lend)",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "Could you please ________ me your projector adapter for my third-period English class? I promise to return it before lunch.",
+    "options": [
+      "ก. borrow",
+      "ข. rent",
+      "ค. lend",
+      "ง. owe"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. lend (ให้ยืม) เพราะผู้พูดขอให้ 'you' เป็นฝ่าย 'ให้ยืม' แก่ 'me' โครงสร้างคือ lend + คนรับ (me) + สิ่งของ (your projector adapter)",
+      "trapCaught": "กับดักคลาสสิกของคนไทยคือแปลตรงตัวว่า 'ขอให้คุณยืมฉันหน่อย' แล้วไปตอบ ก. borrow ซึ่งผิดโครงสร้างและผิดความหมาย เพราะ borrow แปลว่า 'ขอยืม (รับเข้ามา)' ต้องใช้ 'Can I borrow your adapter?'",
+      "tutorTrick": "จำทิศทางลูกศร: Borrow = รับเข้า (borrow sth FROM sb) | Lend = ปล่อยออก (lend sb sth / lend sth TO sb) เห็น 'you ... me' = คุณส่งมาให้ฉัน = lend ทันที!",
+      "keyConcept": "Confusing Words: lend (ให้ยืม) vs. borrow (ขอยืม)"
+    },
+    "verified": true
+  },
+  {
+    "id": 961,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Confusing Words (rise vs. raise)",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "Whenever you have a question about the exam instructions, please ________ your hand quietly and wait for the proctor.",
+    "options": [
+      "ก. rise",
+      "ข. arise",
+      "ค. risen",
+      "ง. raise"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. raise (vt. ยกขึ้น) เพราะหลังช่องว่างมีกรรมมารองรับคือ 'your hand' จึงต้องใช้สกรรมกริยา (Transitive Verb) คือ raise เท่านั้น",
+      "trapCaught": "หลายคนสับสน ก. rise (vi. ลอยขึ้น/สูงขึ้นเอง ไม่ต้องมีกรรม เช่น The sun rises) กับ ง. raise (vt. ยกบางสิ่งขึ้น เช่น raise your hand, raise funds)",
+      "tutorTrick": "สูตรจำของครูอ้น: 'rAise มีตัว A = ต้องมีกรรม (A object)' เช่น raise your hand / raise salary ส่วน 'rise' ไม่มีตัว A = ขึ้นเองไม่ต้องมีกรรม เช่น prices rise!",
+      "keyConcept": "Confusing Words: raise (Transitive Verb + Object) vs. rise (Intransitive Verb)"
+    },
+    "verified": true
+  },
+  {
+    "id": 962,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Confusing Words (lie vs. lay)",
+    "isTrap": true,
+    "trapRate": "81%",
+    "question": "After grading essays for four hours straight, Ms. Ploy decided to ________ down on the sofa for a short twenty-minute nap.",
+    "options": [
+      "ก. lay",
+      "ข. lie",
+      "ค. laid",
+      "ง. lain"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. lie (vi. นอนลง/เอนตัวลง) เพราะหลัง 'decided to' ต้องตามด้วย V.inf และประโยคนี้ไม่มีกรรมมารองรับ (มีแค่คำบุพบท down on the sofa) จึงใช้ lie down",
+      "trapCaught": "กับดักที่โหดที่สุดของอังกฤษ ก.ค.ศ.! คนไทยจำนวนมากพูดติดปากว่า 'lay down' เพราะสับสนกับ lay (vt. วางสิ่งของลง เช่น lay the book on the table) หรือสับสนกับช่อง 2 ของ lie ซึ่งเขียนว่า lay",
+      "tutorTrick": "ท่องคาถาครูอ้น: 'lIe = นอนเอง (I นอน)' ไม่ต้องมีกรรม (lie - lay - lain) | 'lAy = วางของ (A object)' ต้องมีกรรมเสมอ (lay - laid - laid) หลัง 'to' ต้อง V.1 ไม่มีกรรม ตอบ lie!",
+      "keyConcept": "Confusing Words: lie (vi. นอนลง: lie-lay-lain) vs. lay (vt. วางลง: lay-laid-laid)"
+    },
+    "verified": true
+  },
+  {
+    "id": 963,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Confusing Words (economic vs. economical)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "Switching to LED bulbs throughout the school buildings proved to be a very ________ decision, cutting the monthly electricity bill by 40 percent.",
+    "options": [
+      "ก. economical",
+      "ข. economic",
+      "ค. economy",
+      "ง. economics"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. economical (adj. ประหยัด/คุ้มค่าเงิน) เพราะบริบทเน้นเรื่องการลดค่าไฟฟ้าได้ถึง 40% ซึ่งสื่อถึงความประหยัดคุ้มค่า",
+      "trapCaught": "ตัวหลอกอันดับหนึ่งคือ ข. economic (adj. เกี่ยวกับเศรษฐกิจ เช่น economic growth, economic crisis) ซึ่งคนสอบมักจำสลับกับ economical",
+      "tutorTrick": "จำง่ายมาก: 'economicAL' มีคำว่า 'AL' = เอาไว้ประหยัด (ประหยัดคุ้มค่า/ไม่เปลือง) ส่วน 'economic' (สั้นกว่า) = เกี่ยวกับระบบเศรษฐกิจภาพรวม!",
+      "keyConcept": "Confusing Adjectives: economical (ประหยัด/คุ้มค่า) vs. economic (เกี่ยวกับเศรษฐกิจ)"
+    },
+    "verified": true
+  },
+  {
+    "id": 964,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Confusing Words (sensible vs. sensitive)",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "Bringing a backup USB drive to an important teaching demonstration is a ________ precaution in case the school Wi-Fi fails.",
+    "options": [
+      "ก. sensitive",
+      "ข. sensory",
+      "ค. sentimental",
+      "ง. sensible"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. sensible (adj. มีเหตุผล/รอบคอบ/ฉลาดคิด) เพราะการพกแฟลชไดรฟ์สำรองเผื่อไวไฟโรงเรียนล่ม เป็นการเตรียมพร้อมที่รอบคอบและมีเหตุผล",
+      "trapCaught": "คนไทยคุ้นคำว่า ก. sensitive (อ่อนไหว/เปราะบาง/ไวต่อความรู้สึก) มากกว่า เลยเผลอเลือกเพราะหน้าตาคล้ายกับ sensible",
+      "tutorTrick": "แยกความหมายแบบไม่วันลืม: 'sensi-BLE' (ลงท้ายเหมือน reasonaBLE) = มีเหตุผล/รอบคอบ | 'sensi-TIVE' (ลงท้ายเหมือน emoTIVE) = อ่อนไหวทางอารมณ์/แพ้ง่าย!",
+      "keyConcept": "Confusing Adjectives: sensible (มีเหตุผล/รอบคอบ) vs. sensitive (อ่อนไหว)"
+    },
+    "verified": true
+  },
+  {
+    "id": 965,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Phrasal Verbs (put off vs. call off)",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "Due to the sudden heavy thunderstorm, the sports committee had to ________ the outdoor opening ceremony until next Friday.",
+    "options": [
+      "ก. call off",
+      "ข. turn down",
+      "ค. put off",
+      "ง. break down"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. put off (เลื่อนออกไป = postpone) เพราะท้ายประโยคระบุชัดเจนว่า 'until next Friday' (ไปจนถึงวันศุกร์หน้า) แสดงว่าไม่ได้ยกเลิกถาวร แต่เลื่อนกำหนดการออกไป",
+      "trapCaught": "กับดักมหาโหด! หลายคนเห็นพายุฝนตกหนักเลยรีบตอบ ก. call off (ยกเลิก = cancel) โดยลืมสังเกตคำว่า 'until next Friday' ท้ายประโยค",
+      "tutorTrick": "จำคู่แฝดออกสอบบ่อยที่สุดใน ก.ค.ศ.: 'put off = postpone (เลื่อน — มักมีเวลาใหม่กำกับ)' ส่วน 'call off = cancel (ยกเลิกถาวร — ไม่จัดแล้ว)'!",
+      "keyConcept": "Phrasal Verbs: put off (postpone/เลื่อน) vs. call off (cancel/ยกเลิก)"
+    },
+    "verified": true
+  },
+  {
+    "id": 966,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Phrasal Verbs & Gerund (look forward to)",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "The entire faculty is looking forward to ________ the new exchange teachers from Australia next semester.",
+    "options": [
+      "ก. welcome",
+      "ข. welcoming",
+      "ค. welcomed",
+      "ง. welcomes"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. welcoming เพราะสำนวน 'look forward to' (ตั้งตารอคอย) มีคำว่า 'to' ทำหน้าที่เป็นคำบุพบท (Preposition) ไม่ใช่ Infinitive marker จึงต้องตามด้วยคำนามหรือ V-ing (Gerund) เสมอ",
+      "trapCaught": "ข้อนี้คนตกหลุมเกือบ 80%! เพราะชินกับกฎ 'to + V.1' เลยรีบตอบ ก. welcome โดยไม่รู้ว่า look forward to เป็นข้อยกเว้นยอดฮิตที่ต้องตามด้วย V-ing",
+      "tutorTrick": "ท่องสูตร 4 สำนวน 'to + V-ing' ที่ออกสอบ ก.ค.ศ. ทุกรอบ: look forward to / be used to / object to / be accustomed to — เจอ 4 ตัวนี้เมื่อไหร่ ตบ V-ing ทันที!",
+      "keyConcept": "Phrasal Verb Pattern: look forward to + Gerund (V-ing) / Noun"
+    },
+    "verified": true
+  },
+  {
+    "id": 967,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Phrasal Verbs (3-Word Phrasal Verbs)",
+    "isTrap": false,
+    "trapRate": "50%",
+    "question": "We need to order more A4 paper from the supply office immediately before we ________ it during the final exam week.",
+    "options": [
+      "ก. keep up with",
+      "ข. look up to",
+      "ค. get along with",
+      "ง. run out of"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. run out of (หมด/ใช้จนหมดเกลี้ยง) เข้ากับบริบทที่ต้องรีบสั่งกระดาษ A4 เพิ่มก่อนที่กระดาษจะหมดในช่วงสัปดาห์สอบปลายภาค",
+      "trapCaught": "ช้อยส์ทั้งหมดเป็น 3-word phrasal verbs หน้าตาคล้ายกัน เช่น ก. keep up with (ตามให้ทัน), ข. look up to (นับถือ), ค. get along with (เข้ากันได้ดี)",
+      "tutorTrick": "จำภาพง่ายๆ: 'run out of' = วิ่งออกจากสต็อกจนเกลี้ยง! มักใช้คู่กับของใช้ เงิน เวลา เช่น run out of paper / money / time",
+      "keyConcept": "Three-Word Phrasal Verbs (run out of = have none left)"
+    },
+    "verified": true
+  },
+  {
+    "id": 968,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Phrasal Verbs (come up with vs. put up with)",
+    "isTrap": true,
+    "trapRate": "67%",
+    "question": "During the PLC meeting, the teachers worked together to ________ creative activities that could boost students' reading habits.",
+    "options": [
+      "ก. come up with",
+      "ข. put up with",
+      "ค. catch up with",
+      "ง. do away with"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. come up with (คิดค้น/เสนอไอเดียหรือแนวทางขึ้นมาได้) เหมาะกับบริบทการประชุม PLC ที่ครูช่วยกันคิดกิจกรรมสร้างสรรค์เพื่อส่งเสริมนิสัยรักการอ่าน",
+      "trapCaught": "ตัวหลอกที่คนจำสับสนบ่อยที่สุดคือ ข. put up with (อดทนต่อ = tolerate) และ ค. catch up with (ไล่ตามให้ทัน) เพราะลงท้ายด้วย 'up with' เหมือนกันหมด",
+      "tutorTrick": "แยกตระกูล 'up with' ให้ขาด: 'COME up with' = ไอเดียผุดขึ้นมา (คิดออก) | 'PUT up with' = อดทน (tolerate) | 'CATCH up with' = ตามให้ทัน | 'DO away with' = กำจัด/ยกเลิก",
+      "keyConcept": "High-Frequency Phrasal Verbs: come up with (invent/produce an idea)"
+    },
+    "verified": true
+  },
+  {
+    "id": 969,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Phrasal Verbs (turn down)",
+    "isTrap": false,
+    "trapRate": "55%",
+    "question": "Although the private company offered him a higher salary, Kru Somchai decided to ________ the job offer because he loved teaching at his hometown school.",
+    "options": [
+      "ก. turn on",
+      "ข. turn up",
+      "ค. turn down",
+      "ง. turn into"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. turn down (ปฏิเสธ = refuse/reject) เพราะมีคำเชื่อมขัดแย้ง Although (แม้บริษัทเอกชนจะให้เงินเดือนสูงกว่า) ครูสมชายก็ตัดสินใจปฏิเสธข้อเสนองานเพราะรักการสอนที่โรงเรียนบ้านเกิด",
+      "trapCaught": "บางคนแปล turn down แค่ 'หรี่เสียงลง' ไม่รู้ว่าอีกความหมายที่ออกสอบบ่อยกว่ามากคือ 'ปฏิเสธข้อเสนอ/คำเชิญ' และอาจสับสนกับ ข. turn up (ปรากฏตัว/เร่งเสียง)",
+      "tutorTrick": "จำภาพ 'นิ้วโป้งชี้ลง (thumbs DOWN)' = ไม่เอา/ปฏิเสธ = turn DOWN! ใช้บ่อยมากกับ offer, invitation, request",
+      "keyConcept": "Phrasal Verbs with 'turn': turn down (reject/refuse) vs. turn up (appear)"
+    },
+    "verified": true
+  },
+  {
+    "id": 970,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Vocabulary, Phrasal Verbs & Context Clues",
+    "subtopic": "Collocations (make vs. do)",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "Before signing the scholarship contract, every applicant should carefully ________ research on the program's requirements and obligations.",
+    "options": [
+      "ก. make",
+      "ข. do",
+      "ค. create",
+      "ง. build"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — คำศัพท์และสำนวนภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. do เพราะคำว่า 'research' (การวิจัย/การค้นคว้าหาข้อมูล) เป็นคำคู่มาตรฐาน (Collocation) ที่ต้องใช้กับกริยา 'do' คือ 'do research' เสมอ",
+      "trapCaught": "คนไทยมักแปลตรงตัวว่า 'ทำวิจัย' แล้วเผลอใช้ ก. make research ซึ่งผิดหลัก Collocation ของเจ้าของภาษา",
+      "tutorTrick": "จำแยก make vs. do สไตล์ครูอ้น: 'DO' ใช้กับงาน/การเรียน/การค้นคว้า (do research, do homework, do business, do a favor) ส่วน 'MAKE' ใช้กับการสร้างสิ่งใหม่/การตัดสินใจ/ความผิดพลาด (make a decision, make a mistake, make progress)",
+      "keyConcept": "Standard English Collocations: do research (NOT make research)"
+    },
+    "verified": true
+  },
+  {
+    "id": 971,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Tenses & Time Markers (Present Perfect vs Past Simple)",
+    "isTrap": true,
+    "trapRate": "68%",
+    "question": "Ms. Suda ________ English at this secondary school since she graduated from university in 2018.",
+    "options": [
+      "ก. teaches",
+      "ข. has taught",
+      "ค. taught",
+      "ง. is teaching"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. has taught เพราะมีคำบอกเวลา since + ประโยค Past Simple (since she graduated...) แสดงเหตุการณ์ที่เริ่มในอดีตและดำเนินต่อเนื่องมาจนถึงปัจจุบัน จึงต้องใช้ Present Perfect (has/have + V.3) ในประโยคหลัก",
+      "trapCaught": "กับดักยอดฮิตคือเห็นคำว่า in 2018 หรือ graduated (V.2) แล้วรีบกา ค. taught ตาม แต่ in 2018 อยู่ในอนุประโยคหลัง since ไม่ใช่ตัวกำหนด Tense ของประโยคหลักครับ",
+      "tutorTrick": "จำสูตรครูอ้น: 'S + has/have + V.3 + since + S + V.2' เห็น since เมื่อไร ข้างหน้าต้อง Perfect ข้างหลังต้อง Past Simple!",
+      "keyConcept": "Present Perfect Tense ใช้กับเหตุการณ์ที่เริ่มต้นในอดีตและต่อเนื่องถึงปัจจุบัน โดยมีคำบอกเวลาสำคัญคือ since (+ จุดเริ่มต้นเวลา/ประโยค V.2) และ for (+ ระยะเวลา)"
+    },
+    "verified": true
+  },
+  {
+    "id": 972,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Tenses & Time Markers (Past Simple with ago)",
+    "isTrap": true,
+    "trapRate": "64%",
+    "question": "The Ministry of Education ________ the new curriculum guidelines three days ago.",
+    "options": [
+      "ก. announced",
+      "ข. has announced",
+      "ค. was announcing",
+      "ง. had announced"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. announced เพราะมีคำบอกเวลาในอดีตที่ชัดเจนคือ three days ago (เมื่อ 3 วันที่แล้ว) เหตุการณ์จบลงไปแล้วในอดีต จึงต้องใช้ Past Simple (V.2) เท่านั้น",
+      "trapCaught": "หลายคนติดกับดัก ข. has announced เพราะแปลเป็นไทยว่า 'เพิ่งประกาศไปเมื่อ 3 วันก่อน' แต่ในภาษาอังกฤษห้ามใช้ Present Perfect คู่กับคำบอกเวลาอดีตเจาะจงอย่าง ago, yesterday, last... เด็ดขาด",
+      "tutorTrick": "เห็น 'ago / yesterday / last + เวลา / in + ปีอดีต' ตัด has/have ทิ้งทันที แล้วพุ่งไปหา V.2 เลยครับ!",
+      "keyConcept": "Past Simple Tense (S + V.2) ใช้กับเหตุการณ์ที่เกิดขึ้นและสิ้นสุดลงแล้วในอดีตอย่างชัดเจน ห้ามใช้ปนกับ Present Perfect"
+    },
+    "verified": true
+  },
+  {
+    "id": 973,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Tenses & Time Markers (Past Continuous + While)",
+    "isTrap": true,
+    "trapRate": "62%",
+    "question": "While the students ________ a science experiment in the lab, the fire alarm suddenly went off.",
+    "options": [
+      "ก. conduct",
+      "ข. conducted",
+      "ค. were conducting",
+      "ง. have conducted"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. were conducting เพราะเหตุการณ์ที่กำลังดำเนินอยู่ในอดีต (หลัง While) แล้วมีอีกเหตุการณ์แทรกขึ้นมาอย่างกะทันหัน (the fire alarm suddenly went off — Past Simple) ต้องใช้ Past Continuous (was/were + V.ing)",
+      "trapCaught": "ตัวหลอกคือ ข. conducted ที่เป็น Past Simple เหมือนข้างหลัง ทำให้เผลอเลือกเพราะเห็นเป็นอดีตเหมือนกัน แต่หลัง While ต้องเน้นเหตุการณ์ที่ 'กำลังทำอยู่' จึงต้องใช้ was/were + V.ing",
+      "tutorTrick": "ท่องสั้นๆ สไตล์ครูอ้น: 'กำลังทำ (was/were + V.ing) — แทรกปัง! (V.2)' และหลัง While มักคู่กับ Past Continuous เสมอ",
+      "keyConcept": "Past Continuous Tense ใช้คู่กับ Past Simple เพื่อบอกเหตุการณ์ที่กำลังดำเนินอยู่ในอดีตแล้วมีเหตุการณ์สั้นๆ เข้ามาแทรก"
+    },
+    "verified": true
+  },
+  {
+    "id": 974,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Tenses & Time Markers (Past Perfect)",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "By the time the school director arrived at the auditorium, the opening ceremony ________.",
+    "options": [
+      "ก. already begins",
+      "ข. has already begun",
+      "ค. will already begin",
+      "ง. had already begun"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. had already begun เพราะมีโครงสร้าง By the time + Past Simple (arrived) แสดงว่าพิธีเปิดได้เริ่มไป 'ก่อนหน้า' ที่ ผอ. จะมาถึง (เกิดก่อนในอดีต = Past Perfect: had + V.3)",
+      "trapCaught": "กับดักคือ ข. has already begun (Present Perfect) ที่หน้าตาคล้ายกันมาก แต่ในประโยคนี้ arrived เป็นอดีตไปแล้ว จึงต้องถอยเป็น had + V.3 ไม่ใช่ has + V.3",
+      "tutorTrick": "จำคู่แฝดเวลาสอบ: 'By the time + V.2 คู่กับ had + V.3' (อดีตซ้อนอดีต เกิดก่อนใช้ had + V.3 เกิดทีหลังใช้ V.2)",
+      "keyConcept": "Past Perfect Tense (S + had + V.3) ใช้กับเหตุการณ์ที่เกิดขึ้นและเสร็จสิ้นก่อนอีกเหตุการณ์หนึ่งในอดีต"
+    },
+    "verified": true
+  },
+  {
+    "id": 975,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Tenses & Time Markers (Future Perfect)",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "By the end of next month, all teachers in this district ________ the digital literacy training course.",
+    "options": [
+      "ก. will have completed",
+      "ข. have completed",
+      "ค. completed",
+      "ง. are completing"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. will have completed เพราะมีคำบอกเวลา By + อนาคต (By the end of next month = ภายในสิ้นเดือนหน้า) ซึ่งบ่งบอกว่าเหตุการณ์จะทำเสร็จสมบูรณ์ก่อนถึงจุดเวลานั้นในอนาคต จึงต้องใช้ Future Perfect (will have + V.3)",
+      "trapCaught": "หลายคนเห็น next month แล้วเผลอเลือก ง. are completing หรือเห็นคำว่าเสร็จแล้วเลยเลือก ข. have completed แต่คีย์เวิร์ดตัวจริงคือ 'By + อนาคต' ที่บังคับใช้ Future Perfect",
+      "tutorTrick": "สูตรลัดครูอ้น: 'By + เวลาในอนาคต = will have + V.3' (ภายใน...จะทำเสร็จแล้ว) ออกสอบ ก.พ. และ ก.ค.ศ. บ่อยมาก!",
+      "keyConcept": "Future Perfect Tense (S + will have + V.3) ใช้กับเหตุการณ์ที่จะเสร็จสมบูรณ์ภายในจุดเวลาใดเวลาหนึ่งในอนาคต มักใช้คู่กับ By + future time"
+    },
+    "verified": true
+  },
+  {
+    "id": 976,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Tenses & Time Markers (Past Continuous + When)",
+    "isTrap": false,
+    "trapRate": "54%",
+    "question": "Mr. Somchai was preparing his lesson plan when the power ________ out.",
+    "options": [
+      "ก. goes",
+      "ข. has gone",
+      "ค. went",
+      "ง. is going"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. went เพราะประโยคหน้าเป็น Past Continuous (was preparing) กำลังเตรียมแผนการสอนอยู่ แล้วมีเหตุการณ์ไฟดับแทรกเข้ามาหลัง when ซึ่งต้องใช้ Past Simple (V.2 ของ go คือ went)",
+      "trapCaught": "ข้อนี้ถ้าไม่ดู Tense ข้างหน้าให้ดี อาจเผลอเลือก ก. goes หรือ ข. has gone ซึ่งเป็นปัจจุบัน ทั้งที่เหตุการณ์ทั้งหมดเกิดในอดีต",
+      "tutorTrick": "เช็กความสอดคล้องของเวลา (Tense Consistency): ข้างหน้าเป็น was/were (อดีต) ข้างหลังหลัง when ที่เป็นเหตุการณ์แทรกก็ต้องเป็นอดีต V.2 เสมอ!",
+      "keyConcept": "โครงสร้าง Past Continuous + when + Past Simple ใช้บอกเหตุการณ์ที่กำลังดำเนินอยู่แล้วมีเหตุการณ์อื่นเข้ามาขัดจังหวะในอดีต"
+    },
+    "verified": true
+  },
+  {
+    "id": 977,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Subject-Verb Agreement (Each of the + Plural Noun)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "Each of the candidates for the assistant teacher position ________ required to submit a teaching portfolio.",
+    "options": [
+      "ก. are",
+      "ข. were",
+      "ค. have been",
+      "ง. is"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. is เพราะประธานแท้จริงของประโยคคือ Each (แต่ละคน) ซึ่งเป็นเอกพจน์เสมอ แม้คำนามหลัง of (the candidates) จะเป็นพหูพจน์ก็ตาม กริยาจึงต้องผันเป็นเอกพจน์ (is)",
+      "trapCaught": "กับดักคลาสสิก! เห็น candidates เติม s แล้วรีบผันกริยาพหูพจน์ (are / were / have been) โดยลืมมองไปที่คำว่า Each ข้างหน้าสุด",
+      "tutorTrick": "จำกฎเหล็กครูอ้น: 'Each / Every / Either / Neither + of + นามพหูพจน์ = กริยาเอกพจน์เสมอ!' ตัดส่วนหลัง of ทิ้งในใจแล้วจะเห็นประธานตัวจริงทันที",
+      "keyConcept": "โครงสร้าง Each of + plural noun ถือว่าประธานคือ Each (เอกพจน์) จึงต้องใช้กริยาเอกพจน์เท่านั้น"
+    },
+    "verified": true
+  },
+  {
+    "id": 978,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Subject-Verb Agreement (Neither ... nor ...)",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "Neither the school principal nor the teachers ________ informed about the sudden schedule change yesterday.",
+    "options": [
+      "ก. was",
+      "ข. were",
+      "ค. is",
+      "ง. has been"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. were เพราะโครงสร้าง Neither A nor B ให้ผันกริยาตามประธานตัวที่อยู่ใกล้กริยามากที่สุด (ตัวหลังคือ the teachers ซึ่งเป็นพหูพจน์) และมีคำว่า yesterday จึงใช้ Past Simple Passive คือ were",
+      "trapCaught": "กับดัก 2 ชั้น: ชั้นแรกคือเผลอผันตาม the school principal (เอกพจน์) เลยเลือก ก. was ชั้นที่สองคือลืมดูคำว่า yesterday แล้วไปเลือกปัจจุบัน",
+      "tutorTrick": "สูตรครูอ้น: 'Either...or / Neither...nor / Not only...but also ให้ดูตัวใกล้กริยา (ตัวหลัง) เป็นหลัก!' ใกล้ใคร ผันตามคนนั้น!",
+      "keyConcept": "คำสันธานคู่ Neither...nor... ให้ผันกริยาตามประธานตัวที่ใกล้กริยาที่สุด (Proximity Rule)"
+    },
+    "verified": true
+  },
+  {
+    "id": 979,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Subject-Verb Agreement (as well as)",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "The head of the department, as well as two senior instructors, ________ attending the national education seminar today.",
+    "options": [
+      "ก. is",
+      "ข. are",
+      "ค. were",
+      "ง. have been"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. is เพราะเมื่อเชื่อมประธานด้วย as well as ให้ผันกริยาตามประธานตัวแรก (The head of the department = เอกพจน์) ส่วนวลี as well as two senior instructors เป็นเพียงส่วนขยาย ไม่นับรวมเป็นพหูพจน์",
+      "trapCaught": "กับดักตัวฉกาจ! คนส่วนใหญ่มักแปล as well as เหมือน and แล้วเอา 1+2 = 3 คน ไปเลือก ข. are ซึ่งเป็นข้อผิดพลาดที่ออกสอบทุกปี",
+      "tutorTrick": "จำกลุ่ม 'ยึดตัวหน้า': as well as, along with, together with, accompanied by, including — เจอพวกนี้ปุ๊บ ขีดฆ่าทิ้งพร้อมคำหลังมัน แล้วผันตาม 'ตัวหน้าสุด' เลยครับ!",
+      "keyConcept": "วลีเชื่อม as well as, together with, along with ไม่ทำให้ประธานกลายเป็นพหูพจน์ กริยาต้องผันตามประธานตัวแรกเสมอ"
+    },
+    "verified": true
+  },
+  {
+    "id": 980,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Subject-Verb Agreement (The number of vs A number of)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "The number of applicants taking the teacher recruitment exam this year ________ significantly higher than last year.",
+    "options": [
+      "ก. are",
+      "ข. were",
+      "ค. is",
+      "ง. have been"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. is เพราะโครงสร้าง The number of + นามพหูพจน์ แปลว่า 'จำนวนของ...' ประธานแท้จริงคือคำว่า number (จำนวน) ซึ่งเป็นเอกพจน์ กริยาจึงต้องเป็นเอกพจน์ (is ตามบริบท this year)",
+      "trapCaught": "กับดักคือสับสนระหว่าง The number of (กริยาเอกพจน์) กับ A number of (แปลว่า 'จำนวนมาก' = many ใช้กริยาพหูพจน์) รวมถึงเห็น applicants เติม s เลยเผลอเลือก ก. are",
+      "tutorTrick": "จำง่ายไม่มีวันลืม: 'The number = เอก (The เอก — จำนวนเดียว)' ส่วน 'A number = หู (A หู — หลายคน/many)'!",
+      "keyConcept": "The number of + plural noun + singular verb (เอกพจน์) ต่างจาก A number of + plural noun + plural verb (พหูพจน์)"
+    },
+    "verified": true
+  },
+  {
+    "id": 981,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Subject-Verb Agreement (Uncountable Nouns)",
+    "isTrap": true,
+    "trapRate": "69%",
+    "question": "The information provided in the official examination handbook ________ very helpful for first-time test takers.",
+    "options": [
+      "ก. are",
+      "ข. were",
+      "ค. have been",
+      "ง. is"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. is เพราะ information (ข้อมูล) เป็นคำนามนับไม่ได้ (Uncountable Noun) ซึ่งถือเป็นเอกพจน์เสมอ ต้องใช้กับกริยาเอกพจน์คือ is",
+      "trapCaught": "หลายคนคิดว่าข้อมูลในคู่มือมีหลายข้อ หลายหน้า เลยเผลอคิดว่าเป็นพหูพจน์แล้วเลือก ก. are หรือ ข. were",
+      "tutorTrick": "ลิสต์นามนับไม่ได้ตัวหลอกที่ต้องจำขึ้นใจ: information, news, furniture, equipment, advice, luggage, homework — พวกนี้ 'ห้ามเติม s และใช้กริยาเอกพจน์เสมอ'!",
+      "keyConcept": "คำนามนับไม่ได้ (Uncountable Nouns) เช่น information, news, furniture, advice ใช้กริยาเอกพจน์เสมอ"
+    },
+    "verified": true
+  },
+  {
+    "id": 982,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Passive Voice (Past Simple Passive)",
+    "isTrap": true,
+    "trapRate": "63%",
+    "question": "The new library building ________ by the provincial governor last Friday.",
+    "options": [
+      "ก. was officially opened",
+      "ข. officially opened",
+      "ค. has officially opened",
+      "ง. is officially opening"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. was officially opened เพราะประธานคือ The new library building (อาคารห้องสมุด) เป็นสิ่งไม่มีชีวิต ไม่สามารถทำพิธีเปิดเองได้ ต้อง 'ถูกเปิด' โดยผู้ว่าราชการจังหวัด (by the provincial governor) และมี last Friday เป็นอดีต จึงใช้ Past Simple Passive (was/were + V.3)",
+      "trapCaught": "ตัวหลอกคือ ข. officially opened ที่เป็น Active Voice เพราะภาษาไทยพูดว่า 'อาคารเปิดเมื่อวันศุกร์ที่แล้ว' ทำให้หลายคนแปลตรงตัวแล้วลืมใส่ was",
+      "tutorTrick": "เช็ก 2 จุดก่อนตอบ: 1) ประธานทำเองได้ไหม? (ตึกเปิดเองไม่ได้ = Passive: be + V.3) 2) เวลาไหน? (last Friday = อดีต -> was + V.3)",
+      "keyConcept": "Passive Voice (be + V.3) ใช้เมื่อประธานเป็นผู้ถูกกระทำ และมักมีคำว่า by + ผู้กระทำ ปรากฏในประโยค"
+    },
+    "verified": true
+  },
+  {
+    "id": 983,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Passive Voice with Modal Verbs",
+    "isTrap": true,
+    "trapRate": "66%",
+    "question": "All examination answer sheets must ________ to the proctor before leaving the test room.",
+    "options": [
+      "ก. submit",
+      "ข. be submitted",
+      "ค. submitted",
+      "ง. submitting"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. be submitted เพราะประธานคือ All examination answer sheets (กระดาษคำตอบทั้งหมด) ต้อง 'ถูกส่ง' ให้กรรมการคุมสอบ (Passive Voice) และอยู่หลัง Modal Verb (must) โครงสร้างจึงต้องเป็น must + be + V.3",
+      "trapCaught": "กับดักคือ ก. submit เพราะจำมาว่าหลัง must ต้องตามด้วย V.1 เลยรีบกา submit ทันทีโดยลืมเช็กว่ากระดาษคำตอบเดินไปส่งตัวเองไม่ได้!",
+      "tutorTrick": "หลัง Modal (can, will, must, should) มี 2 แบบ: ถ้าประธานทำเองใช้ 'Modal + V.1' ถ้าประธานถูกกระทำใช้ 'Modal + be + V.3' เสมอ!",
+      "keyConcept": "Passive Voice กับกริยาช่วย Modal Verb ใช้โครงสร้าง Modal + be + V.3"
+    },
+    "verified": true
+  },
+  {
+    "id": 984,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Participle Adjectives (-ing vs -ed)",
+    "isTrap": true,
+    "trapRate": "65%",
+    "question": "Many students found the new interactive science lesson extremely ________.",
+    "options": [
+      "ก. excite",
+      "ข. excited",
+      "ค. exciting",
+      "ง. excitement"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. exciting เพราะในโครงสร้าง find + กรรม + adjective คำคุณศัพท์ในช่องว่างขยายกรรมคือ the new interactive science lesson (บทเรียนวิทยาศาสตร์) ซึ่งทำหน้าที่ 'ก่อให้เกิดความตื่นเต้น / น่าตื่นเต้น' จึงต้องใช้รูป -ing (exciting)",
+      "trapCaught": "กับดักคือเห็นคำว่า Many students (คน) อยู่ข้างหน้าสุด เลยเผลอเลือก ข. excited โดยไม่ดูว่าคำคุณศัพท์นี้กำลังขยาย 'บทเรียน' ไม่ใช่ขยาย 'นักเรียน'",
+      "tutorTrick": "จำง่ายๆ สไตล์ครูอ้น: '-ing = น่า... (สิ่งที่เป็นตัวสร้างความรู้สึก)' ส่วน '-ed = รู้สึก... (ผู้ที่รับความรู้สึก)' ข้อนี้บทเรียน 'น่าตื่นเต้น' = exciting!",
+      "keyConcept": "Present Participle (-ing) ใช้เป็นคุณศัพท์บอกลักษณะที่ก่อให้เกิดความรู้สึก (น่า...) ส่วน Past Participle (-ed) ใช้บอกความรู้สึกของผู้รับ (รู้สึก...)"
+    },
+    "verified": true
+  },
+  {
+    "id": 985,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Participle Adjectives (-ed for Feelings)",
+    "isTrap": false,
+    "trapRate": "58%",
+    "question": "The teachers were ________ by the remarkable improvement in their students' reading scores.",
+    "options": [
+      "ก. amazed",
+      "ข. amazing",
+      "ค. amaze",
+      "ง. amazement"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. amazed เพราะประธานคือ The teachers (คุณครู — คน) เป็นผู้ที่ 'รู้สึกทึ่ง/ประหลาดใจ' ต่อพัฒนาการคะแนนการอ่านของนักเรียน จึงต้องใช้ Participle Adjective รูป -ed (amazed)",
+      "trapCaught": "หลายคนสับสนเลือก ข. amazing เพราะคุ้นปากกับคำว่า amazing มากกว่า แต่ถ้าพูดว่า The teachers were amazing จะแปลว่าครูเป็นคนที่น่าทึ่ง ซึ่งขัดกับบริบท by the remarkable improvement...",
+      "tutorTrick": "เห็น 'คน + V. to be + ____ + by/at/with...' ส่วนใหญ่บอกความรู้สึกของคนคนนั้น ให้เลือก '-ed' ได้เลย เช่น amazed by, surprised at, bored with!",
+      "keyConcept": "Past Participle Adjective (-ed) ใช้บรรยายความรู้สึกของบุคคล เช่น amazed, surprised, interested, bored"
+    },
+    "verified": true
+  },
+  {
+    "id": 986,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "If-Clauses Type 1 (Real Future Condition)",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "If the committee ________ the budget proposal today, the school will renovate the computer lab next semester.",
+    "options": [
+      "ก. approved",
+      "ข. will approve",
+      "ค. had approved",
+      "ง. approves"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. approves เพราะประโยคผลลัพธ์ใช้ will renovate (If-Clause Type 1: เงื่อนไขที่เป็นไปได้จริงในอนาคต) ดังนั้นในประโยคเงื่อนไขหลัง If ต้องใช้ Present Simple (V.1) และประธาน the committee เป็นเอกพจน์ จึงเติม s เป็น approves",
+      "trapCaught": "กับดักอันดับ 1 ของ If-Clause Type 1 คือ ข. will approve เพราะแปลเป็นไทยว่า 'ถ้าคณะกรรมการจะอนุมัติ' แต่กฎเหล็กภาษาอังกฤษห้ามใส่ will ในประโยค If เด็ดขาด!",
+      "tutorTrick": "ท่องคาถาครูอ้น: 'If + V.1 (ห้ามมี will!), ข้างหลัง will + V.1' เห็น will อยู่หลัง If เมื่อไร กากบาททิ้งทันที!",
+      "keyConcept": "If-Clause Type 1 (เงื่อนไขที่เป็นไปได้จริง): If + Present Simple, S + will/can/may + V.1"
+    },
+    "verified": true
+  },
+  {
+    "id": 987,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "If-Clauses Type 2 (Unreal Present Condition)",
+    "isTrap": true,
+    "trapRate": "67%",
+    "question": "If I ________ you, I would review the education law summaries every morning before the exam.",
+    "options": [
+      "ก. am",
+      "ข. were",
+      "ค. have been",
+      "ง. will be"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. were เพราะประโยคผลลัพธ์ใช้ would review (would + V.1) ซึ่งเป็น If-Clause Type 2 (สมมติสิ่งที่ตรงข้ามความจริงในปัจจุบัน: ถ้าฉันเป็นคุณ) จึงต้องใช้ Past Simple ในประโยค If และสำหรับ V. to be ใน Type 2 มาตรฐานข้อสอบใช้ were กับประธานทุกตัวรวมถึง I",
+      "trapCaught": "หลายคนเห็นประธาน I แล้วลังเลไม่กล้าเลือก were หรือเผลอเลือก ก. am เพราะคิดว่าเป็นเรื่องปัจจุบัน",
+      "tutorTrick": "จำวลีทองคำ: 'If I were you, I would...' (ถ้าฉันเป็นเธอ ฉันจะ...) ใช้ were เสมอในสนามสอบมาตรฐาน ก.ค.ศ.!",
+      "keyConcept": "If-Clause Type 2 (สมมติตรงข้ามความจริงปัจจุบัน): If + S + V.2 / were, S + would/could + V.1"
+    },
+    "verified": true
+  },
+  {
+    "id": 988,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "If-Clauses Type 3 (Unreal Past Condition)",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "If he had checked the exam room number carefully, he ________ late for the test yesterday.",
+    "options": [
+      "ก. will not be",
+      "ข. would not be",
+      "ค. would not have been",
+      "ง. had not been"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. would not have been เพราะประโยคเงื่อนไขเป็น If + had checked (Past Perfect) และมีคำว่า yesterday ยืนยันว่าเป็นเรื่องอดีต (If-Clause Type 3: สมมติตรงข้ามความจริงในอดีต) ประโยคผลลัพธ์จึงต้องใช้ would + have + V.3",
+      "trapCaught": "กับดักคือ ข. would not be (Type 2) ที่สั้นกว่าและดูคุ้นตา แต่ข้อนี้มีทั้ง had checked และ yesterday จึงต้องใช้ Type 3 เต็มรูปคือ would not have been",
+      "tutorTrick": "สูตรจับคู่ 3 แบบห้ามสลับ: Type 1 (V.1 — will V.1) | Type 2 (V.2 — would V.1) | Type 3 (had V.3 — would have V.3) จำแค่ 3 คู่นี้เก็บคะแนนเต็ม!",
+      "keyConcept": "If-Clause Type 3 (สมมติตรงข้ามความจริงในอดีต): If + S + had + V.3, S + would/could + have + V.3"
+    },
+    "verified": true
+  },
+  {
+    "id": 989,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Gerund vs Infinitive (look forward to + V.ing)",
+    "isTrap": true,
+    "trapRate": "81%",
+    "question": "We look forward to ________ from you regarding the scholarship application results.",
+    "options": [
+      "ก. hearing",
+      "ข. hear",
+      "ค. heard",
+      "ง. be heard"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. hearing เพราะคำว่า to ในสำนวน look forward to (ตั้งตารอคอย) ทำหน้าที่เป็นคำบุพบท (Preposition) ไม่ใช่ infinitive marker จึงต้องตามด้วยคำนามหรือ Gerund (V.ing) เสมอ",
+      "trapCaught": "กับดักระดับตำนานที่มีคนตกหลุมพรางเกิน 80%! เห็นคำว่า to ปุ๊บ สมองสั่งกา ข. hear (V.1) ทันทีโดยลืมว่า look forward to เป็นข้อยกเว้นที่ต้องตามด้วย V.ing",
+      "tutorTrick": "ท่องกลุ่ม 'to บุพบท + V.ing' ออกสอบบ่อยสุด: look forward to, be used to, get used to, object to, be accustomed to, be committed to — เจอปุ๊บซัด V.ing ปั๊บ!",
+      "keyConcept": "วลี look forward to + V.ing / Noun (คำว่า to เป็น preposition จึงตามด้วย Gerund เสมอ)"
+    },
+    "verified": true
+  },
+  {
+    "id": 990,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Gerund vs Infinitive (be used to vs used to)",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "Having taught in a rural school for ten years, Kru Pim is used to ________ long distances every day.",
+    "options": [
+      "ก. travel",
+      "ข. traveled",
+      "ค. travels",
+      "ง. traveling"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. traveling เพราะโครงสร้าง be used to (is used to) แปลว่า 'เคยชินกับ' ซึ่ง to เป็นบุพบท ต้องตามด้วย Gerund (V.ing) หรือคำนามเสมอ",
+      "trapCaught": "กับดักคือ ก. travel เพราะจำสับสนกับ used to + V.1 (เคยทำในอดีตแต่ตอนนี้เลิกแล้ว) โดยลืมสังเกตว่าข้อนี้มีคำว่า 'is' นำหน้า used to อยู่!",
+      "tutorTrick": "แยกให้ขาดใน 2 วิ: 'used to + V.1' (ไม่มี be = เคยทำในอดีต) แต่ถ้ามี 'be/get used to + V.ing' (มี be/get = เคยชินกับ) ข้อนี้มี is -> ตอบ V.ing!",
+      "keyConcept": "be/get used to + V.ing/Noun (เคยชินกับ) ต่างจาก used to + V.1 (เคยทำเป็นประจำในอดีต)"
+    },
+    "verified": true
+  },
+  {
+    "id": 991,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Gerund vs Infinitive (stop to do vs stop doing)",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "After driving for three hours straight, the teacher stopped ________ a cup of coffee at a rest area.",
+    "options": [
+      "ก. buying",
+      "ข. to buy",
+      "ค. bought",
+      "ง. buy"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. to buy เพราะบริบทบอกว่าขับรถติดต่อกันมา 3 ชั่วโมงแล้ว จึง 'แวะหยุด (ขับรถ) เพื่อซื้อกาแฟ' ที่จุดพักรถ ซึ่งตรงกับโครงสร้าง stop + to V.1 (หยุดทำสิ่งหนึ่งเพื่อไปทำอีกสิ่งหนึ่ง)",
+      "trapCaught": "กับดักคือ ก. buying เพราะถ้าใช้ stop buying a cup of coffee จะแปลว่า 'เลิกซื้อกาแฟแล้ว' ซึ่งไม่สอดคล้องกับการขับรถเหนื่อยๆ มา 3 ชั่วโมงแล้วแวะจุดพักรถ",
+      "tutorTrick": "จำความต่างของ stop ให้แม่น: 'stop + V.ing = เลิกทำสิ่งนั้นถาวร/หยุดทำสิ่งนั้น' (เช่น stop smoking) แต่ 'stop + to V.1 = หยุดแวะเพื่อทำอีกอย่าง'!",
+      "keyConcept": "กริยา stop เปลี่ยนความหมายตามรูปที่ตามมา: stop + V.ing (หยุด/เลิกทำสิ่งนั้น) vs stop + to V.1 (หยุดกิจกรรมเดิมเพื่อทำอีกสิ่งหนึ่ง)"
+    },
+    "verified": true
+  },
+  {
+    "id": 992,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Conjunctions & Prepositions (Despite vs Although)",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "________ the heavy rain, all examinees arrived at the test center on time.",
+    "options": [
+      "ก. Although",
+      "ข. Even though",
+      "ค. Despite",
+      "ง. Whereas"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. Despite เพราะข้อความหลังช่องว่างคือ the heavy rain ซึ่งเป็นกลุ่มคำนาม (Noun Phrase) ไม่มีกริยา จึงต้องใช้คำบุพบทบอกความขัดแย้งคือ Despite (หรือ In spite of)",
+      "trapCaught": "กับดักคือ ก. Although และ ข. Even though ที่แปลว่า 'ถึงแม้ว่า' เหมือนกันเป๊ะ แต่ทั้งสองคำเป็นคำสันธาน (Conjunction) ต้องตามด้วยประโยคที่มีประธาน + กริยา (S + V) เท่านั้น",
+      "tutorTrick": "สูตรแยกคำขัดแย้งของครูอ้น: 'Although / Though / Even though + ประโยค (S+V)' แต่ 'Despite / In spite of + คำนาม/V.ing' และจำไว้ว่าห้ามใช้ Despite of เด็ดขาด!",
+      "keyConcept": "Despite / In spite of เป็นคำบุพบทตามด้วย Noun Phrase หรือ V.ing ส่วน Although / Even though / Whereas เป็นคำสันธานตามด้วย Clause (S + V)"
+    },
+    "verified": true
+  },
+  {
+    "id": 993,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Conjunctions & Prepositions (Because of vs Because)",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "The outdoor sports day was postponed ________ the severe tropical storm.",
+    "options": [
+      "ก. because of",
+      "ข. because",
+      "ค. since",
+      "ง. as"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. because of เพราะคำที่ตามหลังช่องว่างคือ the severe tropical storm ซึ่งเป็นกลุ่มคำนาม (Noun Phrase) ไม่มีกริยา จึงต้องใช้คำบุพบทบอกเหตุผลคือ because of (หรือ due to / owing to)",
+      "trapCaught": "กับดักคือ ข. because, ค. since และ ง. as ที่ล้วนแปลว่า 'เพราะว่า' เหมือนกันหมด แต่ทั้ง 3 คำเป็นคำสันธานที่ต้องตามด้วยประโยคเต็ม (S + V) จึงใช้กับคำนามลอยๆ ไม่ได้",
+      "tutorTrick": "เจอตัวเลือก because / since / as อยู่ด้วยกัน ให้สงสัยไว้ก่อนเลยว่า 3 ตัวนี้ใช้เหมือนกัน (ตามด้วย S+V) ตัดทิ้งยกแผง แล้วตอบตัวที่ต่างคือ because of (+ คำนาม)!",
+      "keyConcept": "because of / due to / owing to + Noun Phrase ส่วน because / since / as + Clause (S + V)"
+    },
+    "verified": true
+  },
+  {
+    "id": 994,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Comparison (Double Comparative: The more ... the more ...)",
+    "isTrap": true,
+    "trapRate": "66%",
+    "question": "The more consistently you practice mock exams, ________ you will become on the actual test day.",
+    "options": [
+      "ก. the most confident",
+      "ข. the more confident",
+      "ค. more confident",
+      "ง. most confident"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. the more confident เพราะเป็นโครงสร้างการเปรียบเทียบขั้นกว่าคู่ขนาน (Double Comparative: ยิ่ง...ก็ยิ่ง...) คือ 'The + ขั้นกว่า ..., the + ขั้นกว่า ...' เมื่อหน้าประโยคขึ้นต้นด้วย The more... ส่วนหลังจึงต้องเป็น the more confident",
+      "trapCaught": "กับดัก 2 จุด: ก. the most confident (เห็น the แล้วเผลอนึกถึงขั้นสุด) และ ค. more confident (ลืมใส่ the ข้างหน้าขั้นกว่า)",
+      "tutorTrick": "จำโครงสร้าง 'ยิ่ง...ยิ่ง...' ให้ขึ้นใจ: 'The ขั้นกว่า..., the ขั้นกว่า...' ต้องมี 'the' นำหน้าขั้นกว่าทั้งสองฝั่ง ห้ามหลุด the และห้ามหลงไปใช้ most!",
+      "keyConcept": "Double Comparative ใช้โครงสร้าง The + comparative + S + V, the + comparative + S + V แปลว่า 'ยิ่ง...ก็ยิ่ง...'"
+    },
+    "verified": true
+  },
+  {
+    "id": 995,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Grammar & Structure",
+    "subtopic": "Relative Pronouns (whose vs who/which/whom)",
+    "isTrap": true,
+    "trapRate": "68%",
+    "question": "The teacher ________ research paper won the national award will give a lecture next week.",
+    "options": [
+      "ก. who",
+      "ข. whom",
+      "ค. which",
+      "ง. whose"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — โครงสร้างและไวยากรณ์ภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. whose เพราะเชื่อมคำนามคน (The teacher) เข้ากับคำนามที่แสดงความเป็นเจ้าของ (research paper = งานวิจัย 'ของครูคนนั้น') จึงต้องใช้ Relative Pronoun แสดงความเป็นเจ้าของคือ whose",
+      "trapCaught": "กับดักคือ ก. who เพราะเห็น The teacher เป็นคนแล้วรีบเลือก who โดยไม่ได้ดูว่าหลังช่องว่างเป็นคำนาม (research paper) ไม่ใช่คำกริยา!",
+      "tutorTrick": "เช็กหลังช่องว่าง 1 วินาที: 'คน + who + กริยา' | 'คน + whom + ประธาน+กริยา' | 'คน + whose + คำนามที่เป็นของเขา' ข้อนี้หลังช่องว่างเป็น research paper (นาม) -> ตอบ whose ทันที!",
+      "keyConcept": "whose + Noun ใช้เป็น Relative Pronoun แสดงความเป็นเจ้าของ (ของ...ซึ่ง) ใช้ได้กับทั้งคน สัตว์ และสิ่งของ"
+    },
+    "verified": true
+  },
+  {
+    "id": 996,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Reading: Main Idea",
+    "isTrap": true,
+    "trapRate": "64%",
+    "question": "Read the school email and answer the question:\n\"Dear Teachers, Please be informed that the school Wi-Fi network will undergo scheduled maintenance this Friday from 9:00 a.m. to 12:00 p.m. During this period, internet access in all classrooms will be unavailable. Teachers are advised to download teaching slides and prepare offline activities in advance. Regular service will resume in the afternoon.\"\nWhat is the main purpose of this email?",
+    "options": [
+      "ก. To notify teachers of a temporary Wi-Fi outage and suggest preparation",
+      "ข. To announce that Friday morning classes are canceled",
+      "ค. To request teachers to upgrade their classroom computers",
+      "ง. To complain about the slow internet speed at school"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ก. เพราะอีเมลแจ้งเตือนการปิดปรับปรุงระบบ Wi-Fi ชั่วคราว (9:00–12:00 น. วันศุกร์) และแนะนำให้ครูดาวน์โหลดสไลด์หรือเตรียมกิจกรรมแบบออฟไลน์ล่วงหน้า",
+      "trapCaught": "ข้อ ข. เป็นตัวลวงยอดฮิต อีเมลไม่ได้บอกว่ายกเลิกคาบเรียน แต่ให้เตรียมสอนแบบออฟไลน์แทน ส่วนข้อ ค. และ ง. ไม่มีกล่าวถึงในข้อความ",
+      "tutorTrick": "สูตรครูอ้นหา Main Idea อีเมลโรงเรียน: อ่านประโยคแรกหลัง Please be informed that... (แจ้งเรื่องอะไร) + ประโยคคำแนะนำ (advised to...) จะได้คำตอบเป๊ะทันที",
+      "keyConcept": "Main Idea / Purpose ของประกาศหรืออีเมลทางการมักสรุปรวม 2 ส่วน คือ เหตุการณ์ที่กำลังจะเกิด + สิ่งที่ผู้รับควรปฏิบัติ"
+    },
+    "verified": true
+  },
+  {
+    "id": 997,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Reading: Specific Detail",
+    "isTrap": true,
+    "trapRate": "68%",
+    "question": "Read the library notice and answer the question:\n\"MIDTERM EXAM WEEK HOURS: From May 18 to May 22, the school library will remain open until 7:00 p.m. instead of the usual 4:30 p.m. Students may borrow up to five books at a time, except reference books, which must be used inside the library only. Late returns will incur a fine of 5 baht per day per item.\"\nAccording to the notice, which statement is TRUE?",
+    "options": [
+      "ก. Students can borrow reference books for five days during exam week.",
+      "ข. The library extends its closing time by two and a half hours during exam week.",
+      "ค. Late fines are waived for students during the midterm exam period.",
+      "ง. The library normally stays open until 7:00 p.m. on weekdays."
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ข. เพราะเวลาปิดปกติคือ 4:30 p.m. (16.30 น.) แต่ช่วงสอบกลางภาคเปิดถึง 7:00 p.m. (19.00 น.) ซึ่งขยายเวลาเพิ่ม 2 ชั่วโมงครึ่ง (two and a half hours) พอดี",
+      "trapCaught": "ข้อ ก. หลอกตรงคำว่า except reference books (ยกเว้นหนังสืออ้างอิง ห้ามยืมออกนอกห้องสมุด) ข้อ ค. หลอกว่ายกเว้นค่าปรับ แต่ความจริงปรับวันละ 5 บาทต่อเล่ม และข้อ ง. สลับเวลาปกติกับเวลาช่วงสอบ",
+      "tutorTrick": "เจอโจทย์ Specific Detail ที่มีตัวเลขเวลา ให้ลองลบเลขในใจเร็วๆ (7:00 - 4:30 = 2.5 ชม.) และวงกลมคำข้อยกเว้นอย่าง except / only เสมอ",
+      "keyConcept": "Specific Detail Question มักทดสอบการเทียบข้อมูลแบบ Paraphrase (เปลี่ยนคำพูดจาก 4:30 to 7:00 เป็น extends by two and a half hours)"
+    },
+    "verified": true
+  },
+  {
+    "id": 998,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Reading: Inference",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "Read the short news item and answer the question:\n\"Last weekend, over 300 teachers from remote provinces attended a free digital literacy workshop hosted by the Ministry of Education. Although many participants initially struggled with cloud-based grading tools, by Sunday afternoon more than 90 percent had successfully created their own online quizzes.\"\nWhat can be inferred from this passage?",
+    "options": [
+      "ก. All teachers were already experts in cloud-based tools before attending.",
+      "ข. The workshop required participants to pay a small registration fee.",
+      "ค. The workshop was effective in helping teachers improve their digital skills.",
+      "ง. Fewer than half of the teachers completed the online quiz activity."
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ค. สามารถอนุมาน (infer) ได้ว่าการอบรมมีประสิทธิภาพ เพราะตอนแรกครูจำนวนมากยังติดขัด (initially struggled) แต่พอถึงบ่ายวันอาทิตย์ กว่า 90% สามารถสร้างแบบทดสอบออนไลน์เองได้สำเร็จ",
+      "trapCaught": "ข้อ ก. ขัดกับ initially struggled, ข้อ ข. ขัดกับคำว่า free workshop และข้อ ง. ขัดกับ more than 90 percent",
+      "tutorTrick": "โจทย์ Inference ห้ามคิดเกินเนื้อเรื่อง! ให้ดู 'จุดเริ่มต้น vs ผลลัพธ์' (จากทำไม่ได้ → ทำได้เกิน 90% = การอบรมได้ผลดี/effective)",
+      "keyConcept": "Inference (การอนุมาน) คือการสรุปความหมายที่ซ่อนอยู่โดยอ้างอิงหลักฐานตรงจากบทความ ไม่ใช่การเดาเองนอกเรื่อง"
+    },
+    "verified": true
+  },
+  {
+    "id": 999,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Reading: Pronoun Reference",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "Read the school memo and answer the question:\n\"The Student Council has placed green recycling bins near every classroom building. Students are encouraged to rinse plastic bottles before dropping them into the bins so that janitors can sort them more easily. Once collected, they will be sold to a local recycling center to fund school sports equipment.\"\nIn the last sentence, what does the pronoun \"they\" refer to?",
+    "options": [
+      "ก. The Student Council members",
+      "ข. The school janitors",
+      "ค. The classroom buildings",
+      "ง. The plastic bottles"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ง. เพราะประโยคสุดท้ายระบุว่า 'Once collected, they will be sold to a local recycling center' (เมื่อรวบรวมแล้ว พวกมันจะถูกนำไปขายให้ศูนย์รีไซเคิล) สิ่งที่ถูกนำไปขายรีไซเคิลคือขวดพลาสติก (plastic bottles)",
+      "trapCaught": "ตัวลวงคือข้อ ข. (janitors) เพราะอยู่ใกล้กับประโยคสุดท้ายมากที่สุด แต่ภารโรงไม่ได้ถูกนำไปขายที่ศูนย์รีไซเคิลแน่นอน!",
+      "tutorTrick": "สูตรครูอ้นแก้ Pronoun Reference: เอาตัวเลือกไปแทนที่คำสรรพนามแล้วแปลความหมายทันที — 'ขวดพลาสติกจะถูกขายให้ศูนย์รีไซเคิล' สมเหตุสมผล 100%",
+      "keyConcept": "Pronoun Reference ต้องสอดคล้องทั้งพจน์ (เอกพจน์/พหูพจน์) และตรรกะความหมายของกริยาที่ตามมา (be sold to a recycling center)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1000,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Reading: Vocabulary in Context",
+    "isTrap": false,
+    "trapRate": "48%",
+    "question": "Read the announcement and answer the question:\n\"Attention all staff and students: The annual fire drill will take place this Wednesday at 10:15 a.m. Participation is mandatory for everyone on campus. Anyone who fails to evacuate the building promptly will be recorded by the safety committee.\"\nThe word \"mandatory\" is closest in meaning to ______.",
+    "options": [
+      "ก. required",
+      "ข. optional",
+      "ค. temporary",
+      "ง. dangerous"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ก. required (จำเป็นต้องทำ/บังคับ) สอดคล้องกับบริบทประโยคถัดมาที่ว่า ใครไม่อพยพออกจากอาคารทันทีจะถูกคณะกรรมการความปลอดภัยจดบันทึกไว้",
+      "trapCaught": "ข้อ ข. optional (ไม่บังคับ/เลือกได้) เป็นคำตรงข้าม (Antonym) ซึ่งข้อสอบมักเอามาดักคนที่จำความหมายสลับกัน",
+      "tutorTrick": "จำคำคู่ฝาแฝดออกสอบบ่อย: mandatory = compulsory = required (บังคับ) ตรงข้ามกับ optional = voluntary (สมัครใจ)",
+      "keyConcept": "Vocabulary in Context ให้ดูประโยคขยายความด้านหลังเป็นเบาะแส (Context Clue) เช่น การลงโทษหรือจดบันทึกบ่งชี้ว่าเป็นข้อบังคับ"
+    },
+    "verified": true
+  },
+  {
+    "id": 1001,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Reading: Purpose & Tone",
+    "isTrap": false,
+    "trapRate": "52%",
+    "question": "Read the letter to parents and answer the question:\n\"Dear Parents, Choosing a future career is one of the most exciting yet challenging decisions for teenagers. We warmly invite you and your child to attend our Annual Career Guidance Fair this Saturday. University advisors and professionals from 20 fields will be ready to answer all your questions.\"\nWhat is the tone of this letter?",
+    "options": [
+      "ก. Critical and disappointed",
+      "ข. Welcoming and encouraging",
+      "ค. Urgent and fearful",
+      "ง. Humorous and sarcastic"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ข. Welcoming and encouraging (เป็นมิตรต้อนรับและให้กำลังใจ) เห็นได้จากถ้อยคำอย่าง exciting, warmly invite และ ready to answer all your questions",
+      "trapCaught": "ข้อ ก. (วิจารณ์/ผิดหวัง), ข้อ ค. (เร่งด่วน/หวาดกลัว) และข้อ ง. (ตลก/ประชดประชัน) เป็นโทนลบหรือโทนล้อเลียนซึ่งไม่ตรงกับจดหมายเชิญผู้ปกครองเลย",
+      "tutorTrick": "ดูคำคุณศัพท์/กริยาวิเศษณ์บอกอารมณ์ (Tone Words): เจอ 'warmly invite' และ 'ready to answer' ฟันธงโทนบวก Welcoming ทันที",
+      "keyConcept": "Tone of Passage วัดจากการเลือกใช้คำ (Word Choice) ของผู้เขียนว่าเป็นเชิงบวก (Positive), กลาง (Neutral) หรือเชิงลบ (Negative)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1002,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Reading: Specific Detail",
+    "isTrap": true,
+    "trapRate": "66%",
+    "question": "Read the science laboratory sign and answer the question:\n\"LABORATORY SAFETY RULES: 1. Safety goggles and closed-toe shoes must be worn at all times. 2. Food and drinks are strictly prohibited inside the lab. 3. Report any broken glassware or chemical spills to the teacher immediately—never attempt to clean up hazardous spills yourself.\"\nWhat should a student do if a chemical is spilled in the lab?",
+    "options": [
+      "ก. Wipe it up quickly with paper towels before class ends",
+      "ข. Leave the laboratory quietly without telling anyone",
+      "ค. Inform the teacher right away instead of cleaning it themselves",
+      "ง. Wash the area with drinking water from their water bottle"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ค. เพราะกฎข้อ 3 ระบุชัดเจนว่าให้แจ้งครูทันที (Report... to the teacher immediately) และห้ามทำความสะอาดสารเคมีอันตรายด้วยตนเอง (never attempt to clean up hazardous spills yourself)",
+      "trapCaught": "ข้อ ก. กับ ง. ขัดกับกฎโดยตรง (ห้ามเช็ดเอง และห้ามนำอาหาร/น้ำดื่มเข้าห้องแล็บ) ส่วนข้อ ข. ขัดกับคำสั่งให้รายงานทันที",
+      "tutorTrick": "สังเกตการเปลี่ยนรูปคำ (Paraphrase): report immediately = inform right away / never clean up yourself = instead of cleaning it themselves",
+      "keyConcept": "การอ่านป้ายกฎระเบียบ (Signs & Rules) ต้องจับคู่คำสั่งห้าม (prohibited / never) และคำสั่งให้ปฏิบัติ (must / immediately) ให้แม่น"
+    },
+    "verified": true
+  },
+  {
+    "id": 1003,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Reading: Main Idea",
+    "isTrap": false,
+    "trapRate": "54%",
+    "question": "Read the short article and answer the question:\n\"Recent educational studies show that secondary students lose focus after about 20 minutes of continuous lecture. When teachers insert a three-minute 'brain break'—such as stretching or a quick partner discussion—students return to the lesson with higher concentration and better memory retention.\"\nWhat is the main idea of this passage?",
+    "options": [
+      "ก. Secondary school classes should be shortened to 20 minutes.",
+      "ข. Stretching exercises are only suitable for physical education classes.",
+      "ค. Lectures are no longer allowed in modern secondary schools.",
+      "ง. Brief brain breaks help students stay focused and remember lessons better."
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ง. เพราะบทความสรุปว่าเมื่อครูแทรกเวลาพักสมองสั้นๆ 3 นาที (brain break) นักเรียนจะกลับมามีสมาธิสูงขึ้นและจำบทเรียนได้ดีขึ้น",
+      "trapCaught": "ข้อ ก. และ ค. ตีความสุดโต่งเกินจริง (Too Extreme) เช่น บอกว่าต้องลดเวลาเรียนเหลือ 20 นาที หรือห้ามสอนบรรยายเลย ซึ่งเป็นตัวลวงคลาสสิกของข้อสอบ Reading",
+      "tutorTrick": "ตัดช้อยส์ที่มีคำสุดโต่งอย่าง only, never, no longer ทิ้งก่อน แล้วเลือกช้อยส์ที่ครอบคลุมทั้งเหตุ (brain break) และผล (focused & remember better)",
+      "keyConcept": "Main Idea ที่ดีต้องไม่แคบเกินไป (เช่น พูดถึงแค่การยืดเส้น) และไม่กว้างหรือสุดโต่งเกินข้อมูลในบทความ"
+    },
+    "verified": true
+  },
+  {
+    "id": 1004,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Reading: Inference",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "Read the principal's message and answer the question:\n\"Due to the heavy storm warning issued by the Meteorological Department, all after-school club activities today are canceled. School buses will depart at 3:45 p.m. sharp instead of 4:30 p.m. Parents who pick up their children by car are advised to arrive early and expect traffic delays near the main gate.\"\nWhat can be inferred from this message?",
+    "options": [
+      "ก. Students will leave school earlier than usual today for safety reasons.",
+      "ข. The school will remain closed for the entire week.",
+      "ค. After-school clubs have been moved to the main gate area.",
+      "ง. School buses will not operate today because of the storm."
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ก. เพราะยกเลิกกิจกรรมชมรมหลังเลิกเรียนและเลื่อนรถโรงเรียนออกเร็วขึ้นจาก 16.30 น. เป็น 15.45 น. เนื่องจากคำเตือนพายุฝนฟ้าคะนอง จึงสรุปได้ว่านักเรียนจะได้กลับบ้านเร็วกว่าปกติเพื่อความปลอดภัย",
+      "trapCaught": "ข้อ ง. หลอกแรงมาก! รถโรงเรียนไม่ได้งดวิ่ง (not operate) แต่แค่ 'ออกเร็วขึ้น' (depart at 3:45 instead of 4:30) ส่วนข้อ ข. ไม่มีการพูดถึงการปิดโรงเรียนทั้งสัปดาห์",
+      "tutorTrick": "สังเกตคำว่า instead of (แทนที่จะเป็น...) ในประกาศปรับเวลา: 3:45 instead of 4:30 = เร็วกว่าปกติ (earlier than usual)",
+      "keyConcept": "การอนุมานจากประกาศแจ้งเหตุฉุกเฉิน ต้องเชื่อมโยงสาเหตุ (heavy storm warning) กับมาตรการ (canceled clubs + earlier bus) เข้าด้วยกัน"
+    },
+    "verified": true
+  },
+  {
+    "id": 1005,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Reading: Vocabulary in Context",
+    "isTrap": true,
+    "trapRate": "65%",
+    "question": "Read the short news report and answer the question:\n\"After installing solar panels on three campus buildings last year, Hat Yai Model School reduced its monthly electricity bills substantially—cutting energy costs by nearly 40 percent. The savings are now being reinvested in new science equipment.\"\nThe word \"substantially\" is closest in meaning to ______.",
+    "options": [
+      "ก. slightly",
+      "ข. significantly",
+      "ค. accidentally",
+      "ง. temporarily"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ข. significantly (อย่างมีนัยสำคัญ/อย่างมาก) สอดคล้องกับเบาะแสหลังเครื่องหมายขีดยาว (—) ที่ขยายความว่าลดค่าไฟไปได้เกือบ 40 เปอร์เซ็นต์",
+      "trapCaught": "ข้อ ก. slightly (เล็กน้อย) เป็นคำตรงข้ามกับบริบทที่ลดได้ถึง 40% ส่วนข้อ ค. (โดยบังเอิญ) และ ง. (ชั่วคราว) ไม่เข้ากับความหมาย",
+      "tutorTrick": "เจอเครื่องหมายขีดยาว (—) หรือคำว่า such as หลังคำศัพท์ยาก ให้ยิ้มได้เลย เพราะข้อความหลังขีดนั้นคือ 'คำแปลใบ้' ที่คนออกข้อสอบวางไว้ให้!",
+      "keyConcept": "substantially = significantly = considerably (อย่างมาก/อย่างมีนัยสำคัญ) เป็นคำศัพท์ระดับ B2 ที่ออกสอบ ภาค ก บ่อยมาก"
+    },
+    "verified": true
+  },
+  {
+    "id": 1006,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Reading: Pronoun Reference",
+    "isTrap": true,
+    "trapRate": "69%",
+    "question": "Read the cafeteria notice and answer the question:\n\"Starting next Monday, the school cafeteria will introduce a cashless payment card system to speed up lunch lines. Each student will receive a smart card from their homeroom teacher. Please remind students not to fold or bend it, as damaged cards cannot be scanned at the food stalls.\"\nIn the last sentence, what does \"it\" refer to?",
+    "options": [
+      "ก. The school cafeteria",
+      "ข. The lunch line",
+      "ค. The smart card",
+      "ง. The food stall"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ค. The smart card เพราะประโยคเตือนว่าห้ามพับหรืองอมัน (not to fold or bend it) มิฉะนั้นบัตรที่เสียหาย (damaged cards) จะไม่สามารถสแกนที่ร้านอาหารได้",
+      "trapCaught": "ข้อ ก. และ ข. เป็นคำนามเอกพจน์เหมือนกัน แต่คุณไม่สามารถ 'พับหรืองอโรงอาหารหรือแถวซื้อข้าว' ได้แน่นอน",
+      "tutorTrick": "เช็กทั้งกริยาข้างหน้า (fold or bend) และคำขยายข้างหลัง (damaged cards) จะชี้เป้าตรงไปที่ smart card แบบไม่ต้องเดา",
+      "keyConcept": "เมื่อมีคำนามเอกพจน์หลายตัวในบทความ ให้ใช้กริยาและคำซ้ำ (damaged cards) ในประโยคเดียวกันช่วยยืนยัน Reference"
+    },
+    "verified": true
+  },
+  {
+    "id": 1007,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Reading: Purpose & Tone",
+    "isTrap": false,
+    "trapRate": "50%",
+    "question": "Read the school newsletter excerpt and answer the question:\n\"We sincerely apologize for the inconvenience caused by the postponement of our Annual Sports Day due to heavy flooding on the athletic field. The safety of our students always comes first. The event has been rescheduled to Friday, December 18, and all team schedules will remain unchanged.\"\nWhat is the main purpose of this message?",
+    "options": [
+      "ก. To announce the winners of the Annual Sports Day",
+      "ข. To ask students to help drain water from the athletic field",
+      "ค. To cancel all sports team practices for the rest of the year",
+      "ง. To apologize for delaying Sports Day and provide the new date"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ง. เพราะข้อความเปิดด้วยการขออภัยที่ต้องเลื่อนงานกีฬาสี (apologize... postponement) และแจ้งวันจัดงานใหม่คือวันศุกร์ที่ 18 ธันวาคม (rescheduled to Friday, December 18)",
+      "trapCaught": "คำศัพท์สำคัญคือ postponement (การเลื่อนออกไป) ซึ่งต่างจาก cancellation (การยกเลิกถาวร) ในข้อ ค.",
+      "tutorTrick": "จำคำศัพท์ข่าวสารโรงเรียน: postpone = put off = delay (เลื่อนเวลา) และ reschedule = กำหนดวันใหม่",
+      "keyConcept": "ประกาศเลื่อนกิจกรรมมักมีโครงสร้างมาตรฐาน 3 ขั้น: Apology (ขออภัย) + Reason (เหตุผล) + New Schedule (กำหนดการใหม่)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1008,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Reading: Specific Detail",
+    "isTrap": true,
+    "trapRate": "67%",
+    "question": "Read the workshop flyer and answer the question:\n\"AI TOOLS FOR LESSON PLANNING — A half-day training for secondary school teachers! Date: Saturday, November 14 (9:00 a.m. – 12:30 p.m.) at Computer Lab 2. Limited to 40 seats. Register online by November 10. Participants must bring their own laptops; lunch boxes and certificates will be provided free of charge.\"\nWhich of the following is NOT mentioned in the flyer?",
+    "options": [
+      "ก. The maximum number of participants allowed",
+      "ข. The deadline for online registration",
+      "ค. An item that participants need to bring",
+      "ง. The name of the guest speaker for the training"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ง. ในใบปลิวไม่ได้ระบุชื่อวิทยากร (guest speaker) เลย",
+      "trapCaught": "ข้อสอบถามคำว่า NOT mentioned! หลายคนรีบอ่านพลาดไปเลือกข้อที่มีอยู่ในใบปลิว: ก. มี (Limited to 40 seats), ข. มี (by November 10), ค. มี (bring their own laptops)",
+      "tutorTrick": "เจอคำว่า NOT หรือ EXCEPT ในโจทย์ ให้ขีดเส้นใต้หนาๆ ทันที แล้วไล่ติ๊กถูก (✓) หน้าตัวเลือกที่เจอในเรื่อง ข้อที่เหลือติ๊กผิด (✗) คือคำตอบ!",
+      "keyConcept": "Negative Factual Question (NOT mentioned / EXCEPT) ต้องเช็กตัวเลือกทั้ง 4 ข้อทีละข้อเพื่อป้องกันความสะเพร่า"
+    },
+    "verified": true
+  },
+  {
+    "id": 1009,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Error Identification",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "Identify the underlined part that contains a grammatical error:\nThe number of applicants (A) have increased (B) dramatically since the Ministry (C) announced the new (D) scholarship program.",
+    "options": [
+      "ก. (A) have increased",
+      "ข. (B) dramatically",
+      "ค. (C) announced",
+      "ง. (D) scholarship program"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ก. (A) have increased ผิด ต้องแก้เป็น has increased เพราะประธานคือ 'The number of + นามพหูพจน์' แปลว่า 'จำนวนของ...' ถือเป็นเอกพจน์ ต้องใช้กริยาเอกพจน์ (has)",
+      "trapCaught": "กับดักระดับตำนาน! คนสอบมักเผลอผันกริยาตามคำว่า applicants (พหูพจน์) ที่อยู่ติดกับกริยา หรือจำสลับกับ 'A number of' ที่ใช้กริยาพหูพจน์",
+      "tutorTrick": "ท่องสูตรครูอ้นขึ้นใจ: 'The number = เอก (has/is)' เพราะเน้นที่ตัวเลขจำนวนเดียว ส่วน 'A number = พหู (have/are)' แปลว่ามากมายหลายคน",
+      "keyConcept": "Subject-Verb Agreement: The number of + Plural Noun + Singular Verb vs. A number of + Plural Noun + Plural Verb"
+    },
+    "verified": true
+  },
+  {
+    "id": 1010,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Error Identification",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "Identify the underlined part that contains a grammatical error:\nGood teachers are expected (A) to plan lessons carefully, (B) motivating students effectively, and (C) assess learning outcomes (D) fairly.",
+    "options": [
+      "ก. (A) to plan",
+      "ข. (B) motivating",
+      "ค. (C) assess",
+      "ง. (D) fairly"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ข. (B) motivating ผิดโครงสร้างคู่ขนาน (Parallel Structure) ต้องแก้เป็น motivate เพื่อให้สอดคล้องกับ to [plan], [motivate], and [assess]",
+      "trapCaught": "หลายคนมองว่า motivating students ฟังดูคุ้นหู แต่เมื่อมีคำเชื่อม and เชื่อมรายการ 3 อย่างหลัง to (V.inf) กริยาทุกตัวต้องอยู่ในรูป V.inf เหมือนกันหมด",
+      "tutorTrick": "เจอโครงสร้าง 'A, B, and C' ในข้อสอบ Error ให้จับมาวางเรียงแนวตั้งทันที: plan (V.1) / motivating (V.ing ✗) / assess (V.1) → ตัวแปลกปลอมโผล่ทันที!",
+      "keyConcept": "Parallel Structure (โครงสร้างคู่ขนาน): คำหรือวลีที่เชื่อมด้วย and / or / but ต้องมีรูปแบบไวยากรณ์ (Part of Speech / Form) เหมือนกัน"
+    },
+    "verified": true
+  },
+  {
+    "id": 1011,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Error Identification",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "Identify the underlined part that contains a grammatical error:\nIf the school (A) had received the budget (B) earlier, it (C) will have renovated the science laboratory (D) before the new semester.",
+    "options": [
+      "ก. (A) had received",
+      "ข. (B) earlier",
+      "ค. (C) will have renovated",
+      "ง. (D) before the new semester"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ค. (C) will have renovated ผิดโครงสร้าง If-Clause แบบที่ 3 (Past Unreal) ต้องแก้เป็น would have renovated",
+      "trapCaught": "กับดักคือใช้ will แทน would ในประโยคเงื่อนไขที่พูดถึงอดีตที่ไม่เกิดขึ้นจริง (If + had + V.3 ต้องคู่กับ would have + V.3 เท่านั้น)",
+      "tutorTrick": "ท่องสูตร If-Clause 3 แบบ: Type 1 (V.1 → will) | Type 2 (V.2 → would) | Type 3 (had V.3 → would have V.3) จำคู่ 'had' กับ 'would' ให้แน่น!",
+      "keyConcept": "Third Conditional (If + S + had + V.3, S + would/could/might + have + V.3) ใช้สมมติเรื่องตรงข้ามความจริงในอดีต"
+    },
+    "verified": true
+  },
+  {
+    "id": 1012,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Error Identification",
+    "isTrap": true,
+    "trapRate": "69%",
+    "question": "Identify the underlined part that contains a grammatical error:\nThe new principal (A) explained the school policy (B) so clearly that all parents (C) understood it (D) complete.",
+    "options": [
+      "ก. (A) explained",
+      "ข. (B) so clearly",
+      "ค. (C) understood",
+      "ง. (D) complete"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ง. (D) complete (Adj.) ผิดชนิดของคำ ต้องแก้เป็น completely (Adv.) เพราะทำหน้าที่ขยายกริยา understood (เข้าใจอย่างสมบูรณ์)",
+      "trapCaught": "หลายคนลังเลข้อ ข. (so clearly) แต่ so clearly ถูกแล้วเพราะ clearly เป็น Adverb ขยายกริยา explained ส่วนท้ายประโยค complete อยู่หลังกรรม it เพื่อขยายกริยา understood จึงต้องเป็น Adverb (-ly)",
+      "tutorTrick": "เช็กท้ายประโยคในข้อสอบ Error เสมอ! ถ้าขยายกริยาแท้ (action verb เช่น understood, finished, explained) ต้องใช้ Adverb เติม -ly",
+      "keyConcept": "Adjective ขยายคำนาม (a complete answer) ส่วน Adverb ขยายกริยา คุณศัพท์ หรือกริยาวิเศษณ์อื่น (understood it completely)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1013,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Error Identification",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "Identify the underlined part that contains a grammatical error:\nAll newly appointed teachers look forward to (A) attend the orientation workshop (B) hosted by the (C) provincial education office (D) next Monday.",
+    "options": [
+      "ก. (A) attend",
+      "ข. (B) hosted",
+      "ค. (C) provincial",
+      "ง. (D) next Monday"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ก. (A) attend ผิด ต้องแก้เป็น attending เพราะวลี 'look forward to' มีคำว่า to เป็นคำบุพบท (Preposition) จึงต้องตามด้วย Gerund (V.ing) หรือคำนามเท่านั้น",
+      "trapCaught": "กับดักมหาชน! คนส่วนใหญ่เห็นคำว่า 'to' แล้วเผลอคิดว่าต้องตามด้วย V.1 เสมอ ทำให้มองข้าม 'look forward to attend' ไปเช็กข้ออื่นแทน",
+      "tutorTrick": "ท่องกลุ่ม 'to + V.ing' ตัวตึงออกสอบทุกปี: look forward to / be used to / be accustomed to / object to / contribute to + V.ing!",
+      "keyConcept": "Phrasal Verb ที่มี to เป็น Preposition (เช่น look forward to) ต้องตามด้วย Noun หรือ Gerund (V.ing) ไม่ใช่ Infinitive"
+    },
+    "verified": true
+  },
+  {
+    "id": 1014,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Error Identification",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "Identify the underlined part that contains a grammatical error:\nThe academic committee (A) collected many (B) useful informations from parents (C) before revising the (D) school curriculum.",
+    "options": [
+      "ก. (A) collected",
+      "ข. (B) useful informations",
+      "ค. (C) before revising",
+      "ง. (D) school curriculum"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ข. (B) useful informations ผิด เพราะ information เป็นคำนามนับไม่ได้ (Uncountable Noun) ห้ามเติม -s เด็ดขาด (และในประโยคจริงควรใช้ much useful information หรือ pieces of useful information)",
+      "trapCaught": "คนไทยคุ้นคำว่า 'ข้อมูลหลายอย่าง' จึงมักเผลอเติม s ให้ information, advice, equipment หรือ furniture ซึ่งผิดหลักไวยากรณ์อังกฤษ 100%",
+      "tutorTrick": "ท่อง 6 คำนามนับไม่ได้ห้ามเติม s ออกสอบบ่อยสุด: information / advice / equipment / furniture / homework / research",
+      "keyConcept": "Uncountable Nouns ไม่มีรูปพหูพจน์ ห้ามเติม s/es และไม่ใช้กับ a/an หรือ many โดยตรง"
+    },
+    "verified": true
+  },
+  {
+    "id": 1015,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Sentence Completion",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "Choose the best answer to complete the sentence:\n______ the heavy rain this morning, almost every student arrived at the examination hall on time.",
+    "options": [
+      "ก. Although",
+      "ข. Even though",
+      "ค. Despite",
+      "ง. Because of"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ค. Despite (แม้ว่า/ทั้งๆ ที่) เพราะด้านหลังช่องว่างเป็นคำนามวลี 'the heavy rain this morning' (ไม่มีกริยาแท้) และใจความสองท่อนขัดแย้งกัน (ฝนตกหนัก แต่นักเรียนมาถึงทันเวลา)",
+      "trapCaught": "ข้อ ก. (Although) และ ข. (Even though) แปลว่าแม้ว่าเหมือนกัน แต่ต้องตามด้วยประโยคสมบูรณ์ (S + V) ส่วนข้อ ง. (Because of) ใช้ตามด้วยนามได้ แต่ความหมายเป็นเหตุเป็นผล ไม่ใช่ขัดแย้ง",
+      "tutorTrick": "สูตรแยกคำเชื่อมขัดแย้ง 2 วิ: หลังช่องว่างไม่มี V.แท้ → เลือก Despite / In spite of (จำ: Despite ห้ามมี of!) ถ้ามี S+V → เลือก Although / Though",
+      "keyConcept": "Despite / In spite of + Noun Phrase (ขัดแย้ง) vs. Although / Even though + Subject + Verb (ขัดแย้ง)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1016,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Sentence Completion",
+    "isTrap": true,
+    "trapRate": "67%",
+    "question": "Choose the best answer to complete the sentence:\nMs. Pranee is the music teacher ______ students won the national marching band championship last month.",
+    "options": [
+      "ก. who",
+      "ข. whom",
+      "ค. which",
+      "ง. whose"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ง. whose แสดงความเป็นเจ้าของ (ครูสอนดนตรีผู้ซึ่งนักเรียนของเธอชนะการแข่งขัน...) เพราะหลังช่องว่างตามด้วยคำนาม 'students' ที่เป็นของครูประณี",
+      "trapCaught": "หลายคนเห็นข้างหน้าเป็นคน (the music teacher) แล้วรีบกดข้อ ก. (who) โดยไม่ได้ดูข้างหลังว่ามีคำนาม 'students' ต่อท้าย ซึ่ง who + students จะขาดความเชื่อมโยงแสดงเจ้าของ",
+      "tutorTrick": "สูตรครูอ้นดู Relative Pronoun: เห็น [คน + ____ + คำนาม + กริยา] แปลว่า 'ของ...' ให้กด whose ทันทีไม่ต้องลังเล!",
+      "keyConcept": "Relative Pronoun 'whose' ใช้แสดงความเป็นเจ้าของ (Possessive) โดยต้องมีคำนามตามหลังทันที (whose + Noun)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1017,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Sentence Completion",
+    "isTrap": false,
+    "trapRate": "55%",
+    "question": "Choose the best answer to complete the sentence:\nThe official list of candidates who passed the teacher recruitment exam ______ on the district office website yesterday.",
+    "options": [
+      "ก. was published",
+      "ข. published",
+      "ค. is publishing",
+      "ง. has published"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ก. was published (ถูกประกาศ/ถูกเผยแพร่) เพราะประธานคือ 'The official list' (เอกพจน์, สิ่งของทำเองไม่ได้ต้องถูกกระทำ = Passive Voice) และมีคำบอกอดีต 'yesterday' (Past Simple)",
+      "trapCaught": "ข้อ ข. (published) เป็น Active Voice แปลว่ารายชื่อไปประกาศเอง ซึ่งผิดความหมาย ส่วนข้อ ง. (has published) ใช้กับ yesterday ไม่ได้และเป็น Active",
+      "tutorTrick": "เช็ก 2 เด้งในโจทย์ Tense: เด้งแรก ประธานทำเองได้ไหม? (รายชื่อประกาศเองไม่ได้ → Passive: be + V.3) เด้งสอง มีคำว่า yesterday → Past Simple (was/were + V.3)",
+      "keyConcept": "Past Simple Passive (was/were + V.3) ใช้กับเหตุการณ์ที่ถูกกระทำเสร็จสิ้นไปแล้วในอดีตโดยมีคำระบุเวลาชัดเจน (yesterday, last week)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1018,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Sentence Completion",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "Choose the best answer to complete the sentence:\nCould you please tell me ______?",
+    "options": [
+      "ก. where is the registration desk located",
+      "ข. where the registration desk is located",
+      "ค. where does the registration desk locate",
+      "ง. where did the registration desk locate"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ข. where the registration desk is located เพราะเป็นคำถามซ้อนในประโยคสุภาพ (Indirect Question) หลัง Wh-word ต้องเรียงแบบประโยคบอกเล่าคือ ประธาน + กริยา (S + V)",
+      "trapCaught": "ตัวลวงอันดับ 1 คือข้อ ก. (where is...) เพราะคนไทยชินกับคำถามตรง 'Where is the desk?' แต่พอมี 'Could you tell me' นำหน้าแล้ว ห้ามสลับกริยาช่วยมาไว้หน้าประธานเด็ดขาด!",
+      "tutorTrick": "สูตรครูอ้น: เจอ 'Could you tell me / Do you know / I wonder + Wh-word' ให้เรียง 'ประธานมาก่อนกริยา (Wh + S + V)' เสมอ ห้ามเอา is/do/does/did มาไว้ติด Wh!",
+      "keyConcept": "Indirect Questions / Embedded Questions (Noun Clause) ใช้ลำดับคำแบบบอกเล่า (Wh-word + Subject + Verb)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1019,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Sentence Completion",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "Choose the best answer to complete the sentence:\nBefore the parent-teacher conference, the school had the air conditioners in the auditorium ______.",
+    "options": [
+      "ก. repair",
+      "ข. repairing",
+      "ค. repaired",
+      "ง. to repair"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ค. repaired เพราะเป็นโครงสร้าง Causative Verb 'have + something + V.3' (ให้ช่างซ่อมเครื่องปรับอากาศให้) โดยเครื่องปรับอากาศเป็นผู้ถูกซ่อม",
+      "trapCaught": "หลายคนสับสนกับ 'have + someone + V.1' (เช่น had the technician repair) แต่ในข้อนี้กรรมคือ 'the air conditioners' (สิ่งของ) จึงต้องตามด้วย V.3 (repaired)",
+      "tutorTrick": "จำสูตร Causative สั้นๆ: have คนทำ + V.1 (ทำเอง) | have ของถูกทำ + V.3 (ถูกซ่อม/ถูกตัด/ถูกตรวจ) แอร์ซ่อมตัวเองไม่ได้ → กด V.3 ทันที!",
+      "keyConcept": "Causative Verb (Passive meaning): have/get + object (thing) + Past Participle (V.3) แปลว่าให้ผู้อื่นจัดการทำให้"
+    },
+    "verified": true
+  },
+  {
+    "id": 1020,
+    "category": "ภาค ก (ภาษาอังกฤษ)",
+    "subject": "Reading Comprehension & Error Identification",
+    "subtopic": "Sentence Completion",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "Choose the best answer to complete the sentence:\nNot only ______ the national teaching award, but she also published two bestselling textbooks.",
+    "options": [
+      "ก. she won",
+      "ข. she did win",
+      "ค. won she",
+      "ง. did she win"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ก ก.ค.ศ. — การอ่านเพื่อความเข้าใจและการตรวจแก้ประโยค",
+    "aiExplanation": {
+      "correct": "ตอบ ง. did she win เพราะเมื่อนำคำปฏิเสธหรือคำจำกัดความอย่าง 'Not only' มาวางไว้ต้นประโยค ต้องทำ Inversion (กลับรูปประโยคเหมือนคำถาม) คือ กริยาช่วย + ประธาน + กริยาแท้ (did + she + win) และท่อนหลังเป็นอดีต (published) จึงใช้ did",
+      "trapCaught": "ข้อ ก. (she won) เป็นตัวลวงที่คนพลาดมากที่สุดเพราะอ่านแปลแล้วดูลื่นหู แต่ผิดหลัก Inversion เมื่อ Not only อยู่ต้นประโยค ส่วนข้อ ค. (won she) ผิดที่ไม่ใช้กริยาช่วย did",
+      "tutorTrick": "เจอ 'Not only / Never / Rarely / Seldom' ขึ้นต้นประโยคเมื่อไร ให้รีบหา 'กริยาช่วย + ประธาน (Aux + S + V)' แบบประโยคคำถามทันที!",
+      "keyConcept": "Negative Inversion: เมื่อขึ้นต้นประโยคด้วย Negative Adverbials เช่น Not only..., Never..., Rarely... ต้องเรียงลำดับเป็น Auxiliary Verb + Subject + Main Verb"
     },
     "verified": true
   }
