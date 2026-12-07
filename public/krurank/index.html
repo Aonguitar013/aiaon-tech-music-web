@@ -1095,32 +1095,36 @@
 
         <!-- LEFT COLUMN: Plan Selection + Benefits + Album Delivery + LINE OA -->
         <div class="space-y-2.5">
-          <!-- PRO Plan Highlight Card (Single Clean Focus: PRO 199 THB + Optional 1-Slip Major Bump) -->
+          <!-- PRO Plan Highlight Card (Single Clean Focus: Launch Price 199 THB vs Regular 399 + Major 199) -->
           <div id="proPlanSelectorGrid" class="text-center">
-            <div id="plan-199" class="border-2 border-[#F59E0B] bg-[#FEF9EF] p-3.5 rounded-2xl shadow-sm relative text-center">
-              <span class="absolute -top-2.5 right-3 bg-[#F59E0B] text-[#0F172A] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
-                โปรเปิดตัว
+            <div id="plan-199" class="border-2 border-[#F59E0B] bg-[#FEF9EF] p-3.5 rounded-2xl shadow-sm relative text-center space-y-1.5">
+              <span class="absolute -top-2.5 right-3 bg-[#DC2626] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-xs">
+                🔥 ราคาเปิดตัวเท่านั้น
               </span>
               <div class="text-xs text-[#92400E] font-bold">👑 KruRank PRO ไม่อั้น (ภาค ก + ภาค ข 520 ข้อ)</div>
-              <div class="flex items-baseline justify-center gap-1.5 my-0.5">
+              <div class="flex items-baseline justify-center gap-2">
                 <span class="text-2xl font-extrabold text-[#0F172A] font-num tabular-nums">199 ฿</span>
-                <span class="text-xs text-[#64748B] line-through font-num">399 ฿</span>
+                <span class="text-sm text-[#64748B] line-through font-num font-bold">399 ฿</span>
+                <span class="text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-200 px-2 py-0.5 rounded-full">ลด 50%</span>
               </div>
               <div class="text-xs text-emerald-700 font-bold">ซ้อมไม่อั้นตลอดฤดูกาลสอบ + ห้องสอบจำลอง + ชีต 10 จุดหลอก PDF</div>
+              <div class="mt-1.5 rounded-xl bg-rose-50 border border-rose-200 px-2.5 py-1.5 text-[11px] font-extrabold text-rose-800 leading-snug">
+                ⏰ ราคานี้เฉพาะช่วงเปิดตัว — หลังจากนี้ปรับเป็น <span class="underline">PRO 399 ฿ + วิชาเอก 199 ฿</span>
+              </div>
             </div>
           </div>
 
-          <!-- Optional 1-Slip Bundle Order Bump (PRO 199 + 1 Major Add-on 99 = 298 THB) -->
+          <!-- Optional 1-Slip Bundle Order Bump (PRO 199 + 1 Major Add-on 99 = 298 THB vs Regular 598 THB) -->
           <div id="proMajorBumpBox" class="rounded-2xl p-3 bg-white border-2 border-dashed border-[#CBD5E1] transition-all space-y-2">
             <label for="proMajorBumpCheckbox" class="flex items-start gap-2.5 cursor-pointer select-none">
               <input type="checkbox" id="proMajorBumpCheckbox" onchange="toggleProMajorBump()" class="mt-0.5 w-5 h-5 rounded border-[#CBD5E1] text-[#2563EB] accent-[#2563EB] flex-shrink-0 cursor-pointer">
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-xs font-extrabold text-[#0F172A]">🎓 เพิ่มวิชาเอกของคุณ (+99 ฿) จบในสลิปเดียว</span>
-                  <span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded-full whitespace-nowrap">ประหยัด 50 ฿</span>
+                  <span class="text-xs font-extrabold text-[#0F172A]">🎓 เพิ่มวิชาเอกของคุณ (+99 ฿ <span class="text-[#64748B] line-through font-num font-semibold">199 ฿</span>) จบในสลิปเดียว</span>
+                  <span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded-full whitespace-nowrap">ประหยัด 300 ฿</span>
                 </div>
                 <p id="proMajorBumpDesc" class="text-[11px] text-[#475569] mt-0.5 leading-snug">
-                  โอนครั้งเดียว <strong class="text-[#0F172A] font-num">298 ฿</strong> — ปลดล็อก PRO (ก+ข 520 ข้อ) พร้อมคลังวิชาเอก (100 ข้อ) ทันที
+                  โอนครั้งเดียว <strong class="text-[#0F172A] font-num">298 ฿</strong> <span class="text-[#64748B] line-through font-num">(ปกติ 598 ฿)</span> — ปลดล็อก PRO + คลังวิชาเอก (100 ข้อ) ทันที
                 </p>
               </div>
             </label>
@@ -1131,17 +1135,17 @@
             </div>
           </div>
 
-          <!-- Dynamic Perks List (Updates when switching 59 THB vs 199 THB vs Major Add-on) -->
+          <!-- Dynamic Perks List (Updates when switching 199 THB vs 298 THB vs Major Add-on) -->
           <div id="proModalPerks" class="bg-[#FAF8F5] rounded-2xl p-3.5 border border-[#E2E8F0] text-xs space-y-2 text-[#1E293B]">
             <!-- Rendered dynamically by renderPlanDetails() -->
           </div>
 
-          <!-- Clear Pricing Clarification Box (PRO / Major Add-on / 1-Slip Bundle) -->
+          <!-- Clear Pricing Clarification Box (Launch Price vs Regular 399 + Major 199) -->
           <div class="bg-white rounded-2xl p-3 border border-[#E2E8F0] text-[11px] text-[#475569] space-y-1">
-            <div class="font-extrabold text-[#0F172A] text-xs mb-1">📋 เทียบแพ็กเกจ KruRank ชัดเจน</div>
-            <div class="flex justify-between gap-2"><span>• <strong>PRO 199 ฿:</strong> ภาค ก+ข ไม่อั้น + สอบจำลอง + PDF</span><span class="font-semibold text-[#92400E] flex-shrink-0">ฤดูกาล 69–70</span></div>
-            <div class="flex justify-between gap-2"><span>• <strong>วิชาเอก Add-on:</strong> 100 ข้อ/เอก + สอบเฉพาะเอก</span><span class="font-semibold text-emerald-700 flex-shrink-0">149 ฿ (PRO 99 ฿)</span></div>
-            <div class="flex justify-between gap-2"><span>• <strong>PRO + 1 วิชาเอก:</strong> จบในสลิปเดียว (ติ๊กเพิ่มด้านบน)</span><span class="font-semibold text-[#1D4ED8] flex-shrink-0">298 ฿ (ประหยัด 50 ฿)</span></div>
+            <div class="font-extrabold text-[#0F172A] text-xs mb-1">📋 ราคาเปิดตัว (หลังเปิดตัวปรับเป็น PRO 399 ฿ + เอก 199 ฿)</div>
+            <div class="flex justify-between gap-2"><span>• <strong>PRO เปิดตัว 199 ฿</strong> <span class="line-through text-[#94A3B8]">399 ฿</span> (ก+ข ไม่อั้น + สอบจำลอง + PDF)</span><span class="font-semibold text-[#92400E] flex-shrink-0">ฤดูกาล 69–70</span></div>
+            <div class="flex justify-between gap-2"><span>• <strong>วิชาเอก Add-on:</strong> 100 ข้อ/เอก <span class="line-through text-[#94A3B8]">199 ฿</span></span><span class="font-semibold text-emerald-700 flex-shrink-0">149 ฿ (PRO 99 ฿)</span></div>
+            <div class="flex justify-between gap-2"><span>• <strong>PRO + 1 วิชาเอก:</strong> จบในสลิปเดียว <span class="line-through text-[#94A3B8]">598 ฿</span></span><span class="font-semibold text-[#1D4ED8] flex-shrink-0">298 ฿ (ประหยัด 300 ฿)</span></div>
           </div>
 
           <!-- Bonus PDF Delivery Instructions (Visible for 199 THB PRO — P0-3) -->
@@ -3923,8 +3927,8 @@
       if (titleEl) titleEl.innerText = `ปลดล็อก ${label}`;
       if (subtitleEl) {
         subtitleEl.innerText = isUserPro
-          ? `ราคาพิเศษสมาชิก PRO: ${price} ฿ (ลดจากปกติ 149 ฿)`
-          : `จ่ายครั้งเดียว ${price} ฿ • ซ้อมไม่อั้น + ห้องสอบจำลองเฉพาะเอก`;
+          ? `ราคาเปิดตัวสมาชิก PRO: ${price} ฿ (หลังเปิดตัวปรับเป็น 199 ฿)`
+          : `ราคาเปิดตัว ${price} ฿ (หลังเปิดตัวปรับเป็น 199 ฿) • ซ้อมไม่อั้น + สอบจำลองเฉพาะเอก`;
         subtitleEl.className = 'text-xs text-[#1D4ED8] font-bold mt-0.5';
       }
       if (perksEl) {
@@ -4011,17 +4015,17 @@
         if (titleEl) titleEl.innerText = isBundle ? 'KruRank PRO + วิชาเอก (จบในสลิปเดียว)' : 'อัปเกรด KruRank PRO';
         if (subtitleEl) {
           subtitleEl.innerText = isBundle
-            ? `เหมาครบ 298 ฿: PRO ไม่อั้น (ก+ข) + ${bundleLabel} (100 ข้อ)`
-            : 'โปรเปิดตัว 199 ฿: PRO ไม่อั้น + ห้องสอบจำลอง + ชีต 10 จุดหลอก PDF';
+            ? `ราคาเปิดตัว 298 ฿ (หลังเปิดตัว 598 ฿): PRO ไม่อั้น + ${bundleLabel} (100 ข้อ)`
+            : 'ราคาเปิดตัว 199 ฿ (หลังเปิดตัว 399 ฿ + วิชาเอก 199 ฿)';
           subtitleEl.className = isBundle
             ? 'text-xs text-[#1D4ED8] font-bold mt-0.5'
-            : 'text-xs text-[#92400E] font-semibold mt-0.5';
+            : 'text-xs text-rose-700 font-bold mt-0.5';
         }
         if (perksEl) {
           const bundlePerkHtml = isBundle
             ? `<div class="flex items-start gap-2 bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl p-2 text-[#1E3A8A]">
                 <span class="text-[#2563EB] font-extrabold">🎓</span>
-                <span><strong>ปลดล็อกพร้อมกันทันที:</strong> คลังข้อสอบ <strong>${bundleLabel} (100 ข้อ)</strong> + ห้องสอบจำลองเฉพาะวิชาเอก (ประหยัด 50 ฿ จากปกติ 149 ฿)</span>
+                <span><strong>ปลดล็อกพร้อมกันทันที:</strong> คลังข้อสอบ <strong>${bundleLabel} (100 ข้อ)</strong> + ห้องสอบจำลองเฉพาะวิชาเอก (ประหยัด 300 ฿ จากราคาเต็ม 598 ฿)</span>
               </div>`
             : '';
           perksEl.innerHTML = `
