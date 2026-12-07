@@ -3,7 +3,21 @@
 
 import { KRU_QUESTIONS, type KruQuestion } from "@/data/krurank/questions";
 
-export type MajorAddonKey = "music" | "early" | "thai" | "math" | "comp";
+export type MajorAddonKey =
+  | "music"
+  | "early"
+  | "thai"
+  | "math"
+  | "comp"
+  | "english"
+  | "social"
+  | "science"
+  | "pe"
+  | "elementary"
+  | "art"
+  | "thaimusic"
+  | "thaidance"
+  | "chinese";
 
 export interface MajorAddonSpec {
   key: MajorAddonKey;
@@ -78,6 +92,114 @@ export const MAJOR_ADDON_CATALOG: readonly MajorAddonSpec[] = [
     freeTrialCount: 5,
     ready: true,
     description: "วิทยาการคำนวณ, โครงสร้างข้อมูล, เครือข่ายคอมพิวเตอร์, AI และความปลอดภัยไซเบอร์",
+  },
+  {
+    key: "english",
+    categoryName: "เอกภาษาอังกฤษ",
+    label: "🇬🇧 วิชาเอกภาษาอังกฤษ",
+    shortLabel: "ภาษาอังกฤษ",
+    icon: "🇬🇧",
+    priceRegular: 149,
+    pricePro: 99,
+    freeTrialCount: 5,
+    ready: true,
+    description: "Advanced Grammar & Syntax, Linguistics & Phonetics, Academic Reading และ ELT Methodology",
+  },
+  {
+    key: "social",
+    categoryName: "เอกสังคมศึกษา",
+    label: "🏛️ วิชาเอกสังคมศึกษา",
+    shortLabel: "สังคมศึกษา",
+    icon: "🏛️",
+    priceRegular: 149,
+    pricePro: 99,
+    freeTrialCount: 5,
+    ready: true,
+    description: "ศาสนา ศีลธรรม จริยธรรม, หน้าที่พลเมืองและกฎหมาย, เศรษฐศาสตร์, ประวัติศาสตร์ และภูมิศาสตร์",
+  },
+  {
+    key: "science",
+    categoryName: "เอกวิทยาศาสตร์ทั่วไป",
+    label: "🔬 วิชาเอกวิทยาศาสตร์ทั่วไป",
+    shortLabel: "วิทยาศาสตร์ทั่วไป",
+    icon: "🔬",
+    priceRegular: 149,
+    pricePro: 99,
+    freeTrialCount: 5,
+    ready: true,
+    description: "ชีววิทยา, เคมี, ฟิสิกส์, โลกและดาราศาสตร์ พร้อมหลักสูตรและการสอนวิทยาศาสตร์",
+  },
+  {
+    key: "pe",
+    categoryName: "เอกพลศึกษา",
+    label: "🏃 วิชาเอกพลศึกษา",
+    shortLabel: "พลศึกษา",
+    icon: "🏃",
+    priceRegular: 149,
+    pricePro: 99,
+    freeTrialCount: 5,
+    ready: true,
+    description: "กายวิภาคและชีวกลศาสตร์, วิทยาศาสตร์การกีฬา, กติกากีฬาสากล-ไทย และหลักสูตรพลศึกษา",
+  },
+  {
+    key: "elementary",
+    categoryName: "เอกประถมศึกษา",
+    label: "🧑‍🏫 วิชาเอกประถมศึกษา",
+    shortLabel: "ประถมศึกษา",
+    icon: "🧑‍🏫",
+    priceRegular: 149,
+    pricePro: 99,
+    freeTrialCount: 5,
+    ready: true,
+    description: "หลักสูตรและจิตวิทยาเด็กประถม, การสอนครบกลุ่มสาระ, ห้องเรียนคละชั้น และเรียนรวม",
+  },
+  {
+    key: "art",
+    categoryName: "เอกศิลปศึกษา",
+    label: "🎨 วิชาเอกศิลปศึกษา",
+    shortLabel: "ศิลปศึกษา",
+    icon: "🎨",
+    priceRegular: 149,
+    pricePro: 99,
+    freeTrialCount: 5,
+    ready: true,
+    description: "ทัศนธาตุและทฤษฎีสี, แขนงทัศนศิลป์และการออกแบบ, ประวัติศาสตร์ศิลปะไทย-สากล และ DBAE",
+  },
+  {
+    key: "thaimusic",
+    categoryName: "เอกดนตรีไทย",
+    label: "🪕 วิชาเอกดนตรีไทย",
+    shortLabel: "ดนตรีไทย",
+    icon: "🪕",
+    priceRegular: 149,
+    pricePro: 99,
+    freeTrialCount: 5,
+    ready: true,
+    description: "ทฤษฎีและจังหวะดนตรีไทย, เครื่องดนตรีและวง 4 ภาค, ประวัติศาสตร์ คีตกวี และพิธีไหว้ครู",
+  },
+  {
+    key: "thaidance",
+    categoryName: "เอกนาฏศิลป์",
+    label: "💃 วิชาเอกนาฏศิลป์",
+    shortLabel: "นาฏศิลป์",
+    icon: "💃",
+    priceRegular: 149,
+    pricePro: 99,
+    freeTrialCount: 5,
+    ready: true,
+    description: "นาฏยศัพท์ ภาษาท่า แม่บท, โขน ละคร ระบำ รำ 4 ภาค, พิธีไหว้ครู และการสอนนาฏศิลป์",
+  },
+  {
+    key: "chinese",
+    categoryName: "เอกภาษาจีน",
+    label: "🀄 วิชาเอกภาษาจีน",
+    shortLabel: "ภาษาจีน",
+    icon: "🀄",
+    priceRegular: 149,
+    pricePro: 99,
+    freeTrialCount: 5,
+    ready: true,
+    description: "พินอิน วรรณยุกต์และอักษรจีน, ไวยากรณ์ HSK 1–5, วัฒนธรรม-วรรณคดี และการสอน TCFL",
   },
 ] as const;
 

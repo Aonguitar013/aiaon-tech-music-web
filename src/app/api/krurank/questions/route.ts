@@ -7,12 +7,14 @@ import {
   getPartBGroup,
   getQuestionById,
   isCoreQuestion,
+  isPartAQuestion,
   stripAnswer,
   type KruQuestion,
 } from "@/data/krurank/questions";
 import {
   extractUnlockedMajors,
   getMajorQuestions,
+  getMajorSpecByCategory,
   getMajorSpecByKey,
   getPublicMajorsSummary,
   isMajorFreeTrialQuestion,
@@ -94,7 +96,7 @@ export async function GET(req: NextRequest) {
             .map((s) => parseInt(s.trim(), 10))
             .filter((n) => Number.isFinite(n) && n > 0)
         )
-      ).slice(0, 220);
+      ).slice(0, 550);
 
       for (const id of uniqueIds) {
         const q = getQuestionById(id);
@@ -103,7 +105,7 @@ export async function GET(req: NextRequest) {
           pool.push(q);
         } else {
           // Include major question in personal drill only if free trial or unlocked
-          const majorSpec = majorsCatalog.find((m) => `เอก${m.shortLabel}` === q.category);
+          const majorSpec = getMajorSpecByCategory(q.category);
           if (
             isMajorFreeTrialQuestion(q) ||
             (majorSpec && unlockedMajors.includes(majorSpec.key))
@@ -154,8 +156,18 @@ export async function GET(req: NextRequest) {
         pricePro: spec.pricePro,
       };
     } else {
-      const partA = CORE_QUESTIONS.filter(
+      const partA = CORE_QUESTIONS.filter(isPartAQuestion);
+      const partALaw = CORE_QUESTIONS.filter(
         (q) => q.category === "ภาค ก (กฎหมาย)"
+      );
+      const partAAnalytical = CORE_QUESTIONS.filter(
+        (q) => q.category === "ภาค ก (คิดวิเคราะห์)"
+      );
+      const partAThai = CORE_QUESTIONS.filter(
+        (q) => q.category === "ภาค ก (ภาษาไทย)"
+      );
+      const partAEnglish = CORE_QUESTIONS.filter(
+        (q) => q.category === "ภาค ก (ภาษาอังกฤษ)"
       );
       const partB = CORE_QUESTIONS.filter(
         (q) => q.category === "ภาค ข (วิชาการศึกษา)"
@@ -168,11 +180,23 @@ export async function GET(req: NextRequest) {
         case "partA_all":
           pool = [...partA];
           break;
+        case "partA_law":
+          pool = [...partALaw];
+          break;
+        case "partA_analytical":
+          pool = [...partAAnalytical];
+          break;
+        case "partA_thai":
+          pool = [...partAThai];
+          break;
+        case "partA_english":
+          pool = [...partAEnglish];
+          break;
         case "teacher_ethics":
         case "edu_law":
         case "gov_law":
         case "general_pa":
-          pool = partA.filter((q) => getPartAGroup(q) === category);
+          pool = partALaw.filter((q) => getPartAGroup(q) === category);
           break;
         case "partB_all":
           pool = [...partB];
@@ -188,23 +212,51 @@ export async function GET(req: NextRequest) {
           pool = CORE_QUESTIONS.filter((q) => q.isTrap);
           break;
         case "mock_mini":
-          // Free Mini Mock: 5 random questions from Core 220 (3 Part A + 2 Part B mix)
+          // Free Mini Mock: 5 balanced random questions covering all 5 Core subjects (1 each)
           pool = shuffleCopy([
-            ...shuffleCopy(partA).slice(0, 3),
-            ...shuffleCopy(partB).slice(0, 2),
+            ...shuffleCopy(partALaw).slice(0, 1),
+            ...shuffleCopy(partAAnalytical).slice(0, 1),
+            ...shuffleCopy(partAThai).slice(0, 1),
+            ...shuffleCopy(partAEnglish).slice(0, 1),
+            ...shuffleCopy(partB).slice(0, 1),
           ]);
           break;
         case "mock_partA":
-          pool = shuffleCopy(partA);
+          // Standard Part A Mock: 100 balanced questions (25 each across 4 Part A subjects, drawn from 420 pool)
+          pool = shuffleCopy([
+            ...shuffleCopy(partALaw).slice(0, 25),
+            ...shuffleCopy(partAAnalytical).slice(0, 25),
+            ...shuffleCopy(partAThai).slice(0, 25),
+            ...shuffleCopy(partAEnglish).slice(0, 25),
+          ]);
+          break;
+        case "mock_partA_law":
+          pool = shuffleCopy(partALaw);
+          break;
+        case "mock_partA_analytical":
+          pool = shuffleCopy(partAAnalytical);
+          break;
+        case "mock_partA_thai":
+          pool = shuffleCopy(partAThai);
+          break;
+        case "mock_partA_english":
+          pool = shuffleCopy(partAEnglish);
           break;
         case "mock_partB":
           pool = shuffleCopy(partB);
           break;
         case "mock_core":
-          pool = shuffleCopy(CORE_QUESTIONS);
+          // Standard Full Core Mock: 200 balanced questions (Part A 100 [25x4] + Part B 100, drawn from 520 pool)
+          pool = shuffleCopy([
+            ...shuffleCopy(partALaw).slice(0, 25),
+            ...shuffleCopy(partAAnalytical).slice(0, 25),
+            ...shuffleCopy(partAThai).slice(0, 25),
+            ...shuffleCopy(partAEnglish).slice(0, 25),
+            ...shuffleCopy(partB),
+          ]);
           break;
         default:
-          // Default fallback to Part A (never expose archived major add-on questions)
+          // Default fallback to Part A (never expose locked major add-on questions)
           pool = [...partA];
           break;
       }

@@ -441,17 +441,25 @@
         </div>
 
         <label for="categorySelect" id="categorySelectLabel" class="sr-only">
-          <span>เลือกวิชาย่อยในภาค ก (กฎหมาย)</span>
+          <span>เลือกวิชาย่อยในภาค ก (ครบ 4 วิชา)</span>
         </label>
 
-        <!-- Dropdown for ภาค ก Sub-subjects -->
+        <!-- Dropdown for ภาค ก Sub-subjects (ครบ 4 วิชา 420 ข้อ) -->
         <div id="partASelectWrap">
           <select id="categorySelect" onchange="setQuizCategory(this.value)" class="w-full min-h-[44px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-xs sm:text-sm rounded-xl py-2 px-3 transition-all cursor-pointer">
-            <option value="partA_all" id="opt-cat-partA_all" selected>📘 รวมภาค ก ทุกวิชา (120 ข้อ)</option>
-            <option value="teacher_ethics" id="opt-cat-teacher_ethics">⚖️ วินัยครู / คุรุสภา / ลงโทษ นร.</option>
-            <option value="edu_law" id="opt-cat-edu_law">🏫 พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก</option>
-            <option value="gov_law" id="opt-cat-gov_law">🏛️ กฎหมายราชการ (รธน./ปกครอง)</option>
-            <option value="general_pa" id="opt-cat-general_pa">🌟 ความรอบรู้ / ว.PA / จริยธรรม</option>
+            <option value="partA_all" id="opt-cat-partA_all" selected>📘 รวมภาค ก ครบ 4 วิชา (420 ข้อ)</option>
+            <optgroup label="📐 ความสามารถและภาษา (300 ข้อ)">
+              <option value="partA_analytical" id="opt-cat-partA_analytical">🧮 คิดวิเคราะห์ &amp; คณิตศาสตร์ (100 ข้อ)</option>
+              <option value="partA_thai" id="opt-cat-partA_thai">📖 ภาษาไทย ภาค ก (100 ข้อ)</option>
+              <option value="partA_english" id="opt-cat-partA_english">🇬🇧 ภาษาอังกฤษ ภาค ก (100 ข้อ)</option>
+            </optgroup>
+            <optgroup label="⚖️ กฎหมายและลักษณะข้าราชการที่ดี (120 ข้อ)">
+              <option value="partA_law" id="opt-cat-partA_law">⚖️ รวมกฎหมายภาค ก ทั้งหมด (120 ข้อ)</option>
+              <option value="teacher_ethics" id="opt-cat-teacher_ethics">• วินัยครู / คุรุสภา / ลงโทษ นร.</option>
+              <option value="edu_law" id="opt-cat-edu_law">• พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก</option>
+              <option value="gov_law" id="opt-cat-gov_law">• กฎหมายราชการ (รธน./ปกครอง)</option>
+              <option value="general_pa" id="opt-cat-general_pa">• ความรอบรู้ / ว.PA / จริยธรรม</option>
+            </optgroup>
             <option value="__drill__" id="opt-cat-drill" hidden>🎯 โหมดทบทวนเฉพาะบุคคล</option>
           </select>
         </div>
@@ -468,14 +476,23 @@
           </select>
         </div>
 
-        <!-- Dropdown & Pay-Per-Major Status Bar for วิชาเอก Add-on -->
+        <!-- Dropdown & Pay-Per-Major Status Bar for วิชาเอก Add-on (14 วิชาเอก × 100 ข้อ) -->
         <div id="majorSelectWrap" class="hidden space-y-2">
-          <select id="majorAddonSelect" onchange="setQuizCategory(this.value)" aria-label="เลือกวิชาเอก Add-on" class="w-full min-h-[44px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-xs sm:text-sm rounded-xl py-2 px-3 transition-all cursor-pointer">
-            <option value="major_music" selected>🎵 วิชาเอกดนตรีสากล (ทดลองฟรี 5 ข้อ)</option>
-            <option value="major_early">🧸 วิชาเอกปฐมวัย (ทดลองฟรี 5 ข้อ)</option>
-            <option value="major_thai">📖 วิชาเอกภาษาไทย (ทดลองฟรี 5 ข้อ)</option>
-            <option value="major_math">📐 วิชาเอกคณิตศาสตร์ (ทดลองฟรี 5 ข้อ)</option>
-            <option value="major_comp">💻 วิชาเอกคอมพิวเตอร์ (ทดลองฟรี 5 ข้อ)</option>
+          <select id="majorAddonSelect" onchange="hasUserPickedMajorAddon=true; setQuizCategory(this.value)" aria-label="เลือกวิชาเอก Add-on (14 วิชาเอก)" class="w-full min-h-[44px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#2563EB] focus:border-[#2563EB] text-[#0F172A] font-medium text-xs sm:text-sm rounded-xl py-2 px-3 transition-all cursor-pointer">
+            <option value="major_music" id="opt-major-music" selected>🎵 วิชาเอกดนตรีสากล (ลองฟรี 5 / 100 ข้อ)</option>
+            <option value="major_early" id="opt-major-early">🧸 วิชาเอกปฐมวัย (ลองฟรี 5 / 100 ข้อ)</option>
+            <option value="major_thai" id="opt-major-thai">📖 วิชาเอกภาษาไทย (ลองฟรี 5 / 100 ข้อ)</option>
+            <option value="major_math" id="opt-major-math">📐 วิชาเอกคณิตศาสตร์ (ลองฟรี 5 / 100 ข้อ)</option>
+            <option value="major_comp" id="opt-major-comp">💻 วิชาเอกคอมพิวเตอร์ (ลองฟรี 5 / 100 ข้อ)</option>
+            <option value="major_english" id="opt-major-english">🇬🇧 วิชาเอกภาษาอังกฤษ (ลองฟรี 5 / 100 ข้อ)</option>
+            <option value="major_social" id="opt-major-social">🏛️ วิชาเอกสังคมศึกษา (ลองฟรี 5 / 100 ข้อ)</option>
+            <option value="major_science" id="opt-major-science">🔬 วิชาเอกวิทยาศาสตร์ทั่วไป (ลองฟรี 5 / 100 ข้อ)</option>
+            <option value="major_pe" id="opt-major-pe">🏃 วิชาเอกพลศึกษา (ลองฟรี 5 / 100 ข้อ)</option>
+            <option value="major_elementary" id="opt-major-elementary">🧑‍🏫 วิชาเอกประถมศึกษา (ลองฟรี 5 / 100 ข้อ)</option>
+            <option value="major_art" id="opt-major-art">🎨 วิชาเอกศิลปศึกษา (ลองฟรี 5 / 100 ข้อ)</option>
+            <option value="major_thaimusic" id="opt-major-thaimusic">🪕 วิชาเอกดนตรีไทย (ลองฟรี 5 / 100 ข้อ)</option>
+            <option value="major_thaidance" id="opt-major-thaidance">💃 วิชาเอกนาฏศิลป์ (ลองฟรี 5 / 100 ข้อ)</option>
+            <option value="major_chinese" id="opt-major-chinese">🀄 วิชาเอกภาษาจีน (ลองฟรี 5 / 100 ข้อ)</option>
           </select>
 
           <div id="majorAddonStatusBar" class="rounded-2xl p-2.5 bg-[#FEF9EF] border border-[#FDE68A] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
@@ -491,9 +508,9 @@
         <!-- Compact Summary + Mock Exam Action Row -->
         <div class="flex items-center gap-2">
           <span id="catQuestionCountBadge" class="min-h-[44px] inline-flex items-center justify-center text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 rounded-xl flex-shrink-0 font-num tabular-nums whitespace-nowrap">
-            120 ข้อ
+            420 ข้อ
           </span>
-          <span id="coreBankSummaryPill" class="sr-only">รวม 220 ข้อ</span>
+          <span id="coreBankSummaryPill" class="sr-only">รวม 520 ข้อ</span>
           <button type="button" id="mockExamEntryBtn" onclick="openMockSetup()" class="touch-btn flex-1 min-h-[44px] bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] font-bold text-xs sm:text-sm py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 min-w-0">
             <span aria-hidden="true" class="flex-shrink-0">⏱️</span>
             <span class="truncate">ห้องสอบจำลองจับเวลา</span>
@@ -766,7 +783,7 @@
               KruRank PRO: ซ้อมไม่อั้น + ห้องสอบจำลองจับเวลา
             </h3>
             <p class="text-xs text-[#475569]">
-              ทำข้อสอบแกนหลัก ภาค ก + ภาค ข ไม่อั้น (220 ข้อ • ไม่รวมวิชาเอก Add-on) + ห้องสอบเสมือนจริง + แถมฟรีชีต 10 จุดหลอก (PDF) ตลอดฤดูกาลสอบ 2569–2570
+              ทำข้อสอบแกนหลัก ภาค ก (4 วิชา) + ภาค ข ไม่อั้น (520 ข้อ • ไม่รวมวิชาเอก Add-on) + ห้องสอบเสมือนจริง + แถมฟรีชีต 10 จุดหลอก (PDF) ตลอดฤดูกาลสอบ 2569–2570
             </p>
           </div>
           <div class="flex sm:flex-col gap-2 flex-shrink-0">
@@ -1349,7 +1366,7 @@
         <div class="grid grid-cols-3 gap-1.5 text-center relative z-10 text-[11px]">
           <div class="bg-white/85 border border-[#E7C97A]/80 rounded-xl px-2 py-1.5">
             <div class="font-extrabold text-[#0F172A]">♾️ ไม่อั้น</div>
-            <div class="text-[10px] text-[#78350F]">คลัง 220 ข้อ</div>
+            <div class="text-[10px] text-[#78350F]">คลัง 520 ข้อ</div>
           </div>
           <div class="bg-white/85 border border-[#E7C97A]/80 rounded-xl px-2 py-1.5">
             <div class="font-extrabold text-[#0F172A]">⏱️ Mock</div>
@@ -1574,18 +1591,18 @@
           <button type="button" id="btnStartMiniMock" onclick="startMock('mini_trial')" class="touch-btn w-full min-h-[60px] text-left bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
             <div>
               <div class="font-extrabold text-sm">เปิดซองข้อสอบทดลองฟรี: Mini Mock (5 ข้อ / 3 นาที)</div>
-              <div class="text-xs text-blue-100 mt-0.5">สุ่มข้อสอบจุดดักยอดฮิต ภาค ก 5 ข้อ • จับเวลาถอยหลัง 03:00 นาที</div>
+              <div class="text-xs text-blue-100 mt-0.5">สุ่มครบ 5 วิชาแกนหลัก (ภาค ก 4 วิชา + ภาค ข 1 ข้อ) • จับเวลาถอยหลัง 03:00 นาที</div>
             </div>
             <span class="text-lg font-bold flex-shrink-0" aria-hidden="true">→</span>
           </button>
         </div>
 
-        <!-- Open Exam Envelope Buttons (Full PRO Mode — Core 220) -->
+        <!-- Open Exam Envelope Buttons (Full PRO Mode — Core 520) -->
         <div id="mockFullStartBtns" class="space-y-2.5">
           <button type="button" onclick="startMock('partA')" class="touch-btn w-full min-h-[60px] text-left bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
             <div>
-              <div class="font-extrabold text-sm">เปิดซองข้อสอบ: 📘 ภาค ก (กฎหมายการศึกษา)</div>
-              <div id="mockPartAInfo" class="text-xs text-blue-100 mt-0.5">120 ข้อ • พ.ร.บ. / วินัยครู / คุรุสภา / กฎหมายราชการ</div>
+              <div class="font-extrabold text-sm">เปิดซองข้อสอบ: 📘 ภาค ก (ครบ 4 วิชา)</div>
+              <div id="mockPartAInfo" class="text-xs text-blue-100 mt-0.5">สุ่ม 100 ข้อ (จากคลัง 420 ข้อ) • กฎหมาย / คิดวิเคราะห์ / ไทย / อังกฤษ</div>
             </div>
             <span class="text-lg font-bold flex-shrink-0" aria-hidden="true">→</span>
           </button>
@@ -1600,8 +1617,8 @@
 
           <button type="button" onclick="startMock('core')" class="touch-btn w-full min-h-[60px] text-left editorial-card rounded-2xl p-4 hover:border-[#F59E0B] bg-[#FFFDF7] flex items-center justify-between gap-3">
             <div>
-              <div class="font-extrabold text-[#0F172A] text-sm">เปิดซองข้อสอบ: 🏆 รวมแกนหลักครบทุกหมวด (Core)</div>
-              <div id="mockAllInfo" class="text-xs text-[#475569] mt-0.5">220 ข้อ • ภาค ก กฎหมาย + ภาค ข วิชาการศึกษา</div>
+              <div class="font-extrabold text-[#0F172A] text-sm">เปิดซองข้อสอบ: 🏆 รวมแกนหลักครบ 5 วิชา (Core)</div>
+              <div id="mockAllInfo" class="text-xs text-[#475569] mt-0.5">สุ่ม 200 ข้อ (จากคลัง 520 ข้อ) • ภาค ก 100 ข้อ + ภาค ข 100 ข้อ</div>
             </div>
             <span class="text-lg font-bold text-[#D97706] flex-shrink-0" aria-hidden="true">→</span>
           </button>
@@ -1668,7 +1685,7 @@
             <div>
               <div class="font-extrabold text-sm text-[#0F172A]">ทดลอง Mini Mock 5 ข้อครบแล้ว — พร้อมลุยสนามใหญ่หรือยังครับ?</div>
               <p class="text-xs text-[#78350F] mt-0.5 leading-relaxed">
-                อัปเกรด <strong>แพ็ก KruRank PRO 199 ฿</strong> เพื่อปลดล็อกห้องสอบจำลองเต็มรูปแบบ (ครบแกนหลัก 220 ข้อ: ภาค ก กฎหมาย + ภาค ข วิชาการศึกษา) + ทำข้อสอบไม่อั้น + แถมฟรีชีต 10 จุดหลอก (PDF)
+                อัปเกรด <strong>แพ็ก KruRank PRO 199 ฿</strong> เพื่อปลดล็อกห้องสอบจำลองเต็มรูปแบบ (ครบแกนหลัก 520 ข้อ: ภาค ก ครบ 4 วิชา + ภาค ข วิชาการศึกษา) + ทำข้อสอบไม่อั้น + แถมฟรีชีต 10 จุดหลอก (PDF)
               </p>
             </div>
           </div>
@@ -1861,8 +1878,11 @@
     let userId = localStorage.getItem('krurank_user_id') || 'USER_' + Math.floor(100000 + Math.random() * 900000);
     localStorage.setItem('krurank_user_id', userId);
 
-    // --- PART A & PART B SUB-SUBJECT CLASSIFIERS (Core 220) ---
+    // --- PART A & PART B SUB-SUBJECT CLASSIFIERS (Core 520) ---
     const PART_A_GROUPS = [
+      { key: 'partA_analytical', label: 'ภาค ก — คิดวิเคราะห์ & คณิตศาสตร์', shortLabel: 'คิดวิเคราะห์ & คณิตฯ' },
+      { key: 'partA_thai', label: 'ภาค ก — ภาษาไทย (จับใจความ/เรียงประโยค/คำสะกด)', shortLabel: 'ภาษาไทย ภาค ก' },
+      { key: 'partA_english', label: 'ภาค ก — ภาษาอังกฤษ (Grammar/Vocab/Reading)', shortLabel: 'ภาษาอังกฤษ ภาค ก' },
       { key: 'teacher_ethics', label: 'วินัยข้าราชการครู / คุรุสภา / ลงโทษนักเรียน', shortLabel: 'วินัยครู & คุรุสภา' },
       { key: 'edu_law', label: 'พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก / คนพิการ', shortLabel: 'พ.ร.บ. การศึกษาฯ' },
       { key: 'gov_law', label: 'กฎหมายราชการ (รธน. / ปกครอง / ละเมิด / ข้อมูลฯ)', shortLabel: 'กฎหมายราชการ' },
@@ -1878,6 +1898,9 @@
     ];
 
     function getPartAGroup(q) {
+      if (q.category === 'ภาค ก (คิดวิเคราะห์)') return 'partA_analytical';
+      if (q.category === 'ภาค ก (ภาษาไทย)') return 'partA_thai';
+      if (q.category === 'ภาค ก (ภาษาอังกฤษ)') return 'partA_english';
       const s = (q.subject || '') + ' ' + (q.subtopic || '');
       if (s.includes('การศึกษาแห่งชาติ') || s.includes('คุ้มครองเด็ก') || s.includes('คนพิการ')) return 'edu_law';
       if (s.includes('วินัย') || s.includes('ข้าราชการครู') || s.includes('คุรุสภา') || s.includes('วิชาชีพ') || s.includes('ลงโทษนักเรียน')) return 'teacher_ethics';
@@ -1895,8 +1918,12 @@
     }
 
     let coreCounts = {
-      core_all: 220,
-      partA_all: 120,
+      core_all: 520,
+      partA_all: 420,
+      partA_law: 120,
+      partA_analytical: 100,
+      partA_thai: 100,
+      partA_english: 100,
       teacher_ethics: 0,
       edu_law: 0,
       gov_law: 0,
@@ -1952,12 +1979,23 @@
     let unlockedMajors = [];
     let lastMajorMeta = null;
     let activeMajorPurchaseKey = null;
+    let majorsCatalogCache = [];
+    let hasUserPickedMajorAddon = false;
     const MAJOR_ADDON_LABELS = {
       music: '🎵 วิชาเอกดนตรีสากล',
       early: '🧸 วิชาเอกปฐมวัย',
       thai: '📖 วิชาเอกภาษาไทย',
       math: '📐 วิชาเอกคณิตศาสตร์',
-      comp: '💻 วิชาเอกคอมพิวเตอร์'
+      comp: '💻 วิชาเอกคอมพิวเตอร์',
+      english: '🇬🇧 วิชาเอกภาษาอังกฤษ',
+      social: '🏛️ วิชาเอกสังคมศึกษา',
+      science: '🔬 วิชาเอกวิทยาศาสตร์ทั่วไป',
+      pe: '🏃 วิชาเอกพลศึกษา',
+      elementary: '🧑‍🏫 วิชาเอกประถมศึกษา',
+      art: '🎨 วิชาเอกศิลปศึกษา',
+      thaimusic: '🪕 วิชาเอกดนตรีไทย',
+      thaidance: '💃 วิชาเอกนาฏศิลป์',
+      chinese: '🀄 วิชาเอกภาษาจีน'
     };
 
     function getAuthProviderMeta(user) {
@@ -2286,8 +2324,26 @@
       else if (!document.getElementById('profileModal').classList.contains('hidden')) closeProfileModal();
     });
 
-    // --- EXAM PART SWITCHER (Core 220: ภาค ก กฎหมาย | ภาค ข วิชาการศึกษา | วิชาเอก Add-on) ---
+    // --- EXAM PART SWITCHER (Core 520: ภาค ก 4 วิชา | ภาค ข วิชาการศึกษา | 14 วิชาเอก Add-on) ---
+    function syncMajorDropdownLabels() {
+      const sel = document.getElementById('majorAddonSelect');
+      if (!sel) return;
+      const catalogByKey = new Map((majorsCatalogCache || []).map(m => [m.key, m]));
+      Array.from(sel.options).forEach(opt => {
+        const mKey = String(opt.value || '').replace(/^major_/, '');
+        const spec = catalogByKey.get(mKey);
+        const baseLabel = (spec && spec.label) || MAJOR_ADDON_LABELS[mKey] || opt.textContent;
+        const total = (spec && spec.totalQuestions) || 100;
+        const trial = (spec && spec.freeTrialCount) || 5;
+        const isUnlocked = unlockedMajors.includes(mKey);
+        opt.textContent = isUnlocked
+          ? `✓ ${baseLabel} (${total} ข้อ • ปลดล็อกแล้ว)`
+          : `${baseLabel} (ลองฟรี ${trial} / ${total} ข้อ)`;
+      });
+    }
+
     function updateMajorAddonUI() {
+      syncMajorDropdownLabels();
       const sel = document.getElementById('majorAddonSelect');
       const bar = document.getElementById('majorAddonStatusBar');
       const txt = document.getElementById('majorAddonStatusText');
@@ -2364,7 +2420,7 @@
         if (btnA) { btnA.className = activeCls; btnA.setAttribute('aria-selected', 'true'); }
         if (wrapA) wrapA.classList.remove('hidden');
         label.setAttribute('for', 'categorySelect');
-        label.innerHTML = '<span aria-hidden="true">📂</span><span>เลือกวิชาย่อยในภาค ก (กฎหมาย)</span>';
+        label.innerHTML = '<span aria-hidden="true">📂</span><span>เลือกวิชาย่อยในภาค ก (ครบ 4 วิชา)</span>';
         const valA = document.getElementById('categorySelect').value;
         setQuizCategory(valA && valA !== '__drill__' ? valA : 'partA_all');
       } else if (part === 'partB') {
@@ -2378,8 +2434,14 @@
         if (btnM) { btnM.className = activeCls; btnM.setAttribute('aria-selected', 'true'); }
         if (wrapM) wrapM.classList.remove('hidden');
         label.setAttribute('for', 'majorAddonSelect');
-        label.innerHTML = '<span aria-hidden="true">🎓</span><span>คลังข้อสอบวิชาเอก (Add-on รายเอก)</span>';
+        label.innerHTML = '<span aria-hidden="true">🎓</span><span>คลังข้อสอบวิชาเอก (14 วิชาเอก Add-on)</span>';
         const selM = document.getElementById('majorAddonSelect');
+        if (selM && !hasUserPickedMajorAddon) {
+          const autoKey = MAJOR_TO_SELECT_KEY[candidateMajor];
+          if (autoKey && Array.from(selM.options).some(o => o.value === `major_${autoKey}`)) {
+            selM.value = `major_${autoKey}`;
+          }
+        }
         updateMajorAddonUI();
         setQuizCategory((selM && selM.value) || 'major_music');
       }
@@ -2416,6 +2478,13 @@
       if (!data || !data.ok || !Array.isArray(data.questions)) {
         throw new Error(data?.error || 'Invalid question payload');
       }
+      if (Array.isArray(data.majorsCatalog) && data.majorsCatalog.length > 0) {
+        majorsCatalogCache = data.majorsCatalog;
+        data.majorsCatalog.forEach(m => {
+          if (m && m.key && m.label) MAJOR_ADDON_LABELS[m.key] = m.label;
+        });
+        syncMajorDropdownLabels();
+      }
       if (data.counts) {
         coreCounts = { ...coreCounts, ...data.counts };
         refreshCategoryCounts();
@@ -2430,7 +2499,7 @@
       return data.questions;
     }
 
-    // --- QUIZ CATEGORY FILTER (Server-Side API • Core 220) ---
+    // --- QUIZ CATEGORY FILTER (Server-Side API • Core 520) ---
     async function setQuizCategory(category) {
       if (category === '__drill__') return;
       const reqId = ++quizCategoryRequestSeq;
@@ -2445,12 +2514,17 @@
       const drillOpt = document.getElementById('opt-cat-drill');
       if (drillOpt) drillOpt.hidden = true;
       const catSel = document.getElementById('categorySelect');
-      if (catSel && ['partA_all', 'teacher_ethics', 'edu_law', 'gov_law', 'general_pa'].includes(category)) {
+      if (catSel && ['partA_all', 'partA_law', 'partA_analytical', 'partA_thai', 'partA_english', 'teacher_ethics', 'edu_law', 'gov_law', 'general_pa'].includes(category)) {
         catSel.value = category;
       }
       const partBSel = document.getElementById('partBSelect');
       if (partBSel && ['partB_all', 'edu_curriculum', 'edu_psych', 'edu_measure', 'edu_research_qa', 'edu_tech_world'].includes(category)) {
         partBSel.value = category;
+      }
+      const majorSel = document.getElementById('majorAddonSelect');
+      if (majorSel && String(category || '').startsWith('major_')) {
+        majorSel.value = category;
+        updateMajorAddonUI();
       }
       const banner = document.getElementById('activeDrillBanner');
       if (banner) banner.classList.add('hidden');
@@ -2609,11 +2683,15 @@
     function refreshCategoryCounts() {
       const c = coreCounts;
       const labels = {
-        partA_all: `📘 รวมภาค ก ทุกวิชา (${c.partA_all} ข้อ)`,
-        teacher_ethics: `⚖️ วินัยครู / คุรุสภา / ลงโทษ นร. (${c.teacher_ethics} ข้อ)`,
-        edu_law: `🏫 พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก (${c.edu_law} ข้อ)`,
-        gov_law: `🏛️ กฎหมายราชการ (รธน./ปกครอง) (${c.gov_law} ข้อ)`,
-        general_pa: `🌟 ความรอบรู้ / ว.PA / จริยธรรม (${c.general_pa} ข้อ)`,
+        partA_all: `📘 รวมภาค ก ครบ 4 วิชา (${c.partA_all} ข้อ)`,
+        partA_analytical: `🧮 คิดวิเคราะห์ & คณิตศาสตร์ (${c.partA_analytical} ข้อ)`,
+        partA_thai: `📖 ภาษาไทย ภาค ก (${c.partA_thai} ข้อ)`,
+        partA_english: `🇬🇧 ภาษาอังกฤษ ภาค ก (${c.partA_english} ข้อ)`,
+        partA_law: `⚖️ รวมกฎหมายภาค ก ทั้งหมด (${c.partA_law} ข้อ)`,
+        teacher_ethics: `• วินัยครู / คุรุสภา / ลงโทษ นร. (${c.teacher_ethics} ข้อ)`,
+        edu_law: `• พ.ร.บ. การศึกษาฯ / คุ้มครองเด็ก (${c.edu_law} ข้อ)`,
+        gov_law: `• กฎหมายราชการ (รธน./ปกครอง) (${c.gov_law} ข้อ)`,
+        general_pa: `• ความรอบรู้ / ว.PA / จริยธรรม (${c.general_pa} ข้อ)`,
         partB_all: `📗 รวมภาค ข วิชาการศึกษา (${c.partB_all} ข้อ)`,
         edu_curriculum: `📚 หลักสูตรแกนกลางฯ & ศาสตร์การสอน (${c.edu_curriculum} ข้อ)`,
         edu_psych: `🧠 จิตวิทยาการศึกษา & ชั้นเรียน (${c.edu_psych} ข้อ)`,
@@ -2625,6 +2703,7 @@
         const opt = document.getElementById(`opt-cat-${key}`);
         if (opt) opt.innerText = text;
       });
+      syncMajorDropdownLabels();
       const pill = document.getElementById('coreBankSummaryPill');
       if (pill) pill.innerText = `รวม ${c.core_all} ข้อ`;
       const badge = document.getElementById('catQuestionCountBadge');
@@ -2842,7 +2921,17 @@
       'เอกปฐมวัย': 'early',
       'เอกภาษาไทย': 'thai',
       'เอกคณิตศาสตร์': 'math',
-      'เอกคอมพิวเตอร์': 'comp'
+      'เอกคอมพิวเตอร์': 'comp',
+      'เอกภาษาอังกฤษ': 'english',
+      'เอกสังคมศึกษา': 'social',
+      'เอกวิทยาศาสตร์': 'science',
+      'เอกวิทยาศาสตร์ทั่วไป': 'science',
+      'เอกพลศึกษา': 'pe',
+      'เอกประถมศึกษา': 'elementary',
+      'เอกศิลปศึกษา': 'art',
+      'เอกดนตรีไทย': 'thaimusic',
+      'เอกนาฏศิลป์': 'thaidance',
+      'เอกภาษาจีน': 'chinese'
     };
 
     let selectedProfileAgency = 'spm';
@@ -3229,12 +3318,18 @@
       saveStats();
       renderLeaderboard(currentLeaderboardFilter);
 
-      // Record Real Personal Weakness & Sub-Subject Mastery (Part A + Part B Education)
-      const gKey = q.category.includes('ภาค ก') ? getPartAGroup(q) : getPartBGroup(q);
-      if (!subjectStats[gKey]) subjectStats[gKey] = { ok: 0, n: 0 };
-      subjectStats[gKey].n += 1;
+      // Record Real Personal Weakness & Sub-Subject Mastery (Core 520: Part A 4 Subjects + Part B Education)
+      const gKey = q.category.includes('ภาค ก')
+        ? getPartAGroup(q)
+        : q.category.includes('ภาค ข')
+          ? getPartBGroup(q)
+          : null;
+      if (gKey) {
+        if (!subjectStats[gKey]) subjectStats[gKey] = { ok: 0, n: 0 };
+        subjectStats[gKey].n += 1;
+        if (isCorrect) subjectStats[gKey].ok += 1;
+      }
       if (isCorrect) {
-        subjectStats[gKey].ok += 1;
         if (wrongBank[q.id]) {
           if (activeDrillMode === 'wrong') {
             delete wrongBank[q.id];
@@ -3791,7 +3886,7 @@
           perksEl.innerHTML = `
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>เติมเครดิตซ้อมทำข้อสอบเพิ่มทันที <strong>+100 ข้อ</strong> (ใช้ได้ครบแกนหลัก 220 ข้อ: ภาค ก กฎหมาย + ภาค ข วิชาการศึกษา)</span>
+              <span>เติมเครดิตซ้อมทำข้อสอบเพิ่มทันที <strong>+100 ข้อ</strong> (ใช้ได้ครบแกนหลัก 520 ข้อ: ภาค ก ครบ 4 วิชา + ภาค ข วิชาการศึกษา)</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
@@ -3827,7 +3922,7 @@
           perksEl.innerHTML = `
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อกทำข้อสอบแกนหลัก <strong>ไม่อั้น</strong> (ภาค ก กฎหมาย 120 ข้อ + ภาค ข วิชาการศึกษา 100 ข้อ • ไม่รวมวิชาเอก Add-on ซึ่งสมาชิก PRO ซื้อเพิ่มได้ในราคาพิเศษ 99 ฿) ตลอดฤดูกาลสอบ 2569–2570</span>
+              <span>ปลดล็อกทำข้อสอบแกนหลัก <strong>ไม่อั้น</strong> (ภาค ก ครบ 4 วิชา 420 ข้อ + ภาค ข วิชาการศึกษา 100 ข้อ รวม 520 ข้อ • ไม่รวมวิชาเอก Add-on ซึ่งสมาชิก PRO ซื้อเพิ่มได้ในราคาพิเศษ 99 ฿) ตลอดฤดูกาลสอบ 2569–2570</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
@@ -4875,7 +4970,7 @@
       const timerNote = document.getElementById('mockCoverTimerNote');
       const trialWrap = document.getElementById('mockTrialStartWrap');
       const fullBtns = document.getElementById('mockFullStartBtns');
-      if (badge) badge.innerText = '⏱️ ห้องสอบจำลองเสมือนจริง (Core 220)';
+      if (badge) badge.innerText = `⏱️ ห้องสอบจำลองเสมือนจริง (Core ${coreCounts.core_all || 520})`;
       if (timerNote) timerNote.innerText = '( จับเวลาอัตโนมัติ ~72 วินาที/ข้อ • เสมือนห้องสอบจริง )';
       if (trialWrap) trialWrap.classList.add('hidden');
       if (fullBtns) fullBtns.classList.remove('hidden');
@@ -4883,9 +4978,9 @@
       const partAEl = document.getElementById('mockPartAInfo');
       const partBEl = document.getElementById('mockPartBInfo');
       const allEl = document.getElementById('mockAllInfo');
-      if (partAEl) partAEl.innerText = `${coreCounts.partA_all || 120} ข้อ • พ.ร.บ. / วินัยครู / คุรุสภา / กฎหมายราชการ`;
+      if (partAEl) partAEl.innerText = `สุ่ม 100 ข้อ (จากคลัง ${coreCounts.partA_all || 420} ข้อ) • กฎหมาย / คิดวิเคราะห์ / ไทย / อังกฤษ`;
       if (partBEl) partBEl.innerText = `${coreCounts.partB_all || 100} ข้อ • หลักสูตร / จิตวิทยา / วัดผล / วิจัย / ประกันคุณภาพ`;
-      if (allEl) allEl.innerText = `${coreCounts.core_all || 220} ข้อ • ภาค ก กฎหมาย + ภาค ข วิชาการศึกษา`;
+      if (allEl) allEl.innerText = `สุ่ม 200 ข้อ (จากคลัง ${coreCounts.core_all || 520} ข้อ) • ภาค ก 100 ข้อ + ภาค ข 100 ข้อ`;
       const signerInput = document.getElementById('mockCoverSignerInput');
       const meta = document.getElementById('mockCoverCandidateMeta');
       if (signerInput) signerInput.value = candidateName.replace(' (คุณเอง)', '');
@@ -5576,10 +5671,12 @@
     function syncDrillDropdown(labelText) {
       const wrapA = document.getElementById('partASelectWrap');
       const wrapB = document.getElementById('partBSelectWrap');
+      const wrapM = document.getElementById('majorSelectWrap');
       const catSel = document.getElementById('categorySelect');
       const drillOpt = document.getElementById('opt-cat-drill');
       if (wrapA) wrapA.classList.remove('hidden');
       if (wrapB) wrapB.classList.add('hidden');
+      if (wrapM) wrapM.classList.add('hidden');
       if (drillOpt) {
         drillOpt.hidden = false;
         drillOpt.innerText = labelText;
@@ -5630,12 +5727,12 @@
         }
 
         if (pool.length === 0) {
-          // Fallback: High-trap Core 220 questions so user can drill immediately
+          // Fallback: High-trap Core 520 questions so user can drill immediately
           pool = await fetchQuestionsFromApi({ category: 'traps_core' });
           if (reqId !== quizCategoryRequestSeq) return;
           activeDrillMode = 'wrong';
           activeQuestions = pool;
-          const lbl = `ซ้อมจุดดักยอดฮิต แกนหลัก 220 (${pool.length} ข้อ)`;
+          const lbl = `ซ้อมจุดดักยอดฮิต แกนหลัก 520 (${pool.length} ข้อ)`;
           document.getElementById('activeDrillLabel').innerText = lbl;
           document.getElementById('activeDrillBanner').classList.remove('hidden');
           document.getElementById('catQuestionCountBadge').innerText = `${pool.length} ข้อ`;

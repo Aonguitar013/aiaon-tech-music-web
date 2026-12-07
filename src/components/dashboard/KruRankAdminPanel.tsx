@@ -18,11 +18,20 @@ import {
 } from "@/app/dashboard/admin/actions";
 
 const MAJOR_PILLS = [
-  { key: "music", label: "🎵 ดนตรี" },
+  { key: "music", label: "🎵 ดนตรีสากล" },
   { key: "early", label: "🧸 ปฐมวัย" },
-  { key: "thai", label: "📖 ไทย" },
-  { key: "math", label: "📐 คณิต" },
+  { key: "thai", label: "📖 ภาษาไทย" },
+  { key: "math", label: "📐 คณิตฯ" },
   { key: "comp", label: "💻 คอมฯ" },
+  { key: "english", label: "🇬🇧 อังกฤษ" },
+  { key: "social", label: "🏛️ สังคมฯ" },
+  { key: "science", label: "🔬 วิทย์ทั่วไป" },
+  { key: "pe", label: "🏃 พลศึกษา" },
+  { key: "elementary", label: "🧑‍🏫 ประถมฯ" },
+  { key: "art", label: "🎨 ศิลปฯ" },
+  { key: "thaimusic", label: "🪕 ดนตรีไทย" },
+  { key: "thaidance", label: "💃 นาฏศิลป์" },
+  { key: "chinese", label: "🀄 ภาษาจีน" },
 ] as const;
 
 export interface KruRankAdminProfile {
@@ -479,10 +488,13 @@ export function KruRankAdminPanel({
                     </button>
                   </div>
 
-                  {/* 1-Click Major Add-on Unlock Pills */}
+                  {/* 1-Click Major Add-on Unlock Pills (All 14 Majors) */}
                   <div className="pt-1.5 border-t border-[#E2E8F0]/70">
-                    <div className="text-[11px] font-semibold text-[#64748B] mb-1.5">
-                      🎓 ปลดล็อกวิชาเอก Add-on (แตะเปิด/ปิดได้ทันที):
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#64748B] mb-1.5">
+                      <span>🎓 ปลดล็อกวิชาเอก Add-on (แตะเปิด/ปิดได้ทันที):</span>
+                      <span className="font-bold text-[#1D4ED8] tabular-nums shrink-0">
+                        {(p.unlocked_majors || []).length}/{MAJOR_PILLS.length} เอก
+                      </span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {MAJOR_PILLS.map((m) => {

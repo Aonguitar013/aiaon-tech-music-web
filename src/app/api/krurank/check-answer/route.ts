@@ -325,13 +325,13 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      // Deduplicate and cap at 220 core questions
+      // Deduplicate and cap at 550 core/major questions
       const seen = new Set<number>();
       const validItems: Array<{
         questionId: number;
         selectedIndex: number | null;
       }> = [];
-      for (const item of rawAnswers.slice(0, 220)) {
+      for (const item of rawAnswers.slice(0, 550)) {
         const qId = Number(item?.questionId);
         if (!Number.isInteger(qId) || seen.has(qId)) continue;
         seen.add(qId);
@@ -580,7 +580,7 @@ export async function POST(req: NextRequest) {
               profile?.stats_json && typeof profile.stats_json === "object"
                 ? (profile.stats_json as Record<string, unknown>)
                 : {};
-            const nextAnsweredIds = [...answeredTodayIds, questionId].slice(-250);
+            const nextAnsweredIds = [...answeredTodayIds, questionId].slice(-600);
             const updatedStats = {
               ...existingStats,
               answered_today: { date: today, ids: nextAnsweredIds },

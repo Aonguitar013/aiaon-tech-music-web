@@ -43,7 +43,10 @@ export type PartAGroupKey =
   | "teacher_ethics"
   | "edu_law"
   | "gov_law"
-  | "general_pa";
+  | "general_pa"
+  | "partA_analytical"
+  | "partA_thai"
+  | "partA_english";
 
 export type PartBGroupKey =
   | "edu_curriculum"
@@ -52,21 +55,37 @@ export type PartBGroupKey =
   | "edu_research_qa"
   | "edu_tech_world";
 
-export const CORE_CATEGORIES = [
+export const PART_A_CATEGORIES = [
   "ภาค ก (กฎหมาย)",
+  "ภาค ก (คิดวิเคราะห์)",
+  "ภาค ก (ภาษาไทย)",
+  "ภาค ก (ภาษาอังกฤษ)",
+] as const;
+
+export const CORE_CATEGORIES = [
+  ...PART_A_CATEGORIES,
   "ภาค ข (วิชาการศึกษา)",
 ] as const;
 
-export function isCoreQuestion(q: Pick<KruQuestion, "category">): boolean {
+export function isPartAQuestion(q: Pick<KruQuestion, "category">): boolean {
   return (
     q.category === "ภาค ก (กฎหมาย)" ||
-    q.category === "ภาค ข (วิชาการศึกษา)"
+    q.category === "ภาค ก (คิดวิเคราะห์)" ||
+    q.category === "ภาค ก (ภาษาไทย)" ||
+    q.category === "ภาค ก (ภาษาอังกฤษ)"
   );
 }
 
+export function isCoreQuestion(q: Pick<KruQuestion, "category">): boolean {
+  return isPartAQuestion(q) || q.category === "ภาค ข (วิชาการศึกษา)";
+}
+
 export function getPartAGroup(
-  q: Pick<KruQuestion, "subject" | "subtopic">
+  q: Pick<KruQuestion, "category" | "subject" | "subtopic">
 ): PartAGroupKey {
+  if (q.category === "ภาค ก (คิดวิเคราะห์)") return "partA_analytical";
+  if (q.category === "ภาค ก (ภาษาไทย)") return "partA_thai";
+  if (q.category === "ภาค ก (ภาษาอังกฤษ)") return "partA_english";
   const s = (q.subject || "") + " " + (q.subtopic || "");
   if (
     s.includes("การศึกษาแห่งชาติ") ||
@@ -46226,18 +46245,34 @@ export function getQuestionById(id: number): KruQuestion | undefined {
 }
 
 export function getCoreCategoryCounts() {
-  const partA = CORE_QUESTIONS.filter((q) => q.category === "ภาค ก (กฎหมาย)");
+  const partA = CORE_QUESTIONS.filter(isPartAQuestion);
+  const partALaw = CORE_QUESTIONS.filter(
+    (q) => q.category === "ภาค ก (กฎหมาย)"
+  );
+  const partAAnalytical = CORE_QUESTIONS.filter(
+    (q) => q.category === "ภาค ก (คิดวิเคราะห์)"
+  );
+  const partAThai = CORE_QUESTIONS.filter(
+    (q) => q.category === "ภาค ก (ภาษาไทย)"
+  );
+  const partAEnglish = CORE_QUESTIONS.filter(
+    (q) => q.category === "ภาค ก (ภาษาอังกฤษ)"
+  );
   const partB = CORE_QUESTIONS.filter(
     (q) => q.category === "ภาค ข (วิชาการศึกษา)"
   );
   return {
     core_all: CORE_QUESTIONS.length,
     partA_all: partA.length,
-    teacher_ethics: partA.filter((q) => getPartAGroup(q) === "teacher_ethics")
+    partA_law: partALaw.length,
+    partA_analytical: partAAnalytical.length,
+    partA_thai: partAThai.length,
+    partA_english: partAEnglish.length,
+    teacher_ethics: partALaw.filter((q) => getPartAGroup(q) === "teacher_ethics")
       .length,
-    edu_law: partA.filter((q) => getPartAGroup(q) === "edu_law").length,
-    gov_law: partA.filter((q) => getPartAGroup(q) === "gov_law").length,
-    general_pa: partA.filter((q) => getPartAGroup(q) === "general_pa").length,
+    edu_law: partALaw.filter((q) => getPartAGroup(q) === "edu_law").length,
+    gov_law: partALaw.filter((q) => getPartAGroup(q) === "gov_law").length,
+    general_pa: partALaw.filter((q) => getPartAGroup(q) === "general_pa").length,
     partB_all: partB.length,
     edu_curriculum: partB.filter((q) => getPartBGroup(q) === "edu_curriculum")
       .length,
@@ -46248,5 +46283,6 @@ export function getCoreCategoryCounts() {
     edu_tech_world: partB.filter((q) => getPartBGroup(q) === "edu_tech_world")
       .length,
     archived_majors: KRU_QUESTIONS.length - CORE_QUESTIONS.length,
+    total_all: KRU_QUESTIONS.length,
   };
 }
