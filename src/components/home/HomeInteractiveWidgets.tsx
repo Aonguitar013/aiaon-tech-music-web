@@ -371,7 +371,7 @@ export function LiveShowcaseMarquee() {
             href="/edu"
             className="text-[#B45309] hover:underline inline-flex items-center gap-1"
           >
-            <span>{t("คลังสื่อ 15 เล่ม", "15 Edu Kits")}</span>
+            <span>{t("คลังสื่อ 16 เล่ม", "16 Edu Kits")}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

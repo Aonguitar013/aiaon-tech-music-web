@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   ChevronLeft,
@@ -107,6 +107,12 @@ export function HomeBrandHeroSlider({
   const [isHovered, setIsHovered] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [progress, setProgress] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const onSelectPillarRef = useRef(onSelectPillar);
+
+  useEffect(() => {
+    onSelectPillarRef.current = onSelectPillar;
+  }, [onSelectPillar]);
 
   const controlledIdx = activePillar
     ? SLIDES.findIndex((s) => s.id === activePillar)
@@ -117,34 +123,39 @@ export function HomeBrandHeroSlider({
     const safeIdx = ((nextIdx % SLIDES.length) + SLIDES.length) % SLIDES.length;
     setInternalIdx(safeIdx);
     setProgress(0);
-    if (onSelectPillar) {
-      onSelectPillar(SLIDES[safeIdx].id);
+    if (onSelectPillarRef.current) {
+      onSelectPillarRef.current(SLIDES[safeIdx].id);
     }
   };
 
-  // Auto-advance every 6.5s with smooth progress bar; pauses cleanly on hover or manual Pause
+  // Auto-advance every 6.5s with smooth progress bar; pauses when hidden (<1024px), hovered, or paused
   useEffect(() => {
     if (isHovered || isPaused) return;
 
     const tickMs = 65; // 100 steps = 6500ms
-    const step = (tickMs / AUTO_SLIDE_MS) * 100;
+    let elapsed = 0;
 
     const timer = window.setInterval(() => {
-      setProgress((prev) => {
-        if (prev + step >= 100) {
-          const nextIdx = (activeIdx + 1) % SLIDES.length;
-          setInternalIdx(nextIdx);
-          if (onSelectPillar) {
-            onSelectPillar(SLIDES[nextIdx].id);
-          }
-          return 0;
-        }
-        return prev + step;
-      });
+      // Skip ticking when desktop hero is hidden via CSS (e.g. mobile hub view < 1024px)
+      if (!sectionRef.current || sectionRef.current.offsetParent === null) {
+        return;
+      }
+
+      elapsed += tickMs;
+      if (elapsed >= AUTO_SLIDE_MS) {
+        elapsed = 0;
+        const nextIdx = (activeIdx + 1) % SLIDES.length;
+        setProgress(0);
+        setInternalIdx(nextIdx);
+        onSelectPillarRef.current?.(SLIDES[nextIdx].id);
+        return;
+      }
+
+      setProgress((elapsed / AUTO_SLIDE_MS) * 100);
     }, tickMs);
 
     return () => window.clearInterval(timer);
-  }, [activeIdx, isHovered, isPaused, onSelectPillar]);
+  }, [activeIdx, isHovered, isPaused]);
 
   const current = SLIDES[activeIdx];
 
@@ -153,6 +164,7 @@ export function HomeBrandHeroSlider({
 
   return (
     <section
+      ref={sectionRef}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={`relative pt-3.5 pb-8 sm:pt-8 sm:pb-14 border-b border-[#E2E8F0] bg-linear-to-br ${current.bgGradient} transition-colors duration-700`}
@@ -237,15 +249,13 @@ export function HomeBrandHeroSlider({
         <div
           className={`relative rounded-3xl border-2 ${current.borderTint} bg-white/75 backdrop-blur-sm shadow-lg shadow-slate-900/5 overflow-hidden`}
         >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.32, ease: "easeOut" }}
-              className="p-4 sm:p-9 lg:p-11"
-            >
+          <motion.div
+            key={current.id}
+            initial={{ opacity: 0.4, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className="p-4 sm:p-9 lg:p-11"
+          >
               {/* ------------------------------------------------------
                   SLIDE 1: AIAON TECH (Cobalt Blue + Dashboard Card)
               ------------------------------------------------------ */}
@@ -262,7 +272,8 @@ export function HomeBrandHeroSlider({
                     </div>
 
                     <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#0F172A] leading-[1.18] tracking-tight">
-                      {t("ลดงานเอกสารให้คอมทำแทน", "Let Automation Handle Paperwork")}{" "}
+                      {t("ลดงานเอกสารให้คอมทำแทน", "Let Automation Handle Paperwork")}
+                      <br className="hidden lg:block" />{" "}
                       <span className="text-[#2563EB]">
                         {t("แล้วเอาเวลาไปใช้ชีวิตครับ", "Reclaim Your Time")}
                       </span>
@@ -294,25 +305,25 @@ export function HomeBrandHeroSlider({
                       })}
                     </div>
 
-                    <div className="flex flex-wrap gap-2.5 pt-1">
+                    <div className="flex flex-wrap gap-2 pt-1">
                       <Link
                         href="/digital-vault"
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1D4ED8] hover:bg-[#1E40AF] px-5 sm:px-6 py-3 text-sm font-bold text-white shadow-md shadow-blue-500/20 transition-all hover:scale-[1.01]"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1D4ED8] hover:bg-[#1E40AF] px-4 sm:px-5 py-3 text-[13.5px] font-bold text-white shadow-md shadow-blue-500/20 transition-all hover:scale-[1.01] whitespace-nowrap"
                       >
                         <span>{t("🏫 สำหรับคุณครู & โรงเรียน", "🏫 For Teachers & Schools")}</span>
-                        <ArrowRight className="w-4 h-4" />
+                        <ArrowRight className="w-4 h-4 shrink-0" />
                       </Link>
                       <Link
                         href="/edu"
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-500 px-5 sm:px-6 py-3 text-sm font-bold text-slate-950 shadow-sm transition-all hover:scale-[1.01]"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-amber-400 hover:bg-amber-500 px-4 sm:px-5 py-3 text-[13.5px] font-bold text-slate-950 shadow-sm transition-all hover:scale-[1.01] whitespace-nowrap"
                       >
-                        <span>{t("🧸 สำหรับพ่อแม่ (สื่อเด็ก 3–8 ขวบ)", "🧸 For Parents (Ages 3–8)")}</span>
+                        <span>{t("🧸 สำหรับพ่อแม่ (3–8 ขวบ)", "🧸 For Parents (Ages 3–8)")}</span>
                       </Link>
                       <Link
                         href="/freebies"
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-slate-50 border-2 border-slate-200 px-5 sm:px-6 py-3 text-sm font-bold text-[#0F172A] transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-slate-50 border-2 border-slate-200 px-4 sm:px-5 py-3 text-[13.5px] font-bold text-[#0F172A] transition-colors whitespace-nowrap"
                       >
-                        <span>{t("🎁 โหลดของฟรีไปลองใช้ก่อน", "🎁 Try Freebies First")}</span>
+                        <span>{t("🎁 โหลดของฟรี 0฿", "🎁 Freebies $0")}</span>
                       </Link>
                     </div>
 
@@ -392,8 +403,8 @@ export function HomeBrandHeroSlider({
 
                     <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-2xl">
                       {t(
-                        "เปลี่ยนเวลาหน้าจอมือถือให้เป็นการเรียนรู้บนกระดาษที่ลูกสนุกจริง — ครบทั้ง ฝึกสมอง EF, ตารางวินัย 30 วัน, Busy Book, นิทานภาพ 6 เล่ม, สมุดระบายสี 40 หน้า & แฟลชการ์ด 48 ใบ โดยแก๊ง 6 แมว ได้ครบ TH/EN + สีและขาวดำทุกชุด",
-                        "15 joyful printable kits starring The 6 Cats Squad: Workbooks, 6 Watercolor Storybooks, 40-Page Coloring Book & 48 Audio Flashcards — all bilingual TH/EN with ad-free companion web apps!"
+                        "เปลี่ยนเวลาหน้าจอมือถือให้เป็นการเรียนรู้บนกระดาษที่ลูกสนุกจริง — ครบทั้ง ฝึกสมอง EF, ตารางวินัย 30 วัน, Busy Book, นิทานภาพ 6 เล่ม, คัดลายมือ TR01, สมุดระบายสี 40 หน้า & แฟลชการ์ด 48 ใบ โดยแก๊ง 6 แมว ได้ครบ TH/EN + สีและขาวดำทุกชุด",
+                        "16 joyful printable kits starring The 6 Cats Squad: Workbooks, 6 Watercolor Storybooks, Tracing, Coloring & 48 Audio Flashcards — all bilingual TH/EN with ad-free companion web apps!"
                       )}
                     </p>
 
@@ -420,7 +431,7 @@ export function HomeBrandHeroSlider({
                         className="inline-flex items-center gap-1.5 text-amber-800 hover:text-amber-950 underline underline-offset-4"
                       >
                         <Download className="w-4 h-4 text-amber-600" />
-                        <span>{t("ทดลองโหลดฟรีครบ 15 เล่ม รวม 75 หน้า (0 ฿ ไม่ต้องสมัคร)", "Download 75 Free Sample Pages (All 15 Kits • $0)")}</span>
+                        <span>{t("ทดลองโหลดฟรีครบ 16 เล่ม รวม 80 หน้า (0 ฿ ไม่ต้องสมัคร)", "Download 80 Free Sample Pages (All 16 Kits • $0)")}</span>
                       </Link>
                       <Link
                         href="/edu#mega-bundle"
@@ -448,10 +459,10 @@ export function HomeBrandHeroSlider({
                       </div>
                       <div className="mt-3 px-2 flex items-center justify-between gap-2 text-xs">
                         <span className="font-extrabold text-slate-800">
-                          👑 {t("15 เล่ม Live (ใบงาน 7 + นิทาน 6 + ระบายสี + การ์ด!)", "15 Live Kits (Workbooks + Storybooks + Coloring!)")}
+                          👑 {t("16 เล่ม Live (ใบงาน 8 + นิทาน 6 + ระบายสี + การ์ด!)", "16 Live Kits (Workbooks + Storybooks + Coloring!)")}
                         </span>
                         <span className="rounded-full bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 font-extrabold text-emerald-800 shrink-0">
-                          {t("ฟรี 75 หน้า!", "75 Free Pgs!")}
+                          {t("ฟรี 80 หน้า!", "80 Free Pgs!")}
                         </span>
                       </div>
                     </Link>
@@ -551,7 +562,7 @@ export function HomeBrandHeroSlider({
                       <div className="mt-3.5 flex items-center justify-between gap-3">
                         <div className="min-w-0">
                           <div className="text-sm font-extrabold text-[#0F172A] truncate">
-                            {t("อัลบั้มเต็ม Vol.1: เพลงช่วยจำกฎหมายครู & BGM", "Vol.1 Study Songs & Classroom BGM")}
+                            {t("อัลบั้ม Vol.1: เพลงจำกฎหมายครู & BGM", "Vol.1 Study Songs & Classroom BGM")}
                           </div>
                           <div className="text-xs text-slate-500">
                             10 Tracks • MP3 320kbps / WAV 24-bit
@@ -586,7 +597,8 @@ export function HomeBrandHeroSlider({
                     </div>
 
                     <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[#0F172A] leading-[1.16] tracking-tight">
-                      {t("เปลี่ยนรูปถ่ายของคุณ เป็น", "Turn Your Photo Into")}{" "}
+                      {t("เปลี่ยนรูปถ่ายของคุณ เป็น", "Turn Your Photo Into")}
+                      <br className="hidden sm:block" />{" "}
                       <span className="text-transparent bg-clip-text bg-linear-to-r from-[#7C3AED] to-[#EC4899]">
                         {t("สติกเกอร์ LINE 3D สุดน่ารัก", "Custom 3D LINE Stickers")}
                       </span>
@@ -662,7 +674,6 @@ export function HomeBrandHeroSlider({
                 </div>
               )}
             </motion.div>
-          </AnimatePresence>
         </div>
 
         {/* ============================================================

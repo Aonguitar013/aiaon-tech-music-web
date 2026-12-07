@@ -9,7 +9,7 @@ export function ThemeToggle() {
   const pathname = usePathname() || "/";
   const { brandTheme, toggleTheme } = useBrandTheme();
 
-  if (pathname === "/go") {
+  if (pathname === "/" || pathname === "/go") {
     return null;
   }
 

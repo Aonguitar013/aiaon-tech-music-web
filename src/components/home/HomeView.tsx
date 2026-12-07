@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   Sparkles,
@@ -483,21 +483,24 @@ export function HomeView() {
     };
   }, []);
 
-  const handleSelectPillar = (pillar: HomePillarId, scrollToTop = false) => {
-    setActivePillar(pillar);
-    if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      if (pillar === "tech") {
-        url.searchParams.delete("pillar");
-      } else {
-        url.searchParams.set("pillar", pillar);
+  const handleSelectPillar = useCallback(
+    (pillar: HomePillarId, scrollToTop = false) => {
+      setActivePillar(pillar);
+      if (typeof window !== "undefined") {
+        const url = new URL(window.location.href);
+        if (pillar === "tech") {
+          url.searchParams.delete("pillar");
+        } else {
+          url.searchParams.set("pillar", pillar);
+        }
+        window.history.replaceState({}, "", url.toString());
+        if (scrollToTop) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       }
-      window.history.replaceState({}, "", url.toString());
-      if (scrollToTop) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }
-  };
+    },
+    []
+  );
 
   const world = PILLAR_WORLDS[activePillar];
   const otherWorlds = PILLAR_ORDER.filter((id) => id !== activePillar).map(
@@ -537,14 +540,12 @@ export function HomeView() {
       {/* =================================================================
           DYNAMIC PILLAR WORLD CONTENT (100% TAILORED TO SELECTED PILLAR)
       ================================================================= */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activePillar}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.28, ease: "easeOut" }}
-        >
+      <motion.div
+        key={activePillar}
+        initial={{ opacity: 0.45, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.18, ease: "easeOut" }}
+      >
           {/* =============================================================
               BLOCK 2: PILLAR-EXCLUSIVE FLAGSHIPS (3 ตัวท็อปเฉพาะหมวดนี้)
           ============================================================= */}
@@ -696,8 +697,7 @@ export function HomeView() {
               </div>
             </div>
           </section>
-        </motion.div>
-      </AnimatePresence>
+      </motion.div>
 
       {/* =================================================================
           BLOCK 6: COMPACT "EXPLORE OTHER 3 WORLDS" ECOSYSTEM SWITCHER

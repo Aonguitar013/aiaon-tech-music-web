@@ -135,10 +135,10 @@ const PERSONAS: {
     cards: [
       {
         badge: "FREE 0 ฿",
-        titleTh: "ชุดทดลองฟรี 75 หน้า (ครบ 15 เล่ม)",
-        titleEn: "75 Free Sample Pages (All 15 Kits)",
+        titleTh: "ชุดทดลองฟรี 80 หน้า (ครบ 16 เล่ม)",
+        titleEn: "80 Free Sample Pages (All 16 Kits)",
         descTh: "ลองปริ้นท์ใบงาน นิทาน ระบายสี และแฟลชการ์ดให้ลูกเล่นก่อนตัดสินใจ ฟรีไม่ต้องสมัคร",
-        descEn: "Download 75 printable pages across all 15 kits instantly — $0, no signup.",
+        descEn: "Download 80 printable pages across all 16 kits instantly — $0, no signup.",
         priceTh: "โหลดฟรี 0 ฿",
         priceEn: "Free $0",
         href: "/edu",
@@ -582,9 +582,9 @@ export function BeforeAfterComparisonSlider({
         </div>
 
         {/* Interactive Split Comparison Box */}
-        <div className={`relative rounded-3xl border-2 ${active.borderAccent} bg-white shadow-md overflow-hidden select-none min-h-[290px] sm:min-h-[260px]`}>
+        <div className={`relative rounded-3xl border-2 ${active.borderAccent} bg-white shadow-md overflow-hidden select-none min-h-[240px] sm:min-h-[215px]`}>
           {/* AFTER LAYER (Full Background — Crisp Modern Emerald/Sky) */}
-          <div className="p-6 sm:p-9 bg-linear-to-br from-[#ECFDF5] via-white to-[#EFF6FF] min-h-[290px] sm:min-h-[260px] flex flex-col justify-center">
+          <div className="p-6 sm:p-8 bg-linear-to-br from-[#ECFDF5] via-white to-[#EFF6FF] min-h-[240px] sm:min-h-[215px] flex flex-col justify-center">
             <div className="max-w-xl ml-auto space-y-3 text-right">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 border border-emerald-300 px-3 py-1 text-xs font-extrabold text-emerald-900">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
@@ -604,7 +604,7 @@ export function BeforeAfterComparisonSlider({
           {/* BEFORE LAYER (Clipped by Slider Position — Soft Rose/Slate) */}
           <div
             style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
-            className="absolute inset-0 p-6 sm:p-9 bg-linear-to-br from-rose-50 via-[#FFF5F5] to-slate-100 flex flex-col justify-center pointer-events-none"
+            className="absolute inset-0 p-6 sm:p-8 bg-linear-to-br from-rose-50 via-[#FFF5F5] to-slate-100 flex flex-col justify-center pointer-events-none"
           >
             <div className="max-w-xl space-y-3">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-100 border border-rose-300 px-3 py-1 text-xs font-extrabold text-rose-900">
@@ -728,7 +728,7 @@ export function FloatingAmbientPlayer() {
   }, []);
 
   return (
-    <div className="hidden md:flex fixed bottom-24 right-4 sm:right-6 z-40">
+    <div className="hidden lg:flex fixed bottom-6 left-6 z-40 print:hidden">
       <button
         type="button"
         onClick={toggleAmbient}

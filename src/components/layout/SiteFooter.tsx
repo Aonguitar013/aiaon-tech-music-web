@@ -66,12 +66,12 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <Link href="/edu" className="hover:text-[#92400E] font-medium text-[#0F172A] transition-colors">
+              <Link href="/edu" className="hover:text-[#92400E] transition-colors">
                 {t("03 สื่อเด็กเล็ก Hybrid QR (AiAon Edu-Verse)", "03 Hybrid QR Kids Media (Edu-Verse)")}
               </Link>
             </li>
             <li>
-              <Link href="/line-stickers" className="hover:text-[#6D28D9] font-medium text-[#0F172A] transition-colors">
+              <Link href="/line-stickers" className="hover:text-[#6D28D9] transition-colors">
                 {t("04 สติกเกอร์ LINE 3D ทุกวงการ (AiAon Studio)", "04 Custom 3D LINE Stickers (Studio)")}
               </Link>
             </li>

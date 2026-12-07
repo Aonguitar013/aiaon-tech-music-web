@@ -140,9 +140,9 @@ export function GoMobileHubView({
     {
       id: "tech",
       href: "/digital-vault",
-      audience: t("01 ครูบรรจุแล้ว", "01 Working Teachers"),
+      audience: t("01 ครูบรรจุ", "01 Teachers"),
       title: t("ระบบงานครู GAS", "Teacher GAS Apps"),
-      subtitle: t("20+ ระบบ 0฿/เดือน & ว.PA", "20+ Zero-Fee Apps"),
+      subtitle: t("20+ ระบบ 0฿/ด. & ว.PA", "20+ Zero-Fee Apps"),
       count: t(HOME_PILLAR_COUNTS.tech.th, HOME_PILLAR_COUNTS.tech.en),
       thumb: "/images/mockups/aona09_repair_telegram_mockup.jpg",
       thumbAlt: "ระบบแจ้งซ่อมและบริหารโรงเรียน GAS",
@@ -152,24 +152,24 @@ export function GoMobileHubView({
     {
       id: "prep",
       href: "/teacher-prep",
-      audience: t("02 สอบครูผู้ช่วย", "02 Teacher Exam"),
+      audience: t("02 สอบครู", "02 Exam Prep"),
       title: t("สนามซ้อมสอบ & เพลงจำ", "Exam Prep & Songs"),
       subtitle: t(
-        "KruRank AI + อัลบั้มเพลงจำ พ.ร.บ.",
-        "KruRank AI & mnemonic law songs"
+        "KruRank AI + เพลงจำ พ.ร.บ.",
+        "KruRank AI & law songs"
       ),
       count: t("KruRank AI", "KruRank AI"),
-      thumb: "/images/v2/ebook-vol1-active-learning.webp",
-      thumbAlt: "ระบบช่วยครูเตรียมสอบและเพลงช่วยจำสอบครูผู้ช่วย",
+      thumb: "/brand/visuals/hero_aiaon_audio.webp",
+      thumbAlt: "สนามซ้อมสอบ KruRank AI และอัลบั้มเพลงช่วยจำ พ.ร.บ.",
       bg: "bg-[#EEFBF7]",
       pillBg: "bg-[#CCFBF1] text-[#0F766E]",
     },
     {
       id: "edu",
       href: "/edu",
-      audience: t("03 ครูอนุบาล & พ่อแม่", "03 Parents & Kids"),
+      audience: t("03 พ่อแม่/อนุบาล", "03 Kids & Parents"),
       title: t("สื่อเด็ก Edu-Verse", "Edu-Verse Kids"),
-      subtitle: t("นิทาน ใบงานไร้จอ ฟรี 80 หน้า", "Books & 80 Free Pages"),
+      subtitle: t("นิทาน ใบงาน ฟรี 80 หน้า", "Books & 80 Free Pages"),
       count: t(HOME_PILLAR_COUNTS.edu.th, HOME_PILLAR_COUNTS.edu.en),
       thumb: "/edu/st05/01_cover.webp",
       thumbAlt: "นิทานภาพสีน้ำและใบงานแก๊ง 6 แมว",
@@ -179,9 +179,9 @@ export function GoMobileHubView({
     {
       id: "stickers",
       href: "/line-stickers",
-      audience: t("04 บุคคลทุกวงการ", "04 All Professions"),
+      audience: t("04 ทุกวงการ", "04 All Styles"),
       title: t("สติกเกอร์ LINE 3D", "3D LINE Stickers"),
-      subtitle: t("ปั้นจากรูปจริง 30+ ชุด On Sale", "Custom 3D from photos"),
+      subtitle: t("ปั้นจากรูปจริง 30+ ชุด", "Custom 3D from photos"),
       count: t("เริ่ม 990฿", "From $29"),
       thumb: "/images/stickers/set3_khaotom/01.png",
       thumbAlt: "รับทำสติกเกอร์ LINE 3D บุคคลทุกวงการ",
@@ -194,26 +194,26 @@ export function GoMobileHubView({
     {
       id: "cap-gas",
       href: "/services",
-      title: t("สร้างระบบโรงเรียน & SME", "School & SME Systems"),
-      desc: t("เช็กชื่อ แจ้งซ่อม เกียรติบัตร QR • 0฿/เดือน", "Attendance, QR repair & bots • 0฿/mo"),
-      tag: t("รับทำ & พร้อมใช้", "Custom & Ready"),
+      title: t("ระบบโรงเรียน & SME", "School & SME Apps"),
+      desc: t("เช็กชื่อ แจ้งซ่อม เกียรติบัตร QR • 0฿/ด.", "Attendance, QR repair & bots • 0฿/mo"),
+      tag: t("รับทำ/พร้อมใช้", "Custom & Ready"),
       iconBg: "bg-[#DBEAFE] text-[#1D4ED8]",
       Icon: Wrench,
     },
     {
       id: "cap-edu",
       href: "/edu",
-      title: t("สื่อเด็ก & คู่มือครู AI", "Kids Media & AI Books"),
+      title: t("สื่อเด็ก & คู่มือ AI", "Kids & AI E-Books"),
       desc: t("นิทาน 2 ภาษา ใบงาน EF คัมภีร์ ว.PA", "Bilingual books, EF sheets & E-Books"),
-      tag: t("ใช้ได้ทั้งบ้าน/รร.", "Home & Class"),
+      tag: t("บ้าน & รร.", "Home & Class"),
       iconBg: "bg-[#FDE6CE] text-[#B45309]",
       Icon: BookOpen,
     },
     {
       id: "cap-music",
       href: "/music-store",
-      title: t("แต่งเพลงเด็ก & เพลงจำ", "Kids & Mnemonic Music"),
-      desc: t("เพลงท่าทางอนุบาล เพลงกฎหมายครู BGM", "Action songs, exam songs & BGM"),
+      title: t("เพลงเด็ก & เพลงจำ", "Kids & Exam Songs"),
+      desc: t("เพลงท่าทางอนุบาล เพลงกฎหมาย BGM", "Action songs, exam songs & BGM"),
       tag: t("ลิขสิทธิ์แท้", "Original Audio"),
       iconBg: "bg-[#CCFBF1] text-[#0F766E]",
       Icon: Music,
@@ -221,9 +221,9 @@ export function GoMobileHubView({
     {
       id: "cap-3d",
       href: "/line-stickers",
-      title: t("สติกเกอร์ 3D & บอท AI", "3D Stickers & AI Bots"),
-      desc: t("ปั้นคาแรกเตอร์ 3D พอร์ต TCAS บอทตรวจสลิป", "3D LINE stickers, portfolios & bots"),
-      tag: t("ออกแบบเฉพาะคุณ", "Bespoke 3D"),
+      title: t("สติกเกอร์ 3D & บอท", "3D Stickers & Bots"),
+      desc: t("คาแรกเตอร์ 3D พอร์ต TCAS บอทตรวจสลิป", "3D LINE stickers, portfolios & bots"),
+      tag: t("ออกแบบเฉพาะ", "Bespoke 3D"),
       iconBg: "bg-[#E9DDFD] text-[#6D28D9]",
       Icon: Palette,
     },
@@ -234,12 +234,12 @@ export function GoMobileHubView({
       tag: t("ใหม่ล่าสุด", "NEW"),
       tagColor: "bg-[#DBEAFE] text-[#1D4ED8]",
       title: t(
-        "เปิดตัว 6 เพลงเด็กเล็ก + ชีตเนื้อเพลงแจกฟรี!",
-        "6 Kids Action Songs + Free Lyric Sheets!"
+        "เปิดตัว 9 เพลงเด็กเล็ก + ชีตเนื้อเพลงแจกฟรี!",
+        "9 Kids Action Songs + Free Lyric Sheets!"
       ),
       desc: t(
-        "ฟังตัวอย่าง 30 วิ พร้อมดาวน์โหลดชีตและคลังเพลงลิขสิทธิ์",
-        "Preview 30s audio & explore our music store."
+        "ฟังท่อนฮุค 35 วิ พร้อมดาวน์โหลดชีตและคลังเพลงลิขสิทธิ์",
+        "Preview 35s hooks & explore our music store."
       ),
       href: "/music-store",
     },
@@ -350,13 +350,21 @@ export function GoMobileHubView({
               )}
             </p>
 
-            {/* Primary Freebie Hook Pill */}
+            {/* Primary Freebie Hook Pill (Balanced 2-line layout, zero orphan wrap on 375–480px) */}
             <Link
               href={HOME_ANNOUNCEMENT.href}
-              className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl border border-[#FDE68A] bg-[#FEF3C7] px-3.5 py-2 text-[12px] font-bold leading-snug text-[#78350F] shadow-[0_6px_16px_rgba(245,158,11,0.16)] transition hover:bg-[#FDE68A] active:scale-[0.98]"
+              className="mt-3 inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-[#FDE68A] bg-[#FEF3C7] px-3 py-2 text-[#78350F] shadow-[0_6px_16px_rgba(245,158,11,0.16)] transition hover:bg-[#FDE68A] active:scale-[0.98]"
             >
-              <span className="shrink-0">🎁</span>
-              <span>{t(HOME_ANNOUNCEMENT.th, HOME_ANNOUNCEMENT.en)}</span>
+              <span className="shrink-0 text-[15px] leading-none">🎁</span>
+              <span className="flex flex-col text-left leading-tight">
+                <span className="text-[12px] font-extrabold text-[#78350F]">
+                  {t(HOME_ANNOUNCEMENT.th, HOME_ANNOUNCEMENT.en)}
+                </span>
+                <span className="mt-0.5 text-[11px] font-semibold text-[#92400E]">
+                  {t(HOME_ANNOUNCEMENT.subTh, HOME_ANNOUNCEMENT.subEn)}
+                </span>
+              </span>
+              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#B45309]" />
             </Link>
           </div>
         </section>
@@ -390,8 +398,8 @@ export function GoMobileHubView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t(
-                "ค้นหา เช่น ใบงานเด็ก, เช็กชื่อ, ว.PA, เพลง...",
-                "Search worksheets, GAS apps, E-books..."
+                "ค้นหา ใบงาน, เช็กชื่อ, ว.PA, เพลง...",
+                "Search worksheets, GAS, E-books..."
               )}
               className="ml-2.5 w-full bg-transparent text-[13px] font-medium text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none"
             />
@@ -400,7 +408,7 @@ export function GoMobileHubView({
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="ล้างคำค้นหา"
-                className="ml-1 flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-slate-500 cursor-pointer"
+                className="ml-1 flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -408,7 +416,7 @@ export function GoMobileHubView({
               <button
                 type="button"
                 onClick={openCommandMenu}
-                className="ml-2 shrink-0 rounded-full bg-[#EFF5FF] px-3 py-1 text-[11.5px] font-bold text-[#1D4ED8] transition hover:bg-[#DBEAFE] cursor-pointer"
+                className="ml-2 shrink-0 min-h-[32px] rounded-full bg-[#EFF5FF] px-3 py-1 text-[11.5px] font-bold text-[#1D4ED8] transition hover:bg-[#DBEAFE] cursor-pointer"
               >
                 {t("ทั้งหมด", "All")}
               </button>
@@ -486,8 +494,8 @@ export function GoMobileHubView({
                 className={`group flex flex-col justify-between rounded-[24px] ${card.bg} border border-white p-3.5 shadow-[0_8px_22px_-6px_rgba(37,99,235,0.09)] transition duration-200 hover:-translate-y-0.5 active:scale-[0.98]`}
               >
                 <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-2xl border-2 border-white bg-white shadow-sm">
+                  <div className="flex items-start justify-between gap-1.5">
+                    <div className="h-11 w-11 shrink-0 overflow-hidden rounded-2xl border-2 border-white bg-white shadow-sm">
                       <img
                         src={card.thumb}
                         alt={card.thumbAlt}
@@ -495,7 +503,7 @@ export function GoMobileHubView({
                       />
                     </div>
                     <span
-                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10.5px] font-bold ${card.pillBg}`}
+                      className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold ${card.pillBg}`}
                     >
                       {card.audience}
                     </span>
@@ -549,14 +557,14 @@ export function GoMobileHubView({
               <button
                 type="button"
                 onClick={() => setWowTab("audio")}
-                className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl text-[12.5px] font-bold transition cursor-pointer ${
+                className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl text-[12.5px] font-bold transition cursor-pointer ${
                   wowTab === "audio"
                     ? "bg-white text-[#0F766E] shadow-xs"
                     : "text-[#64748B] hover:text-[#0F172A]"
                 }`}
               >
-                <Volume2 className="h-4 w-4" />
-                <span>{t("🐾 เพลงเด็ก Edu-Verse", "🐾 Kids Playlist")}</span>
+                <Volume2 className="h-4 w-4 shrink-0" />
+                <span>{t("เพลงเด็ก Edu-Verse", "Kids Playlist")}</span>
               </button>
               <button
                 type="button"
@@ -564,14 +572,14 @@ export function GoMobileHubView({
                   setAudioPauseSignal((n) => n + 1);
                   setWowTab("gas");
                 }}
-                className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl text-[12.5px] font-bold transition cursor-pointer ${
+                className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl text-[12.5px] font-bold transition cursor-pointer ${
                   wowTab === "gas"
                     ? "bg-white text-[#1D4ED8] shadow-xs"
                     : "text-[#64748B] hover:text-[#0F172A]"
                 }`}
               >
-                <Zap className="h-4 w-4" />
-                <span>{t("⚡ เทียบระบบ GAS", "⚡ Before / After")}</span>
+                <Zap className="h-4 w-4 shrink-0" />
+                <span>{t("เทียบระบบ GAS", "Before / After")}</span>
               </button>
             </div>
 
@@ -732,7 +740,7 @@ export function GoMobileHubView({
                       >
                         <Icon className="h-4 w-4 stroke-[2.2]" />
                       </span>
-                      <span className="rounded-full bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-bold text-[#475569] border border-[#E2E8F0]">
+                      <span className="whitespace-nowrap rounded-full bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-bold text-[#475569] border border-[#E2E8F0]">
                         {cap.tag}
                       </span>
                     </div>
@@ -756,16 +764,16 @@ export function GoMobileHubView({
             className="mt-3 flex min-h-[48px] items-center justify-between gap-2 rounded-[20px] border border-[#BFDBFE] bg-gradient-to-r from-[#EFF6FF] to-[#FFFFFF] px-4 py-2.5 shadow-xs transition hover:border-[#93C5FD] active:scale-[0.99]"
           >
             <div className="min-w-0">
-              <p className="truncate text-[13px] font-bold text-[#0F172A]">
+              <p className="text-[13px] font-bold text-[#0F172A] leading-snug">
                 {t(
-                  "อยากสั่งทำระบบ · บอท · สติกเกอร์ 3D?",
-                  "Need a custom app, bot, or 3D set?"
+                  "รับทำระบบ · บอท · สติกเกอร์ 3D",
+                  "Custom apps, bots & 3D stickers"
                 )}
               </p>
-              <p className="truncate text-[11.5px] text-[#475569]">
+              <p className="text-[11.5px] text-[#475569] leading-snug">
                 {t(
-                  "ทักปรึกษาครูอ้นตรงได้เลย ออกใบเสนอราคาได้",
-                  "Chat directly with Kru Aon • Official quotation ready"
+                  "ปรึกษาครูอ้นตรง ออกใบเสนอราคาได้",
+                  "Chat directly • Official quotation"
                 )}
               </p>
             </div>
@@ -794,12 +802,12 @@ export function GoMobileHubView({
             </div>
           </div>
 
-          {/* Filter Pills */}
-          <div className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {/* Filter Pills — Fits all 5 tabs cleanly on 390px with 0 clipping */}
+          <div className="mt-3 flex flex-wrap gap-1.5 pb-0.5">
             {(
               [
                 { id: "all", label: t("ทั้งหมด", "All") },
-                { id: "tech", label: t("ระบบ GAS", "GAS Apps") },
+                { id: "tech", label: t("ระบบ GAS", "GAS") },
                 { id: "edu", label: t("สื่อเด็ก", "Kids") },
                 { id: "ebooks", label: t("อีบุ๊ก", "E-Books") },
                 { id: "audio", label: t("เพลงเด็ก", "Music") },
@@ -811,7 +819,7 @@ export function GoMobileHubView({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveFlagshipTab(tab.id)}
-                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-bold transition active:scale-95 cursor-pointer ${
+                  className={`shrink-0 min-h-[38px] whitespace-nowrap rounded-full px-3 py-1.5 text-[12px] font-bold transition active:scale-95 cursor-pointer ${
                     active
                       ? "bg-[#165DFC] text-white shadow-[0_6px_14px_-3px_rgba(22,93,252,0.40)]"
                       : "border border-[#E4EEFA] bg-white text-[#475569] hover:bg-[#EFF5FF]"
@@ -829,9 +837,9 @@ export function GoMobileHubView({
               <Link
                 key={item.id}
                 href={item.href}
-                className="group flex items-center gap-3.5 rounded-[24px] border border-[#E4EEFA] bg-white p-3 shadow-[0_10px_26px_-8px_rgba(37,99,235,0.09)] transition hover:-translate-y-0.5 active:scale-[0.99]"
+                className="group flex items-center gap-3 rounded-[24px] border border-[#E4EEFA] bg-white p-3 shadow-[0_10px_26px_-8px_rgba(37,99,235,0.09)] transition hover:-translate-y-0.5 active:scale-[0.99]"
               >
-                <div className="relative h-[86px] w-[108px] shrink-0 overflow-hidden rounded-[18px] bg-[#F4F8FE] border border-[#EEF4FC]">
+                <div className="relative h-[84px] w-[96px] shrink-0 overflow-hidden rounded-[18px] bg-[#F4F8FE] border border-[#EEF4FC]">
                   <img
                     src={item.image}
                     alt={t(item.titleTh, item.titleEn)}
@@ -845,26 +853,26 @@ export function GoMobileHubView({
                   >
                     {t(item.badgeTh, item.badgeEn)}
                   </span>
-                  <h3 className="mt-1 line-clamp-1 text-[14px] font-bold text-[#0F172A]">
+                  <h3 className="mt-1 line-clamp-1 text-[13.5px] font-bold text-[#0F172A]">
                     {t(item.titleTh, item.titleEn)}
                   </h3>
                   <p className="mt-0.5 line-clamp-1 text-[12px] text-[#64748B]">
                     {t(item.subtitleTh, item.subtitleEn)}
                   </p>
-                  <div className="mt-2 flex items-center justify-between gap-2">
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-[14px] font-extrabold text-[#165DFC] tabular-nums">
+                  <div className="mt-2 flex items-center justify-between gap-1.5">
+                    <div className="flex items-baseline gap-1 min-w-0">
+                      <span className="text-[13.5px] font-extrabold text-[#165DFC] tabular-nums whitespace-nowrap">
                         {item.price}
                       </span>
                       {item.oldPrice && (
-                        <span className="text-[11.5px] font-medium text-[#94A3B8] line-through tabular-nums">
+                        <span className="text-[11px] font-medium text-[#94A3B8] line-through tabular-nums whitespace-nowrap">
                           {item.oldPrice}
                         </span>
                       )}
                     </div>
-                    <span className="inline-flex items-center gap-0.5 rounded-full bg-[#EFF5FF] px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8] group-hover:bg-[#165DFC] group-hover:text-white transition">
+                    <span className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full bg-[#EFF5FF] px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8] group-hover:bg-[#165DFC] group-hover:text-white transition">
                       {t(item.ctaTh, item.ctaEn)}
-                      <ChevronRight className="h-3 w-3" />
+                      <ChevronRight className="h-3 w-3 shrink-0" />
                     </span>
                   </div>
                 </div>
@@ -894,9 +902,9 @@ export function GoMobileHubView({
                   </p>
                   <Award className="h-4 w-4 shrink-0 text-[#2563EB]" />
                 </div>
-                <p className="truncate text-[12px] text-[#64748B]">
+                <p className="text-[12px] text-[#64748B]">
                   {t(
-                    "ครูตัวจริง รร.หาดใหญ่วิทยาลัย • ผู้ก่อตั้ง AiAon Tech",
+                    "ครู รร.หาดใหญ่วิทยาลัย • ผู้ก่อตั้ง AiAon Tech",
                     "Real Educator & Founder of AiAon Tech"
                   )}
                 </p>
@@ -923,28 +931,28 @@ export function GoMobileHubView({
             <div className="mt-3.5 grid grid-cols-2 gap-2.5">
               <Link
                 href="/freebies"
-                className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] px-3 text-[13px] font-bold text-[#78350F] transition hover:bg-[#FDE68A] active:scale-[0.98]"
+                className="flex min-h-[46px] items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] px-3 text-[13px] font-bold text-[#78350F] transition hover:bg-[#FDE68A] active:scale-[0.98]"
               >
-                <Gift className="h-4 w-4" />
-                <span>{t("รับของแจกฟรี 0฿", "Freebies 0฿")}</span>
+                <Gift className="h-4 w-4 shrink-0" />
+                <span>{t("ของแจกฟรี 0฿", "Freebies 0฿")}</span>
               </Link>
 
               <a
                 href={lineChatHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-2xl bg-[#007A36] px-3 text-[13px] font-bold text-white shadow-[0_6px_16px_-3px_rgba(0,122,54,0.35)] transition hover:bg-[#00662D] active:scale-[0.98]"
+                className="flex min-h-[46px] items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl bg-[#007A36] px-3 text-[13px] font-bold text-white shadow-[0_6px_16px_-3px_rgba(0,122,54,0.35)] transition hover:bg-[#00662D] active:scale-[0.98]"
               >
-                <MessageCircle className="h-4 w-4" />
+                <MessageCircle className="h-4 w-4 shrink-0" />
                 <span>{t("ทัก LINE OA", "Chat LINE OA")}</span>
               </a>
             </div>
 
             {/* Compact Utility Strip */}
-            <div className="mt-3 flex items-center justify-between border-t border-[#F1F5F9] pt-3 text-[12px] font-semibold text-[#475569]">
+            <div className="mt-3 flex items-center justify-between border-t border-[#F1F5F9] pt-2 text-[12px] font-semibold text-[#475569]">
               <Link
                 href="/playbook"
-                className="inline-flex items-center gap-1 hover:text-[#165DFC]"
+                className="inline-flex min-h-[36px] items-center gap-1 py-1 hover:text-[#165DFC]"
               >
                 <BookOpen className="h-3.5 w-3.5 text-[#2563EB]" />
                 <span>{t("คู่มือ AI ฟรี", "AI Playbook")}</span>
@@ -954,7 +962,7 @@ export function GoMobileHubView({
                 <button
                   type="button"
                   onClick={onRequestFullSite}
-                  className="inline-flex items-center gap-1 hover:text-[#165DFC] cursor-pointer"
+                  className="inline-flex min-h-[36px] items-center gap-1 py-1 hover:text-[#165DFC] cursor-pointer"
                 >
                   <Globe className="h-3.5 w-3.5 text-[#64748B]" />
                   <span>{t("ดูเว็บเต็ม", "Full Site")}</span>
@@ -962,7 +970,7 @@ export function GoMobileHubView({
               ) : (
                 <Link
                   href="/?full=1"
-                  className="inline-flex items-center gap-1 hover:text-[#165DFC]"
+                  className="inline-flex min-h-[36px] items-center gap-1 py-1 hover:text-[#165DFC]"
                 >
                   <Globe className="h-3.5 w-3.5 text-[#64748B]" />
                   <span>{t("ดูเว็บเต็ม", "Full Site")}</span>
@@ -972,7 +980,7 @@ export function GoMobileHubView({
               <button
                 type="button"
                 onClick={handleCopyGoLink}
-                className="inline-flex items-center gap-1 text-[#1D4ED8] cursor-pointer"
+                className="inline-flex min-h-[36px] items-center gap-1 py-1 text-[#1D4ED8] cursor-pointer"
               >
                 {copiedLink ? (
                   <>
