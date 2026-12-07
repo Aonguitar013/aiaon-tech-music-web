@@ -1119,6 +1119,27 @@
             </button>
           </div>
 
+          <!-- Optional 1-Slip Bundle Order Bump (PRO 199 + 1 Major Add-on 99 = 298 THB) -->
+          <div id="proMajorBumpBox" class="rounded-2xl p-3 bg-white border-2 border-dashed border-[#CBD5E1] transition-all space-y-2">
+            <label for="proMajorBumpCheckbox" class="flex items-start gap-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="proMajorBumpCheckbox" onchange="toggleProMajorBump()" class="mt-0.5 w-5 h-5 rounded border-[#CBD5E1] text-[#2563EB] accent-[#2563EB] flex-shrink-0 cursor-pointer">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-extrabold text-[#0F172A]">🎓 เพิ่มวิชาเอกของคุณ (+99 ฿) จบในสลิปเดียว</span>
+                  <span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded-full whitespace-nowrap">ประหยัด 50 ฿</span>
+                </div>
+                <p id="proMajorBumpDesc" class="text-[11px] text-[#475569] mt-0.5 leading-snug">
+                  โอนครั้งเดียว <strong class="text-[#0F172A] font-num">298 ฿</strong> — ปลดล็อก PRO (ก+ข 520 ข้อ) พร้อมคลังวิชาเอก (100 ข้อ) ทันที
+                </p>
+              </div>
+            </label>
+            <div class="pl-7">
+              <select id="proMajorBumpSelect" onchange="onProMajorBumpSelectChange()" aria-label="เลือกวิชาเอกที่จะปลดล็อกพร้อม PRO" class="w-full min-h-[40px] text-xs font-semibold text-[#0F172A] bg-[#FAF8F5] border border-[#CBD5E1] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#2563EB]">
+                <!-- Populated dynamically by syncProMajorBumpOptions() -->
+              </select>
+            </div>
+          </div>
+
           <!-- Dynamic Perks List (Updates when switching 59 THB vs 199 THB vs Major Add-on) -->
           <div id="proModalPerks" class="bg-[#FAF8F5] rounded-2xl p-3.5 border border-[#E2E8F0] text-xs space-y-2 text-[#1E293B]">
             <!-- Rendered dynamically by renderPlanDetails() -->
@@ -3791,9 +3812,91 @@
 
     let currentSlipFile = null;
     let currentSlipDataUrl = null;
+    let proMajorBumpChecked = false;
+    let proMajorBumpKey = 'music';
+
+    function syncProMajorBumpOptions() {
+      const box = document.getElementById('proMajorBumpBox');
+      const chk = document.getElementById('proMajorBumpCheckbox');
+      const sel = document.getElementById('proMajorBumpSelect');
+      if (!box || !chk || !sel) return;
+
+      const availableKeys = Object.keys(MAJOR_ADDON_LABELS).filter(k => !unlockedMajors.includes(k));
+      if (activeMajorPurchaseKey || selectedAmount === 59 || availableKeys.length === 0) {
+        box.classList.add('hidden');
+        proMajorBumpChecked = false;
+        chk.checked = false;
+        return;
+      }
+
+      box.classList.remove('hidden');
+      const profileKey = MAJOR_TO_SELECT_KEY[candidateMajor];
+      const preferredKey = (proMajorBumpKey && availableKeys.includes(proMajorBumpKey))
+        ? proMajorBumpKey
+        : (profileKey && availableKeys.includes(profileKey))
+        ? profileKey
+        : availableKeys[0];
+
+      sel.innerHTML = availableKeys.map(k => {
+        const label = MAJOR_ADDON_LABELS[k] || k;
+        const suffix = k === profileKey ? ' (เอกของคุณ)' : '';
+        return `<option value="${k}">${label}${suffix} — 100 ข้อ</option>`;
+      }).join('');
+      sel.value = preferredKey;
+      proMajorBumpKey = preferredKey;
+      chk.checked = proMajorBumpChecked;
+      updateProMajorBumpVisual();
+    }
+
+    function updateProMajorBumpVisual() {
+      const box = document.getElementById('proMajorBumpBox');
+      if (!box) return;
+      if (proMajorBumpChecked) {
+        box.className = 'rounded-2xl p-3 bg-[#EFF6FF] border-2 border-[#2563EB] transition-all space-y-2 shadow-xs';
+      } else {
+        box.className = 'rounded-2xl p-3 bg-white border-2 border-dashed border-[#CBD5E1] hover:border-[#2563EB]/60 transition-all space-y-2';
+      }
+    }
+
+    function toggleProMajorBump() {
+      const chk = document.getElementById('proMajorBumpCheckbox');
+      const sel = document.getElementById('proMajorBumpSelect');
+      proMajorBumpChecked = Boolean(chk && chk.checked);
+      if (sel && sel.value) proMajorBumpKey = sel.value;
+      updateProMajorBumpVisual();
+      if (!activeMajorPurchaseKey && selectedAmount !== 59) {
+        const nextAmount = proMajorBumpChecked ? 298 : 199;
+        selectedAmount = nextAmount;
+        document.getElementById('payAmountText').innerText = nextAmount.toFixed(2);
+        renderPlanDetails(nextAmount);
+        generateQrCode(nextAmount);
+      }
+    }
+
+    function onProMajorBumpSelectChange() {
+      const sel = document.getElementById('proMajorBumpSelect');
+      const chk = document.getElementById('proMajorBumpCheckbox');
+      if (sel && sel.value) proMajorBumpKey = sel.value;
+      if (!proMajorBumpChecked && chk) {
+        chk.checked = true;
+        proMajorBumpChecked = true;
+      }
+      updateProMajorBumpVisual();
+      if (!activeMajorPurchaseKey && selectedAmount !== 59 && proMajorBumpChecked) {
+        selectedAmount = 298;
+        document.getElementById('payAmountText').innerText = (298).toFixed(2);
+        renderPlanDetails(298);
+        generateQrCode(298);
+      }
+    }
 
     function openProModal(planAmount) {
       activeMajorPurchaseKey = null;
+      proMajorBumpChecked = false;
+      const profileKey = MAJOR_TO_SELECT_KEY[candidateMajor];
+      if (profileKey && MAJOR_ADDON_LABELS[profileKey] && !unlockedMajors.includes(profileKey)) {
+        proMajorBumpKey = profileKey;
+      }
       const grid = document.getElementById('proPlanSelectorGrid');
       if (grid) grid.classList.remove('hidden');
       if (planAmount === 59 || planAmount === 199) {
@@ -3809,8 +3912,11 @@
 
     function openMajorUnlockModal(majorKey) {
       activeMajorPurchaseKey = majorKey;
+      proMajorBumpChecked = false;
       const grid = document.getElementById('proPlanSelectorGrid');
       if (grid) grid.classList.add('hidden');
+      const bumpBox = document.getElementById('proMajorBumpBox');
+      if (bumpBox) bumpBox.classList.add('hidden');
       const price = isUserPro ? 99 : 149;
       selectedAmount = price;
       const label = MAJOR_ADDON_LABELS[majorKey] || 'วิชาเอก';
@@ -3909,20 +4015,33 @@
         if (lineText) lineText.innerText = 'สั่งเติมเครดิต 59 ฿ ทาง LINE OA (@deu6776s)';
         if (step3Text) step3Text.innerText = 'ชั้นที่ 5: เติมเครดิต +100 ข้อ & แจ้งเตือนครูอ้น...';
       } else {
+        const isBundle = amount === 298 && proMajorBumpChecked && proMajorBumpKey;
+        const bundleLabel = isBundle ? (MAJOR_ADDON_LABELS[proMajorBumpKey] || 'วิชาเอกที่เลือก') : '';
         if (iconEl) {
-          iconEl.innerText = '👑';
+          iconEl.innerText = isBundle ? '👑' : '👑';
           iconEl.className = 'w-12 h-12 mx-auto rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center text-2xl mb-2';
         }
-        if (titleEl) titleEl.innerText = 'อัปเกรด KruRank PRO';
+        if (titleEl) titleEl.innerText = isBundle ? 'KruRank PRO + วิชาเอก (จบในสลิปเดียว)' : 'อัปเกรด KruRank PRO';
         if (subtitleEl) {
-          subtitleEl.innerText = 'โปรเปิดตัว 199 ฿: PRO ไม่อั้น + ห้องสอบจำลอง + ชีต 10 จุดหลอก PDF';
-          subtitleEl.className = 'text-xs text-[#92400E] font-semibold mt-0.5';
+          subtitleEl.innerText = isBundle
+            ? `เหมาครบ 298 ฿: PRO ไม่อั้น (ก+ข) + ${bundleLabel} (100 ข้อ)`
+            : 'โปรเปิดตัว 199 ฿: PRO ไม่อั้น + ห้องสอบจำลอง + ชีต 10 จุดหลอก PDF';
+          subtitleEl.className = isBundle
+            ? 'text-xs text-[#1D4ED8] font-bold mt-0.5'
+            : 'text-xs text-[#92400E] font-semibold mt-0.5';
         }
         if (perksEl) {
+          const bundlePerkHtml = isBundle
+            ? `<div class="flex items-start gap-2 bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl p-2 text-[#1E3A8A]">
+                <span class="text-[#2563EB] font-extrabold">🎓</span>
+                <span><strong>ปลดล็อกพร้อมกันทันที:</strong> คลังข้อสอบ <strong>${bundleLabel} (100 ข้อ)</strong> + ห้องสอบจำลองเฉพาะวิชาเอก (ประหยัด 50 ฿ จากปกติ 149 ฿)</span>
+              </div>`
+            : '';
           perksEl.innerHTML = `
+            ${bundlePerkHtml}
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อกทำข้อสอบแกนหลัก <strong>ไม่อั้น</strong> (ภาค ก ครบ 4 วิชา 420 ข้อ + ภาค ข วิชาการศึกษา 100 ข้อ รวม 520 ข้อ • ไม่รวมวิชาเอก Add-on ซึ่งสมาชิก PRO ซื้อเพิ่มได้ในราคาพิเศษ 99 ฿) ตลอดฤดูกาลสอบ 2569–2570</span>
+              <span>ปลดล็อกทำข้อสอบแกนหลัก <strong>ไม่อั้น</strong> (ภาค ก ครบ 4 วิชา 420 ข้อ + ภาค ข วิชาการศึกษา 100 ข้อ รวม 520 ข้อ) ตลอดฤดูกาลสอบ 2569–2570</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
@@ -3940,10 +4059,16 @@
         }
         if (albumNoteEl) albumNoteEl.classList.remove('hidden');
         if (lineBtn) {
-          lineBtn.href = 'https://line.me/R/oaMessage/%40deu6776s/?' + encodeURIComponent('สวัสดีครับครูอ้น สนใจสมัคร KruRank PRO โปรเปิดตัว 199 บาทครับ 🙏');
+          lineBtn.href = 'https://line.me/R/oaMessage/%40deu6776s/?' + encodeURIComponent(
+            isBundle
+              ? `สวัสดีครับครูอ้น สนใจสมัคร KruRank PRO + ${bundleLabel} (298 บาท) ครับ 🙏`
+              : 'สวัสดีครับครูอ้น สนใจสมัคร KruRank PRO โปรเปิดตัว 199 บาทครับ 🙏'
+          );
         }
-        if (lineText) lineText.innerText = 'สั่งซื้อแพ็ก PRO 199 ฿ ทาง LINE OA (@deu6776s)';
-        if (step3Text) step3Text.innerText = 'ชั้นที่ 5: บันทึกสิทธิ์ PRO & แจ้งเตือนครูอ้น...';
+        if (lineText) lineText.innerText = isBundle ? 'สั่งซื้อแพ็ก PRO + วิชาเอก 298 ฿ ทาง LINE OA (@deu6776s)' : 'สั่งซื้อแพ็ก PRO 199 ฿ ทาง LINE OA (@deu6776s)';
+        if (step3Text) step3Text.innerText = isBundle
+          ? `ชั้นที่ 5: บันทึกสิทธิ์ PRO + ปลดล็อก${bundleLabel}ลงบัญชี Supabase ทันที`
+          : 'ชั้นที่ 5: บันทึกสิทธิ์ PRO & แจ้งเตือนครูอ้น...';
       }
 
       if (currentSlipDataUrl && cloudUser) {
@@ -4027,29 +4152,31 @@
     }
 
     function selectPlan(amount) {
-      selectedAmount = amount;
-      document.getElementById('payAmountText').innerText = amount.toFixed(2);
-
       const p59 = document.getElementById('plan-59');
       const p199 = document.getElementById('plan-199');
 
       if (amount === 59) {
+        proMajorBumpChecked = false;
+        selectedAmount = 59;
         p59.className = 'touch-btn border-2 border-[#2563EB] bg-[#EFF6FF] p-3 rounded-2xl transition-all shadow-sm text-center';
         p199.className = 'touch-btn border border-[#E2E8F0] bg-white p-3 rounded-2xl hover:border-[#F59E0B] transition-all relative text-center';
       } else {
+        selectedAmount = proMajorBumpChecked ? 298 : 199;
         p199.className = 'touch-btn border-2 border-[#F59E0B] bg-[#FEF9EF] p-3 rounded-2xl transition-all shadow-sm relative text-center';
         p59.className = 'touch-btn border border-[#E2E8F0] bg-white p-3 rounded-2xl hover:border-[#2563EB] transition-all text-center';
       }
 
-      renderPlanDetails(amount);
-      generateQrCode(amount);
+      syncProMajorBumpOptions();
+      document.getElementById('payAmountText').innerText = selectedAmount.toFixed(2);
+      renderPlanDetails(selectedAmount);
+      generateQrCode(selectedAmount);
     }
 
     let lastQrAmount = null;
     const qrPreloadCache = {};
 
     function preloadQrCodes() {
-      [59, 199].forEach(amt => {
+      [59, 199, 298].forEach(amt => {
         const img = new Image();
         img.src = `https://promptpay.io/${PROMPTPAY_NUMBER}/${amt}.png`;
         qrPreloadCache[amt] = img;
@@ -4287,8 +4414,11 @@
       try {
         const formData = new FormData();
         formData.append('slip', currentSlipFile);
+        const isProBundleSubmit = !activeMajorPurchaseKey && selectedAmount === 298 && proMajorBumpChecked && proMajorBumpKey;
         const submitPlanKey = activeMajorPurchaseKey
           ? `major_${activeMajorPurchaseKey}`
+          : isProBundleSubmit
+          ? `pro_bundle_${proMajorBumpKey}`
           : (selectedAmount === 59 ? 'credits_59' : 'pro_199');
         formData.append('plan', submitPlanKey);
 
@@ -4317,11 +4447,15 @@
           s3.querySelector('.step-icon').innerText = '✓';
           s3.querySelector('span:last-child').innerText = selectedAmount === 59
             ? 'ชั้นที่ 5: เติมเครดิต +100 ข้อลงบัญชี Supabase สำเร็จ!'
+            : isProBundleSubmit
+            ? `ชั้นที่ 5: บันทึกสิทธิ์ PRO + ปลดล็อก${MAJOR_ADDON_LABELS[proMajorBumpKey] || 'วิชาเอก'}สำเร็จ!`
             : 'ชั้นที่ 5: บันทึกสิทธิ์ KruRank PRO + ปลดล็อกชีต PDF สำเร็จ!';
 
           btn.className = 'touch-btn w-full min-h-[46px] bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm';
           btn.innerHTML = selectedAmount === 59
             ? '<span>🎉 เติมเครดิต +100 ข้อสำเร็จ 100%!</span>'
+            : isProBundleSubmit
+            ? '<span>🎉 อนุมัติ PRO + วิชาเอก สำเร็จ 100%!</span>'
             : '<span>🎉 อนุมัติสิทธิ์ KruRank PRO สำเร็จ 100%!</span>';
 
           const wasProBefore = isUserPro;
@@ -4344,8 +4478,9 @@
               questionCategoryCache.clear();
               updateMajorAddonUI();
             }
-            const purchasedMajor = activeMajorPurchaseKey;
+            const purchasedMajor = activeMajorPurchaseKey || (isProBundleSubmit ? proMajorBumpKey : null);
             activeMajorPurchaseKey = null;
+            proMajorBumpChecked = false;
             resetSlipSelection();
             closeProModal();
             if (data.is_pro === true) {

@@ -67,22 +67,25 @@ export async function POST(req: NextRequest) {
 
     const rawPlan = String(formData.get("plan") || "").trim();
     const isMajorPlan = rawPlan.startsWith("major_");
+    const isProBundlePlan = rawPlan.startsWith("pro_bundle_");
     const majorSpec = isMajorPlan
       ? getMajorSpecByKey(rawPlan.replace(/^major_/, ""))
+      : isProBundlePlan
+      ? getMajorSpecByKey(rawPlan.replace(/^pro_bundle_/, ""))
       : undefined;
 
-    if (!isMajorPlan && !(rawPlan in PLAN_CONFIG)) {
+    if (!isMajorPlan && !isProBundlePlan && !(rawPlan in PLAN_CONFIG)) {
       return NextResponse.json(
         {
           success: false,
           verified: false,
           status: "invalid_plan",
-          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือก 59 ฿, 199 ฿ หรือแพ็กวิชาเอกใหม่อีกครั้งครับ",
+          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือก 59 ฿, 199 ฿, 298 ฿ หรือแพ็กวิชาเอกใหม่อีกครั้งครับ",
         },
         { status: 400 }
       );
     }
-    if (isMajorPlan && !majorSpec) {
+    if ((isMajorPlan || isProBundlePlan) && !majorSpec) {
       return NextResponse.json(
         {
           success: false,
@@ -107,7 +110,15 @@ export async function POST(req: NextRequest) {
       }>();
 
     const userIsCurrentlyPro = Boolean(preExisting?.is_pro);
-    const plan = majorSpec
+    const plan = isProBundlePlan && majorSpec
+      ? {
+          amount: PLAN_CONFIG.pro_199.amount + majorSpec.pricePro,
+          title: `KruRank PRO + ${majorSpec.label}`,
+          creditsBonus: 0,
+          unlockPro: true,
+          unlockMajorKey: majorSpec.key as MajorAddonKey,
+        }
+      : majorSpec
       ? {
           amount: userIsCurrentlyPro ? majorSpec.pricePro : majorSpec.priceRegular,
           title: `KruRank Add-on ${majorSpec.label}`,
@@ -278,7 +289,9 @@ export async function POST(req: NextRequest) {
         transRef: verification.transRef || "",
         bankName: verification.bankName || "",
         actualSlipAmount: verification.actualSlipAmount || plan.amount,
-        message: majorSpec
+        message: isProBundlePlan && majorSpec
+          ? `👑🎓 ขอบคุณที่สมัคร KruRank PRO + ${majorSpec.label} นะครับ! ครูอ้นเปิดสิทธิ์ซ้อมไม่อั้น ภาค ก+ข + วิชาเอก + ห้องสอบจำลอง + ชีต 10 จุดหลอก PDF ให้ครบแล้ว ขอให้สอบได้บรรจุสมความตั้งใจนะคุณครู!`
+          : majorSpec
           ? `🎓 ขอบคุณที่ปลดล็อก${majorSpec.label}นะครับ! ซ้อมข้อสอบวิชาเอก + ห้องสอบจำลองวิชาเอกได้ไม่อั้นแล้ว ขอให้สอบได้บรรจุสมความตั้งใจนะคุณครู!`
           : plan.unlockPro
           ? "👑 ขอบคุณที่สมัคร KruRank PRO นะครับ! ครูอ้นเปิดสิทธิ์ซ้อมไม่อั้น + ห้องสอบจำลอง + ชีต 10 จุดหลอก PDF ให้แล้ว ขอให้สอบได้บรรจุสมความตั้งใจนะคุณครู!"
