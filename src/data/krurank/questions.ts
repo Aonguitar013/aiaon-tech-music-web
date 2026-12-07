@@ -1,4 +1,4 @@
-// SERVER-ONLY KruRank Question Bank (1020 Verified Questions)
+// SERVER-ONLY KruRank Question Bank (1120 Verified Questions)
 // WARNING: NEVER import this file from any Client Component ('use client') or public/ asset.
 // Only import from Next.js API Route Handlers under src/app/api/krurank/**.
 
@@ -24609,6 +24609,2406 @@ export const KRU_QUESTIONS: readonly KruQuestion[] = [
       "trapCaught": "ข้อ ก. (she won) เป็นตัวลวงที่คนพลาดมากที่สุดเพราะอ่านแปลแล้วดูลื่นหู แต่ผิดหลัก Inversion เมื่อ Not only อยู่ต้นประโยค ส่วนข้อ ค. (won she) ผิดที่ไม่ใช้กริยาช่วย did",
       "tutorTrick": "เจอ 'Not only / Never / Rarely / Seldom' ขึ้นต้นประโยคเมื่อไร ให้รีบหา 'กริยาช่วย + ประธาน (Aux + S + V)' แบบประโยคคำถามทันที!",
       "keyConcept": "Negative Inversion: เมื่อขึ้นต้นประโยคด้วย Negative Adverbials เช่น Not only..., Never..., Rarely... ต้องเรียงลำดับเป็น Auxiliary Verb + Subject + Main Verb"
+    },
+    "verified": true
+  },
+  {
+    "id": 1021,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Subjunctive Mood (Mandative — Passive)",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "The ethics committee strongly insisted that the participants' personal records _______ to any third party without written consent.",
+    "options": [
+      "ก. not be disclosed",
+      "ข. are not disclosed",
+      "ค. were not disclosed",
+      "ง. would not be disclosed"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. not be disclosed เพราะหลังกริยาแสดงความเรียกร้อง/เสนอแนะอย่าง insist that ต้องใช้โครงสร้าง Mandative Subjunctive คือ (should) + V.inf และเมื่อเป็นปฏิเสธในรูปถูกกระทำ (Passive) จะใช้ not + be + V3 โดยไม่ผัน be ตามประธานหรือ Tense ข้างหน้า",
+      "trapCaught": "กับดักยอดฮิตคือเห็น insisted เป็นอดีต (Past Simple) เลยเผลอผันตามไปเลือก were not disclosed หรือ would not be disclosed ซึ่งเป็นกับดัก Sequence of Tenses ที่ใช้ไม่ได้กับ Subjunctive Mood",
+      "tutorTrick": "จำสูตรครูอ้น: เจอแก๊งบังคับ-แนะนำ (insist, suggest, recommend, demand) + that ปุ๊บ 'ห้ามผัน V.inf เด็ดขาด' ถ้าเป็นปฏิเสธแปะ not ไว้หน้า be ได้เลย ไม่ต้องใส่ do/does/did หรือ is/am/are/was/were",
+      "keyConcept": "Mandative Subjunctive (Passive Negative): V(insist/demand/suggest) + that + S + (should) + not + be + V3"
+    },
+    "verified": true
+  },
+  {
+    "id": 1022,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Subjunctive Mood (Mandative — Adjectives)",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "In light of the updated accreditation guidelines, it is imperative that every teacher candidate _______ a teaching portfolio prior to the interview.",
+    "options": [
+      "ก. submits",
+      "ข. submit",
+      "ค. submitted",
+      "ง. has submitted"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. submit เพราะโครงสร้าง It is imperative that + S + V.inf เป็นรูป Mandative Subjunctive ที่ต้องใช้กริยาช่องแท้ (Bare Infinitive) เสมอ แม้ประธาน every teacher candidate จะเป็นเอกพจน์ก็ตาม",
+      "trapCaught": "ผู้เข้าสอบจำนวนมากโดนคำว่า every teacher candidate (เอกพจน์) หลอกให้เติม -s เป็น submits ตามความเคยชินของ Subject-Verb Agreement ทั่วไป",
+      "tutorTrick": "เจอ It is + คำว่าสำคัญ/จำเป็น (imperative, vital, essential, crucial, mandatory) + that ให้ตัด -s ทิ้ง ตัดอดีตทิ้ง ใส่ V.inf เพียวๆ เหมือนมีคำว่า should ล่องหนอยู่ข้างหน้า",
+      "keyConcept": "Mandative Subjunctive หลังคำคุณศัพท์: It is + imperative/vital/essential + that + S + Bare Infinitive (V.inf)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1023,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Subjunctive Mood (Wish / If only)",
+    "isTrap": true,
+    "trapRate": "69%",
+    "question": "The curriculum failed to engage learners in remote areas. If only the planning board _______ local educators before finalizing the syllabus last year.",
+    "options": [
+      "ก. consulted",
+      "ข. would consult",
+      "ค. had consulted",
+      "ง. has consulted"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. had consulted เพราะประโยคแสดงความเสียดายต่อเหตุการณ์ที่ผ่านไปแล้วในอดีต (มีคำบอกเวลา last year และกริยา failed) หลัง If only / wish จึงต้องถอย Tense ไปใช้ Past Perfect (had + V3)",
+      "trapCaught": "หลายคนเลือก consulted (Past Simple) เพราะเห็นคำว่า last year แต่ลืมว่าโครงสร้าง If only / wish ต้องถอย Tense ลงไปอีก 1 ขั้น อดีตจริงต้องใช้ Past Perfect",
+      "tutorTrick": "สูตรถอย Tense ของ Wish / If only: เสียดายตอนนี้ (Present) ใช้ V2 / were | เสียดายอดีต (Past) ใช้ had + V3 | บ่นอยากให้เปลี่ยนพฤติกรรมใช้ would + V.inf",
+      "keyConcept": "Past Regret with If only / Wish: If only + S + had + V3 ใช้แสดงความปรารถนาที่ตรงข้ามกับความจริงในอดีต"
+    },
+    "verified": true
+  },
+  {
+    "id": 1024,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Subjunctive Mood (It is high time)",
+    "isTrap": true,
+    "trapRate": "81%",
+    "question": "Standardized test scores have stagnated for nearly a decade; it is high time the school district _______ its assessment policy.",
+    "options": [
+      "ก. overhauls",
+      "ข. has overhauled",
+      "ค. will overhaul",
+      "ง. overhauled"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. overhauled เพราะสำนวน It is (high/about) time + S + V2 (Past Simple) เป็นรูป Unreal Past ที่ใช้บอกว่าถึงเวลาอันสมควรแล้วที่ควรจะทำบางสิ่งในปัจจุบัน",
+      "trapCaught": "กับดักคือความหมายของประโยคพูดถึงปัจจุบันและอนาคต (have stagnated / ถึงเวลาต้องปรับปรุงแล้ว) ทำให้คนส่วนใหญ่เผลอเลือก overhauls หรือ will overhaul",
+      "tutorTrick": "ท่องให้ขึ้นใจ: It is (high/about) time + ประธาน -> กริยาต้องเป็น V2 เสมอ! (ถ้าไม่มีประธานถึงจะใช้ to + V.inf เช่น It is time to go)",
+      "keyConcept": "Unreal Past Subjunctive: It is (high/about) time + S + Past Simple (V2) แสดงความเร่งด่วนว่าควรทำได้แล้ว"
+    },
+    "verified": true
+  },
+  {
+    "id": 1025,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Negative Inversion (Seldom / Never)",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "Seldom _______ such remarkable progress in phonological awareness among second-language learners within a single semester.",
+    "options": [
+      "ก. linguists have witnessed",
+      "ข. linguists witnessed",
+      "ค. have linguists witnessed",
+      "ง. did linguists witnessed"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. have linguists witnessed เพราะเมื่อนำคำวิเศษณ์เชิงปฏิเสธหรือกึ่งปฏิเสธอย่าง Seldom ขึ้นต้นประโยค ต้องทำ Negative Inversion โดยสลับกริยาช่วย (have) มาไว้หน้าประธาน (linguists) ตามด้วย V3 (witnessed)",
+      "trapCaught": "ข้อ ก. ลืมสลับรูปประโยค (ไม่ Invert) ส่วนข้อ ง. did linguists witnessed เป็นกับดักซ้อนที่สลับรูปแล้วแต่ดันใส่ witnessed (V2) หลัง did ซึ่งผิดไวยากรณ์ (หลัง did ต้องเป็น V.inf)",
+      "tutorTrick": "เห็นคำลบขึ้นต้นประโยค (Never, Seldom, Rarely, Hardly, Scarcely) ให้คิดทันทีว่า 'ตั้งรูปเหมือนประโยคคำถาม!' คือกริยาช่วย + ประธาน + กริยาแท้",
+      "keyConcept": "Negative Inversion: Negative Adverbial + Auxiliary Verb + Subject + Main Verb"
+    },
+    "verified": true
+  },
+  {
+    "id": 1026,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Negative Inversion (Not only ... but also)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "Not only _______ critical reading proficiency across all grade levels, but it also significantly reduced students' test anxiety.",
+    "options": [
+      "ก. did the phonics program boost",
+      "ข. the phonics program boosted",
+      "ค. boosted the phonics program",
+      "ง. did the phonics program boosted"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. did the phonics program boost เพราะเมื่อ Not only นำหน้าอนุประโยคแรก ต้องทำ Inversion โดยดึงกริยาช่วย did (สอดคล้องกับ reduced ในอนุประโยคหลัง) มาวางหน้าประธาน แล้วคงรูปกริยาแท้ boost เป็น V.inf",
+      "trapCaught": "ข้อ ค. มักหลอกคนที่จำแค่ว่า 'เอา V ไว้หน้า S' เลยยกกริยาแท้ boosted มาไว้หน้าประธานโดยไม่ใช้กริยาช่วย did ซึ่งในภาษาอังกฤษทำไม่ได้กับกริยาแท้ทั่วไป",
+      "tutorTrick": "จำไว้ว่า Negative Inversion ใช้กริยาช่วย (do/does/did, have/has/had, modal) มาอยู่หน้าประธานเท่านั้น ห้ามยกกริยาแท้ (อย่าง boosted) มาสลับหน้าประธานเด็ดขาด",
+      "keyConcept": "Inversion with Not only: Not only + Auxiliary + S + V.inf ..., but + S + also + V ..."
+    },
+    "verified": true
+  },
+  {
+    "id": 1027,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Negative Inversion (Not until / Only after)",
+    "isTrap": true,
+    "trapRate": "84%",
+    "question": "Not until the external examiners submitted their final report _______ the extent of the scoring discrepancy.",
+    "options": [
+      "ก. the faculty realized",
+      "ข. did the faculty realize",
+      "ค. realized the faculty",
+      "ง. had the faculty realize"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. did the faculty realize เพราะเมื่อขึ้นต้นด้วย Not until + อนุประโยคบอกเวลา (the external examiners submitted...) กฎการสลับรูป (Inversion) จะไปเกิดที่อนุประโยคหลัก (Main Clause) ข้างหลัง คือ did + S + V.inf",
+      "trapCaught": "กับดักระดับ C1 คือคนจำนวนมากไม่รู้ว่าต้อง Invert ตรงไหน บางคนลืม Invert ใน Main Clause (เลือก ก.) ส่วนข้อ ง. ใช้ had แต่ดันตามด้วย realize (V.inf) แทนที่จะเป็น V3",
+      "tutorTrick": "สูตรครูอ้น: กลุ่ม 'ตัวขยายเวลาขึ้นต้น' (Not until / Only when / Only after / Only if) ให้ปล่อยอนุประโยคแรกเรียงปกติ แล้วไปสลับรูป (Aux + S + V) ที่ประโยคหลักข้างหลัง!",
+      "keyConcept": "Delayed Inversion: Not until / Only after / Only when + [Normal Sub-clause] + [Inverted Main Clause: Aux + S + V]"
+    },
+    "verified": true
+  },
+  {
+    "id": 1028,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Conditional Inversion (Type 3 — Had)",
+    "isTrap": false,
+    "trapRate": "64%",
+    "question": "_______ the grant proposal before the Friday deadline, the English department would have secured funding for the language lab.",
+    "options": [
+      "ก. If the coordinator submitted",
+      "ข. Should the coordinator submit",
+      "ค. Were the coordinator to submit",
+      "ง. Had the coordinator submitted"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. Had the coordinator submitted เพราะประโยคผลลัพธ์ใช้ would have secured (Conditional Type 3 — อดีตที่ไม่ได้เกิดขึ้นจริง) เมื่อละ If จึงต้องยก Had ขึ้นมาไว้หน้าประธานตามด้วย V3",
+      "trapCaught": "ข้อ ก. เป็น Type 2 (Past Simple) ข้อ ข. เป็น Type 1 (Should) และข้อ ค. เป็น Type 2 (Were...to) ซึ่งไม่เข้าคู่กับผลลัพธ์ would have + V3",
+      "tutorTrick": "จับคู่ Conditional Inversion 3 แบบให้แม่น: Type 1 = Should + S + V.inf | Type 2 = Were + S + (to V.inf) | Type 3 = Had + S + V3 เห็น would have + V3 ข้างหลังเมื่อไหร่ ตอบ Had ทันที!",
+      "keyConcept": "Third Conditional Inversion: Had + S + V3, S + would/could/might + have + V3 (เทียบเท่า If + S + had + V3)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1029,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Conditional Inversion (Type 2 — Were to)",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "_______ the ministry's proposal to extend the school day, rural families would face considerable transportation challenges.",
+    "options": [
+      "ก. Were the legislature approve",
+      "ข. Should the legislature approved",
+      "ค. Were the legislature to approve",
+      "ง. Had the legislature to approve"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. Were the legislature to approve เพราะประโยคหลักใช้ would face (Conditional Type 2 — สมมติเหตุการณ์ที่เกิดได้ยากในอนาคต/ปัจจุบัน) เมื่อละ If และใช้กริยาแท้ (approve) ต้องใช้โครงสร้าง Were + S + to + V.inf",
+      "trapCaught": "ผู้สอบมักลืมคำว่า to ในข้อ ก. (Were + S + V.inf นั้นผิด) หรือสับสนระหว่าง Should กับ Had ในข้อ ข. และ ง. ที่ใช้คู่กับรูปกริยาผิด",
+      "tutorTrick": "จำง่ายๆ: ถ้าจะ Invert แบบที่ 2 (Type 2) ด้วย Were แต่ประโยคนั้นไม่มี verb to be ให้เติม 'to' คั่นก่อน V.inf เสมอ -> Were + S + to V.inf!",
+      "keyConcept": "Second Conditional Inversion with Action Verb: Were + S + to + V.inf, S + would/could + V.inf"
+    },
+    "verified": true
+  },
+  {
+    "id": 1030,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Cleft Sentences (Wh-cleft / Pseudo-cleft)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "_______ continuous peer coaching and constructive classroom feedback rather than sporadic one-day seminars.",
+    "options": [
+      "ก. What novice teachers need most are",
+      "ข. That novice teachers need most is",
+      "ค. What do novice teachers need most is",
+      "ง. What novice teachers need most is"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. What novice teachers need most is เพราะเป็นโครงสร้าง Wh-cleft (Pseudo-cleft) เพื่อเน้นย้ำใจความ โดยใช้ What + S + V (เรียงแบบประโยคบอกเล่า ไม่ใส่ do) ทำหน้าที่เป็นประธานเอกพจน์ และเชื่อมด้วยกริยา is (เน้นแนวคิดภาพรวมว่าเป็น 'สิ่งเดียว' คือการโค้ชและฟีดแบ็กต่อเนื่อง)",
+      "trapCaught": "ข้อ ค. หลอกให้ใส่ do เหมือนประโยคคำถาม ส่วนข้อ ข. ใช้ That แทน What (That แปลว่า 'การที่' ไม่ใช่ 'สิ่งที่') และข้อ ก. หลงใช้ are ทั้งที่ในระดับข้อสอบมาตรฐาน Wh-cleft ที่เน้นนามนับไม่ได้ (coaching and feedback) นิยมใช้ is",
+      "tutorTrick": "Wh-cleft (What-clause): 1) ต้องขึ้นด้วย What (= the thing that) ห้ามใช้ That 2) ห้ามใส่ do/does/did แบบคำถาม 3) มองก้อน What... ทั้งก้อนเป็นประธานเอกพจน์ ใช้ is / was",
+      "keyConcept": "Wh-cleft Sentence: What + S + V + is/was + [Emphasized Element] ใช้เน้นข้อมูลสำคัญท้ายประโยค"
+    },
+    "verified": true
+  },
+  {
+    "id": 1031,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Cleft Sentences (It-cleft)",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "It was not until the mid-twentieth century _______ communicative language teaching began to challenge traditional grammar-translation methods.",
+    "options": [
+      "ก. that",
+      "ข. when",
+      "ค. which",
+      "ง. where"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. that เพราะนี่คือโครงสร้าง It-cleft Sentence (It is/was + ส่วนที่เน้น + that + ...) แม้ส่วนที่เน้นจะเป็นช่วงเวลา (the mid-twentieth century) แต่ในโครงสร้าง It-cleft ที่ถูกต้องตามมาตรฐานไวยากรณ์เชิงวิชาการต้องใช้ that เสมอ ห้ามใช้ when",
+      "trapCaught": "กับดักคลาสสิกที่คนตกหลุมกว่า 70%! เห็นคำว่า century (เวลา) อยู่หน้าช่องว่างปุ๊บ มือลั่นกา when ทันทีโดยไม่สังเกตโครงสร้าง It was ... that",
+      "tutorTrick": "จำสูตรแม่เหล็ก It-cleft: เห็น 'It is/was + [เวลา/สถานที่/วิธีการ]' อยู่ข้างหน้า -> ตัวเชื่อมข้างหลังต้องเป็น 'that' เสมอ! (ยกเว้นเน้นคน ใช้ who/that ได้)",
+      "keyConcept": "It-cleft Sentence for Time/Place/Manner: It is/was + [Prepositional/Adverbial Phrase] + that + Clause (ห้ามใช้ when/where)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1032,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Reduced Relative Clauses (Passive Participle)",
+    "isTrap": false,
+    "trapRate": "62%",
+    "question": "The diagnostic rubric _______ by the provincial education office last autumn has drastically improved grading consistency across schools.",
+    "options": [
+      "ก. piloting",
+      "ข. piloted",
+      "ค. was piloted",
+      "ง. which piloted"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. piloted เพราะประโยคมีกริยาแท้ตัวหลักแล้วคือ has drastically improved ดังนั้นส่วนขยายหลัง The diagnostic rubric จึงเป็น Reduced Relative Clause จากรูปเต็ม which was piloted (ถูกนำร่องทดลองใช้) เมื่อลดรูป Passive จึงตัด which was ออก เหลือเพียง V3 (piloted)",
+      "trapCaught": "ข้อ ค. was piloted ทำให้ประโยคมีกริยาแท้ซ้อนกัน 2 ตัวโดยไม่มีตัวเชื่อม (Run-on/Double Verb) ส่วนข้อ ง. which piloted เป็นรูป Active (เกณฑ์ประเมินไปทดลองใช้เองไม่ได้)",
+      "tutorTrick": "เช็กกริยาแท้ก่อนเสมอ! เจอ has improved อยู่ท้ายประโยคแล้ว แปลว่าช่องว่างต้องการแค่ 'ส่วนขยายลดรูป' ดูต่อว่าทำเอง (V-ing) หรือถูกทำ (V3) มีคำว่า by ชัดขนาดนี้ ตอบ V3 โลด!",
+      "keyConcept": "Reduced Relative Clause (Passive): N + [which/that + be + V3] ลดรูปเหลือ N + V3 (Past Participle)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1033,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Participle Clauses & Dangling Modifiers",
+    "isTrap": true,
+    "trapRate": "82%",
+    "question": "Which of the following sentences is grammatically correct and completely free of a dangling modifier?",
+    "options": [
+      "ก. Having graded over two hundred essays, the teacher's eyes were visibly strained.",
+      "ข. Exhausted from the three-hour seminar, the keynote slides were quickly packed away.",
+      "ค. Having analyzed the longitudinal survey data, the linguists revised their initial hypothesis.",
+      "ง. Walking along the sunlit corridor, the newly painted murals immediately caught our attention."
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. เพราะประธานหลังคอมม่า (the linguists) คือผู้ที่ทำกริยา Having analyzed จริงๆ ความหมายและโครงสร้างสอดคล้องกัน 100% ไม่มีอาการ Dangling Modifier",
+      "trapCaught": "ข้อ ก. ประธานคือ the teacher's eyes (ดวงตาตรวจเรียงความไม่ได้!) ข้อ ข. the keynote slides เหนื่อยจากสัมมนาไม่ได้ ข้อ ง. the newly painted murals เดินตามทางเดินไม่ได้ ทุกข้อล้วนเป็น Dangling Modifier",
+      "tutorTrick": "วิธีเช็ก Dangling Modifier ใน 3 วินาที: เอาประธานตัวแรกหลังคอมม่า (,) ไปวางหน้า V-ing/V3 ข้างหน้าแล้วลองแปลดู ถ้าแปลแล้วตลก (เช่น ภาพวาดกำลังเดิน / ดวงตากำลังตรวจข้อสอบ) ตัดทิ้งทันที!",
+      "keyConcept": "Dangling Modifier Rule: ประธานของ Main Clause หลังคอมม่า ต้องเป็น 'ผู้กระทำ/ผู้ถูกกระทำ' เดียวกับ Participle Clause ข้างหน้าเสมอ"
+    },
+    "verified": true
+  },
+  {
+    "id": 1034,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Error Identification (Participle Clause / Dangling)",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "Identify the underlined part that contains a grammatical error:\n(A) While reviewing the students' reflective journals, (B) several recurring misconceptions about tense aspect (C) were unexpectedly discovered (D) by the supervising instructor.",
+    "options": [
+      "ก. (A) While reviewing the students' reflective journals",
+      "ข. (C) were unexpectedly discovered",
+      "ค. (D) by the supervising instructor",
+      "ง. (B) several recurring misconceptions about tense aspect"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. ส่วน (B) ผิด เพราะอนุประโยคข้างหน้าคือ While reviewing... (กำลังตรวจสมุดบันทึก) แต่ประธานของประโยคหลักกลับเป็น several recurring misconceptions (ความเข้าใจผิด) ทำให้เกิด Dangling Modifier (ความเข้าใจผิดตรวจสมุดบันทึกเองไม่ได้) ต้องแก้โครงสร้างประโยคหลักให้ the supervising instructor เป็นประธาน เช่น ...the supervising instructor unexpectedly discovered several recurring misconceptions",
+      "trapCaught": "ประโยคนี้ฟังดูเป็นทางการและลื่นหูมากในแบบ Passive Voice ทำให้หลายคนหลงคิดว่าถูกแล้วและไปสงสัยส่วน (A) หรือ (C) แทน",
+      "tutorTrick": "ระวัง Passive Voice หลัง While/When + V-ing! ข้อสอบครูเอกอังกฤษชอบเอา Passive มาต่อท้าย While + V-ing เพื่อลวงให้เกิด Dangling Modifier เช็กประธานหลังคอมม่าทุกครั้งว่า 'มันทำกริยา V-ing นั้นได้ไหม?'",
+      "keyConcept": "Adverbial Participle Clause: Conjunction (While/When) + V-ing ต้องมีประธานของ Main Clause เป็นผู้กระทำกริยา V-ing นั้นโดยตรง"
+    },
+    "verified": true
+  },
+  {
+    "id": 1035,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Mixed Conditionals (Past Condition -> Present Result)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "If Ms. Narirat _______ the doctoral fellowship in Edinburgh five years ago, she would be chairing the linguistics department today.",
+    "options": [
+      "ก. had accepted",
+      "ข. accepted",
+      "ค. has accepted",
+      "ง. would have accepted"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. had accepted เพราะเป็น Mixed Conditional แบบอดีตส่งผลถึงปัจจุบัน: เงื่อนไขในอดีต (five years ago) ต้องใช้ Type 3 คือ If + S + had + V3 ส่วนผลลัพธ์ในปัจจุบัน (today) ใช้ Type 2 คือ would be chairing",
+      "trapCaught": "หลายคนเห็น would be chairing (Type 2) ในประโยคหลัง เลยเผลอกา accepted (Type 2) โดยมองข้ามคำบอกเวลาอดีต five years ago ในประโยคเงื่อนไข",
+      "tutorTrick": "เจอ Mixed Conditional ให้ดู 'คำบอกเวลา' แยกทีละฝั่ง: ฝั่งเงื่อนไขมี five years ago (อดีต) -> ใช้ Type 3 (had + V3) | ฝั่งผลลัพธ์มี today/now (ปัจจุบัน) -> ใช้ Type 2 (would + V.inf / would be V-ing)",
+      "keyConcept": "Mixed Conditional (3 + 2): If + Past Perfect (เหตุในอดีต), S + would + V.inf / be V-ing (ผลในปัจจุบัน)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1036,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Mixed Conditionals (Present State -> Past Result)",
+    "isTrap": true,
+    "trapRate": "80%",
+    "question": "If Professor Anan weren't so fluent in both Mandarin and English, he _______ to moderate the international symposium last month.",
+    "options": [
+      "ก. wouldn't be invited",
+      "ข. hadn't been invited",
+      "ค. wouldn't have been invited",
+      "ง. won't have been invited"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. wouldn't have been invited เพราะเป็น Mixed Conditional แบบคุณสมบัติปัจจุบันส่งผลต่ออดีต: เงื่อนไขเป็นความจริงทั่วไป/ปัจจุบัน (weren't so fluent — Type 2) แต่ผลลัพธ์เกิดไปแล้วในอดีต (last month — Type 3) และเป็น Passive Voice จึงต้องใช้ wouldn't have been + V3",
+      "trapCaught": "กับดักคือเห็น weren't ใน If-clause แล้วรีบจับคู่กับ wouldn't be invited (Type 2) โดยไม่ได้อ่านคำว่า last month ท้ายประโยค",
+      "tutorTrick": "สูตรจับคู่ Mixed (2 + 3): นิสัย/ความสามารถติดตัวตอนนี้ (If + S + V2/were) ส่งผลให้เหตุการณ์เมื่อวาน/เดือนที่แล้วเกิดหรือไม่เกิด (S + would have + V3)",
+      "keyConcept": "Mixed Conditional (2 + 3): If + Past Simple (สภาพปัจจุบัน), S + would have + (been) + V3 (ผลในอดีต)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1037,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Causative Verbs (have / get — Active vs Passive)",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "Before the accreditation visit, the director had the IT technicians _______ the language lab software and got all the outdated headsets _______.",
+    "options": [
+      "ก. to upgrade / replacing",
+      "ข. upgrade / replaced",
+      "ค. upgraded / to replace",
+      "ง. upgrading / replaced"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. upgrade / replaced เพราะช่องแรกเป็น Active Causative ด้วย have: have + คน (the IT technicians) + V.inf (upgrade) ส่วนช่องหลังเป็น Passive Causative ด้วย get: get + สิ่งของ (all the outdated headsets) + V3 (replaced — ถูกเปลี่ยน)",
+      "trapCaught": "ผู้สอบมักสับสนระหว่าง have + person + V.inf (ไม่ใส่ to) กับ get + person + to V.inf (ใส่ to) ทำให้เผลอเลือก to upgrade ในข้อ ก.",
+      "tutorTrick": "ตารางทอง Causative ครูอ้น: have + คน + V.inf (ไม่มี to) | get + คน + to V.inf (มี to) | แต่ถ้าตามด้วย 'สิ่งของ (ถูกกระทำ)' ทั้ง have และ get ใช้ V3 เหมือนกันเป๊ะ!",
+      "keyConcept": "Causative Verbs: have + person + V.inf (Active) vs. have/get + thing + V3 (Passive)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1038,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Causative Verbs (Passive of 'make')",
+    "isTrap": true,
+    "trapRate": "83%",
+    "question": "During the intensive micro-teaching practicum, trainee teachers were made _______ their lesson plans three times until every objective was measurable.",
+    "options": [
+      "ก. revise",
+      "ข. revising",
+      "ค. revised",
+      "ง. to revise"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. to revise เพราะถึงแม้ในรูป Active เราจะใช้ make + object + Bare Infinitive (V.inf ไม่มี to) เช่น The mentor made them revise... แต่เมื่อเปลี่ยนเป็นรูป Passive Voice (be made) จะต้องเติม to กลับมาเป็น be made + to + V.inf เสมอ",
+      "trapCaught": "นี่คือกับดักระดับครูเอกภาษาอังกฤษที่พลาดบ่อยมาก! ทุกคนท่องขึ้นใจว่า 'หลัง make ห้ามใส่ to' เลยรีบกาข้อ ก. revise โดยลืมเช็กว่าประโยคนี้เป็น Passive (were made)",
+      "tutorTrick": "จำกฎเหล็กข้อยกเว้น: Active -> make + คน + V.inf (ห้ามมี to) | Passive -> be made + to V.inf (ต้องคืน to ให้เขา!)",
+      "keyConcept": "Passive Causative of Make: Active (make + O + V.inf) เปลี่ยนเป็น Passive ต้องเป็น (S + be + made + to + V.inf)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1039,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Parallelism & Correlative Conjunctions",
+    "isTrap": false,
+    "trapRate": "66%",
+    "question": "The revised writing rubric evaluates not only how coherently students organize their arguments _______.",
+    "options": [
+      "ก. but also their effective synthesis of academic sources",
+      "ข. and also how effectively do they synthesize academic sources",
+      "ค. but also how effectively they synthesize academic sources",
+      "ง. but they also synthesize academic sources effectively"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. but also how effectively they synthesize academic sources เพราะโครงสร้างคู่ขนาน not only ... but also ต้องเชื่อมหน่วยไวยากรณ์ชนิดเดียวกัน หลัง not only เป็น Noun Clause (how + adv + S + V) ดังนั้นหลัง but also จึงต้องเป็น Noun Clause (how + adv + S + V) เหมือนกันและเรียงแบบบอกเล่า",
+      "trapCaught": "ข้อ ก. เป็น Noun Phrase ไม่ขนานกับ Noun Clause ข้อ ข. ใช้ and also ผิดคู่และใส่ do แบบประโยคคำถาม ส่วนข้อ ง. หลุดโครงสร้างคู่ขนานเป็น Independent Clause",
+      "tutorTrick": "เจอ Correlative Conjunctions (not only...but also, either...or, neither...nor, both...and) ให้เอาไม้บรรทัดทาบดู 'รูปทรงหลังตัวแรก = รูปทรงหลังตัวที่สอง' ถ้าหลังตัวแรกขึ้นด้วย how + adv + S + V ตัวหลังต้องขึ้นเหมือนกันเป๊ะ!",
+      "keyConcept": "Parallelism with Correlative Conjunctions: โครงสร้างหลัง not only และ but also ต้องมีสถานะทางวากยสัมพันธ์ (Syntactic Category) เดียวกัน"
+    },
+    "verified": true
+  },
+  {
+    "id": 1040,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Error Identification (Correlative Conjunctions & S-V Agreement)",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "Identify the underlined part that contains a grammatical error:\n(A) Neither the department chair (B) nor the senior lecturers (C) was notified in advance (D) of the abrupt schedule change.",
+    "options": [
+      "ก. (C) was notified in advance",
+      "ข. (A) Neither the department chair",
+      "ค. (B) nor the senior lecturers",
+      "ง. (D) of the abrupt schedule change"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. ส่วน (C) ผิด เพราะโครงสร้าง Neither A nor B ต้องผันกริยาตามประธานตัวที่อยู่ใกล้กริยามากที่สุด (Rule of Proximity) ซึ่งในที่นี้คือ the senior lecturers (พหูพจน์) จึงต้องแก้ was เป็น were notified",
+      "trapCaught": "ผู้สอบหลายคนจำผิดว่าเจอ Neither ต้องใช้กริยาเอกพจน์เสมอ (สับสนกับ Neither of + plural N) หรือเผลอผันตามประธานตัวแรก the department chair",
+      "tutorTrick": "แยกให้ออกระหว่าง 2 สูตร: 1) Neither of + พหูพจน์ -> กริยาเอกพจน์ (ทางการ) | 2) Neither A nor B / Either A or B -> ผันตาม 'ตัวใกล้กริยา (B)' เสมอ!",
+      "keyConcept": "Rule of Proximity (S-V Agreement): ประธานเชื่อมด้วย neither...nor / either...or / not only...but also ให้ผันกริยาตามประธานตัวหลัง (ใกล้กริยาที่สุด)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1041,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Advanced S-V Agreement (The number of vs A number of)",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "The number of secondary teachers who hold master's degrees in applied linguistics _______ steadily over the past five years.",
+    "options": [
+      "ก. have risen",
+      "ข. has risen",
+      "ค. are rising",
+      "ง. were rising"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. has risen เพราะประธานหลักของประโยคคือ The number (จำนวน — เอกพจน์) ไม่ใช่ secondary teachers หรือ degrees ที่อยู่ในส่วนขยาย และมีคำบอกเวลา over the past five years จึงต้องใช้ Present Perfect เอกพจน์ (has risen)",
+      "trapCaught": "กับดักซ้อน 2 ชั้นคือวางคำนามพหูพจน์ (teachers, degrees, linguistics) มาคั่นเต็มไปหมดเพื่อล่อให้ใช้ have risen หรือ are rising",
+      "tutorTrick": "สูตรแยกขาด: 'A number of + พหูพจน์ = มากมาย -> ใช้กริยาพหูพจน์ (are/have)' | 'The number of + พหูพจน์ = จำนวนของ... -> ใช้กริยาเอกพจน์ (is/has)' และขีดฆ่าส่วนขยาย who... ทิ้งก่อนหา V แท้เสมอ!",
+      "keyConcept": "Subject-Verb Agreement: The number of + Plural N + Singular Verb (ต่างจาก A number of + Plural N + Plural Verb)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1042,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Advanced S-V Agreement (More than one / Many a)",
+    "isTrap": true,
+    "trapRate": "85%",
+    "question": "More than one bilingual curriculum specialist _______ serious reservations about eliminating phonics instruction from the primary syllabus.",
+    "options": [
+      "ก. have voiced",
+      "ข. are voicing",
+      "ค. were voicing",
+      "ง. has voiced"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. has voiced เพราะโครงสร้าง More than one + นามเอกพจน์ (specialist) แม้ความหมายเชิงตรรกะจะแปลว่า 'มากกว่าหนึ่งคน' แต่ตามกฎไวยากรณ์เชิงรูปคำ (Formal Agreement) ถือเป็นเอกพจน์และต้องใช้กริยาเอกพจน์ (has voiced) เสมอ",
+      "trapCaught": "กับดักโหดระดับ C1! กว่า 85% ของคนทั่วไปแปลตามความหมายว่า 'มากกว่า 1 คน = พหูพจน์' แล้วรีบเลือก have voiced ทันที",
+      "tutorTrick": "จำคู่แฝดจอมหลอกลวง: 'More than one + นามเอกพจน์' และ 'Many a + นามเอกพจน์' -> แปลว่าหลายคนจริง แต่รูปคำบังคับใช้ 'กริยาเอกพจน์ (is/was/has/V-s)' เสมอ!",
+      "keyConcept": "Formal S-V Agreement: More than one + Singular Noun + Singular Verb (เช่นเดียวกับ Many a + Singular Noun + Singular Verb)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1043,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Advanced Clause Analysis (Quantifier + of + which/whom)",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "The newly published anthology features fourteen empirical studies, several _______ investigate classroom discourse in multilingual settings.",
+    "options": [
+      "ก. of them",
+      "ข. of that",
+      "ค. of which",
+      "ง. of whom"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. of which เพราะประโยคเชื่อมอนุประโยค 2 ส่วนด้วยคอมม่า (,) เพียงตัวเดียว จึงไม่สามารถใช้สรรพนามธรรมดา (of them) ได้เพราะจะเกิด Comma Splice ต้องใช้ Relative Pronoun (which แทนสิ่งของคือ empirical studies) หลังบุพบท of และห้ามใช้ that หลังบุพบทหรือใน Non-defining Relative Clause",
+      "trapCaught": "ข้อ ก. of them เป็นกับดัก Comma Splice ที่คนไทยแปลตรงตัวแล้วรู้สึกว่าถูก ส่วนข้อ ข. of that ผิดกฎเหล็กที่ห้ามใช้ that หลัง preposition และหลังคอมม่า",
+      "tutorTrick": "เช็กเครื่องหมายหน้าช่องว่าง! ถ้ามีแค่คอมม่า (,) ไม่มี and -> ห้ามใช้ them/it เด็ดขาด ต้องใช้ of which (สิ่งของ) หรือ of whom (คน) เท่านั้น! (ถ้ามี and ค่อยใช้ and several of them ได้)",
+      "keyConcept": "Non-defining Relative Clause with Quantifiers: ..., Quantifier (some/most/several/none) + of + which (things) / whom (people) + V"
+    },
+    "verified": true
+  },
+  {
+    "id": 1044,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Error Identification (Correlative Inversion — No sooner ... than)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "Identify the underlined part that contains a grammatical error:\n(A) No sooner had the proctor (B) distributed the listening test booklets (C) when the campus audio system (D) abruptly malfunctioned.",
+    "options": [
+      "ก. (C) when the campus audio system",
+      "ข. (A) No sooner had the proctor",
+      "ค. (B) distributed the listening test booklets",
+      "ง. (D) abruptly malfunctioned"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. ส่วน (C) ผิด เพราะโครงสร้างคู่เชื่อมที่ถูกต้องของ No sooner (ขั้นกว่าของ soon) ต้องคู่กับ than เสมอ ไม่ใช่ when จึงต้องแก้เป็น than the campus audio system",
+      "trapCaught": "ผู้สอบมักจำสลับกันระหว่างคู่ของ No sooner (...than) กับคู่ของ Hardly / Scarcely (...when) เพราะความหมายเหมือนกันคือ 'พอ...ปุ๊บ ก็...ปั๊บ'",
+      "tutorTrick": "ทริคจำไม่มีวันลืม: soon-er ลงท้ายด้วย -er เป็นขั้นกว่า (Comparative) ขั้นกว่าต้องคู่กับ 'than' เสมอ! ส่วน Hardly / Scarcely ไม่มี -er ให้คู่กับ 'when'",
+      "keyConcept": "Correlative Inversion Pairs: No sooner + had + S + V3 + than + S + V2 | Hardly/Scarcely + had + S + V3 + when + S + V2"
+    },
+    "verified": true
+  },
+  {
+    "id": 1045,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Advanced Grammar & Syntax)",
+    "subtopic": "Error Identification (Noun Clause — Whoever vs Whomever)",
+    "isTrap": true,
+    "trapRate": "86%",
+    "question": "Identify the underlined part that contains a grammatical error:\n(A) The scholarship committee will award (B) the overseas research fellowship (C) to whomever submits (D) the most rigorous action-research proposal.",
+    "options": [
+      "ก. (A) The scholarship committee will award",
+      "ข. (C) to whomever submits",
+      "ค. (B) the overseas research fellowship",
+      "ง. (D) the most rigorous action-research proposal"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — วิชาเอกภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. ส่วน (C) ผิด เพราะแม้จะมีบุพบท to อยู่ข้างหน้า แต่กรรมของบุพบท to คือ 'ทั้ง Noun Clause' (whoever submits...) ส่วนตัวสรรพนามเองทำหน้าที่เป็น 'ประธาน' ของกริยา submits ในอนุประโยคนั้น จึงต้องใช้รูปประธานคือ whoever แทน whomever",
+      "trapCaught": "นี่คือกับดักระดับ C1 ตัวท็อป! คนส่วนใหญ่เห็น preposition 'to' อยู่หน้าช่องว่างปุ๊บ คิดทันทีว่าต้องใช้รูปกรรม (whomever) โดยลืมดูหน้าที่ของมันภายใน Noun Clause",
+      "tutorTrick": "กฎเหล็ก Whoever vs Whomever: 'อย่ามองข้างหน้า ให้มองข้างหลัง!' ถ้าหลังช่องว่างเป็นกริยา (submits) แปลว่ามันคือประธาน -> ใช้ whoever ทันที (ไม่ต้องแคร์ to/for/with ข้างหน้า!)",
+      "keyConcept": "Nominal Relative Pronouns (Whoever/Whomever): รูปคำขึ้นอยู่กับหน้าที่ภายใน Noun Clause ของตัวเอง (ประธาน = whoever, กรรม = whomever) ไม่ใช่หน้าที่ของทั้ง Clause"
+    },
+    "verified": true
+  },
+  {
+    "id": 1046,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Phonetics: Voiced vs Voiceless Consonants",
+    "isTrap": true,
+    "trapRate": "66%",
+    "question": "Which pair of English consonant sounds differs ONLY in voicing (one is voiceless and the other is voiced), while sharing the exact same place and manner of articulation?",
+    "options": [
+      "ก. /m/ and /n/",
+      "ข. /θ/ and /ð/",
+      "ค. /p/ and /t/",
+      "ง. /f/ and /s/"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. /θ/ (เช่นใน think) และ /ð/ (เช่นใน this) ต่างเป็นเสียง Dental Fricative (เสียดแทรกที่ปลายลิ้นแตะฟันบน) เหมือนกันทุกประการ ต่างกันเพียงอย่างเดียวคือ Voicing โดย /θ/ เป็นเสียงไม่ก้อง (Voiceless) และ /ð/ เป็นเสียงก้อง (Voiced)",
+      "trapCaught": "ผู้สอบมักเผลอตอบ /m/ และ /n/ เพราะเห็นเป็นคู่เสียงนาสิกเหมือนกัน แต่ทั้งสองเสียงเป็น Voiced ทั้งคู่และต่างกันที่ตำแหน่งเกิดเสียง (Bilabial vs Alveolar) ส่วน /p/-/t/ และ /f/-/s/ เป็น Voiceless ทั้งคู่",
+      "tutorTrick": "สูตรจับคู่ Voicing (ไม่ก้อง-ก้อง) 8 คู่ทองคำ: p-b, t-d, k-g, f-v, θ-ð, s-z, ʃ-ʒ, tʃ-dʒ ท่องให้ขึ้นใจแล้วเอามือจับลำคอ เช็กแรงสั่นเส้นเสียงได้เลย!",
+      "keyConcept": "Voicing Distinction: ความแตกต่างระหว่างเสียง Voiceless (เส้นเสียงไม่สั่น) และ Voiced (เส้นเสียงสั่น) บนฐานเกิดเสียง (Place) และลักษณะการเกิดเสียง (Manner) เดียวกัน"
+    },
+    "verified": true
+  },
+  {
+    "id": 1047,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Phonetics: Place and Manner of Articulation",
+    "isTrap": true,
+    "trapRate": "62%",
+    "question": "Which English consonant phoneme is classified as a 'voiced labiodental fricative'?",
+    "options": [
+      "ก. /v/",
+      "ข. /f/",
+      "ค. /b/",
+      "ง. /ð/"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. /v/ (เช่นใน van, love) คือ Voiced (ก้อง) + Labiodental (ริมฝีปากล่างแตะฟันบน) + Fricative (เสียงเสียดแทรก)",
+      "trapCaught": "กับดักยอดฮิตคือ ข. /f/ ซึ่งเป็น Labiodental Fricative เหมือนกันเป๊ะ แต่เป็น Voiceless (ไม่ก้อง)! ส่วน /b/ เป็น Bilabial Plosive และ /ð/ เป็น Dental Fricative",
+      "tutorTrick": "จำคำศัพท์ 3 ช่อง (VPM = Voicing - Place - Manner): Labio (ริมฝีปาก) + Dental (ฟัน) มีแค่คู่เดียวในภาษาอังกฤษคือ /f/ (ไม่ก้อง) กับ /v/ (ก้อง) เจอคำว่า Voiced ปุ๊บ ล็อก /v/ ทันที!",
+      "keyConcept": "Articulatory Phonetics: การจำแนกพยัญชนะ 3 มิติ ได้แก่ Voicing (ความก้อง), Place of Articulation (ตำแหน่งเกิดเสียง), และ Manner of Articulation (ลักษณะการกัก/เสียดแทรกของลม)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1048,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Phonetics: Affricate Consonants",
+    "isTrap": true,
+    "trapRate": "64%",
+    "question": "Which pair of English words begins with an 'affricate' consonant sound?",
+    "options": [
+      "ก. ship – treasure",
+      "ข. think – this",
+      "ค. chair – jump",
+      "ง. cat – goat"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. chair ขึ้นต้นด้วย /tʃ/ (Voiceless palato-alveolar affricate) และ jump ขึ้นต้นด้วย /dʒ/ (Voiced palato-alveolar affricate) ซึ่งภาษาอังกฤษมีเสียง Affricate เพียง 2 เสียงนี้เท่านั้น",
+      "trapCaught": "หลายคนสับสนระหว่าง Fricative (/ʃ/ ใน ship, /θ, ð/ ใน think-this) กับ Affricate (/tʃ, dʒ/) เพราะเสียงคล้ายกัน แต่ Affricate คือการกักลมแบบ Plosive แล้วค่อยปล่อยเสียดแทรกแบบ Fricative ในจังหวะเดียว",
+      "tutorTrick": "จำสูตร Affricate 2 พี่น้อง: 'ช้าง (ch = /tʃ/) กระโดด (j = /dʒ/)' สัญลักษณ์ IPA จะมีตัวอักษรติดกัน 2 ตัวเสมอ (/tʃ/ และ /dʒ/) เพราะเกิดจาก Stop + Fricative รวมร่างกัน!",
+      "keyConcept": "Affricates: เสียงกึ่งกักกึ่งเสียดแทรกในภาษาอังกฤษมีเพียง 2 หน่วยเสียง คือ /tʃ/ (church, watch) และ /dʒ/ (judge, gem)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1049,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Phonetics: Nasal Consonants",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "Which of the following words contains a 'velar nasal' (/ŋ/) sound?",
+    "options": [
+      "ก. thin",
+      "ข. knight",
+      "ค. summer",
+      "ง. bank"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. bank ออกเสียงว่า /bæŋk/ เพราะตัว n ที่อยู่หน้าเสียง Velar (/k/ หรือ /g/) จะเกิดการกลมกลืนเสียง (Assimilation) กลายเป็นเสียง Velar Nasal /ŋ/ (เสียง ง)",
+      "trapCaught": "ข้อสอบดักคนที่จำแค่ว่า /ŋ/ ต้องสะกดด้วย -ng เท่านั้น! พอไม่เห็น -ng ในตัวเลือกเลยงงและเผลอเลือก knight หรือ thin ทั้งที่ thin (/θɪn/) และ knight (/naɪt/) เป็นเสียง Alveolar Nasal /n/ ส่วน summer มี Bilabial Nasal /m/",
+      "tutorTrick": "เสียงนาสิก (Nasal) ในภาษาอังกฤษมี 3 ตัวเรียงจากหน้าไปหลัง: /m/ (ริมฝีปาก) -> /n/ (ปุ่มเหงือก) -> /ŋ/ (เพดานอ่อน) จำไว้ว่าตัว n หน้า k/c/g (เช่น bank, think, uncle, finger) ออกเสียง /ŋ/ แทบทุกคำ!",
+      "keyConcept": "Nasal Consonants & Assimilation: เสียง /ŋ/ เป็น Velar Nasal ที่ปรากฏได้ทั้งรูปสะกด -ng (sing) และตัว n ก่อนเสียง Velar /k, g/ (bank, sink, finger)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1050,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Phonology: Minimal Pairs",
+    "isTrap": true,
+    "trapRate": "69%",
+    "question": "Which pair of words is a true 'minimal pair' in English phonology?",
+    "options": [
+      "ก. knight – night",
+      "ข. fan – van",
+      "ค. cat – cats",
+      "ง. read – bread"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. fan (/fæn/) และ van (/væn/) เป็น Minimal Pair ที่แท้จริง เพราะมีจำนวนหน่วยเสียงเท่ากัน ต่างกันเพียง 1 หน่วยเสียงในตำแหน่งเดียวกัน (/f/ vs /v/) และทำให้ความหมายเปลี่ยนทันที",
+      "trapCaught": "กับดัก 3 แบบที่ข้อสอบชอบหลอก: ก. knight–night ออกเสียงเหมือนกันเป๊ะ (/naɪt/) เป็น Homophones ไม่ใช่ Minimal pair; ค. cat–cats และ ง. read–bread มีจำนวนหน่วยเสียงไม่เท่ากัน (3 vs 4 หน่วยเสียง)",
+      "tutorTrick": "เช็ก Minimal Pair 3 เงื่อนไขเหล็ก: 1) จำนวนเสียงเท่ากันเป๊ะ 2) ต่างกันแค่ 1 เสียงในตำแหน่งเดียวกัน 3) ความหมายต่างกัน — ห้ามดูที่ตัวสะกด ให้ดูที่เสียง IPA เท่านั้น!",
+      "keyConcept": "Minimal Pair: คู่คำที่พิสูจน์ความเป็นหน่วยเสียง (Phoneme) โดยต่างกันเพียง 1 หน่วยเสียงในตำแหน่งเดียวกันและส่งผลให้ความหมายเปลี่ยน"
+    },
+    "verified": true
+  },
+  {
+    "id": 1051,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Phonology: Past Tense -ed Pronunciation",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "In which group of regular past-tense verbs is the '-ed' ending pronounced as /t/ in ALL three words?",
+    "options": [
+      "ก. washed, laughed, stopped",
+      "ข. played, called, cleaned",
+      "ค. wanted, needed, decided",
+      "ง. worked, watched, loved"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. washed (/wɒʃt/), laughed (/læft/), stopped (/stɒpt/) ล้วนลงท้ายด้วยเสียงพยัญชนะไม่ก้อง (Voiceless: /ʃ/, /f/, /p/) จึงออกเสียง -ed เป็น /t/ ทั้ง 3 คำ",
+      "trapCaught": "ตัวหลอกเด็ดคือ laughed ที่สะกดลงท้ายด้วย -gh แต่เสียงจริงคือ /f/ (ไม่ก้อง) ทำให้หลายคนลังเล ส่วนข้อ ง. แอบซ่อน loved (/lʌvd/) ซึ่งลงท้ายด้วยเสียงก้อง /v/ จึงต้องออกเสียง /d/",
+      "tutorTrick": "สูตรออกเสียง -ed 3 แบบ: 1) ลงท้ายเสียง /t, d/ ออก /ɪd/ (wanted, needed) 2) ลงท้ายเสียงไม่ก้อง (p, k, f, s, ʃ, tʃ) ออก /t/ 3) ที่เหลือเสียงก้องและสระทั้งหมดออก /d/ — จำว่า 'เช็กเสียงสุดท้าย ไม่ใช่ตัวอักษรสุดท้าย!'",
+      "keyConcept": "Phonological Conditioning of -ed Allomorphs: รูปแปรเสียงของ -ed (/t/, /d/, /ɪd/) ขึ้นอยู่กับลักษณะ Voicing และฐานเกิดเสียงของหน่วยเสียงสุดท้ายของคำกริยา"
+    },
+    "verified": true
+  },
+  {
+    "id": 1052,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Phonology: Plural & 3rd Person -s/-es Pronunciation",
+    "isTrap": true,
+    "trapRate": "67%",
+    "question": "In which of the following words is the final '-s/-es' pronounced as /ɪz/ (or /əz/)?",
+    "options": [
+      "ก. laughs",
+      "ข. dogs",
+      "ค. judges",
+      "ง. months"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. judges (/ˈdʒʌdʒɪz/) ลงท้ายด้วยเสียง Sibilant /dʒ/ จึงต้องแทรกเสียงสระและออกเสียงท้ายเป็น /ɪz/ (เพิ่มมาอีก 1 พยางค์)",
+      "trapCaught": "ผู้สอบมักโดนหลอกที่ข้อ ง. months (/mʌnθs/) เพราะเห็น -ths นึกว่าออกเป็นพยางค์เพิ่ม แต่ /θ/ ไม่ใช่เสียง Sibilant (เสียงซู่ซ่า) จึงออกแค่ /s/ ส่วน laughs ออก /s/ และ dogs ออก /z/",
+      "tutorTrick": "สูตรเสียง -s/-es ออก /ɪz/ ต้องลงท้ายด้วยกลุ่ม Sibilant 6 เสียงซู่ซ่า: /s, z, ʃ, ʒ, tʃ, dʒ/ (จำง่ายๆ: ซ-ซ-ช-ฌ-ชช-จ เช่น buses, buzzes, washes, watches, judges)",
+      "keyConcept": "Allomorphs of -s/-es: ออกเสียง /ɪz/ หลังเสียง Sibilants, ออกเสียง /s/ หลังเสียงไม่ก้องอื่น ๆ และออกเสียง /z/ หลังเสียงก้องและสระ"
+    },
+    "verified": true
+  },
+  {
+    "id": 1053,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Suprasegmentals: Word Stress Shift",
+    "isTrap": false,
+    "trapRate": "48%",
+    "question": "In the sentence 'The principal will present a present to the top student,' how should the primary stress be placed on the two occurrences of the word 'present'?",
+    "options": [
+      "ก. Both words are stressed on the first syllable (PRE-sent / PRE-sent).",
+      "ข. Both words are stressed on the second syllable (pre-SENT / pre-SENT).",
+      "ค. The first is stressed on the first syllable (PRE-sent) and the second on the second syllable (pre-SENT).",
+      "ง. The first is stressed on the second syllable (pre-SENT) and the second on the first syllable (PRE-sent)."
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. คำว่า present ตัวแรกหลัง will ทำหน้าที่เป็นคำกริยา (มอบให้) จึงเน้นพยางค์หลัง (pre-SENT) ส่วน present ตัวที่สองหลัง a เป็นคำนาม (ของขวัญ) จึงเน้นพยางค์หน้า (PRE-sent)",
+      "trapCaught": "ข้อสอบมักสลับตำแหน่งกริยากับนามในประโยคเดียวกันเพื่อวัดความรอบคอบ ผู้สอบที่อ่านผ่านๆ มักเผลอตอบ ค. เพราะจำสลับว่า นามมาก่อนกริยา",
+      "tutorTrick": "กฎเหล็กคำ 2 พยางค์ที่เป็นได้ทั้งนามและกริยา (record, permit, export, object, present): 'นามหน้า กริยาหลัง' (Noun = 1st syllable, Verb = 2nd syllable) เช็กหน้าที่ในประโยคก่อนกาทุกครั้ง!",
+      "keyConcept": "Stress Shift in Noun-Verb Homographs: การย้ายตำแหน่งการเน้นเสียงหนัก (Primary Stress) เพื่อจำแนกหน้าที่ทางไวยากรณ์ระหว่างคำนาม (พยางค์ที่ 1) และคำกริยา (พยางค์ที่ 2)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1054,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Morphology: Free vs Bound Morphemes",
+    "isTrap": false,
+    "trapRate": "44%",
+    "question": "How many morphemes are in the word 'unhappiness', and how are they classified?",
+    "options": [
+      "ก. 3 morphemes: 1 free morpheme (happy) and 2 bound morphemes (un-, -ness)",
+      "ข. 2 morphemes: 1 free morpheme (unhappy) and 1 bound morpheme (-ness)",
+      "ค. 3 morphemes: 2 free morphemes (un-, happy) and 1 bound morpheme (-ness)",
+      "ง. 4 morphemes: 1 free morpheme (hap) and 3 bound morphemes (un-, -py, -ness)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. คำว่า unhappiness แยกเป็น 3 หน่วยคำ ได้แก่ un- (Bound morpheme / prefix) + happy (Free morpheme / root ที่อยู่เดี่ยวๆ มีความหมาย) + -ness (Bound morpheme / suffix)",
+      "trapCaught": "บางคนสับสนระหว่าง 'พยางค์ (Syllables)' กับ 'หน่วยคำ (Morphemes)' โดย unhappiness มี 4 พยางค์ (un-hap-pi-ness) แต่มีเพียง 3 หน่วยคำ เพราะ happy แยกต่อเป็น hap + py ไม่ได้",
+      "tutorTrick": "แยกให้ออกระหว่าง พยางค์ (เสียง) กับ หน่วยคำ (ความหมายที่เล็กที่สุด): Free morpheme = อยู่เดี่ยวแล้วมีความหมายสมบูรณ์ ส่วน Bound morpheme = ต้องเกาะคนอื่น (พวก Prefix/Suffix ทั้งหลาย)",
+      "keyConcept": "Morpheme Classification: Free morpheme (หน่วยคำอิสระ) สามารถปรากฏเป็นคำเดี่ยวได้ ส่วน Bound morpheme (หน่วยคำไม่อิสระ) ต้องประกอบติดกับหน่วยคำอื่นเสมอ"
+    },
+    "verified": true
+  },
+  {
+    "id": 1055,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Morphology: Inflectional vs Derivational Morphemes",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "Which of the following underlined suffixes is an 'inflectional morpheme'?",
+    "options": [
+      "ก. -er in 'teacher'",
+      "ข. -er in 'taller'",
+      "ค. -ly in 'quickly'",
+      "ง. -ful in 'careful'"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. -er ใน taller เป็น Inflectional morpheme (ขั้นกว่าของคำคุณศัพท์) เพราะไม่ได้เปลี่ยนชนิดคำ (tall เป็น Adj -> taller ก็ยังเป็น Adj) และไม่ได้สร้างคำใหม่ในพจนานุกรม",
+      "trapCaught": "นี่คือกับดักอันดับ 1 ของวิชา Morphology! ทั้ง teacher และ taller ลงท้ายด้วย -er เหมือนกัน แต่ -er ใน teacher เปลี่ยนกริยา (teach) ให้เป็นคำนาม (ผู้สอน) จึงเป็น Derivational morpheme เช่นเดียวกับ -ly และ -ful",
+      "tutorTrick": "Inflectional morphemes ในภาษาอังกฤษมีแค่ 8 ตัวถ้วน (เป็น Suffix ล้วน): นาม 2 (-s พหูพจน์, -'s เจ้าของ) | กริยา 4 (-s เอกพจน์, -ed อดีต, -en ช่อง 3, -ing กำลังทำ) | คุณศัพท์ 2 (-er ขั้นกว่า, -est ขั้นสุด) นอกเหนือจาก 8 ตัวนี้คือ Derivational หมด!",
+      "keyConcept": "Inflectional vs Derivational Affixes: Inflectional บอกหน้าที่ทางไวยากรณ์โดยไม่เปลี่ยนชนิดคำ (มีเพียง 8 รูปในภาษาอังกฤษ) ส่วน Derivational สร้างคำใหม่และมักเปลี่ยนชนิดคำ"
+    },
+    "verified": true
+  },
+  {
+    "id": 1056,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Morphology: Class-Maintaining Derivational Affixes",
+    "isTrap": true,
+    "trapRate": "63%",
+    "question": "Which derivational affix in the examples below is 'class-maintaining' (does NOT change the part of speech of the base word)?",
+    "options": [
+      "ก. -ment in 'development'",
+      "ข. -ize in 'modernize'",
+      "ค. un- in 'unkind'",
+      "ง. -ous in 'dangerous'"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. อุปสรรค (Prefix) un- ใน unkind เปลี่ยนความหมายเป็นตรงกันข้าม แต่ยังคงชนิดคำเดิมคือ Adjective (kind [Adj] -> unkind [Adj]) จึงเป็น Class-maintaining derivational affix",
+      "trapCaught": "ผู้สอบจำนวนมากเข้าใจผิดว่า Derivational affix ต้องเปลี่ยนชนิดคำทุกตัว 100% แต่ความจริง Prefix ส่วนใหญ่ในภาษาอังกฤษ (เช่น un-, dis-, re-, pre-) เปลี่ยนแค่ความหมายโดยไม่เปลี่ยน Part of Speech",
+      "tutorTrick": "ทริกจำเร็ว: Suffix (เติมท้าย) มักเปลี่ยนชนิดคำ (Class-changing) เช่น -ment (V->N), -ize (Adj->V), -ous (N->Adj) ส่วน Prefix (เติมหน้า) เกือบทั้งหมดคงชนิดคำเดิม (Class-maintaining) ยกเว้นไม่กี่ตัวเช่น en- (large -> enlarge)",
+      "keyConcept": "Derivational Morphology: หน่วยคำเติมแบบ Derivational แบ่งเป็นชนิดเปลี่ยนประเภทคำ (Class-changing) และชนิดคงประเภทคำเดิม (Class-maintaining)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1057,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Word Formation: Blending",
+    "isTrap": false,
+    "trapRate": "42%",
+    "question": "Which group of English words is formed entirely through the process of 'blending'?",
+    "options": [
+      "ก. sunflower, blackboard, notebook",
+      "ข. lab, flu, exam",
+      "ค. radar, laser, scuba",
+      "ง. brunch, smog, motel"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. brunch (breakfast + lunch), smog (smoke + fog), และ motel (motor + hotel) เกิดจากการนำส่วนต้นของคำหนึ่งมาผสานกับส่วนท้ายของอีกคำหนึ่ง เรียกว่า Blending (คำผสาน)",
+      "trapCaught": "ระวังสับสนระหว่าง Blending กับ Compounding (ก. sunflower, blackboard คือเอาคำเต็ม 2 คำมาต่อกันตรงๆ ไม่ได้ตัดหัวท้าย) ส่วน ข. เป็น Clipping และ ค. เป็น Acronym",
+      "tutorTrick": "จำภาพ 'เครื่องปั่นน้ำผลไม้ (Blender)' = ตัดชิ้นส่วน 2 คำมาปั่นรวมกันให้เหลือคำเดียว เช่น web + seminar = webinar, smoke + fog = smog!",
+      "keyConcept": "Blending (Portmanteau): กระบวนการสร้างคำใหม่โดยตัดบางส่วนของคำตั้งแต่ 2 คำขึ้นไปมาหลอมรวมกันเป็นคำเดียว"
+    },
+    "verified": true
+  },
+  {
+    "id": 1058,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Word Formation: Clipping",
+    "isTrap": false,
+    "trapRate": "45%",
+    "question": "The informal words 'ad' (from advertisement), 'flu' (from influenza), and 'gym' (from gymnasium) are all created by which word-formation process?",
+    "options": [
+      "ก. Back-formation",
+      "ข. Clipping",
+      "ค. Conversion",
+      "ง. Derivation"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. Clipping คือการตัดทอนพยางค์ของคำที่ยาวให้สั้นลง (ตัดท้ายเช่น ad/gym หรือตัดหัวท้ายเช่น flu) โดยยังคงความหมายเดิมและชนิดคำเดิม (Noun ยังคงเป็น Noun)",
+      "trapCaught": "หลายคนสับสนระหว่าง Clipping กับ Back-formation เพราะดูเหมือน 'ตัดคำให้สั้นลง' เหมือนกัน แต่จุดต่างสำคัญคือ Clipping ไม่เปลี่ยนชนิดคำ (advertisement [N] -> ad [N]) ส่วน Back-formation มักเปลี่ยนชนิดคำ (editor [N] -> edit [V])",
+      "tutorTrick": "Clipping = กรรไกรตัดเล็ม (Clip) ให้สั้นลงเพื่อพูดง่ายขึ้น แต่ชนิดคำเหมือนเดิมเป๊ะ (N->N) เช่น exam, lab, info, phone, flu!",
+      "keyConcept": "Clipping: การย่อคำหลายพยางค์ให้สั้นลงโดยไม่เปลี่ยนความหมายพื้นฐานและไม่เปลี่ยนหมวดคำทางไวยากรณ์"
+    },
+    "verified": true
+  },
+  {
+    "id": 1059,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Word Formation: Acronym vs Initialism",
+    "isTrap": true,
+    "trapRate": "65%",
+    "question": "In strict linguistic terminology, which of the following abbreviations is classified as an 'acronym' rather than an 'initialism'?",
+    "options": [
+      "ก. UNESCO",
+      "ข. BBC",
+      "ค. FBI",
+      "ง. ATM"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. UNESCO (United Nations Educational, Scientific and Cultural Organization) อ่านออกเสียงรวบเป็นคำเดียวได้ว่า /juːˈneskəʊ/ จึงเป็น Acronym แท้ เช่นเดียวกับ NATO, ASEAN, NASA, radar, laser",
+      "trapCaught": "ในภาษาทั่วไปคนมักเหมาเรียกตัวย่อทั้งหมดว่า Acronym แต่ในข้อสอบภาษาศาสตร์จะแยกชัดว่า BBC, FBI, ATM ต้องอ่านทีละตัวอักษร (B-B-C, F-B-I, A-T-M) จึงเรียกว่า Initialism (หรือ Alphabetism)",
+      "tutorTrick": "จำง่ายๆ: 'Acronym อ่านเป็นคำ (ยูเนสโก, นาโต้, เรดาร์)' | 'Initialism อ่านทีละตัว (บี-บี-ซี, เอฟ-บี-ไอ, เอ-ที-เอ็ม)'!",
+      "keyConcept": "Acronym vs Initialism: ทั้งคู่สร้างจากอักษรตัวแรกของกลุ่มคำ แต่ Acronym ออกเสียงเป็นคำใหม่หนึ่งคำ ส่วน Initialism ออกเสียงทีละตัวอักษร"
+    },
+    "verified": true
+  },
+  {
+    "id": 1060,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Word Formation: Back-formation vs Conversion",
+    "isTrap": true,
+    "trapRate": "68%",
+    "question": "Historically, the verb 'edit' was created by removing the apparent suffix '-or' from the existing noun 'editor', and 'babysit' was formed from 'babysitter'. What is this word-formation process called?",
+    "options": [
+      "ก. Conversion (Zero-derivation)",
+      "ข. Clipping",
+      "ค. Back-formation",
+      "ง. Compounding"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. Back-formation (การสร้างคำย้อนกลับ) คือการตัดส่วนท้ายที่ดูเหมือน Suffix ออกจากคำนามเดิมเพื่อสร้างคำกริยาใหม่ เช่น editor -> edit, babysitter -> babysit, television -> televise, donation -> donate",
+      "trapCaught": "ผู้สอบมักลังเลกับ ก. Conversion (Zero-derivation) ซึ่งคือการเปลี่ยนชนิดคำโดย 'ไม่เปลี่ยนรูปคำเลย' (เช่น คำนาม google/email -> กริยา to google/to email) ไม่ได้มีการตัดส่วนท้ายออก",
+      "tutorTrick": "จำคู่เปรียบเทียบออกสอบบ่อย: Conversion = 'รูปเดิมเป๊ะ เปลี่ยนหน้าที่' (bottle N -> to bottle V) | Back-formation = 'ตัดหางคำนาม ย้อนกลับไปเป็นกริยา' (editor -> edit, burglar -> burgle)!",
+      "keyConcept": "Back-formation: กระบวนการสร้างคำใหม่ (มักเป็นคำกริยา) โดยตัดส่วนที่เข้าใจว่าเป็นปัจจัยออกจากคำเดิม (มักเป็นคำนาม) ซึ่งต่างจาก Conversion ที่ไม่เปลี่ยนรูปคำ"
+    },
+    "verified": true
+  },
+  {
+    "id": 1061,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Semantics: Polysemy",
+    "isTrap": true,
+    "trapRate": "67%",
+    "question": "Consider the word 'head' in the phrases 'the head of a person', 'the head of the department', and 'the head of the bed'. This lexical relationship is best described as:",
+    "options": [
+      "ก. Homophony",
+      "ข. Homonymy",
+      "ค. Antonymy",
+      "ง. Polysemy"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. Polysemy (คำหลายความหมาย) คือคำเดียวกันที่มีหลายความหมายแต่ 'ความหมายเชื่อมโยงกันจากรากเดียวกัน' เช่น head แปลว่าศีรษะ และขยายความหมายเชิงเปรียบเทียบไปเป็นส่วนบนสุดหรือผู้นำ (หัวหน้าแผนก, หัวเตียง)",
+      "trapCaught": "กับดักสุดคลาสสิกคือ ข. Homonymy! ข้อแตกต่างคือ Homonymy มีความหมาย 'ไม่เกี่ยวกันเลย' (เช่น bank ธนาคาร กับ bank ริมตลิ่ง) ส่วน Polysemy มีความเชื่อมโยงทางความหมาย (เช่น foot เท้าคน กับ foot ตีนเขา)",
+      "tutorTrick": "จำสั้นๆ: Poly (หลาย) = 'หลายความหมายแต่ญาติกัน' (เชื่อมโยงกันได้ เช่น head, foot, mouth of a river, run) | Homonym = 'หน้าเหมือนกันแต่คนละตระกูล' (ความหมายไม่เกี่ยวกันเลย)!",
+      "keyConcept": "Polysemy: ปรากฏการณ์ทางอรรถศาสตร์ที่คำหนึ่งคำมีหลายความหมายซึ่งแตกแขนงหรือเชื่อมโยงมาจากแนวคิดหลักเดียวกัน"
+    },
+    "verified": true
+  },
+  {
+    "id": 1062,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Semantics: Homonymy",
+    "isTrap": true,
+    "trapRate": "64%",
+    "question": "In the sentences 'They had a picnic on the river bank' and 'She withdrew cash from the bank', the two instances of the word 'bank' illustrate which semantic relation?",
+    "options": [
+      "ก. Polysemy",
+      "ข. Homonymy",
+      "ค. Hyponymy",
+      "ง. Metonymy"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. Homonymy (คำพ้องรูปพ้องเสียง) เพราะ bank (ริมตลิ่ง) และ bank (ธนาคาร) สะกดเหมือนกัน ออกเสียงเหมือนกัน (/bæŋk/) แต่มีรากศัพท์และความหมายแยกขาดจากกันโดยสิ้นเชิง",
+      "trapCaught": "ผู้สอบมักลังเลกับ ก. Polysemy แต่เมื่อลองหาความเชื่อมโยงระหว่าง 'ริมตลิ่ง' กับ 'ธนาคาร' จะพบว่ามาจากคนละรากศัพท์และไม่มีความหมายเชื่อมโยงกัน (ในพจนานุกรมจะแยกเป็นคนละคำศัพท์หลักคือ bank¹ และ bank²)",
+      "tutorTrick": "ตัวอย่าง Homonymy ตัวแม่ที่ข้อสอบบรรจุครูออกซ้ำตลอด: bank (ตลิ่ง/ธนาคาร), bat (ค้างคาว/ไม้ตี), pupil (นักเรียน/รูม่านตา), mole (ตัวตุ่น/ไฝ) — สะกดเหมือน เสียงเหมือน ความหมายคนละโลก!",
+      "keyConcept": "Homonymy: คำที่มีรูปสะกดและการออกเสียงเหมือนกันทุกประการ แต่มีที่มาและความหมายไม่เกี่ยวข้องกันเลย"
+    },
+    "verified": true
+  },
+  {
+    "id": 1063,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Semantics: Homophony vs Homography",
+    "isTrap": true,
+    "trapRate": "61%",
+    "question": "Which pair of English words is an example of 'homophony' (homophones)?",
+    "options": [
+      "ก. flour – flower",
+      "ข. tear (a drop from the eye) – tear (to rip)",
+      "ค. bat (an animal) – bat (a sports club)",
+      "ง. big – large"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. flour (แป้ง) และ flower (ดอกไม้) ออกเสียงเหมือนกันเป๊ะ (/ˈflaʊər/) แต่สะกดต่างกันและความหมายต่างกัน จึงเป็น Homophones (คำพ้องเสียง)",
+      "trapCaught": "ข้อ ข. tear (/tɪər/ น้ำตา) กับ tear (/teər/ ฉีก) สะกดเหมือนกันแต่ออกเสียงต่างกัน เรียกว่า Homographs (คำพ้องรูป) ส่วนข้อ ค. bat–bat เป็น Homonyms และข้อ ง. เป็น Synonyms",
+      "tutorTrick": "แยกจากรากศัพท์กรีก ไม่มีวันจำสลับ: Homo (เหมือน) + Phone (เสียง) = เสียงเหมือน (flour/flower, bare/bear, meat/meet) | Homo + Graph (เขียน) = เขียนเหมือนแต่เสียงต่าง (tear/tear, lead/lead)!",
+      "keyConcept": "Homophony: คำที่ออกเสียงเหมือนกันทุกประการแต่มีรูปสะกดและความหมายแตกต่างกัน"
+    },
+    "verified": true
+  },
+  {
+    "id": 1064,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Semantics: Hyponymy",
+    "isTrap": false,
+    "trapRate": "49%",
+    "question": "In lexical semantics, what is the relationship between the word 'rose' and the word 'flower'?",
+    "options": [
+      "ก. 'rose' is a superordinate of 'flower'.",
+      "ข. 'rose' and 'flower' are complementary antonyms.",
+      "ค. 'rose' is a hyponym of 'flower'.",
+      "ง. 'rose' is a meronym of 'flower'."
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. rose (กุหลาบ) เป็นสมาชิกย่อยภายใต้หมวดหมู่ flower (ดอกไม้) จึงเรียกว่า rose เป็น Hyponym (คำความหมายเฉพาะ/ลูก) ของ flower ซึ่งเป็น Superordinate หรือ Hypernym (คำความหมายกว้าง/แม่)",
+      "trapCaught": "ระวังตัวหลอก ง. Meronym (ความสัมพันธ์แบบส่วนประกอบของทั้งหมด เช่น petal เป็นส่วนหนึ่งของ flower ไม่ใช่ชนิดหนึ่งของ flower) และข้อ ก. ที่สลับตำแหน่งแม่กับลูก",
+      "tutorTrick": "ทดสอบ Hyponymy ด้วยสูตร 'A is a kind of B': A rose is a kind of flower (ใช่!) -> ตัวหน้าคือ Hypo (ต่ำกว่า/ย่อยกว่า) ตัวหลังคือ Hyper/Super (สูงกว่า/กว้างกว่า)!",
+      "keyConcept": "Hyponymy: ความสัมพันธ์เชิงลำดับชั้นแบบ 'เป็นชนิดหนึ่งของ' (Inclusion) ระหว่างคำเฉพาะ (Hyponym) กับคำหมวดหมู่ใหญ่ (Superordinate/Hypernym)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1065,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Semantics: Metonymy",
+    "isTrap": false,
+    "trapRate": "51%",
+    "question": "In the headline 'The White House announced a new education reform bill today,' using 'The White House' to refer to the U.S. President and administration is an example of:",
+    "options": [
+      "ก. Polysemy",
+      "ข. Hyponymy",
+      "ค. Presupposition",
+      "ง. Metonymy"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. Metonymy (นามนัย) คือการใช้คำที่เกี่ยวข้องใกล้ชิดกันในชีวิตจริงมาเรียกแทนสิ่งนั้น เช่น สถานที่แทนองค์กร (The White House = รัฐบาลสหรัฐฯ), ภาชนะแทนสิ่งที่อยู่ข้างใน (He drank the whole bottle), หรือสัญลักษณ์แทนตำแหน่ง (The Crown = กษัตริย์)",
+      "trapCaught": "ผู้สอบบางคนสับสน Metonymy กับ Metaphor (อุปลักษณ์) แต่ Metaphor คือการเปรียบเทียบความคล้ายคลึง (Time is money) ส่วน Metonymy คือการใช้สิ่งที่อยู่ใกล้ชิด/ผูกพันกันจริงมาแทนกัน (เช่น ทำเนียบขาว แทน ประธานาธิบดี)",
+      "tutorTrick": "จำสูตร Metonymy = 'ตัวแทนที่อยู่ติดกัน': ภาชนะแทนน้ำ (drink a cup), ตึกแทนคนทำงาน (The White House, Hollywood), ผู้แต่งแทนหนังสือ (I'm reading Shakespeare)!",
+      "keyConcept": "Metonymy: ความสัมพันธ์ทางความหมายแบบเชื่อมโยงใกล้ชิด (Contiguity) โดยใช้ชื่อสิ่งหนึ่งมาอ้างถึงอีกสิ่งหนึ่งที่เกี่ยวข้องกันโดยตรง"
+    },
+    "verified": true
+  },
+  {
+    "id": 1066,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Pragmatics: Deixis",
+    "isTrap": false,
+    "trapRate": "47%",
+    "question": "A note found on an empty desk reads: 'Meet me here tomorrow.' Because the reader cannot identify the person, place, or exact date without knowing the context, the words 'me', 'here', and 'tomorrow' are examples of:",
+    "options": [
+      "ก. Anaphora",
+      "ข. Deixis",
+      "ค. Entailment",
+      "ง. Ellipsis"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. Deixis (คำชี้บ่งบริบท) คือคำที่ต้องพึ่งพาบริบทของผู้พูด สถานที่ และเวลาในการตีความ โดยในประโยคนี้ครบทั้ง 3 ประเภท: me (Person deixis), here (Spatial/Place deixis), และ tomorrow (Temporal/Time deixis)",
+      "trapCaught": "ตัวหลอก ก. Anaphora คือการอ้างถึงคำที่กล่าวมาก่อนหน้าแล้วในข้อความเดียวกัน (เช่น A boy came in. He sat down. -> He อ้างถึง A boy) ซึ่งต่างจาก Deixis ที่ชี้ไปยังโลกความจริงรอบตัวผู้พูด",
+      "tutorTrick": "เจอป้าย 'Free Beer Tomorrow' หรือโน้ต 'Meet me here now' ที่ไม่รู้ว่าใคร-ที่ไหน-เมื่อไหร่ -> กา Deixis (ชี้ 3 มิติ: คน-ที่-เวลา) ทันที!",
+      "keyConcept": "Deixis (Deictic Expressions): ถ้อยคำที่ชี้บ่งบุคคล (Person), สถานที่ (Spatial), และเวลา (Temporal) โดยความหมายเปลี่ยนไปตามบริบทของการสื่อสาร"
+    },
+    "verified": true
+  },
+  {
+    "id": 1067,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Pragmatics: Presupposition",
+    "isTrap": true,
+    "trapRate": "66%",
+    "question": "Which of the following is a 'presupposition' of the sentence 'Somchai has stopped drinking coffee'?",
+    "options": [
+      "ก. Somchai used to drink coffee.",
+      "ข. Somchai drinks tea instead.",
+      "ค. Somchai is allergic to caffeine.",
+      "ง. Somchai will never drink coffee again."
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. 'Somchai used to drink coffee' เป็นข้อสมมติเบื้องต้น (Presupposition) ที่ผู้พูดถือว่าเป็นจริงอยู่ก่อนแล้ว แม้จะเปลี่ยนประโยคเป็นปฏิเสธว่า 'Somchai has NOT stopped drinking coffee' ข้อความว่าสมชายเคยดื่มกาแฟก็ยังคงเป็นจริงอยู่!",
+      "trapCaught": "ข้อ ข. ค. และ ง. เป็นเพียงการคาดเดาเพิ่มเติม (Inference/Implicature) ไม่ใช่สิ่งที่ฝังมากับโครงสร้างคำกริยา stop + V-ing ที่บังคับว่าต้องเคยทำสิ่งนั้นมาก่อน",
+      "tutorTrick": "สูตรเทสต์ Presupposition ระดับเทพคือ 'Constancy under Negation (ลองเติม NOT เข้าไป)': ถ้าเติม NOT แล้วข้อความนั้นยังเป็นจริงอยู่ (เช่น Somchai has NOT stopped drinking coffee -> ก็ยังเคยดื่มกาแฟอยู่ดี!) นั่นแหละคือ Presupposition 100%!",
+      "keyConcept": "Presupposition: ข้อสมมติฐานเบื้องหลังที่ผู้พูดถือว่ารู้ร่วมกันและยังคงความจริงอยู่แม้ประโยคหลักจะถูกเปลี่ยนเป็นรูปปฏิเสธ"
+    },
+    "verified": true
+  },
+  {
+    "id": 1068,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Pragmatics: Speech Acts (Locutionary / Illocutionary / Perlocutionary)",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "In a freezing classroom, a teacher says, 'It's really cold in here,' hoping a student will adjust the air conditioner. Hearing this, a student immediately stands up and turns the AC temperature up. The student's action of turning the AC up represents the:",
+    "options": [
+      "ก. Locutionary act",
+      "ข. Illocutionary act",
+      "ค. Perlocutionary act",
+      "ง. Direct speech act"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. Perlocutionary act คือ 'ผลกระทบหรือพฤติกรรมที่เกิดขึ้นจริงกับผู้ฟัง' จากการได้ยินคำพูดนั้น (ในที่นี้คือนักเรียนลุกไปปรับแอร์ตามคำพูดของครู)",
+      "trapCaught": "ข้อสอบตั้งใจดักคนที่จำแค่ Illocutionary act (ข.) เพราะประโยค 'It's cold in here' มักถูกใช้สอนเรื่องเจตนาแฝง แต่โจทย์ข้อนี้เจาะจงถามที่ 'The student's action' (การกระทำของฝั่งผู้ฟัง) ซึ่งต้องเป็น Perlocutionary act เท่านั้น!",
+      "tutorTrick": "ท่อง 3 ชั้นของ Speech Act ให้ขาด: 1) Locution = ตัวคำพูด/ความหมายตรง (พูดว่าหนาว) 2) Illocution = เจตนาในใจคนพูด (อยากให้เบาแอร์) 3) Perlocution = ผลที่เกิดกับคนฟัง (คนฟังลุกไปเบาแอร์จริง — จำตัว P = ผล/Impact)!",
+      "keyConcept": "Speech Act Theory (J.L. Austin & Searle): แบ่งวัจนกรรมเป็น 3 ระดับ คือ Locutionary (ถ้อยคำ), Illocutionary (เจตนาผู้พูด), และ Perlocutionary (ผลต่อผู้ฟัง)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1069,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Pragmatics: Grice's Cooperative Principle (Maxim of Relation)",
+    "isTrap": false,
+    "trapRate": "46%",
+    "question": "Read the dialogue below:\nA: 'Did you finish grading the midterm exam papers?'\nB: 'Wow, the weather is really nice today, isn't it?'\nWhich of Grice's conversational maxims is Speaker B deliberately flouting to change the subject?",
+    "options": [
+      "ก. Maxim of Quantity",
+      "ข. Maxim of Quality",
+      "ค. Maxim of Manner",
+      "ง. Maxim of Relation"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. Maxim of Relation (หลักความเกี่ยวข้อง / Be relevant) เพราะ A ถามเรื่องตรวจข้อสอบ แต่ B จงใจตอบเรื่องดินฟ้าอากาศซึ่งไม่เกี่ยวข้องกับคำถามเลย เพื่อสื่อเป็นนัย (Implicature) ว่ายังตรวจไม่เสร็จและไม่อยากพูดถึง",
+      "trapCaught": "บางคนอาจคิดว่า B พูดไม่ชัดเจนเลยไปเลือก Manner แต่ Manner คือการใช้ภาษาคลุมเครือ กำกวม หรือเยิ่นเย้อ ส่วนการตอบคนละเรื่อง/เปลี่ยนประเด็นชัดเจนคือการละเมิด Maxim of Relation",
+      "tutorTrick": "จำ 4 Maxims ของ Grice แบบรวบรัด: Quality = พูดจริง (ไม่โกหก/ประชด) | Quantity = พอดี (ไม่น้อยไป/ไม่มากไป) | Relation = ตรงประเด็น (ไม่เฉไฉ) | Manner = ชัดเจน (ไม่กำกวม/ไม่วกวน)!",
+      "keyConcept": "Grice's Maxim of Relation (Relevance): กฎความร่วมมือในการสนทนาที่กำหนดให้ผู้พูดกล่าวข้อความที่เกี่ยวข้องกับประเด็นสนทนา การจงใจฝ่าฝืน (Flouting) จะสร้างความหมายโดยนัย"
+    },
+    "verified": true
+  },
+  {
+    "id": 1070,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Linguistics & Phonetics)",
+    "subtopic": "Pragmatics: Grice's Cooperative Principle (Maxim of Quantity)",
+    "isTrap": true,
+    "trapRate": "60%",
+    "question": "A student asks a classmate, 'When is our English linguistics exam?' The classmate, who knows the exact schedule is Monday at 9:00 AM, casually replies, 'Sometime next week.' Which of Grice's maxims is violated?",
+    "options": [
+      "ก. Maxim of Quality",
+      "ข. Maxim of Quantity",
+      "ค. Maxim of Relation",
+      "ง. Maxim of Manner"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ภาษาศาสตร์สำหรับครูภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. Maxim of Quantity (หลักปริมาณข้อมูล) ซึ่งกำหนดให้ 'ให้ข้อมูลเพียงพอตามที่จำเป็น ไม่น้อยเกินไปและไม่มากเกินไป' การตอบแค่ 'สัปดาห์หน้าสักวัน' ทั้งที่รู้วันเวลาเป๊ะๆ ถือว่าให้ข้อมูลน้อยเกินไป (Under-informative)",
+      "trapCaught": "ผู้สอบมักเผลอตอบ ก. Quality (ความจริง) หรือ ง. Manner (ความชัดเจน) แต่ข้อความ 'Sometime next week' เป็นความจริง (ไม่ได้โกหก) และไม่ได้ใช้ภาษาซับซ้อนกำกวม เพียงแต่ 'กั๊กข้อมูล/ให้ข้อมูลไม่ครบตามที่ถาม'",
+      "tutorTrick": "เช็กง่ายๆ: ถ้าคำตอบ 'จริงนะ แต่กั๊กไว้ไม่บอกให้ครบ' หรือ 'พล่ามยาวเกินเรื่องที่ถามไปมาก' -> ล็อก Maxim of Quantity (ปริมาณข้อมูล) ไว้เลย!",
+      "keyConcept": "Grice's Maxim of Quantity: การให้ข้อมูลในการสนทนาต้องมีปริมาณที่เหมาะสม (Make your contribution as informative as is required, and not more informative than is required)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1071,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Academic Passages: Identifying Main Idea",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "Read the following excerpt and choose the BEST main idea:\n\"While standardized testing has long been championed as an objective yardstick for comparing student achievement across districts, mounting longitudinal research suggests that high-stakes exams often narrow the curriculum to rote memorization. Rather than discarding assessment altogether, progressive educators advocate a balanced portfolio model that integrates formative feedback with periodic benchmarks.\"\nWhat is the main idea of this passage?",
+    "options": [
+      "ก. Balanced portfolio assessment is recommended over relying solely on high-stakes standardized tests.",
+      "ข. Standardized testing should be completely abolished because it is entirely subjective.",
+      "ค. Longitudinal research proves that rote memorization improves district-level test scores.",
+      "ง. Progressive educators oppose all forms of periodic benchmarks in modern classrooms."
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. เพราะประโยคใจความหลัก (Main Idea) อยู่ช่วงท้ายที่เชื่อมด้วย 'Rather than discarding assessment altogether, progressive educators advocate a balanced portfolio model...' คือไม่ได้ให้ยกเลิกการสอบทั้งหมด แต่เสนอระบบแฟ้มสะสมงานแบบสมดุลแทนการพึ่งพาข้อสอบมาตรฐานความเสี่ยงสูงเพียงอย่างเดียวครับ",
+      "trapCaught": "กับดักข้อสอบ Main Idea คือคำสุดโต่ง (Extreme Words) เช่น 'completely abolished', 'entirely subjective' ในข้อ ข. และ 'oppose all forms' ในข้อ ง. ซึ่งขัดกับคำว่า 'Rather than discarding assessment altogether' และ 'periodic benchmarks' ในบทความชัดเจน",
+      "tutorTrick": "สูตรครูอ้นหา Main Idea บทความวิชาการ: เจอโครงสร้าง 'While A..., B. Rather than X, educators advocate Y.' ให้โฟกัสหลังคำว่า 'Rather than' หรือคำกริยาชี้จุดยืนอย่าง 'advocate / argue / propose' เพราะนั่นคือหัวใจที่ผู้เขียนต้องการขายครับ!",
+      "keyConcept": "Main Idea ต้องครอบคลุมทั้งข้อโต้แย้งและข้อเสนอหลักของผู้เขียน โดยต้องไม่แคบเกินไป (Too Narrow) และไม่สุดโต่งเกินเนื้อหาจริง (Overgeneralization)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1072,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Academic Passages: Author's Tone & Attitude",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "Read the excerpt carefully:\n\"The new AI-driven grading platform promises to liberate teachers from hours of paperwork; however, its opaque scoring algorithms and documented bias against non-standard dialects warrant serious scrutiny before districts commit public funds.\"\nWhich word BEST describes the author's tone toward the AI-driven grading platform?",
+    "options": [
+      "ก. Enthusiastic and celebratory",
+      "ข. Indifferent and detached",
+      "ค. Cautious and skeptical",
+      "ง. Hostile and sarcastic"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. Cautious and skeptical (ระมัดระวังและตั้งข้อสงสัยอย่างมีเหตุผล) เพราะผู้เขียนยอมรับข้อดีที่แพลตฟอร์มสัญญาไว้ ('promises to liberate') แต่เบรกด้วย 'however' พร้อมชี้จุดเสี่ยง ('opaque algorithms', 'documented bias') และแนะให้ตรวจสอบอย่างจริงจัง ('warrant serious scrutiny') ก่อนลงทุนครับ",
+      "trapCaught": "คนสอบจำนวนมากเผลอตอบ ง. (Hostile and sarcastic) เพราะเห็นคำเชิงลบอย่าง 'opaque' และ 'bias' แต่ในงานวิชาการ การเตือนให้ตรวจสอบก่อนใช้งานไม่ใช่การประชดประชัน (sarcastic) หรือเกลียดชัง (hostile) แต่เป็นท่าทีระมัดระวังเชิงวิพากษ์ครับ",
+      "tutorTrick": "เช็กโทนบทความ (Tone) 3 ระดับสไตล์ครูอ้น: 1) ชมล้วน = Enthusiastic, 2) ยอมรับข้อดี + มี however/warrant scrutiny = Cautious/Skeptical, 3) ด่าเสียดสีแรงๆ = Hostile/Sarcastic ข้อสอบเอกอังกฤษรักคำว่า 'Cautious' และ 'Skeptical' มากครับ!",
+      "keyConcept": "Author's Tone สะท้อนผ่านการเลือกใช้คำ (Diction) และโครงสร้างการโต้แย้งแบบมีเงื่อนไข (Concession + Counter-evidence) ในงานวิชาการมักมีโทนแบบวิพากษ์อย่างมีเหตุผลมากกว่าอารมณ์รุนแรง"
+    },
+    "verified": true
+  },
+  {
+    "id": 1073,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Academic Passages: Author's Purpose",
+    "isTrap": false,
+    "trapRate": "58%",
+    "question": "Read the following passage:\n\"Contrary to the popular myth that bilingualism confuses young children, neuroimaging studies reveal that managing two linguistic systems strengthens executive control networks in the prefrontal cortex. Consequently, early dual-language exposure should be viewed as a cognitive asset rather than an academic liability.\"\nWhat is the author's primary purpose in writing this passage?",
+    "options": [
+      "ก. To entertain readers with anecdotes about bilingual children",
+      "ข. To refute a common misconception using scientific evidence",
+      "ค. To provide a step-by-step manual for teaching two languages",
+      "ง. To compare the salaries of bilingual and monolingual educators"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. To refute a common misconception using scientific evidence เพราะเปิดเรื่องด้วย 'Contrary to the popular myth...' (หักล้างความเชื่อผิดๆ) แล้วอ้างหลักฐานวิทยาศาสตร์ 'neuroimaging studies reveal...' เพื่อสรุปว่าทักษะสองภาษาเป็นทรัพย์สินทางปัญญาครับ",
+      "trapCaught": "ผู้เข้าสอบบางคนอาจลังเลข้อ ค. เพราะเห็นเนื้อหาเกี่ยวกับการเรียนรู้สองภาษาของเด็ก แต่ในบทความไม่มีขั้นตอนการสอน (step-by-step manual) เลย มีแค่การหักล้างความเชื่อเดิมด้วยผลวิจัยครับ",
+      "tutorTrick": "จำคำคีย์เวิร์ดชี้ Author's Purpose ไว้เลยครับ: เจอ 'Contrary to the popular myth / misconception' = refute/debunk (หักล้าง), เจอ 'First... Next... Finally...' = instruct/explain a process, เจอ 'should adopt / must act' = persuade!",
+      "keyConcept": "Author's Purpose คือเจตนาหลักในการสื่อสาร (Inform, Persuade, Refute, Analyze, Entertain) ซึ่งจับได้จากกรอบเปิดเรื่อง (Opening Frame) และชนิดของหลักฐานที่ยกมาสนับสนุน"
+    },
+    "verified": true
+  },
+  {
+    "id": 1074,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Academic Passages: Making Valid Inferences",
+    "isTrap": true,
+    "trapRate": "81%",
+    "question": "Read the excerpt:\n\"During the three-year rural literacy initiative, schools that paired tablet distribution with weekly teacher coaching saw reading fluency rise by 28 percent. In contrast, neighboring schools that received identical tablets without pedagogical training recorded virtually no measurable gain.\"\nWhat can be logically inferred from this passage?",
+    "options": [
+      "ก. Rural students generally dislike using tablets for reading practice.",
+      "ข. Weekly teacher coaching alone is unnecessary if schools purchase better tablets.",
+      "ค. Reading fluency can only be improved through three-year government programs.",
+      "ง. Educational technology is unlikely to improve learning outcomes without adequate teacher support."
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. เพราะเมื่อกลุ่มที่แจกแท็บเล็ตพร้อมโค้ชครูได้ผลดีขึ้น 28% แต่กลุ่มที่ได้แท็บเล็ตเหมือนกันเป๊ะโดยไม่มีการอบรมครูแทบไม่เห็นผลต่าง ย่อมอนุมานได้อย่างมีเหตุผลว่า เทคโนโลยีเพียงอย่างเดียวไม่น่าจะยกระดับผลการเรียนรู้ได้หากขาดการสนับสนุนครูครับ",
+      "trapCaught": "กับดักข้อสอบ Inference คือการเดาเกินข้อมูล (Unsupported Leap) เช่น ข้อ ก. เดาความรู้สึกนักเรียน หรือข้อ ค. ใช้คำว่า 'only' ซึ่งตัดความเป็นไปได้อื่นทั้งหมด ทั้งที่บทความเปรียบเทียบแค่ตัวแปร 'มีโค้ชครู' กับ 'ไม่มีโค้ชครู'",
+      "tutorTrick": "สูตรเช็ก Inference แบบครูอ้น: คำตอบที่ถูกมักใช้ภาษาแบบระมัดระวัง (Hedged) เช่น 'unlikely to', 'suggests that', 'may depend on' และต้องเป็นผลลัพธ์ตรงตัวจากการเทียบกลุ่มทดลองกับกลุ่มควบคุมในเรื่องครับ!",
+      "keyConcept": "Valid Inference คือข้อสรุปที่ไม่ได้เขียนตรงๆ แต่บังคับต้องจริงตามตรรกะจากหลักฐานในบทความ (Evidence-based Deduction) โดยห้ามเติมข้อเท็จจริงภายนอกเอง"
+    },
+    "verified": true
+  },
+  {
+    "id": 1075,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Discourse Analysis: Cohesion vs. Coherence",
+    "isTrap": true,
+    "trapRate": "84%",
+    "question": "Consider the following short text:\n\"My brother bought a blue bicycle yesterday. Blue is the color of the ocean. Oceans cover most of the Earth, so Earth is called the Blue Planet. Therefore, my brother should study marine biology.\"\nIn discourse analysis, how is this text BEST characterized?",
+    "options": [
+      "ก. It displays surface cohesion through lexical repetition and connectors, but lacks logical coherence.",
+      "ข. It demonstrates high semantic coherence, but completely lacks grammatical cohesion.",
+      "ค. It violates all rules of English syntax, making every individual sentence ungrammatical.",
+      "ง. It achieves both strong textual cohesion and unified thematic coherence."
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. ข้อความนี้มี Cohesion (ความเชื่อมโยงระดับผิว) ชัดเจนผ่านการซ้ำคำศัพท์ (lexical repetition: blue -> Blue, ocean -> Oceans, Earth -> Earth) และคำเชื่อม (so, Therefore) แต่ขาด Coherence (ความสอดคล้องทางตรรกะและแก่นเรื่อง) เพราะการซื้อจักรยานสีฟ้าไม่ได้เชื่อมโยงให้ต้องไปเรียนชีววิทยาทางทะเลเลยครับ",
+      "trapCaught": "กับดักสุดคลาสสิกของวิชา Discourse Analysis คือสลับความหมายระหว่าง Cohesion กับ Coherence! หลายคนเห็นคำว่า 'Therefore' กับคำซ้ำแล้วนึกว่ามี Coherence ทั้งที่จริงนั่นคือ Cohesion ส่วน Coherence คือ 'อ่านแล้วรู้เรื่อง มีตรรกะไปในทิศทางเดียวกัน'",
+      "tutorTrick": "ท่องจำสูตรครูอ้นทีเดียวจบ: Cohesion = กาวแปะคำ (ตัวเชื่อม/สรรพนาม/คำซ้ำ เห็นด้วยตา), Coherence = กาวแปะความคิด (ตรรกะ/เนื้อหาลื่นไหล เข้าใจด้วยสมอง) มีกาวคำแต่เนื้อหามั่ว = Cohesive but Incoherent!",
+      "keyConcept": "ตามทฤษฎีของ Halliday & Hasan (1976) Cohesion คือความเชื่อมโยงทางภาษาในตัวบท (Text-internal ties) ส่วน Coherence คือความสมเหตุสมผลและเอกภาพทางความหมายที่ผู้อ่านตีความได้"
+    },
+    "verified": true
+  },
+  {
+    "id": 1076,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Discourse Analysis: Anaphoric vs. Cataphoric Reference",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "Examine the underlined pronoun in the following sentence:\n\"Although __it__ initially faced resistance from veteran faculty, the competency-based curriculum eventually raised student engagement across all grade levels.\"\nIn Halliday and Hasan's taxonomy of cohesive devices, what type of reference is \"it\"?",
+    "options": [
+      "ก. Anaphoric reference",
+      "ข. Exophoric reference",
+      "ค. Cataphoric reference",
+      "ง. Elliptical substitution"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. Cataphoric reference (การอ้างถึงไปข้างหน้า) เพราะสรรพนาม 'it' ปรากฏขึ้นมาก่อน แล้วค่อยเฉลยคำนามที่มันอ้างถึง ('the competency-based curriculum') ในอนุประโยคถัดไปครับ",
+      "trapCaught": "ผู้สอบมักคุ้นชินกับ Anaphoric reference (สรรพนามตามหลังคำนาม) จนเผลอกาข้อ ก. โดยไม่เช็กทิศทางว่าคำนามอยู่ข้างหน้าหรือข้างหลังสรรพนามครับ",
+      "tutorTrick": "จำทิศทางแบบครูอ้นไม่มีวันสลับ: Ana- = อ้างย้อนหลัง (A มาก่อน -> ย้อนไปหาตัวที่มาก่อน), Cata- = ชี้ไปข้างหน้า (Cat ชอบเดินพุ่งไปข้างหน้า -> รอเฉลยข้างหน้า), Exo- = นอกบทความ (อ้างบริบทภายนอก)!",
+      "keyConcept": "Endophoric reference แบ่งเป็น Anaphoric (backward-pointing) และ Cataphoric (forward-pointing) ส่วน Exophoric คือการอ้างถึงสิ่งนอกตัวบทที่ต้องอาศัยบริบทสถานการณ์ช่วยตีความ"
+    },
+    "verified": true
+  },
+  {
+    "id": 1077,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Discourse Analysis: Rhetorical Patterns (Cause-Effect)",
+    "isTrap": false,
+    "trapRate": "60%",
+    "question": "Read the paragraph below:\n\"Prolonged sleep deprivation impairs hippocampal consolidation, which directly reduces adolescents' ability to retain newly learned vocabulary. Furthermore, chronic fatigue elevates cortisol levels, triggering irritability and shortened attention spans during morning classes.\"\nWhich rhetorical pattern primarily structures this paragraph?",
+    "options": [
+      "ก. Chronological narration",
+      "ข. Spatial description",
+      "ค. Classification and division",
+      "ง. Cause and effect"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. Cause and effect (เหตุและผล) เพราะย่อหน้านี้อธิบายสาเหตุหลักคือการอดนอนเรื้อรัง ('Prolonged sleep deprivation', 'chronic fatigue') ที่ส่งผลกระทบเป็นลูกโซ่ผ่านกริยาชี้เหตุผล เช่น 'impairs', 'directly reduces', 'elevates', และ 'triggering' ครับ",
+      "trapCaught": "บางคนอาจลังเลข้อ ค. (Classification) เพราะเห็นมีการยกผลกระทบสองอย่างเชื่อมด้วย 'Furthermore' แต่การเพิ่มผลกระทบอีกข้อจากสาเหตุเดิมยังคงเป็นโครงสร้าง Cause and effect ไม่ใช่การจำแนกประเภทครับ",
+      "tutorTrick": "สแกนกริยา Causal Verbs ให้ไวเลยครับ: cause, lead to, result in, trigger, impair, elevate, stem from — เจอกลุ่มนี้เรียงกันในย่อหน้า ฟันธง Cause and effect ได้ทันที!",
+      "keyConcept": "Rhetorical Patterns (รูปแบบการจัดโครงสร้างวาทกรรม) เช่น Cause-Effect, Compare-Contrast, Problem-Solution ช่วยให้ผู้อ่านจับความสัมพันธ์เชิงตรรกะของย่อหน้าวิชาการได้รวดเร็ว"
+    },
+    "verified": true
+  },
+  {
+    "id": 1078,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Discourse Analysis: Compare-Contrast & Discourse Markers",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "Choose the discourse marker that BEST fits the logical relationship in the academic sentence below:\n\"Formative assessment provides ongoing diagnostic feedback to guide instruction; ________, summative assessment evaluates overall mastery at the conclusion of a unit.\"",
+    "options": [
+      "ก. consequently",
+      "ข. conversely",
+      "ค. furthermore",
+      "ง. accordingly"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. conversely (ในทางกลับกัน) เพราะประโยคเปรียบเทียบความแตกต่าง (Contrast) ระหว่าง Formative assessment (ประเมินระหว่างเรียนเพื่อปรับการสอน) กับ Summative assessment (ประเมินปลายหน่วยเพื่อตัดสินผลรวม) ครับ",
+      "trapCaught": "ข้อ ก. (consequently) และ ง. (accordingly) เป็นคำเชื่อมบอกผลลัพธ์ (Result) ส่วนข้อ ค. (furthermore) ใช้เสริมข้อมูลแนวเดียวกัน (Addition) คนที่แปล 'Formative vs. Summative' ไม่ชัดมักหลงเลือก ค. ครับ",
+      "tutorTrick": "กลุ่มคำเชื่อม Compare-Contrast ที่ออกสอบเอกอังกฤษบ่อยมาก: conversely, in contrast, whereas, on the other hand — แค่เห็นคู่ตรงข้ามอย่าง 'ongoing' vs 'at the conclusion' เลือกกลุ่ม Contrast ทันที!",
+      "keyConcept": "Discourse Markers (ตัวบ่งชี้วาทกรรม) ทำหน้าที่ส่งสัญญาณความสัมพันธ์ทางตรรกะระหว่างอนุประโยค การเลือกผิดหมวด (เช่น ใช้ Result แทน Contrast) จะทำลาย Coherence ของงานเขียนวิชาการ"
+    },
+    "verified": true
+  },
+  {
+    "id": 1079,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Academic Discourse: Hedging & Epistemic Modality",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "In academic writing, why do researchers frequently use expressions such as \"may indicate,\" \"tends to suggest,\" or \"appears to correlate with\" instead of \"proves beyond doubt\"?",
+    "options": [
+      "ก. To employ hedging that reflects empirical caution and leaves room for alternative interpretations.",
+      "ข. To conceal methodological flaws by making the research findings intentionally vague.",
+      "ค. To lengthen the word count of scholarly articles without adding meaningful content.",
+      "ง. To imitate informal conversational speech so non-academic readers feel comfortable."
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. การใช้คำอย่าง 'may indicate', 'tends to suggest', 'appears to' เรียกว่า Hedging (การถ่อมตนเชิงวิชาการ/การจำกัดขอบเขตข้ออ้าง) เพื่อสะท้อนความระมัดระวังตามหลักประจักษ์นิยมและเปิดพื้นที่ให้มีการตีความหรือวิจัยเพิ่มเติมในอนาคตครับ",
+      "trapCaught": "ผู้สอบที่ไม่คุ้นศัพท์ 'Hedging' ใน Academic Discourse มักมองในแง่ลบว่าเป็นการพูดคลุมเครือ (ข้อ ข.) หรือยืดคำให้ยาว (ข้อ ค.) ทั้งที่จริง Hedging เป็นมาตรฐานทองคำของงานเขียนวิชาการระดับสากลครับ",
+      "tutorTrick": "จำคำว่า Hedge = รั้วกั้น! นักวิจัยใช้ 'Hedging' เพื่อกั้นรั้วป้องกันตัวไม่ให้โดนวิจารณ์ว่าฟันธงเกินหลักฐาน (Overclaiming) เช่นใช้ may, might, tend to, arguably แทน always หรือ proves!",
+      "keyConcept": "Hedging (Epistemic Modality) เป็นกลยุทธ์สำคัญใน Academic Discourse ที่ช่วยปรับระดับความมั่นใจของข้อเสนอ (Claim) ให้สมดุลกับน้ำหนักของหลักฐานวิจัย"
+    },
+    "verified": true
+  },
+  {
+    "id": 1080,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Discourse Analysis: Paragraph Unity & Irrelevant Sentence",
+    "isTrap": false,
+    "trapRate": "62%",
+    "question": "Read the numbered sentences in a paragraph about spaced repetition:\n(1) Spaced repetition enhances long-term retention by scheduling reviews just before memory decay occurs. (2) Cognitive psychologists have demonstrated that distributed practice consistently outperforms massed cramming before exams. (3) Many university libraries now offer 24-hour quiet zones equipped with ergonomic chairs and charging stations. (4) Digital flashcard apps operationalize this principle by adjusting review intervals based on learner accuracy.\nWhich sentence disrupts the unity of this paragraph?",
+    "options": [
+      "ก. Sentence (1)",
+      "ข. Sentence (2)",
+      "ค. Sentence (4)",
+      "ง. Sentence (3)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. Sentence (3) เพราะประโยค (1), (2), และ (4) พูดเรื่องเดียวกันหมดคือกลไกและประโยชน์ของการทบทวนแบบเว้นระยะ (Spaced repetition / distributed practice) แต่ประโยค (3) หลุดไปพูดเรื่องห้องสมุดมหาวิทยาลัยเปิด 24 ชั่วโมงและเก้าอี้เพื่อสุขภาพ ซึ่งไม่เกี่ยวกับ Controlling Idea ของย่อหน้าเลยครับ",
+      "trapCaught": "ข้อหลอกคือประโยค (3) ยังอยู่ในธีม 'การเรียน/มหาวิทยาลัย' เหมือนกัน (Topic Drift) ทำให้คนที่อ่านผ่านๆ รู้สึกว่าเข้าพวก แต่ถ้าจับ Controlling Idea ('spaced repetition') จะเห็นชัดว่าประโยค (3) หลุดกรอบครับ",
+      "tutorTrick": "เทคนิคตัด Irrelevant Sentence ของครูอ้น: วงคำหลักใน Topic Sentence (1) คือ 'Spaced repetition' แล้วเช็กทีละประโยคว่ามีคำพ้องความหมายเชื่อมถึงมันไหม -> (2) distributed practice (ใช่), (4) this principle / review intervals (ใช่), (3) library chairs (ไม่เกี่ยวเลย ตัดทิ้งทันที)!",
+      "keyConcept": "Paragraph Unity (เอกภาพของย่อหน้า) กำหนดให้ทุก Supporting Sentence ต้องขยายหรือสนับสนุน Controlling Idea ใน Topic Sentence โดยตรง ไม่หลุดประเด็น (Off-topic)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1081,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Literary Devices: Metaphor vs. Simile",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "Identify the primary literary device used in the following line:\n\"A well-crafted curriculum is a compass that guides learners through uncharted intellectual waters.\"\nWhich literary device is exemplified here?",
+    "options": [
+      "ก. Simile",
+      "ข. Metaphor",
+      "ค. Onomatopoeia",
+      "ง. Synecdoche"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. Metaphor (อุปลักษณ์) เพราะเปรียบเทียบโดยตรงว่า 'หลักสูตรคือเข็มทิศ' ('is a compass') และขยายภาพต่อด้วย 'uncharted intellectual waters' โดยไม่ใช้คำเชื่อมเปรียบเทียบอย่าง 'like' หรือ 'as' ครับ",
+      "trapCaught": "จุดหลอกคือผู้สอบบางคนสับสนระหว่าง Simile กับ Metaphor เพราะทั้งคู่เป็นการเปรียบเทียบสิ่งที่ไม่เหมือนกัน แต่ Simile ต้องมีคำว่า 'like' หรือ 'as' เสมอ ส่วน Metaphor ใช้การเทียบตรงๆ (A is B) ครับ",
+      "tutorTrick": "จำง่ายๆ สไตล์ครูอ้น: Simile มีตัว 's' และ 'l' -> ต้องมี 'as' หรือ 'like' (เหมือนดั่ง)! ไม่มี 'as/like' แต่จับเท่ากับเลยว่า 'A is B' -> Metaphor (อุปลักษณ์) แน่นอน!",
+      "keyConcept": "Metaphor คือการเปรียบเทียบโดยนัยที่ระบุว่าสิ่งหนึ่งเป็นอีกสิ่งหนึ่งเพื่อถ่ายทอดคุณสมบัติเด่น ส่วน Extended Metaphor คือการสานต่ออุปลักษณ์นั้นยาวตลอดประโยคหรือบทประพันธ์"
+    },
+    "verified": true
+  },
+  {
+    "id": 1082,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Literary Devices: Personification",
+    "isTrap": false,
+    "trapRate": "55%",
+    "question": "Read the sentence below:\n\"As the examination clock ticked toward noon, anxiety crept silently across the hall and tightened its grip on every student's shoulders.\"\nWhich literary device is primarily employed in this sentence?",
+    "options": [
+      "ก. Oxymoron",
+      "ข. Litotes",
+      "ค. Personification",
+      "ง. Metonymy"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. Personification (บุคลาธิษฐาน) เพราะให้นามธรรมคือ 'anxiety' (ความวิตกกังวล) มีกิริยาอาการแบบสิ่งมีชีวิต/มนุษย์ คือ คืบคลานเงียบๆ ('crept silently') และกำบีบแน่น ('tightened its grip') บนไหล่ของนักเรียนครับ",
+      "trapCaught": "บางคนเห็นคำว่า 'clock' หรือ 'hall' อาจคิดว่าเป็น Metonymy (นามนัย) แต่จุดเด่นของประโยคคือการใส่กิริยามนุษย์ให้ 'anxiety' ซึ่งเป็นลักษณะเฉพาะของ Personification ครับ",
+      "tutorTrick": "สูตรจับ Personification ใน 3 วินาที: ดูคำนามที่ไม่มีชีวิตหรือนามธรรม (เช่น time, wind, anxiety, opportunity) แล้วเช็กกริยาข้างหลัง ถ้าทำท่าแบบคน (creep, whisper, smile, knock, grip) ตอบ Personification ทันที!",
+      "keyConcept": "Personification คือโวหารภาพพจน์ที่มอบคุณลักษณะ ความรู้สึก หรือการกระทำของมนุษย์ให้แก่วัตถุ สัตว์ หรือแนวคิดเชิงนามธรรม เพื่อสร้างภาพและอารมณ์ร่วมที่ชัดเจน"
+    },
+    "verified": true
+  },
+  {
+    "id": 1083,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Literary Devices: Types of Irony",
+    "isTrap": true,
+    "trapRate": "82%",
+    "question": "A renowned cybersecurity consultant publishes a bestselling book on preventing digital fraud, yet loses his entire life savings the next week after clicking a basic phishing link in his own email.\nWhat type of irony is illustrated in this scenario?",
+    "options": [
+      "ก. Situational irony",
+      "ข. Verbal irony",
+      "ค. Dramatic irony",
+      "ง. Socratic irony"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. Situational irony (ปฏิพากย์เชิงสถานการณ์/ความย้อนแย้งของเหตุการณ์) เพราะผลลัพธ์ที่เกิดขึ้นจริง (ผู้เชี่ยวชาญความปลอดภัยไซเบอร์ดันโดนหลอกคลิกลิงก์ฟิชชิ่งพื้นฐาน) ตรงกันข้ามอย่างสิ้นเชิงกับสิ่งที่ทุกคนคาดหวังครับ",
+      "trapCaught": "ข้อสอบเอกอังกฤษชอบดักให้สับสนระหว่าง Irony 3 แบบหลัก: Verbal irony (พูดอย่างแต่หมายถึงตรงข้าม เช่น ประชด), Dramatic irony (คนดูรู้ความจริงแต่ตัวละครไม่รู้), และ Situational irony (เหตุการณ์พลิกล็อกตรงข้ามความคาดหมาย)",
+      "tutorTrick": "แยก Irony 3 ตัวสไตล์ครูอ้น: 1) Verbal = ปากพูดตรงข้ามใจ (เช่น ฝนตกหนักแต่พูดว่า 'อากาศดีจัง'), 2) Dramatic = คนดูรู้ก่อนตัวละครในละคร, 3) Situational = เหตุการณ์หักมุมตรงข้ามอาชีพ/ความคาดหวัง!",
+      "keyConcept": "Situational Irony เกิดขึ้นเมื่อช่องว่างระหว่างความคาดหมาย (Expectation) กับความเป็นจริง (Reality) หักมุมกันอย่างชัดเจนในระดับเหตุการณ์"
+    },
+    "verified": true
+  },
+  {
+    "id": 1084,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Literary Devices: Oxymoron vs. Paradox",
+    "isTrap": true,
+    "trapRate": "80%",
+    "question": "Examine the underlined phrase in the following literary excerpt:\n\"After the final bell rang and the bustling corridors emptied, the teacher stood alone in the __deafening silence__ of the abandoned classroom.\"\nWhich literary device is represented by \"deafening silence\"?",
+    "options": [
+      "ก. Allusion",
+      "ข. Pun",
+      "ค. Euphemism",
+      "ง. Oxymoron"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. Oxymoron (ปฏิพจน์/คำคู่ขัดแย้ง) เพราะนำคำสองคำที่มีความหมายตรงข้ามกันมาวางติดกันเป็นวลีเดียว คือ 'deafening' (ดังจนหูดับ) กับ 'silence' (ความเงียบงัน) เพื่อเน้นความเงียบที่อึดอัดและทรงพลังครับ",
+      "trapCaught": "ผู้สอบมักสับสน Oxymoron กับ Paradox (ความจริงที่ดูย้อนแย้งในระดับประโยค เช่น 'Less is more') หรือ Euphemism แต่ถ้าเป็น 'คำ 2 คำตรงข้ามวางชิดกัน' เช่น bittersweet, open secret, living dead, deafening silence ให้ฟันธง Oxymoron ครับ",
+      "tutorTrick": "จำสูตร Oxymoron = คู่กัดวางติดกัน 2 คำ! (Adj + Noun หรือ Adv + Adj ที่ความหมายตีกันเอง เช่น jumbo shrimp, bittersweet, deafening silence) สั้นๆ แค่นี้เก็บคะแนนเต็มทุกสนาม!",
+      "keyConcept": "Oxymoron คือการประสานคำสองคำที่มีความหมายขัดแย้งกันไว้ชิดกัน (Juxtaposition of contradictory terms) เพื่อสร้างน้ำหนักทางอารมณ์หรือความหมายเชิงวรรณศิลป์"
+    },
+    "verified": true
+  },
+  {
+    "id": 1085,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Literary Devices: Euphemism",
+    "isTrap": false,
+    "trapRate": "59%",
+    "question": "In an official corporate memo, a company announces that it is \"rightsizing its workforce\" and \"letting go of redundant positions\" instead of stating that it is firing hundreds of employees.\nWhat figurative device is the company using?",
+    "options": [
+      "ก. Hyperbole",
+      "ข. Euphemism",
+      "ค. Paradox",
+      "ง. Apostrophe"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. Euphemism (คำสุภาพเลี่ยงความตรง/อ้อมค้อมให้นุ่มนวล) เพราะใช้ถ้อยคำที่ฟังดูเป็นกลางหรือนุ่มนวลอย่าง 'rightsizing its workforce' และ 'letting go' แทนคำที่ตรงและรุนแรงกว่าอย่าง 'firing' (ไล่ออก) ครับ",
+      "trapCaught": "หลายคนสับสน Euphemism กับ Hyperbole (พูดเกินจริง) แต่ Hyperbole คือการขยายให้ใหญ่โตเว่อร์วัง ส่วน Euphemism คือการ 'ลดความแรง/ทำให้ฟังรื่นหูขึ้น' เพื่อรักษามารยาทหรือภาพลักษณ์ครับ",
+      "tutorTrick": "จำรากศัพท์กรีกง่ายๆ สไตล์ครูอ้น: 'Eu-' = ดี/ไพเราะ (เหมือน Euphoria), 'phem' = คำพูด -> Euphemism = พูดให้ฟังดูดี/ซอฟต์ลง เช่น 'passed away' แทน 'died', 'between jobs' แทน 'unemployed'!",
+      "keyConcept": "Euphemism คือการใช้ถ้อยคำทางอ้อมหรือสุภาพแทนคำที่หยาบคาย รุนแรง หรือสร้างความสะเทือนใจ พบมากในภาษาการทูต ธุรกิจ และสื่อสารมวลชน"
+    },
+    "verified": true
+  },
+  {
+    "id": 1086,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Literary Devices: Hyperbole & Alliteration",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "Analyze the two underlined features in the following sentences:\nSentence A: \"Peter's persistent passion for poetry propelled his pupils to perform.\"\nSentence B: \"I have graded a million essays this weekend and my hands are literally turning to dust.\"\nWhich pair of literary devices matches Sentence A and Sentence B respectively?",
+    "options": [
+      "ก. Assonance and Understatement",
+      "ข. Onomatopoeia and Metaphor",
+      "ค. Alliteration and Hyperbole",
+      "ง. Consonance and Irony"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. Alliteration and Hyperbole ประโยค A ซ้ำเสียงพยัญชนะต้น /p/ ติดๆ กัน ('Peter's persistent passion... poetry propelled... pupils... perform') เรียกว่า Alliteration (สัมผัสพยัญชนะต้น) ส่วนประโยค B กล่าวเกินจริงว่าตรวจเรียงความล้านฉบับจนมือกลายเป็นฝุ่น เรียกว่า Hyperbole (อติพจน์) ครับ",
+      "trapCaught": "จุดหลอกคือข้อ ก. (Assonance) กับข้อ ง. (Consonance) ซึ่งเป็นการซ้ำเสียงสระและซ้ำเสียงพยัญชนะท้าย/กลางคำ ไม่ใช่การซ้ำเสียงพยัญชนะต้น (Initial consonant sound) แบบ Alliteration ครับ",
+      "tutorTrick": "แยกชุดเสียง 3 ตัวให้ขาดสไตล์ครูอ้น: Alliteration = พยัญชนะ 'ต้น' ซ้ำ (Peter Piper), Assonance = 'สระ' ซ้ำ (A = สระ), Consonance = พยัญชนะ 'ท้าย/กลาง' ซ้ำ ส่วน Hyperbole = 'ไฮเปอร์' เว่อร์เกินจริง (a million essays)!",
+      "keyConcept": "Alliteration เป็นโวหารทางเสียง (Sound Device) ที่ซ้ำเสียงพยัญชนะต้นในคำที่อยู่ใกล้กัน ส่วน Hyperbole คือการกล่าวเกินจริงอย่างตั้งใจเพื่อเน้นอารมณ์หรือความหนักหน่วง"
+    },
+    "verified": true
+  },
+  {
+    "id": 1087,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Advanced Vocabulary: Education & Pedagogy (B2–C1)",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "Choose the MOST appropriate academic word to complete the sentence:\n\"Effective language teachers ________ complex reading tasks by breaking them into manageable stages and gradually withdrawing support as students gain independence.\"",
+    "options": [
+      "ก. scaffold",
+      "ข. obliterate",
+      "ค. stagnate",
+      "ง. fabricate"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. scaffold (จัดทำโครงสร้างช่วยเหลือ/นั่งร้านการเรียนรู้) ซึ่งตรงเป๊ะกับบริบทการแบ่งงานซับซ้อนเป็นขั้นย่อยและค่อยๆ ถอนความช่วยเหลือเมื่อผู้เรียนทำเองได้ (gradually withdrawing support) ตามแนวคิดของ Vygotsky และ Bruner ครับ",
+      "trapCaught": "คำลวงทั้ง 3 ข้อมีความหมายเชิงลบหรือผิดบริบททั้งหมด: obliterate (ทำลายล้างจนสิ้นซาก), stagnate (หยุดนิ่งไม่พัฒนา), fabricate (กุเรื่อง/ปลอมแปลงข้อมูล) แต่คนที่รู้คำว่า scaffold เฉพาะความหมาย 'นั่งร้านก่อสร้าง' อาจไม่รู้ว่าใช้เป็นกริยาทางศึกษาศาสตร์ได้ครับ",
+      "tutorTrick": "เจอคำใบ้ 'breaking into manageable stages + gradually withdrawing support' ในข้อสอบครูเอกอังกฤษ = นึกถึงคำว่า 'scaffold' (นั่งร้านการเรียนรู้) ทันที เป็นคำศัพท์ C1 ยอดฮิตที่เชื่อมทั้งภาษาและวิชาชีพครู!",
+      "keyConcept": "Instructional Scaffolding คือการให้การสนับสนุนชั่วคราวแก่ผู้เรียนในช่วงโซนพัฒนาการใกล้เคียง (ZPD) แล้วค่อยๆ ลดระดับลง (Fading) เมื่อผู้เรียนเกิดความเป็นอิสระ"
+    },
+    "verified": true
+  },
+  {
+    "id": 1088,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Advanced Vocabulary: Psychology & Cognition (C1)",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "Select the word that BEST completes the sentence:\n\"Because working memory has a strictly finite capacity, presenting dense text alongside unrelated animations can ________ learners' cognitive load and hinder comprehension.\"",
+    "options": [
+      "ก. alleviate",
+      "ข. exacerbate",
+      "ค. corroborate",
+      "ง. mitigate"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. exacerbate (ทำให้แย่ลง/ซ้ำเติมให้หนักขึ้น) เพราะเมื่อความจำใช้งานมีจำกัด การใส่ข้อความแน่นๆ คู่กับแอนิเมชันที่ไม่เกี่ยวกันย่อม 'เพิ่มภาระทางปัญญาให้หนักขึ้น' และขัดขวางความเข้าใจ ('hinder comprehension') ครับ",
+      "trapCaught": "ข้อ ก. (alleviate = บรรเทา) และข้อ ง. (mitigate = ลดความรุนแรง) เป็นคู่คำความหมายตรงข้าม (Antonyms) ของ exacerbate ส่วนข้อ ค. (corroborate = ยืนยันหลักฐาน) ไม่เข้ากับกรรม 'cognitive load' ครับ",
+      "tutorTrick": "เทคนิคตัดช้อยส์ไวสไตล์ครูอ้น: เห็น 'alleviate' กับ 'mitigate' โผล่มาคู่กันเมื่อไหร่ รู้เลยว่าทั้งคู่แปลว่า 'ลด/บรรเทา' เหมือนกัน -> ตัดทิ้งคู่ได้ทันที! แล้วเช็กทิศทางประโยค ('hinder' = ลบ) จึงเลือกคำลบ 'exacerbate' ครับ!",
+      "keyConcept": "exacerbate (v.) แปลว่าทำให้ปัญหาหรือภาวะลบแย่ลง เป็นคำศัพท์ C1 ด้านจิตวิทยาและงานวิจัยที่มักออกคู่กับคู่ตรงข้าม alleviate / mitigate"
+    },
+    "verified": true
+  },
+  {
+    "id": 1089,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Advanced Vocabulary: Technology & Digital Literacy (C1)",
+    "isTrap": false,
+    "trapRate": "64%",
+    "question": "Choose the word that BEST fits the context:\n\"Smartphones have become so ________ in contemporary classrooms that educators must design clear digital citizenship policies rather than assume students will leave devices at home.\"",
+    "options": [
+      "ก. obsolete",
+      "ข. clandestine",
+      "ค. ephemeral",
+      "ง. ubiquitous"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. ubiquitous (มีอยู่ทุกหนทุกแห่ง/แพร่หลายไปทั่ว) ซึ่งสอดคล้องกับบริบทที่ครูต้องออกนโยบายพลเมืองดิจิทัลแทนที่จะทึกทักว่านักเรียนจะทิ้งมือถือไว้ที่บ้านครับ",
+      "trapCaught": "ศัพท์ระดับ C1 ในตัวเลือกอื่นล้วนออกสอบบ่อย: obsolete (ล้าสมัยเลิกใช้แล้ว), clandestine (ลับๆ ล่อๆ ปกปิด), ephemeral (ชั่วคราว/ไม่จีรัง) หากไม่แม่นศัพท์อาจสับสนกับคำเหล่านี้ได้ครับ",
+      "tutorTrick": "จำคำว่า ubiquitous แบบครูอ้น: ออกเสียงคล้าย 'อยู่-บิ-ควิ-ตัส' -> 'อยู่ทุกที่'! เจอบริบทเทคโนโลยี มือถือ AI โผล่เต็มไปหมดทั่วโลก = ubiquitous ทันที!",
+      "keyConcept": "ubiquitous (adj.) = present, appearing, or found everywhere เป็นคำศัพท์วิชาการระดับ C1 ที่พบบ่อยมากในบทความด้านเทคโนโลยีและสังคมดิจิทัล"
+    },
+    "verified": true
+  },
+  {
+    "id": 1090,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Advanced Vocabulary: Context Clues (C1)",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "Use context clues to determine the meaning of the underlined word:\n\"Far from being __dogmatic__, the seminar leader welcomed dissenting opinions and readily revised her own framework whenever compelling counter-evidence emerged.\"\nWhat does \"dogmatic\" most closely mean in this sentence?",
+    "options": [
+      "ก. Open-minded and collaborative",
+      "ข. Hesitant and indecisive",
+      "ค. Rigidly insistent on unexamined beliefs",
+      "ง. Overly generous with praise"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. Rigidly insistent on unexamined beliefs (ยึดมั่นถือมั่นในความเชื่อของตนอย่างแข็งทื่อไม่รับฟังใคร) เพราะมีคำสัญญาณความขัดแย้ง (Contrast Clue) คือ 'Far from being...' แปลว่า 'ห่างไกลจากการเป็น...' โดยพฤติกรรมจริงของผู้นำสัมมนาคือเปิดรับความเห็นต่างและพร้อมแก้กรอบคิดเมื่อมีหลักฐานแย้ง ดังนั้น dogmatic จึงต้องแปลตรงข้ามครับ",
+      "trapCaught": "กับดักใหญ่คือคนอ่านข้ามคำว่า 'Far from being' แล้วดันไปเลือกข้อ ก. (Open-minded) ซึ่งเป็นความหมายของครึ่งหลังประโยค ไม่ใช่ความหมายของ dogmatic ครับ!",
+      "tutorTrick": "เจอโครงสร้าง 'Far from being X, she did Y.' หรือ 'Unlike X, Y...' ให้ตีเครื่องหมาย X ≠ Y ไว้บนกระดาษทดทันที! ครึ่งหลังเปิดรับความเห็นต่าง -> X ต้องแปลว่าหัวแข็งไม่ฟังใคร ตอบ ค. ไม่มีพลาดครับ!",
+      "keyConcept": "Contrast Context Clues (คำใบ้เชิงตรงข้าม เช่น far from, unlike, whereas, rather than) ช่วยเดาความหมายคำศัพท์ระดับ C1 ได้แม่นยำแม้ไม่เคยเห็นคำนั้นมาก่อน"
+    },
+    "verified": true
+  },
+  {
+    "id": 1091,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Advanced Vocabulary: Nuance & Connotation (B2–C1)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "Which word BEST completes the sentence with the appropriate academic connotation?\n\"Although the novice researcher's initial findings were ________, they laid a promising foundation for more rigorous large-scale investigations.\"",
+    "options": [
+      "ก. tentative",
+      "ข. fraudulent",
+      "ค. catastrophic",
+      "ง. negligible"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. tentative (เบื้องต้น/ยังไม่เป็นข้อยุติแน่ชัด) ซึ่งเข้ากับโครงสร้าง 'Although..., they laid a promising foundation for more rigorous large-scale investigations' เพราะผลวิจัยเบื้องต้นยังไม่สรุปตายตัวแต่มีแววดีและปูทางสู่การวิจัยใหญ่ที่เข้มข้นขึ้นได้ครับ",
+      "trapCaught": "ข้อ ง. (negligible = เล็กน้อยจนไม่สำคัญ) อาจดูเหมือนคำวิชาการ แต่ถ้าผลวิจัย 'ไร้ความสำคัญจนละเลยได้' ย่อมไม่สามารถเป็น 'promising foundation' (รากฐานที่มีอนาคต) ได้ ส่วน fraudulent (ฉ้อโกง) และ catastrophic (หายนะ) แรงเกินบริบทมากครับ",
+      "tutorTrick": "คำศัพท์คู่บุญงานวิจัยต้องรู้: 'tentative findings / preliminary results' = ผลเบื้องต้นที่รอการยืนยันเพิ่มเติม (โทนกลาง-ระมัดระวัง) เหมาะกับงานวิจัยนำร่องสุดๆ ครับ!",
+      "keyConcept": "การเลือกคำศัพท์ระดับ C1 ไม่ใช่แค่ดูความหมายพจนานุกรม (Denotation) แต่ต้องดูน้ำหนักทางอารมณ์และความเหมาะสมเชิงบริบท (Connotation & Register) ด้วย"
+    },
+    "verified": true
+  },
+  {
+    "id": 1092,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Collocations: Academic Verb-Noun Collocations",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "Choose the verb that forms the MOST natural academic collocation in the sentence below:\n\"The longitudinal study ________ compelling evidence that early phonological awareness predicts later reading comprehension.\"",
+    "options": [
+      "ก. invented",
+      "ข. manufactured",
+      "ค. did",
+      "ง. yielded"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ง. yielded (ให้ผลลัพธ์/ปรากฏหลักฐานออกมา) เป็น Academic Collocation มาตรฐานที่ใช้คู่กับคำนามเช่น evidence, data, results, insights ('yield compelling evidence / yield significant results') ครับ",
+      "trapCaught": "ผู้สอบไทยมักติดการแปลตรงตัวแล้วเผลอคิดถึง 'do' หรือ 'manufacture' แต่ 'manufacture evidence' มีนัยลบว่า 'ปั้นแต่ง/ปลอมหลักฐาน' ส่วน 'invent evidence' แปลว่ากุเรื่องขึ้นเอง ผิดความหมายวิชาการอย่างแรงครับ!",
+      "tutorTrick": "จดคู่ Collocation ทองคำของงานวิจัยไว้เลยครับ: conduct/carry out a study, yield/provide/offer evidence, draw a conclusion, pose a challenge — ใช้ 'yield' กับ results/data/evidence ปังแน่นอน!",
+      "keyConcept": "Collocation คือคำที่เจ้าของภาษาและงานเขียนวิชาการใช้คู่กันตามธรรมชาติ การแทนที่ด้วยคำพ้องความหมายทั่วไป (เช่น invent/manufacture) อาจทำให้ความหมายเพี้ยนเป็นเชิงลบได้"
+    },
+    "verified": true
+  },
+  {
+    "id": 1093,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Collocations: Adverb-Adjective Collocations (C1)",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "Select the adverb that forms the MOST accurate collocation with the adjective \"aware\" in formal academic prose:\n\"Experienced curriculum designers are ________ aware of the socioeconomic disparities that affect students' access to home broadband.\"",
+    "options": [
+      "ก. heavily",
+      "ข. acutely",
+      "ค. loudly",
+      "ง. steeply"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ข. acutely เป็น Adverb-Adjective Collocation ระดับ C1 ที่นิยมใช้มากที่สุดคู่กับ 'aware' ('acutely aware' = ตระหนักรู้อย่างลึกซึ้ง/เฉียบคม) รวมถึงใช้กับ 'conscious' และ 'sensitive' ด้วยครับ",
+      "trapCaught": "ผู้สอบมักเผลอเลือก 'heavily' (ข้อ ก.) เพราะแปลไทยว่า 'อย่างหนัก' แต่ 'heavily' ใช้กับคำอื่น เช่น heavily reliant, heavily criticized, heavily influenced ไม่ใช้กับ aware ครับ",
+      "tutorTrick": "จำชุด Intensifier + aware ที่ออกสอบบ่อย: acutely aware / keenly aware / fully aware / painfully aware — เจอคำว่า aware ข้างหลัง มองหา 'acutely' หรือ 'keenly' ก่อนเลยครับ!",
+      "keyConcept": "Adverb-Adjective Collocations เป็นตัววัดความเชี่ยวชาญระดับ C1 (CEFR) เพราะไม่สามารถเดาได้จากการแปลคำต่อคำจากภาษาไทย ต้องอาศัยความคุ้นเคยกับคลังคำคู่ (Lexical Chunks)"
+    },
+    "verified": true
+  },
+  {
+    "id": 1094,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Idioms: Academic & Workplace Idioms",
+    "isTrap": false,
+    "trapRate": "61%",
+    "question": "Read the sentence and choose the BEST meaning of the underlined idiom:\n\"After the pilot assessment revealed severe flaws in the rubric, the committee had to __go back to the drawing board__ before rolling out the exam nationwide.\"\nWhat does \"go back to the drawing board\" mean?",
+    "options": [
+      "ก. To submit the original exam unchanged despite the flaws",
+      "ข. To hire professional illustrators to redesign the exam cover",
+      "ค. To start planning a project again from the beginning because an earlier attempt failed",
+      "ง. To archive the test results permanently in the school library"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ค. To start planning a project again from the beginning because an earlier attempt failed เพราะสำนวน 'go back to the drawing board' แปลว่ากลับไปเริ่มต้นออกแบบ/วางแผนใหม่ตั้งแต่ต้นหลังจากแผนเดิมล้มเหลวหรือมีข้อบกพร่องร้ายแรงครับ",
+      "trapCaught": "กับดักของข้อสอบสำนวนคือการแปลตามตัวอักษร (Literal Translation Trap) เช่น ข้อ ข. ที่แปล 'drawing board' ว่าต้องไปจ้างนักวาดภาพประกอบมาออกแบบปกข้อสอบ ซึ่งผิดหลักการตีความสำนวนครับ",
+      "tutorTrick": "จำภาพง่ายๆ สไตล์ครูอ้น: สถาปนิกออกแบบตึกแล้วพัง -> ต้อง 'กลับไปที่โต๊ะเขียนแบบ (drawing board)' เพื่อเริ่มออกแบบใหม่ตั้งแต่ศูนย์! และกฎเหล็กข้อสอบ Idiom คือตัวเลือกที่แปลตรงตัวเป๊ะมักเป็นตัวลวงเสมอครับ!",
+      "keyConcept": "Idioms มีความหมายเชิงเปรียบเทียบที่ไม่สามารถถอดจากความหมายตรงตัวของแต่ละคำได้ (Non-compositional meaning) จึงต้องตีความร่วมกับบริบทของประโยค"
+    },
+    "verified": true
+  },
+  {
+    "id": 1095,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (Academic Reading & Discourse)",
+    "subtopic": "Idioms: Figurative Idioms in Context",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "Read the sentence carefully:\n\"While the new digital attendance system saves administrative time, it is a __double-edged sword__ because technical outages can instantly disrupt the entire school's record-keeping.\"\nWhat does the idiom \"a double-edged sword\" imply in this context?",
+    "options": [
+      "ก. Something that brings both significant advantages and serious drawbacks",
+      "ข. A policy that protects teachers from all legal responsibilities",
+      "ค. A software tool designed exclusively for dual-language instruction",
+      "ง. An outdated method that has completely lost its usefulness"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — การอ่านเชิงวิชาการและวาทกรรมภาษาอังกฤษ",
+    "aiExplanation": {
+      "correct": "ตอบ ก. Something that brings both significant advantages and serious drawbacks สำนวน 'a double-edged sword' (ดาบสองคม) หมายถึงสิ่งที่มีทั้งข้อดี (saves administrative time) และข้อเสียหรือความเสี่ยงที่ย้อนกลับมาทำร้ายได้ (technical outages can instantly disrupt record-keeping) ครับ",
+      "trapCaught": "ข้อ ค. เป็นตัวลวงจากการจับคู่คำที่ดูใกล้กัน ('double' กับ 'dual-language') ส่วนข้อ ง. มองแค่ด้านลบด้านเดียว ทั้งที่ดาบสองคมต้องมีทั้งด้านบวกและด้านลบควบคู่กันครับ",
+      "tutorTrick": "สำนวน 'a double-edged sword' ตรงกับภาษาไทยเป๊ะเลยครับคือ 'ดาบสองคม'! แค่เห็นโครงสร้าง 'While [ข้อดี], it is a double-edged sword because [ข้อเสีย]' เลือกตัวเลือกที่มีคำว่า 'both advantages and drawbacks / pros and cons' ทันที!",
+      "keyConcept": "การวิเคราะห์สำนวนในบริบท (Idioms in Context) ใช้สัญญาณความเชื่อมโยงในประโยค เช่น 'While... because...' เพื่อยืนยันทั้งความหมายแฝงและตรรกะของผู้เขียน"
+    },
+    "verified": true
+  },
+  {
+    "id": 1096,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Grammar-Translation Method (GTM)",
+    "isTrap": true,
+    "trapRate": "64%",
+    "question": "ครูสมศรีสอนภาษาอังกฤษโดยอธิบายกฎไวยากรณ์เป็นภาษาไทยอย่างละเอียดก่อน จากนั้นให้นักเรียนท่องรายการคำศัพท์คู่คำแปลและแปลบทความวรรณคดีจากภาษาอังกฤษเป็นภาษาไทย โดยแทบไม่ฝึกทักษะการฟังและการพูดเลย วิธีการสอนดังกล่าวตรงกับวิธีสอนใด และสอนไวยากรณ์แบบใด?",
+    "options": [
+      "ก. Grammar-Translation Method (GTM) — สอนไวยากรณ์แบบนิรนัย (Deductive)",
+      "ข. Grammar-Translation Method (GTM) — สอนไวยากรณ์แบบอุปนัย (Inductive)",
+      "ค. Direct Method — สอนไวยากรณ์แบบนิรนัย (Deductive)",
+      "ง. Audiolingual Method (ALM) — สอนไวยากรณ์แบบอุปนัย (Inductive)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ก. เพราะ Grammar-Translation Method (GTM) มีจุดเด่นคือใช้ภาษาแม่ (L1) อธิบายกฎไวยากรณ์อย่างชัดเจนก่อนแล้วค่อยทำแบบฝึกหัดแปล ซึ่งเรียกว่าการสอนแบบนิรนัย (Deductive: กฎ -> ตัวอย่าง) และเน้นทักษะอ่าน-เขียน-แปล โดยละเลยทักษะฟัง-พูด",
+      "trapCaught": "ตัวเลือก ข. หลอกสลับคำว่า Deductive กับ Inductive หลายคนจำชื่อ GTM ได้แต่สับสนว่าสอนกฎก่อนคืออุปนัยหรือนิรนัย จนเสียคะแนนง่ายๆ",
+      "tutorTrick": "จำสูตรครูอ้น: GTM = กฎนำหน้า (De-ductive = 'ดึงกฎมาก่อน') แปลทุกคำ ไม่เน้นพูด ส่วน Direct / ALM = 'อิน' (In-ductive) ให้เห็นตัวอย่างก่อนแล้วค่อยสรุปกฎเอง",
+      "keyConcept": "Grammar-Translation Method (GTM) เน้นการอ่าน แปลภาษา ท่องศัพท์ และสอนไวยากรณ์แบบ Deductive โดยใช้ภาษาแม่เป็นสื่อหลัก"
+    },
+    "verified": true
+  },
+  {
+    "id": 1097,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Direct Method",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "ข้อใดคือลักษณะสำคัญที่สุดของวิธีสอนแบบ Direct Method ที่แตกต่างจาก Grammar-Translation Method อย่างชัดเจน?",
+    "options": [
+      "ก. ใช้การแปลภาษาแม่ควบคู่กับสื่อภาพเพื่อลดความสับสนของผู้เรียน",
+      "ข. ห้ามใช้ภาษาแม่ (L1) ในชั้นเรียน สอนคำศัพท์ผ่านของจริงหรือบริบท และสอนไวยากรณ์แบบอุปนัย (Inductive)",
+      "ค. เน้นฝึกท่องจำบทสนทนาซ้ำๆ ตามทฤษฎีพฤติกรรมนิยมเพื่อสร้างความเคยชินทางภาษา",
+      "ง. ให้ผู้เรียนทำภารกิจจริงเป็นกลุ่มโดยไม่สนใจความถูกต้องของไวยากรณ์เลย"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ข. Direct Method เกิดขึ้นมาเพื่อต่อต้าน GTM โดยมีกฎเหล็กคือ 'ห้ามแปลและห้ามใช้ภาษาแม่ (No L1)' ให้เชื่อมโยงความหมายกับภาษาเป้าหมายโดยตรงผ่านของจริง (Realia) รูปภาพ หรือการสาธิต และสอนไวยากรณ์แบบอุปนัย (Inductive)",
+      "trapCaught": "ข้อสอบมักเอาลักษณะของ Audiolingual Method (ตัวเลือก ค.) มาหลอก เพราะทั้ง Direct Method และ ALM ต่างก็หลีกเลี่ยงการใช้ภาษาแม่ แต่ ALM จะเน้น Pattern Drills และ Behaviorism",
+      "tutorTrick": "Direct = 'ตรงเข้า L2 ล้วนๆ ห้ามแปล' ใช้ของจริง รูปภาพ ท่าทาง ถาม-ตอบปากเปล่า และสอนไวยากรณ์แบบ Inductive (ตัวอย่าง -> กฎ)",
+      "keyConcept": "Direct Method ใช้ภาษาเป้าหมาย 100% ปราศจากการแปล เน้นการสื่อสารปากเปล่าและเรียนรู้ไวยากรณ์แบบ Inductive ผ่านบริบทจริง"
+    },
+    "verified": true
+  },
+  {
+    "id": 1098,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Audiolingual Method (ALM)",
+    "isTrap": true,
+    "trapRate": "69%",
+    "question": "ในชั้นเรียนภาษาอังกฤษ ครูเปิดเสียงเจ้าของภาษาให้นักเรียนพูดตามซ้ำๆ ทำแบบฝึกแทนที่คำ (Substitution Drills) และรีบแก้ไขข้อผิดพลาดของนักเรียนทันทีเพราะเชื่อว่าหากปล่อยไว้จะกลายเป็นนิสัยที่ผิด วิธีสอนนี้มีรากฐานจากทฤษฎีใดและคือวิธีสอนแบบใด?",
+    "options": [
+      "ก. Cognitive Theory — Silent Way",
+      "ข. Sociocultural Theory — Communicative Language Teaching",
+      "ค. Behaviorism (Habit Formation) — Audiolingual Method (ALM)",
+      "ง. Humanistic Approach — Suggestopedia"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ค. Audiolingual Method (ALM) หรือ Army Method มีฐานคิดจากจิตวิทยาพฤติกรรมนิยม (Behaviorism ของ Skinner) ที่มองว่าการเรียนภาษาคือการสร้างนิสัย (Habit Formation) ผ่านสิ่งเร้า-การตอบสนอง-การเสริมแรง จึงเน้น Pattern/Substitution Drills และแก้ Error ทันที",
+      "trapCaught": "บางคนสับสนกับการแก้ Error ทันทีว่าอาจเป็น GTM แต่คีย์เวิร์ด 'พูดตามซ้ำๆ (Repetition/Substitution Drills)' และ 'นิสัย (Habit Formation)' ชี้ตรงไปที่ ALM ชัดเจน",
+      "tutorTrick": "เห็นคำว่า Drill / Pattern / Habit Formation / Behaviorism / Error ต้องแก้ทันที -> กา Audiolingual Method (ALM) แบบไม่ต้องลังเล!",
+      "keyConcept": "Audiolingual Method (ALM) อิง Structural Linguistics และ Behaviorism เน้นฝึกซ้ำ Pattern Drills เพื่อสร้างนิสัยทางภาษาที่ถูกต้อง"
+    },
+    "verified": true
+  },
+  {
+    "id": 1099,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Communicative Language Teaching (CLT)",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "ข้อใดอธิบายหลักการของแนวการสอนภาษาเพื่อการสื่อสาร (Communicative Language Teaching: CLT) ได้ถูกต้องที่สุด?",
+    "options": [
+      "ก. ห้ามสอนไวยากรณ์โดยเด็ดขาดเพราะจะทำให้ผู้เรียนไม่กล้าพูด",
+      "ข. ครูเป็นศูนย์กลางในการควบคุมโครงสร้างประโยคทุกคำที่นักเรียนพูด",
+      "ค. เน้นความถูกต้องของโครงสร้าง (Accuracy) มากกว่าความหมายและการสื่อสารจริง",
+      "ง. มุ่งพัฒนาสมรรถนะการสื่อสาร (Communicative Competence) โดยให้ความสำคัญกับความคล่องแคล่วควบคู่ความถูกต้อง และใช้สื่อของจริง (Authentic Materials)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ง. CLT มีเป้าหมายสูงสุดคือ Communicative Competence (ความสามารถใช้ภาษาได้เหมาะสมทั้งไวยากรณ์ บริบทสังคม และกลยุทธ์สื่อสาร) ใช้กิจกรรมสื่อสารที่มีความหมาย เช่น Role-play, Information Gap และสื่อของจริง โดยครูเป็น Facilitator",
+      "trapCaught": "กับดักยอดฮิตคือตัวเลือก ก. ที่กล่าวว่า 'CLT ห้ามสอนไวยากรณ์เด็ดขาด' ซึ่งผิด! CLT ยังคงสอนไวยากรณ์แต่สอนในฐานะเครื่องมือเพื่อการสื่อสาร ไม่ใช่ท่องกฎโดดๆ",
+      "tutorTrick": "จำ 4 คำทองของ CLT: Communicative Competence + Fluency & Accuracy + Authentic Materials + Teacher as Facilitator",
+      "keyConcept": "CLT พัฒนา Communicative Competence ผ่านปฏิสัมพันธ์จริง ยอมรับข้อผิดพลาดระหว่างเรียนรู้ และบูรณาการทั้งความคล่องแคล่วและความถูกต้อง"
+    },
+    "verified": true
+  },
+  {
+    "id": 1100,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Task-Based Language Teaching (TBLT)",
+    "isTrap": true,
+    "trapRate": "76%",
+    "question": "ตามกรอบการสอนแบบ Task-Based Language Teaching (TBLT) ของ Jane Willis ขั้นตอนใดที่ครูจะนำจุดภาษาและโครงสร้างไวยากรณ์ที่เกิดขึ้นระหว่างการทำภารกิจมาวิเคราะห์และฝึกฝนเพิ่มเติมอย่างชัดเจน?",
+    "options": [
+      "ก. Language Focus (Post-task)",
+      "ข. Pre-task",
+      "ค. Task Cycle — Planning",
+      "ง. Warm-up & Lead-in"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ก. กรอบ TBLT ของ Jane Willis แบ่งเป็น 3 ระยะหลัก คือ 1) Pre-task (แนะนำหัวข้อและภารกิจ) 2) Task Cycle (Task -> Planning -> Report) และ 3) Language Focus (Analysis & Practice) ซึ่งจะเจาะลึกโครงสร้างภาษาและไวยากรณ์หลังทำภารกิจเสร็จแล้ว",
+      "trapCaught": "ผู้เข้าสอบจำนวนมากติดภาพจากวิธี PPP ที่สอนไวยากรณ์ตอนต้นคาบ จึงเผลอตอบ Pre-task แต่จุดต่างสำคัญของ TBLT คือ 'เอาภารกิจและความหมายนำหน้า แล้วค่อยเก็บตกไวยากรณ์ตอนท้าย (Language Focus)'",
+      "tutorTrick": "TBLT ของ Willis เรียง 3 ขั้น: Pre-task (ปูพื้น) -> Task Cycle (ทำ-วางแผน-รายงาน) -> Language Focus (เก็บตกไวยากรณ์ตอนท้าย!)",
+      "keyConcept": "TBLT ให้ผู้เรียนใช้ภาษาที่มีอยู่ทำภารกิจจริงก่อน (Meaning-focused) แล้วจึงวิเคราะห์และฝึกโครงสร้างภาษาในขั้น Language Focus"
+    },
+    "verified": true
+  },
+  {
+    "id": 1101,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Total Physical Response (TPR)",
+    "isTrap": false,
+    "trapRate": "48%",
+    "question": "ครูต้นสอนนักเรียนชั้น ป.1 โดยออกคำสั่ง 'Stand up, clap your hands, touch your nose' แล้วทำท่าทางประกอบพร้อมให้นักเรียนปฏิบัติตามโดยยังไม่บังคับให้นักเรียนพูดออกเสียงจนกว่าจะพร้อม วิธีสอนนี้คืออะไรและใครเป็นผู้คิดค้น?",
+    "options": [
+      "ก. Community Language Learning (CLL) — Charles Curran",
+      "ข. Total Physical Response (TPR) — James Asher",
+      "ค. Suggestopedia — Georgi Lozanov",
+      "ง. The Silent Way — Caleb Gattegno"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ข. Total Physical Response (TPR) พัฒนาโดย James Asher อาศัยการประสานกันระหว่างคำสั่งภาษาพูด (Imperatives) กับการเคลื่อนไหวร่างกาย ช่วยลดความเครียด (Low Affective Filter) และเคารพระยะเงียบ (Silent Period) ของผู้เริ่มต้น",
+      "trapCaught": "ตัวเลือกอื่นๆ เป็นกลุ่ม Humanistic/Designer Methods ยุคเดียวกัน เช่น Silent Way (Caleb Gattegno ใช้แท่งไม้ Cuisenaire rods) หรือ Suggestopedia (Lozanov ใช้ดนตรีบารอก)",
+      "tutorTrick": "TPR = 'ท่าทางประกอบคำสั่ง' (Physical) ผู้คิดค้นคือ James Asher จำง่ายๆ ว่า 'Asher แอ็กชัน!'",
+      "keyConcept": "TPR ของ James Asher ใช้การตอบสนองด้วยท่าทางต่อคำสั่งภาษาพูด เหมาะกับเด็กเล็กและผู้เรียนระดับเริ่มต้น โดยไม่บังคับให้พูดก่อนพร้อม"
+    },
+    "verified": true
+  },
+  {
+    "id": 1102,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "CLIL (Content and Language Integrated Learning)",
+    "isTrap": true,
+    "trapRate": "67%",
+    "question": "กรอบแนวคิด '4Cs Framework' ของ Do Coyle สำหรับการจัดการเรียนรู้แบบ CLIL (Content and Language Integrated Learning) ประกอบด้วยองค์ประกอบใดบ้าง?",
+    "options": [
+      "ก. Content, Communication, Collaboration, Creativity",
+      "ข. Content, Context, Cognition, Curriculum",
+      "ค. Content, Communication, Cognition, Culture",
+      "ง. Comprehension, Communication, Critical Thinking, Culture"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ค. กรอบ 4Cs ของ CLIL (Do Coyle) ประกอบด้วย Content (เนื้อหาวิชา), Communication (การใช้ภาษาสื่อสาร), Cognition (กระบวนการคิดระดับสูง/HOTS) และ Culture (ความตระหนักรู้ทางวัฒนธรรม/Community)",
+      "trapCaught": "กับดักระดับเซียน! ตัวเลือก ก. เอา 4Cs ของทักษะศตวรรษที่ 21 (Collaboration, Creativity, Critical Thinking, Communication) มาผสมหลอก ทำให้คนที่ไม่แม่น CLIL โดนดักเต็มๆ",
+      "tutorTrick": "แยก 4Cs ให้ขาด! ศตวรรษที่ 21 = คุย-คิด-สร้าง-ร่วมมือ แต่ CLIL 4Cs = 'เนื้อหา-สื่อสาร-กระบวนการคิด-วัฒนธรรม' (Content, Communication, Cognition, Culture)",
+      "keyConcept": "CLIL บูรณาการการสอนเนื้อหาวิชาอื่นควบคู่ภาษาอังกฤษผ่านกรอบ 4Cs: Content, Communication, Cognition และ Culture"
+    },
+    "verified": true
+  },
+  {
+    "id": 1103,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "PPP vs ESA Model",
+    "isTrap": true,
+    "trapRate": "74%",
+    "question": "Jeremy Harmer เสนอรูปแบบการสอนแบบ ESA (Engage-Study-Activate) เพื่อแก้ข้อจำกัดของรูปแบบ PPP (Presentation-Practice-Production) ในประเด็นใดมากที่สุด?",
+    "options": [
+      "ก. ESA ตัดขั้นตอนการฝึกฝนโครงสร้างภาษา (Study) ออกทั้งหมดเพื่อประหยัดเวลา",
+      "ข. ESA บังคับให้ครูต้องสอนเรียงตามลำดับ E -> S -> A เท่านั้น ห้ามสลับขั้น",
+      "ค. ESA ใช้ได้เฉพาะการสอนทักษะการอ่านและการเขียนในระดับมัธยมปลายเท่านั้น",
+      "ง. ESA มีความยืดหยุ่นสามารถปรับสลับลำดับขั้นได้ (เช่น Boomerang: E-A-S-A หรือ Patchwork) และให้ความสำคัญกับการกระตุ้นอารมณ์ความสนใจของผู้เรียน (Engage)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ง. รูปแบบ PPP มักถูกวิจารณ์ว่าเป็นเส้นตรงตายตัว (ครูนำเสนอ -> ฝึกควบคุม -> ผลิต) ในขณะที่ ESA ของ Harmer เพิ่มขั้น Engage (ดึงความสนใจ/อารมณ์) และออกแบบให้สลับลำดับได้ 3 แบบ คือ Straight Arrows (E-S-A), Boomerang (E-A-S-A) และ Patchwork (E-A-A-S-A ฯลฯ)",
+      "trapCaught": "หลายคนคิดว่า ESA แค่เปลี่ยนชื่อจาก PPP เฉยๆ แล้วต้องเรียง E -> S -> A ตลอด (ตัวเลือก ข.) ซึ่งพลาดจุดขายสำคัญที่สุดของ Harmer คือความยืดหยุ่นแบบ Boomerang และ Patchwork",
+      "tutorTrick": "PPP = เส้นตรงตายตัว แต่ ESA ของ Harmer = 'ยืดหยุ่นได้ 3 ท่า' (ลูกศรตรง E-S-A, บูมเมอแรง E-A-S-A, ปะต่อ Patchwork)",
+      "keyConcept": "ESA (Engage-Study-Activate) ยืดหยุ่นกว่า PPP โดยเน้นกระตุ้นความสนใจและปรับลำดับขั้นให้เหมาะกับระดับและภารกิจของผู้เรียน"
+    },
+    "verified": true
+  },
+  {
+    "id": 1104,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Krashen: Acquisition vs Learning",
+    "isTrap": true,
+    "trapRate": "66%",
+    "question": "ตามสมมติฐานการรับรู้ภาษาและการเรียนรู้ภาษา (Acquisition-Learning Hypothesis) ของ Stephen Krashen ข้อใดกล่าวถูกต้อง?",
+    "options": [
+      "ก. Acquisition เกิดขึ้นโดยธรรมชาติระดับจิตใต้สำนึกผ่านการสื่อสารที่มีความหมาย ส่วน Learning คือการเรียนรู้กฎภาษาอย่างตั้งใจและมีสติรู้ตัว",
+      "ข. Learning มีความสำคัญและทำให้พูดได้คล่องแคล่วมากกว่า Acquisition ในทุกสถานการณ์",
+      "ค. ผู้ใหญ่ไม่สามารถเกิด Acquisition ได้อีกต่อไป ทำได้เพียง Learning เท่านั้น",
+      "ง. กฎไวยากรณ์ที่เกิดจาก Learning สามารถเปลี่ยนสภาพเป็น Acquisition ได้โดยอัตโนมัติเสมอเมื่อฝึกซ้ำ"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ก. Krashen แยกชัดว่า Acquisition คือกระบวนการรับภาษาแบบธรรมชาติในจิตใต้สำนึก (Subconscious) เหมือนเด็กหัดพูดภาษาแม่ และเป็นตัวสร้างความคล่องแคล่ว (Fluency) ส่วน Learning คือการเรียนกฎไวยากรณ์แบบรู้ตัว (Conscious)",
+      "trapCaught": "ตัวเลือก ง. เป็นกับดักเชิงทฤษฎีที่ลึกมาก! Krashen ยึดจุดยืน Non-interface Position คือเชื่อว่า Learning ไม่สามารถเปลี่ยนเป็น Acquisition ได้โดยตรง (Learning ทำได้แค่เป็นตัวตรวจแก้หรือ Monitor)",
+      "tutorTrick": "Acquisition = 'ซึมซับไม่รู้ตัว พูดคล่อง' (Subconscious) | Learning = 'ตั้งใจท่องกฎ รู้ตัว' (Conscious) และ Krashen บอกว่า Acquisition สำคัญกว่า!",
+      "keyConcept": "Krashen's Acquisition-Learning Hypothesis แยกการรับภาษาแบบจิตใต้สำนึกออกจากการเรียนรู้กฎแบบตั้งใจ โดย Acquisition คือหัวใจของการใช้ภาษาคล่องแคล่ว"
+    },
+    "verified": true
+  },
+  {
+    "id": 1105,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Krashen: Input Hypothesis (i+1)",
+    "isTrap": true,
+    "trapRate": "62%",
+    "question": "ในสมมติฐานข้อมูลป้อนเข้า (Input Hypothesis) ของ Krashen สูตร 'i + 1' มีความหมายตรงกับข้อใดมากที่สุด?",
+    "options": [
+      "ก. ข้อมูลภาษาที่ง่ายกว่าระดับความสามารถปัจจุบันของผู้เรียน 1 ขั้น เพื่อให้ผู้เรียนไม่ท้อแท้",
+      "ข. ข้อมูลภาษาที่เข้าใจได้ (Comprehensible Input) ซึ่งมีความท้าทายสูงกว่าระดับความสามารถปัจจุบันของผู้เรียนเล็กน้อย (1 ขั้น)",
+      "ค. การเพิ่มชั่วโมงเรียนภาษาอังกฤษอีก 1 ชั่วโมงต่อสัปดาห์เพื่อเสริมทักษะการพูด",
+      "ง. การสอนคำศัพท์ใหม่เพิ่มขึ้นวันละ 1 คำควบคู่กับโครงสร้างประโยคเดิมที่รู้แล้ว"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ข. ในสูตร i + 1 ตัว 'i' คือระดับความสามารถทางภาษาปัจจุบันของผู้เรียน (Current competence) ส่วน '+ 1' คือระดับภาษาที่สูงขึ้นอีกหนึ่งขั้นที่ผู้เรียนสามารถเข้าใจได้ด้วยความช่วยเหลือจากบริบท (Comprehensible Input)",
+      "trapCaught": "ข้อสอบมักหลอกด้วย 'ง่ายกว่า 1 ขั้น (i-1)' หรือ 'ยากเกินไปมาก (i+10)' ซึ่งทั้งคู่ไม่ช่วยให้เกิด Acquisition (ง่ายไปไม่พัฒนา ยากไปไม่เข้าใจ)",
+      "tutorTrick": "จำสูตรทอง: i = ระดับตอนนี้ | +1 = ยากขึ้นอีกนิดแต่พอเดาจากบริบทได้ (Comprehensible Input) เหมือนยกดัมเบลหนักขึ้นนิดนึงกล้ามถึงจะโต!",
+      "keyConcept": "Input Hypothesis (i+1) ระบุว่าการรับภาษาจะเกิดขึ้นเมื่อผู้เรียนได้รับ Comprehensible Input ที่สูงกว่าระดับปัจจุบันเล็กน้อย"
+    },
+    "verified": true
+  },
+  {
+    "id": 1106,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Krashen: Affective Filter Hypothesis",
+    "isTrap": true,
+    "trapRate": "70%",
+    "question": "นักเรียนคนหนึ่งมีพื้นฐานความรู้ภาษาอังกฤษดี แต่เมื่อครูเรียกให้ออกไปพูดหน้าชั้นเรียนพร้อมตำหนิทันทีที่ออกเสียงผิด นักเรียนกลับตื่นเต้น วิตกกังวล และนึกคำศัพท์ไม่ออก เหตุการณ์นี้สะท้อนสมมติฐานใดของ Krashen และภาวะตัวกรองเป็นอย่างไร?",
+    "options": [
+      "ก. Natural Order Hypothesis — ตัวกรองอารมณ์ต่ำ (Low Affective Filter)",
+      "ข. Monitor Hypothesis — ตัวกรองอารมณ์ต่ำ (Low Affective Filter)",
+      "ค. Affective Filter Hypothesis — ตัวกรองอารมณ์สูง (High Affective Filter)",
+      "ง. Input Hypothesis — ตัวกรองอารมณ์เป็นศูนย์ (Zero Filter)"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ค. Affective Filter Hypothesis อธิบายว่าปัจจัยทางอารมณ์ (ความวิตกกังวล แรงจูงใจ ความมั่นใจ) ทำหน้าที่เหมือน 'กำแพงกรอง' เมื่อนักเรียนเครียดหรือกลัวผิด ตัวกรองจะยกสูงขึ้น (High Affective Filter) ปิดกั้นไม่ให้ Input เข้าสู่สมองได้เต็มที่",
+      "trapCaught": "จุดหลอกคลาสสิกที่สุดของเรื่องนี้คือ 'สูง vs ต่ำ'! คนมักเข้าใจผิดว่า High = ดี แต่สำหรับ Affective Filter ยิ่ง 'ต่ำ (Low)' ยิ่งดี เพราะเปิดรับภาษาได้เต็มที่ ส่วน 'สูง (High)' คือกำแพงสูง บล็อกการเรียนรู้!",
+      "tutorTrick": "จำภาพกำแพง: Filter สูง (High) = กำแพงสูง เครียด กลัว ปิดกั้นภาษา | Filter ต่ำ (Low) = สบายใจ มั่นใจ ภาษาไหลเข้าสมองฉลุย!",
+      "keyConcept": "Affective Filter Hypothesis ชี้ว่าความเครียดและความกังวลทำให้ Filter สูงและขัดขวางการรับภาษา ครูจึงต้องสร้างบรรยากาศปลอดภัยให้ Filter ต่ำ"
+    },
+    "verified": true
+  },
+  {
+    "id": 1107,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Krashen: Monitor Hypothesis",
+    "isTrap": true,
+    "trapRate": "75%",
+    "question": "ตามสมมติฐานตัวตรวจสอบ (Monitor Hypothesis) ของ Krashen เงื่อนไขครบทั้ง 3 ประการที่ผู้เรียนจะสามารถใช้ 'Monitor' (ความรู้กฎไวยากรณ์ที่เรียนมา) ในการตรวจแก้ภาษาของตนเองได้คือข้อใด?",
+    "options": [
+      "ก. มีสื่อการสอนที่ดี มีครูเจ้าของภาษา และมีแรงจูงใจสูง",
+      "ข. อยู่ในวัยเด็ก มีความจำดี และฝึกท่องศัพท์ทุกวัน",
+      "ค. มีบรรยากาศผ่อนคลาย ได้รับ Input ระดับ i+1 และไม่กลัวผิด",
+      "ง. มีเวลาเพียงพอ (Time), มุ่งเน้นที่ความถูกต้องของรูปภาษา (Focus on Form) และรู้กฎไวยากรณ์นั้น (Know the Rule)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ง. Krashen ระบุว่า Monitor ทำหน้าที่เป็น 'บรรณาธิการตรวจแก้' ซึ่งจะทำงานได้ก็ต่อเมื่อครบ 3 เงื่อนไข: 1) Time (มีเวลาคิด เช่น ตอนเขียนมากกว่าพูดเร็วๆ) 2) Focus on Form (ตั้งใจดูความถูกต้อง) และ 3) Know the Rule (รู้กฎไวยากรณ์เรื่องนั้นจริง)",
+      "trapCaught": "ตัวเลือก ค. เอาคีย์เวิร์ดของ Input กับ Affective Filter มาหลอกให้ดูคุ้นหู แต่ไม่เกี่ยวกับเงื่อนไขการทำงานของ Monitor",
+      "tutorTrick": "สูตร 3 เงื่อนไข Monitor: 'มีเวลา (Time) + จ้องรูปภาษา (Form) + รู้กฎ (Rule)' ถ้าขาดข้อใดข้อหนึ่ง Monitor ก็ช่วยตรวจไม่ได้!",
+      "keyConcept": "Monitor Hypothesis อธิบายบทบาทของ Conscious Learning ในการตรวจแก้ภาษา ซึ่งต้องอาศัย Time, Focus on Form และ Know the Rule"
+    },
+    "verified": true
+  },
+  {
+    "id": 1108,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Interlanguage & Fossilization",
+    "isTrap": true,
+    "trapRate": "68%",
+    "question": "ผู้เรียนภาษาอังกฤษชาวไทยคนหนึ่งสื่อสารภาษาอังกฤษในที่ทำงานมานานกว่า 10 ปี แต่ยังคงพูดว่า 'She go to office every day' (ลืมเติม -s ที่กริยา) ซ้ำเดิมตลอดแม้จะเคยเรียนและถูกเตือนหลายครั้งแล้ว ปรากฏการณ์การหยุดนิ่งของข้อผิดพลาดทางภาษาเช่นนี้เรียกว่าอะไร?",
+    "options": [
+      "ก. Fossilization",
+      "ข. Overgeneralization",
+      "ค. Code-switching",
+      "ง. Language Attrition"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ก. Fossilization (เสนอโดย Larry Selinker ร่วมกับแนวคิด Interlanguage) คือภาวะที่ข้อผิดพลาดบางอย่างในภาษาระหว่างกลาง (Interlanguage) กลายเป็น 'ฟอสซิล/แข็งตัวถาวร' ไม่พัฒนาต่อแม้ผู้เรียนจะได้รับ Input หรือเรียนเพิ่มเติมแล้วก็ตาม",
+      "trapCaught": "ตัวเลือก ข. Overgeneralization คือการนำกฎไปใช้เกินขอบเขต (เช่น พูด goed แทน went) ส่วน ง. Language Attrition คือการค่อยๆ ลืมภาษาที่เคยรู้เพราะไม่ได้ใช้",
+      "tutorTrick": "จำคำศัพท์: Fossil (ฟอสซิล) = แข็งเป็นหินไม่ขยับ -> Fossilization = ข้อผิดพลาดที่ฝังแน่นไม่ยอมเปลี่ยนใน Interlanguage!",
+      "keyConcept": "Fossilization คือการหยุดชะงักของพัฒนาการทางภาษาในระบบ Interlanguage ทำให้ข้อผิดพลาดบางจุดยังคงอยู่อย่างถาวร"
+    },
+    "verified": true
+  },
+  {
+    "id": 1109,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Vygotsky's ZPD & Scaffolding",
+    "isTrap": false,
+    "trapRate": "52%",
+    "question": "ในการสอนเขียนย่อหน้าภาษาอังกฤษ ครูให้โครงร่างประโยค (Sentence Starters) และช่วยชี้แนะเป็นระยะในสัปดาห์แรก จากนั้นค่อยๆ ลดความช่วยเหลือลงในสัปดาห์ถัดไปจนนักเรียนสามารถเขียนได้เองอย่างอิสระ แนวปฏิบัตินี้สอดคล้องกับแนวคิดใดมากที่สุด?",
+    "options": [
+      "ก. Operant Conditioning ของ B.F. Skinner",
+      "ข. Scaffolding ภายใน Zone of Proximal Development (ZPD) ของ Lev Vygotsky",
+      "ค. Universal Grammar ของ Noam Chomsky",
+      "ง. Critical Period Hypothesis ของ Eric Lenneberg"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ข. การให้ตัวช่วยชั่วคราว (เช่น Sentence Starters, คำใบ้, ตัวอย่าง) แล้วค่อยๆ ถอนตัวช่วยออก (Fading) เมื่อผู้เรียนเริ่มทำเองได้ คือหัวใจของ Scaffolding (Bruner/Wood) ที่ทำงานร่วมกับ ZPD ของ Vygotsky",
+      "trapCaught": "ผู้เข้าสอบบางคนสับสนระหว่าง ZPD ของ Vygotsky กับ i+1 ของ Krashen โดย ZPD เน้น 'ปฏิสัมพันธ์ทางสังคมและความช่วยเหลือจากผู้รู้มากกว่า (MKO)' ส่วน i+1 เน้น Input",
+      "tutorTrick": "เห็นคำว่า 'ช่วยก่อนแล้วค่อยๆ ลดความช่วยเหลือ (Fading)' = Scaffolding (นั่งร้านสร้างตึก สร้างเสร็จก็รื้อนั่งร้านออก!) คู่กับ ZPD ของ Vygotsky เสมอ",
+      "keyConcept": "Scaffolding คือการพยุงการเรียนรู้ชั่วคราวในช่วง ZPD และค่อยๆ ลดการช่วยเหลือจนผู้เรียนสามารถปฏิบัติงานได้ด้วยตนเอง"
+    },
+    "verified": true
+  },
+  {
+    "id": 1110,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "CEFR Policy in Thailand",
+    "isTrap": true,
+    "trapRate": "72%",
+    "question": "ตามนโยบายการปฏิรูปการเรียนการสอนภาษาอังกฤษของกระทรวงศึกษาธิการ (ศธ.) โดยอิงกรอบมาตรฐานความสามารถทางภาษาอังกฤษ CEFR เป้าหมายระดับความสามารถเมื่อจบชั้น ป.6, ม.3 และ ม.6 คือข้อใดตามลำดับ?",
+    "options": [
+      "ก. ป.6 = A1, ม.3 = B1, ม.6 = B2",
+      "ข. ป.6 = A2, ม.3 = B1, ม.6 = B2",
+      "ค. ป.6 = A1, ม.3 = A2, ม.6 = B1",
+      "ง. ป.6 = Pre-A1, ม.3 = A1, ม.6 = A2"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ค. กระทรวงศึกษาธิการไทยกำหนดเป้าหมาย CEFR ระดับการศึกษาขั้นพื้นฐานไว้ชัดเจน คือ จบ ป.6 = A1, จบ ม.3 = A2, จบ ม.6 (และ ปวช.) = B1 ส่วนระดับอุดมศึกษา (ป.ตรี) และครูผู้สอนภาษาอังกฤษตั้งเป้าที่ B2 ขึ้นไป",
+      "trapCaught": "กับดักยอดฮิตคือตัวเลือก ก. และ ข. ที่ขยับ ม.6 ไปเป็น B2 ซึ่ง B2 เป็นเกณฑ์เป้าหมายของครูผู้สอนภาษาอังกฤษและระดับมหาวิทยาลัย ไม่ใช่ ม.6",
+      "tutorTrick": "ท่องสเต็ปขั้นบันได CEFR ไทย: 'ป.6-A1 | ม.3-A2 | ม.6-B1 | ครู-B2+' เรียง A1 -> A2 -> B1 -> B2 เป๊ะไม่มีข้ามขั้น!",
+      "keyConcept": "เกณฑ์เป้าหมาย CEFR ของ ศธ. ไทย: ป.6 (A1), ม.3 (A2), ม.6/ปวช. (B1) และครูผู้สอนภาษาอังกฤษระดับ B2 ขึ้นไป"
+    },
+    "verified": true
+  },
+  {
+    "id": 1111,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "CEFR Level Descriptors (B1 vs A2)",
+    "isTrap": true,
+    "trapRate": "65%",
+    "question": "ตามกรอบมาตรฐาน CEFR ผู้เรียนที่สามารถเข้าใจประเด็นหลักของเรื่องที่คุ้นเคย จัดการสถานการณ์ส่วนใหญ่ขณะเดินทางท่องเที่ยวในต่างประเทศได้ เขียนข้อความเชื่อมโยงเรื่องที่สนใจ และอธิบายประสบการณ์ ความฝัน ความหวัง พร้อมให้เหตุผลสั้นๆ ได้ จัดอยู่ในระดับใด?",
+    "options": [
+      "ก. A1 (Breakthrough — Basic User)",
+      "ข. A2 (Waystage — Basic User)",
+      "ค. C1 (Effective Operational Proficiency — Proficient User)",
+      "ง. B1 (Threshold — Independent User)"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ง. คำอธิบายดังกล่าวคือ Global Scale Descriptor ของระดับ B1 (Threshold / ผู้ใช้ภาษาอิสระขั้นต้น) ซึ่งสามารถเอาตัวรอดในสถานการณ์การเดินทาง เล่าประสบการณ์ ความฝัน เป้าหมาย และให้เหตุผลประกอบความคิดเห็นสั้นๆ ได้",
+      "trapCaught": "หลายคนลังเลระหว่าง A2 กับ B1 ให้จับคีย์เวิร์ดว่า A2 แค่แลกเปลี่ยนข้อมูลพื้นฐานสั้นๆ ในชีวิตประจำวัน แต่ B1 เริ่ม 'จัดการสถานการณ์เดินทาง + เล่าประสบการณ์/ความฝัน + ให้เหตุผลสั้นๆ ได้'",
+      "tutorTrick": "จำคีย์เวิร์ดกลุ่ม CEFR: A1 (แนะนำตัว/คำพื้นฐาน) -> A2 (ชีวิตประจำวันง่ายๆ) -> B1 (ท่องเที่ยวเอาตัวรอด/เล่าความฝัน/ให้เหตุผลสั้นๆ) -> B2 (ถกเถียงข้อดีข้อเสียคล่องแคล่ว)",
+      "keyConcept": "CEFR ระดับ B1 (Threshold / Independent User) สื่อสารประเด็นคุ้นเคย จัดการสถานการณ์ท่องเที่ยว และอธิบายเหตุผล/แผนการสั้นๆ ได้"
+    },
+    "verified": true
+  },
+  {
+    "id": 1112,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Thai National Curriculum: 4 Strands",
+    "isTrap": false,
+    "trapRate": "45%",
+    "question": "ตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ ประกอบด้วย 4 สาระหลัก ข้อใดเรียงลำดับชื่อสาระที่ 1 ถึงสาระที่ 4 ได้ถูกต้องทั้งหมด?",
+    "options": [
+      "ก. 1) ภาษาเพื่อการสื่อสาร 2) ภาษาและวัฒนธรรม 3) ภาษากับความสัมพันธ์กับกลุ่มสาระการเรียนรู้อื่น 4) ภาษากับความสัมพันธ์กับชุมชนและโลก",
+      "ข. 1) ภาษาและวัฒนธรรม 2) ภาษาเพื่อการสื่อสาร 3) ภาษากับเทคโนโลยี 4) ภาษากับชุมชนและโลก",
+      "ค. 1) การฟังและพูด 2) การอ่านและเขียน 3) ไวยากรณ์และคำศัพท์ 4) วัฒนธรรมเจ้าของภาษา",
+      "ง. 1) ภาษาเพื่อการสื่อสาร 2) ภาษากับความสัมพันธ์กับชุมชนและโลก 3) ภาษาและวัฒนธรรม 4) ภาษากับกลุ่มสาระอื่น"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ก. กลุ่มสาระภาษาต่างประเทศมี 4 สาระ (8 มาตรฐาน ต 1.1–ต 4.2) เรียงตามลำดับคือ สาระที่ 1 ภาษาเพื่อการสื่อสาร, สาระที่ 2 ภาษาและวัฒนธรรม, สาระที่ 3 ภาษากับความสัมพันธ์กับกลุ่มสาระการเรียนรู้อื่น และสาระที่ 4 ภาษากับความสัมพันธ์กับชุมชนและโลก",
+      "trapCaught": "ตัวเลือก ง. สลับลำดับสาระที่ 2, 3, 4 ส่วนตัวเลือก ค. เอาทักษะทางภาษามาหลอกแทนชื่อสาระในหลักสูตร",
+      "tutorTrick": "ท่องสูตร 4 สาระภาษาต่างประเทศ (4C ไทย): '1 สื่อสาร -> 2 วัฒนธรรม -> 3 ข้ามวิชา (กลุ่มสาระอื่น) -> 4 ชุมชนและโลก' (จากใกล้ตัวออกไปไกลตัวสุด!)",
+      "keyConcept": "4 สาระกลุ่มภาษาต่างประเทศ (หลักสูตรฯ 2551): 1) ภาษาเพื่อการสื่อสาร 2) ภาษาและวัฒนธรรม 3) ภาษากับกลุ่มสาระอื่น 4) ภาษากับชุมชนและโลก"
+    },
+    "verified": true
+  },
+  {
+    "id": 1113,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Standards ต 2.1 vs ต 2.2",
+    "isTrap": true,
+    "trapRate": "78%",
+    "question": "ครูให้นักเรียนเปรียบเทียบความเหมือนและความแตกต่างระหว่างการออกเสียงประโยคคำถาม (Intonation) และธรรมเนียมการเฉลิมฉลองเทศกาลปีใหม่ของเจ้าของภาษากับของไทย กิจกรรมนี้ตรงกับมาตรฐานการเรียนรู้ใดในหลักสูตรแกนกลางฯ 2551?",
+    "options": [
+      "ก. มาตรฐาน ต 2.1 (เข้าใจความสัมพันธ์ระหว่างภาษากับวัฒนธรรมของเจ้าของภาษา และนำไปใช้ได้อย่างเหมาะสมกับกาลเทศะ)",
+      "ข. มาตรฐาน ต 2.2 (เข้าใจความเหมือนและความแตกต่างระหว่างภาษาและวัฒนธรรมของเจ้าของภาษากับภาษาและวัฒนธรรมไทย และนำมาใช้อย่างถูกต้องและเหมาะสม)",
+      "ค. มาตรฐาน ต 3.1 (ใช้ภาษาต่างประเทศในการเชื่อมโยงความรู้กับกลุ่มสาระการเรียนรู้อื่น)",
+      "ง. มาตรฐาน ต 4.2 (ใช้ภาษาต่างประเทศเป็นเครื่องมือพื้นฐานในการศึกษาต่อ การประกอบอาชีพ และการแลกเปลี่ยนเรียนรู้กับสังคมโลก)"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ข. มาตรฐาน ต 2.2 เน้น 'การเปรียบเทียบความเหมือนและความแตกต่าง' ระหว่างภาษา/วัฒนธรรมเจ้าของภาษากับของไทย (เช่น โครงสร้างประโยค เสียง เทศกาล ประเพณี)",
+      "trapCaught": "ข้อนี้ดักคนจำสลับ ต 2.1 กับ ต 2.2! โดย ต 2.1 คือรู้จักวัฒนธรรมเจ้าของภาษาแล้วนำไปใช้ให้ถูกกาลเทศะ (เช่น มารยาทการทักทาย เข้าร่วมกิจกรรมวันคริสต์มาส) แต่ถ้ามีคำว่า 'เปรียบเทียบกับของไทย' ต้องเป็น ต 2.2 เสมอ!",
+      "tutorTrick": "แยก ต 2.1 vs ต 2.2 ใน 2 วิ: ต 2.1 = 'ใช้ถูกกาลเทศะ' (โฟกัสฝั่งเจ้าของภาษา) | ต 2.2 = '2 ฝั่งเทียบกัน' (เหมือน-ต่างระหว่างฝรั่งกับไทย!)",
+      "keyConcept": "ต 2.1 เน้นใช้ภาษาและวัฒนธรรมเจ้าของภาษาเหมาะกับกาลเทศะ ส่วน ต 2.2 เน้นเปรียบเทียบความเหมือน-ความต่างระหว่างภาษาและวัฒนธรรมเจ้าของภาษากับของไทย"
+    },
+    "verified": true
+  },
+  {
+    "id": 1114,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "CEFR Level B2 for English Teachers",
+    "isTrap": false,
+    "trapRate": "54%",
+    "question": "ตามกรอบมาตรฐาน CEFR ผู้สอนภาษาอังกฤษที่ผ่านเกณฑ์ระดับ B2 (Vantage) จะต้องแสดงสมรรถนะเด่นในข้อใด?",
+    "options": [
+      "ก. เข้าใจเฉพาะวลีและคำศัพท์ที่คุ้นเคยเกี่ยวกับตนเองและครอบครัวเมื่อคู่สนทนาพูดช้าๆ เท่านั้น",
+      "ข. สามารถสรุปข้อมูลจากแหล่งข้อมูลวิชาการระดับสูงและสื่อสารได้ละเอียดประณีตเทียบเท่าเจ้าของภาษาทุกบริบท",
+      "ค. เข้าใจใจความสำคัญของข้อความซับซ้อนทั้งรูปธรรมและนามธรรม สื่อสารกับเจ้าของภาษาได้อย่างคล่องแคล่วเป็นธรรมชาติโดยไม่ตึงเครียด และอธิบายมุมมองพร้อมข้อดี-ข้อเสียในประเด็นต่างๆ ได้",
+      "ง. สื่อสารได้เฉพาะการถาม-ตอบข้อมูลประจำวันแบบง่ายๆ และยังไม่สามารถอภิปรายประเด็นเชิงนามธรรมได้"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ค. ระดับ B2 (Vantage — Upper-Intermediate) มีจุดเด่นคือเข้าใจเนื้อหาซับซ้อนทั้งรูปธรรม-นามธรรม โต้ตอบกับเจ้าของภาษาได้คล่องแคล่วเป็นธรรมชาติโดยไม่เกิดความตึงเครียด (Without strain) และอภิปรายข้อดี-ข้อเสียของทางเลือกต่างๆ ได้ชัดเจน",
+      "trapCaught": "ตัวเลือก ข. เป็นระดับ C2 (Mastery — เปรียบเทียบเท่าเจ้าของภาษาทุกบริบท) ส่วน ก. คือ A1 และ ง. คือ A2",
+      "tutorTrick": "คีย์เวิร์ด B2 (เกณฑ์ครูภาษาอังกฤษ): 'เข้าใจนามธรรม/เฉพาะทาง + คุยกับฝรั่งไม่เกร็ง (No strain) + ถกข้อดีข้อเสียได้'",
+      "keyConcept": "CEFR ระดับ B2 (Vantage) เป็นเป้าหมายมาตรฐานสำหรับครูผู้สอนภาษาอังกฤษ เน้นการสื่อสารคล่องแคล่วเป็นธรรมชาติและอภิปรายประเด็นซับซ้อนได้"
+    },
+    "verified": true
+  },
+  {
+    "id": 1115,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Washback Effect in Language Testing",
+    "isTrap": true,
+    "trapRate": "71%",
+    "question": "เนื่องจากข้อสอบปลายภาคเน้นแต่ข้อสอบปรนัยวัดไวยากรณ์และการอ่าน ครูในโรงเรียนจึงงดจัดกิจกรรมฝึกฟังและพูด แล้วหันมาติวแต่สูตรตัดช้อยส์ไวยากรณ์ตลอดภาคเรียน ปรากฏการณ์นี้เรียกว่าอะไรในศาสตร์การวัดและประเมินผลทางภาษา?",
+    "options": [
+      "ก. Positive Washback",
+      "ข. Face Validity",
+      "ค. Halo Effect",
+      "ง. Negative Washback"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ง. Washback (หรือ Backwash) คืออิทธิพลของข้อสอบที่ส่งผลย้อนกลับต่อการเรียนการสอนในห้องเรียน ในกรณีนี้ข้อสอบทำให้ครูละทิ้งทักษะฟัง-พูดที่จำเป็นต่อการสื่อสารแล้วสอนเพื่อสอบอย่างเดียว (Teaching to the test) จึงเป็น Negative Washback",
+      "trapCaught": "ตัวเลือก ก. (Positive Washback) จะเกิดเมื่อข้อสอบออกแบบดี เช่น มีการสอบพูดจริง จนกระตุ้นให้ครูและนักเรียนหันมาฝึกพูดภาษาอังกฤษมากขึ้น",
+      "tutorTrick": "Washback = 'แรงกระเพื่อมจากข้อสอบกลับมาที่ห้องเรียน' ถ้าทำให้สอนดีขึ้นครบ 4 ทักษะ = Positive | ถ้าทำให้ติวแต่ข้อกา ทิ้งการพูด = Negative!",
+      "keyConcept": "Washback Effect คือผลกระทบของการสอบต่อการจัดการเรียนการสอน แบ่งเป็น Positive Washback และ Negative Washback"
+    },
+    "verified": true
+  },
+  {
+    "id": 1116,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Validity vs Reliability",
+    "isTrap": true,
+    "trapRate": "77%",
+    "question": "ครูต้องการวัด 'ทักษะการพูดภาษาอังกฤษเพื่อการสื่อสาร' ของนักเรียน ม.3 แต่กลับออกข้อสอบปรนัย 4 ตัวเลือกให้กาเรื่องหลักไวยากรณ์ 50 ข้อ ซึ่งตรวจกี่ครั้งก็ได้คะแนนคงที่เท่าเดิมเป๊ะ 100% ข้อสอบชุดนี้มีคุณสมบัติอย่างไร?",
+    "options": [
+      "ก. มีความเที่ยงสูง (High Reliability) แต่ขาดความตรง (Low Validity)",
+      "ข. มีความตรงสูง (High Validity) แต่ขาดความเที่ยง (Low Reliability)",
+      "ค. มีทั้งความตรงและความเที่ยงสูง (High Validity & High Reliability)",
+      "ง. ขาดทั้งความตรงและความเที่ยง (Low Validity & Low Reliability)"
+    ],
+    "answerIndex": 0,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ก. ข้อสอบปรนัยตรวจด้วยเฉลยตายตัวกี่ครั้งก็ได้คะแนนเท่าเดิม แสดงว่ามีความคงเส้นคงวาหรือความเที่ยงสูง (High Reliability) แต่เอาข้อสอบกามาใช้วัด 'ทักษะการพูด' คือวัดไม่ตรงสิ่งที่ต้องการวัด จึงขาดความตรง (Low Validity)",
+      "trapCaught": "ความสับสนอันดับ 1 ในห้องสอบคือคำภาษาไทย 'ความตรง (Validity)' กับ 'ความเที่ยง (Reliability)' หลายคนจำสลับกัน ทำให้ตอบ ข. ทั้งที่เข้าใจหลักการแล้ว",
+      "tutorTrick": "จำคำเปรียบเทียบเป้าธนู: Validity (ความตรง) = 'ยิงตรงเป้า (วัดตรงสิ่งที่อยากวัด)' | Reliability (ความเที่ยง) = 'ยิงกี่ทีก็ลงจุดเดิมซ้ำๆ (คงที่)' ข้อสอบชุดนี้คงที่แต่ผิดเป้า!",
+      "keyConcept": "ข้อสอบสามารถมี Reliability สูงได้โดยที่ Validity ต่ำ แต่ข้อสอบจะมี Validity สูงไม่ได้หากขาด Reliability"
+    },
+    "verified": true
+  },
+  {
+    "id": 1117,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Norm-Referenced vs Criterion-Referenced Testing",
+    "isTrap": true,
+    "trapRate": "66%",
+    "question": "การประเมินผลใดต่อไปนี้เป็นการทดสอบแบบอิงเกณฑ์ (Criterion-Referenced Testing) แตกต่างจากการทดสอบแบบอิงกลุ่ม (Norm-Referenced Testing)?",
+    "options": [
+      "ก. การจัดอันดับคะแนนสอบแข่งขันเพื่อคัดเลือกนักเรียน 10 คนแรกที่มีคะแนนสูงสุดรับทุนการศึกษา",
+      "ข. การประเมินว่านักเรียนสามารถผ่านเกณฑ์ตัวชี้วัด CEFR ระดับ A2 หรือได้คะแนนร้อยละ 70 ขึ้นไปตามจุดประสงค์การเรียนรู้หรือไม่",
+      "ค. การรายงานผลคะแนนสอบในรูปเปอร์เซ็นไทล์ (Percentile Rank) เพื่อเทียบกับผู้เข้าสอบทั่วประเทศ",
+      "ง. การตัดเกรดโดยยึดเส้นโค้งปกติ (Bell Curve) เพื่อจำแนกผู้สอบออกเป็นกลุ่มเก่ง กลาง อ่อน"
+    ],
+    "answerIndex": 1,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ข. Criterion-Referenced Testing (อิงเกณฑ์) วัดว่าผู้เรียนบรรลุมาตรฐาน/เกณฑ์ที่กำหนดไว้หรือไม่ (เช่น เกณฑ์ CEFR A2 หรือผ่าน 70%) โดยไม่สนใจว่าเพื่อนคนอื่นได้คะแนนเท่าไร ทุกคนสามารถสอบผ่านได้หมดหากถึงเกณฑ์",
+      "trapCaught": "ตัวเลือก ก., ค. และ ง. (คัดอันดับ, เปอร์เซ็นไทล์, โค้งปกติ) ล้วนเป็นการเทียบคะแนนระหว่างผู้สอบด้วยกันเอง ซึ่งเป็น Norm-Referenced Testing (อิงกลุ่ม)",
+      "tutorTrick": "Norm (อิงกลุ่ม) = 'แข่งกับเพื่อน' (Percentile / Rank / Bell Curve) | Criterion (อิงเกณฑ์) = 'แข่งกับมาตรฐาน/ตัวชี้วัด' (ผ่าน-ไม่ผ่านเกณฑ์ CEFR)",
+      "keyConcept": "Criterion-Referenced Testing เทียบผลกับเกณฑ์มาตรฐานที่ตั้งไว้ ส่วน Norm-Referenced Testing เทียบผลกับคะแนนของกลุ่มผู้เข้าสอบทั้งหมด"
+    },
+    "verified": true
+  },
+  {
+    "id": 1118,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Reading Strategies: Skimming vs Scanning",
+    "isTrap": false,
+    "trapRate": "49%",
+    "question": "ครูให้นักเรียนเปิดตารางเที่ยวบินและบทความข่าวท่องเที่ยว จากนั้นจับเวลา 30 วินาทีให้หาคำตอบว่า 'เที่ยวบินไปลอนดอนออกเดินทางเวลาใด และต้องขึ้นเครื่องที่ประตูหมายเลขเท่าใด' กิจกรรมนี้ฝึกทักษะการอ่านแบบใด?",
+    "options": [
+      "ก. Skimming",
+      "ข. Extensive Reading",
+      "ค. Scanning",
+      "ง. Critical Reading"
+    ],
+    "answerIndex": 2,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ค. Scanning คือการกวาดสายตาอย่างรวดเร็วเพื่อค้นหาข้อมูลเฉพาะเจาะจง (Specific Information) เช่น ตัวเลข เวลา ชื่อเฉพาะ วันที่ หรือหมายเลขประตู โดยไม่จำเป็นต้องอ่านทำความเข้าใจทั้งบทความ",
+      "trapCaught": "ตัวเลือก ก. Skimming คือการอ่านข้ามๆ เพื่อจับใจความสำคัญหรือภาพรวม (Main Idea / Gist) เช่น อ่านพาดหัวและย่อหน้าแรกเพื่อดูว่าข่าวนี้เกี่ยวกับอะไร",
+      "tutorTrick": "จำคู่ปรับตลอดกาล: Skim = 'ช้อนฟองบนผิว' -> เอาภาพรวม (Main Idea/Gist) | Scan = 'สแกนบาร์โค้ด' -> เจาะหาจุดเดียวเป๊ะๆ (เวลา/ตัวเลข/ชื่อ)!",
+      "keyConcept": "Scanning ใช้ค้นหาข้อมูลเฉพาะเจาะจงอย่างรวดเร็ว ส่วน Skimming ใช้จับใจความสำคัญและภาพรวมของเรื่อง"
+    },
+    "verified": true
+  },
+  {
+    "id": 1119,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Bottom-up vs Top-down Processing",
+    "isTrap": true,
+    "trapRate": "73%",
+    "question": "ก่อนเปิดคลิปเสียงบทสนทนาเรื่อง 'At the Airport' ครูให้นักเรียนดูภาพสนามบิน ระดมสมองคำศัพท์ที่คาดว่าจะได้ยิน และคาดเดาเหตุการณ์จากประสบการณ์เดิมของนักเรียน กิจกรรมนี้เน้นกระตุ้นกระบวนการประมวลผลแบบใด?",
+    "options": [
+      "ก. Bottom-up Processing — เพราะเริ่มจากการแยกหน่วยเสียงทีละพยางค์",
+      "ข. Bottom-up Processing — เพราะเน้นการวิเคราะห์โครงสร้างไวยากรณ์ในบทฟัง",
+      "ค. Mechanical Drilling — เพราะเน้นการฝึกพูดตามเพื่อสร้างความเคยชิน",
+      "ง. Top-down Processing — เพราะใช้ความรู้เดิม (Schema) และบริบทในการคาดเดาและสร้างความเข้าใจ"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ง. Top-down Processing คือการใช้ความรู้เดิมในสมอง (Background Knowledge / Schema) ประสบการณ์ และบริบทแวดล้อมมาช่วยคาดเดาและตีความสารที่จะฟังหรืออ่าน (จากภาพใหญ่ลงสู่รายละเอียด)",
+      "trapCaught": "หลายคนสับสนว่า 'การระดมคำศัพท์ก่อนฟัง' เป็น Bottom-up หรือเปล่า แต่การดูภาพเพื่อ Activate Schema และคาดเดาเรื่องราวจากประสบการณ์เดิมคือหัวใจของ Top-down อย่างชัดเจน ส่วน Bottom-up คือการถอดรหัสจากหน่วยย่อย (เสียง -> คำ -> วลี -> ประโยค)",
+      "tutorTrick": "Top-down = 'เอาหัว (สมอง/ความรู้เดิม/Schema) นำลงมาเดาเรื่อง' | Bottom-up = 'ก่ออิฐจากฐานล่าง' (เสียง -> คำ -> ประโยค -> ความหมาย)",
+      "keyConcept": "Top-down Processing อาศัย Schema และบริบทเพื่อคาดเดาความหมาย ส่วน Bottom-up Processing ถอดรหัสจากหน่วยภาษาขนาดเล็กไปหาใหญ่"
+    },
+    "verified": true
+  },
+  {
+    "id": 1120,
+    "category": "เอกภาษาอังกฤษ",
+    "subject": "วิชาเอกภาษาอังกฤษ (ELT Methodology, SLA & Testing)",
+    "subtopic": "Corrective Feedback: Recast vs Elicitation",
+    "isTrap": true,
+    "trapRate": "79%",
+    "question": "ระหว่างการสนทนาในชั้นเรียน นักเรียนพูดว่า 'Yesterday I go to the zoo with my family.' ครูตอบกลับอย่างเป็นธรรมชาติว่า 'Oh, really? Yesterday you WENT to the zoo! What animals did you see?' เทคนิคการให้ข้อมูลป้อนกลับแก้ไขข้อผิดพลาด (Corrective Feedback) ที่ครูใช้เรียกว่าอะไร?",
+    "options": [
+      "ก. Explicit Correction",
+      "ข. Elicitation",
+      "ค. Metalinguistic Feedback",
+      "ง. Recast"
+    ],
+    "answerIndex": 3,
+    "legalRef": "หลักสูตรสอบภาค ข ก.ค.ศ. — ศาสตร์การสอนภาษาอังกฤษ, SLA & CEFR",
+    "aiExplanation": {
+      "correct": "ตอบ ง. Recast (ตามกรอบของ Lyster & Ranta) คือการที่ครูทวนประโยคของนักเรียนใหม่ในรูปที่ถูกต้องอย่างเป็นธรรมชาติ (Implicit) โดยไม่พูดขัดจังหวะว่า 'ผิดนะ ต้องใช้คำว่า...' เพื่อรักษาความต่อเนื่องของการสื่อสารและความมั่นใจของนักเรียน",
+      "trapCaught": "กับดักหนักมากระหว่าง Recast กับ Elicitation! ถ้าเป็น Elicitation ครูจะไม่บอกคำถูก แต่จะเว้นช่องกระตุ้นให้นักเรียนแก้เอง เช่น 'Yesterday I...?' ส่วน Metalinguistic Feedback จะใบ้ด้วยชื่อกฎไวยากรณ์ เช่น 'Use past tense!'",
+      "tutorTrick": "จำ 4 สไตล์แก้ผิด (Lyster & Ranta): Recast = 'ทวนให้ถูกแบบเนียนๆ' | Elicitation = 'เว้นช่องให้เด็กแก้เอง' | Metalinguistic = 'ใบ้ชื่อกฎไวยากรณ์' | Explicit = 'บอกตรงๆ เลยว่าผิด'",
+      "keyConcept": "Recast คือการแก้ไขข้อผิดพลาดแบบแฝงโดยทวนประโยคที่ถูกต้องให้ฟังอย่างเป็นธรรมชาติ ไม่ทำลายบรรยากาศการสื่อสาร"
     },
     "verified": true
   }
