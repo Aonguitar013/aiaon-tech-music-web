@@ -1,0 +1,27 @@
+@import "tailwindcss" source(none);
+@source "../../public/policepro/index.html";
+@source "../../public/policepro/leaderboard.js";
+
+@theme {
+  --font-sans: 'Prompt', sans-serif;
+  --font-display: 'Prompt', sans-serif;
+  --font-exam: 'Sarabun', 'Prompt', sans-serif;
+  --font-num: 'Inter', 'Prompt', sans-serif;
+  /* Brand Bible V2.0 — Warm Editorial × PolicePro (เลือดหมูตำรวจ #7F1D1D + ทองดาวตำรวจ #D97706) */
+  --color-paper: #FAF8F5;
+  --color-cream: #FFFDF7;
+  --color-ink: #0F172A;
+  --color-body: #1E293B;
+  --color-muted: #475569;
+  --color-royal: #7F1D1D;
+  --color-royalDark: #450A0A;
+  --color-amberGold: #D97706;
+  --color-lineGreen: #06C755;
+  --color-lineInk: #052E16;
+}
+
+.hidden.inline-flex,
+.hidden.inline-block,
+.hidden.inline {
+  display: none;
+}

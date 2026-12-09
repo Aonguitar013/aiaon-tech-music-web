@@ -9,7 +9,8 @@
     "lint": "eslint",
     "build:krurank-css": "node scripts/build-krurank-css.mjs",
     "build:gorporpro-css": "node scripts/build-gorporpro-css.mjs",
-    "build:m1pro-css": "node scripts/build-m1pro-css.mjs"
+    "build:m1pro-css": "node scripts/build-m1pro-css.mjs",
+    "build:policepro-css": "node scripts/build-policepro-css.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.0",

@@ -1,0 +1,117 @@
+import { NextResponse } from "next/server";
+import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
+import { createClient } from "@/utils/supabase/server";
+
+interface RawProfileRow {
+  user_id: string;
+  display_name: string | null;
+  major: string | null;
+  area: string | null;
+  is_pro: boolean | null;
+  stats_json: { answered?: number; correct?: number; streak?: number } | null;
+}
+
+const BRANCH_AVATAR: Record<string, string> = {
+  สายปราบปราม: "🛡️",
+  สายอำนวยการ: "💻",
+  สายพิสูจน์หลักฐาน: "🔬",
+  "ตชด.": "🦅",
+};
+
+export async function GET() {
+  try {
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+    const userClient = await createClient();
+    const {
+      data: { user },
+    } = await userClient.auth.getUser().catch(() => ({ data: { user: null } }));
+
+    const queryClient =
+      supabaseUrl && serviceRoleKey
+        ? createSupabaseAdmin(supabaseUrl, serviceRoleKey, {
+            auth: { persistSession: false, autoRefreshToken: false },
+          })
+        : userClient;
+
+    const { data, error } = await queryClient
+      .from("policepro_profiles")
+      .select("user_id, display_name, major, area, is_pro, stats_json")
+      .limit(200);
+
+    if (error || !Array.isArray(data)) {
+      console.error("[PolicePro Leaderboard] Query error:", error?.message);
+      return NextResponse.json(
+        { status: "ok", source: "supabase", total: 0, data: [] },
+        { status: 200 }
+      );
+    }
+
+    const entries = (data as RawProfileRow[])
+      .map((row) => {
+        const answered = Math.max(0, Number(row.stats_json?.answered) || 0);
+        const correct = Math.max(
+          0,
+          Math.min(answered, Number(row.stats_json?.correct) || 0)
+        );
+        const streak = Math.max(1, Number(row.stats_json?.streak) || 1);
+        const scoreRate =
+          answered > 0 ? Math.round((correct / answered) * 1000) / 10 : 0;
+        const major = (row.major || "สายปราบปราม").trim();
+        const area = (row.area || "สอบนายสิบตำรวจ (นสต.)").trim();
+        const displayName = (row.display_name || "ว่าที่นายสิบตำรวจ").trim().slice(0, 60);
+
+        return {
+          id: row.user_id,
+          name: displayName,
+          major,
+          area,
+          scoreRate,
+          totalCorrect: correct,
+          totalAnswered: answered,
+          streak,
+          isVIP: Boolean(row.is_pro),
+          isCurrentPlayer: Boolean(user && row.user_id === user.id),
+          avatar: BRANCH_AVATAR[major] || "🛡️",
+          badge:
+            scoreRate >= 85 && answered >= 10
+              ? "ตัวเต็ง นสต. ติดดาวทอง"
+              : answered >= 5
+                ? "กำลังไต่อันดับสนามสอบตำรวจ"
+                : "เริ่มต้นซ้อมสอบ นสต.",
+        };
+      })
+      .filter((entry) => entry.totalAnswered > 0)
+      .sort(
+        (a, b) =>
+          b.scoreRate - a.scoreRate ||
+          b.totalCorrect - a.totalCorrect ||
+          b.totalAnswered - a.totalAnswered
+      )
+      .slice(0, 50)
+      .map((entry, idx) => ({
+        ...entry,
+        rank: idx + 1,
+      }));
+
+    return NextResponse.json(
+      {
+        status: "ok",
+        source: "supabase",
+        total: entries.length,
+        data: entries,
+      },
+      {
+        status: 200,
+        headers: { "Cache-Control": "no-store" },
+      }
+    );
+  } catch (err) {
+    console.error("[PolicePro Leaderboard] Unexpected error:", err);
+    return NextResponse.json(
+      { status: "ok", source: "supabase", total: 0, data: [] },
+      { status: 200 }
+    );
+  }
+}

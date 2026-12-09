@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
       { source: '/gorporpro', destination: '/gorporpro/index.html' },
       { source: '/M1Pro', destination: '/m1pro/index.html' },
       { source: '/m1pro', destination: '/m1pro/index.html' },
+      { source: '/PolicePro', destination: '/policepro/index.html' },
+      { source: '/policepro', destination: '/policepro/index.html' },
     ];
   },
 
@@ -48,6 +50,10 @@ const nextConfig: NextConfig = {
       { source: '/M1Pro/:path*', headers: securityHeaders },
       { source: '/m1pro', headers: securityHeaders },
       { source: '/m1pro/:path*', headers: securityHeaders },
+      { source: '/PolicePro', headers: securityHeaders },
+      { source: '/PolicePro/:path*', headers: securityHeaders },
+      { source: '/policepro', headers: securityHeaders },
+      { source: '/policepro/:path*', headers: securityHeaders },
     ];
   },
 
