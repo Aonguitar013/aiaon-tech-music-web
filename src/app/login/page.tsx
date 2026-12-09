@@ -18,6 +18,9 @@ function LoginPageContent() {
       ? nextParam
       : "/dashboard";
   const isKruRank = safeNext.startsWith("/krurank");
+  const isGorPorPro =
+    safeNext.startsWith("/GorPorPro") || safeNext.startsWith("/gorporpro");
+  const isExamApp = isKruRank || isGorPorPro;
 
   const [isLogin, setIsLogin] = useState(true);
   const urlError = searchParams.get("error");
@@ -103,28 +106,46 @@ function LoginPageContent() {
           transition={{ duration: 0.4 }}
           className="w-full max-w-md bg-white border border-[#E2E8F0] rounded-3xl p-7 md:p-10 shadow-sm relative z-10"
         >
-          {isKruRank ? (
+          {isExamApp ? (
             <div className="text-center mb-6">
-              <div className="inline-flex items-center gap-2.5 bg-[#EFF6FF] border border-[#BFDBFE] px-3.5 py-2 rounded-2xl mb-4">
+              <div
+                className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl mb-4 border ${
+                  isGorPorPro
+                    ? "bg-[#EEF2FF] border-[#C7D2FE]"
+                    : "bg-[#EFF6FF] border-[#BFDBFE]"
+                }`}
+              >
                 <img
-                  src="/krurank/assets/icon.png"
-                  alt="โลโก้ KruRank"
+                  src={isGorPorPro ? "/gorporpro/assets/icon.png" : "/krurank/assets/icon.png"}
+                  alt={isGorPorPro ? "โลโก้ GorPorPro" : "โลโก้ KruRank"}
                   className="w-8 h-8 rounded-lg object-cover bg-white border border-[#BFDBFE]"
                 />
                 <div className="text-left">
                   <div className="font-prompt font-extrabold text-base leading-tight text-[#0F172A]">
-                    Kru<span className="text-[#2563EB]">Rank</span>
+                    {isGorPorPro ? (
+                      <>
+                        GorPor<span className="text-[#1E3A8A]">Pro</span>
+                      </>
+                    ) : (
+                      <>
+                        Kru<span className="text-[#2563EB]">Rank</span>
+                      </>
+                    )}
                   </div>
                   <div className="font-prompt text-[11px] text-[#475569] leading-tight">
-                    สนามซ้อมสอบครูผู้ช่วย • โดยครูอ้น AiAon Tech
+                    {isGorPorPro
+                      ? "สนามซ้อมสอบ ก.พ. ภาค ก • โดยครูอ้น AiAon Tech"
+                      : "สนามซ้อมสอบครูผู้ช่วย • โดยครูอ้น AiAon Tech"}
                   </div>
                 </div>
               </div>
               <h1 className="font-prompt text-xl md:text-2xl font-extrabold text-[#0F172A] mb-2 leading-snug">
-                KruRank — สนามซ้อมสอบครูผู้ช่วย
+                {isGorPorPro
+                  ? "GorPorPro — สนามซ้อมสอบ ก.พ. ภาค ก"
+                  : "KruRank — สนามซ้อมสอบครูผู้ช่วย"}
               </h1>
               <p className="text-[#475569] text-xs md:text-sm font-prompt leading-relaxed">
-                ซิงค์ประวัติการซ้อม ข้อที่พลาดบ่อย คั่นหน้า และสิทธิ์ PRO / เครดิตไว้ใช้งานได้ทั้งมือถือและคอมฯ
+                ซิงค์ประวัติการซ้อม ข้อที่พลาดบ่อย คั่นหน้า และสิทธิ์ PRO ไว้ใช้งานได้ทั้งมือถือและคอมฯ
               </p>
             </div>
           ) : (
@@ -156,7 +177,7 @@ function LoginPageContent() {
             </div>
           )}
 
-          {isKruRank && (
+          {isExamApp && (
             <>
               {lastProvider && (
                 <div className="mb-3.5 rounded-2xl bg-[#FEF9EF] border border-[#FDE68A] px-3.5 py-2.5 text-xs text-[#78350F] font-prompt leading-relaxed flex items-start gap-2">
@@ -321,7 +342,7 @@ function LoginPageContent() {
             </button>
           </p>
 
-          {isKruRank && (
+          {isExamApp && (
             <div className="mt-5 pt-4 border-t border-[#E2E8F0] text-center">
               <a
                 href="/krurank"

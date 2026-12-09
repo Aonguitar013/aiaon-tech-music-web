@@ -4,10 +4,12 @@ const nextConfig: NextConfig = {
   // Allow requests from local network IP (e.g. phone on same Wi-Fi)
   allowedDevOrigins: ['192.168.1.161'],
 
-  // KruRank: serve the standalone app at /krurank
+  // KruRank & GorPorPro: serve standalone exam apps
   async rewrites() {
     return [
       { source: '/krurank', destination: '/krurank/index.html' },
+      { source: '/GorPorPro', destination: '/gorporpro/index.html' },
+      { source: '/gorporpro', destination: '/gorporpro/index.html' },
     ];
   },
 
@@ -36,6 +38,10 @@ const nextConfig: NextConfig = {
     return [
       { source: '/krurank', headers: securityHeaders },
       { source: '/krurank/:path*', headers: securityHeaders },
+      { source: '/GorPorPro', headers: securityHeaders },
+      { source: '/GorPorPro/:path*', headers: securityHeaders },
+      { source: '/gorporpro', headers: securityHeaders },
+      { source: '/gorporpro/:path*', headers: securityHeaders },
     ];
   },
 
