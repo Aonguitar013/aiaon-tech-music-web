@@ -713,35 +713,33 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
-          <!-- Perk 1: Major Add-on Special VIP Price 99 THB -->
-          <button type="button" onclick="switchExamPart('major'); document.getElementById('majorSelectWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' });" class="touch-btn min-h-[54px] text-left bg-white hover:bg-[#FFFDF7] border border-[#E7C97A]/80 hover:border-[#D4AF37] rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">
+          <!-- Perk 1: Full Timed Mock Exam Shortcut -->
+          <button type="button" onclick="openMockSetup()" class="touch-btn min-h-[54px] text-left bg-white hover:bg-[#FFFDF7] border border-[#E7C97A]/80 hover:border-[#D4AF37] rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">
             <div class="min-w-0">
               <div class="text-xs font-extrabold text-[#0F172A] flex items-center gap-1">
-                <span aria-hidden="true">🎓</span>
-                <span class="truncate">วิชาเอก Add-on ราคาพิเศษ</span>
+                <span aria-hidden="true">⏱️</span>
+                <span class="truncate">ห้องสอบจำลองจับเวลา ก.พ.</span>
               </div>
-              <div class="text-[11px] text-[#78350F] mt-0.5 flex items-center gap-1.5">
-                <span class="font-num tabular-nums font-extrabold text-[#92400E] text-xs">99 ฿</span>
-                <span class="font-num tabular-nums line-through text-[#64748B]">149 ฿</span>
-                <span class="bg-[#FEF3C7] text-[#92400E] px-1.5 py-0.2 rounded-full font-bold text-[10px]">ลด 50 ฿</span>
+              <div class="text-[11px] text-[#78350F] font-semibold mt-0.5 truncate">
+                🎯 ซ้อมเสมือนจริง + เช็กเกณฑ์ผ่าน 3 หมวด
               </div>
             </div>
             <span class="text-[#92400E] font-bold text-xs flex-shrink-0" aria-hidden="true">→</span>
           </button>
 
-          <!-- Perk 2: 1-Click PDF Cheat Sheet Shortcut -->
-          <a href="/downloads/AiAon_10_Traps_Teacher_Prep_1Page.pdf" download class="touch-btn min-h-[54px] text-left bg-white hover:bg-[#EFF6FF]/60 border border-[#BFDBFE] hover:border-[#1E3A8A] rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">
+          <!-- Perk 2: AI Tutor & 4D Explanation -->
+          <button type="button" onclick="openAskAiModal()" class="touch-btn min-h-[54px] text-left bg-white hover:bg-[#EFF6FF]/60 border border-[#BFDBFE] hover:border-[#1E3A8A] rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">
             <div class="min-w-0">
               <div class="text-xs font-extrabold text-[#0F172A] flex items-center gap-1">
-                <span aria-hidden="true">📄</span>
-                <span class="truncate">ชีตสรุป 10 จุดหลอก (PDF)</span>
+                <span aria-hidden="true">🤖</span>
+                <span class="truncate">ติวเตอร์ AI ก.พ. 24 ชม.</span>
               </div>
               <div class="text-[11px] text-[#172554] font-semibold mt-0.5 truncate">
-                📥 แตะดาวน์โหลด A4 ฟรีทันที
+                💡 ถามจุดหลอก-สูตรลัดได้ทันที
               </div>
             </div>
-            <span class="text-[#172554] font-bold text-xs flex-shrink-0" aria-hidden="true">↓</span>
-          </a>
+            <span class="text-[#172554] font-bold text-xs flex-shrink-0" aria-hidden="true">→</span>
+          </button>
         </div>
       </section>
 
@@ -756,7 +754,7 @@
               GorPorPro PRO: ซ้อมไม่อั้น + ห้องสอบจำลองจับเวลา
             </h3>
             <p class="text-xs text-[#475569]">
-              ทำข้อสอบแกนหลัก ภาค ก (4 วิชา) + ภาค ข ไม่อั้น (420 ข้อ • ไม่รวมวิชาเอก Add-on) + ห้องสอบเสมือนจริง + แถมฟรีชีต 10 จุดหลอก (PDF) ตลอดฤดูกาลสอบ 2569–2570
+              ทำข้อสอบ ก.พ. ภาค ก ครบ 4 วิชาไม่อั้น (420 ข้อ: คิดวิเคราะห์ • ภาษาไทย • ภาษาอังกฤษ • กฎหมาย ก.พ. 6 ฉบับ) + ห้องสอบเสมือนจริง + เฉลย 4 มิติชี้จุดหลอก ตลอดฤดูกาลสอบ 2569–2570
             </p>
           </div>
           <div class="flex sm:flex-col gap-2 flex-shrink-0">
@@ -1062,75 +1060,59 @@
         </div>
         <h3 id="proModalTitle" class="font-extrabold text-base sm:text-lg text-[#0F172A]">อัปเกรด GorPorPro PRO</h3>
         <p id="proModalSubtitle" class="text-xs text-[#92400E] font-semibold mt-0.5">
-          โปรเปิดตัว 199 ฿: ซ้อมไม่อั้น + ห้องสอบจำลอง + ชีต 10 จุดหลอก PDF
+          โปรเปิดตัว 199 ฿: ซ้อมไม่อั้น 420 ข้อ + ห้องสอบจำลอง + ตรวจเกณฑ์ผ่าน 3 หมวด ก.พ.
         </p>
       </div>
 
       <!-- Responsive 2-Column Body on Desktop (md:grid-cols-2) -->
       <div class="space-y-2.5 md:space-y-0 md:grid md:grid-cols-2 md:gap-5 md:items-start">
 
-        <!-- LEFT COLUMN: Plan Selection + Benefits + Album Delivery + LINE OA -->
+        <!-- LEFT COLUMN: Plan Selection + Benefits + Delivery + LINE OA -->
         <div class="space-y-2.5">
-          <!-- PRO Plan Highlight Card (Single Clean Focus: Launch Price 199 THB vs Regular 399 + Major 199) -->
+          <!-- PRO Plan Highlight Card (Single Clean Focus: Launch Price 199 THB vs Regular 399 THB) -->
           <div id="proPlanSelectorGrid" class="text-center">
             <div id="plan-199" class="border-2 border-[#D97706] bg-[#FEF9EF] p-3.5 rounded-2xl shadow-sm relative text-center space-y-1.5">
               <span class="absolute -top-2.5 right-3 bg-[#DC2626] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-xs">
                 🔥 ราคาเปิดตัวเท่านั้น
               </span>
-              <div class="text-xs text-[#92400E] font-bold">👑 GorPorPro PRO ไม่อั้น (ภาค ก + ภาค ข 420 ข้อ)</div>
+              <div class="text-xs text-[#92400E] font-bold">👑 GorPorPro PRO ไม่อั้น (ครบ 4 วิชา ก.พ. ภาค ก • 420 ข้อ)</div>
               <div class="flex items-baseline justify-center gap-2">
                 <span class="text-2xl font-extrabold text-[#0F172A] font-num tabular-nums">199 ฿</span>
                 <span class="text-sm text-[#64748B] line-through font-num font-bold">399 ฿</span>
                 <span class="text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-200 px-2 py-0.5 rounded-full">ลด 50%</span>
               </div>
-              <div class="text-xs text-emerald-700 font-bold">ซ้อมไม่อั้นตลอดฤดูกาลสอบ + ห้องสอบจำลอง + ชีต 10 จุดหลอก PDF</div>
+              <div class="text-xs text-emerald-700 font-bold">ซ้อมไม่อั้นตลอดฤดูกาลสอบ + ห้องสอบจำลองจับเวลา + เฉลย 4 มิติชี้จุดหลอก</div>
               <div class="mt-1.5 rounded-xl bg-rose-50 border border-rose-200 px-2.5 py-1.5 text-[11px] font-extrabold text-rose-800 leading-snug">
-                ⏰ ราคานี้เฉพาะช่วงเปิดตัว — หลังจากนี้ปรับเป็น <span class="underline">PRO 399 ฿ + วิชาเอก 199 ฿</span>
+                ⏰ ราคานี้เฉพาะช่วงเปิดตัว — หลังจากนี้ปรับเป็นราคาปกติ <span class="underline">PRO 399 ฿</span>
               </div>
             </div>
           </div>
 
-          <!-- Optional 1-Slip Bundle Order Bump (PRO 199 + 1 Major Add-on 99 = 298 THB vs Regular 598 THB) -->
-          <div id="proMajorBumpBox" class="rounded-2xl p-3 bg-white border-2 border-dashed border-[#CBD5E1] transition-all space-y-2">
-            <label for="proMajorBumpCheckbox" class="flex items-start gap-2.5 cursor-pointer select-none">
-              <input type="checkbox" id="proMajorBumpCheckbox" onchange="toggleProMajorBump()" class="mt-0.5 w-5 h-5 rounded border-[#CBD5E1] text-[#1E3A8A] accent-[#1E3A8A] flex-shrink-0 cursor-pointer">
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-xs font-extrabold text-[#0F172A]">🎓 เพิ่มวิชาเอกของคุณ (+99 ฿ <span class="text-[#64748B] line-through font-num font-semibold">199 ฿</span>) จบในสลิปเดียว</span>
-                  <span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded-full whitespace-nowrap">ประหยัด 300 ฿</span>
-                </div>
-                <p id="proMajorBumpDesc" class="text-[11px] text-[#475569] mt-0.5 leading-snug">
-                  โอนครั้งเดียว <strong class="text-[#0F172A] font-num">298 ฿</strong> <span class="text-[#64748B] line-through font-num">(ปกติ 598 ฿)</span> — ปลดล็อก PRO + คลังวิชาเอก (100 ข้อ) ทันที
-                </p>
-              </div>
-            </label>
-            <div class="pl-7">
-              <select id="proMajorBumpSelect" onchange="onProMajorBumpSelectChange()" aria-label="เลือกวิชาเอกที่จะปลดล็อกพร้อม PRO" class="w-full min-h-[40px] text-xs font-semibold text-[#0F172A] bg-[#FAF8F5] border border-[#CBD5E1] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#1E3A8A]">
-                <!-- Populated dynamically by syncProMajorBumpOptions() -->
-              </select>
-            </div>
+          <!-- Hidden legacy bump container (GorPorPro has no Major Add-on) -->
+          <div id="proMajorBumpBox" class="hidden rounded-2xl p-3 bg-white border-2 border-dashed border-[#CBD5E1] transition-all space-y-2">
+            <input type="checkbox" id="proMajorBumpCheckbox" class="hidden">
+            <select id="proMajorBumpSelect" class="hidden" aria-hidden="true"></select>
           </div>
 
-          <!-- Dynamic Perks List (Updates when switching 199 THB vs 298 THB vs Major Add-on) -->
+          <!-- Dynamic Perks List -->
           <div id="proModalPerks" class="bg-[#FAF8F5] rounded-2xl p-3.5 border border-[#E2E8F0] text-xs space-y-2 text-[#1E293B]">
             <!-- Rendered dynamically by renderPlanDetails() -->
           </div>
 
-          <!-- Clear Pricing Clarification Box (Launch Price vs Regular 399 + Major 199) -->
+          <!-- Clear Pricing Clarification Box (Launch Price 199 THB vs Regular 399 THB) -->
           <div class="bg-white rounded-2xl p-3 border border-[#E2E8F0] text-[11px] text-[#475569] space-y-1">
-            <div class="font-extrabold text-[#0F172A] text-xs mb-1">📋 ราคาเปิดตัว (หลังเปิดตัวปรับเป็น PRO 399 ฿ + เอก 199 ฿)</div>
-            <div class="flex justify-between gap-2"><span>• <strong>PRO เปิดตัว 199 ฿</strong> <span class="line-through text-[#94A3B8]">399 ฿</span> (ก+ข ไม่อั้น + สอบจำลอง + PDF)</span><span class="font-semibold text-[#92400E] flex-shrink-0">ฤดูกาล 69–70</span></div>
-            <div class="flex justify-between gap-2"><span>• <strong>วิชาเอก Add-on:</strong> 100 ข้อ/เอก <span class="line-through text-[#94A3B8]">199 ฿</span></span><span class="font-semibold text-emerald-700 flex-shrink-0">149 ฿ (PRO 99 ฿)</span></div>
-            <div class="flex justify-between gap-2"><span>• <strong>PRO + 1 วิชาเอก:</strong> จบในสลิปเดียว <span class="line-through text-[#94A3B8]">598 ฿</span></span><span class="font-semibold text-[#172554] flex-shrink-0">298 ฿ (ประหยัด 300 ฿)</span></div>
+            <div class="font-extrabold text-[#0F172A] text-xs mb-1">📋 สรุปราคาเปิดตัว GorPorPro (จากปกติ 399 ฿)</div>
+            <div class="flex justify-between gap-2"><span>• <strong>PRO เปิดตัว 199 ฿</strong> <span class="line-through text-[#94A3B8]">399 ฿</span> (ก.พ. ภาค ก 420 ข้อไม่อั้น + สอบจำลอง)</span><span class="font-semibold text-[#92400E] flex-shrink-0">ฤดูกาล 69–70</span></div>
+            <div class="flex justify-between gap-2"><span>• <strong>ตรวจสลิปอัตโนมัติ 24 ชม.</strong> (ผูกบัญชีถาวรข้ามเครื่อง)</span><span class="font-semibold text-emerald-700 flex-shrink-0">ปลดล็อกทันที</span></div>
           </div>
 
-          <!-- Bonus PDF Delivery Instructions (Visible for 199 THB PRO — P0-3) -->
+          <!-- Auto Unlock Instructions -->
           <div id="proAlbumDeliveryNote" class="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl p-3 text-xs text-[#1E3A8A] leading-relaxed">
             <div class="font-extrabold flex items-center gap-1.5 mb-0.5">
-              <span aria-hidden="true">📄</span>
-              <span>วิธีรับชีตสรุป 10 จุดหลอกข้อสอบ ก.พ. ภาค ก (PDF)</span>
+              <span aria-hidden="true">⚡</span>
+              <span>ปลดล็อกสิทธิ์ GorPorPro PRO อัตโนมัติทันที</span>
             </div>
-            <p>หลังตรวจสลิปผ่าน ระบบจะเปิดสิทธิ์ PRO พร้อมปลดล็อกปุ่มดาวน์โหลด <strong>ชีต PDF A4</strong> ทันทีในหน้านี้ครับ</p>
+            <p>หลังตรวจสลิปผ่าน ระบบจะเปิดสิทธิ์ซ้อมไม่อั้นครบ 420 ข้อ + ห้องสอบจำลองจับเวลา + ตรวจเกณฑ์ผ่าน 3 หมวด ก.พ. ทันทีในบัญชีนี้ครับ</p>
           </div>
 
           <!-- Mobile-only Scroll Hint to QR & Slip section -->
@@ -1147,7 +1129,7 @@
               <span class="text-base leading-none flex-shrink-0" aria-hidden="true">🔐</span>
               <div class="text-[#78350F] leading-relaxed">
                 <strong class="text-[#92400E] block text-xs sm:text-sm mb-0.5">กรุณาเข้าสู่ระบบ LINE หรือ Google ก่อนโอน / แนบสลิป</strong>
-                เพื่อให้สิทธิ์ PRO และวิชาเอกที่ปลดล็อก ผูกกับบัญชีของผู้สอบถาวรและใช้งานข้ามเครื่องได้ทั้งมือถือและคอมฯ ไม่หายเมื่อเปลี่ยนเครื่องครับ
+                เพื่อให้สิทธิ์ PRO ผูกกับบัญชีของผู้สอบถาวรและใช้งานข้ามเครื่องได้ทั้งมือถือและคอมฯ ไม่หายเมื่อเปลี่ยนเครื่องครับ
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1365,8 +1347,8 @@
             <div class="text-[10px] text-[#78350F]">จับเวลาจริง</div>
           </div>
           <div class="bg-white/85 border border-[#E7C97A]/80 rounded-xl px-2 py-1.5">
-            <div class="font-extrabold text-[#92400E]">99 ฿</div>
-            <div class="text-[10px] text-[#78350F]">สิทธิ์วิชาเอก</div>
+            <div class="font-extrabold text-[#92400E]">📊 3 หมวด</div>
+            <div class="text-[10px] text-[#78350F]">เช็กเกณฑ์ผ่าน</div>
           </div>
         </div>
       </div>
@@ -1377,7 +1359,7 @@
           <img src="assets/me.webp?v=2" width="36" height="36" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover rounded-[9px]" onerror="this.src='assets/me.png?v=2'">
         </div>
         <p class="text-[#1E293B] leading-snug">
-          <strong class="text-[#92400E]">ครูอ้น:</strong> ขอบคุณที่ร่วมเดินทางไปด้วยกันครับ ขอให้ผู้สอบซ้อมอย่างมั่นใจและ<strong>สอบได้บรรจุสมความตั้งใจนะครับ!</strong>
+          <strong class="text-[#92400E]">ครูอ้น:</strong> ขอบคุณที่ร่วมเดินทางไปด้วยกันครับ ขอให้ผู้สอบซ้อมอย่างมั่นใจและ<strong>สอบผ่าน ก.พ. ภาค ก ในรอบเดียวสมความตั้งใจนะครับ!</strong>
         </p>
       </div>
 
@@ -1387,10 +1369,6 @@
           <span>เริ่มซ้อมโหมด PRO ทันที</span>
           <span aria-hidden="true">→</span>
         </button>
-        <a href="/downloads/AiAon_10_Traps_Teacher_Prep_1Page.pdf" download class="touch-btn w-full min-h-[44px] bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#E7C97A] text-[#78350F] font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5">
-          <span aria-hidden="true">📥</span>
-          <span>ดาวน์โหลดชีตสรุป 10 จุดหลอก (PDF A4)</span>
-        </a>
       </div>
     </div>
   </dialog>
@@ -1549,7 +1527,7 @@
               ข้อสอบเสมือนจริง ก.พ. ภาค ก สำนักงาน ก.พ. ปี 2569
             </h3>
             <p class="font-exam font-semibold text-sm sm:text-base text-[#334155] mt-1">
-              วิชา มาตรฐานความรู้ทั่วไป (ภาค ก) และวิชาเอกเฉพาะทาง
+              วิชา ความสามารถในการคิดวิเคราะห์ • ภาษาไทย • ภาษาอังกฤษ • กฎหมาย ก.พ.
             </p>
             <div class="inline-flex items-center gap-1.5 mt-2.5 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-bold text-xs">
               <span id="mockCoverTimerNote">( จับเวลาอัตโนมัติ ~72 วินาที/ข้อ • เสมือนห้องสอบจริง )</span>
@@ -1689,7 +1667,7 @@
             <div>
               <div class="font-extrabold text-sm text-[#0F172A]">ทดลอง Mini Mock 5 ข้อครบแล้ว — พร้อมลุยสนามใหญ่หรือยังครับ?</div>
               <p class="text-xs text-[#78350F] mt-0.5 leading-relaxed">
-                อัปเกรด <strong>แพ็ก GorPorPro PRO 199 ฿</strong> เพื่อปลดล็อกห้องสอบจำลองเต็มรูปแบบ (ครบแกนหลัก 420 ข้อ: ภาค ก ครบ 4 วิชา + ภาค ข วิชาการศึกษา) + ทำข้อสอบไม่อั้น + แถมฟรีชีต 10 จุดหลอก (PDF)
+                อัปเกรด <strong>แพ็ก GorPorPro PRO 199 ฿</strong> เพื่อปลดล็อกห้องสอบจำลองเต็มรูปแบบ (ครบ 4 วิชา ก.พ. ภาค ก • 420 ข้อ) + ทำข้อสอบไม่อั้น + ตรวจเกณฑ์ผ่าน 3 หมวด ก.พ.
               </p>
             </div>
           </div>
@@ -3783,36 +3761,12 @@
     let proMajorBumpKey = 'music';
 
     function syncProMajorBumpOptions() {
+      // GorPorPro (ก.พ. ภาค ก) has no Major Add-on — always keep bump hidden & unchecked
       const box = document.getElementById('proMajorBumpBox');
       const chk = document.getElementById('proMajorBumpCheckbox');
-      const sel = document.getElementById('proMajorBumpSelect');
-      if (!box || !chk || !sel) return;
-
-      const availableKeys = Object.keys(MAJOR_ADDON_LABELS).filter(k => !unlockedMajors.includes(k));
-      if (activeMajorPurchaseKey || selectedAmount === 59 || availableKeys.length === 0) {
-        box.classList.add('hidden');
-        proMajorBumpChecked = false;
-        chk.checked = false;
-        return;
-      }
-
-      box.classList.remove('hidden');
-      const profileKey = MAJOR_TO_SELECT_KEY[candidateMajor];
-      const preferredKey = (proMajorBumpKey && availableKeys.includes(proMajorBumpKey))
-        ? proMajorBumpKey
-        : (profileKey && availableKeys.includes(profileKey))
-        ? profileKey
-        : availableKeys[0];
-
-      sel.innerHTML = availableKeys.map(k => {
-        const label = MAJOR_ADDON_LABELS[k] || k;
-        const suffix = k === profileKey ? ' (เอกของคุณ)' : '';
-        return `<option value="${k}">${label}${suffix} — 100 ข้อ</option>`;
-      }).join('');
-      sel.value = preferredKey;
-      proMajorBumpKey = preferredKey;
-      chk.checked = proMajorBumpChecked;
-      updateProMajorBumpVisual();
+      proMajorBumpChecked = false;
+      if (chk) chk.checked = false;
+      if (box) box.classList.add('hidden');
     }
 
     function updateProMajorBumpVisual() {
@@ -3986,33 +3940,22 @@
         }
         if (titleEl) titleEl.innerText = isBundle ? 'GorPorPro PRO + วิชาเอก (จบในสลิปเดียว)' : 'อัปเกรด GorPorPro PRO';
         if (subtitleEl) {
-          subtitleEl.innerText = isBundle
-            ? `ราคาเปิดตัว 298 ฿ (หลังเปิดตัว 598 ฿): PRO ไม่อั้น + ${bundleLabel} (100 ข้อ)`
-            : 'ราคาเปิดตัว 199 ฿ (หลังเปิดตัว 399 ฿ + วิชาเอก 199 ฿)';
-          subtitleEl.className = isBundle
-            ? 'text-xs text-[#172554] font-bold mt-0.5'
-            : 'text-xs text-rose-700 font-bold mt-0.5';
+          subtitleEl.innerText = 'ราคาเปิดตัว 199 ฿ (จากปกติ 399 ฿ ตลอดฤดูกาลสอบ 2569–2570)';
+          subtitleEl.className = 'text-xs text-rose-700 font-bold mt-0.5';
         }
         if (perksEl) {
-          const bundlePerkHtml = isBundle
-            ? `<div class="flex items-start gap-2 bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl p-2 text-[#1E3A8A]">
-                <span class="text-[#1E3A8A] font-extrabold">🎓</span>
-                <span><strong>ปลดล็อกพร้อมกันทันที:</strong> คลังข้อสอบ <strong>${bundleLabel} (100 ข้อ)</strong> + ห้องสอบจำลองเฉพาะวิชาเอก (ประหยัด 300 ฿ จากราคาเต็ม 598 ฿)</span>
-              </div>`
-            : '';
           perksEl.innerHTML = `
-            ${bundlePerkHtml}
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อกทำข้อสอบแกนหลัก <strong>ไม่อั้น</strong> (ภาค ก ครบ 4 วิชา 420 ข้อ + ภาค ข วิชาการศึกษา 100 ข้อ รวม 420 ข้อ) ตลอดฤดูกาลสอบ 2569–2570</span>
+              <span>ปลดล็อกทำข้อสอบ ก.พ. ภาค ก <strong>ไม่อั้นครบ 4 วิชา (420 ข้อ)</strong> คิดวิเคราะห์ • ภาษาไทย • ภาษาอังกฤษ • กฎหมาย ก.พ. 6 ฉบับ ตลอดฤดูกาลสอบ 2569–2570</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อก <strong>ห้องสอบจำลองเสมือนจริง (จับเวลา)</strong> พร้อมสรุปคะแนนแยกหมวด</span>
+              <span>ปลดล็อก <strong>ห้องสอบจำลองเสมือนจริง (จับเวลา)</strong> พร้อมสรุปผลผ่าน-ไม่ผ่านตามเกณฑ์ 3 หมวด ก.พ. (60%/65% • 50% • 60%)</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span><strong>แถมฟรี!</strong> ชีตสรุป <strong>10 จุดหลอกข้อสอบ ก.พ. ภาค ก (PDF A4)</strong> พิมพ์อ่านได้ทันที</span>
+              <span>ปลดล็อก <strong>เฉลย 4 มิติชี้จุดหลอก + ติวเตอร์ AI ก.พ.</strong> ช่วยอธิบายสูตรลัดและมาตราสำคัญได้ทันที</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
@@ -4600,7 +4543,7 @@
       } else {
         if (eyebrow) eyebrow.innerText = '👑 บัตรสมาชิกดิจิทัล';
         if (title) title.innerText = 'GorPorPro PRO Pass ของผู้สอบ';
-        if (subtitle) subtitle.innerText = 'สถานะ VERIFIED PRO — ซ้อมไม่อั้น + ห้องสอบจำลอง + ส่วนลดวิชาเอก 99 ฿';
+        if (subtitle) subtitle.innerText = 'สถานะ VERIFIED PRO — ซ้อมไม่อั้น 420 ข้อ + ห้องสอบจำลอง + ตรวจเกณฑ์ผ่าน 3 หมวด ก.พ.';
       }
 
       if (!dialog.open) {
@@ -5796,7 +5739,7 @@
 
       if (adviceEl) {
         if (totalCoreAnswered === 0 && wrongIds.length === 0) {
-          adviceEl.innerText = 'ลองซ้อมทำข้อสอบภาค ก หรือ ภาค ข (วิชาการศึกษา) สัก 3–5 ข้อ ระบบจะเก็บข้อที่ผู้สอบตอบผิดและจัดชุดติวซ่อมเฉพาะบุคคลให้ทันทีครับ!';
+          adviceEl.innerText = 'ลองซ้อมทำข้อสอบ ก.พ. ภาค ก สัก 3–5 ข้อ ระบบจะเก็บข้อที่ผู้สอบตอบผิดและจัดชุดติวซ่อมเฉพาะบุคคลให้ทันทีครับ!';
         } else if (weakestGroup && lowestPct < 70) {
           adviceEl.innerHTML = `จุดที่ควรรีบซ่อมตอนนี้คือ <strong class="text-rose-700">${weakestGroup.shortLabel}</strong> (แม่นยำ ${lowestPct}%) แนะนำกดปุ่มติวเฉพาะข้อที่พลาดบ่อยด้านล่างจนกว่าจะตอบถูกครบทุกข้อครับ!`;
         } else if (wrongIds.length > 0) {
