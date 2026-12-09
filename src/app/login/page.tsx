@@ -20,7 +20,9 @@ function LoginPageContent() {
   const isKruRank = safeNext.startsWith("/krurank");
   const isGorPorPro =
     safeNext.startsWith("/GorPorPro") || safeNext.startsWith("/gorporpro");
-  const isExamApp = isKruRank || isGorPorPro;
+  const isM1Pro =
+    safeNext.startsWith("/M1Pro") || safeNext.startsWith("/m1pro");
+  const isExamApp = isKruRank || isGorPorPro || isM1Pro;
 
   const [isLogin, setIsLogin] = useState(true);
   const urlError = searchParams.get("error");
@@ -110,19 +112,31 @@ function LoginPageContent() {
             <div className="text-center mb-6">
               <div
                 className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl mb-4 border ${
-                  isGorPorPro
+                  isM1Pro
+                    ? "bg-[#E0F2FE] border-[#BAE6FD]"
+                    : isGorPorPro
                     ? "bg-[#EEF2FF] border-[#C7D2FE]"
                     : "bg-[#EFF6FF] border-[#BFDBFE]"
                 }`}
               >
                 <img
-                  src={isGorPorPro ? "/gorporpro/assets/icon.webp?v=4" : "/krurank/assets/icon.png"}
-                  alt={isGorPorPro ? "โลโก้ GorPorPro" : "โลโก้ KruRank"}
+                  src={
+                    isM1Pro
+                      ? "/m1pro/assets/icon.webp?v=4"
+                      : isGorPorPro
+                      ? "/gorporpro/assets/icon.webp?v=4"
+                      : "/krurank/assets/icon.png"
+                  }
+                  alt={isM1Pro ? "โลโก้ M1Pro" : isGorPorPro ? "โลโก้ GorPorPro" : "โลโก้ KruRank"}
                   className="w-8 h-8 rounded-lg object-cover bg-white border border-[#BFDBFE]"
                 />
                 <div className="text-left">
                   <div className="font-prompt font-extrabold text-base leading-tight text-[#0F172A]">
-                    {isGorPorPro ? (
+                    {isM1Pro ? (
+                      <>
+                        M1<span className="text-[#0369A1]">Pro</span>
+                      </>
+                    ) : isGorPorPro ? (
                       <>
                         GorPor<span className="text-[#1E3A8A]">Pro</span>
                       </>
@@ -133,14 +147,18 @@ function LoginPageContent() {
                     )}
                   </div>
                   <div className="font-prompt text-[11px] text-[#475569] leading-tight">
-                    {isGorPorPro
+                    {isM1Pro
+                      ? "สนามซ้อมสอบเข้า ม.1 • โดยครูอ้น AiAon Tech"
+                      : isGorPorPro
                       ? "สนามซ้อมสอบ ก.พ. ภาค ก • โดยครูอ้น AiAon Tech"
                       : "สนามซ้อมสอบครูผู้ช่วย • โดยครูอ้น AiAon Tech"}
                   </div>
                 </div>
               </div>
               <h1 className="font-prompt text-xl md:text-2xl font-extrabold text-[#0F172A] mb-2 leading-snug">
-                {isGorPorPro
+                {isM1Pro
+                  ? "M1Pro — สนามซ้อมสอบเข้า ม.1"
+                  : isGorPorPro
                   ? "GorPorPro — สนามซ้อมสอบ ก.พ. ภาค ก"
                   : "KruRank — สนามซ้อมสอบครูผู้ช่วย"}
               </h1>
@@ -345,11 +363,11 @@ function LoginPageContent() {
           {isExamApp && (
             <div className="mt-5 pt-4 border-t border-[#E2E8F0] text-center">
               <a
-                href={isGorPorPro ? "/GorPorPro" : "/krurank"}
+                href={isM1Pro ? "/M1Pro" : isGorPorPro ? "/GorPorPro" : "/krurank"}
                 className="inline-flex items-center gap-1.5 text-xs font-prompt font-semibold text-[#475569] hover:text-[#1D4ED8] transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>{isGorPorPro ? "กลับหน้าซ้อมสอบ GorPorPro" : "กลับหน้าซ้อมสอบ KruRank"}</span>
+                <span>{isM1Pro ? "กลับหน้าซ้อมสอบ M1Pro" : isGorPorPro ? "กลับหน้าซ้อมสอบ GorPorPro" : "กลับหน้าซ้อมสอบ KruRank"}</span>
               </a>
             </div>
           )}
