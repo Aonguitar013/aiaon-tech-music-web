@@ -518,6 +518,20 @@
             <span id="mockExamUnlockedTag" class="hidden text-[11px] bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0">✓ พร้อมใช้</span>
           </button>
         </div>
+
+        <!-- Practice Randomizer Toggles: Shuffle Questions + Shuffle Choices (2-Column 390px-Safe) -->
+        <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="ตัวเลือกสุ่มข้อสอบและช้อยส์">
+          <button type="button" id="shuffleQuestionsBtn" onclick="toggleShuffleQuestions()" aria-pressed="false" title="สุ่มลำดับข้อสอบใหม่ทุกครั้ง เพื่อไม่ให้จำลำดับข้อเดิม" class="touch-btn min-h-[40px] bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] text-[#475569] font-bold text-xs py-1.5 px-2.5 rounded-xl inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-all">
+            <span aria-hidden="true">🎲</span>
+            <span>สุ่มลำดับโจทย์</span>
+            <span id="shuffleQuestionsStateDot" class="w-1.5 h-1.5 rounded-full bg-[#CBD5E1] inline-block flex-shrink-0" aria-hidden="true"></span>
+          </button>
+          <button type="button" id="shuffleChoicesBtn" onclick="toggleShuffleChoices()" aria-pressed="false" title="สลับลำดับช้อยส์ ก–ง อัตโนมัติ เพื่อฝึกจำเนื้อหาไม่จำตำแหน่ง" class="touch-btn min-h-[40px] bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] text-[#475569] font-bold text-xs py-1.5 px-2.5 rounded-xl inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-all">
+            <span aria-hidden="true">🔀</span>
+            <span>สลับช้อยส์ ก–ง</span>
+            <span id="shuffleChoicesStateDot" class="w-1.5 h-1.5 rounded-full bg-[#CBD5E1] inline-block flex-shrink-0" aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
 
       <!-- Non-Blocking Guest Profile Prompt Banner (Replaces interrupting #profileModal on Question 4 / Leaderboard — P1-4) -->
@@ -1602,6 +1616,18 @@
           </div>
         </div>
 
+        <!-- Shuffle Choices Option inside Mock Exam Setup -->
+        <button type="button" id="mockShuffleChoicesToggle" onclick="toggleShuffleChoices()" aria-pressed="false" class="touch-btn w-full min-h-[46px] bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-left transition-all">
+          <div class="flex items-center gap-2 min-w-0">
+            <span aria-hidden="true" class="text-base flex-shrink-0">🔀</span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold text-[#0F172A]">สลับลำดับช้อยส์ ก–ง อัตโนมัติ</div>
+              <div class="text-[11px] text-[#475569] leading-snug">ฝึกจำเนื้อหาไม่จำตำแหน่ง (ข้อที่มี “ถูกทุกข้อ” จะคงลำดับเดิมให้)</div>
+            </div>
+          </div>
+          <span id="mockShuffleChoicesBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#475569] border border-[#CBD5E1] flex-shrink-0 whitespace-nowrap">ปิดอยู่</span>
+        </button>
+
         <!-- Free Mini Mock Envelope Button (Shown in Trial Mode — P2-1) -->
         <div id="mockTrialStartWrap" class="hidden space-y-2.5">
           <button type="button" id="btnStartMiniMock" onclick="startMock('mini_trial')" class="touch-btn w-full min-h-[60px] text-left bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
@@ -1959,6 +1985,7 @@
     let activeCategory = 'partA_all';
     let activeDrillMode = null; // null | 'wrong' | 'bookmark'
     let activeQuestions = [];
+    let activeQuestionsBase = [];
     let currentQuestionIndex = 0;
     let userQuota = loadDailyQuota();
     let userCredits = 0; // Server-authoritative only (never trust tampered localStorage for guests)
@@ -2553,7 +2580,8 @@
       try {
         const list = await fetchQuestionsFromApi({ category, signal: controller.signal });
         if (reqId !== quizCategoryRequestSeq) return; // Discard stale response from rapid switching
-        activeQuestions = list;
+        activeQuestionsBase = Array.isArray(list) ? list.slice() : [];
+        activeQuestions = applyQuestionOrder(activeQuestionsBase);
         const countBadge = document.getElementById('catQuestionCountBadge');
         if (countBadge) {
           countBadge.innerText = `${activeQuestions.length} ข้อ`;
@@ -2887,6 +2915,8 @@
       initAdminControls();
       initAntiCopyGuard();
       initUserProfile();
+      updateShuffleQuestionsUI();
+      updateShuffleChoicesUI();
       updateDynamicWatermarks();
       setQuizCategory('partA_all');
       renderLeaderboard('all');
@@ -3147,11 +3177,143 @@
       showToast(`👋 บันทึกข้อมูลเรียบร้อยครับ ${candidateName} — ครูอ้นขอให้สอบได้บรรจุสมความตั้งใจนะครับ!`, 'success');
     }
 
+    // --- SHUFFLE QUESTIONS & CHOICES MODE (Persistent in localStorage + Smart Position-Ref Guard) ---
+    let shuffleQuestionsEnabled = localStorage.getItem('krurank_shuffle_questions') === 'true';
+    let shuffleChoicesEnabled = localStorage.getItem('krurank_shuffle_choices') === 'true';
+    const POSITION_REF_CHOICE_RE = /ถูกทุกข้อ|ผิดทุกข้อ|ถูกทั้ง|ไม่มีข้อถูก|ทุกข้อที่กล่าว|ข้อ\s*[กขคง]\s*และ|ทั้ง\s*[กขคง]\s*และ|เฉพาะข้อ\s*[กขคง]/;
+
+    function applyQuestionOrder(baseList) {
+      const copy = Array.isArray(baseList) ? baseList.slice() : [];
+      if (!shuffleQuestionsEnabled || copy.length < 2) return copy;
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateShuffleQuestionsUI() {
+      const btn = document.getElementById('shuffleQuestionsBtn');
+      const dot = document.getElementById('shuffleQuestionsStateDot');
+      if (btn) {
+        btn.setAttribute('aria-pressed', shuffleQuestionsEnabled ? 'true' : 'false');
+        btn.className = shuffleQuestionsEnabled
+          ? 'touch-btn min-h-[40px] bg-[#EFF6FF] hover:bg-[#DBEAFE] border-2 border-[#2563EB] text-[#1D4ED8] font-extrabold text-xs py-1.5 px-2.5 rounded-xl inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-all shadow-2xs'
+          : 'touch-btn min-h-[40px] bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] text-[#475569] font-bold text-xs py-1.5 px-2.5 rounded-xl inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-all';
+      }
+      if (dot) {
+        dot.className = shuffleQuestionsEnabled
+          ? 'w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block flex-shrink-0'
+          : 'w-1.5 h-1.5 rounded-full bg-[#CBD5E1] inline-block flex-shrink-0';
+      }
+    }
+
+    function toggleShuffleQuestions() {
+      shuffleQuestionsEnabled = !shuffleQuestionsEnabled;
+      localStorage.setItem('krurank_shuffle_questions', shuffleQuestionsEnabled ? 'true' : 'false');
+      updateShuffleQuestionsUI();
+      triggerHaptic('tap');
+      const sourceList = activeQuestionsBase.length > 0 ? activeQuestionsBase : activeQuestions;
+      if (sourceList.length > 0) {
+        activeQuestions = applyQuestionOrder(sourceList);
+        currentQuestionIndex = 0;
+        loadQuestion(0);
+      }
+      showToast(
+        shuffleQuestionsEnabled
+          ? '🎲 เปิดโหมดสุ่มลำดับโจทย์แล้ว (คละข้อใหม่ทุกครั้ง)'
+          : '📋 ปิดโหมดสุ่มโจทย์แล้ว (เรียงตามลำดับต้นฉบับ)',
+        'info'
+      );
+    }
+
+    function shouldLockChoiceOrder(options) {
+      if (!Array.isArray(options) || options.length < 2) return true;
+      return options.some(opt => POSITION_REF_CHOICE_RE.test(String(opt || '')));
+    }
+
+    function buildChoiceOrder(options, forceShuffle = shuffleChoicesEnabled) {
+      const len = Array.isArray(options) ? options.length : 0;
+      const order = Array.from({ length: len }, (_, idx) => idx);
+      if (!forceShuffle || shouldLockChoiceOrder(options)) return order;
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      return order;
+    }
+
+    function getQuestionChoiceOrder(q, isMock = false) {
+      if (!q || !Array.isArray(q.options)) return [0, 1, 2, 3];
+      const key = isMock ? '_mockChoiceOrder' : '_choiceOrder';
+      if (!shuffleChoicesEnabled) {
+        return q.options.map((_, idx) => idx);
+      }
+      if (!Array.isArray(q[key]) || q[key].length !== q.options.length) {
+        q[key] = buildChoiceOrder(q.options, true);
+      }
+      return q[key];
+    }
+
+    function updateShuffleChoicesUI() {
+      const btn = document.getElementById('shuffleChoicesBtn');
+      const dot = document.getElementById('shuffleChoicesStateDot');
+      if (btn) {
+        btn.setAttribute('aria-pressed', shuffleChoicesEnabled ? 'true' : 'false');
+        btn.className = shuffleChoicesEnabled
+          ? 'touch-btn min-h-[40px] bg-[#EFF6FF] hover:bg-[#DBEAFE] border-2 border-[#2563EB] text-[#1D4ED8] font-extrabold text-xs py-1.5 px-2.5 rounded-xl inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-all shadow-2xs'
+          : 'touch-btn min-h-[40px] bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] text-[#475569] font-bold text-xs py-1.5 px-2.5 rounded-xl inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-all';
+      }
+      if (dot) {
+        dot.className = shuffleChoicesEnabled
+          ? 'w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block flex-shrink-0'
+          : 'w-1.5 h-1.5 rounded-full bg-[#CBD5E1] inline-block flex-shrink-0';
+      }
+
+      const mockBtn = document.getElementById('mockShuffleChoicesToggle');
+      const mockBadge = document.getElementById('mockShuffleChoicesBadge');
+      if (mockBtn) {
+        mockBtn.setAttribute('aria-pressed', shuffleChoicesEnabled ? 'true' : 'false');
+        mockBtn.className = shuffleChoicesEnabled
+          ? 'touch-btn w-full min-h-[46px] bg-[#EFF6FF] hover:bg-[#DBEAFE]/70 border-2 border-[#2563EB] rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-left transition-all'
+          : 'touch-btn w-full min-h-[46px] bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-left transition-all';
+      }
+      if (mockBadge) {
+        mockBadge.innerText = shuffleChoicesEnabled ? 'เปิดอยู่' : 'ปิดอยู่';
+        mockBadge.className = shuffleChoicesEnabled
+          ? 'text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#2563EB] text-white border border-[#2563EB] flex-shrink-0 whitespace-nowrap'
+          : 'text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#475569] border border-[#CBD5E1] flex-shrink-0 whitespace-nowrap';
+      }
+    }
+
+    function toggleShuffleChoices() {
+      shuffleChoicesEnabled = !shuffleChoicesEnabled;
+      localStorage.setItem('krurank_shuffle_choices', shuffleChoicesEnabled ? 'true' : 'false');
+      if (Array.isArray(activeQuestions)) {
+        activeQuestions.forEach(item => {
+          if (item) delete item._choiceOrder;
+        });
+      }
+      updateShuffleChoicesUI();
+      triggerHaptic('tap');
+      if (!answeredCurrent && activeQuestions && activeQuestions.length > 0) {
+        loadQuestion(currentQuestionIndex);
+      }
+      showToast(
+        shuffleChoicesEnabled
+          ? '🔀 เปิดโหมดสลับช้อยส์แล้ว (ใช้ทั้งฝึกซ้อมและสอบจำลอง)'
+          : '📋 ปิดโหมดสลับช้อยส์แล้ว (เรียง ก–ง ตามต้นฉบับ)',
+        'info'
+      );
+    }
+
     // --- RENDER QUESTION ---
     function loadQuestion(index) {
       if (!activeQuestions || activeQuestions.length === 0) return;
       answeredCurrent = false;
       const q = activeQuestions[index];
+      delete q._choiceOrder;
+      const choiceOrder = getQuestionChoiceOrder(q, false);
 
       document.getElementById('currentQNum').innerText = index + 1;
       document.getElementById('totalQNum').innerText = activeQuestions.length;
@@ -3179,16 +3341,17 @@
       const container = document.getElementById('optionsContainer');
       container.innerHTML = '';
 
-      q.options.forEach((optText, i) => {
+      choiceOrder.forEach((origIdx, displayIdx) => {
+        const optText = q.options[origIdx] || '';
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'touch-btn group w-full min-h-[46px] text-left bg-[#FAF8F5]/70 hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB] text-[#0F172A] font-exam text-[15.5px] sm:text-[17px] py-2.5 px-3 rounded-2xl flex items-start gap-2.5 transition-all duration-150';
-        btn.id = `optBtn-${i}`;
-        btn.onclick = () => selectOption(i);
+        btn.id = `optBtn-${origIdx}`;
+        btn.onclick = () => selectOption(origIdx);
 
-        const prefix = ['ก', 'ข', 'ค', 'ง'][i];
+        const prefix = ['ก', 'ข', 'ค', 'ง'][displayIdx];
         btn.innerHTML = `
-          <span id="optBubble-${i}" class="omr-bubble bg-white text-[#1E293B] group-hover:border-[#2563EB] group-hover:text-[#1D4ED8] mt-0.5">
+          <span id="optBubble-${origIdx}" class="omr-bubble bg-white text-[#1E293B] group-hover:border-[#2563EB] group-hover:text-[#1D4ED8] mt-0.5">
             ${prefix}
           </span>
           <span class="leading-[1.55] flex-1 font-medium">${optText.replace(/^[ก-ง]\.\s*/, '')}</span>
@@ -5175,6 +5338,11 @@
           mock.timerId = null;
         }
         const minutes = isTrial ? 3 : Math.max(1, Math.ceil(pool.length * 1.2));
+        pool.forEach(item => {
+          if (item) {
+            item._mockChoiceOrder = buildChoiceOrder(item.options, shuffleChoicesEnabled);
+          }
+        });
         mock = { qs: pool, answers: new Array(pool.length).fill(null), idx: 0, endAt: Date.now() + minutes * 60000, timerId: null, isTrial, majorKey, signerName: signedName, submitting: false };
         mock.timerId = setInterval(tickMock, 1000);
         document.getElementById('mockQTotal').innerText = pool.length;
@@ -5204,19 +5372,23 @@
       document.getElementById('mockQText').innerText = `${mock.idx + 1}. ${q.question}`;
       const box = document.getElementById('mockOptions');
       box.innerHTML = '';
-      q.options.forEach((txt, i) => {
+      const choiceOrder = Array.isArray(q._mockChoiceOrder) && q._mockChoiceOrder.length === q.options.length
+        ? q._mockChoiceOrder
+        : q.options.map((_, idx) => idx);
+      choiceOrder.forEach((origIdx, displayIdx) => {
+        const txt = q.options[origIdx] || '';
         const b = document.createElement('button');
         b.type = 'button';
-        const sel = mock.answers[mock.idx] === i;
+        const sel = mock.answers[mock.idx] === origIdx;
         b.className = 'touch-btn w-full min-h-[52px] text-left font-exam text-[16px] sm:text-[17px] py-3 px-3.5 rounded-2xl flex items-start gap-3 border transition-all ' + (sel ? 'bg-[#EFF6FF] border-2 border-[#0F172A] text-[#0F172A] font-bold shadow-xs' : 'bg-[#FAF8F5]/70 hover:bg-[#EFF6FF]/60 border-[#E2E8F0] text-[#0F172A] font-medium');
         const tag = document.createElement('span');
         tag.className = 'omr-bubble mt-0.5 ' + (sel ? 'bg-[#0F172A] border-[#0F172A] text-white scale-105' : 'bg-white text-[#1E293B]');
-        tag.innerText = ['ก', 'ข', 'ค', 'ง'][i];
+        tag.innerText = ['ก', 'ข', 'ค', 'ง'][displayIdx];
         const lab = document.createElement('span');
         lab.className = 'leading-[1.65] flex-1';
         lab.innerText = txt.replace(/^[ก-ง]\.\s*/, '');
         b.append(tag, lab);
-        b.onclick = () => { mock.answers[mock.idx] = i; triggerHaptic('tap'); renderMock(); };
+        b.onclick = () => { mock.answers[mock.idx] = origIdx; triggerHaptic('tap'); renderMock(); };
         box.appendChild(b);
       });
 
@@ -5371,9 +5543,19 @@
       wrong.forEach(({ q, picked, answerIndex, legalRef, aiExplanation }) => {
         const c = document.createElement('div');
         c.className = 'editorial-card rounded-2xl p-4 text-xs space-y-1.5 relative overflow-hidden';
+        const order = Array.isArray(q._mockChoiceOrder) && q._mockChoiceOrder.length === q.options.length
+          ? q._mockChoiceOrder
+          : q.options.map((_, idx) => idx);
+        const fmtChoice = (origIdx) => {
+          if (origIdx === null || origIdx === undefined) return '';
+          const raw = String(q.options[origIdx] || '').replace(/^[ก-ง]\.\s*/, '');
+          const dispPos = order.indexOf(origIdx);
+          const lbl = dispPos >= 0 ? ['ก', 'ข', 'ค', 'ง'][dispPos] : ['ก', 'ข', 'ค', 'ง'][origIdx];
+          return lbl ? `${lbl}. ${raw}` : raw;
+        };
         const t = document.createElement('div'); t.className = 'text-[#0F172A] font-bold text-sm'; t.innerText = q.question;
-        const a = document.createElement('div'); a.className = 'text-emerald-700 font-semibold'; a.innerText = '✓ เฉลย: ' + (q.options[answerIndex] || '');
-        const y = document.createElement('div'); y.className = 'text-rose-700 font-medium'; y.innerText = picked === null ? '✕ คุณครูไม่ได้ตอบข้อนี้' : '✕ คุณครูตอบ: ' + (q.options[picked] || '');
+        const a = document.createElement('div'); a.className = 'text-emerald-700 font-semibold'; a.innerText = '✓ เฉลย: ' + fmtChoice(answerIndex);
+        const y = document.createElement('div'); y.className = 'text-rose-700 font-medium'; y.innerText = picked === null ? '✕ คุณครูไม่ได้ตอบข้อนี้' : '✕ คุณครูตอบ: ' + fmtChoice(picked);
         const k = document.createElement('div'); k.className = 'text-[#78350F] bg-[#FEF9EF] border border-[#FDE68A] p-2.5 rounded-xl'; k.innerText = '💡 ' + (aiExplanation ? aiExplanation.tutorTrick : '');
         const r = document.createElement('div'); r.className = 'text-[#475569]'; r.innerText = '📌 ' + (legalRef || '');
         c.append(t, a, y, k, r);
@@ -5816,7 +5998,8 @@
             return;
           }
           activeDrillMode = 'bookmark';
-          activeQuestions = pool;
+          activeQuestionsBase = pool.slice();
+          activeQuestions = applyQuestionOrder(activeQuestionsBase);
           const lbl = `ทบทวนข้อที่คั่นหน้า (${pool.length} ข้อ)`;
           document.getElementById('activeDrillLabel').innerText = lbl;
           document.getElementById('activeDrillBanner').classList.remove('hidden');
@@ -5844,7 +6027,8 @@
           pool = await fetchQuestionsFromApi({ category: 'traps_core' });
           if (reqId !== quizCategoryRequestSeq) return;
           activeDrillMode = 'wrong';
-          activeQuestions = pool;
+          activeQuestionsBase = pool.slice();
+          activeQuestions = applyQuestionOrder(activeQuestionsBase);
           const lbl = `ซ้อมจุดดักยอดฮิต แกนหลัก 520 (${pool.length} ข้อ)`;
           document.getElementById('activeDrillLabel').innerText = lbl;
           document.getElementById('activeDrillBanner').classList.remove('hidden');
@@ -5858,7 +6042,8 @@
         }
 
         activeDrillMode = 'wrong';
-        activeQuestions = pool;
+        activeQuestionsBase = pool.slice();
+        activeQuestions = applyQuestionOrder(activeQuestionsBase);
         const lbl = `ติวข้อที่พลาดบ่อย (${pool.length} ข้อ)`;
         document.getElementById('activeDrillLabel').innerText = lbl;
         document.getElementById('activeDrillBanner').classList.remove('hidden');
