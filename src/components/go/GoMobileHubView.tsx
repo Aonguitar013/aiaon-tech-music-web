@@ -233,6 +233,20 @@ export function GoMobileHubView({
 
   const notifications = [
     {
+      tag: t("NEW 420 ข้อ", "NEW 420 Qs"),
+      tagColor: "bg-[#EEF2FF] text-[#1E3A8A]",
+      title: t(
+        "เปิดสนามใหม่! GorPorPro สอบ ก.พ. ภาค ก ครบ 420 ข้อ + 6 กฎหมาย",
+        "NEW! GorPorPro OCSC Part A 420 Qs + 6 Laws LIVE!"
+      ),
+      desc: t(
+        "ซ้อมฟรีวันละ 15 ข้อ + เฉลย 4 มิติชี้จุดหลอก + ตรวจเกณฑ์ผ่าน 3 หมวด ก.พ. อัตโนมัติ",
+        "15 free Qs/day + 4D trap explanations + automatic 3-category OCSC pass check."
+      ),
+      href: "/GorPorPro",
+      fullNav: true,
+    },
+    {
       tag: t("LIVE 1,920 ข้อ", "LIVE 1,920 Qs"),
       tagColor: "bg-[#DBEAFE] text-[#1D4ED8]",
       title: t(
@@ -592,6 +606,68 @@ export function GoMobileHubView({
               >
                 <Send className="h-3.5 w-3.5 shrink-0" />
                 <span>{t("Telegram ฟรี 4 รอบ", "Free Telegram 4x")}</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            BLOCK 2.6. GORPORPRO 1-CLICK MOBILE SPOTLIGHT (OCSC PART A)
+        ============================================================ */}
+        <section className="mt-3.5 px-5" aria-label="GorPorPro สนามซ้อมสอบ ก.พ. ภาค ก 420 ข้อ">
+          <div className="rounded-[24px] border-2 border-[#C7D2FE] bg-gradient-to-br from-[#EEF2FF] via-white to-[#FFFBEB] p-4 shadow-[0_10px_26px_-8px_rgba(30,58,138,0.14)]">
+            <div className="flex items-start gap-3">
+              <img
+                src="/gorporpro/assets/icon.webp?v=4"
+                alt="GorPorPro"
+                className="h-12 w-12 shrink-0 rounded-2xl border border-[#C7D2FE] shadow-xs"
+              />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#1E3A8A] px-2.5 py-0.5 text-[10.5px] font-extrabold text-white">
+                    <Trophy className="h-3 w-3 text-[#F59E0B]" />
+                    <span>{t("NEW 420 ข้อ", "NEW 420 Qs")}</span>
+                  </span>
+                  <span className="rounded-full bg-[#FEF3C7] border border-[#FDE68A] px-2 py-0.5 text-[10.5px] font-extrabold text-[#92400E]">
+                    {t("กฎหมาย 6 ฉบับ • ฟรี 15 ข้อ/วัน", "6 OCSC Laws • 15 Free/Day")}
+                  </span>
+                </div>
+                <h2 className="mt-1 text-[15px] font-extrabold leading-snug text-[#0F172A]">
+                  {t("GorPorPro — สนามซ้อมสอบ ก.พ. ภาค ก", "GorPorPro — OCSC Part A Arena")}
+                </h2>
+                <p className="mt-0.5 text-[12px] font-medium leading-snug text-[#475569]">
+                  {t(
+                    "ครบ คิดวิเคราะห์ ไทย อังกฤษ + กฎหมาย ก.พ. 6 ฉบับ • ตรวจเกณฑ์ผ่าน 3 หมวดอัตโนมัติ",
+                    "Analytical, Thai, English + 6 OCSC Laws • Auto 3-category pass criteria"
+                  )}
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="/GorPorPro"
+              className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-2xl bg-[#1E3A8A] px-4 py-2.5 text-[13px] font-extrabold text-white shadow-[0_6px_16px_-3px_rgba(30,58,138,0.40)] transition hover:bg-[#172554] active:scale-[0.98]"
+            >
+              <span>{t("🏛️ เข้าซ้อม ก.พ. ฟรี 15 ข้อ/วัน (/GorPorPro)", "🏛️ Practice OCSC Free 15 Qs/Day (/GorPorPro)")}</span>
+              <ChevronRight className="h-4 w-4 shrink-0" />
+            </a>
+
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <a
+                href="/GorPorPro"
+                className="flex min-h-[40px] items-center justify-center gap-1 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-2.5 text-[11.5px] font-bold text-[#92400E] transition hover:bg-[#FEF3C7]"
+              >
+                <span>{t("เจาะจุดอ่อน & PRO 199฿", "Weakness & PRO")}</span>
+                <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+              </a>
+              <a
+                href="https://t.me/gorporpro_free"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[40px] items-center justify-center gap-1 rounded-xl border border-[#C7D2FE] bg-white px-2.5 text-[11.5px] font-bold text-[#1E3A8A] transition hover:bg-[#EEF2FF]"
+              >
+                <Send className="h-3.5 w-3.5 shrink-0" />
+                <span>{t("Telegram ก.พ. ฟรี 4 รอบ", "Free OCSC Telegram")}</span>
               </a>
             </div>
           </div>
@@ -1276,6 +1352,18 @@ export function GoMobileHubView({
                   <span className="flex items-center gap-2.5">
                     <Trophy className="h-4 w-4 text-[#D97706] shrink-0" />
                     {t("ซ้อมสอบครูผู้ช่วย KruRank (1,920 ข้อ ฟรี)", "KruRank Exam Arena (1,920 Qs Free)")}
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0" />
+                </a>
+
+                <a
+                  href="/GorPorPro"
+                  onClick={() => setShowConciergeModal(false)}
+                  className="flex min-h-[44px] items-center justify-between rounded-2xl border border-[#C7D2FE] bg-[#EEF2FF] px-4 py-3 text-[13.5px] font-bold text-[#1E3A8A]"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Trophy className="h-4 w-4 text-[#D97706] shrink-0" />
+                    {t("ซ้อมสอบ ก.พ. ภาค ก GorPorPro (420 ข้อ ฟรี)", "GorPorPro OCSC Part A (420 Qs Free)")}
                   </span>
                   <ChevronRight className="h-4 w-4 shrink-0" />
                 </a>

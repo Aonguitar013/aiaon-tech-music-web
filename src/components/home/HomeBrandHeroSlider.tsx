@@ -342,6 +342,18 @@ export function HomeBrandHeroSlider({
                           )}
                         </span>
                       </a>
+                      <a
+                        href="/GorPorPro"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#EEF2FF] hover:bg-[#E0E7FF] border border-[#C7D2FE] px-3.5 py-1.5 text-xs sm:text-sm font-extrabold text-[#1E3A8A] transition-colors"
+                      >
+                        <Trophy className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
+                        <span>
+                          {t(
+                            "🏛️ สอบ ก.พ. ภาค ก: GorPorPro 420 ข้อ (6 กฎหมาย) ซ้อมฟรี 15 ข้อ/วัน →",
+                            "🏛️ GorPorPro OCSC Part A 420 Qs (6 Laws) • 15 Free/day →"
+                          )}
+                        </span>
+                      </a>
                       <Link
                         href="/student-vault"
                         className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#475569] hover:text-[#1D4ED8] underline underline-offset-4 transition-colors"

@@ -61,6 +61,11 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
+              <a href="/GorPorPro" className="hover:text-[#1E3A8A] transition-colors">
+                {t("02 สนามซ้อมสอบ ก.พ. ภาค ก (GorPorPro)", "02 OCSC Part A Simulator (GorPorPro)")}
+              </a>
+            </li>
+            <li>
               <Link href="/teacher-prep" className="hover:text-[#0F766E] transition-colors">
                 {t("02 ติวสอบครูผู้ช่วย & เพลงจำ พ.ร.บ.", "02 Teacher Prep & Study Songs")}
               </Link>
