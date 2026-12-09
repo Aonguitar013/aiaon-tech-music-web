@@ -116,7 +116,7 @@ function LoginPageContent() {
                 }`}
               >
                 <img
-                  src={isGorPorPro ? "/gorporpro/assets/icon.png" : "/krurank/assets/icon.png"}
+                  src={isGorPorPro ? "/gorporpro/assets/icon.webp?v=4" : "/krurank/assets/icon.png"}
                   alt={isGorPorPro ? "โลโก้ GorPorPro" : "โลโก้ KruRank"}
                   className="w-8 h-8 rounded-lg object-cover bg-white border border-[#BFDBFE]"
                 />
@@ -291,7 +291,7 @@ function LoginPageContent() {
               type="submit"
               disabled={loading}
               className={`w-full font-prompt font-semibold py-3 rounded-xl transition-colors flex justify-center items-center gap-2 group disabled:opacity-50 cursor-pointer shadow-xs ${
-                isKruRank
+                isExamApp
                   ? "bg-[#F8FAFC] hover:bg-[#F1F5F9] text-[#0F172A] border border-[#CBD5E1]"
                   : "bg-[#0F172A] hover:bg-[#1E293B] text-white"
               }`}
@@ -301,7 +301,7 @@ function LoginPageContent() {
             </button>
           </form>
 
-          {!isKruRank && (
+          {!isExamApp && (
             <>
               <div className="mt-7 relative">
                 <div className="absolute inset-0 flex items-center">
@@ -345,11 +345,11 @@ function LoginPageContent() {
           {isExamApp && (
             <div className="mt-5 pt-4 border-t border-[#E2E8F0] text-center">
               <a
-                href="/krurank"
+                href={isGorPorPro ? "/GorPorPro" : "/krurank"}
                 className="inline-flex items-center gap-1.5 text-xs font-prompt font-semibold text-[#475569] hover:text-[#1D4ED8] transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>กลับหน้าซ้อมสอบ KruRank</span>
+                <span>{isGorPorPro ? "กลับหน้าซ้อมสอบ GorPorPro" : "กลับหน้าซ้อมสอบ KruRank"}</span>
               </a>
             </div>
           )}

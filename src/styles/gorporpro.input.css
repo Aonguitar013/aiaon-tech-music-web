@@ -19,3 +19,11 @@
   --color-lineGreen: #06C755;
   --color-lineInk: #052E16;
 }
+
+/* Ensure .hidden overrides .inline-flex/.inline-block/.inline when toggled via JS,
+   without breaking responsive utilities like sm:inline */
+.hidden.inline-flex,
+.hidden.inline-block,
+.hidden.inline {
+  display: none;
+}
