@@ -152,6 +152,82 @@
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
     }
 
+    /* Official OMR 2B Objective Answer Sheet (Mock Exam) */
+    .omr-paper {
+      background-color: #FFFEFB;
+      background-image: radial-gradient(rgba(3, 105, 161, 0.04) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    .omr-sheet-bubble {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: 1.5px solid #475569;
+      background: #FFFFFF;
+      color: #64748B;
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+    @media (max-width: 390px) {
+      .omr-sheet-bubble {
+        width: 21px;
+        height: 21px;
+        font-size: 10px;
+      }
+    }
+    .omr-sheet-bubble:hover {
+      border-color: #0369A1;
+      color: #0369A1;
+      transform: scale(1.08);
+    }
+    .omr-sheet-bubble.filled {
+      background: radial-gradient(circle at 35% 30%, #475569 0%, #1E293B 55%, #0F172A 100%);
+      border-color: #0F172A;
+      color: #F8FAFC;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25), 0 1px 2px rgba(15, 23, 42, 0.25);
+    }
+    .omr-sheet-bubble.grade-correct {
+      background: #059669;
+      border-color: #047857;
+      color: #FFFFFF;
+      cursor: default;
+    }
+    .omr-sheet-bubble.grade-wrong {
+      background: #E11D48;
+      border-color: #BE123C;
+      color: #FFFFFF;
+      cursor: default;
+    }
+    .omr-sheet-bubble.grade-key {
+      background: #D1FAE5;
+      border: 2px solid #059669;
+      color: #065F46;
+      cursor: default;
+    }
+    .omr-sheet-bubble.grade-empty {
+      cursor: default;
+      opacity: 0.65;
+    }
+    .omr-sheet-row {
+      transition: background-color 0.12s ease;
+    }
+    .omr-sheet-row.active-row {
+      background-color: #F0F9FF;
+      box-shadow: inset 3px 0 0 #0369A1;
+    }
+    .omr-sheet-row.missing-row {
+      background-color: #FFFBEB;
+      box-shadow: inset 3px 0 0 #F59E0B;
+    }
+
     /* Interactive Tactile Press */
     .touch-btn {
       transition: transform 0.1s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
@@ -868,18 +944,18 @@
         <div id="desktopFeedbackPlaceholder" class="editorial-card rounded-3xl p-5 bg-[#FFFDF7] border border-dashed border-[#CBD5E1] space-y-3">
           <div class="flex items-center gap-3">
             <div class="w-12 h-12 rounded-2xl p-0.5 bg-[#E0F2FE] border border-[#BAE6FD] flex-shrink-0">
-              <img src="assets/me.webp?v=2" width="48" height="48" loading="lazy" decoding="async" alt="ครูอ้น ติวเตอร์" class="w-full h-full object-cover rounded-[14px] bg-white" onerror="this.src='assets/me.png?v=2'">
+              <img src="assets/cat-tutor.webp?v=1" width="48" height="48" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover rounded-[14px] bg-white" onerror="this.src='assets/cat-tutor.png?v=1'">
             </div>
             <div>
-              <div class="font-extrabold text-sm text-[#0F172A]">ครูอ้น ติวเตอร์ • เฉลย 4 มิติ</div>
+              <div class="font-extrabold text-sm text-[#0F172A]">พี่เหมียวติวเตอร์ AI • เฉลย 4 มิติ</div>
               <div class="text-xs text-[#475569]">เลือกคำตอบด้านซ้าย เฉลยจะแสดงทันทีตรงนี้ครับ</div>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs text-[#475569]">
             <div class="bg-[#FAF8F5] border border-[#E2E8F0] rounded-xl p-2.5"><strong class="text-[#0F172A] block">🎯 ชี้จุดดักหลอก</strong>รู้ทันตัวลวงที่คนพลาดบ่อย</div>
             <div class="bg-[#FEF9EF] border border-[#FDE68A] rounded-xl p-2.5"><strong class="text-[#92400E] block">💡 สูตรจำด่วน</strong>คีย์เวิร์ดสั้นๆ เข้าห้องสอบ</div>
-            <div class="bg-[#E0F2FE]/70 border border-[#BAE6FD] rounded-xl p-2.5"><strong class="text-[#075985] block">🔑 แก่นความรู้</strong>สรุปหลักกฎหมายเข้าใจง่าย</div>
-            <div class="bg-[#FAF8F5] border border-[#E2E8F0] rounded-xl p-2.5"><strong class="text-[#0F172A] block">📌 ตัวบทอ้างอิง</strong>อ้างอิงมาตรา พ.ร.บ. จริง</div>
+            <div class="bg-[#E0F2FE]/70 border border-[#BAE6FD] rounded-xl p-2.5"><strong class="text-[#075985] block">🔑 แก่นความรู้</strong>สรุปสูตรและหลักการเข้าใจง่าย</div>
+            <div class="bg-[#FAF8F5] border border-[#E2E8F0] rounded-xl p-2.5"><strong class="text-[#0F172A] block">📌 แหล่งอ้างอิง</strong>อ้างอิงหลักสูตร สสวท. / ป.6</div>
           </div>
         </div>
       </div>
@@ -896,17 +972,17 @@
 
           <div class="relative z-10">
           <div class="flex items-start gap-3 mb-3">
-            <!-- Kru Aon Avatar -->
+            <!-- Cat Tutor AI Avatar -->
             <div id="tutorAvatar" class="relative w-12 h-12 rounded-2xl p-0.5 bg-[#E0F2FE] border border-[#BAE6FD] shadow-xs flex-shrink-0">
-              <img src="assets/me.webp?v=2" width="48" height="48" loading="lazy" decoding="async" alt="ครูอ้น ติวเตอร์" class="w-full h-full object-cover rounded-[14px] bg-white" onerror="this.src='assets/me.png?v=2'">
-              <span id="tutorEmojiBadge" class="absolute -bottom-1 -right-1 text-sm" aria-hidden="true">👨‍🏫</span>
+              <img src="assets/cat-tutor.webp?v=1" width="48" height="48" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover rounded-[14px] bg-white" onerror="this.src='assets/cat-tutor.png?v=1'">
+              <span id="tutorEmojiBadge" class="absolute -bottom-1 -right-1 text-sm" aria-hidden="true">🐱</span>
             </div>
 
             <div class="flex-1 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span class="font-extrabold text-sm text-[#0F172A] block">ครูอ้น ติวเตอร์</span>
-                  <span class="text-xs text-[#475569] block">ผู้พัฒนา M1Pro • สนามซ้อมสอบเข้า ม.1</span>
+                  <span class="font-extrabold text-sm text-[#0F172A] block">พี่เหมียวติวเตอร์ AI</span>
+                  <span class="text-xs text-[#475569] block">โค้ชเฉลย 4 มิติ • สนามซ้อมสอบเข้า ม.1</span>
                 </div>
                 <span id="resultBadge" class="text-xs px-3 py-1 rounded-full font-bold flex-shrink-0"></span>
               </div>
@@ -932,9 +1008,9 @@
             <p id="keyConceptText" class="text-xs sm:text-sm text-[#1E293B] leading-relaxed font-medium"></p>
           </div>
 
-          <!-- Legal Reference (Dimension 4) -->
+          <!-- Curriculum Reference (Dimension 4) -->
           <div class="text-xs text-[#475569] flex items-start gap-1.5 pt-2 border-t border-[#E2E8F0]">
-            <span class="text-[#075985] font-bold flex-shrink-0">📌 ตัวบทอ้างอิง:</span>
+            <span class="text-[#075985] font-bold flex-shrink-0">📌 แหล่งอ้างอิง:</span>
             <span id="legalRefText" class="text-[#334155] leading-relaxed"></span>
           </div>
           </div>
@@ -955,7 +1031,7 @@
           </button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+        <div class="grid grid-cols-1 gap-2">
           <!-- Perk 1: Full Timed Mock Exam Shortcut -->
           <button type="button" onclick="openMockSetup()" class="touch-btn min-h-[54px] text-left bg-white hover:bg-[#FFFDF7] border border-[#E7C97A]/80 hover:border-[#D4AF37] rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">
             <div class="min-w-0">
@@ -964,24 +1040,10 @@
                 <span class="truncate">ห้องสอบจำลองจับเวลา ม.1</span>
               </div>
               <div class="text-[11px] text-[#78350F] font-semibold mt-0.5 truncate">
-                🎯 ซ้อมเสมือนจริง + เช็กเกณฑ์ผ่าน 3 หมวด
+                🎯 ซ้อมเสมือนจริง + เช็กเกณฑ์ผ่านทุกชุดข้อสอบ
               </div>
             </div>
             <span class="text-[#92400E] font-bold text-xs flex-shrink-0" aria-hidden="true">→</span>
-          </button>
-
-          <!-- Perk 2: AI Tutor & 4D Explanation -->
-          <button type="button" onclick="openAskAiModal()" class="touch-btn min-h-[54px] text-left bg-white hover:bg-[#E0F2FE]/60 border border-[#BAE6FD] hover:border-[#0369A1] rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-[#0F172A] flex items-center gap-1">
-                <span aria-hidden="true">🤖</span>
-                <span class="truncate">ติวเตอร์ AI ม.1 24 ชม.</span>
-              </div>
-              <div class="text-[11px] text-[#075985] font-semibold mt-0.5 truncate">
-                💡 ถามจุดหลอก-สูตรลัดได้ทันที
-              </div>
-            </div>
-            <span class="text-[#075985] font-bold text-xs flex-shrink-0" aria-hidden="true">→</span>
           </button>
         </div>
       </section>
@@ -997,7 +1059,7 @@
               M1Pro PRO: ซ้อมไม่อั้น + ห้องสอบจำลองจับเวลา
             </h3>
             <p class="text-xs text-[#475569]">
-              ทำข้อสอบเข้า ม.1 ครบ 4 วิชาไม่อั้น (300 ข้อ: คิดวิเคราะห์ • ภาษาไทย • ภาษาอังกฤษ • 5 วิชาหลักสอบเข้า ม.1) + ห้องสอบเสมือนจริง + เฉลย 4 มิติชี้จุดหลอก ตลอดฤดูกาลสอบ 2569–2570
+              ทำข้อสอบเข้า ม.1 ครบ 5 วิชาหลักไม่อั้น (300 ข้อ: คณิตศาสตร์ • วิทยาศาสตร์ • ภาษาอังกฤษ • ภาษาไทย • สังคมศึกษา) + ห้องสอบเสมือนจริง + เฉลย 4 มิติชี้จุดหลอก ตลอดฤดูกาลสอบ 2569–2570
             </p>
           </div>
           <div class="flex sm:flex-col gap-2 flex-shrink-0">
@@ -1212,12 +1274,12 @@
         <!-- Dynamic Personalized Advice Box -->
         <div class="bg-[#FAF8F5] rounded-2xl p-3.5 border border-[#E2E8F0] flex items-start gap-3">
           <div class="w-10 h-10 rounded-xl p-0.5 bg-[#E0F2FE] border border-[#BAE6FD] flex-shrink-0">
-            <img src="assets/me.webp?v=2" width="40" height="40" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/me.png?v=2'">
+            <img src="assets/cat-tutor.webp?v=1" width="40" height="40" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/cat-tutor.png?v=1'">
           </div>
           <div>
-            <span class="text-xs font-extrabold text-[#075985]">คำแนะนำเฉพาะบุคคลจากครูอ้น</span>
+            <span class="text-xs font-extrabold text-[#075985]">คำแนะนำเฉพาะบุคคลจากพี่เหมียวติวเตอร์ AI</span>
             <p id="personalAdviceText" class="text-xs sm:text-sm text-[#1E293B] leading-relaxed mt-1">
-              ลองซ้อมทำข้อสอบ5 วิชาหลัก สัก 3–5 ข้อ ระบบจะเก็บข้อที่ผู้สอบตอบผิดและจัดชุดติวซ่อมเฉพาะบุคคลให้ทันทีครับ!
+              ลองซ้อมทำข้อสอบ 5 วิชาหลัก สัก 3–5 ข้อ ระบบจะเก็บข้อที่ผู้สอบตอบผิดและจัดชุดติวซ่อมเฉพาะบุคคลให้ทันทีครับ!
             </p>
           </div>
         </div>
@@ -1253,7 +1315,7 @@
 
     </section>
 
-    <!-- ==================== TAB 4: TUTOR AI CHAT (คุยกับครูอ้น AI) ==================== -->
+    <!-- ==================== TAB 4: TUTOR AI CHAT (คุยกับพี่เหมียวติวเตอร์ AI) ==================== -->
     <section id="tab-chat" class="hidden max-w-lg lg:max-w-2xl mx-auto">
 
       <div class="editorial-card rounded-3xl p-4 flex flex-col h-[68vh] min-h-[440px]">
@@ -1261,16 +1323,16 @@
         <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E2E8F0]">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-10 h-10 rounded-xl p-0.5 bg-[#E0F2FE] border border-[#BAE6FD] flex-shrink-0">
-              <img src="assets/me.webp?v=2" width="40" height="40" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/me.png?v=2'">
+              <img src="assets/cat-tutor.webp?v=1" width="40" height="40" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/cat-tutor.png?v=1'">
             </div>
             <div class="min-w-0">
               <h2 class="font-bold text-sm text-[#0F172A] flex items-center gap-1.5">
-                <span class="truncate">ครูอ้น AI ติวเตอร์</span>
-                <span class="text-xs bg-[#E0F2FE] text-[#075985] border border-[#BAE6FD] px-2 py-0.5 rounded-full font-bold flex-shrink-0">AiAon</span>
+                <span class="truncate">พี่เหมียวติวเตอร์ AI</span>
+                <span class="text-xs bg-[#E0F2FE] text-[#075985] border border-[#BAE6FD] px-2 py-0.5 rounded-full font-bold flex-shrink-0">M1Pro</span>
               </h2>
               <p class="text-xs text-emerald-700 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-                <span>ออนไลน์ พร้อมเฉลยครบ 5 วิชา ม.1</span>
+                <span>ออนไลน์ พร้อมช่วยติว 5 วิชาหลัก</span>
               </p>
             </div>
           </div>
@@ -1280,18 +1342,18 @@
         <div id="chatHistory" class="flex-1 overflow-y-auto py-3.5 space-y-3 pr-1 text-sm">
           <div class="flex items-start gap-2.5">
             <div class="w-8 h-8 rounded-xl overflow-hidden flex-shrink-0 border border-[#BAE6FD]">
-              <img src="assets/me.webp?v=2" width="32" height="32" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover" onerror="this.src='assets/me.png?v=2'">
+              <img src="assets/cat-tutor.webp?v=1" width="32" height="32" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover" onerror="this.src='assets/cat-tutor.png?v=1'">
             </div>
             <div class="bg-[#FAF8F5] text-[#1E293B] p-3.5 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed border border-[#E2E8F0]">
-              สวัสดีครับน้องๆ! ครูอ้นพร้อมช่วยตอบทุกข้อสงสัยเกี่ยวกับข้อสอบเข้า ม.1 ครบทั้ง 5 วิชา (คณิต วิทย์ อังกฤษ ไทย สังคม) อยากได้สูตรลัดหรือทริกจำจุดหลอก พิมพ์ถามครูอ้นได้เลยครับ!
+              สวัสดีครับ! พี่เหมียวติวเตอร์ AI พร้อมช่วยสรุปสูตรและจุดหลอกข้อสอบเข้า ม.1 ครบ 5 วิชาหลัก (คณิต • วิทย์ • อังกฤษ • ไทย • สังคม) ครับ
             </div>
           </div>
         </div>
 
         <!-- Chat Input Form -->
         <div class="pt-3 border-t border-[#E2E8F0] flex items-center gap-2">
-          <label for="chatInput" class="sr-only">พิมพ์คำถามถึงครูอ้น AI</label>
-          <input type="text" id="chatInput" onkeydown="if(event.key==='Enter') sendChatMessage()" placeholder="พิมพ์ถาม เช่น 'ปลดออกกับไล่ออกต่างกันยังไง'..." class="flex-1 min-h-[46px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#0369A1] rounded-xl px-3.5 py-2 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:outline-none">
+          <label for="chatInput" class="sr-only">พิมพ์คำถามถึงพี่เหมียวติวเตอร์ AI</label>
+          <input type="text" id="chatInput" onkeydown="if(event.key==='Enter') sendChatMessage()" placeholder="พิมพ์ถามจุดสงสัยในข้อสอบเข้า ม.1..." class="flex-1 min-h-[46px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#0369A1] rounded-xl px-3.5 py-2 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:outline-none">
           <button type="button" onclick="sendChatMessage()" class="touch-btn min-h-[46px] bg-[#0369A1] hover:bg-[#075985] text-white font-bold px-5 rounded-xl text-sm flex items-center justify-center shadow-xs flex-shrink-0">
             ส่ง
           </button>
@@ -1371,7 +1433,7 @@
               <span class="absolute -top-2.5 right-3 bg-[#DC2626] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-xs">
                 🔥 ราคาเปิดตัวเท่านั้น
               </span>
-              <div class="text-xs text-[#92400E] font-bold">👑 M1Pro PRO ไม่อั้น (ครบ 4 วิชา สอบเข้า ม.1 • 300 ข้อ)</div>
+              <div class="text-xs text-[#92400E] font-bold">👑 M1Pro PRO ไม่อั้น (ครบ 5 วิชาหลัก สอบเข้า ม.1 • 300 ข้อ)</div>
               <div class="flex items-baseline justify-center gap-2">
                 <span class="text-2xl font-extrabold text-[#0F172A] font-num tabular-nums">199 ฿</span>
                 <span class="text-sm text-[#64748B] line-through font-num font-bold">399 ฿</span>
@@ -1649,13 +1711,13 @@
         </div>
       </div>
 
-      <!-- Warm Kru Aon Blessing -->
+      <!-- Warm Developer Blessing -->
       <div class="bg-[#FAF8F5] border border-[#E2E8F0] rounded-2xl p-3 flex items-center gap-2.5 text-xs">
         <div class="w-9 h-9 rounded-xl p-0.5 bg-white border border-[#E7C97A] flex-shrink-0">
-          <img src="assets/me.webp?v=2" width="36" height="36" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover rounded-[9px]" onerror="this.src='assets/me.png?v=2'">
+          <img src="assets/dev-aon.webp" width="36" height="36" loading="lazy" decoding="async" alt="ครูอ้น ผู้พัฒนา M1Pro" class="w-full h-full object-cover rounded-[9px]" onerror="this.src='assets/dev-aon.png'">
         </div>
         <p class="text-[#1E293B] leading-snug">
-          <strong class="text-[#92400E]">ครูอ้น:</strong> ขอบคุณที่ร่วมเดินทางไปด้วยกันครับ ขอให้ผู้สอบซ้อมอย่างมั่นใจและ<strong>สอบผ่าน สอบเข้า ม.1 ในรอบเดียวสมความตั้งใจนะครับ!</strong>
+          <strong class="text-[#92400E]">ครูอ้น (ผู้พัฒนา M1Pro):</strong> ขอบคุณที่ร่วมเดินทางไปด้วยกันครับ ขอให้น้องๆ ซ้อมอย่างมั่นใจและ<strong>สอบติด ม.1 โรงเรียนในฝันสมความตั้งใจนะครับ!</strong>
         </p>
       </div>
 
@@ -1672,13 +1734,13 @@
   <!-- ==================== ASK AI MORE MODAL ==================== -->
   <div id="askAiModal" role="dialog" aria-modal="true" aria-labelledby="askAiModalTitle" onclick="if(event.target===this) closeAskAiModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="editorial-card rounded-3xl max-w-md w-full p-5 shadow-2xl relative">
-      <button type="button" onclick="closeAskAiModal()" aria-label="ปิดหน้าต่างถามครูอ้น AI" class="touch-btn absolute top-3.5 right-3.5 w-11 h-11 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
+      <button type="button" onclick="closeAskAiModal()" aria-label="ปิดหน้าต่างถามพี่เหมียวติวเตอร์ AI" class="touch-btn absolute top-3.5 right-3.5 w-11 h-11 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
 
       <div class="flex items-center gap-2.5 mb-3 pr-12">
         <div class="w-10 h-10 rounded-xl p-0.5 bg-[#E0F2FE] border border-[#BAE6FD] flex-shrink-0">
-          <img src="assets/me.webp?v=2" width="40" height="40" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/me.png?v=2'">
+          <img src="assets/cat-tutor.webp?v=1" width="40" height="40" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/cat-tutor.png?v=1'">
         </div>
-        <h3 id="askAiModalTitle" class="font-extrabold text-base text-[#0F172A]">ถามครูอ้น AI เฉพาะข้อนี้</h3>
+        <h3 id="askAiModalTitle" class="font-extrabold text-base text-[#0F172A]">ถามพี่เหมียวติวเตอร์ AI เฉพาะข้อนี้</h3>
       </div>
 
       <div class="bg-[#FAF8F5] p-3 rounded-2xl mb-3 text-xs text-[#1E293B] border border-[#E2E8F0]">
@@ -1687,16 +1749,16 @@
       </div>
 
       <label for="modalAiQuestion" class="block text-xs font-semibold text-[#0F172A] mb-1.5">พิมพ์จุดที่สงสัย:</label>
-      <textarea id="modalAiQuestion" rows="3" placeholder="เช่น 'ช่วยอธิบายให้เข้าใจง่ายๆ หน่อยว่าทำไมให้ออกไม่ใช่ห.ร.ม. และ ค.ร.น.'..." class="w-full bg-white border border-[#CBD5E1] focus:border-[#0369A1] rounded-2xl p-3 text-sm text-[#0F172A] focus:outline-none mb-3 resize-none"></textarea>
+      <textarea id="modalAiQuestion" rows="3" placeholder="เช่น 'ช่วยอธิบายขั้นตอนการคำนวณข้อนี้แบบเข้าใจง่ายๆ หน่อย'..." class="w-full bg-white border border-[#CBD5E1] focus:border-[#0369A1] rounded-2xl p-3 text-sm text-[#0F172A] focus:outline-none mb-3 resize-none"></textarea>
 
       <button type="button" onclick="submitAskAi()" id="btnSubmitAi" class="touch-btn w-full min-h-[46px] bg-[#0369A1] hover:bg-[#075985] text-white font-bold py-2.5 rounded-xl text-sm flex items-center justify-center gap-1.5 shadow-sm">
         <span aria-hidden="true">🚀</span>
-        <span>ส่งคำถามให้ครูอ้น AI</span>
+        <span>ส่งคำถามให้พี่เหมียวติวเตอร์ AI</span>
       </button>
 
       <div id="modalAiResponseBox" class="hidden mt-4 pt-3 border-t border-[#E2E8F0] text-sm">
         <div class="text-[#075985] font-bold mb-1.5 flex items-center gap-1.5">
-          <span>👨‍🏫 คำตอบจากครูอ้น AI:</span>
+          <span>🐱 คำตอบจากพี่เหมียวติวเตอร์ AI:</span>
         </div>
         <div id="modalAiResponseText" class="text-[#1E293B] leading-relaxed bg-[#FAF8F5] p-3.5 rounded-2xl border border-[#E2E8F0] max-h-48 overflow-y-auto whitespace-pre-line"></div>
       </div>
@@ -1794,10 +1856,10 @@
 
   <!-- ==================== MOCK EXAM OVERLAY ==================== -->
   <div id="mockModal" role="dialog" aria-modal="true" aria-label="ห้องสอบจำลองเสมือนจริง" class="fixed inset-0 z-[60] bg-[#FAF8F5] hidden flex-col overflow-y-auto">
-    <div class="max-w-lg w-full mx-auto px-4 py-4 flex-1 flex flex-col">
+    <div class="max-w-lg lg:max-w-4xl w-full mx-auto px-3 sm:px-4 py-4 flex-1 flex flex-col">
 
       <!-- Setup screen: Official Digital Exam Cover Sheet -->
-      <div id="mockSetup" class="hidden space-y-4 pb-6">
+      <div id="mockSetup" class="hidden max-w-lg w-full mx-auto space-y-4 pb-6">
         <div class="flex justify-between items-center">
           <span id="mockSetupBadge" class="text-xs font-bold text-[#075985] bg-[#E0F2FE] border border-[#BAE6FD] px-3 py-1 rounded-full">
             ⏱️ ห้องสอบจำลองเสมือนจริง
@@ -1875,30 +1937,39 @@
           </button>
         </div>
 
-        <!-- Open Exam Envelope Buttons (Full PRO Mode — M1Pro Part A Standard) -->
+        <!-- Open Exam Envelope Buttons (Full PRO Mode — Shows Lock Badges for Free Users) -->
         <div id="mockFullStartBtns" class="space-y-2.5">
-          <button type="button" onclick="startMock('full')" class="touch-btn w-full min-h-[60px] text-left bg-[#0369A1] hover:bg-[#075985] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
-            <div>
-              <div class="font-extrabold text-sm">เปิดซองข้อสอบ: 🏆 จำลองสอบเข้า ม.1 รวม 5 วิชาหลัก (100 ข้อ)</div>
-              <div id="mockPartAInfo" class="text-xs text-sky-100 mt-0.5">สุ่ม 100 ข้อ (คณิต 20 / วิทย์ 20 / อังกฤษ 20 / ไทย 20 / สังคม 20) • จับเวลา 120 นาที</div>
+          <button type="button" id="btnMockFull" onclick="startMock('full')" class="group touch-btn w-full min-h-[60px] text-left bg-white hover:bg-[#0369A1] focus-visible:bg-[#0369A1] active:bg-[#075985] border border-[#E2E8F0] hover:border-[#0369A1] focus-visible:border-[#0369A1] rounded-2xl p-4 shadow-2xs hover:shadow-md transition-all duration-150 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-extrabold text-[#0F172A] group-hover:text-white group-focus-visible:text-white group-active:text-white text-sm flex items-center gap-1.5 flex-wrap transition-colors">
+                <span>🏆 จำลองสอบเข้า ม.1 รวม 5 วิชาหลัก (100 ข้อ)</span>
+                <span class="mock-pro-lock-badge hidden text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 rounded-full">🔒 PRO</span>
+              </div>
+              <div id="mockPartAInfo" class="text-xs text-[#475569] group-hover:text-sky-100 group-focus-visible:text-sky-100 group-active:text-sky-100 mt-0.5 transition-colors">สุ่ม 100 ข้อ (คณิต 20 / วิทย์ 20 / อังกฤษ 20 / ไทย 20 / สังคม 20) • จับเวลา 120 นาที</div>
             </div>
-            <span class="text-lg font-bold flex-shrink-0" aria-hidden="true">→</span>
+            <span class="mock-pro-arrow text-lg font-bold text-[#0369A1] group-hover:text-white group-focus-visible:text-white group-active:text-white group-hover:translate-x-0.5 transition-all flex-shrink-0" aria-hidden="true">→</span>
           </button>
 
-          <button type="button" onclick="startMock('gifted')" class="touch-btn w-full min-h-[60px] text-left editorial-card rounded-2xl p-4 hover:border-[#0369A1] flex items-center justify-between gap-3">
-            <div>
-              <div class="font-extrabold text-[#0F172A] text-sm">เปิดซองข้อสอบ: 🧪 เจาะลึกห้องเรียนพิเศษ Gifted วิทย์-คณิต (60 ข้อ)</div>
-              <div id="mockPartBInfo" class="text-xs text-[#475569] mt-0.5">สุ่ม 60 ข้อ (คณิตศาสตร์ 30 + วิทยาศาสตร์ 30) • เป้าหมาย ≥75% • จับเวลา 90 นาที</div>
+          <button type="button" id="btnMockGifted" onclick="startMock('gifted')" class="group touch-btn w-full min-h-[60px] text-left bg-white hover:bg-[#0369A1] focus-visible:bg-[#0369A1] active:bg-[#075985] border border-[#E2E8F0] hover:border-[#0369A1] focus-visible:border-[#0369A1] rounded-2xl p-4 shadow-2xs hover:shadow-md transition-all duration-150 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-extrabold text-[#0F172A] group-hover:text-white group-focus-visible:text-white group-active:text-white text-sm flex items-center gap-1.5 flex-wrap transition-colors">
+                <span>🧪 เจาะลึกห้องเรียนพิเศษ Gifted วิทย์-คณิต (60 ข้อ)</span>
+                <span class="mock-pro-lock-badge hidden text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 rounded-full">🔒 PRO</span>
+              </div>
+              <div id="mockPartBInfo" class="text-xs text-[#475569] group-hover:text-sky-100 group-focus-visible:text-sky-100 group-active:text-sky-100 mt-0.5 transition-colors">สุ่ม 60 ข้อ (คณิตศาสตร์ 30 + วิทยาศาสตร์ 30) • เป้าหมาย ≥75% • จับเวลา 90 นาที</div>
             </div>
-            <span class="text-lg font-bold text-[#0369A1] flex-shrink-0" aria-hidden="true">→</span>
+            <span class="mock-pro-arrow text-lg font-bold text-[#0369A1] group-hover:text-white group-focus-visible:text-white group-active:text-white group-hover:translate-x-0.5 transition-all flex-shrink-0" aria-hidden="true">→</span>
           </button>
 
-          <button type="button" onclick="startMock('english')" class="touch-btn w-full min-h-[60px] text-left editorial-card rounded-2xl p-4 hover:border-[#F59E0B] bg-[#FFFDF7] flex items-center justify-between gap-3">
-            <div>
-              <div class="font-extrabold text-[#0F172A] text-sm">เปิดซองข้อสอบ: 🇬🇧 เจาะลึกภาษาอังกฤษ ม.1 / ห้อง EP (30 ข้อ)</div>
-              <div id="mockAllInfo" class="text-xs text-[#475569] mt-0.5">สุ่ม 30 ข้อจากคลัง 60 ข้อ • เป้าหมาย ≥70% • จับเวลา 45 นาที</div>
+          <button type="button" id="btnMockEnglish" onclick="startMock('english')" class="group touch-btn w-full min-h-[60px] text-left bg-white hover:bg-[#0369A1] focus-visible:bg-[#0369A1] active:bg-[#075985] border border-[#E2E8F0] hover:border-[#0369A1] focus-visible:border-[#0369A1] rounded-2xl p-4 shadow-2xs hover:shadow-md transition-all duration-150 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-extrabold text-[#0F172A] group-hover:text-white group-focus-visible:text-white group-active:text-white text-sm flex items-center gap-1.5 flex-wrap transition-colors">
+                <span>🌍 เจาะลึกภาษาอังกฤษ ม.1 / ห้อง EP (30 ข้อ)</span>
+                <span class="mock-pro-lock-badge hidden text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 rounded-full">🔒 PRO</span>
+              </div>
+              <div id="mockAllInfo" class="text-xs text-[#475569] group-hover:text-sky-100 group-focus-visible:text-sky-100 group-active:text-sky-100 mt-0.5 transition-colors">สุ่ม 30 ข้อจากคลัง 60 ข้อ • เป้าหมาย ≥70% • จับเวลา 45 นาที</div>
             </div>
-            <span class="text-lg font-bold text-[#F59E0B] flex-shrink-0" aria-hidden="true">→</span>
+            <span class="mock-pro-arrow text-lg font-bold text-[#0369A1] group-hover:text-white group-focus-visible:text-white group-active:text-white group-hover:translate-x-0.5 transition-all flex-shrink-0" aria-hidden="true">→</span>
           </button>
         </div>
       </div>
@@ -1936,8 +2007,96 @@
           <button type="button" id="mockPrevBtn" onclick="mockGo(-1)" class="touch-btn min-h-[46px] bg-white border border-[#CBD5E1] text-[#0F172A] text-sm font-bold py-2.5 rounded-xl disabled:opacity-45 disabled:cursor-not-allowed">← ก่อนหน้า</button>
           <button type="button" id="mockNextBtn" onclick="mockGo(1)" class="touch-btn min-h-[46px] bg-[#0369A1] hover:bg-[#075985] text-white text-sm font-bold py-2.5 rounded-xl">ถัดไป →</button>
         </div>
-        <div class="text-xs font-semibold text-[#475569] mb-2">กระดาษคำตอบ (แตะหมายเลขเพื่อข้ามข้อ)</div>
-        <div id="mockPalette" class="flex flex-wrap gap-2 pb-6"></div>
+
+        <!-- OFFICIAL OMR 2B OBJECTIVE ANSWER SHEET (2-Way Sync) -->
+        <section id="mockOmrSheetCard" class="omr-paper text-[#0F172A] rounded-3xl border-2 border-[#CBD5E1] shadow-sm overflow-hidden mb-6" aria-label="กระดาษคำตอบแบบปรนัย OMR 2B">
+          <div class="p-3.5 sm:p-4 border-b-2 border-[#1E293B] bg-white/95 space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+              <!-- Round M1 OMR 2B Official Seal -->
+              <div class="flex items-center justify-between sm:justify-start gap-2.5 flex-shrink-0">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#0369A1] to-[#075985] border-2 border-[#F59E0B] text-white flex flex-col items-center justify-center shadow-xs flex-shrink-0">
+                    <span class="text-sm font-black leading-none tracking-tight">M1</span>
+                    <span class="text-[8px] font-bold tracking-widest text-[#FDE68A] mt-0.5">OMR 2B</span>
+                  </div>
+                  <div class="sm:hidden min-w-0">
+                    <div class="text-sm font-black text-[#0F172A] leading-tight">กระดาษคำตอบแบบปรนัย</div>
+                    <div id="mockOmrMobileProgress" class="text-[11px] font-bold text-[#0369A1] font-num tabular-nums mt-0.5">ฝนแล้ว 0 / 0 ข้อ</div>
+                  </div>
+                </div>
+                <button type="button" id="btnToggleMockOmrBody" onclick="toggleMockOmrCollapse()" class="sm:hidden touch-btn min-h-[34px] px-2.5 py-1 rounded-xl border border-[#CBD5E1] bg-[#FAF8F5] text-[#334155] text-[11px] font-bold whitespace-nowrap">
+                  ซ่อนกระดาษ ▲
+                </button>
+              </div>
+
+              <!-- Rounded Official Candidate Info Box -->
+              <div class="flex-1 min-w-0">
+                <div class="hidden sm:flex items-center justify-between gap-2 mb-1">
+                  <h4 class="text-sm font-black tracking-tight text-[#0F172A]">กระดาษคำตอบแบบปรนัย (OMR 2B)</h4>
+                  <span class="text-[11px] font-bold text-[#075985] bg-[#E0F2FE]/80 border border-[#BAE6FD] px-2.5 py-0.5 rounded-full">
+                    แตะวงกลม ก ข ค ง เพื่อฝนดินสอ 2B • แตะเลขข้อเพื่อข้ามข้อ
+                  </span>
+                </div>
+                <div class="rounded-2xl border-2 border-[#1E293B] bg-white px-3 py-2 text-[11px] sm:text-xs space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+                    <div class="truncate">
+                      <span class="font-bold text-[#64748B]">ชื่อผู้สอบ:</span>
+                      <span id="mockOmrSignerName" class="font-extrabold text-[#0F172A] border-b border-dotted border-[#94A3B8] px-1.5">ผู้สอบ</span>
+                    </div>
+                    <div class="truncate">
+                      <span class="font-bold text-[#64748B]">เป้าหมาย:</span>
+                      <span id="mockOmrTargetMajor" class="font-extrabold text-[#075985] border-b border-dotted border-[#94A3B8] px-1.5">สอบเข้า ม.1</span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+                    <div class="truncate">
+                      <span class="font-bold text-[#64748B]">ชุดข้อสอบ:</span>
+                      <span id="mockOmrSetLabel" class="font-bold text-[#334155]">ห้องสอบจำลอง M1Pro</span>
+                    </div>
+                    <div id="mockOmrProgressText" class="font-extrabold font-num tabular-nums text-[#0F172A]">ฝนแล้ว 0 / 0 ข้อ</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress Bar + Unanswered Quick Filters -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div class="flex items-center gap-2 flex-1 min-w-[140px]">
+                <div class="flex-1 h-2 bg-[#E2E8F0] rounded-full overflow-hidden">
+                  <div id="mockOmrProgressBar" class="h-full bg-[#0369A1] rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <span id="mockOmrPct" class="font-extrabold font-num tabular-nums text-[#0369A1]">0%</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" id="btnMockOmrFilterAll" onclick="setMockOmrMissingFilter(false)" class="touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#0F172A] text-white">
+                  ทั้งหมด
+                </button>
+                <button type="button" id="btnMockOmrFilterMissing" onclick="setMockOmrMissingFilter(true)" class="touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#FEF9EF] text-[#92400E] border border-[#FDE68A]">
+                  ไฮไลต์ข้อว่าง (<span id="mockOmrMissingCount" class="font-num tabular-nums">0</span>)
+                </button>
+                <button type="button" id="btnMockOmrJumpMissing" onclick="jumpToNextMissingMockQ()" class="touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#E0F2FE]/90 text-[#075985] border border-[#BAE6FD]">
+                  ไปข้อว่างถัดไป →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- OMR Multi-Column Bubble Grid -->
+          <div id="mockOmrBody" class="p-2.5 sm:p-4">
+            <div id="mockPalette" class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3"></div>
+          </div>
+
+          <!-- Classic OMR Footer Timing Marks -->
+          <div class="px-3.5 py-2 bg-[#F8FAFC] border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] text-[#64748B] font-semibold">
+            <div class="flex items-center gap-1" aria-hidden="true">
+              <span class="inline-block w-3 h-1.5 bg-[#0F172A]"></span>
+              <span class="inline-block w-2 h-1.5 bg-[#0F172A]"></span>
+              <span class="inline-block w-3 h-1.5 bg-[#0F172A]"></span>
+              <span class="ml-1 font-num tracking-wider">M1PRO-OMR-FORM-2569</span>
+            </div>
+            <span>แตะวงเดิมซ้ำเพื่อลบคำตอบ • แตะเลขข้อเพื่อเปิดโจทย์</span>
+          </div>
+        </section>
       </div>
 
       <!-- Result screen -->
@@ -1956,6 +2115,32 @@
         </div>
         <div id="mockBreakdown" class="editorial-card rounded-3xl p-4 space-y-3 text-xs"></div>
 
+        <!-- Post-Submit Graded OMR 2B Sheet (Green = Correct, Red = Wrong, Green Ring = Answer Key) -->
+        <section id="mockResultOmrSection" class="omr-paper rounded-3xl border-2 border-[#CBD5E1] shadow-sm overflow-hidden">
+          <div class="p-3.5 sm:p-4 bg-white/95 border-b border-[#CBD5E1] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#0369A1] to-[#075985] border border-[#F59E0B] text-white text-[10px] font-black flex items-center justify-center flex-shrink-0">OMR</span>
+                <div>
+                  <h4 class="text-xs sm:text-sm font-extrabold text-[#0F172A] leading-tight">ใบตรวจกระดาษคำตอบแบบปรนัย (OMR 2B)</h4>
+                  <p class="text-[11px] text-[#64748B]">เห็นภาพรวมทุกข้อที่ฝนถูก/ผิด และเฉลยที่ถูกต้องในใบเดียว</p>
+                </div>
+              </div>
+              <button type="button" id="btnToggleResultOmr" onclick="toggleResultOmrCollapse()" class="touch-btn min-h-[34px] px-3 py-1 rounded-xl border border-[#CBD5E1] bg-[#FAF8F5] hover:bg-[#F1F5F9] text-[#334155] text-xs font-bold">
+                ซ่อนใบตรวจ ▲
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold pt-1">
+              <span class="inline-flex items-center gap-1.5 text-emerald-700"><span class="omr-sheet-bubble grade-correct !w-4 !h-4 !text-[9px]">ก</span> ฝนถูก</span>
+              <span class="inline-flex items-center gap-1.5 text-rose-700"><span class="omr-sheet-bubble grade-wrong !w-4 !h-4 !text-[9px]">ข</span> ฝนผิด</span>
+              <span class="inline-flex items-center gap-1.5 text-emerald-800"><span class="omr-sheet-bubble grade-key !w-4 !h-4 !text-[9px]">ค</span> เฉลยที่ถูก</span>
+            </div>
+          </div>
+          <div id="mockResultOmrBody" class="p-2.5 sm:p-4">
+            <div id="mockResultOmrGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3"></div>
+          </div>
+        </section>
+
         <!-- Post-Trial Upgrade CTA Card (Shown only after Free Mini Mock — P2-1) -->
         <div id="mockTrialUpgradeBox" class="hidden editorial-card rounded-3xl p-4 bg-gradient-to-br from-[#FFFDF7] to-[#FEF9EF] border-2 border-[#F59E0B] space-y-2.5">
           <div class="flex items-start gap-2.5">
@@ -1963,7 +2148,7 @@
             <div>
               <div class="font-extrabold text-sm text-[#0F172A]">ทดลอง Mini Mock 5 ข้อครบแล้ว — พร้อมลุยสนามใหญ่หรือยังครับ?</div>
               <p class="text-xs text-[#78350F] mt-0.5 leading-relaxed">
-                อัปเกรด <strong>แพ็ก M1Pro PRO 199 ฿</strong> เพื่อปลดล็อกห้องสอบจำลองเต็มรูปแบบ (ครบ 4 วิชา สอบเข้า ม.1 • 300 ข้อ) + ทำข้อสอบไม่อั้น + ตรวจเกณฑ์ผ่าน 3 หมวด ม.1
+                อัปเกรด <strong>แพ็ก M1Pro PRO</strong> เพื่อปลดล็อกห้องสอบจำลองเต็มรูปแบบ (ครบ 5 วิชาหลัก สอบเข้า ม.1 • 300 ข้อ) + ทำข้อสอบไม่อั้น + ตรวจเกณฑ์ผ่านทุกชุด
               </p>
             </div>
           </div>
@@ -2013,15 +2198,15 @@
         <button type="button" onclick="closeProfileModal()" aria-label="ปิดหน้าต่างข้อมูลโปรไฟล์" class="touch-btn w-11 h-11 rounded-full bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
       </div>
 
-      <!-- Warm Welcome Greeting from Kru Aon -->
+      <!-- Warm Welcome Greeting -->
       <div id="profileKruAonGreeting" class="bg-[#FEF9EF] border border-[#FDE68A] rounded-2xl p-3 mb-3.5 flex items-start gap-2.5">
         <div class="w-10 h-10 rounded-xl p-0.5 bg-white border border-[#FDE68A] flex-shrink-0">
-          <img src="assets/me.webp?v=2" width="40" height="40" loading="lazy" decoding="async" alt="ครูอ้น จิรวัฒน์" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/me.png?v=2'">
+          <img src="assets/cat-tutor.webp?v=1" width="40" height="40" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/cat-tutor.png?v=1'">
         </div>
         <div class="min-w-0 flex-1 text-xs leading-relaxed">
-          <div class="font-extrabold text-[#92400E]">👋 สวัสดีครับผู้สอบ! ยินดีต้อนรับสู่ M1Pro</div>
+          <div class="font-extrabold text-[#92400E]">👋 สวัสดีครับ! ยินดีต้อนรับสู่ M1Pro</div>
           <p id="profileModalDesc" class="text-[#78350F] mt-0.5">
-            สนามซ้อมสอบเข้า ม.1 โดยครูอ้น — ตั้งชื่อในทำเนียบ เลือกเป้าหมายห้องเรียน (Gifted / EP / ห้องปกติ) แค่ครั้งเดียว (10 วินาที) เพื่อคำนวณเกณฑ์ผ่านเป้าหมายให้อัตโนมัติครับ!
+            ตั้งชื่อในทำเนียบ เลือกเป้าหมายห้องเรียน (Gifted / EP / ห้องปกติ) แค่ครั้งเดียว (10 วินาที) เพื่อคำนวณเกณฑ์ผ่านเป้าหมายให้อัตโนมัติครับ!
           </p>
         </div>
       </div>
@@ -2434,6 +2619,44 @@
       }
     }
 
+    function clearM1ProLocalAccountCache() {
+      const keysToClear = [
+        'm1pro_pro',
+        'm1pro_credits',
+        'm1pro_user_name',
+        'm1pro_user_major',
+        'm1pro_user_area',
+        'm1pro_profile_onboarded',
+        'm1pro_stats',
+        'm1pro_wrong_bank',
+        'm1pro_bookmarks',
+        'm1pro_subject_stats',
+        'm1pro_quota_date',
+        'm1pro_quota_left',
+        'm1pro_answered_today',
+        'm1pro_answered_today_date',
+        'm1pro_last_uid'
+      ];
+      keysToClear.forEach(k => {
+        try { localStorage.removeItem(k); } catch {}
+      });
+      candidateName = 'นักเรียนเตรียมสอบ ม.1 (คุณเอง)';
+      candidateMajor = 'ห้องเรียนพิเศษ Gifted (วิทย์-คณิต)';
+      candidateArea = 'เตรียมสอบเข้า ม.1 โรงเรียนดัง';
+      isProfileCompleted = false;
+      isUserPro = false;
+      userCredits = 0;
+      userStreak = 1;
+      unlockedMajors = [];
+      myStats = { answered: 0, correct: 0 };
+      wrongBank = {};
+      bookmarkBank = [];
+      subjectStats = {};
+      answeredTodayIds = [];
+      const streakEl = document.getElementById('streakCount');
+      if (streakEl) streakEl.innerText = '1';
+    }
+
     async function switchM1ProAccount() {
       const btn = document.getElementById('btnSwitchAccount');
       if (btn) {
@@ -2445,8 +2668,7 @@
       } catch (err) {
         console.warn('Logout request note:', err);
       }
-      localStorage.removeItem('m1pro_pro');
-      localStorage.removeItem('m1pro_credits');
+      clearM1ProLocalAccountCache();
       window.location.href = '/login?next=/M1Pro';
     }
 
@@ -2501,6 +2723,12 @@
         }
 
         cloudUser = data.user;
+        // Isolate multi-account data on the same device: if a DIFFERENT user signed in, wipe previous account's localStorage cache!
+        const prevCachedUid = localStorage.getItem('m1pro_last_uid');
+        if (prevCachedUid && prevCachedUid !== cloudUser.id) {
+          clearM1ProLocalAccountCache();
+        }
+        try { localStorage.setItem('m1pro_last_uid', cloudUser.id); } catch {}
         const providerMeta = getAuthProviderMeta(cloudUser);
         saveLastAuthProvider(providerMeta.key);
         updateCloudAuthUI(
@@ -4403,7 +4631,7 @@
           perksEl.innerHTML = `
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>เติมเครดิตซ้อมทำข้อสอบเพิ่มทันที <strong>+100 ข้อ</strong> (ใช้ได้ครบแกนหลัก 300 ข้อ: 5 วิชาหลัก ครบ 4 วิชา + ห้องเรียนพิเศษ วิชาการศึกษา)</span>
+              <span>เติมเครดิตซ้อมทำข้อสอบเพิ่มทันที <strong>+100 ข้อ</strong> (ใช้ได้ครบคลัง 300 ข้อ ทั้ง 5 วิชาหลักสอบเข้า ม.1)</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
@@ -4441,15 +4669,15 @@
           perksEl.innerHTML = `
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อกทำข้อสอบเข้า ม.1 <strong>ไม่อั้นครบ 4 วิชา (300 ข้อ)</strong> คิดวิเคราะห์ • ภาษาไทย • ภาษาอังกฤษ • 5 วิชาหลักสอบเข้า ม.1 ตลอดฤดูกาลสอบ 2569–2570</span>
+              <span>ปลดล็อกทำข้อสอบเข้า ม.1 <strong>ไม่อั้นครบ 5 วิชาหลัก (300 ข้อ)</strong> คณิตศาสตร์ • วิทยาศาสตร์ • ภาษาอังกฤษ • ภาษาไทย • สังคมศึกษา</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อก <strong>ห้องสอบจำลองเสมือนจริง (จับเวลา)</strong> พร้อมสรุปผลผ่าน-ไม่ผ่านตามเกณฑ์ 3 หมวด ม.1 (60%/65% • 50% • 60%)</span>
+              <span>ปลดล็อก <strong>ห้องสอบจำลองเสมือนจริง (จับเวลา)</strong> พร้อมกระดาษคำตอบ OMR 2B และสรุปผลผ่าน-ไม่ผ่านทันที</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อก <strong>เฉลย 4 มิติชี้จุดหลอก + ติวเตอร์ AI ม.1</strong> ช่วยอธิบายสูตรลัดและมาตราสำคัญได้ทันที</span>
+              <span>ปลดล็อก <strong>เฉลย 4 มิติชี้จุดหลอก</strong> สูตรลัดและคีย์เวิร์ดเข้าห้องสอบครบทุกข้อ</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
@@ -5257,7 +5485,7 @@
 
       const btn = document.getElementById('btnSubmitAi');
       btn.disabled = true;
-      btn.innerText = '🤖 กำลังประมวลผลกับครูอ้น AI...';
+      btn.innerText = '🐱 กำลังประมวลผลกับพี่เหมียวติวเตอร์ AI...';
 
       const q = activeQuestions[currentQuestionIndex];
       const v = q && q._verified ? q._verified : null;
@@ -5296,8 +5524,8 @@
         } else if (res.status === 401 || res.status === 429) {
           authBlocked = true;
           reply = data?.error || (res.status === 401
-            ? '🔐 กรุณาเข้าสู่ระบบด้วย LINE หรือ Google ก่อนใช้งานครูอ้น AI ติวเตอร์ครับ'
-            : '⏳ ใช้งานครูอ้น AI ถี่เกินไป กรุณารอสักครู่แล้วลองใหม่ครับ');
+            ? '🔐 กรุณาเข้าสู่ระบบด้วย LINE หรือ Google ก่อนใช้งานพี่เหมียวติวเตอร์ AI ครับ'
+            : '⏳ ใช้งานพี่เหมียวติวเตอร์ AI ถี่เกินไป กรุณารอสักครู่แล้วลองใหม่ครับ');
           showToast(reply, 'warning');
         }
       } catch (err) {
@@ -5312,14 +5540,14 @@
       document.getElementById('modalAiResponseText').innerText = reply;
       document.getElementById('modalAiResponseBox').classList.remove('hidden');
       btn.disabled = false;
-      btn.innerHTML = '<span aria-hidden="true">🚀</span><span>ส่งคำถามให้ครูอ้น AI</span>';
+      btn.innerHTML = '<span aria-hidden="true">🚀</span><span>ส่งคำถามให้พี่เหมียวติวเตอร์ AI</span>';
     }
 
     function fallbackAiAnswer(query, q) {
       const legal = q.legalRef || 'หลักสูตรมาตรฐานสอบเข้า ม.1';
       const kc = (q.aiExplanation && q.aiExplanation.keyConcept) || 'จับคีย์เวิร์ดหลักของคำถามให้แม่นยำ';
       const trick = (q.aiExplanation && q.aiExplanation.tutorTrick) || 'ตัดช้อยส์ที่บิดคำออกก่อนเสมอ';
-      return `[ครูอ้น AI ติวเตอร์ ตอบคำถาม: "${query}"]\n\nสำหรับข้อนี้ คีย์เวิร์ดสำคัญตาม ${legal} คือข้อสอบต้องการวัดความเข้าใจเรื่อง "${q.subtopic}" ครับ!\n\nจุดที่คนชอบจำสับสนคือ:\n${kc}\n\nจำทริคนี้ไว้เลยครับ: "${trick}" ถ้าเจอช้อยส์ที่พยายามบิดคำ ให้ตัดตัวเลือกลวงออกทันทีครับผู้สอบ!`;
+      return `[พี่เหมียวติวเตอร์ AI ตอบคำถาม: "${query}"]\n\nสำหรับข้อนี้ คีย์เวิร์ดสำคัญตาม ${legal} คือข้อสอบต้องการวัดความเข้าใจเรื่อง "${q.subtopic}" ครับ!\n\nจุดที่คนชอบจำสับสนคือ:\n${kc}\n\nจำทริคนี้ไว้เลยครับ: "${trick}" ถ้าเจอช้อยส์ที่พยายามบิดคำ ให้ตัดตัวเลือกลวงออกทันทีครับ!`;
     }
 
     // --- TUTOR AI CHAT TAB ---
@@ -5345,11 +5573,11 @@
       typingDiv.className = 'flex items-start gap-2.5';
       typingDiv.innerHTML = `
         <div class="w-8 h-8 rounded-xl overflow-hidden flex-shrink-0 border border-[#BAE6FD]">
-          <img src="assets/me.webp?v=2" width="32" height="32" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover" onerror="this.src='assets/me.png?v=2'">
+          <img src="assets/cat-tutor.webp?v=1" width="32" height="32" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover" onerror="this.src='assets/cat-tutor.png?v=1'">
         </div>
         <div class="bg-[#FAF8F5] text-[#075985] text-xs font-semibold p-3 rounded-2xl rounded-tl-none border border-[#E2E8F0] flex items-center gap-2">
           <span class="inline-block w-2 h-2 rounded-full bg-[#0369A1] animate-ping"></span>
-          <span>ครูอ้น AI กำลังพิมพ์คำตอบ...</span>
+          <span>พี่เหมียวติวเตอร์ AI กำลังพิมพ์คำตอบ...</span>
         </div>
       `;
       history.appendChild(typingDiv);
@@ -5370,8 +5598,8 @@
         } else if (res.status === 401 || res.status === 429) {
           chatAuthBlocked = true;
           tutorReply = data?.error || (res.status === 401
-            ? '🔐 กรุณาเข้าสู่ระบบด้วย LINE หรือ Google ก่อนใช้งานครูอ้น AI ติวเตอร์ครับ (กดปุ่มเข้าสู่ระบบที่มุมขวาบนได้เลย)'
-            : '⏳ ใช้งานครูอ้น AI ถี่เกินไป กรุณารอสักครู่แล้วลองใหม่ครับ');
+            ? '🔐 กรุณาเข้าสู่ระบบด้วย LINE หรือ Google ก่อนใช้งานพี่เหมียวติวเตอร์ AI ครับ (กดปุ่มเข้าสู่ระบบที่มุมขวาบนได้เลย)'
+            : '⏳ ใช้งานพี่เหมียวติวเตอร์ AI ถี่เกินไป กรุณารอสักครู่แล้วลองใหม่ครับ');
           showToast(tutorReply, 'warning');
         }
       } catch (e) {
@@ -5379,7 +5607,7 @@
       }
 
       if (!tutorReply && !chatAuthBlocked) {
-        tutorReply = `เรื่องที่ผู้สอบถามมาออกข้อสอบเข้า ม.1บ่อยมากครับ! จำคีย์เวิร์ดสั้นๆ เข้าห้องสอบได้เลย:\n\n• วินัยไม่ร้ายแรง: ภาคทัณฑ์ ตัดเงินเดือน ลดเงินเดือน\n• วินัยร้ายแรง: ปลดออก (ได้เงินบำเหน็จบำนาญ) vs ไล่ออก (ไม่ได้เงินเลย)\n\nมีจุดไหนในเป้าหมายห้องเรียนหรือวิชากฎหมายที่ยังไม่มั่นใจ บอกครูอ้นได้เลยนะครับ!`;
+        tutorReply = `เรื่องที่ถามมาออกสอบเข้า ม.1 บ่อยมากครับ! แนะนำจับคีย์เวิร์ดหลักของโจทย์และฝึกตัดตัวเลือกหลอกทีละข้อครับ`;
       }
 
       const indicator = document.getElementById('tutorTypingIndicator');
@@ -5389,7 +5617,7 @@
       tutorDiv.className = 'flex items-start gap-2.5';
       const avatarWrap = document.createElement('div');
       avatarWrap.className = 'w-8 h-8 rounded-xl overflow-hidden flex-shrink-0 border border-[#BAE6FD]';
-      avatarWrap.innerHTML = '<img src="assets/me.webp?v=2" width="32" height="32" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover" onerror="this.src=\'assets/me.png?v=2\'">';
+      avatarWrap.innerHTML = '<img src="assets/cat-tutor.webp?v=1" width="32" height="32" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover" onerror="this.src=\'assets/cat-tutor.png?v=1\'">';
       const replyBubble = document.createElement('div');
       replyBubble.className = 'bg-[#FAF8F5] text-[#1E293B] p-3.5 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed border border-[#E2E8F0] whitespace-pre-line';
       replyBubble.innerText = tutorReply;
@@ -5511,9 +5739,9 @@
       const partAEl = document.getElementById('mockPartAInfo');
       const partBEl = document.getElementById('mockPartBInfo');
       const allEl = document.getElementById('mockAllInfo');
-      if (partAEl) partAEl.innerText = `สุ่ม 100 ข้อ (คิดวิเคราะห์+ไทย 50 / อังกฤษ 25 / 5 วิชาหลัก ม.1 25) • จับเวลา 180 นาที`;
-      if (partBEl) partBEl.innerText = `สุ่ม 25 ข้อจากคลังกฎหมาย ม.1 ${coreCounts.partA_law || 120} ข้อ • เกณฑ์ผ่าน 60% • จับเวลา 30 นาที`;
-      if (allEl) allEl.innerText = `สุ่ม 25 ข้อจากคลังภาษาอังกฤษ ${coreCounts.partA_english || 100} ข้อ • เกณฑ์ผ่าน 50% • จับเวลา 30 นาที`;
+      if (partAEl) partAEl.innerText = `สุ่ม 100 ข้อ (คณิต 20 / วิทย์ 20 / อังกฤษ 20 / ไทย 20 / สังคม 20) • จับเวลา 120 นาที`;
+      if (partBEl) partBEl.innerText = `สุ่ม 60 ข้อ (คณิตศาสตร์ 30 + วิทยาศาสตร์ 30) • เป้าหมาย ≥75% • จับเวลา 90 นาที`;
+      if (allEl) allEl.innerText = `สุ่ม 30 ข้อจากคลังภาษาอังกฤษ ${coreCounts.english || 60} ข้อ • เป้าหมาย ≥70% • จับเวลา 45 นาที`;
       const signerInput = document.getElementById('mockCoverSignerInput');
       const meta = document.getElementById('mockCoverCandidateMeta');
       if (signerInput) signerInput.value = candidateName.replace(' (คุณเอง)', '');
@@ -5592,14 +5820,28 @@
           mock.timerId = null;
         }
         const minutes = isTrial ? 5 : (pool.length >= 100 ? 120 : Math.max(1, Math.ceil(pool.length * 1.5)));
+        const scopeLabel = isTrial
+          ? `Mini Mock ทดลองฟรี (${pool.length} ข้อ)`
+          : scope === 'gifted'
+            ? `เจาะลึก Gifted วิทย์-คณิต (${pool.length} ข้อ)`
+            : scope === 'english'
+              ? `เจาะลึกภาษาอังกฤษ / ห้อง EP (${pool.length} ข้อ)`
+              : `จำลองสอบเข้า ม.1 รวม 5 วิชาหลัก (${pool.length} ข้อ)`;
         pool.forEach(item => {
           if (item) {
             item._mockChoiceOrder = buildChoiceOrder(item.options, shuffleChoicesEnabled);
           }
         });
-        mock = { qs: pool, answers: new Array(pool.length).fill(null), idx: 0, endAt: Date.now() + minutes * 60000, timerId: null, isTrial, majorKey, signerName: signedName, submitting: false };
+        mockOmrHighlightMissing = false;
+        mockOmrCollapsed = false;
+        mockResultOmrCollapsed = false;
+        mock = { qs: pool, answers: new Array(pool.length).fill(null), idx: 0, endAt: Date.now() + minutes * 60000, timerId: null, isTrial, majorKey, signerName: signedName, scopeLabel, submitting: false };
         mock.timerId = setInterval(tickMock, 1000);
         document.getElementById('mockQTotal').innerText = pool.length;
+        const omrBody = document.getElementById('mockOmrBody');
+        const omrToggleBtn = document.getElementById('btnToggleMockOmrBody');
+        if (omrBody) omrBody.classList.remove('hidden');
+        if (omrToggleBtn) omrToggleBtn.innerText = 'ซ่อนกระดาษ ▲';
         updateDynamicWatermarks();
         showMockScreen('mockExam');
         tickMock();
@@ -5646,17 +5888,7 @@
         box.appendChild(b);
       });
 
-      const pal = document.getElementById('mockPalette');
-      pal.innerHTML = '';
-      mock.qs.forEach((_, i) => {
-        const p = document.createElement('button');
-        p.type = 'button';
-        const cur = i === mock.idx, ans = mock.answers[i] !== null;
-        p.className = 'touch-btn w-10 h-10 rounded-full text-xs font-bold font-num tabular-nums border-2 ' + (cur ? 'border-[#0369A1] bg-[#0369A1] text-white' : ans ? 'border-[#0F172A] bg-[#0F172A] text-white' : 'border-[#CBD5E1] bg-white text-[#475569]');
-        p.innerText = i + 1;
-        p.onclick = () => { mock.idx = i; renderMock(); };
-        pal.appendChild(p);
-      });
+      renderMockOmrSheet();
 
       // Update Prev / Next -> Submit button dynamically
       const prevBtn = document.getElementById('mockPrevBtn');
@@ -5679,6 +5911,316 @@
         }
       }
     }
+
+    let mockOmrHighlightMissing = false;
+    let mockOmrCollapsed = false;
+    let mockResultOmrCollapsed = false;
+    let lastGradedOmrState = null;
+
+    const OMR_CHOICE_META = [
+      { th: 'ก', en: 'A' },
+      { th: 'ข', en: 'B' },
+      { th: 'ค', en: 'C' },
+      { th: 'ง', en: 'D' }
+    ];
+
+    function getMockChoiceOrderSafe(q) {
+      if (q && Array.isArray(q._mockChoiceOrder) && q._mockChoiceOrder.length === (q.options || []).length) {
+        return q._mockChoiceOrder;
+      }
+      return (q && Array.isArray(q.options) ? q.options : [0, 1, 2, 3]).map((_, idx) => idx);
+    }
+
+    function getOmrColumnLayout(total) {
+      const isDesktop = window.innerWidth >= 1024;
+      if (total <= 10) return { cols: 1, gridClass: 'grid grid-cols-1 max-w-xs mx-auto gap-2.5' };
+      if (!isDesktop) return { cols: 2, gridClass: 'grid grid-cols-2 gap-2' };
+      if (total <= 30) return { cols: 2, gridClass: 'grid grid-cols-2 gap-3 max-w-xl mx-auto' };
+      if (total <= 60) return { cols: 3, gridClass: 'grid grid-cols-3 gap-3' };
+      return { cols: 4, gridClass: 'grid grid-cols-4 gap-3' };
+    }
+
+    function setMockOmrMissingFilter(enable) {
+      mockOmrHighlightMissing = Boolean(enable);
+      renderMockOmrSheet();
+    }
+
+    function toggleMockOmrCollapse() {
+      mockOmrCollapsed = !mockOmrCollapsed;
+      const body = document.getElementById('mockOmrBody');
+      const btn = document.getElementById('btnToggleMockOmrBody');
+      if (body) body.classList.toggle('hidden', mockOmrCollapsed);
+      if (btn) btn.innerText = mockOmrCollapsed ? 'กางกระดาษ ▼' : 'ซ่อนกระดาษ ▲';
+    }
+
+    function toggleResultOmrCollapse() {
+      mockResultOmrCollapsed = !mockResultOmrCollapsed;
+      const body = document.getElementById('mockResultOmrBody');
+      const btn = document.getElementById('btnToggleResultOmr');
+      if (body) body.classList.toggle('hidden', mockResultOmrCollapsed);
+      if (btn) btn.innerText = mockResultOmrCollapsed ? 'กางใบตรวจ ▼' : 'ซ่อนใบตรวจ ▲';
+    }
+
+    function jumpToNextMissingMockQ() {
+      if (!mock || !mock.qs || mock.qs.length === 0) return;
+      const total = mock.qs.length;
+      for (let offset = 1; offset <= total; offset++) {
+        const idx = (mock.idx + offset) % total;
+        if (mock.answers[idx] === null) {
+          mock.idx = idx;
+          renderMock();
+          const modal = document.getElementById('mockModal');
+          if (modal) modal.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+      }
+      showToast('🎉 ฝนคำตอบครบทุกข้อแล้ว พร้อมกดส่งข้อสอบได้เลยครับ!', 'success');
+    }
+
+    function renderMockOmrSheet() {
+      if (!mock || !Array.isArray(mock.qs)) return;
+      const total = mock.qs.length;
+      const answeredCount = mock.answers.filter(a => a !== null).length;
+      const missingCount = total - answeredCount;
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+      const signerEl = document.getElementById('mockOmrSignerName');
+      const majorEl = document.getElementById('mockOmrTargetMajor');
+      const setEl = document.getElementById('mockOmrSetLabel');
+      const progEl = document.getElementById('mockOmrProgressText');
+      const mobProgEl = document.getElementById('mockOmrMobileProgress');
+      const barEl = document.getElementById('mockOmrProgressBar');
+      const pctEl = document.getElementById('mockOmrPct');
+      const missEl = document.getElementById('mockOmrMissingCount');
+      const btnAll = document.getElementById('btnMockOmrFilterAll');
+      const btnMiss = document.getElementById('btnMockOmrFilterMissing');
+
+      if (signerEl) signerEl.innerText = mock.signerName || candidateName.replace(' (คุณเอง)', '') || 'ผู้สอบ';
+      if (majorEl) majorEl.innerText = candidateMajor || 'สอบเข้า ม.1';
+      if (setEl) setEl.innerText = mock.scopeLabel || `ห้องสอบจำลอง M1Pro (${total} ข้อ)`;
+      if (progEl) progEl.innerText = `ฝนแล้ว ${answeredCount} / ${total} ข้อ`;
+      if (mobProgEl) mobProgEl.innerText = `ฝนแล้ว ${answeredCount} / ${total} ข้อ (${pct}%)`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (pctEl) pctEl.innerText = `${pct}%`;
+      if (missEl) missEl.innerText = String(missingCount);
+
+      if (btnAll) {
+        btnAll.className = mockOmrHighlightMissing
+          ? 'touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#F1F5F9] text-[#334155]'
+          : 'touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#0F172A] text-white';
+      }
+      if (btnMiss) {
+        btnMiss.className = mockOmrHighlightMissing
+          ? 'touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#F59E0B] text-[#0F172A] border border-[#D97706]'
+          : 'touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#FEF9EF] text-[#92400E] border border-[#FDE68A]';
+      }
+
+      const pal = document.getElementById('mockPalette');
+      if (!pal) return;
+      const layout = getOmrColumnLayout(total);
+      pal.className = layout.gridClass;
+      pal.innerHTML = '';
+
+      const rowsPerCol = Math.ceil(total / layout.cols);
+      const frag = document.createDocumentFragment();
+
+      for (let c = 0; c < layout.cols; c++) {
+        const start = c * rowsPerCol;
+        const end = Math.min(total, start + rowsPerCol);
+        if (start >= total) break;
+
+        const colCard = document.createElement('div');
+        colCard.className = 'rounded-2xl border border-[#CBD5E1] bg-white overflow-hidden';
+
+        const header = document.createElement('div');
+        header.className = 'grid grid-cols-[28px_1fr] sm:grid-cols-[34px_1fr] items-center bg-[#F1F5F9] border-b border-[#CBD5E1] px-1 sm:px-1.5 py-1.5 text-center';
+        header.innerHTML = `
+          <div class="text-[10px] font-extrabold text-[#64748B]">ข้อ</div>
+          <div class="grid grid-cols-4 gap-0.5 sm:gap-1">
+            ${OMR_CHOICE_META.map(ch => `
+              <div class="leading-tight">
+                <div class="text-[11px] font-black text-[#0F172A]">${ch.th}</div>
+                <div class="text-[9px] font-bold text-[#64748B]">${ch.en}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        colCard.appendChild(header);
+
+        const rowsWrap = document.createElement('div');
+        rowsWrap.className = 'divide-y divide-[#F1F5F9]';
+
+        for (let qIdx = start; qIdx < end; qIdx++) {
+          const qObj = mock.qs[qIdx];
+          const order = getMockChoiceOrderSafe(qObj);
+          const pickedOrig = mock.answers[qIdx];
+          const isCurrent = qIdx === mock.idx;
+          const isMissing = pickedOrig === null;
+
+          const row = document.createElement('div');
+          row.className = 'omr-sheet-row grid grid-cols-[28px_1fr] sm:grid-cols-[34px_1fr] items-center px-1 sm:px-1.5 py-1 ' + (
+            isCurrent
+              ? 'active-row'
+              : (mockOmrHighlightMissing && isMissing ? 'missing-row' : (qIdx % 5 === 4 ? 'bg-[#F8FAFC]/80' : ''))
+          );
+
+          const numBtn = document.createElement('button');
+          numBtn.type = 'button';
+          numBtn.className = 'text-right pr-1 sm:pr-1.5 text-[11px] sm:text-xs font-extrabold font-num tabular-nums cursor-pointer transition-colors ' + (
+            isCurrent
+              ? 'text-[#0369A1]'
+              : (mockOmrHighlightMissing && isMissing ? 'text-[#B45309]' : 'text-[#334155] hover:text-[#0369A1]')
+          );
+          numBtn.innerText = `${qIdx + 1}.`;
+          numBtn.title = `ข้ามไปข้อที่ ${qIdx + 1}`;
+          numBtn.onclick = () => {
+            mock.idx = qIdx;
+            renderMock();
+            const modal = document.getElementById('mockModal');
+            if (modal) modal.scrollTo({ top: 0, behavior: 'smooth' });
+          };
+
+          const bubblesWrap = document.createElement('div');
+          bubblesWrap.className = 'grid grid-cols-4 gap-0.5 sm:gap-1 justify-items-center';
+
+          OMR_CHOICE_META.forEach((ch, displayIdx) => {
+            const origIdx = order[displayIdx];
+            const b = document.createElement('button');
+            b.type = 'button';
+            const isFilled = pickedOrig === origIdx;
+            b.className = 'omr-sheet-bubble' + (isFilled ? ' filled' : '');
+            b.innerText = ch.th;
+            b.setAttribute('aria-label', `ข้อ ${qIdx + 1} ตัวเลือก ${ch.th}`);
+            b.setAttribute('aria-pressed', isFilled ? 'true' : 'false');
+            b.onclick = () => {
+              if (mock.answers[qIdx] === origIdx) {
+                mock.answers[qIdx] = null;
+              } else {
+                mock.answers[qIdx] = origIdx;
+              }
+              mock.idx = qIdx;
+              triggerHaptic('tap');
+              renderMock();
+            };
+            bubblesWrap.appendChild(b);
+          });
+
+          row.append(numBtn, bubblesWrap);
+          rowsWrap.appendChild(row);
+        }
+
+        colCard.appendChild(rowsWrap);
+        frag.appendChild(colCard);
+      }
+      pal.appendChild(frag);
+    }
+
+    function renderGradedMockOmrSheet(qs, answersArr, wrongByQId) {
+      lastGradedOmrState = { qs, answersArr, wrongByQId };
+      const grid = document.getElementById('mockResultOmrGrid');
+      const body = document.getElementById('mockResultOmrBody');
+      const btn = document.getElementById('btnToggleResultOmr');
+      if (!grid || !Array.isArray(qs) || qs.length === 0) return;
+
+      if (body) body.classList.toggle('hidden', mockResultOmrCollapsed);
+      if (btn) btn.innerText = mockResultOmrCollapsed ? 'กางใบตรวจ ▼' : 'ซ่อนใบตรวจ ▲';
+
+      const total = qs.length;
+      const layout = getOmrColumnLayout(total);
+      grid.className = layout.gridClass;
+      grid.innerHTML = '';
+
+      const rowsPerCol = Math.ceil(total / layout.cols);
+      const frag = document.createDocumentFragment();
+
+      for (let c = 0; c < layout.cols; c++) {
+        const start = c * rowsPerCol;
+        const end = Math.min(total, start + rowsPerCol);
+        if (start >= total) break;
+
+        const colCard = document.createElement('div');
+        colCard.className = 'rounded-2xl border border-[#CBD5E1] bg-white overflow-hidden';
+
+        const header = document.createElement('div');
+        header.className = 'grid grid-cols-[28px_1fr] sm:grid-cols-[34px_1fr] items-center bg-[#F1F5F9] border-b border-[#CBD5E1] px-1 sm:px-1.5 py-1.5 text-center';
+        header.innerHTML = `
+          <div class="text-[10px] font-extrabold text-[#64748B]">ข้อ</div>
+          <div class="grid grid-cols-4 gap-0.5 sm:gap-1">
+            ${OMR_CHOICE_META.map(ch => `
+              <div class="leading-tight">
+                <div class="text-[11px] font-black text-[#0F172A]">${ch.th}</div>
+                <div class="text-[9px] font-bold text-[#64748B]">${ch.en}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        colCard.appendChild(header);
+
+        const rowsWrap = document.createElement('div');
+        rowsWrap.className = 'divide-y divide-[#F1F5F9]';
+
+        for (let qIdx = start; qIdx < end; qIdx++) {
+          const qObj = qs[qIdx];
+          const order = getMockChoiceOrderSafe(qObj);
+          const pickedOrig = answersArr[qIdx];
+          const wrongInfo = wrongByQId.get(qObj.id);
+          const keyOrig = wrongInfo ? wrongInfo.answerIndex : pickedOrig;
+          const isCorrectRow = !wrongInfo && pickedOrig !== null;
+
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-[28px_1fr] sm:grid-cols-[34px_1fr] items-center px-1 sm:px-1.5 py-1 ' + (
+            isCorrectRow ? 'bg-emerald-50/40' : 'bg-rose-50/35'
+          );
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'text-right pr-1 sm:pr-1.5 text-[11px] sm:text-xs font-extrabold font-num tabular-nums ' + (
+            isCorrectRow ? 'text-emerald-700' : 'text-rose-700'
+          );
+          numSpan.innerText = `${qIdx + 1}.`;
+
+          const bubblesWrap = document.createElement('div');
+          bubblesWrap.className = 'grid grid-cols-4 gap-0.5 sm:gap-1 justify-items-center';
+
+          OMR_CHOICE_META.forEach((ch, displayIdx) => {
+            const origIdx = order[displayIdx];
+            const b = document.createElement('span');
+            let cls = 'grade-empty';
+            if (pickedOrig === origIdx && origIdx === keyOrig) {
+              cls = 'grade-correct';
+            } else if (pickedOrig === origIdx && origIdx !== keyOrig) {
+              cls = 'grade-wrong';
+            } else if (origIdx === keyOrig) {
+              cls = 'grade-key';
+            }
+            b.className = `omr-sheet-bubble ${cls}`;
+            b.innerText = ch.th;
+            bubblesWrap.appendChild(b);
+          });
+
+          row.append(numSpan, bubblesWrap);
+          rowsWrap.appendChild(row);
+        }
+
+        colCard.appendChild(rowsWrap);
+        frag.appendChild(colCard);
+      }
+      grid.appendChild(frag);
+    }
+
+    let _omrResizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(_omrResizeTimer);
+      _omrResizeTimer = setTimeout(() => {
+        const mockExamEl = document.getElementById('mockExam');
+        if (mockExamEl && !mockExamEl.classList.contains('hidden') && mock) {
+          renderMockOmrSheet();
+        }
+        const mockResultEl = document.getElementById('mockResult');
+        if (mockResultEl && !mockResultEl.classList.contains('hidden') && lastGradedOmrState) {
+          renderGradedMockOmrSheet(lastGradedOmrState.qs, lastGradedOmrState.answersArr, lastGradedOmrState.wrongByQId);
+        }
+      }, 150);
+    });
 
     function mockGo(d) {
       const n = mock.idx + d;
@@ -5820,6 +6362,9 @@
         row.append(head, bar);
         bd.appendChild(row);
       });
+
+      const wrongByQId = new Map(wrong.map(w => [w.q.id, w]));
+      renderGradedMockOmrSheet(mock.qs, [...mock.answers], wrongByQId);
 
       const rv = document.getElementById('mockReview');
       rv.innerHTML = '';
