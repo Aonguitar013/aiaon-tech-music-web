@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { getM4ProAdminWriter } from "@/utils/m4pro/adminClient";
 import { getThaiDateKey, isProActive } from "@/utils/m4pro/quotaCookie";
 
 export const runtime = "nodejs";
@@ -170,13 +171,14 @@ export async function POST(req: NextRequest) {
       ...baseStats,
       aiQuota: { date: today, count: nextAiCount },
     };
+    const dbWriter = getM4ProAdminWriter(supabase);
     if (profile) {
-      await supabase
+      await dbWriter
         .from("m4pro_profiles")
         .update({ stats_json: nextStats, updated_at: new Date().toISOString() })
         .eq("user_id", user.id);
     } else {
-      await supabase.from("m4pro_profiles").upsert(
+      await dbWriter.from("m4pro_profiles").upsert(
         {
           user_id: user.id,
           display_name:

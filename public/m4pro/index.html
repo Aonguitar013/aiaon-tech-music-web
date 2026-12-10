@@ -795,28 +795,28 @@
       <div id="quotaLowWarningBanner" class="hidden editorial-card rounded-2xl p-3 bg-[#FFFDF7] border border-[#FDE68A] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         <div class="flex items-start gap-2 text-[#78350F] leading-relaxed">
           <span class="text-base leading-none flex-shrink-0" aria-hidden="true">⏳</span>
-          <span>
+          <span id="quotaLowWarningText">
             เหลือสิทธิ์ซ้อมฟรีวันนี้อีก <strong id="quotaLowRemainingCount" class="text-[#92400E] font-num tabular-nums">3</strong> ข้อสุดท้าย — อัปเกรด <strong>M4Pro PRO (199 ฿)</strong> เพื่อซ้อมไม่อั้น + ห้องสอบจำลองครับ
           </span>
         </div>
-        <button type="button" onclick="openProModal()" class="touch-btn min-h-[44px] bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] border border-[#F59E0B]/40 font-bold px-3.5 py-2 rounded-xl flex-shrink-0 whitespace-nowrap">
+        <button type="button" id="quotaLowWarningBtn" onclick="handleQuotaUpsellCta()" class="touch-btn min-h-[44px] bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] border border-[#F59E0B]/40 font-bold px-3.5 py-2 rounded-xl flex-shrink-0 whitespace-nowrap">
           ดูสิทธิ์ PRO →
         </button>
       </div>
 
-      <!-- Non-Blocking Quota Exhausted Banner (P0-5: Replaces Auto-Popup on 0/15) -->
+      <!-- Non-Blocking Quota Exhausted Banner (Guest: Login for 15/day | Free: Upgrade PRO) -->
       <div id="quotaExhaustedBanner" class="hidden editorial-card rounded-2xl p-3.5 bg-[#FEF9EF] border-2 border-[#F59E0B] space-y-2.5 text-xs">
         <div class="flex items-start gap-2.5">
           <span class="text-lg leading-none flex-shrink-0" aria-hidden="true">⚡</span>
           <div class="min-w-0 flex-1">
-            <div class="font-extrabold text-[#92400E] text-sm">ใช้สิทธิ์ซ้อมฟรีวันนี้ครบ 15/15 ข้อแล้ว</div>
-            <p class="text-[#78350F] mt-0.5 leading-relaxed">
+            <div id="quotaExhaustedTitle" class="font-extrabold text-[#92400E] text-sm">ใช้สิทธิ์ซ้อมฟรีวันนี้ครบ 15/15 ข้อแล้ว</div>
+            <p id="quotaExhaustedDesc" class="text-[#78350F] mt-0.5 leading-relaxed">
               ผู้สอบยังอ่านเฉลยข้อนี้ ดูแท็บ <strong>ทำเนียบ</strong> และ <strong>เจาะจุดอ่อน</strong> ได้ตามปกติ หรืออัปเกรด <strong>M4Pro PRO</strong> เพื่อซ้อมต่อได้ไม่อั้นทันทีครับ
             </p>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="openProModal(199)" class="touch-btn w-full min-h-[44px] bg-[#F59E0B] hover:bg-[#F59E0B] text-[#0F172A] font-extrabold px-3 py-2 rounded-xl text-xs shadow-xs whitespace-nowrap">
+          <button type="button" id="quotaExhaustedCtaBtn" onclick="handleQuotaUpsellCta()" class="touch-btn w-full min-h-[44px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold px-3 py-2 rounded-xl text-xs shadow-xs whitespace-nowrap">
             👑 อัปเกรด M4Pro PRO (199 ฿) — ซ้อมไม่อั้น
           </button>
         </div>
@@ -1674,7 +1674,7 @@
   </dialog>
 
   <!-- ==================== ASK AI MORE MODAL ==================== -->
-  <div id="askAiModal" role="dialog" aria-modal="true" aria-labelledby="askAiModalTitle" onclick="if(event.target===this) closeAskAiModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+  <div id="askAiModal" role="dialog" aria-modal="true" aria-labelledby="askAiModalTitle" onclick="if(event.target===this) closeAskAiModal()" class="fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="editorial-card rounded-3xl max-w-md w-full p-5 shadow-2xl relative">
       <button type="button" onclick="closeAskAiModal()" aria-label="ปิดหน้าต่างถามครูอ้น AI" class="touch-btn absolute top-3.5 right-3.5 w-11 h-11 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
 
@@ -1682,7 +1682,12 @@
         <div class="w-10 h-10 rounded-xl p-0.5 bg-[#CCFBF1] border border-[#99F6E4] flex-shrink-0">
           <img src="assets/me.webp?v=2" width="40" height="40" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/me.png?v=2'">
         </div>
-        <h3 id="askAiModalTitle" class="font-extrabold text-base text-[#0F172A]">ถามครูอ้น AI เฉพาะข้อนี้</h3>
+        <div class="min-w-0">
+          <h3 id="askAiModalTitle" class="font-extrabold text-base text-[#0F172A] leading-tight">ถามครูอ้น AI เฉพาะข้อนี้</h3>
+          <span id="askAiQuotaPill" class="inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#CCFBF1] text-[#115E59] border border-[#99F6E4] font-num tabular-nums">
+            🤖 เหลือ 3/3 ครั้งวันนี้
+          </span>
+        </div>
       </div>
 
       <div class="bg-[#FAF8F5] p-3 rounded-2xl mb-3 text-xs text-[#1E293B] border border-[#E2E8F0]">
@@ -1935,9 +1940,10 @@
         </div>
 
         <!-- Primary Matchmaking CTA -->
-        <button type="button" id="btnStartBattleMatch" onclick="startBattleMatch()" class="touch-btn w-full min-h-[56px] rounded-2xl bg-[#0F766E] hover:bg-[#115E59] text-white font-extrabold text-base shadow-md flex items-center justify-center gap-2">
+        <button type="button" id="btnStartBattleMatch" onclick="startBattleMatch()" class="touch-btn w-full min-h-[56px] rounded-2xl bg-[#0F766E] hover:bg-[#115E59] text-white font-extrabold text-base shadow-md flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3 py-2">
           <span id="btnStartBattleIcon">⚔️</span>
           <span id="btnStartBattleText">จับคู่ดวล 1v1 ทันที!</span>
+          <span id="btnStartBattleGuestBadge" class="hidden text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2.5 py-0.5 rounded-full border border-[#FDE68A] whitespace-nowrap">🔒 ล็อกอินฟรีเพื่อไต่แรงก์</span>
         </button>
 
         <!-- 🎮 LIVE 6-DIGIT FRIEND MATCH ROOM (eFootball Mobile Style + Match Settings!) -->
@@ -2647,8 +2653,9 @@
         <span>✓</span>
         <span>บันทึกข้อมูลและเริ่มซ้อมเลย</span>
       </button>
-      <button type="button" id="btnSkipProfileOnboarding" onclick="skipProfileOnboarding()" class="touch-btn w-full min-h-[40px] mt-2 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#64748B] font-semibold py-2 rounded-xl text-xs">
-        ไว้ตั้งค่าทีหลัง
+      <button type="button" id="btnSkipProfileOnboarding" onclick="skipProfileOnboarding()" class="touch-btn w-full min-h-[44px] mt-2.5 bg-[#F8FAFC] hover:bg-[#F1F5F9] border-2 border-[#CBD5E1] text-[#334155] font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5">
+        <span aria-hidden="true">⏭️</span>
+        <span>ไว้ทีหลัง — เริ่มใช้งานเลย</span>
       </button>
 
       <!-- Account Channel Status & Switch Account Box -->
@@ -2686,7 +2693,8 @@
 
   <!-- MAIN APP ENGINE -->
   <script>
-    // --- CONSTANTS & DAILY FREE QUOTA (15 Questions/Day) ---
+    // --- CONSTANTS & DAILY FREE QUOTA (Guest 5/day | Free 15/day) ---
+    const GUEST_DAILY_QUOTA = 5;
     const DAILY_FREE_QUOTA = 15;
     const PROMPTPAY_NUMBER = '0987262942';
     const PROMPTPAY_DISPLAY = '098-726-2942';
@@ -2863,6 +2871,36 @@
       const syncTxt = document.getElementById('cloudSyncStatusText');
       if (syncTxt && cloudUser && isUserPro && typeof userProDaysLeft === 'number') {
         syncTxt.innerText = `👑 PRO (เหลือ ${userProDaysLeft} วัน)`;
+      }
+      updateAskAiQuotaBadge();
+    }
+
+    function updateAskAiQuotaBadge() {
+      const pill = document.getElementById('askAiQuotaPill');
+      if (!pill) return;
+      const limit = Number(userAiQuota?.limit) || (isUserPro ? 30 : 3);
+      const remaining = Math.max(0, Math.min(limit, Number(userAiQuota?.remaining ?? limit)));
+      if (isUserPro) {
+        pill.className = 'inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] font-num tabular-nums';
+        pill.innerText = `👑 PRO • เหลือ ${remaining}/${limit} ครั้งวันนี้`;
+      } else if (remaining <= 0) {
+        pill.className = 'inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-50 text-rose-700 border border-rose-200 font-num tabular-nums';
+        pill.innerText = `🔒 เหลือ 0/${limit} ครั้งวันนี้`;
+      } else {
+        pill.className = 'inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#CCFBF1] text-[#115E59] border border-[#99F6E4] font-num tabular-nums';
+        pill.innerText = `🤖 เหลือ ${remaining}/${limit} ครั้งวันนี้`;
+      }
+    }
+
+    function handleQuotaUpsellCta() {
+      if (!cloudUser) {
+        openConversionModal(
+          'login',
+          '📝 ลองซ้อมครบ 5/5 ข้อวันนี้แล้ว!',
+          'เข้าสู่ระบบฟรี (LINE / Google) เพื่อรับโควตาเพิ่มเป็น 15 ข้อ/วัน + ครูอ้น AI 3 ครั้ง/วัน + ดวลไต่แรงก์ 3 ตา/วันครับ!'
+        );
+      } else {
+        openProModal(199);
       }
     }
     let currentLeaderboardFilter = 'all';
@@ -3867,8 +3905,20 @@
     function setProfileAgency(_agency) {}
     function onProfileProvinceChange() {}
 
+    function isAnyOtherModalOpen() {
+      const modalIds = ['proModal', 'askAiModal', 'conversionModal', 'battleModal', 'mockModal', 'mockPreviewModal', 'dojoModal', 'shareModal'];
+      return modalIds.some(id => {
+        const el = document.getElementById(id);
+        return Boolean(el && !el.classList.contains('hidden'));
+      });
+    }
+
     function openFirstLoginOnboarding() {
       if (hasPromptedOnboardingThisSession || isProfileCompleted) return;
+      // UX #2: Never interrupt the user if they already opened another mode/modal or switched tabs
+      if (isAnyOtherModalOpen()) return;
+      const lobbyTab = document.getElementById('tab-lobby');
+      if (lobbyTab && lobbyTab.classList.contains('hidden')) return;
       hasPromptedOnboardingThisSession = true;
       const titleEl = document.getElementById('profileModalTitle');
       const desc = document.getElementById('profileModalDesc');
@@ -4158,10 +4208,19 @@
       const isAlreadyAnsweredToday = qIdStr && answeredTodayIds.includes(qIdStr);
       const isFreeReview = Boolean(isAlreadyAnsweredToday);
 
-      // Enforce Daily Free Quota (15/day) + Top-Up Credits (skip if reviewing an already-answered question)
+      // Enforce Daily Free Quota (Guest 5/day | Free 15/day) + Top-Up Credits (skip if reviewing an already-answered question)
       if (!isUserPro && !isFreeReview && userQuota <= 0 && userCredits <= 0) {
-        showToast('⚡ สิทธิ์ฟรี 15 ข้อวันนี้ครบแล้ว อัปเกรด M4Pro PRO เพื่อซ้อมไม่อั้นได้เลยครับ', 'warning');
-        openProModal();
+        if (!cloudUser) {
+          showToast('📝 ลองครบ 5/5 ข้อวันนี้แล้ว — ล็อกอินฟรีรับเพิ่มเป็น 15 ข้อ/วันครับ!', 'warning');
+          openConversionModal(
+            'login',
+            '📝 ลองซ้อมครบ 5/5 ข้อวันนี้แล้ว!',
+            'เข้าสู่ระบบฟรี (LINE / Google) เพื่อรับโควตาเพิ่มเป็น 15 ข้อ/วัน + ครูอ้น AI 3 ครั้ง/วัน + ดวลไต่แรงก์ 3 ตา/วันครับ!'
+          );
+        } else {
+          showToast('⚡ สิทธิ์ฟรี 15 ข้อวันนี้ครบแล้ว อัปเกรด M4Pro PRO เพื่อซ้อมไม่อั้นได้เลยครับ', 'warning');
+          openProModal(199);
+        }
         return;
       }
 
@@ -4208,7 +4267,7 @@
           isCheckingAnswer = false;
           if (res.status === 403 && data?.code === 'QUOTA_EXCEEDED') {
             showToast(data.error || '⚡ สิทธิ์ซ้อมฟรีวันนี้ครบแล้วครับ', 'warning');
-            openProModal();
+            handleQuotaUpsellCta();
           } else {
             showToast(data?.error || '⚠️ ไม่สามารถตรวจคำตอบได้ในขณะนี้ กรุณาลองใหม่', 'warning');
           }
@@ -4386,7 +4445,9 @@
       if (desktopPh) desktopPh.classList.add('hidden');
 
       const isOutOfQuota = !isUserPro && userQuota <= 0 && userCredits <= 0;
-      const nextLabel = isOutOfQuota ? 'ปลดล็อกเพื่อทำข้อถัดไป 👑' : 'ข้อถัดไป';
+      const nextLabel = isOutOfQuota
+        ? (!cloudUser ? 'ล็อกอินฟรีเพื่อทำต่อ 🔐' : 'ปลดล็อกเพื่อทำข้อถัดไป 👑')
+        : 'ข้อถัดไป';
       showStickyNextBar(isCorrect, nextLabel);
 
       if (window.innerWidth < 1024) {
@@ -4473,7 +4534,7 @@
       const nextQ = activeQuestions[nextIdx];
       const isNextFreeReview = Boolean(nextQ && answeredTodayIds.includes(String(nextQ.id)));
       if (!isUserPro && !isNextFreeReview && userQuota <= 0 && userCredits <= 0) {
-        openProModal();
+        handleQuotaUpsellCta();
         return;
       }
       isAdvancingQuestion = true;
@@ -4713,6 +4774,7 @@
 
     // --- TAB SWITCHING ---
     function switchTab(tabId) {
+      if (typeof closeProfileModal === 'function') closeProfileModal();
       ['lobby', 'quiz', 'leaderboard', 'weakness'].forEach(t => {
         const el = document.getElementById(`tab-${t}`);
         const btn = document.getElementById(`navBtn-${t}`);
@@ -4784,8 +4846,12 @@
       quotaText.className = 'font-bold text-[#115E59] font-num tabular-nums flex-shrink-0';
       quotaBar.style.background = '';
 
+      const isUserAuthenticated = Boolean(cloudUser);
+      const maxQuota = isUserAuthenticated ? DAILY_FREE_QUOTA : (guestQuotaMax || GUEST_DAILY_QUOTA);
+      const safeQuota = Math.max(0, Math.min(maxQuota, userQuota));
+
       if (userCredits > 0) {
-        quotaText.innerText = `${userQuota}/${DAILY_FREE_QUOTA} (+${userCredits} เครดิต)`;
+        quotaText.innerText = `${safeQuota}/${maxQuota} (+${userCredits} เครดิต)`;
         quotaBar.style.width = '100%';
         quotaBar.className = 'bg-emerald-500 h-full w-full rounded-full transition-all duration-300';
         if (exhaustedBanner) exhaustedBanner.classList.add('hidden');
@@ -4795,31 +4861,59 @@
         return;
       }
 
-      quotaText.innerText = `${userQuota}/${DAILY_FREE_QUOTA} ข้อ`;
-      const pct = Math.min(100, (userQuota / DAILY_FREE_QUOTA) * 100);
+      quotaText.innerText = `${safeQuota}/${maxQuota} ข้อ`;
+      const pct = Math.min(100, (safeQuota / maxQuota) * 100);
       quotaBar.style.width = `${pct}%`;
-      quotaBar.className = (userQuota <= 3 ? 'bg-rose-500' : 'bg-[#0F766E]') + ' h-full rounded-full transition-all duration-300';
+      const lowThreshold = isUserAuthenticated ? 3 : 2;
+      quotaBar.className = (safeQuota <= lowThreshold ? 'bg-rose-500' : 'bg-[#0F766E]') + ' h-full rounded-full transition-all duration-300';
 
-      // P2-2: Gentle low-quota warning when 1-3 free questions remain
-      const isLowQuota = userQuota >= 1 && userQuota <= 3;
+      // P2-2: Gentle low-quota warning when few free questions remain
+      const isLowQuota = safeQuota >= 1 && safeQuota <= lowThreshold;
       if (lowBanner) {
         lowBanner.classList.toggle('hidden', !isLowQuota);
       }
-      if (lowCountEl && isLowQuota) {
-        lowCountEl.innerText = String(userQuota);
+      const lowTextEl = document.getElementById('quotaLowWarningText');
+      const lowBtnEl = document.getElementById('quotaLowWarningBtn');
+      if (lowTextEl && isLowQuota) {
+        if (!isUserAuthenticated) {
+          lowTextEl.innerHTML = `เหลือสิทธิ์ลองซ้อมวันนี้อีก <strong id="quotaLowRemainingCount" class="text-[#92400E] font-num tabular-nums">${safeQuota}</strong> ข้อ — ล็อกอินฟรีรับเพิ่มเป็น <strong>15 ข้อ/วัน</strong> ทันทีครับ`;
+        } else {
+          lowTextEl.innerHTML = `เหลือสิทธิ์ซ้อมฟรีวันนี้อีก <strong id="quotaLowRemainingCount" class="text-[#92400E] font-num tabular-nums">${safeQuota}</strong> ข้อสุดท้าย — อัปเกรด <strong>M4Pro PRO (199 ฿)</strong> เพื่อซ้อมไม่อั้น + ห้องสอบจำลองครับ`;
+        }
+      } else if (lowCountEl && isLowQuota) {
+        lowCountEl.innerText = String(safeQuota);
+      }
+      if (lowBtnEl) {
+        lowBtnEl.innerText = !isUserAuthenticated ? 'ล็อกอินฟรี →' : 'ดูสิทธิ์ PRO →';
       }
 
-      // P0-5: Never auto-popup modal at 0/15; show non-blocking inline banner instead
-      const isOutOfQuota = userQuota <= 0 && userCredits <= 0;
+      // P0-5: Show non-blocking inline banner at 0 quota (Guest -> Login for 15/day | Free -> Upgrade PRO)
+      const isOutOfQuota = safeQuota <= 0 && userCredits <= 0;
       if (exhaustedBanner) {
         exhaustedBanner.classList.toggle('hidden', !isOutOfQuota);
       }
+      const exhTitleEl = document.getElementById('quotaExhaustedTitle');
+      const exhDescEl = document.getElementById('quotaExhaustedDesc');
+      const exhCtaEl = document.getElementById('quotaExhaustedCtaBtn');
+      if (exhTitleEl && exhDescEl && exhCtaEl) {
+        if (!isUserAuthenticated) {
+          exhTitleEl.innerText = `ลองครบ ${maxQuota}/${maxQuota} ข้อแล้ว — ล็อกอินฟรีรับเพิ่มเป็น 15 ข้อ/วัน`;
+          exhDescEl.innerHTML = 'เข้าสู่ระบบด้วย <strong>LINE หรือ Google ฟรี 100%</strong> เพื่อปลดล็อกโควตาเพิ่มเป็น <strong>15 ข้อ/วัน</strong> + ครูอ้น AI 3 ครั้ง/วัน + ดวลไต่แรงก์ 3 ตา/วันทันทีครับ';
+          exhCtaEl.innerText = '🔐 เข้าสู่ระบบฟรี — รับเพิ่มเป็น 15 ข้อ/วัน';
+        } else {
+          exhTitleEl.innerText = `ใช้สิทธิ์ซ้อมฟรีวันนี้ครบ ${maxQuota}/${maxQuota} ข้อแล้ว`;
+          exhDescEl.innerHTML = 'ผู้สอบยังอ่านเฉลยข้อนี้ ดูแท็บ <strong>ทำเนียบ</strong> และ <strong>เจาะจุดอ่อน</strong> ได้ตามปกติ หรืออัปเกรด <strong>M4Pro PRO</strong> เพื่อซ้อมต่อได้ไม่อั้นทันทีครับ';
+          exhCtaEl.innerText = '👑 อัปเกรด M4Pro PRO (199 ฿) — ซ้อมไม่อั้น';
+        }
+      }
       // P1-5: Hide bottom 390 promo card until free quota <= 3 (keep early quiz clean)
       if (promoStrip) {
-        promoStrip.classList.toggle('hidden', userQuota > 3);
+        promoStrip.classList.toggle('hidden', safeQuota > lowThreshold);
       }
       if (stickyNextBtnText) {
-        stickyNextBtnText.innerText = isOutOfQuota ? 'ปลดล็อกเพื่อทำข้อถัดไป 👑' : 'ข้อถัดไป';
+        stickyNextBtnText.innerText = isOutOfQuota
+          ? (!isUserAuthenticated ? 'ล็อกอินฟรีเพื่อทำต่อ 🔐' : 'ปลดล็อกเพื่อทำข้อถัดไป 👑')
+          : 'ข้อถัดไป';
       }
     }
 
@@ -4880,12 +4974,9 @@
     }
 
     function openProModal(presetAmount) {
+      if (typeof closeProfileModal === 'function') closeProfileModal();
       activeMajorPurchaseKey = null;
       proMajorBumpChecked = false;
-      const profileKey = MAJOR_TO_SELECT_KEY[candidateMajor];
-      if (profileKey && MAJOR_ADDON_LABELS[profileKey] && !unlockedMajors.includes(profileKey)) {
-        proMajorBumpKey = profileKey;
-      }
       const grid = document.getElementById('proPlanSelectorGrid');
       if (grid) grid.classList.remove('hidden');
       const amt = (presetAmount === 99 || presetAmount === 399) ? presetAmount : 199;
@@ -5769,6 +5860,7 @@
 
     // --- ASK AI MORE MODAL ---
     function openAskAiModal() {
+      if (typeof closeProfileModal === 'function') closeProfileModal();
       if (!cloudUser) {
         openConversionModal(
           'login',
@@ -5783,6 +5875,7 @@
       document.getElementById('modalQSummary').innerText = `${q ? q.question : ''}${ansText}`;
       document.getElementById('modalAiQuestion').value = '';
       document.getElementById('modalAiResponseBox').classList.add('hidden');
+      updateAskAiQuotaBadge();
       document.getElementById('askAiModal').classList.remove('hidden');
       document.getElementById('askAiModal').classList.add('flex');
     }
@@ -5832,6 +5925,14 @@
         });
 
         const data = await res.json().catch(() => null);
+        if (data && data.aiQuota && typeof data.aiQuota === 'object') {
+          userAiQuota = {
+            used: Number(data.aiQuota.used) || 0,
+            limit: Number(data.aiQuota.limit) || (isUserPro ? 30 : 3),
+            remaining: Math.max(0, Number(data.aiQuota.remaining) || 0)
+          };
+          updateProEntitlementBadges();
+        }
         if (res.ok && data && data.reply) {
           reply = data.reply;
         } else if (res.status === 401 || res.status === 429) {
@@ -7062,8 +7163,12 @@
 
       const outBox = document.getElementById('battleOutOfTicketsBox');
       const startBtn = document.getElementById('btnStartBattleMatch');
+      const guestBadge = document.getElementById('btnStartBattleGuestBadge');
+      if (guestBadge) {
+        guestBadge.classList.toggle('hidden', Boolean(cloudUser));
+      }
       if (outBox && startBtn) {
-        const exhausted = !isUserPro && ticketsLeft <= 0;
+        const exhausted = Boolean(cloudUser) && !isUserPro && ticketsLeft <= 0;
         outBox.classList.toggle('hidden', !exhausted);
         startBtn.classList.toggle('hidden', exhausted);
       }
@@ -7075,6 +7180,7 @@
     }
 
     function openBattleLobby() {
+      if (typeof closeProfileModal === 'function') closeProfileModal();
       clearBattleTimers();
       const modal = document.getElementById('battleModal');
       if (modal) {

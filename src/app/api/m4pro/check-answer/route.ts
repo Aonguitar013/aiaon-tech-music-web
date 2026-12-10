@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { getM4ProAdminWriter } from "@/utils/m4pro/adminClient";
 import {
   getQuestionById,
   isCoreQuestion,
@@ -322,13 +323,14 @@ export async function POST(req: NextRequest) {
           trialMockUsed: true,
           trialMockUsedAt: new Date().toISOString(),
         };
+        const dbWriter = getM4ProAdminWriter(supabase);
         if (profile) {
-          await supabase
+          await dbWriter
             .from("m4pro_profiles")
             .update({ stats_json: nextStats, updated_at: new Date().toISOString() })
             .eq("user_id", user.id);
         } else {
-          await supabase.from("m4pro_profiles").upsert(
+          await dbWriter.from("m4pro_profiles").upsert(
             {
               user_id: user.id,
               display_name:
@@ -504,8 +506,9 @@ export async function POST(req: NextRequest) {
               answered_today: { date: today, ids: nextAnsweredIds },
             };
 
+            const dbWriter = getM4ProAdminWriter(supabase);
             if (profile) {
-              const { error: updErr } = await supabase
+              const { error: updErr } = await dbWriter
                 .from("m4pro_profiles")
                 .update({
                   daily_quota_date: today,
@@ -519,7 +522,7 @@ export async function POST(req: NextRequest) {
                 console.error("[M4Pro Check-Answer] Quota update failed:", updErr.message);
               }
             } else {
-              const { error: upsertErr } = await supabase
+              const { error: upsertErr } = await dbWriter
                 .from("m4pro_profiles")
                 .upsert(
                   {

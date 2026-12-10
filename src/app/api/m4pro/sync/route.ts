@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { getM4ProAdminWriter } from "@/utils/m4pro/adminClient";
 import {
   GUEST_DAILY_SINGLE_LIMIT,
   GUEST_LIVE_ROOM_MAX_MATCHES,
@@ -238,6 +239,8 @@ export async function POST(request: Request) {
     ]) {
       if (existingStats[protectedKey] !== undefined) {
         safeStatsJson[protectedKey] = existingStats[protectedKey];
+      } else {
+        delete safeStatsJson[protectedKey];
       }
     }
 
@@ -291,7 +294,8 @@ export async function POST(request: Request) {
       updated_at: new Date().toISOString(),
     };
 
-    const { data: saved, error: upsertError } = await supabase
+    const dbWriter = getM4ProAdminWriter(supabase);
+    const { data: saved, error: upsertError } = await dbWriter
       .from("m4pro_profiles")
       .upsert(payload, { onConflict: "user_id" })
       .select("*")

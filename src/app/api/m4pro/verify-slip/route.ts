@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { getM4ProAdminWriter } from "@/utils/m4pro/adminClient";
 import {
   executeSlipVerification,
   pendingOrders,
@@ -201,8 +202,9 @@ export async function POST(req: NextRequest) {
       }
       const nextStatsJson = baseStatsJson;
 
+      const dbWriter = getM4ProAdminWriter(supabase);
       if (existing) {
-        const { error: updateErr } = await supabase
+        const { error: updateErr } = await dbWriter
           .from("m4pro_profiles")
           .update({
             is_pro: nextIsPro,
@@ -226,7 +228,7 @@ export async function POST(req: NextRequest) {
           );
         }
       } else {
-        const { error: insertErr } = await supabase
+        const { error: insertErr } = await dbWriter
           .from("m4pro_profiles")
           .insert({
             user_id: user.id,
