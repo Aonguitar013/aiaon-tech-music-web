@@ -21,10 +21,11 @@ function needsSession(pathname: string) {
 }
 
 export async function proxy(request: NextRequest) {
-  // Fast-path for LINE OA Webhook & Signed Download API routes so they respond in <50ms without Supabase latency
+  // Fast-path for LINE OA Webhook, LINE Login OAuth & Signed Download API routes so they respond without extra Supabase latency
   if (
     request.nextUrl.pathname.startsWith('/api/line-webhook') ||
-    request.nextUrl.pathname.startsWith('/api/download')
+    request.nextUrl.pathname.startsWith('/api/download') ||
+    request.nextUrl.pathname.startsWith('/api/auth/line')
   ) {
     return NextResponse.next()
   }

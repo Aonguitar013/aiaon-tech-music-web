@@ -1,26 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "node:crypto";
 import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
-import { createClient } from "@/utils/supabase/server";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import {
+  getLineCookieDomain,
+  getPublicOrigin,
+  getSafeNext,
+  timingSafeEqualStr,
+  verifySignedLineState,
+} from "@/utils/auth/lineState";
 
 export const runtime = "nodejs";
-
-function getPublicOrigin(req: NextRequest): string {
-  const url = new URL(req.url);
-  const forwardedHost = req.headers.get("x-forwarded-host");
-  const forwardedProto = req.headers.get("x-forwarded-proto") || "https";
-  if (process.env.NODE_ENV !== "development" && forwardedHost) {
-    return `${forwardedProto}://${forwardedHost}`;
-  }
-  return url.origin;
-}
-
-function getSafeNext(raw: string | undefined): string {
-  if (raw && raw.startsWith("/") && !raw.startsWith("//")) {
-    return raw;
-  }
-  return "/krurank";
-}
 
 function deriveLinePassword(channelSecret: string, lineUserId: string): string {
   const digest = crypto
@@ -30,26 +20,54 @@ function deriveLinePassword(channelSecret: string, lineUserId: string): string {
   return `Ln!${digest.slice(0, 48)}9a`;
 }
 
-function clearLineCookies(res: NextResponse) {
+function clearLineCookies(res: NextResponse, cookieDomain?: string) {
   res.cookies.delete("krurank_line_state");
   res.cookies.delete("krurank_line_next");
+  if (cookieDomain) {
+    res.cookies.set("krurank_line_state", "", {
+      path: "/",
+      domain: cookieDomain,
+      maxAge: 0,
+    });
+    res.cookies.set("krurank_line_next", "", {
+      path: "/",
+      domain: cookieDomain,
+      maxAge: 0,
+    });
+  }
 }
 
 export async function GET(req: NextRequest) {
   const origin = getPublicOrigin(req);
+  const cookieDomain = getLineCookieDomain(origin);
   const url = new URL(req.url);
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
   const lineError = url.searchParams.get("error");
 
-  const expectedState = req.cookies.get("krurank_line_state")?.value;
-  const nextPath = getSafeNext(req.cookies.get("krurank_line_next")?.value);
+  const channelId = (process.env.LINE_LOGIN_CHANNEL_ID || "").trim();
+  const channelSecret = (process.env.LINE_LOGIN_CHANNEL_SECRET || "").trim();
+
+  const expectedStateCookie = req.cookies.get("krurank_line_state")?.value;
+  const nextCookie = req.cookies.get("krurank_line_next")?.value;
+
+  // Verify self-contained HMAC-signed state first so `nextPath` is preserved
+  // even if mobile LINE In-App Browser / App-to-App switch dropped cookies.
+  const signedState = channelSecret
+    ? verifySignedLineState(channelSecret, state)
+    : { valid: false as const };
+
+  const nextPath = getSafeNext(
+    signedState.valid ? signedState.nextPath : nextCookie
+  );
 
   const failRedirect = (reason: string) => {
     const res = NextResponse.redirect(
-      `${origin}/login?next=${encodeURIComponent(nextPath)}&error=${encodeURIComponent(reason)}`
+      `${origin}/login?next=${encodeURIComponent(nextPath)}&error=${encodeURIComponent(reason)}`,
+      302
     );
-    clearLineCookies(res);
+    res.headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
+    clearLineCookies(res, cookieDomain);
     return res;
   };
 
@@ -57,14 +75,29 @@ export async function GET(req: NextRequest) {
     return failRedirect("line_cancelled");
   }
 
-  if (!code || !state || !expectedState || state !== expectedState) {
+  if (!channelId || !channelSecret) {
+    return failRedirect("line_not_configured");
+  }
+
+  if (!code || !state) {
     return failRedirect("line_invalid_state");
   }
 
-  const channelId = (process.env.LINE_LOGIN_CHANNEL_ID || "").trim();
-  const channelSecret = (process.env.LINE_LOGIN_CHANNEL_SECRET || "").trim();
-  if (!channelId || !channelSecret) {
-    return failRedirect("line_not_configured");
+  // Hybrid state validation:
+  // 1) If the handshake cookie is present, it MUST match `state` (blocks CSRF tampering).
+  // 2) If the cookie was lost during mobile LINE In-App Browser / App-to-App switch,
+  //    accept the request when the HMAC-SHA256 signed state is valid & within 10 minutes.
+  if (expectedStateCookie) {
+    if (!timingSafeEqualStr(state, expectedStateCookie)) {
+      console.warn("[LINE Auth] State cookie mismatch");
+      return failRedirect("line_invalid_state");
+    }
+  } else if (!signedState.valid) {
+    console.warn(
+      "[LINE Auth] Missing state cookie and invalid signed state:",
+      signedState.reason
+    );
+    return failRedirect("line_invalid_state");
   }
 
   const redirectUri = `${origin}/api/auth/line/callback`;
@@ -123,12 +156,12 @@ export async function GET(req: NextRequest) {
       return failRedirect("line_profile_invalid");
     }
 
-    const displayName = (lineProfile.displayName || "คุณครู (LINE)")
+    const displayName = (lineProfile.displayName || "ผู้ใช้งาน (LINE)")
       .trim()
       .slice(0, 80);
     const avatarUrl = lineProfile.pictureUrl || null;
 
-    // 3. Bridge into Supabase Auth so all KruRank APIs (/sync, /verify-slip, /check-answer) work identically
+    // 3. Bridge into Supabase Auth so all Exam Arena APIs (/sync, /verify-slip, /check-answer) work identically
     const safeUidSlug = lineUserId.toLowerCase().replace(/[^a-z0-9]/g, "");
     const syntheticEmail = `line_${safeUidSlug}@line.aiaon.tech`;
     const derivedPassword = deriveLinePassword(channelSecret, lineUserId);
@@ -143,10 +176,16 @@ export async function GET(req: NextRequest) {
     };
 
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
+    if (!supabaseUrl || !supabaseAnonKey) {
+      console.error("[LINE Auth] Missing Supabase env variables");
+      return failRedirect("line_session_failed");
+    }
+
     // If Service Role is available, auto-provision confirmed user cleanly on first LINE login
-    if (supabaseUrl && serviceRoleKey) {
+    if (serviceRoleKey) {
       const admin = createSupabaseAdmin(supabaseUrl, serviceRoleKey, {
         auth: { persistSession: false, autoRefreshToken: false },
       });
@@ -168,8 +207,26 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // Sign in with SSR client to set standard Supabase auth cookies
-    const supabase = await createClient();
+    // Collect Supabase auth cookies explicitly so they are guaranteed to be attached
+    // directly onto the 302 Redirect response across mobile WebViews & browsers.
+    const pendingCookies = new Map<
+      string,
+      { name: string; value: string; options: CookieOptions }
+    >();
+
+    const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
+      cookies: {
+        getAll() {
+          return req.cookies.getAll();
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value, options }) => {
+            pendingCookies.set(name, { name, value, options });
+          });
+        },
+      },
+    });
+
     let { error: signInErr } = await supabase.auth.signInWithPassword({
       email: syntheticEmail,
       password: derivedPassword,
@@ -210,8 +267,14 @@ export async function GET(req: NextRequest) {
         .catch(() => null);
     }
 
-    const okRes = NextResponse.redirect(`${origin}${nextPath}`);
-    clearLineCookies(okRes);
+    const okRes = NextResponse.redirect(`${origin}${nextPath}`, 302);
+    okRes.headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
+    clearLineCookies(okRes, cookieDomain);
+
+    pendingCookies.forEach(({ name, value, options }) => {
+      okRes.cookies.set(name, value, options);
+    });
+
     return okRes;
   } catch (err) {
     console.error("[LINE Auth] Unexpected callback error:", err);

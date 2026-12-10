@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { Mail, Lock, User, ArrowRight, ArrowLeft } from "lucide-react";
+import { Mail, Lock, User, ArrowRight, ArrowLeft, ExternalLink, Copy, Check } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { login, signup } from "./actions";
 import Link from "next/link";
@@ -53,6 +53,8 @@ function LoginPageContent() {
   const [errorMsg, setErrorMsg] = useState(initialUrlError);
   const [loading, setLoading] = useState(false);
   const [lastProvider, setLastProvider] = useState<"line" | "google" | "email" | null>(null);
+  const [inAppBrowser, setInAppBrowser] = useState<"line" | "social" | null>(null);
+  const [copiedUrl, setCopiedUrl] = useState(false);
 
   useEffect(() => {
     try {
@@ -63,7 +65,56 @@ function LoginPageContent() {
     } catch {
       // Ignore storage access errors in private browsing
     }
+
+    try {
+      const ua = navigator.userAgent || "";
+      if (/\bLine\//i.test(ua)) {
+        setInAppBrowser("line");
+      } else if (/\b(FBAN|FBAV|FB_IAB|Instagram|Messenger)\b/i.test(ua)) {
+        setInAppBrowser("social");
+      }
+    } catch {
+      // Ignore UA access errors
+    }
   }, []);
+
+  const openInExternalBrowser = () => {
+    try {
+      const targetUrl = new URL(window.location.href);
+      targetUrl.searchParams.delete("error");
+      targetUrl.searchParams.set("openExternalBrowser", "1");
+      window.location.href = targetUrl.toString();
+    } catch {
+      window.location.href = `${window.location.origin}/login?next=${encodeURIComponent(safeNext)}&openExternalBrowser=1`;
+    }
+  };
+
+  const copyCurrentUrl = async () => {
+    try {
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete("error");
+      cleanUrl.searchParams.delete("openExternalBrowser");
+      const text = cleanUrl.toString();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      setCopiedUrl(true);
+      window.setTimeout(() => setCopiedUrl(false), 3000);
+    } catch {
+      setErrorMsg("ไม่สามารถคัดลอกลิงก์อัตโนมัติได้ กรุณากดปุ่มจุด 3 จุดมุมขวาบน แล้วเลือก 'เปิดในเบราว์เซอร์' ครับ");
+    }
+  };
 
   const rememberProvider = (provider: "line" | "google" | "email") => {
     try {
@@ -93,6 +144,14 @@ function LoginPageContent() {
   };
 
   const handleGoogleLogin = async () => {
+    if (inAppBrowser) {
+      setErrorMsg(
+        inAppBrowser === "line"
+          ? "Google บล็อกการเข้าสู่ระบบในเบราว์เซอร์ของ LINE — แนะนำกด 'เข้าสู่ระบบด้วย LINE' (1 คลิก) หรือกดปุ่ม 'เปิดใน Safari / Chrome' ด้านล่างก่อนใช้ Google ครับ"
+          : "Google บล็อกการเข้าสู่ระบบผ่านเบราว์เซอร์ในแอปนี้ — แนะนำกด 'เข้าสู่ระบบด้วย LINE' หรือคัดลอกลิงก์ไปเปิดใน Safari / Chrome ครับ"
+      );
+      return;
+    }
     rememberProvider("google");
     const supabase = createClient();
     await supabase.auth.signInWithOAuth({
@@ -267,14 +326,69 @@ function LoginPageContent() {
                   <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center shrink-0">
                     <FcGoogle className="w-5 h-5" />
                   </span>
-                  <span>เข้าสู่ระบบด้วย Google (1 คลิก)</span>
-                  {lastProvider === "google" && (
+                  <span>
+                    {inAppBrowser
+                      ? "เข้าด้วย Google (ต้องเปิดใน Safari/Chrome)"
+                      : "เข้าสู่ระบบด้วย Google (1 คลิก)"}
+                  </span>
+                  {lastProvider === "google" && !inAppBrowser && (
                     <span className="ml-1 text-[10px] font-extrabold bg-[#FEF3C7] text-[#78350F] px-2 py-0.5 rounded-full">
                       ล่าสุด
                     </span>
                   )}
                 </button>
               </div>
+
+              {inAppBrowser && (
+                <div className="mt-3 rounded-2xl bg-[#F0F9FF] border border-[#BAE6FD] p-3.5 text-left font-prompt">
+                  <div className="text-xs font-bold text-[#0C4A6E] mb-1 flex items-center gap-1.5">
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[#0284C7]" />
+                    <span>
+                      {inAppBrowser === "line"
+                        ? "กำลังเปิดผ่านเบราว์เซอร์ในแอป LINE"
+                        : "กำลังเปิดผ่านเบราว์เซอร์ในแอปโซเชียล"}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[#334155] leading-relaxed mb-2.5">
+                    กดปุ่มสีเขียว <strong className="text-[#052E16]">เข้าสู่ระบบด้วย LINE</strong> ด้านบนได้ทันทีครับ หรือหากต้องการเข้าด้วย Google กดเปิดในเบราว์เซอร์หลักได้เลย:
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {inAppBrowser === "line" && (
+                      <button
+                        type="button"
+                        onClick={openInExternalBrowser}
+                        className="flex-1 min-w-[150px] min-h-[38px] px-3 py-2 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                        <span>เปิดใน Safari / Chrome</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={copyCurrentUrl}
+                      className={`${
+                        inAppBrowser === "line" ? "px-3" : "w-full px-3.5"
+                      } min-h-[38px] py-2 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] text-[#0F172A] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer`}
+                    >
+                      {copiedUrl ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#059669] shrink-0" />
+                          <span className="text-[#059669]">คัดลอกลิงก์แล้ว</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 text-[#475569] shrink-0" />
+                          <span>
+                            {inAppBrowser === "line"
+                              ? "คัดลอกลิงก์"
+                              : "คัดลอกลิงก์ไปเปิดใน Safari / Chrome"}
+                          </span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              )}
               <p className="text-center text-xs text-[#64748B] font-prompt mt-2.5 leading-relaxed">
                 ปลอดภัย ไม่ต้องจำรหัสผ่าน • สิทธิ์ PRO / เครดิตผูกตามช่องทางที่เข้าสู่ระบบ (LINE และ Google แยกบัญชีกัน)
               </p>
@@ -371,9 +485,46 @@ function LoginPageContent() {
                   type="button"
                   className="w-full bg-white hover:bg-[#FAF8F5] border border-[#E2E8F0] text-[#0F172A] font-prompt font-semibold py-3 rounded-xl transition-colors flex justify-center items-center gap-3 cursor-pointer shadow-2xs"
                 >
-                  <FcGoogle className="w-5 h-5" /> Google (OAuth)
+                  <FcGoogle className="w-5 h-5" />{" "}
+                  {inAppBrowser ? "Google (ต้องเปิดใน Safari/Chrome)" : "Google (OAuth)"}
                 </button>
               </div>
+              {inAppBrowser && (
+                <div className="mt-3 rounded-xl bg-[#F0F9FF] border border-[#BAE6FD] p-3 text-left font-prompt">
+                  <p className="text-[11px] text-[#334155] leading-relaxed mb-2">
+                    หากต้องการเข้าด้วย Google กรุณาเปิดหน้านี้ใน Safari / Chrome:
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {inAppBrowser === "line" && (
+                      <button
+                        type="button"
+                        onClick={openInExternalBrowser}
+                        className="flex-1 min-h-[36px] px-3 py-1.5 rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                        <span>เปิดใน Safari / Chrome</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={copyCurrentUrl}
+                      className="px-3 min-h-[36px] py-1.5 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] text-[#0F172A] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      {copiedUrl ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#059669]" />
+                          <span className="text-[#059669]">คัดลอกแล้ว</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 text-[#475569]" />
+                          <span>คัดลอกลิงก์</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              )}
             </>
           )}
 
