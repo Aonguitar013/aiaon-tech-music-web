@@ -1,0 +1,37 @@
+-- ============================================================================
+-- M4Pro Live 6-Digit Friend Match Rooms (eFootball Mobile Style)
+-- Run once in Supabase SQL Editor (Project: orjizgjkknluzuinyzri)
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS public.m4pro_battle_rooms (
+  room_code        TEXT PRIMARY KEY,
+  status           TEXT NOT NULL DEFAULT 'waiting', -- waiting | playing | finished
+  subject          TEXT NOT NULL DEFAULT 'all',
+  match_seq        INTEGER NOT NULL DEFAULT 1,
+  question_ids     JSONB NOT NULL DEFAULT '[]'::jsonb,
+  host_id          TEXT NOT NULL,
+  host_name        TEXT NOT NULL,
+  host_div         INTEGER NOT NULL DEFAULT 5,
+  guest_id         TEXT,
+  guest_name       TEXT,
+  guest_div        INTEGER DEFAULT 5,
+  current_q        INTEGER NOT NULL DEFAULT 0,
+  round_started_at TIMESTAMPTZ,
+  answers_json     JSONB NOT NULL DEFAULT '{}'::jsonb,
+  host_score       INTEGER NOT NULL DEFAULT 0,
+  guest_score      INTEGER NOT NULL DEFAULT 0,
+  host_rematch     BOOLEAN NOT NULL DEFAULT FALSE,
+  guest_rematch    BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  expires_at       TIMESTAMPTZ NOT NULL DEFAULT (NOW() + INTERVAL '30 minutes')
+);
+
+CREATE INDEX IF NOT EXISTS idx_m4pro_battle_rooms_expires
+  ON public.m4pro_battle_rooms (expires_at);
+
+-- Lock down direct client access (100% Zero-Trust: all reads/writes go via Next.js Service Role API)
+ALTER TABLE public.m4pro_battle_rooms ENABLE ROW LEVEL SECURITY;
+
+COMMENT ON TABLE public.m4pro_battle_rooms IS
+  'Live 6-digit Friend Match rooms for M4Pro 1v1 Battle Arena (eFootball style)';

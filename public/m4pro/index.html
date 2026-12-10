@@ -1630,6 +1630,24 @@
           <span id="btnStartBattleText">จับคู่ดวล 1v1 ทันที!</span>
         </button>
 
+        <!-- 🎮 LIVE 6-DIGIT FRIEND MATCH ROOM (eFootball Mobile Style!) -->
+        <div class="rounded-2xl p-3.5 bg-gradient-to-br from-[#F0FDFA] to-[#CCFBF1]/70 border-2 border-[#0F766E]/40 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-[#115E59]">🎮 ดวลสดกับเพื่อนพร้อมกัน (รหัส 6 หลัก)</span>
+            <span class="text-[10px] font-extrabold bg-[#0F766E] text-white px-2 py-0.5 rounded-full">LIVE 1v1</span>
+          </div>
+          <button type="button" onclick="createLiveBattleRoom()" class="touch-btn w-full min-h-[44px] rounded-xl bg-white hover:bg-[#FEF9EF] border-2 border-[#0F766E] text-[#0F766E] font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-2xs">
+            <span>🔑</span>
+            <span>สร้างห้องดวลสด (รับรหัส 6 หลักให้เพื่อน)</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <input id="liveRoomCodeInput" type="text" inputmode="numeric" maxlength="6" placeholder="กรอกรหัสห้อง 6 หลัก เช่น 482910" class="flex-1 min-w-0 min-h-[42px] bg-white border border-[#99F6E4] focus:border-[#0F766E] rounded-xl px-3 text-xs font-num font-bold tracking-widest text-[#0F172A] outline-none" />
+            <button type="button" onclick="joinLiveBattleRoom()" class="touch-btn min-h-[42px] px-3.5 rounded-xl bg-[#115E59] hover:bg-[#0F766E] text-white font-extrabold text-xs whitespace-nowrap flex-shrink-0">
+              🚪 เข้าห้อง
+            </button>
+          </div>
+        </div>
+
         <!-- Out of Tickets Upgrade CTA (Shown when 0 tickets left for Free) -->
         <div id="battleOutOfTicketsBox" class="hidden rounded-2xl bg-[#FEF9EF] border-2 border-[#F59E0B] p-3.5 text-xs space-y-2">
           <div class="font-extrabold text-[#92400E]">🎟️ ตั๋วดวลฟรีครบ 3/3 แมตช์วันนี้แล้ว!</div>
@@ -1658,6 +1676,32 @@
             <input id="battleChallengeCodeInput" type="text" placeholder="วางรหัส M4D-... หรือข้อความจาก LINE" class="flex-1 min-w-0 min-h-[42px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#0F766E] rounded-xl px-3 text-xs text-[#0F172A] font-medium outline-none" />
             <button type="button" onclick="applyPastedChallengeCode()" class="touch-btn min-h-[42px] px-3.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white font-extrabold text-xs whitespace-nowrap flex-shrink-0">
               รับคำท้า
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 1.5: LIVE 6-DIGIT ROOM WAITING SCREEN (eFootball Friend Match) -->
+      <div id="battleLiveRoomWait" class="hidden flex-1 flex flex-col items-center justify-center text-center py-6 space-y-4">
+        <span class="text-xs font-extrabold text-[#0F766E] bg-[#CCFBF1] border border-[#99F6E4] px-3 py-1 rounded-full">
+          🎮 ห้องดวลสด 1v1 • สไตล์ eFootball Friend Match
+        </span>
+        <div class="w-full editorial-card rounded-3xl p-5 border-2 border-[#0F766E] shadow-lg space-y-4">
+          <div class="text-xs font-bold text-[#475569]">บอกรหัสห้อง 6 หลักนี้ให้เพื่อนกรอกเข้าห้องได้เลย:</div>
+          <div id="liveRoomCodeDisplay" class="font-num tabular-nums text-4xl sm:text-5xl font-extrabold tracking-[0.22em] text-[#0F766E] bg-[#F0FDFA] border-2 border-dashed border-[#0F766E]/50 rounded-2xl py-4 px-3 select-all">
+            000000
+          </div>
+          <div class="flex items-center justify-center gap-2 text-xs font-bold text-[#92400E] bg-[#FEF9EF] border border-[#FDE68A] rounded-xl py-2 px-3">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#F59E0B] animate-ping"></span>
+            <span id="liveRoomWaitStatus">กำลังรอเพื่อนกรอกรหัส 6 หลัก...</span>
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" onclick="shareLiveRoomInvite()" class="touch-btn w-full min-h-[46px] rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs">
+              <span>📲</span>
+              <span>ก๊อปรหัส &amp; ส่งลิงก์ห้องให้เพื่อน (LINE / แชท)</span>
+            </button>
+            <button type="button" onclick="cancelLiveBattleRoom()" class="touch-btn w-full min-h-[42px] rounded-xl bg-white border border-[#CBD5E1] text-[#475569] font-bold text-xs">
+              ← ยกเลิกห้องและกลับ Lobby
             </button>
           </div>
         </div>
@@ -1855,6 +1899,9 @@
 
         <!-- Action Buttons -->
         <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="battleLiveRematchBtn" onclick="requestLiveRoomRematch()" class="hidden col-span-2 touch-btn min-h-[50px] rounded-2xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-sm shadow-sm">
+            🔁 ขอแก้มืออีกรอบในห้องเดิม! (Rematch)
+          </button>
           <button type="button" onclick="openBattleLobby()" class="touch-btn min-h-[48px] rounded-2xl bg-[#0F766E] hover:bg-[#115E59] text-white font-extrabold text-sm">
             ⚔️ ดวลตาต่อไป
           </button>
@@ -6378,7 +6425,7 @@
     }
 
     function showBattleScreen(id) {
-      ['battleLobby', 'battleMatching', 'battleArena', 'battleResult'].forEach(s => {
+      ['battleLobby', 'battleLiveRoomWait', 'battleMatching', 'battleArena', 'battleResult'].forEach(s => {
         const el = document.getElementById(s);
         if (el) el.classList.toggle('hidden', s !== id);
       });
@@ -6487,6 +6534,15 @@
         if (battleMatch.timerId) clearInterval(battleMatch.timerId);
         if (battleMatch.oppTimerId) clearTimeout(battleMatch.oppTimerId);
         if (battleMatch.nextTimerId) clearTimeout(battleMatch.nextTimerId);
+        if (battleMatch.pollId) clearInterval(battleMatch.pollId);
+      }
+      if (liveRoomWaitPollId) {
+        clearInterval(liveRoomWaitPollId);
+        liveRoomWaitPollId = null;
+      }
+      if (liveRoomRematchPollId) {
+        clearInterval(liveRoomRematchPollId);
+        liveRoomRematchPollId = null;
       }
     }
 
@@ -6624,15 +6680,19 @@
         optWrap.appendChild(b);
       });
 
-      // Live Opponent "Answered!" indicator
-      const oppMs = (battleMatch.opp.answerTimesMs && battleMatch.opp.answerTimesMs[battleMatch.idx]) || 5000;
-      battleMatch.oppTimerId = setTimeout(() => {
-        if (!battleMatch || battleMatch.locked) return;
-        if (oppPill) {
-          oppPill.className = 'font-extrabold text-amber-700';
-          oppPill.innerText = `⚡ ${battleMatch.opp.name} ตอบแล้ว!`;
-        }
-      }, oppMs);
+      // Live Opponent "Answered!" indicator (Skip simulated timer in Real Live Room)
+      if (!battleMatch.liveRoomCode) {
+        const oppMs = (battleMatch.opp.answerTimesMs && battleMatch.opp.answerTimesMs[battleMatch.idx]) || 5000;
+        battleMatch.oppTimerId = setTimeout(() => {
+          if (!battleMatch || battleMatch.locked) return;
+          if (oppPill) {
+            oppPill.className = 'font-extrabold text-amber-700';
+            oppPill.innerText = `⚡ ${battleMatch.opp.name} ตอบแล้ว!`;
+          }
+        }, oppMs);
+      } else {
+        startLiveRoomArenaPoller();
+      }
 
       // 15-second countdown bar
       const limit = battleMatch.timeLimitMs;
@@ -6666,6 +6726,11 @@
       const q = battleMatch.qs[battleMatch.idx];
       const elapsedMs = Math.min(battleMatch.timeLimitMs, Math.max(400, Date.now() - battleMatch.qStartAt));
       battleMatch.results.push({ questionId: q.id, selectedIndex, elapsedMs });
+
+      if (battleMatch.liveRoomCode) {
+        await submitLiveRoomAnswer(selectedIndex, elapsedMs, q);
+        return;
+      }
 
       try {
         const res = await fetch('/api/m4pro/battle', {
@@ -7069,15 +7134,25 @@
       updateBattleHintButtonUI();
 
       try {
-        const res = await fetch('/api/m4pro/battle', {
+        const isLive = Boolean(battleMatch.liveRoomCode);
+        const res = await fetch(isLive ? '/api/m4pro/battle-room' : '/api/m4pro/battle', {
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'hint',
-            matchToken: battleMatch.token,
-            questionId: q.id
-          })
+          body: JSON.stringify(
+            isLive
+              ? {
+                  action: 'hint',
+                  roomCode: battleMatch.liveRoomCode,
+                  playerId: getLivePlayerId(),
+                  qIndex: battleMatch.idx
+                }
+              : {
+                  action: 'hint',
+                  matchToken: battleMatch.token,
+                  questionId: q.id
+                }
+          )
         });
         const data = await res.json().catch(() => null);
         if (!res.ok || !data || !data.ok) {
@@ -7859,14 +7934,515 @@
       ctx.fillText('เล่นฟรีวันละ 3 ตา • แพ้ไม่กลัวมีน้องเหมียวช่วยใบ้ 50:50 😼', W / 2, 1794);
     }
 
-    // Initialize Battle Badge, BGM Toggle & Auto-Detect ?duel= Link on load
+    // ==================== 🎮 LIVE 6-DIGIT FRIEND MATCH ROOM (eFootball Mobile Style) ====================
+    let liveRoomWaitPollId = null;
+    let liveRoomRematchPollId = null;
+    let currentLiveRoomCode = null;
+    let currentLiveMatchSeq = 1;
+
+    function getLivePlayerId() {
+      if (cloudUser && cloudUser.id) return cloudUser.id;
+      try {
+        let gid = localStorage.getItem('m4pro_live_guest_id');
+        if (!gid) {
+          gid = 'g_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+          localStorage.setItem('m4pro_live_guest_id', gid);
+        }
+        return gid;
+      } catch {
+        return 'g_' + Math.random().toString(36).slice(2, 10);
+      }
+    }
+
+    async function createLiveBattleRoom() {
+      try { if (typeof initAudio === 'function') initAudio(); } catch {}
+      clearBattleTimers();
+      const myName = (candidateName || 'เจ้าห้อง ม.4').replace(' (คุณเอง)', '');
+      const myDiv = getBattleDivInfo(battleState.rp).div;
+
+      try {
+        const res = await fetch('/api/m4pro/battle-room', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'create',
+            subject: battleSelectedSubject,
+            playerId: getLivePlayerId(),
+            playerName: myName,
+            playerDiv: myDiv
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok || !data.room) {
+          showToast(data?.error || 'สร้างห้องดวลสดไม่สำเร็จ กรุณาลองใหม่', 'warning');
+          return;
+        }
+        currentLiveRoomCode = data.room.roomCode;
+        currentLiveMatchSeq = data.room.matchSeq || 1;
+        const disp = document.getElementById('liveRoomCodeDisplay');
+        if (disp) disp.innerText = currentLiveRoomCode;
+        const st = document.getElementById('liveRoomWaitStatus');
+        if (st) st.innerText = 'กำลังรอเพื่อนกรอกรหัส 6 หลัก...';
+        showBattleScreen('battleLiveRoomWait');
+
+        liveRoomWaitPollId = setInterval(async () => {
+          if (!currentLiveRoomCode) return;
+          try {
+            const pRes = await fetch(`/api/m4pro/battle-room?code=${currentLiveRoomCode}&playerId=${encodeURIComponent(getLivePlayerId())}`, { cache: 'no-store' });
+            const pData = await pRes.json().catch(() => null);
+            if (pData && pData.ok && pData.room && pData.room.status === 'playing' && pData.room.opponent) {
+              clearInterval(liveRoomWaitPollId);
+              liveRoomWaitPollId = null;
+              beginLiveRoomVsMatch(pData.room);
+            }
+          } catch {}
+        }, 1200);
+      } catch (err) {
+        console.error('Create live room error:', err);
+        showToast('เชื่อมต่อสร้างห้องดวลสดไม่ได้ กรุณาลองใหม่', 'warning');
+      }
+    }
+
+    async function joinLiveBattleRoom(explicitCode) {
+      try { if (typeof initAudio === 'function') initAudio(); } catch {}
+      const inp = document.getElementById('liveRoomCodeInput');
+      const code = String(explicitCode || (inp ? inp.value : '') || '').replace(/\D/g, '').slice(0, 6);
+      if (code.length !== 6) {
+        showToast('กรุณากรอกรหัสห้อง 6 หลักให้ครบครับ', 'warning');
+        return;
+      }
+      clearBattleTimers();
+      const myName = (candidateName || 'ผู้ท้าชิง ม.4').replace(' (คุณเอง)', '');
+      const myDiv = getBattleDivInfo(battleState.rp).div;
+
+      try {
+        const res = await fetch('/api/m4pro/battle-room', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'join',
+            roomCode: code,
+            playerId: getLivePlayerId(),
+            playerName: myName,
+            playerDiv: myDiv
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok || !data.room) {
+          showToast(data?.error || 'เข้าห้องดวลสดไม่สำเร็จ กรุณาเช็กรหัส 6 หลักอีกครั้ง', 'warning');
+          return;
+        }
+        if (inp) inp.value = '';
+        currentLiveRoomCode = data.room.roomCode;
+        currentLiveMatchSeq = data.room.matchSeq || 1;
+        // Clean ?room= from URL
+        try {
+          const u = new URL(window.location.href);
+          if (u.searchParams.has('room')) {
+            u.searchParams.delete('room');
+            window.history.replaceState({}, '', u.pathname + (u.search || '') + (u.hash || ''));
+          }
+        } catch {}
+        if (data.room.status === 'playing' && data.room.opponent) {
+          beginLiveRoomVsMatch(data.room);
+        } else {
+          showBattleScreen('battleLiveRoomWait');
+        }
+      } catch (err) {
+        console.error('Join live room error:', err);
+        showToast('เชื่อมต่อเข้าห้องดวลไม่ได้ กรุณาลองใหม่', 'warning');
+      }
+    }
+
+    function cancelLiveBattleRoom() {
+      clearBattleTimers();
+      currentLiveRoomCode = null;
+      openBattleLobby();
+    }
+
+    async function shareLiveRoomInvite() {
+      if (!currentLiveRoomCode) return;
+      const url = `${window.location.origin}/M4Pro?room=${currentLiveRoomCode}`;
+      const txt = `🎮 มาดวลสดสอบเข้า ม.4 กัน! กรอกรหัสห้อง 6 หลัก: ${currentLiveRoomCode} (หรือกดลิงก์เข้าห้องทันที)\n👉 ${url}`;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: `🎮 ดวลสด M4Pro ห้อง ${currentLiveRoomCode}`, text: `กรอกรหัสห้อง 6 หลัก: ${currentLiveRoomCode}`, url });
+          return;
+        }
+      } catch {}
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast(`📲 ก๊อปรหัสห้อง ${currentLiveRoomCode} + ลิงก์แล้ว! ส่งให้เพื่อนใน LINE ได้เลย`, 'success');
+      } catch {
+        window.prompt('ก๊อปรหัสห้อง 6 หลักนี้ส่งให้เพื่อน:', txt);
+      }
+    }
+
+    function beginLiveRoomVsMatch(room) {
+      clearBattleTimers();
+      currentLiveRoomCode = room.roomCode;
+      currentLiveMatchSeq = room.matchSeq || 1;
+      const rematchBtn = document.getElementById('battleLiveRematchBtn');
+      if (rematchBtn) {
+        rematchBtn.classList.add('hidden');
+        rematchBtn.disabled = false;
+        rematchBtn.innerText = '🔁 ขอแก้มืออีกรอบในห้องเดิม! (Rematch)';
+      }
+
+      battleMatch = {
+        liveRoomCode: room.roomCode,
+        matchSeq: room.matchSeq || 1,
+        token: null,
+        qs: room.questions || [],
+        opp: room.opponent || { name: 'เพื่อนร่วมห้อง', avatar: '🔥', div: 5 },
+        idx: room.currentQ || 0,
+        playerScore: room.me?.score || 0,
+        oppScore: room.opponent?.score || 0,
+        results: [],
+        wrongList: [],
+        timerId: null,
+        oppTimerId: null,
+        nextTimerId: null,
+        pollId: null,
+        qStartAt: 0,
+        locked: false,
+        timeLimitMs: room.timeLimitMs || 15000,
+        useShield: false,
+        hintsMax: isUserPro ? 3 : 1,
+        hintsUsed: 0,
+        hintUsedOnCurrentQ: false,
+        combo: 0,
+        maxCombo: 0
+      };
+      updateBattleComboHUD(0);
+
+      showBattleScreen('battleMatching');
+      const vsCard = document.getElementById('battleVsCard');
+      const spinner = document.getElementById('battleRadarSpinner');
+      if (spinner) spinner.classList.add('hidden');
+      if (vsCard) vsCard.classList.remove('hidden');
+
+      document.getElementById('battleVsPlayerName').innerText = room.me?.name || 'คุณ';
+      document.getElementById('battleVsPlayerDiv').innerText = `Division ${room.me?.div || 5}`;
+      document.getElementById('battleVsOppAvatar').innerText = room.opponent?.avatar || '🔥';
+      document.getElementById('battleVsOppName').innerText = room.opponent?.name || 'เพื่อนร่วมห้อง';
+      document.getElementById('battleVsOppDiv').innerText = `Division ${room.opponent?.div || 5}`;
+      document.getElementById('battleLivePlayerName').innerText = room.me?.name || 'คุณ';
+      document.getElementById('battleLiveOppName').innerText = room.opponent?.name || 'เพื่อนร่วมห้อง';
+      playBattleVsSting();
+
+      setTimeout(() => {
+        if (!battleMatch || !battleMatch.liveRoomCode) return;
+        showBattleScreen('battleArena');
+        startBattleBgm();
+        renderBattleQuestion();
+      }, 1500);
+    }
+
+    function startLiveRoomArenaPoller() {
+      if (!battleMatch || !battleMatch.liveRoomCode) return;
+      if (battleMatch.pollId) clearInterval(battleMatch.pollId);
+      const roomCode = battleMatch.liveRoomCode;
+
+      battleMatch.pollId = setInterval(async () => {
+        if (!battleMatch || battleMatch.liveRoomCode !== roomCode) return;
+        try {
+          const res = await fetch(`/api/m4pro/battle-room?code=${roomCode}&playerId=${encodeURIComponent(getLivePlayerId())}`, { cache: 'no-store' });
+          const data = await res.json().catch(() => null);
+          if (!data || !data.ok || !data.room) return;
+          const r = data.room;
+
+          battleMatch.oppScore = r.opponent?.score || battleMatch.oppScore;
+          document.getElementById('battleLiveOppScore').innerText = String(battleMatch.oppScore);
+
+          const oppPill = document.getElementById('battleOppStatusPill');
+          if (oppPill && r.oppAnsweredCurrent) {
+            oppPill.className = 'font-extrabold text-amber-700';
+            oppPill.innerText = `⚡ ${battleMatch.opp.name} ตอบแล้ว!`;
+          }
+
+          // If match finished on server, jump straight to Live Result!
+          if (r.status === 'finished') {
+            renderLiveRoomFinalResult(r);
+            return;
+          }
+
+          // If both answered current question and we already locked our answer, sync-advance!
+          if (battleMatch.locked && r.bothAnsweredCurrent && !battleMatch.nextTimerId) {
+            const bTxt = document.getElementById('battleRoundBannerText');
+            if (bTxt && r.oppCurrentPoints !== null && !bTxt.innerText.includes('เพื่อน +')) {
+              bTxt.innerText += ` | เพื่อน +${r.oppCurrentPoints}`;
+            }
+            battleMatch.nextTimerId = setTimeout(async () => {
+              if (!battleMatch) return;
+              try {
+                await fetch('/api/m4pro/battle-room', {
+                  method: 'POST',
+                  credentials: 'same-origin',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    action: 'advance',
+                    roomCode,
+                    playerId: getLivePlayerId(),
+                    fromQ: battleMatch.idx
+                  })
+                });
+              } catch {}
+              battleAdvanceNext();
+            }, 1400);
+          } else if (battleMatch.locked && r.currentQ > battleMatch.idx) {
+            battleMatch.idx = r.currentQ;
+            renderBattleQuestion();
+          }
+        } catch {}
+      }, 1000);
+    }
+
+    async function submitLiveRoomAnswer(selectedIndex, elapsedMs, q) {
+      if (!battleMatch || !battleMatch.liveRoomCode) return;
+      const roomCode = battleMatch.liveRoomCode;
+      try {
+        const res = await fetch('/api/m4pro/battle-room', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'answer',
+            roomCode,
+            playerId: getLivePlayerId(),
+            qIndex: battleMatch.idx,
+            selectedIndex,
+            elapsedMs,
+            prevCombo: battleMatch.combo || 0
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          showToast(data?.error || 'ส่งคำตอบไม่สำเร็จ', 'warning');
+          return;
+        }
+
+        const r = data.room;
+        battleMatch.playerScore = r.me?.score || 0;
+        battleMatch.oppScore = r.opponent?.score || 0;
+        document.getElementById('battleLivePlayerScore').innerText = String(battleMatch.playerScore);
+        document.getElementById('battleLiveOppScore').innerText = String(battleMatch.oppScore);
+
+        for (let i = 0; i < 4; i++) {
+          const b = document.getElementById(`battleOpt-${i}`);
+          if (!b) continue;
+          b.disabled = true;
+          if (i === data.answerIndex) {
+            b.className = 'w-full min-h-[48px] text-left bg-emerald-50 border-2 border-emerald-500 text-emerald-900 rounded-2xl px-3.5 py-2.5 text-sm font-exam font-bold';
+          } else if (i === selectedIndex) {
+            b.className = 'w-full min-h-[48px] text-left bg-rose-50 border-2 border-rose-500 text-rose-800 rounded-2xl px-3.5 py-2.5 text-sm font-exam font-semibold';
+          }
+        }
+
+        if (data.isCorrect) {
+          battleMatch.combo = Number(data.comboStreak) || (battleMatch.combo + 1);
+          if (battleMatch.combo > (battleMatch.maxCombo || 0)) battleMatch.maxCombo = battleMatch.combo;
+          updateBattleComboHUD(battleMatch.combo);
+          if (battleMatch.combo >= 2) {
+            playBattleComboChime(battleMatch.combo);
+            showBattleComboMascotCheer(battleMatch.combo, data.comboBonus || 0);
+          } else if (typeof playCorrectSound === 'function') {
+            playCorrectSound();
+          }
+        } else {
+          battleMatch.combo = 0;
+          updateBattleComboHUD(0);
+          if (typeof playWrongSound === 'function') playWrongSound();
+          battleMatch.wrongList.push({
+            q,
+            picked: selectedIndex,
+            answerIndex: data.answerIndex,
+            legalRef: data.legalRef,
+            aiExplanation: data.aiExplanation
+          });
+        }
+
+        const banner = document.getElementById('battleRoundBanner');
+        const bTxt = document.getElementById('battleRoundBannerText');
+        if (banner && bTxt) {
+          banner.classList.remove('hidden');
+          const waitTag = r.bothAnsweredCurrent
+            ? ` | เพื่อน +${r.oppCurrentPoints ?? 0}`
+            : ` | ⏳ รอ ${battleMatch.opp.name} ตอบ...`;
+          if (data.isCorrect) {
+            const comboTag = battleMatch.combo >= 2 ? ` • 🔥 ×${battleMatch.combo}` : '';
+            banner.className = 'rounded-2xl p-3 text-xs font-bold flex items-center justify-between gap-2 bg-emerald-50 border border-emerald-300 text-emerald-900';
+            bTxt.innerText = `✅ ถูกต้อง! +${data.playerPoints} แต้ม${comboTag}${waitTag}`;
+          } else {
+            banner.className = 'rounded-2xl p-3 text-xs font-bold flex items-center justify-between gap-2 bg-rose-50 border border-rose-300 text-rose-900';
+            bTxt.innerText = `${selectedIndex === null ? '⏰ หมดเวลา!' : '❌ พลาด!'} +0 แต้ม${waitTag}`;
+          }
+        }
+
+        if (r.status === 'finished') {
+          setTimeout(() => renderLiveRoomFinalResult(r), 1200);
+        } else {
+          startLiveRoomArenaPoller();
+        }
+      } catch (err) {
+        console.error('Submit live room answer error:', err);
+      }
+    }
+
+    function renderLiveRoomFinalResult(room) {
+      if (!battleMatch) return;
+      const m = battleMatch;
+      clearBattleTimers();
+      stopBattleBgm();
+
+      const myScore = room.me?.score || 0;
+      const oppScore = room.opponent?.score || 0;
+      const outcome = myScore > oppScore ? 'win' : myScore < oppScore ? 'loss' : 'draw';
+
+      const card = document.getElementById('battleOutcomeCard');
+      const emoji = document.getElementById('battleOutcomeEmoji');
+      const title = document.getElementById('battleOutcomeTitle');
+      const sub = document.getElementById('battleOutcomeSub');
+
+      if (outcome === 'win') {
+        card.className = 'rounded-3xl p-5 text-center shadow-lg border-2 bg-gradient-to-b from-[#FEF9EF] to-[#ECFDF5] border-[#10B981] text-[#065F46]';
+        emoji.innerText = '🏆';
+        title.innerText = `VICTORY! คุณชนะ ${m.opp.name}!`;
+        sub.innerText = `ดวลสดห้อง ${room.roomCode} • กด "ขอแก้มืออีกรอบ" เพื่อเล่นต่อในห้องเดิมได้เลย!`;
+        if (typeof playFanfareSound === 'function') playFanfareSound();
+        if (typeof triggerGoldConfetti === 'function') triggerGoldConfetti();
+      } else if (outcome === 'draw') {
+        card.className = 'rounded-3xl p-5 text-center shadow-lg border-2 bg-[#FEF9EF] border-[#F59E0B] text-[#78350F]';
+        emoji.innerText = '🤝';
+        title.innerText = 'DRAW! เสมอกันสุดเดือด!';
+        sub.innerText = `ดวลสดห้อง ${room.roomCode} • กดขอแก้มือตัดสินผู้ชนะอีกรอบ!`;
+      } else {
+        card.className = 'rounded-3xl p-5 text-center shadow-lg border-2 bg-rose-50 border-rose-300 text-rose-900';
+        emoji.innerText = '🔥';
+        title.innerText = `DEFEAT — ${m.opp.name} เฉือนชนะ!`;
+        sub.innerText = `อย่ายอม! กดปุ่ม "ขอแก้มืออีกรอบ" ด้านล่างเพื่อล้างตาทันที!`;
+      }
+
+      document.getElementById('battleResPlayerScore').innerText = String(myScore);
+      document.getElementById('battleResPlayerMeta').innerText = `ถูก ${room.me?.correct || 0}/5 ข้อ`;
+      document.getElementById('battleResOppName').innerText = m.opp.name;
+      document.getElementById('battleResOppScore').innerText = String(oppScore);
+      document.getElementById('battleResOppMeta').innerText = `ถูก ${room.opponent?.correct || 0}/5 ข้อ`;
+      document.getElementById('battleRpResultPill').innerText = `🎮 Friend Match ห้อง ${room.roomCode} • แมตช์ที่ ${room.matchSeq || 1}`;
+      const promoEl = document.getElementById('battlePromotedBanner');
+      if (promoEl) promoEl.classList.add('hidden');
+
+      const shareCard = document.getElementById('battleShareChallengeCard');
+      if (shareCard) shareCard.classList.add('hidden');
+
+      const rematchBtn = document.getElementById('battleLiveRematchBtn');
+      if (rematchBtn) {
+        rematchBtn.classList.remove('hidden');
+        rematchBtn.disabled = false;
+        rematchBtn.innerText = '🔁 ขอแก้มืออีกรอบในห้องเดิม! (Rematch)';
+      }
+
+      const myDivInfo = getBattleDivInfo(battleState.rp);
+      lastBattleResultSnap = {
+        outcome,
+        playerName: room.me?.name || 'คุณ',
+        playerScore: myScore,
+        playerCorrect: room.me?.correct || 0,
+        oppName: m.opp.name,
+        oppDiv: m.opp.div || 5,
+        oppScore,
+        oppCorrect: room.opponent?.correct || 0,
+        rpDelta: 0,
+        divisionName: myDivInfo.name,
+        divisionTier: `Friend Match #${room.roomCode}`,
+        totalRp: battleState.rp,
+        promoted: false,
+        winStreak: battleState.winStreak,
+        maxCombo: m.maxCombo || 0,
+        fastestMs: null
+      };
+
+      const rev = document.getElementById('battleWrongReview');
+      if (rev) {
+        rev.innerHTML = '';
+        if (m.wrongList.length === 0) {
+          rev.innerHTML = '<div class="editorial-card rounded-2xl p-4 text-xs text-emerald-700 font-bold">🎉 สุดยอด! ตอบถูกครบ 5/5 ข้อ ไม่มีข้อพลาดเลย!</div>';
+        } else {
+          m.wrongList.forEach(({ q, picked, answerIndex, aiExplanation }) => {
+            const box = document.createElement('div');
+            box.className = 'editorial-card rounded-2xl p-3.5 text-xs space-y-1.5';
+            const qt = document.createElement('div'); qt.className = 'font-bold text-[#0F172A] text-sm'; qt.innerText = q.question;
+            const ok = document.createElement('div'); ok.className = 'text-emerald-700 font-bold'; ok.innerText = '✓ เฉลย: ' + (q.options[answerIndex] || '');
+            const pk = document.createElement('div'); pk.className = 'text-rose-700'; pk.innerText = picked === null ? '✕ หมดเวลา' : '✕ คุณตอบ: ' + (q.options[picked] || '');
+            const tr = document.createElement('div'); tr.className = 'bg-[#FEF9EF] border border-[#FDE68A] text-[#78350F] p-2 rounded-xl'; tr.innerText = '💡 ' + (aiExplanation?.tutorTrick || aiExplanation?.correct || '');
+            box.append(qt, ok, pk, tr);
+            rev.appendChild(box);
+          });
+        }
+      }
+
+      showBattleScreen('battleResult');
+
+      // Poll for opponent's Rematch request so both auto-start Match #N+1!
+      liveRoomRematchPollId = setInterval(async () => {
+        if (!currentLiveRoomCode) return;
+        try {
+          const pRes = await fetch(`/api/m4pro/battle-room?code=${currentLiveRoomCode}&playerId=${encodeURIComponent(getLivePlayerId())}`, { cache: 'no-store' });
+          const pData = await pRes.json().catch(() => null);
+          if (!pData || !pData.ok || !pData.room) return;
+          const r = pData.room;
+          if ((r.matchSeq || 1) > currentLiveMatchSeq && r.status === 'playing') {
+            clearInterval(liveRoomRematchPollId);
+            liveRoomRematchPollId = null;
+            beginLiveRoomVsMatch(r);
+          } else if (r.opponent?.rematch && !r.me?.rematch && rematchBtn) {
+            rematchBtn.innerText = `🔥 ${r.opponent.name} ท้าแก้มือ! กดยอมรับเลย!`;
+          }
+        } catch {}
+      }, 1200);
+    }
+
+    async function requestLiveRoomRematch() {
+      if (!currentLiveRoomCode) return;
+      const btn = document.getElementById('battleLiveRematchBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = '⏳ ส่งคำขอแก้มือแล้ว รอเพื่อนกดยอมรับ...';
+      }
+      try {
+        const res = await fetch('/api/m4pro/battle-room', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'rematch',
+            roomCode: currentLiveRoomCode,
+            playerId: getLivePlayerId()
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (data && data.ok && data.room && (data.room.matchSeq || 1) > currentLiveMatchSeq && data.room.status === 'playing') {
+          if (liveRoomRematchPollId) { clearInterval(liveRoomRematchPollId); liveRoomRematchPollId = null; }
+          beginLiveRoomVsMatch(data.room);
+        }
+      } catch {}
+    }
+
+    // Initialize Battle Badge, BGM Toggle & Auto-Detect ?duel= / ?room= Link on load
     setTimeout(() => {
       syncBattleBgmToggleUI();
       updateBattleEntryBadge();
       refreshBattleProfile();
       try {
-        const duelParam = new URLSearchParams(window.location.search).get('duel');
-        if (duelParam) {
+        const params = new URLSearchParams(window.location.search);
+        const roomParam = params.get('room');
+        const duelParam = params.get('duel');
+        if (roomParam && /^\d{6}$/.test(roomParam.trim())) {
+          openBattleLobby();
+          joinLiveBattleRoom(roomParam.trim());
+        } else if (duelParam) {
           loadFriendChallengePreview(duelParam, true);
         }
       } catch {}
