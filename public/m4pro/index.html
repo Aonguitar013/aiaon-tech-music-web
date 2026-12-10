@@ -269,13 +269,82 @@
       border-color: #D4AF37;
     }
 
-    /* Digital PRO Pass Foil Surface (Light Ivory + Champagne Gold — WCAG AA) */
+    /* Digital PRO Pass Foil Surface — 3 Luxury Tiers (Gold 365 • Silver 90 • Jade 30 • WCAG AA) */
     .pro-pass-card {
       position: relative;
       overflow: hidden;
       background: linear-gradient(135deg, #FFFDF7 0%, #FDF5DF 48%, #F9EBC8 100%);
       border: 1.5px solid #D4AF37;
-      box-shadow: 0 14px 32px rgba(180, 130, 24, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: 0 14px 32px rgba(180, 130, 24, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* 🥈 SILVER TIER (90 วัน — Brushed Platinum Silver) */
+    body.is-pro-member[data-pro-tier="silver"] .pro-accent-strip {
+      background: linear-gradient(90deg, #64748B 0%, #CBD5E1 30%, #F1F5F9 50%, #94A3B8 72%, #475569 100%);
+    }
+    body.is-pro-member[data-pro-tier="silver"] .editorial-bg {
+      background-color: #F8FAFC;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(148, 163, 184, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(100, 116, 139, 0.08) 0%, transparent 40%),
+        linear-gradient(to right, rgba(71, 85, 105, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(71, 85, 105, 0.025) 1px, transparent 1px);
+    }
+    body.is-pro-member[data-pro-tier="silver"] #mainStickyHeader {
+      background-color: rgba(248, 250, 252, 0.97);
+      border-bottom-color: #CBD5E1;
+      box-shadow: 0 4px 18px rgba(71, 85, 105, 0.09);
+    }
+    body.is-pro-member[data-pro-tier="silver"] .exam-sheet::before {
+      background: linear-gradient(90deg, #475569 0%, #94A3B8 45%, #E2E8F0 70%, #0F766E 100%);
+    }
+    body.is-pro-member[data-pro-tier="silver"] #headerProfileBtn {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
+      border-color: #94A3B8;
+    }
+    body.is-pro-member[data-pro-tier="silver"] .pro-pass-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 44%, #DCE4EE 100%);
+      border: 1.5px solid #94A3B8;
+      box-shadow: 0 14px 32px rgba(51, 65, 85, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    }
+    body.is-pro-member[data-pro-tier="silver"] #proWelcomeCardShell {
+      border-color: #CBD5E1;
+      background-color: #F8FAFC;
+    }
+
+    /* 💚 JADE TIER (30 วัน — Soft Luminous Emerald-Mint Foil) */
+    body.is-pro-member[data-pro-tier="jade"] .pro-accent-strip {
+      background: linear-gradient(90deg, #059669 0%, #34D399 30%, #A7F3D0 50%, #34D399 72%, #059669 100%);
+    }
+    body.is-pro-member[data-pro-tier="jade"] .editorial-bg {
+      background-color: #F5FBF8;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(52, 211, 153, 0.12) 0%, transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+        linear-gradient(to right, rgba(6, 95, 70, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 95, 70, 0.022) 1px, transparent 1px);
+    }
+    body.is-pro-member[data-pro-tier="jade"] #mainStickyHeader {
+      background-color: rgba(247, 254, 251, 0.97);
+      border-bottom-color: #A7F3D0;
+      box-shadow: 0 4px 18px rgba(5, 150, 105, 0.08);
+    }
+    body.is-pro-member[data-pro-tier="jade"] .exam-sheet::before {
+      background: linear-gradient(90deg, #047857 0%, #34D399 45%, #A7F3D0 70%, #0F766E 100%);
+    }
+    body.is-pro-member[data-pro-tier="jade"] #headerProfileBtn {
+      background: linear-gradient(135deg, #FFFFFF 0%, #ECFDF5 100%);
+      border-color: #34D399;
+    }
+    body.is-pro-member[data-pro-tier="jade"] .pro-pass-card {
+      background: linear-gradient(135deg, #F7FEFC 0%, #DCFCE7 48%, #B7F4D8 100%);
+      border: 1.5px solid #34D399;
+      box-shadow: 0 14px 32px rgba(5, 150, 105, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+    body.is-pro-member[data-pro-tier="jade"] #proWelcomeCardShell {
+      border-color: #A7F3D0;
+      background-color: #F7FEFC;
     }
     @keyframes proSheen {
       0% { transform: translateX(-130%) skewX(-20deg); }
@@ -1586,10 +1655,10 @@
     </div>
   </div>
 
-  <!-- ==================== PRO WELCOME CELEBRATION & DIGITAL PRO PASS MODAL (Native <dialog> • Warm Ivory & Champagne Gold) ==================== -->
+  <!-- ==================== PRO WELCOME CELEBRATION & DIGITAL PRO PASS MODAL (Native <dialog> • 3 Luxury Tiers: Gold 365 / Silver 90 / Jade 30) ==================== -->
   <dialog id="proWelcomeDialog" closedby="any" aria-labelledby="proWelcomeTitle" class="krurank-dialog">
-    <div class="editorial-card rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-[#E7C97A] bg-[#FFFDF7] relative max-h-[90dvh] overflow-y-auto space-y-4">
-      <button type="button" onclick="closeProWelcomeDialog()" aria-label="ปิดหน้าต่างบัตรสมาชิก PRO" class="touch-btn absolute top-3 right-3 w-11 h-11 rounded-full bg-[#FAF8F5] hover:bg-[#FEF3C7] border border-[#E7C97A] text-[#78350F] flex items-center justify-center text-base font-bold z-10">
+    <div id="proWelcomeCardShell" class="editorial-card rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-[#E7C97A] bg-[#FFFDF7] relative max-h-[90dvh] overflow-y-auto space-y-4">
+      <button type="button" id="proWelcomeCloseBtn" onclick="closeProWelcomeDialog()" aria-label="ปิดหน้าต่างบัตรสมาชิก PRO" class="touch-btn absolute top-3 right-3 w-11 h-11 rounded-full bg-[#FAF8F5] hover:bg-[#FEF3C7] border border-[#E7C97A] text-[#78350F] flex items-center justify-center text-base font-bold z-10">
         ✕
       </button>
 
@@ -1602,7 +1671,7 @@
           ปลดล็อก M4Pro PRO สำเร็จ!
         </h1>
         <p id="proWelcomeSubtitle" class="text-xs text-[#475569] mt-1 leading-relaxed">
-          สิทธิ์ของผู้สอบเปิดใช้งานตลอดฤดูกาลสอบ 2569–2570 แล้ว (ผูกบัญชีถาวรข้ามเครื่อง)
+          สิทธิ์ของผู้สอบเปิดใช้งานแล้ว (ผูกบัญชีถาวรข้ามเครื่อง)
         </p>
       </div>
 
@@ -1610,29 +1679,29 @@
       <div class="pro-pass-card pro-shimmer rounded-3xl p-4 sm:p-5 space-y-3.5">
         <div class="flex items-center justify-between gap-2 relative z-10">
           <div class="flex items-center gap-2 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-white/95 border border-[#D4AF37] p-0.5 shadow-xs flex-shrink-0">
+            <div id="proPassLogoFrame" class="w-9 h-9 rounded-xl bg-white/95 border border-[#D4AF37] p-0.5 shadow-xs flex-shrink-0">
               <img src="assets/icon.webp?v=3" width="36" height="36" loading="lazy" decoding="async" alt="M4Pro PRO" class="w-full h-full object-cover rounded-[9px]" onerror="this.src='assets/icon.png?v=3'">
             </div>
             <div class="min-w-0">
-              <div class="text-[11px] font-extrabold tracking-wider text-[#92400E] uppercase">
+              <div id="proPassCardTitle" class="text-[11px] font-extrabold tracking-wider text-[#92400E] uppercase">
                 M4Pro PRO Pass
               </div>
-              <div class="text-[11px] text-[#78350F] font-medium truncate">
+              <div id="proPassCardSub" class="text-[11px] text-[#78350F] font-medium truncate">
                 สนามซ้อมสอบเข้า ม.4 • AiAon Tech
               </div>
             </div>
           </div>
-          <span class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold bg-[#0F172A] text-[#FDE68A] border border-[#D4AF37]/60 px-2.5 py-1 rounded-full flex-shrink-0 whitespace-nowrap shadow-xs">
-            ✓ VERIFIED PRO
+          <span id="proPassVerifiedBadge" class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold bg-[#0F172A] text-[#FDE68A] border border-[#D4AF37]/60 px-2.5 py-1 rounded-full flex-shrink-0 whitespace-nowrap shadow-xs">
+            ✓ GOLD PRO
           </span>
         </div>
 
-        <div class="pt-2 pb-1 border-y border-[#D4AF37]/35 relative z-10">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-[#92400E]">
+        <div id="proPassDividerBox" class="pt-2 pb-1 border-y border-[#D4AF37]/35 relative z-10">
+          <div id="proPassMemberLabel" class="text-[10px] font-bold uppercase tracking-wider text-[#92400E]">
             ชื่อสมาชิกผู้เข้าสอบ
           </div>
           <div class="flex items-center gap-1.5 mt-0.5">
-            <span aria-hidden="true" class="text-base">👑</span>
+            <span id="proPassTierIcon" aria-hidden="true" class="text-base">👑</span>
             <div id="proPassMemberName" class="text-base sm:text-lg font-extrabold text-[#0F172A] truncate">
               ผู้สอบ
             </div>
@@ -1646,17 +1715,17 @@
         </div>
 
         <div class="grid grid-cols-3 gap-1.5 text-center relative z-10 text-[11px]">
-          <div class="bg-white/85 border border-[#E7C97A]/80 rounded-xl px-2 py-1.5">
+          <div class="pro-pass-perk-tile bg-white/85 border border-[#E7C97A]/80 rounded-xl px-2 py-1.5">
             <div class="font-extrabold text-[#0F172A]">♾️ ไม่อั้น</div>
-            <div class="text-[10px] text-[#78350F]">คลัง 300 ข้อ</div>
+            <div class="pro-pass-perk-sub text-[10px] text-[#78350F]">คลัง 300 ข้อ</div>
           </div>
-          <div class="bg-white/85 border border-[#E7C97A]/80 rounded-xl px-2 py-1.5">
+          <div class="pro-pass-perk-tile bg-white/85 border border-[#E7C97A]/80 rounded-xl px-2 py-1.5">
             <div class="font-extrabold text-[#0F172A]">⏱️ Mock</div>
-            <div class="text-[10px] text-[#78350F]">จับเวลาจริง</div>
+            <div class="pro-pass-perk-sub text-[10px] text-[#78350F]">จับเวลาจริง</div>
           </div>
-          <div class="bg-white/85 border border-[#E7C97A]/80 rounded-xl px-2 py-1.5">
-            <div class="font-extrabold text-[#92400E]">📊 3 หมวด</div>
-            <div class="text-[10px] text-[#78350F]">เช็กเกณฑ์ผ่าน</div>
+          <div class="pro-pass-perk-tile bg-white/85 border border-[#E7C97A]/80 rounded-xl px-2 py-1.5">
+            <div id="proPassPerk3Title" class="font-extrabold text-[#92400E]">🤖 AI 30/วัน</div>
+            <div class="pro-pass-perk-sub text-[10px] text-[#78350F]">ติวเจาะจุดหลอก</div>
           </div>
         </div>
       </div>
@@ -2867,13 +2936,15 @@
     }
 
     function updateProEntitlementBadges() {
+      const tier = typeof getProTierConfig === 'function' ? getProTierConfig() : { key: 'gold', icon: '👑', shortLabel: 'GOLD' };
+      const lobbyAccentColor = tier.key === 'jade' ? 'text-[#A7F3D0]' : tier.key === 'silver' ? 'text-[#E2E8F0]' : 'text-[#FDE68A]';
       const badge = document.getElementById('lobbyProStatusBadge');
       if (badge) {
         if (isUserPro) {
           const expTxt = typeof userProDaysLeft === 'number'
             ? `เหลืออีก ${userProDaysLeft} วัน`
             : 'สมาชิก PRO';
-          badge.innerHTML = `<span class="text-[#FDE68A]">👑 PRO • ${expTxt}</span><span>•</span><span>🤖 AI ${userAiQuota.remaining}/${userAiQuota.limit}</span>`;
+          badge.innerHTML = `<span class="${lobbyAccentColor}">${tier.icon} ${tier.shortLabel} PRO • ${expTxt}</span><span>•</span><span>🤖 AI ${userAiQuota.remaining}/${userAiQuota.limit}</span>`;
         } else if (cloudUser) {
           badge.innerHTML = `<span>🔓 สมาชิกฟรี</span><span>•</span><span>📝 เหลือ ${userQuota}/15</span><span>•</span><span>🤖 AI ${userAiQuota.remaining}/${userAiQuota.limit}</span>`;
         } else {
@@ -2882,7 +2953,7 @@
       }
       const syncTxt = document.getElementById('cloudSyncStatusText');
       if (syncTxt && cloudUser && isUserPro && typeof userProDaysLeft === 'number') {
-        syncTxt.innerText = `👑 PRO (เหลือ ${userProDaysLeft} วัน)`;
+        syncTxt.innerText = `${tier.icon} ${tier.shortLabel} PRO (เหลือ ${userProDaysLeft} วัน)`;
       }
       updateAskAiQuotaBadge();
     }
@@ -4898,16 +4969,17 @@
       const promoStrip = document.getElementById('duoPromoStrip');
 
       if (isUserPro) {
+        const tier = getProTierConfig();
         if (quotaIcon) {
-          quotaIcon.innerText = '👑';
-          quotaIcon.className = 'text-[#92400E] flex-shrink-0';
+          quotaIcon.innerText = tier.icon;
+          quotaIcon.className = `${tier.accentText} flex-shrink-0`;
         }
         if (quotaLabelPrefix) quotaLabelPrefix.innerText = 'สถานะ:';
-        quotaText.innerHTML = '♾️ ไม่อั้น (<span class="hidden sm:inline">VERIFIED </span>PRO)';
-        quotaText.className = 'font-extrabold text-[#92400E] font-num tabular-nums whitespace-nowrap';
+        quotaText.innerHTML = `♾️ ไม่อั้น (<span class="hidden sm:inline">${tier.shortLabel} </span>PRO)`;
+        quotaText.className = `font-extrabold ${tier.accentText} font-num tabular-nums whitespace-nowrap`;
         quotaBar.style.width = '100%';
         quotaBar.className = 'h-full w-full rounded-full transition-all duration-300';
-        quotaBar.style.background = 'linear-gradient(90deg, #C9A227 0%, #F59E0B 55%, #E7C97A 100%)';
+        quotaBar.style.background = tier.barGradient;
         if (exhaustedBanner) exhaustedBanner.classList.add('hidden');
         if (lowBanner) lowBanner.classList.add('hidden');
         if (promoStrip) promoStrip.classList.add('hidden');
@@ -5656,14 +5728,136 @@
       }
     }
 
+    function getProTier() {
+      if (!isUserPro) return 'gold';
+      if (typeof userProDaysLeft === 'number') {
+        if (userProDaysLeft > 90) return 'gold';   // 365 วัน (หรือทบเกิน 90 วัน) -> สีทอง Gold
+        if (userProDaysLeft > 30) return 'silver'; // 90 วัน (31–90 วัน) -> สีเงิน Silver
+        return 'jade';                             // 30 วัน (1–30 วัน) -> สีเขียวอ่อน Jade
+      }
+      return 'gold';
+    }
+
+    function getProTierConfig() {
+      const key = getProTier();
+      if (key === 'silver') {
+        return {
+          key: 'silver',
+          icon: '🥈',
+          shortLabel: 'SILVER',
+          badgeText: '✓ SILVER PRO • 90 วัน',
+          passTitle: 'M4Pro SILVER PRO Pass',
+          accentText: 'text-[#334155]',
+          mutedText: 'text-[#475569]',
+          barGradient: 'linear-gradient(90deg, #64748B 0%, #CBD5E1 52%, #94A3B8 100%)',
+          headerBtnClass: 'touch-btn min-h-[44px] bg-gradient-to-r from-[#FFFFFF] to-[#E2E8F0] hover:from-[#F8FAFC] hover:to-[#CBD5E1] border border-[#94A3B8] text-[#1E293B] font-extrabold text-xs px-2.5 rounded-xl shadow-xs inline-flex items-center gap-1 flex-shrink-0',
+          vipBadgeClass: 'text-[10px] sm:text-[11px] bg-gradient-to-r from-[#F1F5F9] to-[#E2E8F0] text-[#1E293B] border border-[#94A3B8]/80 px-1.5 sm:px-2 py-0.5 rounded-full font-extrabold flex-shrink-0 shadow-2xs whitespace-nowrap',
+          verifiedBadgeClass: 'inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold bg-[#0F172A] text-[#E2E8F0] border border-[#CBD5E1]/70 px-2.5 py-1 rounded-full flex-shrink-0 whitespace-nowrap shadow-xs',
+          eyebrowClass: 'inline-flex items-center gap-1 text-[11px] font-extrabold bg-gradient-to-r from-[#F1F5F9] to-[#E2E8F0] text-[#334155] border border-[#94A3B8]/70 px-3 py-0.5 rounded-full',
+          expiryClass: 'inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-white/90 text-[#334155] border border-[#94A3B8]/60 font-num tabular-nums',
+          dividerBorderClass: 'pt-2 pb-1 border-y border-[#94A3B8]/40 relative z-10',
+          logoFrameClass: 'w-9 h-9 rounded-xl bg-white/95 border border-[#94A3B8] p-0.5 shadow-xs flex-shrink-0',
+          perkTileClass: 'pro-pass-perk-tile bg-white/90 border border-[#CBD5E1] rounded-xl px-2 py-1.5',
+          brandFrameClass: 'relative w-10 h-10 rounded-xl p-0.5 bg-[#F8FAFC] border border-[#94A3B8] shadow-sm flex-shrink-0 transition-colors',
+          brandCheckClass: 'absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#64748B] border-2 border-white flex items-center justify-center text-[9px] font-bold text-white',
+          stickyCardClass: 'editorial-card rounded-3xl p-4 border-2 border-[#94A3B8] bg-gradient-to-r from-[#FFFFFF] via-[#F1F5F9] to-[#FFFFFF] flex items-center justify-between gap-3 transition-colors shadow-[0_8px_22px_rgba(71,85,105,0.10)]',
+          stickyRankClass: 'w-10 h-10 rounded-full bg-gradient-to-br from-[#64748B] to-[#334155] text-white flex items-center justify-center font-extrabold text-sm font-num tabular-nums flex-shrink-0 shadow-xs',
+          closeBtnClass: 'touch-btn absolute top-3 right-3 w-11 h-11 rounded-full bg-white hover:bg-[#F1F5F9] border border-[#CBD5E1] text-[#334155] flex items-center justify-center text-base font-bold z-10'
+        };
+      }
+      if (key === 'jade') {
+        return {
+          key: 'jade',
+          icon: '💚',
+          shortLabel: 'JADE',
+          badgeText: '✓ JADE PRO • 30 วัน',
+          passTitle: 'M4Pro JADE PRO Pass',
+          accentText: 'text-[#065F46]',
+          mutedText: 'text-[#047857]',
+          barGradient: 'linear-gradient(90deg, #059669 0%, #34D399 52%, #6EE7B7 100%)',
+          headerBtnClass: 'touch-btn min-h-[44px] bg-gradient-to-r from-[#F0FDF4] to-[#BBF7D0] hover:from-[#DCFCE7] hover:to-[#86EFAC] border border-[#34D399] text-[#065F46] font-extrabold text-xs px-2.5 rounded-xl shadow-xs inline-flex items-center gap-1 flex-shrink-0',
+          vipBadgeClass: 'text-[10px] sm:text-[11px] bg-gradient-to-r from-[#DCFCE7] to-[#A7F3D0] text-[#065F46] border border-[#34D399]/80 px-1.5 sm:px-2 py-0.5 rounded-full font-extrabold flex-shrink-0 shadow-2xs whitespace-nowrap',
+          verifiedBadgeClass: 'inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold bg-[#064E3B] text-[#A7F3D0] border border-[#34D399]/70 px-2.5 py-1 rounded-full flex-shrink-0 whitespace-nowrap shadow-xs',
+          eyebrowClass: 'inline-flex items-center gap-1 text-[11px] font-extrabold bg-gradient-to-r from-[#DCFCE7] to-[#A7F3D0] text-[#065F46] border border-[#34D399]/70 px-3 py-0.5 rounded-full',
+          expiryClass: 'inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-white/90 text-[#065F46] border border-[#34D399]/60 font-num tabular-nums',
+          dividerBorderClass: 'pt-2 pb-1 border-y border-[#34D399]/40 relative z-10',
+          logoFrameClass: 'w-9 h-9 rounded-xl bg-white/95 border border-[#34D399] p-0.5 shadow-xs flex-shrink-0',
+          perkTileClass: 'pro-pass-perk-tile bg-white/90 border border-[#6EE7B7] rounded-xl px-2 py-1.5',
+          brandFrameClass: 'relative w-10 h-10 rounded-xl p-0.5 bg-[#ECFDF5] border border-[#34D399] shadow-sm flex-shrink-0 transition-colors',
+          brandCheckClass: 'absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#10B981] border-2 border-white flex items-center justify-center text-[9px] font-bold text-white',
+          stickyCardClass: 'editorial-card rounded-3xl p-4 border-2 border-[#34D399] bg-gradient-to-r from-[#F7FEFC] via-[#DCFCE7] to-[#F7FEFC] flex items-center justify-between gap-3 transition-colors shadow-[0_8px_22px_rgba(5,150,105,0.10)]',
+          stickyRankClass: 'w-10 h-10 rounded-full bg-gradient-to-br from-[#10B981] to-[#047857] text-white flex items-center justify-center font-extrabold text-sm font-num tabular-nums flex-shrink-0 shadow-xs',
+          closeBtnClass: 'touch-btn absolute top-3 right-3 w-11 h-11 rounded-full bg-white hover:bg-[#DCFCE7] border border-[#6EE7B7] text-[#065F46] flex items-center justify-center text-base font-bold z-10'
+        };
+      }
+      return {
+        key: 'gold',
+        icon: '👑',
+        shortLabel: 'GOLD',
+        badgeText: '✓ GOLD PRO • 365 วัน',
+        passTitle: 'M4Pro GOLD PRO Pass',
+        accentText: 'text-[#92400E]',
+        mutedText: 'text-[#78350F]',
+        barGradient: 'linear-gradient(90deg, #C9A227 0%, #F59E0B 55%, #E7C97A 100%)',
+        headerBtnClass: 'touch-btn min-h-[44px] bg-gradient-to-r from-[#FFFDF7] to-[#FEF3C7] hover:from-[#FEF9EB] hover:to-[#FDE68A] border border-[#D4AF37] text-[#78350F] font-extrabold text-xs px-2.5 rounded-xl shadow-xs inline-flex items-center gap-1 flex-shrink-0',
+        vipBadgeClass: 'text-[10px] sm:text-[11px] bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] text-[#78350F] border border-[#D4AF37]/70 px-1.5 sm:px-2 py-0.5 rounded-full font-extrabold flex-shrink-0 shadow-2xs whitespace-nowrap',
+        verifiedBadgeClass: 'inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold bg-[#0F172A] text-[#FDE68A] border border-[#D4AF37]/60 px-2.5 py-1 rounded-full flex-shrink-0 whitespace-nowrap shadow-xs',
+        eyebrowClass: 'inline-flex items-center gap-1 text-[11px] font-extrabold bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] text-[#78350F] border border-[#D4AF37]/70 px-3 py-0.5 rounded-full',
+        expiryClass: 'inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-white/90 text-[#92400E] border border-[#D4AF37]/60 font-num tabular-nums',
+        dividerBorderClass: 'pt-2 pb-1 border-y border-[#D4AF37]/35 relative z-10',
+        logoFrameClass: 'w-9 h-9 rounded-xl bg-white/95 border border-[#D4AF37] p-0.5 shadow-xs flex-shrink-0',
+        perkTileClass: 'pro-pass-perk-tile bg-white/85 border border-[#E7C97A]/80 rounded-xl px-2 py-1.5',
+        brandFrameClass: 'relative w-10 h-10 rounded-xl p-0.5 bg-[#FEF9EB] border border-[#D4AF37] shadow-sm flex-shrink-0 transition-colors',
+        brandCheckClass: 'absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#C9A227] border-2 border-white flex items-center justify-center text-[9px] font-bold text-white',
+        stickyCardClass: 'editorial-card rounded-3xl p-4 border-2 border-[#D4AF37] bg-gradient-to-r from-[#FFFDF7] via-[#FEF9EB] to-[#FFFDF7] flex items-center justify-between gap-3 transition-colors shadow-[0_8px_22px_rgba(180,130,24,0.10)]',
+        stickyRankClass: 'w-10 h-10 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#B48218] text-white flex items-center justify-center font-extrabold text-sm font-num tabular-nums flex-shrink-0 shadow-xs',
+        closeBtnClass: 'touch-btn absolute top-3 right-3 w-11 h-11 rounded-full bg-[#FAF8F5] hover:bg-[#FEF3C7] border border-[#E7C97A] text-[#78350F] flex items-center justify-center text-base font-bold z-10'
+      };
+    }
+
     function updateProPassCardDetails() {
+      const tier = getProTierConfig();
       const nameEl = document.getElementById('proPassMemberName');
       const metaEl = document.getElementById('proPassMemberMeta');
       const expEl = document.getElementById('proPassExpiryInfo');
+      const titleEl = document.getElementById('proPassCardTitle');
+      const subEl = document.getElementById('proPassCardSub');
+      const verBadge = document.getElementById('proPassVerifiedBadge');
+      const divBox = document.getElementById('proPassDividerBox');
+      const memLabel = document.getElementById('proPassMemberLabel');
+      const tierIcon = document.getElementById('proPassTierIcon');
+      const logoFrame = document.getElementById('proPassLogoFrame');
+      const perk3Title = document.getElementById('proPassPerk3Title');
+      const eyebrow = document.getElementById('proWelcomeEyebrow');
+      const closeBtn = document.getElementById('proWelcomeCloseBtn');
+
       const cleanName = (candidateName || 'ผู้สอบ').replace(' (คุณเอง)', '').trim() || 'ผู้สอบ';
       if (nameEl) nameEl.innerText = cleanName;
-      if (metaEl) metaEl.innerText = `${candidateMajor || 'สายวิทย์-คณิต / Gifted / SMTE'} • ${candidateArea || 'เตรียมสอบเข้า ม.4 โรงเรียนดัง'}`;
+      if (metaEl) {
+        metaEl.innerText = `${candidateMajor || 'สายวิทย์-คณิต / Gifted / SMTE'} • ${candidateArea || 'เตรียมสอบเข้า ม.4 โรงเรียนดัง'}`;
+        metaEl.className = `text-xs ${tier.mutedText} font-medium mt-0.5 truncate`;
+      }
+      if (titleEl) {
+        titleEl.innerText = tier.passTitle;
+        titleEl.className = `text-[11px] font-extrabold tracking-wider ${tier.accentText} uppercase`;
+      }
+      if (subEl) subEl.className = `text-[11px] ${tier.mutedText} font-medium truncate`;
+      if (verBadge) {
+        verBadge.innerText = tier.badgeText;
+        verBadge.className = tier.verifiedBadgeClass;
+      }
+      if (divBox) divBox.className = tier.dividerBorderClass;
+      if (memLabel) memLabel.className = `text-[10px] font-bold uppercase tracking-wider ${tier.accentText}`;
+      if (tierIcon) tierIcon.innerText = tier.icon;
+      if (logoFrame) logoFrame.className = tier.logoFrameClass;
+      if (perk3Title) perk3Title.className = `font-extrabold ${tier.accentText}`;
+      if (eyebrow) eyebrow.className = tier.eyebrowClass;
+      if (closeBtn) closeBtn.className = tier.closeBtnClass;
+      document.querySelectorAll('.pro-pass-perk-tile').forEach(el => { el.className = tier.perkTileClass; });
+      document.querySelectorAll('.pro-pass-perk-sub').forEach(el => { el.className = `pro-pass-perk-sub text-[10px] ${tier.mutedText}`; });
+
       if (expEl) {
+        expEl.className = tier.expiryClass;
         if (typeof userProDaysLeft === 'number' && userProDaysLeft > 0) {
           let dateStr = '';
           if (userProExpiresAt) {
@@ -5676,15 +5870,21 @@
               }).format(new Date(userProExpiresAt)) + ')';
             } catch {}
           }
-          expEl.innerText = `⏳ เหลืออีก ${userProDaysLeft} วัน${dateStr}`;
+          expEl.innerText = `${tier.icon} เหลืออีก ${userProDaysLeft} วัน${dateStr}`;
         } else {
-          expEl.innerText = '👑 สมาชิก M4Pro PRO (เปิดใช้งานแล้ว)';
+          expEl.innerText = `${tier.icon} สมาชิก M4Pro ${tier.shortLabel} PRO`;
         }
       }
     }
 
     function applyProThemeUI(isPro) {
       document.body.classList.toggle('is-pro-member', Boolean(isPro));
+      const tier = getProTierConfig();
+      if (isPro) {
+        document.body.dataset.proTier = tier.key;
+      } else {
+        delete document.body.dataset.proTier;
+      }
 
       const vipHeader = document.getElementById('vipBadgeHeader');
       const headerProCrown = document.getElementById('headerProCrown');
@@ -5701,11 +5901,28 @@
       const stickyRank = document.getElementById('stickyPlayerRank');
       const stickyProBadge = document.getElementById('stickyPlayerProBadge');
 
-      if (vipHeader) vipHeader.classList.toggle('hidden', !isPro);
-      if (headerProCrown) headerProCrown.classList.toggle('hidden', !isPro);
+      if (vipHeader) {
+        if (isPro) {
+          vipHeader.className = tier.vipBadgeClass;
+          vipHeader.innerHTML = `<span class="hidden sm:inline">${tier.icon} </span>PRO`;
+        } else {
+          vipHeader.classList.add('hidden');
+        }
+      }
+      if (headerProCrown) {
+        headerProCrown.innerText = tier.icon;
+        headerProCrown.classList.toggle('hidden', !isPro);
+      }
       if (headerUserIcon) headerUserIcon.classList.toggle('hidden', Boolean(isPro));
       if (headerProUpgradeBtn) headerProUpgradeBtn.classList.toggle('hidden', Boolean(isPro));
-      if (headerProPassBtn) headerProPassBtn.classList.toggle('hidden', !isPro);
+      if (headerProPassBtn) {
+        if (isPro) {
+          headerProPassBtn.className = tier.headerBtnClass;
+          headerProPassBtn.innerHTML = `<span aria-hidden="true">${tier.icon}</span><span class="hidden sm:inline">PRO Pass</span>`;
+        } else {
+          headerProPassBtn.classList.add('hidden');
+        }
+      }
       if (vipPerksStrip) vipPerksStrip.classList.toggle('hidden', !isPro);
       if (mockProTag) mockProTag.classList.toggle('hidden', Boolean(isPro));
       if (mockUnlockedTag) mockUnlockedTag.classList.toggle('hidden', !isPro);
@@ -5717,8 +5934,8 @@
 
       if (brandLogoFrame && brandLogoCheck) {
         if (isPro) {
-          brandLogoFrame.className = 'relative w-10 h-10 rounded-xl p-0.5 bg-[#FEF9EB] border border-[#D4AF37] shadow-sm flex-shrink-0 transition-colors';
-          brandLogoCheck.className = 'absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#C9A227] border-2 border-white flex items-center justify-center text-[9px] font-bold text-white';
+          brandLogoFrame.className = tier.brandFrameClass;
+          brandLogoCheck.className = tier.brandCheckClass;
         } else {
           brandLogoFrame.className = 'relative w-10 h-10 rounded-xl p-0.5 bg-[#CCFBF1] border border-[#99F6E4] shadow-sm flex-shrink-0 transition-colors';
           brandLogoCheck.className = 'absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#0F766E] border-2 border-white flex items-center justify-center text-[9px] font-bold text-white';
@@ -5727,8 +5944,8 @@
 
       if (stickyCard && stickyRank) {
         if (isPro) {
-          stickyCard.className = 'editorial-card rounded-3xl p-4 border-2 border-[#D4AF37] bg-gradient-to-r from-[#FFFDF7] via-[#FEF9EB] to-[#FFFDF7] flex items-center justify-between gap-3 transition-colors shadow-[0_8px_22px_rgba(180,130,24,0.10)]';
-          stickyRank.className = 'w-10 h-10 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#B48218] text-white flex items-center justify-center font-extrabold text-sm font-num tabular-nums flex-shrink-0 shadow-xs';
+          stickyCard.className = tier.stickyCardClass;
+          stickyRank.className = tier.stickyRankClass;
         } else {
           stickyCard.className = 'editorial-card rounded-3xl p-4 border-2 border-[#0F766E] bg-[#CCFBF1]/60 flex items-center justify-between gap-3 transition-colors';
           stickyRank.className = 'w-10 h-10 rounded-full bg-[#0F766E] text-white flex items-center justify-center font-extrabold text-sm font-num tabular-nums flex-shrink-0';
