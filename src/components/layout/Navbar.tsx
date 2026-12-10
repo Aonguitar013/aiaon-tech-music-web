@@ -70,6 +70,18 @@ const ICON_MAP: Record<NavIconKey, React.ComponentType<{ className?: string }>> 
   "scroll-text": ScrollText,
 };
 
+const STATIC_EXAM_ROUTES = new Set([
+  "/krurank",
+  "/GorPorPro",
+  "/gorporpro",
+  "/PolicePro",
+  "/policepro",
+  "/M1Pro",
+  "/m1pro",
+  "/M4Pro",
+  "/m4pro",
+]);
+
 function getPillarIconStyles(pillar: PillarId) {
   switch (pillar) {
     case "tech":
@@ -567,7 +579,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                             const isZip = item.href.endsWith(".zip");
                             const isPdf = item.href.endsWith(".pdf");
                             const isStaticHtmlOrFile =
-                              item.href === "/krurank" || isZip || isPdf;
+                              STATIC_EXAM_ROUTES.has(item.href) || isZip || isPdf;
                             const inner = (
                               <>
                                 <div
@@ -709,7 +721,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                 const isZip = item.href.endsWith(".zip");
                 const isPdf = item.href.endsWith(".pdf");
                 const isStaticHtmlOrFile =
-                  item.href === "/krurank" || isZip || isPdf;
+                  STATIC_EXAM_ROUTES.has(item.href) || isZip || isPdf;
                 const inner = (
                   <>
                     <div

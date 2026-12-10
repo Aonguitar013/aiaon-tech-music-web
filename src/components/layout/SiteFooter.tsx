@@ -66,6 +66,21 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
+              <a href="/PolicePro" className="hover:text-[#7F1D1D] transition-colors">
+                {t("02 สนามซ้อมสอบนายสิบตำรวจ (PolicePro)", "02 Police NCO Simulator (PolicePro)")}
+              </a>
+            </li>
+            <li>
+              <a href="/M1Pro" className="hover:text-[#0369A1] transition-colors">
+                {t("02 สนามซ้อมสอบเข้า ม.1 (M1Pro)", "02 M.1 Entrance Simulator (M1Pro)")}
+              </a>
+            </li>
+            <li>
+              <a href="/M4Pro" className="hover:text-[#0F766E] transition-colors">
+                {t("02 สนามซ้อมสอบเข้า ม.4 (M4Pro)", "02 M.4 Entrance Simulator (M4Pro)")}
+              </a>
+            </li>
+            <li>
               <Link href="/teacher-prep" className="hover:text-[#0F766E] transition-colors">
                 {t("02 ติวสอบครูผู้ช่วย & เพลงจำ พ.ร.บ.", "02 Teacher Prep & Study Songs")}
               </Link>

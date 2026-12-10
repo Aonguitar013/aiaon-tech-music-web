@@ -141,6 +141,21 @@ export function CommandMenuProvider({ children }: { children: React.ReactNode })
 
   const handleSelectItem = (item: CommandMenuItem) => {
     close();
+    const staticExamUrls = new Set([
+      "/krurank",
+      "/GorPorPro",
+      "/gorporpro",
+      "/PolicePro",
+      "/policepro",
+      "/M1Pro",
+      "/m1pro",
+      "/M4Pro",
+      "/m4pro",
+    ]);
+    if (staticExamUrls.has(item.url)) {
+      window.location.assign(item.url);
+      return;
+    }
     router.push(item.url);
   };
 

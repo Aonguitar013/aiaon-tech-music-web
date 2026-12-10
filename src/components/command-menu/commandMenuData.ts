@@ -16,6 +16,66 @@ export interface CommandMenuItem {
 
 export const COMMAND_MENU_ITEMS: CommandMenuItem[] = [
   {
+    "id": "exam-krurank",
+    "title": "KruRank — สนามซ้อมสอบครูผู้ช่วย (1,920 ข้อ • 14 วิชาเอก)",
+    "description": "ซ้อมฟรีวันละ 15 ข้อ ครบ ภาค ก-ข & 14 วิชาเอก พร้อมเฉลย 4 มิติและห้องสอบจำลอง",
+    "category": "pages",
+    "categoryLabel": "สนามซ้อมสอบ",
+    "url": "/krurank",
+    "code": "KRURANK",
+    "price": "ฟรี / PRO 199 ฿",
+    "badge": "ฮิตสุด 👑",
+    "keywords": ["krurank", "สอบครูผู้ช่วย", "ครูผู้ช่วย", "ภาค ก", "ภาค ข", "วิชาเอก", "สนามซ้อมสอบ"]
+  },
+  {
+    "id": "exam-gorporpro",
+    "title": "GorPorPro — สนามซ้อมสอบ ก.พ. ภาค ก (420 ข้อ)",
+    "description": "ซ้อมฟรีวันละ 15 ข้อ คิดวิเคราะห์ ภาษาอังกฤษ และกฎหมาย ก.พ. 6 ฉบับ พร้อมตรวจเกณฑ์ ป.ตรี/ป.โท",
+    "category": "pages",
+    "categoryLabel": "สนามซ้อมสอบ",
+    "url": "/GorPorPro",
+    "code": "GORPORPRO",
+    "price": "ฟรี / PRO 199 ฿",
+    "badge": "ใหม่ 🏛️",
+    "keywords": ["gorporpro", "ก.พ.", "ภาค ก", "สอบ ก.พ.", "กฎหมาย ก.พ.", "ข้าราชการ", "สนามซ้อมสอบ"]
+  },
+  {
+    "id": "exam-policepro",
+    "title": "PolicePro — สนามซ้อมสอบนายสิบตำรวจ นสต. (300 ข้อ • 6 วิชา)",
+    "description": "ซ้อมฟรีวันละ 15 ข้อ ครบทุกสายสอบ (ปราบปราม อำนวยการ พิสูจน์หลักฐาน ตชด.) เกณฑ์ผ่าน 60%",
+    "category": "pages",
+    "categoryLabel": "สนามซ้อมสอบ",
+    "url": "/PolicePro",
+    "code": "POLICEPRO",
+    "price": "ฟรี / PRO 199 ฿",
+    "badge": "ใหม่ 🛡️",
+    "keywords": ["policepro", "ตำรวจ", "นายสิบตำรวจ", "นสต", "พ.ร.บ.ตำรวจ", "สอบตำรวจ", "สนามซ้อมสอบ"]
+  },
+  {
+    "id": "exam-m1pro",
+    "title": "M1Pro — สนามซ้อมสอบเข้า ม.1 โรงเรียนดัง & ห้องเรียนพิเศษ (300 ข้อ)",
+    "description": "ซ้อมฟรีวันละ 15 ข้อ ครบ 5 วิชาหลัก ป.6 (คณิต วิทย์ อังกฤษ ไทย สังคม) + โหมด Gifted/EP",
+    "category": "pages",
+    "categoryLabel": "สนามซ้อมสอบ",
+    "url": "/M1Pro",
+    "code": "M1PRO",
+    "price": "ฟรี / PRO 199 ฿",
+    "badge": "ป.6 เข้า ม.1 🎓",
+    "keywords": ["m1pro", "ม.1", "สอบเข้า ม.1", "ป.6", "gifted", "ep", "สนามซ้อมสอบ"]
+  },
+  {
+    "id": "exam-m4pro",
+    "title": "M4Pro — สนามซ้อมสอบเข้า ม.4 โรงเรียนดัง & สายวิทย์-คณิต (300 ข้อ)",
+    "description": "ซ้อมฟรีวันละ 15 ข้อ ครบ 5 วิชาหลัก ม.ต้น (คณิต วิทย์ อังกฤษ ไทย สังคม) + โหมด SMTE/Gifted",
+    "category": "pages",
+    "categoryLabel": "สนามซ้อมสอบ",
+    "url": "/M4Pro",
+    "code": "M4PRO",
+    "price": "ฟรี / PRO 199 ฿",
+    "badge": "ม.3 เข้า ม.4 🎓",
+    "keywords": ["m4pro", "ม.4", "สอบเข้า ม.4", "ม.3", "วิทย์-คณิต", "smte", "gifted", "สนามซ้อมสอบ"]
+  },
+  {
     "id": "edu-verse-hub",
     "title": "AiAon Edu-Verse — คลังสื่อเด็ก & นิทานแก๊ง 6 แมว (ครบ 13 เล่ม Live!)",
     "description": "ใบงาน 7 เล่ม (LV1 & LV2 ป.1) + นิทานภาพสีน้ำ Season 1 ครบ 6/6 เล่ม พร้อมเว็บเสียงอ่าน & นาฬิกา QR (แจกฟรี 65 หน้า!)",
