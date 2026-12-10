@@ -40,6 +40,14 @@ function getDivisionForRp(rp: number): DivisionInfo {
   return DIVISIONS[0];
 }
 
+interface BattleQuestsState {
+  date: string;
+  played: number;
+  fastCorrect: number;
+  wins: number;
+  claimed: string[];
+}
+
 interface BattleProfileState {
   rp: number;
   wins: number;
@@ -50,6 +58,15 @@ interface BattleProfileState {
   shields: number;
   ticketDate: string;
   ticketsUsed: number;
+  quests: BattleQuestsState;
+}
+
+function getComboBonus(streak: number): number {
+  if (streak <= 1) return 0;
+  if (streak === 2) return 50;
+  if (streak === 3) return 100;
+  if (streak === 4) return 150;
+  return 200;
 }
 
 function normalizeBattleState(statsJson: unknown, isPro: boolean): BattleProfileState {
@@ -65,6 +82,23 @@ function normalizeBattleState(statsJson: unknown, isPro: boolean): BattleProfile
 
   const sameDay = b.ticketDate === today;
   const defaultShields = isPro ? 3 : 1;
+
+  const rawQ =
+    b.quests && typeof b.quests === "object"
+      ? (b.quests as Record<string, unknown>)
+      : {};
+  const questSameDay = rawQ.date === today;
+  const quests: BattleQuestsState = {
+    date: today,
+    played: questSameDay ? Math.max(0, Math.floor(Number(rawQ.played) || 0)) : 0,
+    fastCorrect: questSameDay ? Math.max(0, Math.floor(Number(rawQ.fastCorrect) || 0)) : 0,
+    wins: questSameDay ? Math.max(0, Math.floor(Number(rawQ.wins) || 0)) : 0,
+    claimed:
+      questSameDay && Array.isArray(rawQ.claimed)
+        ? rawQ.claimed.filter((x): x is string => typeof x === "string")
+        : [],
+  };
+
   return {
     rp: Math.max(0, Math.floor(Number(b.rp) || 0)),
     wins: Math.max(0, Math.floor(Number(b.wins) || 0)),
@@ -78,6 +112,7 @@ function normalizeBattleState(statsJson: unknown, isPro: boolean): BattleProfile
         : defaultShields,
     ticketDate: today,
     ticketsUsed: sameDay ? Math.max(0, Math.floor(Number(b.ticketsUsed) || 0)) : 0,
+    quests,
   };
 }
 
@@ -597,7 +632,10 @@ export async function POST(req: NextRequest) {
       }
 
       const isCorrect = selectedIndex !== null && selectedIndex === q.answerIndex;
-      const playerPoints = computeSpeedPoints(isCorrect, elapsedMs);
+      const prevCombo = Math.max(0, Math.min(4, Math.floor(Number(body.prevCombo) || 0)));
+      const comboStreak = isCorrect ? prevCombo + 1 : 0;
+      const comboBonus = isCorrect ? getComboBonus(comboStreak) : 0;
+      const playerPoints = computeSpeedPoints(isCorrect, elapsedMs) + comboBonus;
       const oppStep = token.oppSteps[stepIdx];
 
       return NextResponse.json(
@@ -607,6 +645,8 @@ export async function POST(req: NextRequest) {
           isCorrect,
           answerIndex: q.answerIndex,
           playerPoints,
+          comboStreak,
+          comboBonus,
           opponent: {
             picked: oppStep.picked,
             correct: oppStep.correct,
@@ -636,6 +676,9 @@ export async function POST(req: NextRequest) {
       let playerScore = 0;
       let playerCorrect = 0;
       let fastestMs: number | null = null;
+      let currentCombo = 0;
+      let maxCombo = 0;
+      let totalComboBonus = 0;
       let opponentScore = 0;
       let opponentCorrect = 0;
       const playerTimes: number[] = [];
@@ -657,13 +700,21 @@ export async function POST(req: NextRequest) {
             : null;
         const elapsed = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Number(ans?.elapsedMs) || QUESTION_TIME_LIMIT_MS));
         const ok = sel !== null && sel === q.answerIndex;
-        const pts = ok ? computeSpeedPoints(true, elapsed) : 0;
-        playerTimes.push(elapsed);
-        playerPointsArr.push(pts);
         if (ok) {
+          currentCombo += 1;
+          if (currentCombo > maxCombo) maxCombo = currentCombo;
+          const bonus = getComboBonus(currentCombo);
+          totalComboBonus += bonus;
+          const pts = computeSpeedPoints(true, elapsed) + bonus;
+          playerTimes.push(elapsed);
+          playerPointsArr.push(pts);
           playerCorrect++;
           playerScore += pts;
           if (fastestMs === null || elapsed < fastestMs) fastestMs = elapsed;
+        } else {
+          currentCombo = 0;
+          playerTimes.push(elapsed);
+          playerPointsArr.push(0);
         }
       }
 
@@ -698,6 +749,14 @@ export async function POST(req: NextRequest) {
       const nextDiv = getDivisionForRp(nextRp);
       const promoted = nextDiv.div < prevDiv.div;
 
+      const nextQuests: BattleQuestsState = {
+        ...prevBattle.quests,
+        date: getTodayDateStr(),
+        played: prevBattle.quests.played + 1,
+        fastCorrect: prevBattle.quests.fastCorrect + (fastestMs !== null && fastestMs <= 5000 ? 1 : 0),
+        wins: prevBattle.quests.wins + (outcome === "win" ? 1 : 0),
+      };
+
       const nextBattle: BattleProfileState = {
         ...prevBattle,
         rp: nextRp,
@@ -707,6 +766,7 @@ export async function POST(req: NextRequest) {
         winStreak: nextWinStreak,
         bestStreak: Math.max(prevBattle.bestStreak, nextWinStreak),
         shields: nextShields,
+        quests: nextQuests,
       };
 
       if (user) {
@@ -761,6 +821,8 @@ export async function POST(req: NextRequest) {
           playerScore,
           playerCorrect,
           fastestMs,
+          maxCombo,
+          totalComboBonus,
           opponentScore,
           opponentCorrect,
           rpDelta,
@@ -776,6 +838,84 @@ export async function POST(req: NextRequest) {
             division: nextDiv,
           },
         },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    // =====================================================
+    // ACTION 4: CLAIM DAILY BATTLE QUEST REWARD
+    // =====================================================
+    if (action === "claim_quest") {
+      const questId = String(body.questId || "").trim();
+      const validQuests: Record<string, { check: (q: BattleQuestsState) => boolean; rp: number; shields: number; label: string }> = {
+        play1: { check: (q) => q.played >= 1, rp: 10, shields: 0, label: "+10 RP โบนัส" },
+        fast1: { check: (q) => q.fastCorrect >= 1, rp: 15, shields: 0, label: "+15 RP โบนัส" },
+        win2: { check: (q) => q.wins >= 2, rp: 0, shields: 1, label: "🛡️ โล่กันตกฟรี +1 ใบ" },
+      };
+      const def = validQuests[questId];
+      if (!def) {
+        return NextResponse.json({ ok: false, error: "ไม่พบภารกิจที่เลือก" }, { status: 400 });
+      }
+
+      const prevBattle = normalizeBattleState(profileStats, isPro);
+      if (user) {
+        if (!def.check(prevBattle.quests)) {
+          return NextResponse.json({ ok: false, error: "ภารกิจนี้ยังไม่ครบเงื่อนไขครับ" }, { status: 400 });
+        }
+        if (prevBattle.quests.claimed.includes(questId)) {
+          return NextResponse.json({ ok: false, error: "คุณรับรางวัลภารกิจนี้ไปแล้ววันนี้" }, { status: 400 });
+        }
+
+        const nextRp = prevBattle.rp + def.rp;
+        const nextShields = prevBattle.shields + def.shields;
+        const nextBattle: BattleProfileState = {
+          ...prevBattle,
+          rp: nextRp,
+          shields: nextShields,
+          quests: {
+            ...prevBattle.quests,
+            claimed: [...prevBattle.quests.claimed, questId],
+          },
+        };
+        const nextStats = { ...profileStats, battle: nextBattle };
+        if (hasProfileRow) {
+          await supabase
+            .from("m4pro_profiles")
+            .update({ stats_json: nextStats, updated_at: new Date().toISOString() })
+            .eq("user_id", user.id);
+        } else {
+          await supabase.from("m4pro_profiles").upsert(
+            {
+              user_id: user.id,
+              display_name:
+                (user.user_metadata?.full_name as string | undefined) || "นักเรียนเตรียมสอบ ม.4",
+              stats_json: nextStats,
+              updated_at: new Date().toISOString(),
+            },
+            { onConflict: "user_id" }
+          );
+        }
+
+        const nextDiv = getDivisionForRp(nextRp);
+        return NextResponse.json(
+          {
+            ok: true,
+            questId,
+            rewardText: def.label,
+            battle: {
+              ...nextBattle,
+              ticketsLeft: isPro ? 999 : Math.max(0, FREE_DAILY_TICKETS - nextBattle.ticketsUsed),
+              ticketsMax: FREE_DAILY_TICKETS,
+              division: nextDiv,
+            },
+          },
+          { headers: { "Cache-Control": "no-store" } }
+        );
+      }
+
+      // Guest mode returns reward metadata cleanly so client updates local quest state
+      return NextResponse.json(
+        { ok: true, guest: true, questId, rpReward: def.rp, shieldReward: def.shields, rewardText: def.label },
         { headers: { "Cache-Control": "no-store" } }
       );
     }
