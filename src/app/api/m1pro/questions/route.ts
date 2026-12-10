@@ -83,6 +83,9 @@ export async function GET(req: NextRequest) {
         case "traps_core":
           pool = CORE_QUESTIONS.filter((q) => q.isTrap);
           break;
+        case "boss_raid":
+          pool = shuffleCopy(CORE_QUESTIONS.filter((q) => q.is_boss)).slice(0, 10);
+          break;
         case "mock_mini":
           // Free Mini Mock: 5 balanced random questions (1 per subject across all 5 M.1 subjects)
           pool = shuffleCopy([

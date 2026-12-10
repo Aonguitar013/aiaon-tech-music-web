@@ -184,6 +184,25 @@
       z-index: 20;
     }
 
+    @keyframes bossShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-1deg); }
+      40% { transform: translateX(7px) rotate(1deg); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .boss-hit-shake {
+      animation: bossShake 0.42s ease-in-out;
+    }
+    @keyframes bossCritPop {
+      0% { opacity: 0; transform: translateY(8px) scale(0.85); }
+      30% { opacity: 1; transform: translateY(-6px) scale(1.08); }
+      100% { opacity: 0; transform: translateY(-24px) scale(1); }
+    }
+    .boss-crit-pop {
+      animation: bossCritPop 0.85s ease-out forwards;
+    }
+
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
@@ -377,8 +396,9 @@
 
       <!-- Profile, Streak & PRO CTA -->
       <div class="flex items-center gap-1 sm:gap-1.5 min-w-0 justify-end">
-        <button type="button" id="headerProfileBtn" onclick="openProfileModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-1 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0369A1] px-2 sm:px-2.5 rounded-xl text-xs font-semibold text-[#0F172A] shadow-xs max-w-[96px] sm:max-w-[144px]" aria-label="แก้ไขข้อมูลโปรไฟล์ผู้สอบ">
+        <button type="button" id="headerProfileBtn" onclick="openProfileModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-1 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0369A1] px-2 sm:px-2.5 rounded-xl text-xs font-semibold text-[#0F172A] shadow-xs max-w-[116px] sm:max-w-[168px]" aria-label="แก้ไขข้อมูลโปรไฟล์ผู้สอบ">
           <span id="headerProCrown" class="hidden flex-shrink-0 text-xs" aria-hidden="true">👑</span>
+          <span id="headerBossBadge" class="hidden flex-shrink-0 text-xs" title="เหรียญตราผู้พิชิตบอส ม.1" aria-hidden="true">⚔️</span>
           <span id="headerUserIcon" aria-hidden="true" class="flex-shrink-0">👤</span>
           <span id="headerUserName" class="block truncate max-w-[54px] sm:max-w-[92px]">ผู้สอบ</span>
         </button>
@@ -493,6 +513,15 @@
             <span id="mockExamUnlockedTag" class="hidden text-[11px] bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0">✓ พร้อมใช้</span>
           </button>
         </div>
+
+        <!-- Boss Raid Mode CTA Row (GAME-2: ตีบอสจุดหลอก 10 ข้อ) -->
+        <button type="button" id="bossRaidEntryBtn" onclick="openBossRaid()" class="touch-btn w-full min-h-[46px] bg-gradient-to-r from-[#FFF1F2] via-[#FEF9EF] to-[#E0F2FE] hover:from-[#FFE4E6] hover:to-[#BAE6FD] border border-[#FDA4AF] text-[#881337] font-extrabold text-xs sm:text-sm py-2 px-3 rounded-xl flex items-center justify-between gap-2 shadow-2xs transition-all">
+          <span class="flex items-center gap-1.5 min-w-0">
+            <span aria-hidden="true" class="text-base leading-none flex-shrink-0">⚔️</span>
+            <span class="truncate">โหมดตีบอสจุดหลอก ม.1 (10 ข้อปราบเซียน)</span>
+          </span>
+          <span id="bossRaidQuotaPill" class="text-[11px] bg-rose-600 text-white px-2.5 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0">ฟรี 1 รอบ/วัน</span>
+        </button>
 
         <!-- Practice Randomizer Toggles: Shuffle Questions + Shuffle Choices (2-Column 390px-Safe) -->
         <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="ตัวเลือกสุ่มข้อสอบและช้อยส์">
@@ -900,6 +929,54 @@
     <!-- ==================== TAB 3: PERSONAL WEAKNESS RADAR (เจาะจุดอ่อนเฉพาะบุคคล) ==================== -->
     <section id="tab-weakness" class="hidden space-y-4 max-w-lg lg:max-w-2xl mx-auto">
 
+      <!-- GAME-1: RANK PROGRESSION + PURE SVG RADAR CHART + 9:16 SHARE CARD -->
+      <div class="editorial-card rounded-3xl p-5 space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#0369A1] bg-[#E0F2FE] border border-[#BAE6FD] px-2.5 py-0.5 rounded-full mb-1.5">
+              <span aria-hidden="true">🏆</span>
+              <span>ยศแรงก์ &amp; กราฟพลัง 5 วิชา ม.1</span>
+            </div>
+            <h2 id="m1RankTitleEl" class="font-extrabold text-lg text-[#0F172A] leading-tight">น้องใหม่ ป.6</h2>
+            <p id="m1StrengthNickEl" class="text-xs font-semibold text-[#475569] mt-0.5">⚡ เริ่มซ้อมเพื่อปลดล็อกฉายาจุดแข็งประจำตัว</p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <div id="m1RankXpText" class="font-num tabular-nums text-base font-extrabold text-[#0369A1]">0 XP</div>
+            <div id="m1RankNextText" class="text-[11px] font-semibold text-[#64748B]">อีก 120 XP ถึงยศถัดไป</div>
+          </div>
+        </div>
+
+        <!-- XP Progress Bar -->
+        <div class="space-y-1.5">
+          <div class="w-full bg-[#E2E8F0] h-3 rounded-full overflow-hidden">
+            <div id="m1RankXpBar" class="h-full rounded-full transition-all duration-500" style="width:4%;background:linear-gradient(90deg,#0369A1,#F59E0B)"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-semibold text-[#64748B]">
+            <span id="m1RankStepLabel">ระดับ 1 / 5</span>
+            <span id="m1BossBadgePill" class="hidden inline-flex items-center gap-1 bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/50 px-2 py-0.5 rounded-full font-extrabold">⚔️ ผู้พิชิตบอส ม.1</span>
+          </div>
+        </div>
+
+        <!-- Pure SVG 5-Axis Radar Chart -->
+        <div class="bg-[#FAF8F5] border border-[#E2E8F0] rounded-2xl p-3 flex flex-col items-center">
+          <div id="m1RadarChartBox" class="w-full max-w-[300px] aspect-square flex items-center justify-center">
+            <!-- Pure SVG Radar Chart rendered dynamically -->
+          </div>
+          <p class="text-[11px] text-[#64748B] text-center mt-1">กราฟใยแมงมุมคำนวณสดจากความแม่นยำทั้ง 5 วิชาหลัก</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button type="button" onclick="openShareModal()" class="touch-btn min-h-[46px] bg-[#0369A1] hover:bg-[#075985] text-white font-bold text-xs sm:text-sm py-2.5 px-3.5 rounded-2xl shadow-sm flex items-center justify-center gap-1.5">
+            <span aria-hidden="true">📸</span>
+            <span>สร้างการ์ดแรงก์ 9:16 แชร์สตอรี่</span>
+          </button>
+          <button type="button" onclick="openBossRaid()" class="touch-btn min-h-[46px] bg-[#FFF1F2] hover:bg-[#FFE4E6] text-[#881337] border border-[#FDA4AF] font-extrabold text-xs sm:text-sm py-2.5 px-3.5 rounded-2xl flex items-center justify-center gap-1.5">
+            <span aria-hidden="true">⚔️</span>
+            <span>ท้าตีบอสจุดหลอกปลดล็อกเหรียญ</span>
+          </button>
+        </div>
+      </div>
+
       <div class="editorial-card rounded-3xl p-5 space-y-4">
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -992,7 +1069,7 @@
               </h2>
               <p class="text-xs text-emerald-700 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-                <span>ออนไลน์ พร้อมเฉลยทุกมาตรา</span>
+                <span>ออนไลน์ พร้อมเฉลยครบ 5 วิชา ม.1</span>
               </p>
             </div>
           </div>
@@ -1005,7 +1082,7 @@
               <img src="assets/me.webp?v=2" width="32" height="32" loading="lazy" decoding="async" alt="ครูอ้น" class="w-full h-full object-cover" onerror="this.src='assets/me.png?v=2'">
             </div>
             <div class="bg-[#FAF8F5] text-[#1E293B] p-3.5 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed border border-[#E2E8F0]">
-              สวัสดีครับผู้สอบ! ครูอ้นพร้อมช่วยตอบทุกข้อสงสัยเกี่ยวกับข้อสอบเข้า ม.1 สำนักงาน สอบเข้า ม.1 และเป้าหมายห้องเรียนครับ สงสัยกฎหมายมาตราไหน หรืออยากได้สูตรจำจุดหลอก พิมพ์ถามครูอ้นได้เลยครับ!
+              สวัสดีครับน้องๆ! ครูอ้นพร้อมช่วยตอบทุกข้อสงสัยเกี่ยวกับข้อสอบเข้า ม.1 ครบทั้ง 5 วิชา (คณิต วิทย์ อังกฤษ ไทย สังคม) อยากได้สูตรลัดหรือทริกจำจุดหลอก พิมพ์ถามครูอ้นได้เลยครับ!
             </div>
           </div>
         </div>
@@ -1743,6 +1820,24 @@
         </div>
       </div>
 
+      <!-- Compact Rank & Boss Badge Summary in Profile -->
+      <div id="profileRankSummaryBox" class="bg-[#E0F2FE]/60 border border-[#BAE6FD] rounded-2xl p-3 mb-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="text-[11px] font-bold text-[#075985]">🏆 ยศปัจจุบันของคุณ</div>
+            <div id="profileRankTitle" class="font-extrabold text-sm text-[#0F172A]">น้องใหม่ ป.6</div>
+          </div>
+          <span id="profileBossBadge" class="hidden inline-flex items-center gap-1 text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/60 px-2.5 py-1 rounded-full">⚔️ ผู้พิชิตบอส ม.1</span>
+        </div>
+        <div class="w-full bg-white h-2 rounded-full overflow-hidden border border-[#BAE6FD]">
+          <div id="profileRankXpBar" class="h-full rounded-full" style="width:4%;background:linear-gradient(90deg,#0369A1,#F59E0B)"></div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] font-semibold text-[#475569]">
+          <span id="profileRankXpText" class="font-num tabular-nums">0 XP</span>
+          <button type="button" onclick="closeProfileModal(); switchTab('weakness');" class="text-[#0369A1] font-bold underline underline-offset-2">ดูกราฟใยแมงมุม 5 วิชา →</button>
+        </div>
+      </div>
+
       <label for="inputProfileName" class="block text-xs text-[#0F172A] font-bold mb-1">1. ชื่อเล่น/ชื่อที่แสดงในทำเนียบแรงก์ ม.1:</label>
       <input type="text" id="inputProfileName" placeholder="เช่น น้องภูมิ ป.6, น้องมิ้นท์ Gifted..." class="w-full min-h-[44px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#0369A1] rounded-xl px-3 py-2 text-[#0F172A] text-sm mb-3 focus:outline-none">
 
@@ -1801,6 +1896,119 @@
     </div>
   </div>
 
+  <!-- ==================== GAME-2: BOSS RAID MODAL (โหมดตีบอสจุดหลอก 10 ข้อ) ==================== -->
+  <div id="bossRaidModal" role="dialog" aria-modal="true" aria-labelledby="bossRaidTitle" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="editorial-card rounded-3xl max-w-lg w-full p-4 sm:p-5 shadow-2xl my-auto max-h-[94vh] overflow-y-auto bg-[#FAF8F5] border-2 border-[#0369A1]/25">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E2E8F0]">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-9 h-9 rounded-xl bg-rose-100 border border-rose-200 flex items-center justify-center text-lg flex-shrink-0" aria-hidden="true">⚔️</span>
+          <div class="min-w-0">
+            <h3 id="bossRaidTitle" class="font-extrabold text-sm sm:text-base text-[#0F172A] truncate">ตีบอสจุดหลอก สอบเข้า ม.1</h3>
+            <p class="text-[11px] font-semibold text-[#475569] truncate">ตอบถูก 10 ข้อปราบบอส • พลาดได้ไม่เกิน 3 ครั้ง</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeBossRaid()" aria-label="ปิดโหมดตีบอส" class="touch-btn w-10 h-10 rounded-full bg-white border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold flex-shrink-0">✕</button>
+      </div>
+
+      <!-- Boss Status HUD (HP Bar + 3 Hearts) -->
+      <div id="bossHudBox" class="mt-3 bg-white border border-[#E2E8F0] rounded-2xl p-3.5 space-y-2.5 relative overflow-hidden">
+        <div id="bossCritPopup" class="hidden absolute right-4 top-2 text-xs font-extrabold text-amber-600 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full pointer-events-none z-10">-10% CRIT!</div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="bossAvatarIcon" class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-2xl flex-shrink-0" aria-hidden="true">👹</span>
+            <div class="min-w-0">
+              <div class="font-extrabold text-xs sm:text-sm text-[#0F172A] truncate">บอสจุดหลอก 5 วิชา ม.1</div>
+              <div id="bossStepCounter" class="text-[11px] font-bold text-[#0369A1]">ข้อที่ 1 / 10</div>
+            </div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <div class="text-[10px] font-bold text-[#64748B]">พลังชีวิตผู้เล่น</div>
+            <div id="bossPlayerHearts" class="text-base leading-none tracking-wider mt-0.5" aria-label="หัวใจผู้เล่น">❤️❤️❤️</div>
+          </div>
+        </div>
+
+        <!-- Boss HP Bar -->
+        <div>
+          <div class="flex items-center justify-between text-[11px] font-extrabold mb-1">
+            <span class="text-rose-700">🩸 พลังชีวิตบอส (Boss HP)</span>
+            <span id="bossHpText" class="font-num tabular-nums text-rose-700">100%</span>
+          </div>
+          <div class="w-full h-3.5 bg-rose-100 rounded-full overflow-hidden border border-rose-200">
+            <div id="bossHpBar" class="h-full rounded-full transition-all duration-500" style="width:100%;background:linear-gradient(90deg,#E11D48,#F59E0B)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="bossLoadingState" class="hidden py-10 text-center text-sm font-bold text-[#475569]">
+        กำลังเรียกบอสจุดหลอก 10 ข้อสุดโหด...
+      </div>
+
+      <!-- Daily Limit Gate (Free 1 Round/Day -> PRO 199) -->
+      <div id="bossLimitGateState" class="hidden mt-3 bg-white border-2 border-[#F59E0B] rounded-2xl p-5 text-center space-y-3">
+        <div class="text-4xl" aria-hidden="true">🛡️</div>
+        <h4 class="font-extrabold text-base text-[#0F172A]">สิทธิ์ท้าสู้บอสฟรีวันนี้ครบ 1 รอบแล้ว!</h4>
+        <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+          สมาชิกฟรีท้าสู้บอสได้วันละ 1 รอบ — อัปเกรด <strong>M1Pro PRO (199 ฿ ครั้งเดียว)</strong> เพื่อท้าตีบอสจุดหลอกได้<strong>ไม่จำกัดรอบทุกวิชา</strong> + ห้องสอบจำลองจับเวลาไม่อั้นครับ!
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closeBossRaid(); openProModal();" class="touch-btn min-h-[46px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-sm py-2.5 px-4 rounded-xl shadow-sm">
+            👑 อัปเกรด PRO 199 ฿
+          </button>
+          <button type="button" onclick="closeBossRaid()" class="touch-btn min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] text-[#475569] font-bold text-sm py-2.5 px-4 rounded-xl">
+            ไว้มาสู้ใหม่พรุ่งนี้
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Boss Battle Question Panel -->
+      <div id="bossQuestionPanel" class="hidden mt-3 space-y-3">
+        <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span id="bossQCategoryPill" class="text-[11px] font-extrabold bg-[#E0F2FE] text-[#075985] border border-[#BAE6FD] px-2.5 py-0.5 rounded-full">คณิตศาสตร์</span>
+            <span id="bossQTrapPill" class="text-[11px] font-extrabold bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-0.5 rounded-full">⚠️ จุดหลอกระดับบอส</span>
+          </div>
+          <p id="bossQStem" class="font-exam text-[15px] sm:text-base font-bold text-[#0F172A] leading-relaxed"></p>
+          <div id="bossQOptions" class="space-y-2"></div>
+        </div>
+
+        <!-- Boss Feedback & 4D Explanation -->
+        <div id="bossFeedbackBox" class="hidden bg-white border border-[#CBD5E1] rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm">
+          <div id="bossFeedbackHeader" class="font-extrabold"></div>
+          <p id="bossFeedbackCorrect" class="text-[#1E293B] leading-relaxed"></p>
+          <div id="bossFeedbackTrap" class="bg-rose-50 border border-rose-200 text-rose-900 rounded-xl p-2.5 text-xs leading-relaxed"></div>
+          <div id="bossFeedbackTrick" class="bg-[#FEF9EF] border border-[#FDE68A] text-[#78350F] rounded-xl p-2.5 text-xs leading-relaxed"></div>
+          <button type="button" id="bossNextBtn" onclick="nextBossQuestion()" class="touch-btn w-full min-h-[46px] bg-[#0369A1] hover:bg-[#075985] text-white font-extrabold text-sm py-2.5 rounded-xl shadow-sm mt-1">
+            โจมตีข้อถัดไป →
+          </button>
+        </div>
+      </div>
+
+      <!-- Victory / Defeat Result Panel -->
+      <div id="bossResultPanel" class="hidden mt-3 bg-white border-2 border-[#0369A1]/30 rounded-2xl p-5 text-center space-y-3">
+        <div id="bossResultEmoji" class="text-5xl" aria-hidden="true">🏆</div>
+        <h4 id="bossResultTitle" class="font-extrabold text-lg text-[#0F172A]">ปราบบอสจุดหลอกสำเร็จ!</h4>
+        <p id="bossResultSubtitle" class="text-xs sm:text-sm text-[#475569] leading-relaxed"></p>
+        <div id="bossUnlockedBadgeBox" class="hidden inline-flex items-center gap-2 bg-[#FEF3C7] border-2 border-[#F59E0B] text-[#78350F] font-extrabold text-sm px-4 py-2 rounded-full">
+          <span>⚔️</span>
+          <span>ปลดล็อกเหรียญตรา: ผู้พิชิตบอส ม.1</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+          <button type="button" id="bossShareVictoryBtn" onclick="closeBossRaid(); openShareModal();" class="hidden touch-btn min-h-[46px] bg-[#0369A1] hover:bg-[#075985] text-white font-extrabold text-sm py-2.5 px-4 rounded-xl shadow-sm">
+            📸 แชร์การ์ดแรงก์ 9:16
+          </button>
+          <button type="button" id="bossRetryBtn" onclick="startBossRaidRound()" class="touch-btn min-h-[46px] bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E] font-extrabold text-sm py-2.5 px-4 rounded-xl">
+            🔄 ท้าสู้บอสอีกครั้ง
+          </button>
+          <button type="button" onclick="closeBossRaid()" class="touch-btn min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] text-[#475569] font-bold text-sm py-2.5 px-4 rounded-xl">
+            กลับหน้าซ้อมสอบ
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- LOAD SCRIPTS (Questions served securely via /api/m1pro/questions — NEVER exposed in public/) -->
   <script src="leaderboard.js"></script>
 
@@ -1852,32 +2060,25 @@
     let userId = localStorage.getItem('m1pro_user_id') || 'USER_' + Math.floor(100000 + Math.random() * 900000);
     localStorage.setItem('m1pro_user_id', userId);
 
-    // --- M1Pro PART A SUB-SUBJECT CLASSIFIERS (300 Verified M1Pro Questions) ---
+    // --- M1Pro 5-SUBJECT CLASSIFIERS (300 Verified M1Pro Questions) ---
     const PART_A_GROUPS = [
-      { key: 'partA_analytical', label: 'หมวด 1 — คิดวิเคราะห์ & คณิตศาสตร์', shortLabel: 'คิดวิเคราะห์ & คณิตฯ' },
-      { key: 'partA_thai', label: 'หมวด 1 — ภาษาไทย ม.1 (จับใจความ/เรียงประโยค/คำสะกด)', shortLabel: 'ภาษาไทย ม.1' },
-      { key: 'partA_english', label: 'หมวด 2 — ภาษาอังกฤษ ม.1 (Conversation/Vocab/Grammar/Reading)', shortLabel: 'ภาษาอังกฤษ ม.1' },
-      { key: 'law_admin_org', label: 'หมวด 3 — พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534', shortLabel: 'ระเบียบบริหารฯ 34' },
-      { key: 'law_good_gov', label: 'หมวด 3 — พ.ร.ฎ. บริหารกิจการบ้านเมืองที่ดี พ.ศ. 2546/2562', shortLabel: 'บ้านเมืองที่ดี 46/62' },
-      { key: 'law_admin_proc', label: 'หมวด 3 — พ.ร.บ. วิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539', shortLabel: 'วิปกครอง 39' },
-      { key: 'law_criminal', label: 'หมวด 3 — ป.อาญา (ความผิดต่อตำแหน่งหน้าที่ราชการ)', shortLabel: 'ป.อาญา ตำแหน่งหน้าที่' },
-      { key: 'law_tort', label: 'หมวด 3 — พ.ร.บ. ความรับผิดทางละเมิดของเจ้าหน้าที่ พ.ศ. 2539', shortLabel: 'ความรับผิดละเมิด 39' },
-      { key: 'law_ethics', label: 'หมวด 3 — พ.ร.บ. มาตรฐานทางจริยธรรม พ.ศ. 2562', shortLabel: 'มาตรฐานจริยธรรม 62' }
+      { key: 'math', label: '🧮 คณิตศาสตร์ ป.6 สอบเข้า ม.1', shortLabel: 'คณิตฯ', nick: 'จอมยุทธ์คณิตศาสตร์' },
+      { key: 'science', label: '🔬 วิทยาศาสตร์ ป.6 สอบเข้า ม.1', shortLabel: 'วิทย์ฯ', nick: 'นักวิทย์อัจฉริยะ' },
+      { key: 'english', label: '🇬🇧 ภาษาอังกฤษ ป.6 สอบเข้า ม.1', shortLabel: 'อังกฤษ', nick: 'อินเตอร์ตัวจริง' },
+      { key: 'thai', label: '📖 ภาษาไทย ป.6 สอบเข้า ม.1', shortLabel: 'ไทย', nick: 'ปราชญ์ภาษาไทย' },
+      { key: 'social', label: '🌏 สังคมศึกษา ป.6 สอบเข้า ม.1', shortLabel: 'สังคม', nick: 'รอบรู้สังคม-โลก' }
     ];
 
     const PART_B_GROUPS = [];
 
     function getPartAGroup(q) {
-      if (q.category === '5 วิชาหลัก (คิดวิเคราะห์)') return 'partA_analytical';
-      if (q.category === '5 วิชาหลัก (ภาษาไทย)') return 'partA_thai';
-      if (q.category === '5 วิชาหลัก (ภาษาอังกฤษ)') return 'partA_english';
-      const s = (q.subject || '') + ' ' + (q.subtopic || '');
-      if (s.includes('ระเบียบบริหารราชการแผ่นดิน')) return 'law_admin_org';
-      if (s.includes('บริหารกิจการบ้านเมืองที่ดี')) return 'law_good_gov';
-      if (s.includes('วิธีปฏิบัติราชการทางปกครอง')) return 'law_admin_proc';
-      if (s.includes('ประมวลกฎหมายอาญา')) return 'law_criminal';
-      if (s.includes('ความรับผิดทางละเมิด')) return 'law_tort';
-      return 'law_ethics';
+      const cat = String(q && q.category ? q.category : '').trim();
+      if (cat === 'คณิตศาสตร์') return 'math';
+      if (cat === 'วิทยาศาสตร์') return 'science';
+      if (cat === 'ภาษาอังกฤษ') return 'english';
+      if (cat === 'ภาษาไทย') return 'thai';
+      if (cat === 'สังคมศึกษา') return 'social';
+      return 'math';
     }
 
     function getPartBGroup(_q) {
@@ -2174,7 +2375,11 @@
         if (p.stats_json && typeof p.stats_json === 'object') {
           myStats = {
             answered: Number(p.stats_json.answered) || 0,
-            correct: Number(p.stats_json.correct) || 0
+            correct: Number(p.stats_json.correct) || 0,
+            boss_badges: Array.isArray(p.stats_json.boss_badges) ? p.stats_json.boss_badges.slice() : (Array.isArray(myStats.boss_badges) ? myStats.boss_badges : []),
+            boss_wins: Number(p.stats_json.boss_wins) || Number(myStats.boss_wins) || 0,
+            boss_last_date: p.stats_json.boss_last_date || myStats.boss_last_date || '',
+            boss_daily_count: Number(p.stats_json.boss_daily_count) || Number(myStats.boss_daily_count) || 0
           };
           saveStats();
           if (p.stats_json.streak) userStreak = Number(p.stats_json.streak) || userStreak;
@@ -2238,7 +2443,11 @@
               answered: myStats.answered,
               correct: myStats.correct,
               streak: userStreak,
-              profile_completed: isProfileCompleted
+              profile_completed: isProfileCompleted,
+              boss_badges: Array.isArray(myStats.boss_badges) ? myStats.boss_badges : [],
+              boss_wins: Number(myStats.boss_wins) || 0,
+              boss_last_date: myStats.boss_last_date || '',
+              boss_daily_count: Number(myStats.boss_daily_count) || 0
             },
             wrong_bank_json: wrongBank,
             bookmarks_json: bookmarkBank,
@@ -2863,15 +3072,21 @@
       populateProfileSelectors(candidateMajor, candidateArea);
       updateProPassCardDetails();
       updateDynamicWatermarks();
+      if (typeof renderRankAndRadarUI === 'function') renderRankAndRadarUI();
     }
 
     let hasPromptedOnboardingThisSession = false;
 
-    const M1Pro_DEGREE_LEVELS = ['ห้องเรียนปกติ (5 วิชาหลัก)', 'ห้องเรียนพิเศษ Gifted (วิทย์-คณิต)', 'ห้องเรียนพิเศษ Gifted (วิทย์-คณิต)'];
+    const M1Pro_DEGREE_LEVELS = [
+      'ห้องเรียนพิเศษ Gifted (วิทย์-คณิต)',
+      'ห้องเรียนพิเศษ EP (English Program)',
+      'ห้องเรียนปกติ (5 วิชาหลัก)'
+    ];
     const M1Pro_EXAM_ROUNDS = [
       'เตรียมสอบเข้า ม.1 โรงเรียนดัง',
-      'สอบเข้า ม.1 (ห้องสอบจริง)',
-      'สอบเข้า ม.1 พิเศษ (ผ่านห้องเรียนพิเศษ แล้ว)'
+      'สอบเข้า ม.1 ห้องเรียนพิเศษ Gifted / SMTE',
+      'สอบเข้า ม.1 ห้องเรียนพิเศษ EP / MEP',
+      'สอบเข้า ม.1 รอบทั่วไป'
     ];
 
     function populateProfileSelectors(currentMajorVal, currentAreaVal) {
@@ -5504,92 +5719,166 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = '#0F172A';
       ctx.font = '800 56px Prompt, sans-serif';
-      ctx.fillText('Kru', 228, 184);
-      const brandW = ctx.measureText('Kru').width;
+      ctx.fillText('M1', 228, 184);
+      const brandW = ctx.measureText('M1').width;
       ctx.fillStyle = '#0369A1';
-      ctx.fillText('Rank', 228 + brandW, 184);
+      ctx.fillText('Pro', 228 + brandW, 184);
+      const proW = ctx.measureText('Pro').width;
+      ctx.fillStyle = '#F59E0B';
+      ctx.fillText('.', 228 + brandW + proW, 184);
 
       ctx.fillStyle = '#475569';
       ctx.font = '500 32px Prompt, sans-serif';
       ctx.fillText('สนามซ้อมสอบเข้า ม.1 • โดยครูอ้น AiAon Tech', 228, 234);
 
-      // 3. Editorial Pill Title
+      const rankInfo = typeof getM1RankInfo === 'function'
+        ? getM1RankInfo()
+        : { title: 'น้องใหม่ ป.6', xp: 0, tierIndex: 0, nextXp: 120, progressPct: 5 };
+      const strengthNick = typeof getM1StrengthNickname === 'function'
+        ? getM1StrengthNickname()
+        : 'ว่าที่เด็กเก่ง ม.1';
+      const bossConquered = typeof hasM1BossBadge === 'function' && hasM1BossBadge();
+
+      // 3. Editorial Rank Tier Pill
       ctx.fillStyle = '#E0F2FE';
-      rr(ctx, 180, 290, W - 360, 76, 38);
+      rr(ctx, 110, 286, W - 220, 78, 39);
       ctx.fill();
       ctx.strokeStyle = '#BAE6FD';
       ctx.lineWidth = 3;
-      rr(ctx, 180, 290, W - 360, 76, 38);
+      rr(ctx, 110, 286, W - 220, 78, 39);
       ctx.stroke();
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#075985';
-      ctx.font = '700 38px Prompt, sans-serif';
-      ctx.fillText('🏆 M1Pro — สนามซ้อมสอบเข้า ม.1 โรงเรียนดัง & ห้องเรียนพิเศษ', W / 2, 341);
+      ctx.font = '800 38px Prompt, sans-serif';
+      ctx.fillText('🏆 ยศ: ' + rankInfo.title + ' (' + rankInfo.xp + ' XP)', W / 2, 338);
 
-      // 4. Candidate Name Card (Pure White Editorial)
+      // 4. Candidate Name + Boss Badge Card (Pure White Editorial)
       ctx.fillStyle = '#FFFFFF';
-      rr(ctx, 84, 410, W - 168, 300, 44);
+      rr(ctx, 84, 396, W - 168, 290, 44);
       ctx.fill();
       ctx.strokeStyle = '#E2E8F0';
       ctx.lineWidth = 4;
-      rr(ctx, 84, 410, W - 168, 300, 44);
+      rr(ctx, 84, 396, W - 168, 290, 44);
       ctx.stroke();
 
       ctx.fillStyle = '#0F172A';
-      ctx.font = '800 78px Prompt, sans-serif';
+      ctx.font = '800 72px Prompt, sans-serif';
       let nm = displayName;
       while (ctx.measureText(nm).width > W - 260 && nm.length > 3) nm = nm.slice(0, -1);
-      ctx.fillText(nm + (nm !== displayName ? '…' : ''), W / 2, 535);
+      ctx.fillText(nm + (nm !== displayName ? '…' : ''), W / 2, 502);
 
       ctx.fillStyle = '#0369A1';
-      ctx.font = '700 42px Prompt, sans-serif';
-      ctx.fillText(candidateMajor, W / 2, 608);
+      ctx.font = '700 38px Prompt, sans-serif';
+      ctx.fillText(candidateMajor, W / 2, 566);
 
-      ctx.fillStyle = '#475569';
-      ctx.font = '500 34px Prompt, sans-serif';
-      ctx.fillText('📍 ' + candidateArea, W / 2, 666);
+      if (bossConquered) {
+        ctx.fillStyle = '#FEF3C7';
+        rr(ctx, 250, 594, W - 500, 62, 31);
+        ctx.fill();
+        ctx.strokeStyle = '#F59E0B';
+        ctx.lineWidth = 3;
+        rr(ctx, 250, 594, W - 500, 62, 31);
+        ctx.stroke();
+        ctx.fillStyle = '#92400E';
+        ctx.font = '800 32px Prompt, sans-serif';
+        ctx.fillText('⚔️ ผู้พิชิตบอสจุดหลอก ม.1', W / 2, 636);
+      } else {
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 32px Prompt, sans-serif';
+        ctx.fillText('📍 ' + candidateArea, W / 2, 636);
+      }
 
-      // 5. Accuracy Ring Card
-      const cx = W / 2, cy = 1015, R = 220;
+      // 5. 5-Axis Subject Radar Chart Card (Pure Canvas — Zero External Libs)
       ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath();
-      ctx.arc(cx, cy, R + 38, 0, Math.PI * 2);
+      rr(ctx, 84, 718, W - 168, 566, 44);
       ctx.fill();
       ctx.strokeStyle = '#E2E8F0';
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 4;
+      rr(ctx, 84, 718, W - 168, 566, 44);
       ctx.stroke();
 
-      ctx.lineWidth = 34;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = '#E2E8F0';
-      ctx.beginPath();
-      ctx.arc(cx, cy, R, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '800 36px Prompt, sans-serif';
+      ctx.fillText('📊 กราฟพลังความแม่นยำ 5 วิชาหลัก ม.1', W / 2, 780);
 
-      const pct = acc === null ? 0 : acc / 100;
-      const rg = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-      rg.addColorStop(0, '#0369A1');
-      rg.addColorStop(0.65, '#3B82F6');
-      rg.addColorStop(1, '#F59E0B');
-      ctx.strokeStyle = rg;
-      if (pct > 0) {
+      const rcx = W / 2, rcy = 1042, rMax = 186;
+      const radarItems = PART_A_GROUPS.map(g => {
+        const st = subjectStats[g.key] || { ok: 0, n: 0 };
+        const pctVal = st.n > 0 ? Math.round((st.ok / st.n) * 100) : 0;
+        return { label: g.shortLabel, pct: pctVal, n: st.n };
+      });
+      const axes = radarItems.length;
+
+      // Grid rings (25, 50, 75, 100%)
+      [0.25, 0.5, 0.75, 1].forEach((lvl, li) => {
         ctx.beginPath();
-        ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pct);
+        for (let i = 0; i < axes; i++) {
+          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / axes;
+          const x = rcx + Math.cos(ang) * rMax * lvl;
+          const y = rcy + Math.sin(ang) * rMax * lvl;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = li === 3 ? '#CBD5E1' : '#E2E8F0';
+        ctx.lineWidth = li === 3 ? 3 : 2;
+        ctx.stroke();
+      });
+
+      // Spokes
+      for (let i = 0; i < axes; i++) {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / axes;
+        ctx.beginPath();
+        ctx.moveTo(rcx, rcy);
+        ctx.lineTo(rcx + Math.cos(ang) * rMax, rcy + Math.sin(ang) * rMax);
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 2;
         ctx.stroke();
       }
 
-      ctx.fillStyle = '#0F172A';
-      ctx.font = '800 136px Inter, Prompt, sans-serif';
-      ctx.fillText(acc === null ? '—' : acc + '%', cx, cy + 36);
-      ctx.fillStyle = '#475569';
-      ctx.font = '600 38px Prompt, sans-serif';
-      ctx.fillText('ความแม่นยำรวม', cx, cy + 106);
+      // Data polygon
+      ctx.beginPath();
+      const pts = [];
+      for (let i = 0; i < axes; i++) {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / axes;
+        const val = Math.max(0.12, radarItems[i].pct / 100);
+        const x = rcx + Math.cos(ang) * rMax * val;
+        const y = rcy + Math.sin(ang) * rMax * val;
+        pts.push({ x, y });
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(3, 105, 161, 0.24)';
+      ctx.fill();
+      ctx.strokeStyle = '#0369A1';
+      ctx.lineWidth = 5;
+      ctx.stroke();
+
+      // Dots & Labels
+      pts.forEach((pt, i) => {
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 10, 0, Math.PI * 2);
+        ctx.fillStyle = '#F59E0B';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / axes;
+        const lx = rcx + Math.cos(ang) * (rMax + 58);
+        const ly = rcy + Math.sin(ang) * (rMax + 48);
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '700 30px Prompt, sans-serif';
+        ctx.fillText(radarItems[i].label, lx, ly);
+        ctx.fillStyle = '#0369A1';
+        ctx.font = '800 26px Inter, Prompt, sans-serif';
+        ctx.fillText(radarItems[i].n > 0 ? radarItems[i].pct + '%' : '—', lx, ly + 32);
+      });
 
       // 6. Stat Boxes (3 White Editorial Cards)
       const stats = [
-        { label: 'ตอบแล้ว', value: myStats.answered + ' ข้อ', color: '#0369A1' },
-        { label: 'ตอบถูก', value: myStats.correct + ' ข้อ', color: '#047857' },
+        { label: 'ความแม่นยำรวม', value: acc === null ? '—' : acc + '%', color: '#0369A1' },
+        { label: 'ตอบถูก/ทั้งหมด', value: `${myStats.correct || 0}/${myStats.answered || 0}`, color: '#047857' },
         { label: 'อันดับประเทศ', value: rank ? '#' + rank : '—', color: '#F59E0B' }
       ];
       const bw = 286, gap = 28, startX = (W - (bw * 3 + gap * 2)) / 2;
@@ -5604,39 +5893,39 @@
         ctx.stroke();
 
         ctx.fillStyle = s.color;
-        ctx.font = '800 58px Prompt, sans-serif';
+        ctx.font = '800 54px Prompt, sans-serif';
         ctx.fillText(s.value, x + bw / 2, y + 96);
         ctx.fillStyle = '#475569';
-        ctx.font = '500 32px Prompt, sans-serif';
+        ctx.font = '500 30px Prompt, sans-serif';
         ctx.fillText(s.label, x + bw / 2, y + 154);
       });
 
-      // 7. Achievement Badge (Warm Amber Pill)
-      const badge = acc === null ? '⭐ เริ่มต้นไต่อันดับสอบเข้า ม.1' : acc >= 90 ? '🥇 ว่าที่นักเรียน ม.1ระดับทองคำ' : acc >= 75 ? '🥈 ว่าที่นักเรียน ม.1ระดับเงิน' : '🥉 กำลังไต่อันดับอย่างต่อเนื่อง';
+      // 7. Strength Nickname Pill (Warm Amber Editorial)
       ctx.fillStyle = '#FEF3C7';
-      rr(ctx, 130, 1564, W - 260, 96, 48);
+      rr(ctx, 110, 1558, W - 220, 96, 48);
       ctx.fill();
       ctx.strokeStyle = '#F59E0B';
       ctx.lineWidth = 3;
-      rr(ctx, 130, 1564, W - 260, 96, 48);
+      rr(ctx, 110, 1558, W - 220, 96, 48);
       ctx.stroke();
       ctx.fillStyle = '#78350F';
-      ctx.font = '700 44px Prompt, sans-serif';
-      ctx.fillText(badge, W / 2, 1628);
+      ctx.font = '800 40px Prompt, sans-serif';
+      ctx.fillText('⚡ ฉายาจุดแข็ง: ' + strengthNick, W / 2, 1620);
 
       // 8. Bottom Editorial CTA
       ctx.fillStyle = '#0F172A';
-      ctx.font = '800 50px Prompt, sans-serif';
-      ctx.fillText('ท้าผู้สอบมาประลองฝีมือ!', W / 2, 1756);
+      ctx.font = '800 48px Prompt, sans-serif';
+      ctx.fillText('ท้าเพื่อน ป.6 มาไต่แรงก์ & ตีบอสจุดหลอก!', W / 2, 1748);
       ctx.fillStyle = '#0369A1';
       ctx.font = '700 38px Prompt, sans-serif';
-      ctx.fillText('ซ้อมฟรีวันละ 15 ข้อ • www.aiaon.tech/M1Pro', W / 2, 1820);
+      ctx.fillText('ซ้อมฟรีวันละ 15 ข้อ • www.aiaon.tech/M1Pro', W / 2, 1814);
     }
 
     function shareText() {
       const acc = myAccuracy();
-      const accTxt = acc === null ? '' : `ผมทำความแม่นยำได้ ${acc}% `;
-      return `${accTxt}ใน M1Pro — สนามซ้อมสอบเข้า ม.1 โรงเรียนดัง & ห้องเรียนพิเศษ 🏆 ซ้อมสอบเข้า ม.1ฟรีวันละ 15 ข้อ มีเฉลยเจาะลึกชี้จุดหลอก ท้าผู้สอบมาแข่ง 👉 https://www.aiaon.tech/M1Pro #M1Pro #สอบเข้า ม.1 #สอบครู #AiAonTech`;
+      const rankInfo = typeof getM1RankInfo === 'function' ? getM1RankInfo() : { title: 'น้องใหม่ ป.6' };
+      const accTxt = acc === null ? '' : `ความแม่นยำ ${acc}% `;
+      return `ยศ "${rankInfo.title}" ${accTxt}ใน M1Pro — สนามซ้อมสอบเข้า ม.1 ครบ 5 วิชา 🏆 มีโหมดตีบอสจุดหลอก + กราฟพลังใยแมงมุม ซ้อมฟรีวันละ 15 ข้อ 👉 https://www.aiaon.tech/M1Pro #M1Pro #สอบเข้าม1 #Gifted #AiAonTech`;
     }
 
     function canvasToBlob() {
@@ -5765,7 +6054,460 @@
           adviceEl.innerText = 'ยอดเยี่ยมมากครับผู้สอบ! ตอนนี้ยังไม่มีข้อที่ค้างซ่อม ลองทดสอบความแม่นยำในโหมดห้องสอบจำลองจับเวลาได้เลยครับ';
         }
       }
+      if (typeof renderRankAndRadarUI === 'function') renderRankAndRadarUI();
     }
+
+    // ==================== GAME-1: M1PRO RANK TIERS & PURE SVG RADAR CHART ====================
+    const M1_RANK_TIERS = [
+      { title: 'น้องใหม่ ป.6', minXp: 0 },
+      { title: 'ดาวรุ่งห้องเรียน', minXp: 120 },
+      { title: 'ว่าที่ห้อง Gifted', minXp: 350 },
+      { title: 'ตัวท็อปโรงเรียนดัง', minXp: 750 },
+      { title: 'ตำนานสอบติด ม.1 (Conqueror)', minXp: 1400 }
+    ];
+
+    function hasM1BossBadge() {
+      return Array.isArray(myStats.boss_badges) && myStats.boss_badges.length > 0;
+    }
+
+    function getM1RankInfo() {
+      const answered = Number(myStats.answered) || 0;
+      const correct = Number(myStats.correct) || 0;
+      const acc = myAccuracy() || 0;
+      const bossWins = Number(myStats.boss_wins) || 0;
+      const xp = Math.max(0, Math.round(correct * 15 + answered * 5 + bossWins * 100 + (answered >= 5 ? acc * 1.5 : 0)));
+      let tierIndex = 0;
+      for (let i = M1_RANK_TIERS.length - 1; i >= 0; i--) {
+        if (xp >= M1_RANK_TIERS[i].minXp) { tierIndex = i; break; }
+      }
+      const cur = M1_RANK_TIERS[tierIndex];
+      const nxt = M1_RANK_TIERS[tierIndex + 1] || null;
+      const progressPct = nxt
+        ? Math.min(100, Math.max(4, Math.round(((xp - cur.minXp) / Math.max(1, nxt.minXp - cur.minXp)) * 100)))
+        : 100;
+      return {
+        title: cur.title,
+        xp,
+        tierIndex,
+        nextTitle: nxt ? nxt.title : null,
+        xpToNext: nxt ? Math.max(0, nxt.minXp - xp) : 0,
+        progressPct
+      };
+    }
+
+    function getM1StrengthNickname() {
+      let best = null;
+      let bestPct = -1;
+      PART_A_GROUPS.forEach(g => {
+        const st = subjectStats[g.key] || { ok: 0, n: 0 };
+        if (st.n > 0) {
+          const pct = Math.round((st.ok / st.n) * 100);
+          if (pct > bestPct) { bestPct = pct; best = g; }
+        }
+      });
+      if (!best) return 'นักสู้สนามสอบเข้า ม.1';
+      return best.nick + ' (' + bestPct + '%)';
+    }
+
+    function buildM1RadarSvg() {
+      const size = 280;
+      const cx = size / 2;
+      const cy = size / 2;
+      const maxR = 88;
+      const items = PART_A_GROUPS.map(g => {
+        const st = subjectStats[g.key] || { ok: 0, n: 0 };
+        return {
+          label: g.shortLabel,
+          pct: st.n > 0 ? Math.round((st.ok / st.n) * 100) : 0,
+          n: st.n
+        };
+      });
+      const n = items.length;
+      let svg = `<svg viewBox="0 0 ${size} ${size}" class="w-full h-full" role="img" aria-label="กราฟใยแมงมุมความแม่นยำ 5 วิชา ม.1">`;
+
+      [0.25, 0.5, 0.75, 1].forEach((lvl, idx) => {
+        const pts = [];
+        for (let i = 0; i < n; i++) {
+          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+          pts.push(`${(cx + Math.cos(ang) * maxR * lvl).toFixed(1)},${(cy + Math.sin(ang) * maxR * lvl).toFixed(1)}`);
+        }
+        svg += `<polygon points="${pts.join(' ')}" fill="${idx === 3 ? '#FFFFFF' : 'none'}" stroke="${idx === 3 ? '#CBD5E1' : '#E2E8F0'}" stroke-width="${idx === 3 ? 1.5 : 1}" />`;
+      });
+
+      for (let i = 0; i < n; i++) {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const x2 = (cx + Math.cos(ang) * maxR).toFixed(1);
+        const y2 = (cy + Math.sin(ang) * maxR).toFixed(1);
+        svg += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#E2E8F0" stroke-width="1" />`;
+      }
+
+      const dataPts = [];
+      const dots = [];
+      for (let i = 0; i < n; i++) {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const ratio = Math.max(0.12, items[i].pct / 100);
+        const x = cx + Math.cos(ang) * maxR * ratio;
+        const y = cy + Math.sin(ang) * maxR * ratio;
+        dataPts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+        dots.push({ x, y });
+      }
+      svg += `<polygon points="${dataPts.join(' ')}" fill="rgba(3,105,161,0.22)" stroke="#0369A1" stroke-width="2.5" stroke-linejoin="round" />`;
+
+      dots.forEach(d => {
+        svg += `<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="4.5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.5" />`;
+      });
+
+      for (let i = 0; i < n; i++) {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const lx = cx + Math.cos(ang) * (maxR + 28);
+        const ly = cy + Math.sin(ang) * (maxR + 24);
+        const pctTxt = items[i].n > 0 ? `${items[i].pct}%` : '—';
+        svg += `<text x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11" font-weight="700" fill="#0F172A">${items[i].label}</text>`;
+        svg += `<text x="${lx.toFixed(1)}" y="${(ly + 11).toFixed(1)}" text-anchor="middle" font-family="Inter, Prompt, sans-serif" font-size="10" font-weight="800" fill="#0369A1">${pctTxt}</text>`;
+      }
+      svg += '</svg>';
+      return svg;
+    }
+
+    function renderRankAndRadarUI() {
+      const info = getM1RankInfo();
+      const nick = getM1StrengthNickname();
+      const hasBadge = hasM1BossBadge();
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+      setTxt('m1RankTitleEl', info.title);
+      setTxt('m1StrengthNickEl', '⚡ ฉายาจุดแข็ง: ' + nick);
+      setTxt('m1RankXpText', info.xp + ' XP');
+      setTxt('m1RankNextText', info.nextTitle ? `อีก ${info.xpToNext} XP ถึง "${info.nextTitle}"` : '👑 ยศสูงสุดแล้ว!');
+      setTxt('m1RankStepLabel', `ระดับ ${info.tierIndex + 1} / ${M1_RANK_TIERS.length}`);
+
+      const bar = document.getElementById('m1RankXpBar');
+      if (bar) bar.style.width = info.progressPct + '%';
+
+      const radarBox = document.getElementById('m1RadarChartBox');
+      if (radarBox) radarBox.innerHTML = buildM1RadarSvg();
+
+      // Profile Modal & Header Boss Badges
+      setTxt('profileRankTitle', info.title);
+      setTxt('profileRankXpText', `${info.xp} XP • ${nick}`);
+      const pBar = document.getElementById('profileRankXpBar');
+      if (pBar) pBar.style.width = info.progressPct + '%';
+
+      ['m1BossBadgePill', 'profileBossBadge', 'headerBossBadge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', !hasBadge);
+      });
+
+      const bossPill = document.getElementById('bossRaidQuotaPill');
+      if (bossPill) {
+        if (isUserPro) {
+          bossPill.innerText = '👑 PRO ไม่จำกัด';
+          bossPill.className = 'text-[11px] bg-amber-400 text-[#0F172A] px-2.5 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0';
+        } else {
+          const today = new Date().toISOString().slice(0, 10);
+          const usedToday = myStats.boss_last_date === today ? (Number(myStats.boss_daily_count) || 0) : 0;
+          bossPill.innerText = usedToday >= 1 ? 'ครบ 1 รอบวันนี้ • PRO' : 'ฟรี 1 รอบ/วัน';
+          bossPill.className = usedToday >= 1
+            ? 'text-[11px] bg-slate-700 text-white px-2.5 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0'
+            : 'text-[11px] bg-rose-600 text-white px-2.5 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0';
+        }
+      }
+    }
+
+    // ==================== GAME-2: BOSS RAID ENGINE (โหมดตีบอสจุดหลอก 10 ข้อ) ====================
+    let bossRaidState = {
+      questions: [],
+      index: 0,
+      bossHp: 100,
+      hearts: 3,
+      hits: 0,
+      locked: false
+    };
+
+    function canPlayBossRaidToday() {
+      if (isUserPro) return true;
+      const today = new Date().toISOString().slice(0, 10);
+      const usedToday = myStats.boss_last_date === today ? (Number(myStats.boss_daily_count) || 0) : 0;
+      return usedToday < 1;
+    }
+
+    function recordBossRaidAttempt() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (myStats.boss_last_date !== today) {
+        myStats.boss_last_date = today;
+        myStats.boss_daily_count = 1;
+      } else {
+        myStats.boss_daily_count = (Number(myStats.boss_daily_count) || 0) + 1;
+      }
+      saveStats();
+      renderRankAndRadarUI();
+      scheduleCloudSync();
+    }
+
+    function openBossRaid() {
+      const modal = document.getElementById('bossRaidModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      startBossRaidRound();
+    }
+
+    function closeBossRaid() {
+      const modal = document.getElementById('bossRaidModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      renderRankAndRadarUI();
+    }
+
+    async function startBossRaidRound() {
+      const hud = document.getElementById('bossHudBox');
+      const loadEl = document.getElementById('bossLoadingState');
+      const gateEl = document.getElementById('bossLimitGateState');
+      const qPanel = document.getElementById('bossQuestionPanel');
+      const resPanel = document.getElementById('bossResultPanel');
+
+      [loadEl, gateEl, qPanel, resPanel].forEach(el => el && el.classList.add('hidden'));
+
+      if (!canPlayBossRaidToday()) {
+        if (hud) hud.classList.add('hidden');
+        if (gateEl) gateEl.classList.remove('hidden');
+        return;
+      }
+
+      if (hud) hud.classList.remove('hidden');
+      if (loadEl) loadEl.classList.remove('hidden');
+
+      try {
+        const res = await fetch('/api/m1pro/questions?category=boss_raid', { cache: 'no-store' });
+        const data = await res.json();
+        if (!res.ok || !data || !Array.isArray(data.questions) || data.questions.length === 0) {
+          throw new Error('ไม่พบชุดข้อสอบบอส');
+        }
+        recordBossRaidAttempt();
+        bossRaidState = {
+          questions: data.questions.slice(0, 10),
+          index: 0,
+          bossHp: 100,
+          hearts: 3,
+          hits: 0,
+          locked: false
+        };
+        if (loadEl) loadEl.classList.add('hidden');
+        if (qPanel) qPanel.classList.remove('hidden');
+        updateBossHud();
+        renderBossQuestion();
+      } catch (err) {
+        if (loadEl) loadEl.innerText = 'ไม่สามารถเรียกบอสได้ชั่วคราว กรุณาลองใหม่อีกครั้งครับ';
+      }
+    }
+
+    function updateBossHud() {
+      const hpBar = document.getElementById('bossHpBar');
+      const hpTxt = document.getElementById('bossHpText');
+      const heartsEl = document.getElementById('bossPlayerHearts');
+      const stepEl = document.getElementById('bossStepCounter');
+      const total = bossRaidState.questions.length || 10;
+      if (hpBar) hpBar.style.width = Math.max(0, bossRaidState.bossHp) + '%';
+      if (hpTxt) hpTxt.innerText = Math.max(0, bossRaidState.bossHp) + '%';
+      if (heartsEl) {
+        const full = Math.max(0, bossRaidState.hearts);
+        const lost = Math.max(0, 3 - full);
+        heartsEl.innerText = '❤️'.repeat(full) + '🖤'.repeat(lost);
+      }
+      if (stepEl) stepEl.innerText = `ข้อที่ ${Math.min(bossRaidState.index + 1, total)} / ${total}`;
+    }
+
+    function triggerBossHitAnimation() {
+      const hud = document.getElementById('bossHudBox');
+      const crit = document.getElementById('bossCritPopup');
+      if (hud) {
+        hud.classList.remove('boss-hit-shake');
+        void hud.offsetWidth;
+        hud.classList.add('boss-hit-shake');
+      }
+      if (crit) {
+        crit.classList.remove('hidden', 'boss-crit-pop');
+        void crit.offsetWidth;
+        crit.classList.add('boss-crit-pop');
+      }
+    }
+
+    function renderBossQuestion() {
+      const q = bossRaidState.questions[bossRaidState.index];
+      if (!q) return finishBossRaid(bossRaidState.bossHp <= 0);
+      bossRaidState.locked = false;
+
+      const catPill = document.getElementById('bossQCategoryPill');
+      const trapPill = document.getElementById('bossQTrapPill');
+      const stemEl = document.getElementById('bossQStem');
+      const optsEl = document.getElementById('bossQOptions');
+      const fbBox = document.getElementById('bossFeedbackBox');
+
+      if (catPill) catPill.innerText = q.category || 'สอบเข้า ม.1';
+      if (trapPill) trapPill.innerText = `⚠️ จุดหลอกระดับบอส (${q.trapRate || '75%'} พลาด)`;
+      if (stemEl) stemEl.innerText = q.question;
+      if (fbBox) fbBox.classList.add('hidden');
+
+      if (optsEl) {
+        optsEl.innerHTML = '';
+        (q.options || []).forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'touch-btn w-full text-left min-h-[46px] bg-[#FAF8F5] hover:bg-[#E0F2FE] border border-[#CBD5E1] hover:border-[#0369A1] text-[#0F172A] font-medium text-sm px-3.5 py-2.5 rounded-xl transition-all';
+          btn.innerText = opt;
+          btn.onclick = () => submitBossAnswer(idx, btn);
+          optsEl.appendChild(btn);
+        });
+      }
+      updateBossHud();
+    }
+
+    async function submitBossAnswer(selectedIndex, clickedBtn) {
+      if (bossRaidState.locked) return;
+      bossRaidState.locked = true;
+      const q = bossRaidState.questions[bossRaidState.index];
+      if (!q) return;
+
+      const optsEl = document.getElementById('bossQOptions');
+      const btns = optsEl ? Array.from(optsEl.querySelectorAll('button')) : [];
+      btns.forEach(b => { b.disabled = true; });
+      if (clickedBtn) clickedBtn.classList.add('ring-2', 'ring-[#0369A1]');
+
+      try {
+        const res = await fetch('/api/m1pro/check-answer', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'boss', questionId: q.id, selectedIndex })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'ตรวจคำตอบไม่สำเร็จ');
+
+        const isCorrect = Boolean(data.isCorrect);
+        const correctIdx = Number(data.answerIndex);
+
+        btns.forEach((b, i) => {
+          if (i === correctIdx) {
+            b.className = 'touch-btn w-full text-left min-h-[46px] bg-emerald-50 border-2 border-emerald-500 text-emerald-900 font-bold text-sm px-3.5 py-2.5 rounded-xl';
+          } else if (i === selectedIndex && !isCorrect) {
+            b.className = 'touch-btn w-full text-left min-h-[46px] bg-rose-50 border-2 border-rose-500 text-rose-900 font-bold text-sm px-3.5 py-2.5 rounded-xl';
+          }
+        });
+
+        // Update personal subject stats & global stats
+        const grp = getPartAGroup(q);
+        if (!subjectStats[grp]) subjectStats[grp] = { ok: 0, n: 0 };
+        subjectStats[grp].n += 1;
+        myStats.answered = (Number(myStats.answered) || 0) + 1;
+        if (isCorrect) {
+          subjectStats[grp].ok += 1;
+          myStats.correct = (Number(myStats.correct) || 0) + 1;
+          bossRaidState.hits += 1;
+          bossRaidState.bossHp = Math.max(0, bossRaidState.bossHp - 10);
+          triggerBossHitAnimation();
+        } else {
+          bossRaidState.hearts = Math.max(0, bossRaidState.hearts - 1);
+          wrongBank[q.id] = (wrongBank[q.id] || 0) + 1;
+        }
+        saveStats();
+        savePersonalBanks();
+        updateBossHud();
+
+        // Render 4-Dimension Feedback
+        const fbBox = document.getElementById('bossFeedbackBox');
+        const fbHead = document.getElementById('bossFeedbackHeader');
+        const fbCor = document.getElementById('bossFeedbackCorrect');
+        const fbTrap = document.getElementById('bossFeedbackTrap');
+        const fbTrick = document.getElementById('bossFeedbackTrick');
+        const nextBtn = document.getElementById('bossNextBtn');
+        const exp = data.aiExplanation || {};
+
+        if (fbHead) {
+          fbHead.className = isCorrect ? 'font-extrabold text-emerald-700' : 'font-extrabold text-rose-700';
+          fbHead.innerText = isCorrect
+            ? '⚔️ โจมตีติดคริติคอล! บอสเสียเลือด -10% HP'
+            : `💥 ติดกับดักบอส! เสียหัวใจ 1 ดวง (เหลือ ${bossRaidState.hearts} ดวง)`;
+        }
+        if (fbCor) fbCor.innerText = '✅ เฉลย: ' + (exp.correct || '');
+        if (fbTrap) fbTrap.innerText = '⚠️ จุดหลอก: ' + (exp.trapCaught || '');
+        if (fbTrick) fbTrick.innerText = '💡 ทริกจำไว: ' + (exp.tutorTrick || '');
+        if (nextBtn) {
+          if (bossRaidState.hearts <= 0) {
+            nextBtn.innerText = 'ดูสรุปผลการต่อสู้ →';
+          } else if (bossRaidState.bossHp <= 0 || bossRaidState.index + 1 >= bossRaidState.questions.length) {
+            nextBtn.innerText = '🏆 ปิดฉากปราบบอส!';
+          } else {
+            nextBtn.innerText = 'โจมตีข้อถัดไป →';
+          }
+        }
+        if (fbBox) fbBox.classList.remove('hidden');
+      } catch (err) {
+        bossRaidState.locked = false;
+        btns.forEach(b => { b.disabled = false; });
+        showToast('เกิดข้อผิดพลาดในการตรวจคำตอบ กรุณาลองใหม่ครับ', 'error');
+      }
+    }
+
+    function nextBossQuestion() {
+      if (bossRaidState.hearts <= 0) {
+        finishBossRaid(false);
+        return;
+      }
+      if (bossRaidState.bossHp <= 0) {
+        finishBossRaid(true);
+        return;
+      }
+      bossRaidState.index += 1;
+      if (bossRaidState.index >= bossRaidState.questions.length) {
+        finishBossRaid(bossRaidState.bossHp <= 0 || bossRaidState.hits >= 8);
+      } else {
+        renderBossQuestion();
+      }
+    }
+
+    function finishBossRaid(isVictory) {
+      const qPanel = document.getElementById('bossQuestionPanel');
+      const resPanel = document.getElementById('bossResultPanel');
+      const emojiEl = document.getElementById('bossResultEmoji');
+      const titleEl = document.getElementById('bossResultTitle');
+      const subEl = document.getElementById('bossResultSubtitle');
+      const badgeBox = document.getElementById('bossUnlockedBadgeBox');
+      const shareBtn = document.getElementById('bossShareVictoryBtn');
+
+      if (qPanel) qPanel.classList.add('hidden');
+      if (resPanel) resPanel.classList.remove('hidden');
+
+      if (isVictory) {
+        if (!Array.isArray(myStats.boss_badges)) myStats.boss_badges = [];
+        if (!myStats.boss_badges.includes('ผู้พิชิตบอส ม.1')) {
+          myStats.boss_badges.push('ผู้พิชิตบอส ม.1');
+        }
+        myStats.boss_wins = (Number(myStats.boss_wins) || 0) + 1;
+        saveStats();
+        scheduleCloudSync();
+
+        if (emojiEl) emojiEl.innerText = '🏆';
+        if (titleEl) titleEl.innerText = 'ปราบบอสจุดหลอก ม.1 สำเร็จ!';
+        if (subEl) subEl.innerText = `สุดยอดมาก! คุณทำดาเมจครบ ${bossRaidState.hits}/${bossRaidState.questions.length} ข้อ รับ +100 XP และปลดล็อกเหรียญตราผู้พิชิตบอสแสดงบนโปรไฟล์และการ์ดแชร์ 9:16 แล้วครับ!`;
+        if (badgeBox) badgeBox.classList.remove('hidden');
+        if (shareBtn) shareBtn.classList.remove('hidden');
+        showToast('🏆 ปราบบอสสำเร็จ! ปลดล็อกเหรียญตรา "ผู้พิชิตบอส ม.1" แล้ว!', 'success');
+      } else {
+        if (emojiEl) emojiEl.innerText = '💔';
+        if (titleEl) titleEl.innerText = 'หัวใจหมด! บอสจุดหลอกรอดไปได้';
+        if (subEl) subEl.innerText = `คุณตอบถูก ${bossRaidState.hits}/${bossRaidState.questions.length} ข้อ (บอสเหลือเลือด ${bossRaidState.bossHp}%) — ทบทวนข้อที่พลาดแล้วกลับมาแก้มือได้เลยครับ!`;
+        if (badgeBox) badgeBox.classList.add('hidden');
+        if (shareBtn) shareBtn.classList.add('hidden');
+      }
+      renderRankAndRadarUI();
+      renderWeaknessDashboard();
+    }
+
+    // Initial render for Rank & Radar UI on load
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => { if (typeof renderRankAndRadarUI === 'function') renderRankAndRadarUI(); }, 150);
+    });
 
     function syncDrillDropdown(labelText) {
       const wrapA = document.getElementById('partASelectWrap');

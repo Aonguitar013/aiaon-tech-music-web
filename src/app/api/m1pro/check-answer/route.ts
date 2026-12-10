@@ -165,7 +165,7 @@ function checkAndTrackTrialMock(
 }
 
 interface SingleCheckBody {
-  mode?: "single";
+  mode?: "single" | "boss";
   questionId?: number;
   selectedIndex?: number;
   isReview?: boolean;
@@ -467,7 +467,9 @@ export async function POST(req: NextRequest) {
       isReview: false,
     };
 
-    if (!isPro) {
+    const isBossMode = body.mode === "boss";
+
+    if (!isPro && !isBossMode) {
       if (user) {
         const answeredTodayIds = extractServerAnsweredToday(
           profile?.stats_json,
