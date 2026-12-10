@@ -1573,8 +1573,18 @@
           </div>
         </div>
 
+        <!-- 🤝 ACTIVE FRIEND CHALLENGE BANNER (Shown when ?duel= or code loaded) -->
+        <div id="battleFriendChallengeBanner" class="hidden rounded-2xl p-3.5 bg-gradient-to-r from-rose-50 via-[#FEF9EF] to-[#FEF3C7] border-2 border-rose-400 shadow-sm space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold bg-rose-600 text-white px-2.5 py-0.5 rounded-full">🤝 คำท้าดวลจากเพื่อน! (5 ข้อชุดเดียวกันเป๊ะ)</span>
+            <button type="button" onclick="clearFriendChallenge()" class="touch-btn text-[11px] font-bold text-[#475569] hover:text-rose-700 px-2 py-0.5 rounded-lg bg-white border border-[#E2E8F0]">✕ ยกเลิก</button>
+          </div>
+          <div id="battleFriendChallengeTitle" class="text-sm font-extrabold text-[#0F172A]">เพื่อนท้าดวลคุณ!</div>
+          <div id="battleFriendChallengeMeta" class="text-xs font-semibold text-[#78350F]">ทำไว้ 0 แต้ม • รวม 5 วิชา ม.4</div>
+        </div>
+
         <!-- Subject Selector for 1v1 -->
-        <div class="editorial-card rounded-2xl p-3.5 space-y-2">
+        <div id="battleSubjectSelectorCard" class="editorial-card rounded-2xl p-3.5 space-y-2">
           <div class="text-xs font-extrabold text-[#0F172A]">📚 เลือกวิชาที่จะลงดวล (5 ข้อ • ข้อละ 15 วินาที):</div>
           <div class="grid grid-cols-3 gap-1.5" id="battleSubjectGrid">
             <button type="button" data-bsubj="all" onclick="selectBattleSubject('all')" class="touch-btn min-h-[40px] rounded-xl text-xs font-extrabold bg-[#0F766E] text-white border border-[#0F766E]">📚 รวม 5 วิชา</button>
@@ -1607,8 +1617,8 @@
 
         <!-- Primary Matchmaking CTA -->
         <button type="button" id="btnStartBattleMatch" onclick="startBattleMatch()" class="touch-btn w-full min-h-[56px] rounded-2xl bg-[#0F766E] hover:bg-[#115E59] text-white font-extrabold text-base shadow-md flex items-center justify-center gap-2">
-          <span>⚔️</span>
-          <span>จับคู่ดวล 1v1 ทันที!</span>
+          <span id="btnStartBattleIcon">⚔️</span>
+          <span id="btnStartBattleText">จับคู่ดวล 1v1 ทันที!</span>
         </button>
 
         <!-- Out of Tickets Upgrade CTA (Shown when 0 tickets left for Free) -->
@@ -1631,6 +1641,17 @@
           </div>
           <span class="text-[11px] font-extrabold bg-[#92400E] text-white px-2.5 py-1.5 rounded-xl flex-shrink-0 whitespace-nowrap">เข้าสำนัก →</span>
         </button>
+
+        <!-- 🤝 PASTE FRIEND CHALLENGE CODE BOX -->
+        <div class="editorial-card rounded-2xl p-3.5 space-y-2">
+          <div class="text-xs font-extrabold text-[#0F172A]">🤝 มีรหัสหรือลิงก์ท้าดวลจากเพื่อน? วางที่นี่ได้เลย:</div>
+          <div class="flex items-center gap-2">
+            <input id="battleChallengeCodeInput" type="text" placeholder="วางรหัส M4D-... หรือข้อความจาก LINE" class="flex-1 min-w-0 min-h-[42px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#0F766E] rounded-xl px-3 text-xs text-[#0F172A] font-medium outline-none" />
+            <button type="button" onclick="applyPastedChallengeCode()" class="touch-btn min-h-[42px] px-3.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white font-extrabold text-xs whitespace-nowrap flex-shrink-0">
+              รับคำท้า
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- SCREEN 2: MATCHMAKING RADAR + VS CARD -->
@@ -1790,6 +1811,27 @@
           </div>
           <div id="battlePromotedBanner" class="hidden mt-2.5 rounded-xl bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E] px-3 py-2 text-xs font-extrabold">
             🎉 เลื่อนชั้นขึ้น Division ใหม่แล้ว! ยอดเยี่ยมมาก!
+          </div>
+        </div>
+
+        <!-- 🤝 VIRAL CHALLENGE-A-FRIEND CARD (Same 5 Questions!) -->
+        <div id="battleShareChallengeCard" class="hidden rounded-3xl p-4 bg-gradient-to-br from-[#0F766E] via-[#115E59] to-[#0F172A] text-white shadow-md border border-[#14B8A6]/50 space-y-3">
+          <div class="flex items-start gap-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl flex-shrink-0" aria-hidden="true">🤝</div>
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-extrabold text-[#FDE68A]">ท้าเพื่อนดวลข้อชุดนี้! (5 ข้อเดียวกันเป๊ะ)</div>
+              <p class="text-xs text-teal-100 mt-0.5 leading-snug">ส่งลิงก์ลงกลุ่มไลน์ห้องเรียน ให้เพื่อนลองมาทำ 5 ข้อเดียวกับคุณแข่งคะแนนกันสดๆ!</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="shareFriendChallengeLink()" class="touch-btn min-h-[44px] rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-xs px-2.5 flex items-center justify-center gap-1.5">
+              <span>📲</span>
+              <span>ส่งลิงก์ท้าเพื่อน</span>
+            </button>
+            <button type="button" onclick="copyFriendChallengeCodeOnly()" class="touch-btn min-h-[44px] rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-xs px-2.5 flex items-center justify-center gap-1.5">
+              <span>📋</span>
+              <span>ก๊อปรหัสท้าดวล</span>
+            </button>
           </div>
         </div>
 
@@ -6442,6 +6484,7 @@
       if (spinner) spinner.classList.remove('hidden');
 
       try {
+        const challengeCodeToPlay = activeFriendChallenge ? activeFriendChallenge.code : '';
         const res = await fetch('/api/m4pro/battle', {
           method: 'POST',
           credentials: 'same-origin',
@@ -6449,7 +6492,8 @@
           body: JSON.stringify({
             action: 'start',
             subject: battleSelectedSubject,
-            useShield: battleUseShield
+            useShield: battleUseShield,
+            challengeCode: challengeCodeToPlay || undefined
           })
         });
         const data = await res.json().catch(() => null);
@@ -6457,6 +6501,9 @@
           showToast(data?.error || 'ไม่สามารถเริ่มแมตช์ดวลได้ กรุณาลองใหม่', 'warning');
           openBattleLobby();
           return;
+        }
+        if (challengeCodeToPlay) {
+          clearFriendChallenge(true);
         }
 
         if (!isUserPro) {
@@ -6691,7 +6738,8 @@
           body: JSON.stringify({
             action: 'finish',
             matchToken: m.token,
-            results: m.results
+            results: m.results,
+            playerName: (candidateName || 'นักดวล ม.4').replace(' (คุณเอง)', '')
           })
         });
         const data = await res.json().catch(() => null);
@@ -6782,6 +6830,20 @@
         if (promoEl) {
           promoEl.classList.toggle('hidden', !promoted);
           if (promoted) promoEl.innerText = `🎉 เลื่อนชั้นขึ้น ${nextDiv.name} (${nextDiv.tier}) แล้ว!`;
+        }
+
+        // Store Challenge Code for 1-Click Share to Friends
+        const shareCard = document.getElementById('battleShareChallengeCard');
+        if (data.challengeCode) {
+          lastGeneratedChallenge = {
+            code: data.challengeCode,
+            score: data.playerScore,
+            correct: data.playerCorrect
+          };
+          if (shareCard) shareCard.classList.remove('hidden');
+        } else {
+          lastGeneratedChallenge = null;
+          if (shareCard) shareCard.classList.add('hidden');
         }
 
         // Update Master's Dojo Invite Card based on outcome & weakest subject
@@ -7258,8 +7320,140 @@
       if (document.hidden) stopBattleBgm();
     });
 
-    // Initialize Battle Badge & BGM Toggle on load
-    setTimeout(() => { syncBattleBgmToggleUI(); updateBattleEntryBadge(); refreshBattleProfile(); }, 600);
+    // ==================== 🤝 FRIEND CHALLENGE (ASYNC 1v1 SAME-5-QUESTIONS) ====================
+    let activeFriendChallenge = null;
+    let lastGeneratedChallenge = null;
+
+    function extractChallengeCodeFromText(raw) {
+      const txt = String(raw || '').trim();
+      if (!txt) return '';
+      const match = txt.match(/M4D-[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+      return match ? match[0] : txt;
+    }
+
+    function renderFriendChallengeBannerUI() {
+      const banner = document.getElementById('battleFriendChallengeBanner');
+      const titleEl = document.getElementById('battleFriendChallengeTitle');
+      const metaEl = document.getElementById('battleFriendChallengeMeta');
+      const subjCard = document.getElementById('battleSubjectSelectorCard');
+      const startIcon = document.getElementById('btnStartBattleIcon');
+      const startText = document.getElementById('btnStartBattleText');
+      if (!banner) return;
+
+      if (activeFriendChallenge) {
+        banner.classList.remove('hidden');
+        if (titleEl) titleEl.innerText = `🔥 ${activeFriendChallenge.name} (Division ${activeFriendChallenge.div}) ท้าดวลคุณ!`;
+        if (metaEl) metaEl.innerText = `เพื่อนทำไว้ ${Number(activeFriendChallenge.score || 0).toLocaleString()} แต้ม (ถูก ${activeFriendChallenge.correctCount}/5 ข้อ) • ${activeFriendChallenge.subjectLabel}`;
+        if (subjCard) subjCard.classList.add('opacity-50', 'pointer-events-none');
+        if (startIcon) startIcon.innerText = '🤝';
+        if (startText) startText.innerText = `รับคำท้าดวลกับ ${activeFriendChallenge.name}!`;
+      } else {
+        banner.classList.add('hidden');
+        if (subjCard) subjCard.classList.remove('opacity-50', 'pointer-events-none');
+        if (startIcon) startIcon.innerText = '⚔️';
+        if (startText) startText.innerText = 'จับคู่ดวล 1v1 ทันที!';
+      }
+    }
+
+    function clearFriendChallenge(silent) {
+      activeFriendChallenge = null;
+      renderFriendChallengeBannerUI();
+      try {
+        const u = new URL(window.location.href);
+        if (u.searchParams.has('duel')) {
+          u.searchParams.delete('duel');
+          window.history.replaceState({}, '', u.pathname + (u.search || '') + (u.hash || ''));
+        }
+      } catch {}
+      if (!silent) showToast('กลับสู่โหมดจับคู่ดวลปกติแล้วครับ', 'info');
+    }
+
+    async function loadFriendChallengePreview(rawInput, autoOpen) {
+      const code = extractChallengeCodeFromText(rawInput);
+      if (!code) {
+        showToast('กรุณาวางรหัสท้าดวล (M4D-...) หรือลิงก์จากเพื่อนก่อนครับ', 'warning');
+        return;
+      }
+      try {
+        const res = await fetch('/api/m4pro/battle', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'preview_challenge', challengeCode: code })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok || !data.challenger) {
+          showToast(data?.error || 'รหัสท้าดวลไม่ถูกต้องหรือหมดอายุครับ', 'warning');
+          return;
+        }
+        activeFriendChallenge = {
+          code,
+          name: data.challenger.name,
+          div: data.challenger.div,
+          score: data.challenger.score,
+          correctCount: data.challenger.correctCount,
+          subjectLabel: data.challenger.subjectLabel
+        };
+        if (autoOpen) openBattleLobby();
+        renderFriendChallengeBannerUI();
+        showToast(`🤝 โหลดคำท้าดวลจาก ${activeFriendChallenge.name} เรียบร้อย!`, 'success');
+      } catch (err) {
+        console.error('Preview challenge error:', err);
+        showToast('ตรวจสอบรหัสท้าดวลไม่สำเร็จ กรุณาลองใหม่', 'warning');
+      }
+    }
+
+    function applyPastedChallengeCode() {
+      const inp = document.getElementById('battleChallengeCodeInput');
+      if (!inp) return;
+      loadFriendChallengePreview(inp.value, false);
+      inp.value = '';
+    }
+
+    async function shareFriendChallengeLink() {
+      if (!lastGeneratedChallenge || !lastGeneratedChallenge.code) return;
+      const url = `${window.location.origin}/M4Pro?duel=${encodeURIComponent(lastGeneratedChallenge.code)}`;
+      const inviteText = `⚔️ ท้าดวลสอบเข้า ม.4! เราทำได้ ${Number(lastGeneratedChallenge.score || 0).toLocaleString()} แต้ม (ถูก ${lastGeneratedChallenge.correct}/5 ข้อ) บน M4Pro แน่จริงมากดดวลข้อชุดเดียวกันดิ!\n👉 ${url}`;
+      try {
+        if (navigator.share) {
+          await navigator.share({
+            title: '⚔️ ท้าดวลสอบเข้า ม.4 — M4Pro 1v1',
+            text: `เราทำได้ ${Number(lastGeneratedChallenge.score || 0).toLocaleString()} แต้ม (ถูก ${lastGeneratedChallenge.correct}/5 ข้อ) แน่จริงมากดดวลข้อชุดเดียวกันดิ!`,
+            url
+          });
+          return;
+        }
+      } catch {}
+      try {
+        await navigator.clipboard.writeText(inviteText);
+        showToast('📲 ก๊อปลิงก์ท้าดวลเรียบร้อย! กดวางส่งใน LINE / แชทเพื่อนได้เลย', 'success');
+      } catch {
+        window.prompt('ก๊อปข้อความนี้ไปส่งท้าเพื่อนใน LINE ได้เลยครับ:', inviteText);
+      }
+    }
+
+    async function copyFriendChallengeCodeOnly() {
+      if (!lastGeneratedChallenge || !lastGeneratedChallenge.code) return;
+      try {
+        await navigator.clipboard.writeText(lastGeneratedChallenge.code);
+        showToast('📋 ก๊อปรหัสท้าดวลเรียบร้อย! ให้เพื่อนเอาไปวางในหน้าดวล 1v1 ได้เลย', 'success');
+      } catch {
+        window.prompt('ก๊อปรหัสท้าดวลนี้ให้เพื่อน:', lastGeneratedChallenge.code);
+      }
+    }
+
+    // Initialize Battle Badge, BGM Toggle & Auto-Detect ?duel= Link on load
+    setTimeout(() => {
+      syncBattleBgmToggleUI();
+      updateBattleEntryBadge();
+      refreshBattleProfile();
+      try {
+        const duelParam = new URLSearchParams(window.location.search).get('duel');
+        if (duelParam) {
+          loadFriendChallengePreview(duelParam, true);
+        }
+      } catch {}
+    }, 600);
 
   </script>
 

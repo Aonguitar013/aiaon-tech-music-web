@@ -137,6 +137,62 @@ function verifyMatchToken(token: string): MatchTokenPayload | null {
   }
 }
 
+interface ChallengePayload {
+  n: string;    // Challenger display name
+  d: number;    // Challenger division (1..5)
+  q: number[];  // Exact 5 question IDs
+  t: number[];  // Challenger elapsedMs per question
+  p: number[];  // Challenger points per question
+  s: number;    // Challenger total score
+  ts: number;   // Issued epoch seconds
+}
+
+function signChallengeCode(payload: ChallengePayload): string {
+  const b64 = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
+  const sig = crypto
+    .createHmac("sha256", getSigningKey())
+    .update(`duel:${b64}`)
+    .digest("base64url")
+    .slice(0, 16);
+  return `M4D-${b64}.${sig}`;
+}
+
+function verifyChallengeCode(raw: string): ChallengePayload | null {
+  const trimmed = String(raw || "").trim();
+  const clean = trimmed.startsWith("M4D-") ? trimmed.slice(4) : trimmed;
+  if (!clean || !clean.includes(".")) return null;
+  const idx = clean.lastIndexOf(".");
+  const b64 = clean.slice(0, idx);
+  const sig = clean.slice(idx + 1);
+  if (!b64 || !sig) return null;
+  const expected = crypto
+    .createHmac("sha256", getSigningKey())
+    .update(`duel:${b64}`)
+    .digest("base64url")
+    .slice(0, 16);
+  const a = Buffer.from(sig);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+  try {
+    const parsed = JSON.parse(Buffer.from(b64, "base64url").toString("utf8")) as ChallengePayload;
+    if (
+      !parsed ||
+      !Array.isArray(parsed.q) ||
+      parsed.q.length !== BATTLE_QUESTION_COUNT ||
+      !Array.isArray(parsed.t) ||
+      !Array.isArray(parsed.p)
+    ) {
+      return null;
+    }
+    // Valid for 30 days
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (parsed.ts && nowSec - parsed.ts > 30 * 86400) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 function shuffleCopy<T>(items: readonly T[]): T[] {
   const arr = [...items];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -304,11 +360,46 @@ export async function POST(req: NextRequest) {
     }
 
     // =====================================================
-    // ACTION 1: START 1v1 BATTLE MATCH (5 Questions)
+    // ACTION 0: PREVIEW FRIEND CHALLENGE CODE (?duel=M4D-...)
+    // =====================================================
+    if (action === "preview_challenge") {
+      const ch = verifyChallengeCode(String(body.challengeCode || ""));
+      if (!ch) {
+        return NextResponse.json(
+          { ok: false, error: "รหัสท้าดวลไม่ถูกต้องหรือหมดอายุแล้วครับ" },
+          { status: 400 }
+        );
+      }
+      const qs = ch.q.map((id) => getQuestionById(id)).filter((x): x is M4Question => Boolean(x));
+      if (qs.length < BATTLE_QUESTION_COUNT) {
+        return NextResponse.json({ ok: false, error: "ไม่พบชุดข้อสอบในคำท้าดวลนี้" }, { status: 404 });
+      }
+      const cats = Array.from(new Set(qs.map((q) => q.category)));
+      const subjectLabel = cats.length === 1 ? cats[0] : "รวม 5 วิชา ม.4";
+      const correctCount = ch.p.filter((pts) => pts > 0).length;
+
+      return NextResponse.json(
+        {
+          ok: true,
+          challenger: {
+            name: ch.n || "เพื่อนสายดวล",
+            div: ch.d || 5,
+            score: ch.s || 0,
+            correctCount,
+            subjectLabel,
+          },
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    // =====================================================
+    // ACTION 1: START 1v1 BATTLE MATCH (5 Questions — Random or Friend Challenge)
     // =====================================================
     if (action === "start") {
       const subject = String(body.subject || "all").trim();
       const wantShield = Boolean(body.useShield);
+      const rawChallengeCode = String(body.challengeCode || "").trim();
       const battleState = normalizeBattleState(profileStats, isPro);
 
       if (user && !isPro && battleState.ticketsUsed >= FREE_DAILY_TICKETS) {
@@ -322,23 +413,58 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      const pool = getPoolBySubject(subject);
-      const selected = shuffleCopy(pool).slice(0, BATTLE_QUESTION_COUNT);
-      if (selected.length < BATTLE_QUESTION_COUNT) {
-        return NextResponse.json({ ok: false, error: "คลังข้อสอบไม่เพียงพอ" }, { status: 500 });
+      let selected: M4Question[] = [];
+      let opponentInfo: { name: string; avatar: string; div: number; tier: string; steps: OpponentStep[]; isFriendChallenge?: boolean };
+
+      if (rawChallengeCode) {
+        const ch = verifyChallengeCode(rawChallengeCode);
+        if (!ch) {
+          return NextResponse.json({ ok: false, error: "รหัสท้าดวลจากเพื่อนไม่ถูกต้องหรือหมดอายุแล้ว" }, { status: 400 });
+        }
+        selected = ch.q.map((id) => getQuestionById(id)).filter((x): x is M4Question => Boolean(x));
+        if (selected.length < BATTLE_QUESTION_COUNT) {
+          return NextResponse.json({ ok: false, error: "ไม่พบชุดข้อสอบในคำท้าดวลนี้" }, { status: 404 });
+        }
+        const friendSteps: OpponentStep[] = selected.map((q, i) => {
+          const pts = Math.max(0, Math.min(1000, Number(ch.p[i]) || 0));
+          const elapsedMs = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Number(ch.t[i]) || 6000));
+          const correct = pts > 0;
+          return {
+            qId: q.id,
+            correct,
+            picked: correct ? q.answerIndex : (q.answerIndex + 1) % 4,
+            elapsedMs,
+            points: pts,
+          };
+        });
+        const friendDiv = Math.max(1, Math.min(5, Number(ch.d) || 5));
+        opponentInfo = {
+          name: ch.n || "เพื่อนสายดวล",
+          avatar: "🤝",
+          div: friendDiv,
+          tier: getDivisionForRp(DIVISIONS.find((d) => d.div === friendDiv)?.minRp ?? 0).tier,
+          steps: friendSteps,
+          isFriendChallenge: true,
+        };
+      } else {
+        const pool = getPoolBySubject(subject);
+        selected = shuffleCopy(pool).slice(0, BATTLE_QUESTION_COUNT);
+        if (selected.length < BATTLE_QUESTION_COUNT) {
+          return NextResponse.json({ ok: false, error: "คลังข้อสอบไม่เพียงพอ" }, { status: 500 });
+        }
+        const playerDiv = getDivisionForRp(battleState.rp).div;
+        opponentInfo = buildGhostOpponent(playerDiv, selected);
       }
 
-      const playerDiv = getDivisionForRp(battleState.rp).div;
-      const ghost = buildGhostOpponent(playerDiv, selected);
       const actualUseShield = wantShield && battleState.shields > 0;
 
       const tokenPayload: MatchTokenPayload = {
         uid: user ? user.id : "guest",
         qIds: selected.map((q) => q.id),
-        oppName: ghost.name,
-        oppDiv: ghost.div,
-        oppAvatar: ghost.avatar,
-        oppSteps: ghost.steps,
+        oppName: opponentInfo.name,
+        oppDiv: opponentInfo.div,
+        oppAvatar: opponentInfo.avatar,
+        oppSteps: opponentInfo.steps,
         useShield: actualUseShield,
         createdAt: Date.now(),
       };
@@ -378,12 +504,13 @@ export async function POST(req: NextRequest) {
           useShield: actualUseShield,
           hintsMax: isPro ? 3 : 1,
           opponent: {
-            name: ghost.name,
-            avatar: ghost.avatar,
-            div: ghost.div,
-            tier: ghost.tier,
+            name: opponentInfo.name,
+            avatar: opponentInfo.avatar,
+            div: opponentInfo.div,
+            tier: opponentInfo.tier,
+            isFriendChallenge: Boolean(opponentInfo.isFriendChallenge),
             // Send only opponent answer timestamps so UI can show "⚡ คู่แข่งตอบแล้ว!" live
-            answerTimesMs: ghost.steps.map((s) => s.elapsedMs),
+            answerTimesMs: opponentInfo.steps.map((s) => s.elapsedMs),
           },
           questions: selected.map(stripAnswer),
         },
@@ -511,6 +638,8 @@ export async function POST(req: NextRequest) {
       let fastestMs: number | null = null;
       let opponentScore = 0;
       let opponentCorrect = 0;
+      const playerTimes: number[] = [];
+      const playerPointsArr: number[] = [];
 
       for (let i = 0; i < token.qIds.length; i++) {
         const qId = token.qIds[i];
@@ -528,9 +657,12 @@ export async function POST(req: NextRequest) {
             : null;
         const elapsed = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Number(ans?.elapsedMs) || QUESTION_TIME_LIMIT_MS));
         const ok = sel !== null && sel === q.answerIndex;
+        const pts = ok ? computeSpeedPoints(true, elapsed) : 0;
+        playerTimes.push(elapsed);
+        playerPointsArr.push(pts);
         if (ok) {
           playerCorrect++;
-          playerScore += computeSpeedPoints(true, elapsed);
+          playerScore += pts;
           if (fastestMs === null || elapsed < fastestMs) fastestMs = elapsed;
         }
       }
@@ -603,6 +735,25 @@ export async function POST(req: NextRequest) {
         }
       }
 
+      const rawPlayerName = String(
+        body.playerName ||
+          (user?.user_metadata?.full_name as string | undefined) ||
+          "นักดวล ม.4"
+      )
+        .replace(" (คุณเอง)", "")
+        .trim()
+        .slice(0, 18);
+
+      const challengeCode = signChallengeCode({
+        n: rawPlayerName || "นักดวล ม.4",
+        d: nextDiv.div,
+        q: token.qIds,
+        t: playerTimes,
+        p: playerPointsArr,
+        s: playerScore,
+        ts: Math.floor(Date.now() / 1000),
+      });
+
       return NextResponse.json(
         {
           ok: true,
@@ -617,6 +768,7 @@ export async function POST(req: NextRequest) {
           promoted,
           prevDiv,
           nextDiv,
+          challengeCode,
           battle: {
             ...nextBattle,
             ticketsLeft: isPro ? 999 : Math.max(0, FREE_DAILY_TICKETS - nextBattle.ticketsUsed),
