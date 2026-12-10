@@ -376,6 +376,7 @@ export async function POST(req: NextRequest) {
           matchToken,
           timeLimitMs: QUESTION_TIME_LIMIT_MS,
           useShield: actualUseShield,
+          hintsMax: isPro ? 3 : 1,
           opponent: {
             name: ghost.name,
             avatar: ghost.avatar,
@@ -385,6 +386,59 @@ export async function POST(req: NextRequest) {
             answerTimesMs: ghost.steps.map((s) => s.elapsedMs),
           },
           questions: selected.map(stripAnswer),
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    // =====================================================
+    // ACTION 1.5: CHEEKY MASCOT 50:50 HINT (ZERO ANSWER LEAK)
+    // =====================================================
+    if (action === "hint") {
+      const token = verifyMatchToken(String(body.matchToken || ""));
+      if (!token) {
+        return NextResponse.json({ ok: false, error: "เซสชันการดวลหมดอายุ กรุณาเริ่มแมตช์ใหม่" }, { status: 400 });
+      }
+      const questionId = Number(body.questionId);
+      if (!token.qIds.includes(questionId)) {
+        return NextResponse.json({ ok: false, error: "ไม่พบข้อสอบในแมตช์นี้" }, { status: 400 });
+      }
+      const q = getQuestionById(questionId);
+      if (!q) {
+        return NextResponse.json({ ok: false, error: "ไม่พบข้อสอบ" }, { status: 404 });
+      }
+
+      const wrongIndices = [0, 1, 2, 3].filter((idx) => idx !== q.answerIndex);
+      for (let i = wrongIndices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [wrongIndices[i], wrongIndices[j]] = [wrongIndices[j], wrongIndices[i]];
+      }
+      const eliminatedIndices = wrongIndices.slice(0, 2).sort((a, b) => a - b);
+
+      const quips = [
+        "เอ๊าา ข้อแค่นี้ก็งงเหรอพี่? อ่ะ ตัดช้อยส์หลอกทิ้งให้ 2 ข้อ เหลือแค่นี้ยังผิดจะตีมือนะ!",
+        "แอบมากระซิบเบาๆ... อย่าให้ฝั่งตรงข้ามเห็นนะ ข้อนี้ข้าตัดตัวหลอกออกให้ 2 ข้อละ จิ้มเร็ว!",
+        "ใช้ตัวช่วยอีกแล้วนะเจ้าศิษย์รัก! อ่ะ เอา 50:50 ไปเลย ตอบให้ไว เวลาจะหมดแล้ววว!",
+        "หึๆ ข้อนี้กรรมการวางกับดักไว้เนียนมาก โชคดีที่เรียกข้ามาทัน ตัดทิ้ง 2 ตัวให้แล้ว!",
+        "ไม่ต้องทำหน้างง! ตัดช้อยส์มั่วออกให้ 2 ข้อแล้ว ที่เหลือวัดดวง เอ้ย วัดฝีมือเอาเองนะ!",
+        "กระซิบข้างหูเลยนะ... 2 ข้อที่ขีดฆ่าคือตัวล่อชัดๆ รีบกดอีก 2 ข้อที่เหลือให้ทันเวลา!"
+      ];
+      const quip = quips[Math.floor(Math.random() * quips.length)];
+
+      // Safe micro-clue: never reveal answer index or exact correct option string
+      const rawRef = (q.legalRef || "").trim();
+      const clueText = rawRef
+        ? `จุดโฟกัส: ${rawRef.slice(0, 88)}`
+        : `โฟกัสคีย์เวิร์ดหลักของวิชา${q.category || "ม.4"} แล้วเทียบ 2 ช้อยส์ที่เหลือ!`;
+
+      return NextResponse.json(
+        {
+          ok: true,
+          questionId: q.id,
+          eliminatedIndices,
+          quip,
+          clueText,
+          hintsMax: isPro ? 3 : 1,
         },
         { headers: { "Cache-Control": "no-store" } }
       );

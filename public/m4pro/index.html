@@ -1608,11 +1608,23 @@
         <!-- Out of Tickets Upgrade CTA (Shown when 0 tickets left for Free) -->
         <div id="battleOutOfTicketsBox" class="hidden rounded-2xl bg-[#FEF9EF] border-2 border-[#F59E0B] p-3.5 text-xs space-y-2">
           <div class="font-extrabold text-[#92400E]">🎟️ ตั๋วดวลฟรีครบ 3/3 แมตช์วันนี้แล้ว!</div>
-          <p class="text-[#78350F]">อัปเกรด <strong>M4Pro PRO (199 ฿)</strong> เพื่อปลดล็อกดวล 1v1 ไม่อั้น + โล่กันตก 3 ใบ + ห้องสอบจำลองเต็มรูปแบบครับ</p>
+          <p class="text-[#78350F]">อัปเกรด <strong>M4Pro PRO (199 ฿)</strong> เพื่อปลดล็อกดวล 1v1 ไม่อั้น + โล่กันตก 3 ใบ + คำใบ้ 3 รอบ/แมตช์ครับ</p>
           <button type="button" onclick="closeBattleModal(); openProModal(199);" class="touch-btn w-full min-h-[44px] rounded-xl bg-[#F59E0B] text-[#0F172A] font-extrabold text-xs">
             👑 อัปเกรด M4Pro PRO (199 ฿) — ดวลไม่อั้น!
           </button>
         </div>
+
+        <!-- 🏯 MASTER'S DOJO ENTRY CARD (ฝากตัวเป็นศิษย์) -->
+        <button type="button" onclick="openDojoModal(battleSelectedSubject)" class="touch-btn w-full text-left rounded-2xl p-3.5 bg-gradient-to-r from-[#FFFDF7] to-[#FEF3C7] border-2 border-[#F59E0B]/70 hover:border-[#D97706] shadow-xs flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-10 h-10 rounded-xl bg-[#F59E0B]/20 border border-[#F59E0B]/50 flex items-center justify-center text-xl flex-shrink-0" aria-hidden="true">🏯</span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-extrabold text-[#92400E] truncate">สำนักติวลับ M4Pro • ฝากตัวเป็นศิษย์</div>
+              <div class="text-[11px] text-[#78350F] truncate">อยากเก่งขึ้นไวๆ? เลือกอาจารย์ประจำวิชาแล้วกด "โปรดรับข้าเป็นศิษย์ด้วย!"</div>
+            </div>
+          </div>
+          <span class="text-[11px] font-extrabold bg-[#92400E] text-white px-2.5 py-1.5 rounded-xl flex-shrink-0 whitespace-nowrap">เข้าสำนัก →</span>
+        </button>
       </div>
 
       <!-- SCREEN 2: MATCHMAKING RADAR + VS CARD -->
@@ -1682,6 +1694,56 @@
           <div id="battleOptions" class="space-y-2"></div>
         </div>
 
+        <!-- 😼 CHEEKY MASCOT 50:50 HINT BAR -->
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" id="battleHintBtn" onclick="requestBattleHint()" class="touch-btn flex-1 min-h-[44px] rounded-2xl bg-gradient-to-r from-[#FEF9EF] to-[#FEF3C7] hover:from-[#FEF3C7] hover:to-[#FDE68A] border-2 border-[#F59E0B] text-[#92400E] font-extrabold text-xs px-3.5 py-2 flex items-center justify-between gap-2 shadow-2xs transition-all">
+            <span class="flex items-center gap-1.5 min-w-0 truncate">
+              <span class="text-base" aria-hidden="true">😼</span>
+              <span class="truncate">เรียกน้องเหมียวใบ้ 50:50</span>
+            </span>
+            <span id="battleHintCountBadge" class="text-[11px] font-extrabold bg-[#92400E] text-white px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">เหลือ 1/1</span>
+          </button>
+        </div>
+
+        <!-- 😼 CHEEKY MASCOT POP-UP SPEECH BUBBLE -->
+        <div id="battleMascotPopup" class="hidden rounded-2xl bg-white border-2 border-[#F59E0B] p-3 shadow-md transition-all">
+          <div class="flex items-start gap-2.5">
+            <!-- Cute-Smug Martial Arts Cat SVG Mascot -->
+            <div class="w-12 h-12 rounded-2xl bg-[#FEF3C7] border border-[#F59E0B] flex items-center justify-center flex-shrink-0 animate-bounce" aria-hidden="true">
+              <svg viewBox="0 0 64 64" class="w-10 h-10">
+                <!-- Ears -->
+                <polygon points="12,24 18,8 28,18" fill="#F59E0B" stroke="#78350F" stroke-width="2.5" stroke-linejoin="round"/>
+                <polygon points="52,24 46,8 36,18" fill="#F59E0B" stroke="#78350F" stroke-width="2.5" stroke-linejoin="round"/>
+                <!-- Head -->
+                <circle cx="32" cy="36" r="20" fill="#FDE68A" stroke="#78350F" stroke-width="2.5"/>
+                <!-- Red Martial Arts Headband -->
+                <path d="M13,27 Q32,21 51,27 L52,32 Q32,26 12,32 Z" fill="#DC2626"/>
+                <circle cx="32" cy="26" r="3" fill="#FEF3C7"/>
+                <!-- Smug Half-Lidded Eyes -->
+                <path d="M20,36 L28,36" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="25" cy="38" r="2" fill="#0F172A"/>
+                <path d="M36,36 L44,36" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="41" cy="38" r="2" fill="#0F172A"/>
+                <!-- Cheeky Smirk -->
+                <path d="M27,45 Q33,49 39,43" fill="none" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Blush -->
+                <ellipse cx="19" cy="42" rx="3" ry="1.8" fill="#FB7185" opacity="0.6"/>
+                <ellipse cx="45" cy="42" rx="3" ry="1.8" fill="#FB7185" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold text-[#B45309] bg-[#FEF3C7] px-2 py-0.5 rounded-full">😼 น้องเหมียวจอมกวน แอบมากระซิบ!</span>
+              </div>
+              <div id="battleMascotQuip" class="text-xs font-extrabold text-[#0F172A] leading-snug"></div>
+              <div id="battleMascotClue" class="text-[11px] font-semibold text-[#0F766E] bg-[#CCFBF1]/60 border border-[#99F6E4] rounded-xl px-2.5 py-1.5"></div>
+              <button type="button" id="battleMascotUpsellBtn" onclick="closeBattleModal(); openProModal(199);" class="hidden touch-btn mt-1 w-full min-h-[36px] rounded-xl bg-[#F59E0B] text-[#0F172A] font-extrabold text-[11px] px-3 py-1">
+                👑 อัปเกรด PRO 199 ฿ — เรียกน้องเหมียวได้ 3 รอบ/แมตช์!
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Round Mini-Feedback Banner -->
         <div id="battleRoundBanner" class="hidden rounded-2xl p-3 text-xs font-bold flex items-center justify-between gap-2">
           <span id="battleRoundBannerText"></span>
@@ -1729,11 +1791,75 @@
           </button>
         </div>
 
+        <!-- 🏯 MASTER'S DOJO RECRUITMENT CARD (โปรดรับข้าเป็นศิษย์ด้วย!) -->
+        <div id="battleDojoInviteCard" class="rounded-3xl p-4 bg-gradient-to-br from-[#FFFDF7] via-[#FEF9EF] to-[#FEF3C7] border-2 border-[#F59E0B] shadow-sm space-y-2.5">
+          <div class="flex items-start gap-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-[#92400E] text-white flex items-center justify-center text-2xl flex-shrink-0 shadow-xs" aria-hidden="true">🥋</div>
+            <div class="min-w-0 flex-1">
+              <div id="battleDojoInviteTitle" class="text-sm font-extrabold text-[#92400E]">ยังอ่อนหัดนัก! อยากเก่งขึ้นไวๆ จนแซงขึ้น Division 1 ไหม?</div>
+              <p id="battleDojoInviteSub" class="text-xs text-[#78350F] mt-0.5 leading-relaxed">เข้าไปฝากตัวเป็นศิษย์กับเจ้าสำนักประจำวิชา รับเคล็ดวิชาลับเจาะข้อสอบดักหลอกก่อนกลับมาแก้มือ!</p>
+            </div>
+          </div>
+          <button type="button" onclick="openDojoModal(battleLastWeakSubject || battleSelectedSubject)" class="touch-btn w-full min-h-[46px] rounded-2xl bg-[#92400E] hover:bg-[#78350F] text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2">
+            <span>🙏</span>
+            <span>โปรดรับข้าเป็นศิษย์ด้วย! (เข้าสำนักติวลับ)</span>
+          </button>
+        </div>
+
         <!-- 4D Wrong Question Review -->
         <div class="space-y-2">
           <div class="text-xs font-extrabold text-[#0F172A]">📖 สรุปเฉลย 4 มิติ (ทบทวนข้อที่พลาดจากแมตช์นี้):</div>
           <div id="battleWrongReview" class="space-y-2"></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 🏯 MASTER'S DOJO MODAL ("โปรดรับข้าเป็นศิษย์ด้วย!") ==================== -->
+  <div id="dojoModal" role="dialog" aria-modal="true" aria-label="สำนักติวลับ M4Pro ฝากตัวเป็นศิษย์" class="fixed inset-0 z-[70] bg-[#0F172A]/60 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+    <div class="bg-[#FAF8F5] w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-[#F59E0B]/60 shadow-2xl max-h-[92vh] overflow-y-auto p-4 sm:p-5 space-y-4">
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#92400E] bg-[#FEF3C7] border border-[#F59E0B]/60 px-2.5 py-0.5 rounded-full">
+            🏯 สำนักติวลับ M4Pro • 5 เจ้าสำนัก
+          </span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-[#0F172A] mt-1">เลือกอาจารย์แล้วฝากตัวเป็นศิษย์!</h3>
+          <p class="text-xs text-[#475569]">อยากอัปเกรดวิชาไหนให้เก่งแบบก้าวกระโดด กดคำนับขอเรียนเคล็ดวิชาลับได้เลย</p>
+        </div>
+        <button type="button" onclick="closeDojoModal()" aria-label="ปิดสำนักติวลับ" class="touch-btn w-10 h-10 rounded-full bg-white border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold flex-shrink-0">✕</button>
+      </div>
+
+      <!-- Accepted Disciple Banner (Shown after clicking "โปรดรับข้าเป็นศิษย์ด้วย!") -->
+      <div id="dojoAcceptedBox" class="hidden rounded-2xl p-4 bg-gradient-to-br from-[#0F766E] to-[#115E59] text-white shadow-md space-y-3">
+        <div class="flex items-start gap-2.5">
+          <div id="dojoAcceptedEmoji" class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl flex-shrink-0">🥋</div>
+          <div class="min-w-0 flex-1">
+            <div class="text-[11px] font-bold text-[#FDE68A] uppercase tracking-wider">📜 พิธีรับศิษย์สำเร็จ!</div>
+            <div id="dojoAcceptedMasterName" class="text-base font-extrabold mt-0.5">ปรมาจารย์คณิตสายฟ้า</div>
+            <p id="dojoAcceptedQuote" class="text-xs text-teal-100 mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" id="dojoStartDrillBtn" onclick="startDojoSecretTraining()" class="touch-btn w-full min-h-[46px] rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-xs sm:text-sm shadow-xs">
+            ⚔️ เริ่มฝึกวิชาลับวิชานี้ทันที! (ซ้อมเจาะจุดอ่อน)
+          </button>
+          <button type="button" onclick="closeDojoModal(); closeBattleModal(); openProModal(199);" class="touch-btn w-full min-h-[42px] rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-xs">
+            👑 รับคัมภีร์ลับครบ 300 ข้อ + คำใบ้ 3 รอบ/แมตช์ (PRO 199 ฿)
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Masters List -->
+      <div id="dojoMastersList" class="space-y-2.5"></div>
+
+      <!-- Phase 2 Teacher-Verified Teaser -->
+      <div class="rounded-2xl bg-white border border-[#E2E8F0] p-3 text-[11px] text-[#475569] flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="font-extrabold text-[#0F172A]">🎬 เร็วๆ นี้: คอร์สวิดีโอติวสดจากอาจารย์ตัวจริง (Teacher-Verified)</div>
+          <div class="mt-0.5">สมัครรอรับสิทธิ์ติวรอบแรกก่อนใครทาง LINE OA <strong>@deu6776s</strong></div>
+        </div>
+        <a href="https://lin.ee/deu6776s" target="_blank" rel="noopener noreferrer" class="touch-btn inline-flex items-center px-3 py-1.5 rounded-xl bg-[#06C755] text-white font-extrabold whitespace-nowrap flex-shrink-0">ทัก LINE</a>
       </div>
     </div>
   </div>
@@ -6339,7 +6465,10 @@
           qStartAt: 0,
           locked: false,
           timeLimitMs: data.timeLimitMs || 15000,
-          useShield: Boolean(data.useShield)
+          useShield: Boolean(data.useShield),
+          hintsMax: Number(data.hintsMax) || (isUserPro ? 3 : 1),
+          hintsUsed: 0,
+          hintUsedOnCurrentQ: false
         };
 
         const myName = (candidateName || 'คุณ').replace(' (คุณเอง)', '');
@@ -6377,6 +6506,9 @@
 
       battleMatch.locked = false;
       battleMatch.qStartAt = Date.now();
+      battleMatch.hintUsedOnCurrentQ = false;
+      hideBattleMascot();
+      updateBattleHintButtonUI();
 
       document.getElementById('battleQIndex').innerText = String(battleMatch.idx + 1);
       document.getElementById('battleLivePlayerScore').innerText = String(battleMatch.playerScore);
@@ -6632,6 +6764,20 @@
           if (promoted) promoEl.innerText = `🎉 เลื่อนชั้นขึ้น ${nextDiv.name} (${nextDiv.tier}) แล้ว!`;
         }
 
+        // Update Master's Dojo Invite Card based on outcome & weakest subject
+        battleLastWeakSubject = detectWeakSubjectFromWrongList(m.wrongList) || battleSelectedSubject;
+        const dojoTitleEl = document.getElementById('battleDojoInviteTitle');
+        const dojoSubEl = document.getElementById('battleDojoInviteSub');
+        if (dojoTitleEl && dojoSubEl) {
+          if (data.outcome === 'loss' || m.wrongList.length >= 2) {
+            dojoTitleEl.innerText = 'ยังอ่อนหัดนัก! อยากเก่งขึ้นไวๆ จนแซงขึ้น Division 1 ไหม?';
+            dojoSubEl.innerText = 'ไปฝากตัวเป็นศิษย์กับอาจารย์เจ้าสำนัก ฝึกเคล็ดวิชาลับเจาะข้อสอบดักหลอก แล้วกลับมาล้างตา!';
+          } else {
+            dojoTitleEl.innerText = 'ฝีมือใช้ได้! อยากอัปเลเวลวิชานี้ให้โหดระดับ Grandmaster ไหม?';
+            dojoSubEl.innerText = 'เข้าสำนักติวลับเลือกอาจารย์ประจำวิชา แล้วฝึกข้อสอบคัดพิเศษเพิ่มความแม่นยำได้เลย!';
+          }
+        }
+
         // Render 4D Wrong Review
         const rev = document.getElementById('battleWrongReview');
         rev.innerHTML = '';
@@ -6655,6 +6801,236 @@
         console.error('Finish battle error:', err);
         openBattleLobby();
       }
+    }
+
+    // ==================== 😼 CHEEKY MASCOT 50:50 HINT & 🏯 MASTER'S DOJO ====================
+    let battleLastWeakSubject = 'all';
+    let dojoSelectedSubject = 'math';
+
+    const DOJO_MASTERS = [
+      {
+        id: 'math',
+        emoji: '🧮',
+        name: 'ปรมาจารย์คณิตสายฟ้า',
+        subjectLabel: 'คณิตศาสตร์ ม.4',
+        quote: 'สูตรลัด 3 วินาที เหนือกว่านั่งทดเป็นหน้า! ใครแพ้สมการมาทางนี้!',
+        acceptQuote: 'ฮ่าๆๆ! ตาถึงมากที่เลือกสำนักคณิตสายฟ้า! รับคัมภีร์โจทย์คณิต ม.4 ไปฝึกเดี๋ยวนี้ กลับมาดวลรอบหน้าต้องเก็บ 1,000 แต้มเต็ม!'
+      },
+      {
+        id: 'science',
+        emoji: '🔬',
+        name: 'เจ้าสำนักวิทย์ทดลอง',
+        subjectLabel: 'วิทยาศาสตร์ ม.4',
+        quote: 'จับจุดหลอกฟิสิกส์-เคมี-ชีวะ แบบทะลุปรุโปร่ง ไม่โดนช้อยส์ต้มแน่นอน!',
+        acceptQuote: 'ยินดีต้อนรับศิษย์ใหม่แห่งสำนักวิทย์! จำไว้ว่าข้อสอบวิทย์ชอบหลอกเรื่องหน่วยกับกราฟ ไปลุยชุดฝึกวิชาลับกันเลย!'
+      },
+      {
+        id: 'english',
+        emoji: '🇬🇧',
+        name: 'จอมยุทธ์อิงลิชไร้พ่าย',
+        subjectLabel: 'ภาษาอังกฤษ ม.4',
+        quote: 'Reading & Grammar ตัดช้อยส์ไวเหมือนติดเทอร์โบ ไม่ต้องแปลทุกคำ!',
+        acceptQuote: 'Welcome ศิษย์รัก! เคล็ดลับสำนักนี้คือจับ Keyword และ Tense ให้ขาดใน 5 วินาที พร้อมแล้วกดเริ่มฝึกวิชาลับเลย!'
+      },
+      {
+        id: 'thai',
+        emoji: '📖',
+        name: 'ครูใหญ่ภาษาไทยคมกริบ',
+        subjectLabel: 'ภาษาไทย ม.4',
+        quote: 'หลักภาษา-วรรณคดี จุดที่เด็กพลาด 80% ข้าชี้ให้เห็นทะลุทุกข้อ!',
+        acceptQuote: 'รับเข้าสำนักเรียบร้อย! ภาษาไทยสอบเข้า ม.4 วัดกันที่ความละเอียด ไปฝึกแยกคำหลอกให้ชินมือแล้วค่อยกลับไปดวล!'
+      },
+      {
+        id: 'social',
+        emoji: '🌏',
+        name: 'ปราชญ์สังคมรอบรู้',
+        subjectLabel: 'สังคมศึกษา ม.4',
+        quote: 'สรุปประเด็นออกซ้ำทุกปี จำแม่นไม่ต้องท่องนกแก้วนกขุนทอง!',
+        acceptQuote: 'ดีมากที่รู้จักมาฝากตัว! สังคมศึกษาคือแต้มบุญที่เก็บคะแนนไวที่สุดในการดวล 1v1 ไปฝึกชุดลับกันเลย!'
+      }
+    ];
+
+    function detectWeakSubjectFromWrongList(wrongList) {
+      if (!Array.isArray(wrongList) || wrongList.length === 0) return 'all';
+      const cat = String(wrongList[0]?.q?.category || '');
+      if (cat.includes('คณิต')) return 'math';
+      if (cat.includes('วิทย์')) return 'science';
+      if (cat.includes('อังกฤษ')) return 'english';
+      if (cat.includes('ไทย')) return 'thai';
+      if (cat.includes('สังคม')) return 'social';
+      return 'all';
+    }
+
+    function updateBattleHintButtonUI() {
+      const btn = document.getElementById('battleHintBtn');
+      const badge = document.getElementById('battleHintCountBadge');
+      if (!btn || !badge || !battleMatch) return;
+      const left = Math.max(0, battleMatch.hintsMax - battleMatch.hintsUsed);
+      badge.innerText = isUserPro ? `เหลือ ${left}/${battleMatch.hintsMax} 👑` : `เหลือ ${left}/${battleMatch.hintsMax}`;
+      if (battleMatch.hintUsedOnCurrentQ) {
+        btn.className = 'touch-btn flex-1 min-h-[44px] rounded-2xl bg-[#F1F5F9] border-2 border-[#CBD5E1] text-[#64748B] font-extrabold text-xs px-3.5 py-2 flex items-center justify-between gap-2 transition-all';
+      } else {
+        btn.className = 'touch-btn flex-1 min-h-[44px] rounded-2xl bg-gradient-to-r from-[#FEF9EF] to-[#FEF3C7] hover:from-[#FEF3C7] hover:to-[#FDE68A] border-2 border-[#F59E0B] text-[#92400E] font-extrabold text-xs px-3.5 py-2 flex items-center justify-between gap-2 shadow-2xs transition-all';
+      }
+    }
+
+    function hideBattleMascot() {
+      const box = document.getElementById('battleMascotPopup');
+      const upsell = document.getElementById('battleMascotUpsellBtn');
+      if (box) box.classList.add('hidden');
+      if (upsell) upsell.classList.add('hidden');
+    }
+
+    function showBattleMascot(quip, clue, showUpsell) {
+      const box = document.getElementById('battleMascotPopup');
+      const qEl = document.getElementById('battleMascotQuip');
+      const cEl = document.getElementById('battleMascotClue');
+      const uEl = document.getElementById('battleMascotUpsellBtn');
+      if (!box || !qEl || !cEl) return;
+      qEl.innerText = quip;
+      if (clue) {
+        cEl.innerText = clue;
+        cEl.classList.remove('hidden');
+      } else {
+        cEl.classList.add('hidden');
+      }
+      if (uEl) uEl.classList.toggle('hidden', !showUpsell);
+      box.classList.remove('hidden');
+    }
+
+    async function requestBattleHint() {
+      if (!battleMatch || battleMatch.locked) return;
+      if (battleMatch.hintUsedOnCurrentQ) {
+        showBattleMascot(
+          'ข้อนี้ข้าใบ้ตัดทิ้ง 2 ข้อไปแล้วนะพี่! เหลือแค่ 2 ช้อยส์ รีบจิ้มเร็ว เวลาจะหมดแล้ววว!',
+          '',
+          false
+        );
+        return;
+      }
+      if (battleMatch.hintsUsed >= battleMatch.hintsMax) {
+        showBattleMascot(
+          isUserPro
+            ? 'ใช้คำใบ้ครบ 3 รอบสำหรับแมตช์นี้แล้วนะศิษย์รัก! ข้อนี้โชว์ฝีมือเองเลย!'
+            : 'เอ๊าา! หมดโควตาคำใบ้ฟรี 1 รอบแล้วจ้า 😼 อยากเรียกพี่มาใบ้ 3 รอบ/แมตช์ + ดวลไม่อั้น ไปเปิด PRO 199 ฿ สิ!',
+          '',
+          !isUserPro
+        );
+        return;
+      }
+
+      const q = battleMatch.qs[battleMatch.idx];
+      if (!q) return;
+      battleMatch.hintUsedOnCurrentQ = true;
+      updateBattleHintButtonUI();
+
+      try {
+        const res = await fetch('/api/m4pro/battle', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'hint',
+            matchToken: battleMatch.token,
+            questionId: q.id
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          battleMatch.hintUsedOnCurrentQ = false;
+          updateBattleHintButtonUI();
+          showToast('เรียกน้องเหมียวไม่ทัน ลองกดใหม่อีกทีครับ', 'warning');
+          return;
+        }
+
+        battleMatch.hintsUsed += 1;
+        updateBattleHintButtonUI();
+
+        // Cross out 2 wrong options (50:50)
+        (data.eliminatedIndices || []).forEach(idx => {
+          const btn = document.getElementById(`battleOpt-${idx}`);
+          if (btn && !btn.disabled) {
+            btn.disabled = true;
+            btn.className = 'w-full min-h-[48px] text-left bg-[#F1F5F9] border-2 border-dashed border-[#CBD5E1] rounded-2xl px-3.5 py-2.5 text-sm font-exam text-[#94A3B8] line-through opacity-55 cursor-not-allowed';
+          }
+        });
+
+        showBattleMascot(data.quip, data.clueText, false);
+      } catch (err) {
+        console.error('Battle hint error:', err);
+        battleMatch.hintUsedOnCurrentQ = false;
+        updateBattleHintButtonUI();
+      }
+    }
+
+    function openDojoModal(focusSubject) {
+      const modal = document.getElementById('dojoModal');
+      const list = document.getElementById('dojoMastersList');
+      const acc = document.getElementById('dojoAcceptedBox');
+      if (!modal || !list) return;
+      if (acc) acc.classList.add('hidden');
+
+      const preferred = focusSubject && focusSubject !== 'all' ? focusSubject : '';
+      list.innerHTML = '';
+
+      DOJO_MASTERS.forEach(m => {
+        const isRecommended = preferred && m.id === preferred;
+        const card = document.createElement('div');
+        card.className = isRecommended
+          ? 'rounded-2xl p-3.5 bg-[#FFFDF7] border-2 border-[#F59E0B] shadow-xs space-y-2'
+          : 'rounded-2xl p-3.5 bg-white border border-[#E2E8F0] space-y-2';
+
+        card.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-[#FEF3C7] border border-[#F59E0B]/50 flex items-center justify-center text-2xl flex-shrink-0">${m.emoji}</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-sm font-extrabold text-[#0F172A]">${m.name}</span>
+                <span class="text-[10px] font-bold bg-[#CCFBF1] text-[#115E59] px-2 py-0.5 rounded-full">${m.subjectLabel}</span>
+                ${isRecommended ? '<span class="text-[10px] font-extrabold bg-[#F59E0B] text-[#0F172A] px-2 py-0.5 rounded-full">แนะนำตรงจุดอ่อน!</span>' : ''}
+              </div>
+              <p class="text-xs text-[#475569] mt-0.5 leading-snug">"${m.quote}"</p>
+            </div>
+          </div>
+          <button type="button" onclick="pledgeToMaster('${m.id}')" class="touch-btn w-full min-h-[42px] rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-extrabold text-xs flex items-center justify-center gap-1.5">
+            <span>🙏</span>
+            <span>โปรดรับข้าเป็นศิษย์ด้วย!</span>
+          </button>
+        `;
+        list.appendChild(card);
+      });
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDojoModal() {
+      const modal = document.getElementById('dojoModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function pledgeToMaster(subjectId) {
+      const master = DOJO_MASTERS.find(m => m.id === subjectId) || DOJO_MASTERS[0];
+      dojoSelectedSubject = master.id;
+      const acc = document.getElementById('dojoAcceptedBox');
+      if (acc) {
+        document.getElementById('dojoAcceptedEmoji').innerText = master.emoji;
+        document.getElementById('dojoAcceptedMasterName').innerText = master.name + ' รับเจ้าเป็นศิษย์แล้ว!';
+        document.getElementById('dojoAcceptedQuote').innerText = `"${master.acceptQuote}"`;
+        acc.classList.remove('hidden');
+        acc.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      if (typeof playCorrectSound === 'function') playCorrectSound();
+    }
+
+    function startDojoSecretTraining() {
+      closeDojoModal();
+      closeBattleModal();
+      if (typeof switchTab === 'function') switchTab('quiz');
+      if (typeof setQuizCategory === 'function') setQuizCategory(dojoSelectedSubject);
+      showToast('🥋 อาจารย์รับเข้าสำนักแล้ว! เริ่มฝึกวิชาลับกันเลยครับ', 'success');
     }
 
     // Initialize Battle Badge on load
