@@ -4320,10 +4320,6 @@
     function openProModal() {
       activeMajorPurchaseKey = null;
       proMajorBumpChecked = false;
-      const profileKey = MAJOR_TO_SELECT_KEY[candidateMajor];
-      if (profileKey && MAJOR_ADDON_LABELS[profileKey] && !unlockedMajors.includes(profileKey)) {
-        proMajorBumpKey = profileKey;
-      }
       const grid = document.getElementById('proPlanSelectorGrid');
       if (grid) grid.classList.remove('hidden');
       selectedAmount = 199;
@@ -4694,7 +4690,8 @@
       document.getElementById('slipDropzone').classList.remove('hidden');
       document.getElementById('verifyProgressPanel').classList.add('hidden');
       document.getElementById('laserScanline').classList.add('hidden');
-      document.getElementById('submitSlipBtnText').innerText = 'อัปโหลดสลิป & ตรวจสอบอัตโนมัติ';
+      const submitTxt = document.getElementById('submitSlipBtnText');
+      if (submitTxt) submitTxt.innerText = 'อัปโหลดสลิป & ตรวจสอบอัตโนมัติ';
     }
 
     function triggerQuickTestSlip() {
@@ -5126,6 +5123,16 @@
       }
     }
 
+    let safeConfettiInstance = null;
+    function fireSafeConfetti(opts) {
+      if (typeof confetti !== 'function') return;
+      if (!safeConfettiInstance && typeof confetti.create === 'function') {
+        safeConfettiInstance = confetti.create(undefined, { resize: true, useWorker: false });
+      }
+      if (safeConfettiInstance) safeConfettiInstance(opts);
+      else confetti(opts);
+    }
+
     function triggerGoldConfetti() {
       if (typeof confetti !== 'function') return;
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -5133,7 +5140,7 @@
       const goldPalette = ['#D4AF37', '#F3D58D', '#FDE68A', '#C9A227', '#FFFDF7', '#F59E0B'];
       const endTime = Date.now() + 3000;
 
-      confetti({
+      fireSafeConfetti({
         particleCount: 55,
         spread: 68,
         startVelocity: 32,
@@ -5144,7 +5151,7 @@
       });
 
       const frame = () => {
-        confetti({
+        fireSafeConfetti({
           particleCount: 3,
           angle: 60,
           spread: 48,
@@ -5154,7 +5161,7 @@
           origin: { x: 0.05, y: 0.55 },
           colors: goldPalette
         });
-        confetti({
+        fireSafeConfetti({
           particleCount: 3,
           angle: 120,
           spread: 48,

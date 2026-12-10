@@ -975,9 +975,14 @@
               สิทธิพิเศษ M4Pro PRO
             </h2>
           </div>
-          <button type="button" onclick="openProWelcomeDialog(false)" class="touch-btn min-h-[34px] text-[11px] font-extrabold text-[#78350F] bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#D4AF37]/70 px-2.5 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
-            🪪 บัตร PRO Pass
-          </button>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button type="button" onclick="openProModal(399)" class="touch-btn min-h-[34px] text-[11px] font-extrabold text-[#115E59] bg-[#CCFBF1] hover:bg-[#99F6E4] border border-[#0F766E]/30 px-2.5 py-0.5 rounded-full whitespace-nowrap">
+              ➕ เติมวัน PRO
+            </button>
+            <button type="button" onclick="openProWelcomeDialog(false)" class="touch-btn min-h-[34px] text-[11px] font-extrabold text-[#78350F] bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#D4AF37]/70 px-2.5 py-0.5 rounded-full whitespace-nowrap">
+              🪪 บัตร PRO Pass
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
@@ -1635,6 +1640,9 @@
           <div id="proPassMemberMeta" class="text-xs text-[#78350F] font-medium mt-0.5 truncate">
             สายวิทย์-คณิต / Gifted / SMTE • เตรียมสอบเข้า ม.4 โรงเรียนดัง
           </div>
+          <div id="proPassExpiryInfo" class="inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-white/90 text-[#92400E] border border-[#D4AF37]/60 font-num tabular-nums">
+            👑 สมาชิก M4Pro PRO
+          </div>
         </div>
 
         <div class="grid grid-cols-3 gap-1.5 text-center relative z-10 text-[11px]">
@@ -1668,6 +1676,10 @@
         <button type="button" autofocus onclick="closeProWelcomeDialog()" class="touch-btn w-full min-h-[46px] bg-[#0F172A] hover:bg-[#1E293B] text-white font-extrabold text-sm py-2.5 px-4 rounded-xl shadow-sm flex items-center justify-center gap-2">
           <span>เริ่มซ้อมโหมด PRO ทันที</span>
           <span aria-hidden="true">→</span>
+        </button>
+        <button type="button" id="btnExtendProFromPass" onclick="closeProWelcomeDialog(); openProModal(399);" class="touch-btn w-full min-h-[44px] bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] hover:from-[#FDE68A] hover:to-[#FCD34D] border border-[#D4AF37] text-[#78350F] font-extrabold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-xs flex items-center justify-center gap-1.5">
+          <span aria-hidden="true">➕</span>
+          <span>เติมวัน / อัปเกรดเป็น 90 วัน หรือ 1 ปี (ทบวันเดิมให้ครบ)</span>
         </button>
       </div>
     </div>
@@ -5582,9 +5594,28 @@
     function updateProPassCardDetails() {
       const nameEl = document.getElementById('proPassMemberName');
       const metaEl = document.getElementById('proPassMemberMeta');
+      const expEl = document.getElementById('proPassExpiryInfo');
       const cleanName = (candidateName || 'ผู้สอบ').replace(' (คุณเอง)', '').trim() || 'ผู้สอบ';
       if (nameEl) nameEl.innerText = cleanName;
       if (metaEl) metaEl.innerText = `${candidateMajor || 'สายวิทย์-คณิต / Gifted / SMTE'} • ${candidateArea || 'เตรียมสอบเข้า ม.4 โรงเรียนดัง'}`;
+      if (expEl) {
+        if (typeof userProDaysLeft === 'number' && userProDaysLeft > 0) {
+          let dateStr = '';
+          if (userProExpiresAt) {
+            try {
+              dateStr = ' (ถึง ' + new Intl.DateTimeFormat('th-TH', {
+                timeZone: 'Asia/Bangkok',
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+              }).format(new Date(userProExpiresAt)) + ')';
+            } catch {}
+          }
+          expEl.innerText = `⏳ เหลืออีก ${userProDaysLeft} วัน${dateStr}`;
+        } else {
+          expEl.innerText = '👑 สมาชิก M4Pro PRO (เปิดใช้งานแล้ว)';
+        }
+      }
     }
 
     function applyProThemeUI(isPro) {
