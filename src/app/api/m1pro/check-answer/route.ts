@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { getM1ProAdminWriter } from "@/utils/m1pro/adminClient";
 import {
   getQuestionById,
   isCoreQuestion,
@@ -7,9 +8,10 @@ import {
 } from "@/data/m1pro/questions";
 import {
   GUEST_DAILY_SINGLE_LIMIT,
-  GUEST_DAILY_TRIAL_MOCK_LIMIT,
+  applyDailyStudyStreak,
   extractServerAnsweredToday,
-  getTodayDateStr,
+  getThaiDateKey,
+  isProActive,
   readGuestQuotaCookie,
   writeGuestQuotaCookie,
 } from "@/utils/m1pro/quotaCookie";
@@ -33,7 +35,6 @@ interface DailyIdBucket {
 const singleRateMap = new Map<string, RateBucket>();
 const mockRateMap = new Map<string, RateBucket>();
 const guestDailyMap = new Map<string, DailyIdBucket>();
-const trialMockDailyMap = new Map<string, DailyIdBucket>();
 
 function getClientIp(req: NextRequest): string {
   const fwd = req.headers.get("x-forwarded-for");
@@ -137,33 +138,6 @@ function checkAndTrackGuestSingle(
   };
 }
 
-function checkAndTrackTrialMock(
-  key: string,
-  cookieTrialIds: number[],
-  questionIds: number[],
-  today: string,
-  dailyLimit: number
-): { allowed: boolean; nextTrialIds: number[] } {
-  const bucket = getOrCreateDailyBucket(trialMockDailyMap, key, today);
-  const merged = new Set<number>(cookieTrialIds);
-  for (const id of bucket.questionIds) merged.add(id);
-
-  let newCount = 0;
-  for (const id of questionIds) {
-    if (!merged.has(id)) newCount++;
-  }
-
-  if (merged.size + newCount > dailyLimit) {
-    return { allowed: false, nextTrialIds: Array.from(merged) };
-  }
-
-  for (const id of questionIds) {
-    merged.add(id);
-    bucket.questionIds.add(id);
-  }
-  return { allowed: true, nextTrialIds: Array.from(merged) };
-}
-
 interface SingleCheckBody {
   mode?: "single" | "boss";
   questionId?: number;
@@ -238,11 +212,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const today = getTodayDateStr();
+    const today = getThaiDateKey();
     const ip = getClientIp(req);
     const { supabase, user, profile } = await getUserEntitlement();
     const rateKey = user ? `u:${user.id}` : `ip:${ip}`;
-    const isPro = Boolean(profile?.is_pro);
+    const isPro = isProActive(profile);
 
     if (body.mode === "mock") {
       const rl = checkRateLimit(
@@ -273,11 +247,38 @@ export async function POST(req: NextRequest) {
       }
 
       if (isTrial) {
+        if (!user) {
+          return NextResponse.json(
+            {
+              ok: false,
+              code: "AUTH_REQUIRED",
+              error: "กรุณาเข้าสู่ระบบฟรี (LINE / Google) เพื่อทดลองทำข้อสอบจำลองฟรี 1 ชุดครับ",
+            },
+            { status: 401 }
+          );
+        }
         if (rawAnswers.length > 5) {
           return NextResponse.json(
             { ok: false, error: "โหมดทดลอง Mini Mock รองรับสูงสุด 5 ข้อครับ" },
             { status: 400 }
           );
+        }
+        if (!isPro) {
+          const statsObj =
+            profile?.stats_json && typeof profile.stats_json === "object"
+              ? (profile.stats_json as Record<string, unknown>)
+              : {};
+          if (Boolean(statsObj.trialMockUsed)) {
+            return NextResponse.json(
+              {
+                ok: false,
+                code: "TRIAL_MOCK_USED",
+                error:
+                  "คุณใช้สิทธิ์ทดลองสอบจำลองฟรี 1 ชุดครบแล้ว อัปเกรด M1Pro PRO เพื่อเข้าห้องสอบจำลองไม่อั้นครับ",
+              },
+              { status: 403 }
+            );
+          }
         }
       } else if (!isPro) {
         return NextResponse.json(
@@ -312,34 +313,37 @@ export async function POST(req: NextRequest) {
         });
       }
 
-      let guestCookieForTrial: ReturnType<typeof readGuestQuotaCookie> | null = null;
-      let nextGuestTrialIds: number[] | null = null;
-      if (isTrial && !isPro) {
-        const requestedCoreIds = validItems
-          .map((item) => getQuestionById(item.questionId))
-          .filter((q): q is NonNullable<typeof q> => Boolean(q && isCoreQuestion(q)))
-          .map((q) => q.id);
-        guestCookieForTrial = user ? null : readGuestQuotaCookie(req);
-        const trialLimit = user ? 15 : GUEST_DAILY_TRIAL_MOCK_LIMIT;
-        const trialCheck = checkAndTrackTrialMock(
-          rateKey,
-          guestCookieForTrial ? guestCookieForTrial.trialMockIds : [],
-          requestedCoreIds,
-          today,
-          trialLimit
-        );
-        if (!trialCheck.allowed) {
-          return NextResponse.json(
+      // Persist 1-time Free Trial Mock usage in Supabase stats_json.trialMockUsed
+      if (isTrial && !isPro && user && supabase) {
+        const baseStats: Record<string, unknown> =
+          profile?.stats_json && typeof profile.stats_json === "object"
+            ? { ...(profile.stats_json as Record<string, unknown>) }
+            : { answered: 0, correct: 0, streak: 1 };
+        const nextStats = {
+          ...baseStats,
+          trialMockUsed: true,
+          trialMockUsedAt: new Date().toISOString(),
+        };
+        const dbWriter = getM1ProAdminWriter(supabase);
+        if (profile) {
+          await dbWriter
+            .from("m1pro_profiles")
+            .update({ stats_json: nextStats, updated_at: new Date().toISOString() })
+            .eq("user_id", user.id);
+        } else {
+          await dbWriter.from("m1pro_profiles").upsert(
             {
-              ok: false,
-              code: "QUOTA_EXCEEDED",
-              error:
-                "สิทธิ์ทดลอง Mini Mock ฟรีวันนี้ครบแล้ว กรุณาอัปเกรด M1Pro PRO เพื่อเข้าห้องสอบจำลองไม่อั้นครับ",
+              user_id: user.id,
+              display_name:
+                (user.user_metadata?.full_name as string | undefined) || "นักเรียนเตรียมสอบ ม.1",
+              daily_quota_date: today,
+              daily_quota_left: 15,
+              stats_json: nextStats,
+              updated_at: new Date().toISOString(),
             },
-            { status: 403 }
+            { onConflict: "user_id" }
           );
         }
-        nextGuestTrialIds = trialCheck.nextTrialIds;
       }
 
       let correct = 0;
@@ -389,6 +393,7 @@ export async function POST(req: NextRequest) {
           pct,
           byCat,
           wrong,
+          trialMockUsed: isTrial && !isPro ? true : undefined,
         },
         {
           status: 200,
@@ -398,18 +403,6 @@ export async function POST(req: NextRequest) {
           },
         }
       );
-
-      if (!user && guestCookieForTrial && nextGuestTrialIds) {
-        writeGuestQuotaCookie(
-          mockRes,
-          {
-            date: today,
-            singleIds: guestCookieForTrial.singleIds,
-            trialMockIds: nextGuestTrialIds,
-          },
-          req
-        );
-      }
 
       return mockRes;
     }
@@ -458,6 +451,7 @@ export async function POST(req: NextRequest) {
       date: string;
       singleIds: number[];
       trialMockIds: number[];
+      liveRoomMatches: number;
     } | null = null;
     let quotaInfo = {
       left: 15,
@@ -466,6 +460,14 @@ export async function POST(req: NextRequest) {
       isGuest: !user,
       isReview: false,
     };
+    let streakUpdate: {
+      streak: number;
+      changed: boolean;
+      studiedToday: boolean;
+      milestonesClaimed: number[];
+      nextMilestone: { days: number; rpBonus: number; shieldBonus: number; label: string } | null;
+      reward: { days: number; rpBonus: number; shieldBonus: number; message: string } | null;
+    } | null = null;
 
     const isBossMode = body.mode === "boss";
 
@@ -488,7 +490,7 @@ export async function POST(req: NextRequest) {
               ok: false,
               code: "QUOTA_EXCEEDED",
               error:
-                "ใช้สิทธิ์ซ้อมฟรี 15 ข้อวันนี้ครบแล้ว เติมเครดิต 59 ฿ หรืออัปเกรด M1Pro PRO 199 ฿ เพื่อซ้อมต่อไม่อั้นครับ",
+                "ใช้สิทธิ์ซ้อมฟรี 15 ข้อวันนี้ครบแล้ว อัปเกรด M1Pro PRO เริ่มต้น 99 ฿ / 30 วัน เพื่อซ้อมต่อไม่อั้นครับ",
             },
             { status: 403 }
           );
@@ -510,13 +512,23 @@ export async function POST(req: NextRequest) {
                 ? (profile.stats_json as Record<string, unknown>)
                 : {};
             const nextAnsweredIds = [...answeredTodayIds, questionId].slice(-600);
+            const streakRes = applyDailyStudyStreak(existingStats, today);
+            streakUpdate = {
+              streak: streakRes.streak,
+              changed: streakRes.changed,
+              studiedToday: streakRes.studiedToday,
+              milestonesClaimed: streakRes.milestonesClaimed,
+              nextMilestone: streakRes.nextMilestone,
+              reward: streakRes.reward,
+            };
             const updatedStats = {
-              ...existingStats,
+              ...streakRes.nextStats,
               answered_today: { date: today, ids: nextAnsweredIds },
             };
 
+            const dbWriter = getM1ProAdminWriter(supabase);
             if (profile) {
-              const { error: updErr } = await supabase
+              const { error: updErr } = await dbWriter
                 .from("m1pro_profiles")
                 .update({
                   daily_quota_date: today,
@@ -530,7 +542,7 @@ export async function POST(req: NextRequest) {
                 console.error("[M1Pro Check-Answer] Quota update failed:", updErr.message);
               }
             } else {
-              const { error: upsertErr } = await supabase
+              const { error: upsertErr } = await dbWriter
                 .from("m1pro_profiles")
                 .upsert(
                   {
@@ -575,7 +587,7 @@ export async function POST(req: NextRequest) {
               ok: false,
               code: "QUOTA_EXCEEDED",
               error:
-                "สิทธิ์ทดลองซ้อมฟรี 15 ข้อวันนี้ครบแล้ว กรุณาเข้าสู่ระบบ LINE หรือ Google หรืออัปเกรด M1Pro PRO 199 ฿ เพื่อซ้อมต่อไม่อั้นครับ",
+                `สิทธิ์ทดลองซ้อมฟรีสำหรับผู้เยี่ยมชมครบ ${GUEST_DAILY_SINGLE_LIMIT} ข้อวันนี้แล้ว กรุณาเข้าสู่ระบบฟรี (LINE / Google) เพื่อรับเพิ่มเป็น 15 ข้อ/วัน หรืออัปเกรด PRO ซ้อมไม่อั้นครับ`,
             },
             { status: 403 }
           );
@@ -585,6 +597,7 @@ export async function POST(req: NextRequest) {
               date: today,
               singleIds: guestCheck.nextSingleIds,
               trialMockIds: guestCookie.trialMockIds,
+              liveRoomMatches: guestCookie.liveRoomMatches,
             },
             req
           );
@@ -595,6 +608,7 @@ export async function POST(req: NextRequest) {
           date: today,
           singleIds: guestCheck.nextSingleIds,
           trialMockIds: guestCookie.trialMockIds,
+          liveRoomMatches: guestCookie.liveRoomMatches,
         };
         quotaInfo = {
           left: guestCheck.remaining,
@@ -603,6 +617,27 @@ export async function POST(req: NextRequest) {
           isGuest: true,
           isReview: guestCheck.isReview,
         };
+      }
+    } else if (user && supabase) {
+      // PRO members & Boss Raid players also update Study Streak & auto-award Milestone Rewards on their first answer of the day!
+      const streakRes = applyDailyStudyStreak(profile?.stats_json, today);
+      streakUpdate = {
+        streak: streakRes.streak,
+        changed: streakRes.changed,
+        studiedToday: streakRes.studiedToday,
+        milestonesClaimed: streakRes.milestonesClaimed,
+        nextMilestone: streakRes.nextMilestone,
+        reward: streakRes.reward,
+      };
+      if (streakRes.changed && profile) {
+        const dbWriter = getM1ProAdminWriter(supabase);
+        await dbWriter
+          .from("m1pro_profiles")
+          .update({
+            stats_json: streakRes.nextStats,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("user_id", user.id);
       }
     }
 
@@ -617,6 +652,7 @@ export async function POST(req: NextRequest) {
         legalRef: q.legalRef,
         aiExplanation: q.aiExplanation,
         quota: quotaInfo,
+        streakUpdate,
       },
       {
         status: 200,

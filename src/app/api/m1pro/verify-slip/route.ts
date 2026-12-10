@@ -1,22 +1,45 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { getM1ProAdminWriter } from "@/utils/m1pro/adminClient";
 import {
   executeSlipVerification,
   pendingOrders,
 } from "@/services/slip-verification";
+import {
+  computeStackedProExpiry,
+  getProDaysLeft,
+  getThaiDateKey,
+  isProActive,
+} from "@/utils/m1pro/quotaCookie";
 
 const PLAN_CONFIG = {
-  credits_59: {
-    amount: 59,
-    title: "M1Pro เติมเครดิตซ้อมเพิ่ม +100 ข้อ",
-    creditsBonus: 100,
-    unlockPro: false,
+  pro_99: {
+    amount: 99,
+    addDays: 30,
+    title: "M1Pro PRO 30 วัน (ปลดล็อกไม่อั้น 5 วิชาหลัก + ห้องสอบจำลอง OMR 2B + เฉลย 4 มิติ)",
+    creditsBonus: 0,
+    unlockPro: true,
   },
   pro_199: {
     amount: 199,
-    title: "M1Pro PRO ปลดล็อกไม่อั้น 5 วิชาหลัก + ห้องสอบจำลองจับเวลา",
+    addDays: 90,
+    title: "M1Pro PRO 90 วัน — แพ็กเกจแนะนำ คุ้มสุด! (ปลดล็อกไม่อั้น + ห้องสอบจำลอง OMR 2B + เฉลย 4 มิติ)",
     creditsBonus: 0,
     unlockPro: true,
+  },
+  pro_399: {
+    amount: 399,
+    addDays: 365,
+    title: "M1Pro PRO 365 วัน (ซ้อมยาวตลอดปีสอบเข้า ม.1 + ห้องสอบจำลอง OMR 2B + เฉลย 4 มิติ)",
+    creditsBonus: 0,
+    unlockPro: true,
+  },
+  credits_59: {
+    amount: 59,
+    addDays: 0,
+    title: "M1Pro เติมเครดิตซ้อมเพิ่ม +100 ข้อ (Legacy)",
+    creditsBonus: 100,
+    unlockPro: false,
   },
 } as const;
 
@@ -65,7 +88,7 @@ export async function POST(req: NextRequest) {
           success: false,
           verified: false,
           status: "invalid_plan",
-          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือกแพ็กเกจ 59 ฿ หรือ 199 ฿ ใหม่อีกครั้งครับ",
+          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือกแพ็กเกจ 99 ฿, 199 ฿ หรือ 399 ฿ ใหม่อีกครั้งครับ",
         },
         { status: 400 }
       );
@@ -137,7 +160,21 @@ export async function POST(req: NextRequest) {
     });
 
     if (verification.status === "approved") {
-      const today = new Date().toISOString().slice(0, 10);
+      // Strict amount verification guard
+      const paidAmount = Number(verification.actualSlipAmount ?? plan.amount);
+      if (Math.abs(paidAmount - plan.amount) > 0.01) {
+        return NextResponse.json(
+          {
+            success: false,
+            verified: false,
+            status: "amount_mismatch",
+            error: `ยอดเงินในสลิป (${paidAmount} ฿) ไม่ตรงกับแพ็กเกจที่เลือก (${plan.amount} ฿) กรุณาตรวจสอบและส่งสลิปใหม่ครับ`,
+          },
+          { status: 400 }
+        );
+      }
+
+      const today = getThaiDateKey();
       const { data: existing } = await supabase
         .from("m1pro_profiles")
         .select("is_pro, credits, display_name, stats_json")
@@ -149,15 +186,25 @@ export async function POST(req: NextRequest) {
           stats_json?: Record<string, unknown> | null;
         }>();
 
-      const nextIsPro = plan.unlockPro ? true : Boolean(existing?.is_pro);
+      const nextIsPro = plan.unlockPro ? true : isProActive(existing);
       const nextCredits = (existing?.credits ?? 0) + plan.creditsBonus;
-      const nextStatsJson =
+      const baseStatsJson: Record<string, unknown> =
         existing?.stats_json && typeof existing.stats_json === "object"
-          ? existing.stats_json
+          ? { ...existing.stats_json }
           : { answered: 0, correct: 0, streak: 1 };
 
+      let nextProExpiresAt: string | null = null;
+      if (plan.unlockPro && plan.addDays > 0) {
+        nextProExpiresAt = computeStackedProExpiry(existing, plan.addDays);
+        baseStatsJson.proExpiresAt = nextProExpiresAt;
+        baseStatsJson.lastProPlan = rawPlan;
+        baseStatsJson.lastProPaidAt = new Date().toISOString();
+      }
+      const nextStatsJson = baseStatsJson;
+
+      const dbWriter = getM1ProAdminWriter(supabase);
       if (existing) {
-        const { error: updateErr } = await supabase
+        const { error: updateErr } = await dbWriter
           .from("m1pro_profiles")
           .update({
             is_pro: nextIsPro,
@@ -181,7 +228,7 @@ export async function POST(req: NextRequest) {
           );
         }
       } else {
-        const { error: insertErr } = await supabase
+        const { error: insertErr } = await dbWriter
           .from("m1pro_profiles")
           .insert({
             user_id: user.id,
@@ -209,19 +256,23 @@ export async function POST(req: NextRequest) {
         }
       }
 
+      const proDaysLeft = getProDaysLeft({ is_pro: nextIsPro, stats_json: nextStatsJson });
       return NextResponse.json({
         success: true,
         verified: true,
         status: "approved",
         plan: rawPlan,
         is_pro: nextIsPro,
+        proExpiresAt: nextProExpiresAt,
+        proDaysLeft,
+        addedDays: plan.addDays,
         credits: nextCredits,
         unlocked_majors: [],
         transRef: verification.transRef || "",
         bankName: verification.bankName || "",
-        actualSlipAmount: verification.actualSlipAmount || plan.amount,
+        actualSlipAmount: paidAmount,
         message: plan.unlockPro
-          ? "👑 ขอบคุณที่สมัคร M1Pro PRO นะครับ! ครูอ้นเปิดสิทธิ์ซ้อมไม่อั้นครบ 5 วิชาหลัก + ห้องสอบจำลองจับเวลาจริงให้แล้ว ขอให้สอบติด ม.1 โรงเรียนในฝันนะครับ!"
+          ? `👑 ขอบคุณที่สมัคร M1Pro PRO (+${plan.addDays} วัน) นะครับ! เปิดสิทธิ์ซ้อมไม่อั้น 5 วิชาหลัก + ห้องสอบจำลอง OMR 2B + เฉลย 4 มิติให้แล้ว (รวมคงเหลือ ${proDaysLeft ?? plan.addDays} วัน)`
           : "⚡ ขอบคุณที่เติมเครดิต +100 ข้อครับ! ขอให้น้องซ้อมสนุกและสอบติด ม.1 โรงเรียนที่ตั้งใจนะครับ!",
       });
     }

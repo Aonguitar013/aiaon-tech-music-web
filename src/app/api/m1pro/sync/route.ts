@@ -1,9 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { getM1ProAdminWriter } from "@/utils/m1pro/adminClient";
 import {
   GUEST_DAILY_SINGLE_LIMIT,
+  GUEST_LIVE_ROOM_MAX_MATCHES,
+  computeEffectiveStudyStreak,
   extractServerAnsweredToday,
-  getTodayDateStr,
+  getProDaysLeft,
+  getProExpiresAt,
+  getThaiDateKey,
+  isProActive,
   readGuestQuotaCookie,
 } from "@/utils/m1pro/quotaCookie";
 
@@ -46,10 +52,16 @@ export async function GET(request: NextRequest) {
         0,
         GUEST_DAILY_SINGLE_LIMIT - guestCookie.singleIds.length
       );
+      const guestLiveRoomLeft = Math.max(
+        0,
+        GUEST_LIVE_ROOM_MAX_MATCHES - (guestCookie.liveRoomMatches || 0)
+      );
       return NextResponse.json(
         {
           authenticated: false,
           guestQuotaLeft,
+          guestQuotaMax: GUEST_DAILY_SINGLE_LIMIT,
+          guestLiveRoomLeft,
           guestAnsweredTodayIds: guestCookie.singleIds.map(String),
         },
         {
@@ -109,15 +121,42 @@ export async function GET(request: NextRequest) {
     }
 
     if (existing) {
-      return NextResponse.json({
-        authenticated: true,
-        syncReady: true,
-        user: userPayload,
-        profile: existing,
-      });
+      const today = getThaiDateKey();
+      const activePro = isProActive(existing);
+      const proExpiresAt = getProExpiresAt(existing.stats_json);
+      const proDaysLeft = getProDaysLeft(existing);
+      const statsObj =
+        existing.stats_json && typeof existing.stats_json === "object"
+          ? (existing.stats_json as Record<string, unknown>)
+          : {};
+      const rawAi =
+        statsObj.aiQuota && typeof statsObj.aiQuota === "object"
+          ? (statsObj.aiQuota as Record<string, unknown>)
+          : {};
+      const aiUsed = rawAi.date === today ? Math.max(0, Math.floor(Number(rawAi.count) || 0)) : 0;
+      const aiLimit = activePro ? 30 : 3;
+      const streakInfo = computeEffectiveStudyStreak(existing.stats_json, today);
+
+      return NextResponse.json(
+        {
+          authenticated: true,
+          syncReady: true,
+          user: userPayload,
+          profile: {
+            ...existing,
+            is_pro: activePro,
+            pro_expires_at: proExpiresAt,
+            pro_days_left: proDaysLeft,
+            trial_mock_used: Boolean(statsObj.trialMockUsed),
+            ai_quota: { used: aiUsed, limit: aiLimit, remaining: Math.max(0, aiLimit - aiUsed) },
+            streak_info: streakInfo,
+          },
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
     }
 
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getThaiDateKey();
     const { data: created, error: insertError } = await supabase
       .from("m1pro_profiles")
       .insert({
@@ -143,7 +182,15 @@ export async function GET(request: NextRequest) {
       authenticated: true,
       syncReady: true,
       user: userPayload,
-      profile: created,
+      profile: {
+        ...created,
+        is_pro: false,
+        pro_expires_at: null,
+        pro_days_left: null,
+        trial_mock_used: false,
+        ai_quota: { used: 0, limit: 3, remaining: 3 },
+        streak_info: computeEffectiveStudyStreak(created.stats_json, today),
+      },
     });
   } catch (err) {
     console.error("M1Pro GET sync unexpected error:", err);
@@ -183,19 +230,42 @@ export async function POST(request: Request) {
         stats_json?: unknown;
       }>();
 
-    const today = getTodayDateStr();
+    const today = getThaiDateKey();
     const serverAnsweredToday = extractServerAnsweredToday(
       current?.stats_json,
       today
     );
+    const existingStats =
+      current?.stats_json && typeof current.stats_json === "object"
+        ? (current.stats_json as Record<string, unknown>)
+        : {};
     const incomingStats =
       body.stats_json && typeof body.stats_json === "object"
         ? (body.stats_json as Record<string, unknown>)
         : { answered: 0, correct: 0, streak: 1 };
-    const safeStatsJson = {
+    // Preserve all server-authoritative fields in stats_json so client sync can never tamper with PRO expiry, quotas, or streak
+    const safeStatsJson: Record<string, unknown> = {
       ...incomingStats,
       answered_today: { date: today, ids: serverAnsweredToday },
     };
+    for (const protectedKey of [
+      "proExpiresAt",
+      "lastProPlan",
+      "lastProPaidAt",
+      "aiQuota",
+      "trialMockUsed",
+      "trialMockUsedAt",
+      "battle",
+      "streak",
+      "lastStreakDate",
+      "streakMilestones",
+    ]) {
+      if (existingStats[protectedKey] !== undefined) {
+        safeStatsJson[protectedKey] = existingStats[protectedKey];
+      } else {
+        delete safeStatsJson[protectedKey];
+      }
+    }
 
     const serverQuotaLeft =
       current && current.daily_quota_date === today
@@ -247,7 +317,8 @@ export async function POST(request: Request) {
       updated_at: new Date().toISOString(),
     };
 
-    const { data: saved, error: upsertError } = await supabase
+    const dbWriter = getM1ProAdminWriter(supabase);
+    const { data: saved, error: upsertError } = await dbWriter
       .from("m1pro_profiles")
       .upsert(payload, { onConflict: "user_id" })
       .select("*")

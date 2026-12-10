@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@/utils/supabase/server";
+import { isProActive } from "@/utils/m1pro/quotaCookie";
 import {
   CORE_QUESTIONS,
   getCoreCategoryCounts,
@@ -7,6 +9,17 @@ import {
   stripAnswer,
   type M1Question,
 } from "@/data/m1pro/questions";
+
+const PRO_ONLY_MOCK_CATEGORIES = new Set([
+  "mock_full",
+  "mock_core",
+  "mock_gifted",
+  "mock_math",
+  "mock_science",
+  "mock_english",
+  "mock_thai",
+  "mock_social",
+]);
 
 export const runtime = "nodejs";
 
@@ -33,6 +46,60 @@ export async function GET(req: NextRequest) {
         { ok: true, counts, majorsCatalog: [] },
         { status: 200, headers: { "Cache-Control": "no-store" } }
       );
+    }
+
+    // Server-side Entitlement Gate for Mock Exam categories
+    if (category === "mock_mini" || PRO_ONLY_MOCK_CATEGORIES.has(category)) {
+      const supabase = await createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+
+      if (!user) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "AUTH_REQUIRED",
+            error: "กรุณาเข้าสู่ระบบฟรี (LINE / Google) เพื่อเข้าห้องสอบจำลองครับ",
+          },
+          { status: 401, headers: { "Cache-Control": "no-store" } }
+        );
+      }
+
+      const { data: profile } = await supabase
+        .from("m1pro_profiles")
+        .select("is_pro, stats_json")
+        .eq("user_id", user.id)
+        .maybeSingle<{ is_pro: boolean; stats_json?: unknown }>();
+      const proActive = isProActive(profile);
+
+      if (PRO_ONLY_MOCK_CATEGORIES.has(category) && !proActive) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "PRO_REQUIRED",
+            error: "ห้องสอบจำลองชุดเต็มสงวนสิทธิ์สำหรับสมาชิก M1Pro PRO ครับ",
+          },
+          { status: 403, headers: { "Cache-Control": "no-store" } }
+        );
+      }
+
+      if (category === "mock_mini" && !proActive) {
+        const statsObj =
+          profile?.stats_json && typeof profile.stats_json === "object"
+            ? (profile.stats_json as Record<string, unknown>)
+            : {};
+        if (Boolean(statsObj.trialMockUsed)) {
+          return NextResponse.json(
+            {
+              ok: false,
+              code: "TRIAL_MOCK_USED",
+              error: "คุณใช้สิทธิ์ทดลองสอบจำลองฟรี 1 ชุดครบแล้ว อัปเกรด M1Pro PRO เพื่อสอบจำลองไม่อั้นครับ",
+            },
+            { status: 403, headers: { "Cache-Control": "no-store" } }
+          );
+        }
+      }
     }
 
     let pool: M1Question[] = [];

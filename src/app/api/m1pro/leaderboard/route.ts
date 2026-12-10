@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/server";
+import {
+  computeEffectiveStudyStreak,
+  isProActive,
+} from "@/utils/m1pro/quotaCookie";
 
 interface RawProfileRow {
   user_id: string;
@@ -54,7 +58,7 @@ export async function GET() {
           0,
           Math.min(answered, Number(row.stats_json?.correct) || 0)
         );
-        const streak = Math.max(1, Number(row.stats_json?.streak) || 1);
+        const streak = computeEffectiveStudyStreak(row.stats_json).streak;
         const scoreRate =
           answered > 0 ? Math.round((correct / answered) * 1000) / 10 : 0;
         const major = (row.major || "ห้องเรียนพิเศษ Gifted (วิทย์-คณิต)").trim();
@@ -70,7 +74,7 @@ export async function GET() {
           totalCorrect: correct,
           totalAnswered: answered,
           streak,
-          isVIP: Boolean(row.is_pro),
+          isVIP: isProActive(row),
           isCurrentPlayer: Boolean(user && row.user_id === user.id),
           avatar: TRACK_AVATAR[major] || "🎓",
           badge:

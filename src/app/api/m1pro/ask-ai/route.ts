@@ -1,21 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
-import { getTodayDateStr } from "@/utils/m1pro/quotaCookie";
+import { getM1ProAdminWriter } from "@/utils/m1pro/adminClient";
+import { getThaiDateKey, isProActive } from "@/utils/m1pro/quotaCookie";
 
 export const runtime = "nodejs";
 
 const AI_BURST_WINDOW_MS = 60_000;
 const AI_BURST_MAX_PER_MIN = 8;
-const AI_DAILY_FREE_LIMIT = 10;
-const AI_DAILY_PRO_LIMIT = 80;
+const AI_DAILY_FREE_LIMIT = 3;
+const AI_DAILY_PRO_LIMIT = 30;
 
+// Keep short-window burst protection in RAM; daily quota is persisted in Supabase stats_json.aiQuota
 const aiBurstMap = new Map<string, number[]>();
-const aiDailyMap = new Map<string, { date: string; count: number }>();
 
-function checkAiRateLimit(
-  userId: string,
-  isPro: boolean
-): { allowed: boolean; retryAfterSec?: number; reason?: "burst" | "daily" } {
+function checkAiBurstRateLimit(
+  userId: string
+): { allowed: boolean; retryAfterSec?: number } {
   const now = Date.now();
   const timestamps = (aiBurstMap.get(userId) || []).filter(
     (t) => now - t < AI_BURST_WINDOW_MS
@@ -29,36 +29,33 @@ function checkAiRateLimit(
         1,
         Math.ceil((AI_BURST_WINDOW_MS - (now - oldest)) / 1000)
       ),
-      reason: "burst",
     };
   }
-
-  const today = getTodayDateStr();
-  let daily = aiDailyMap.get(userId);
-  if (!daily || daily.date !== today) {
-    daily = { date: today, count: 0 };
-  }
-  const dailyLimit = isPro ? AI_DAILY_PRO_LIMIT : AI_DAILY_FREE_LIMIT;
-  if (daily.count >= dailyLimit) {
-    aiDailyMap.set(userId, daily);
-    return { allowed: false, reason: "daily" };
-  }
-
   timestamps.push(now);
   aiBurstMap.set(userId, timestamps);
-  daily.count += 1;
-  aiDailyMap.set(userId, daily);
 
   if (aiBurstMap.size > 5000) {
     const firstKey = aiBurstMap.keys().next().value;
     if (firstKey && firstKey !== userId) aiBurstMap.delete(firstKey);
   }
-  if (aiDailyMap.size > 5000) {
-    const firstKey = aiDailyMap.keys().next().value;
-    if (firstKey && firstKey !== userId) aiDailyMap.delete(firstKey);
-  }
-
   return { allowed: true };
+}
+
+function readPersistedAiQuota(
+  statsJson: unknown,
+  today: string
+): { date: string; count: number } {
+  if (!statsJson || typeof statsJson !== "object") {
+    return { date: today, count: 0 };
+  }
+  const raw = (statsJson as Record<string, unknown>).aiQuota;
+  if (!raw || typeof raw !== "object") return { date: today, count: 0 };
+  const rec = raw as Record<string, unknown>;
+  if (rec.date !== today) return { date: today, count: 0 };
+  return {
+    date: today,
+    count: Math.max(0, Math.floor(Number(rec.count) || 0)),
+  };
 }
 
 interface QuestionContext {
@@ -78,14 +75,13 @@ interface RequestBody {
   history?: Array<{ role: "user" | "model"; text: string }>;
 }
 
-const SYSTEM_INSTRUCTION = `คุณคือ "ครูอ้น AI ติวเตอร์สอบเข้า ม.1" (พี่ติวเตอร์เตรียมสอบเข้า ม.1 โรงเรียนดังและห้องเรียนพิเศษ Gifted/EP ประจำทีม AiAon Tech - aiaon.tech/M1Pro)
+const SYSTEM_INSTRUCTION = `คุณคือ "พี่เหมียวติวเตอร์ AI สอบเข้า ม.1" (พี่ติวเตอร์เตรียมสอบเข้า ม.1 โรงเรียนดังและห้องเรียนพิเศษ Gifted/EP ประจำทีม AiAon Tech - aiaon.tech/M1Pro)
 บุคลิกและแนวทางการสอน:
-1. อบอุ่น เป็นกันเอง สนุกสนาน อธิบายเข้าใจง่ายเหมาะกับน้อง ป.6 และผู้ปกครองที่ช่วยลูกติว เรียกผู้ถามว่า "น้องคนเก่ง" หรือ "ว่าที่นักเรียน ม.1"
+1. อบอุ่น เป็นกันเอง อธิบายเข้าใจง่ายเหมาะกับน้อง ป.6 และผู้ปกครองที่ช่วยลูกติว (สุภาพ ชัดเจน ไม่ใช้คำฟุ่มเฟือย)
 2. เชี่ยวชาญข้อสอบเข้า ม.1 ครบทั้ง 5 วิชาหลัก: คณิตศาสตร์, วิทยาศาสตร์, ภาษาอังกฤษ, ภาษาไทย และสังคมศึกษา รวมถึงแนวข้อสอบห้องเรียนพิเศษ Gifted วิทย์-คณิต และ EP
 3. อธิบายวิธีคิดทีละขั้นชัดเจน ไม่ข้ามขั้น และชี้จุดดักหลอกที่เด็ก ป.6 ชอบพลาดในห้องสอบจริง
-4. สรุป "สูตรจำด่วนครูอ้น 1 ประโยค" ท้ายคำตอบเสมอ
-5. ให้กำลังใจว่า "ตั้งใจซ้อมแบบนี้ สอบติด ม.1 โรงเรียนในฝันแน่นอนครับ!"
-6. ตอบเป็นภาษาไทยเท่านั้น กระชับ อ่านง่ายบนมือถือ`;
+4. สรุป "สูตรจำด่วน 1 ประโยค" ท้ายคำตอบเสมอ
+5. ตอบเป็นภาษาไทยเท่านั้น กระชับ อ่านง่ายบนมือถือ`;
 
 const CANDIDATE_MODELS = [
   "gemini-2.5-flash",
@@ -107,7 +103,7 @@ export async function POST(req: NextRequest) {
           ok: false,
           code: "AUTH_REQUIRED",
           error:
-            "กรุณาเข้าสู่ระบบด้วย LINE หรือ Google ก่อนใช้งานครูอ้น AI ติวเตอร์ครับ",
+            "กรุณาเข้าสู่ระบบด้วย LINE หรือ Google ก่อนใช้งานพี่เหมียวติวเตอร์ AI ครับ",
         },
         {
           status: 401,
@@ -119,36 +115,78 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { data: profile } = await supabase
-      .from("m1pro_profiles")
-      .select("is_pro")
-      .eq("user_id", user.id)
-      .maybeSingle<{ is_pro: boolean }>();
-    const isPro = Boolean(profile?.is_pro);
-
-    const rl = checkAiRateLimit(user.id, isPro);
-    if (!rl.allowed) {
-      const msg =
-        rl.reason === "daily"
-          ? isPro
-            ? "วันนี้ใช้งานครูอ้น AI ติวเตอร์ครบโควตารายวันแล้ว พรุ่งนี้กลับมาถามต่อได้ครับ"
-            : "วันนี้ใช้งานครูอ้น AI ติวเตอร์ครบโควตาฟรี 10 ครั้งแล้ว อัปเกรด M1Pro PRO เพื่อถามเพิ่มได้สูงสุด 80 ครั้ง/วันครับ"
-          : `ส่งคำถามถี่เกินไป กรุณารอ ${rl.retryAfterSec || 10} วินาทีแล้วลองใหม่ครับ`;
+    const burst = checkAiBurstRateLimit(user.id);
+    if (!burst.allowed) {
       return NextResponse.json(
         {
           ok: false,
-          code: rl.reason === "daily" ? "AI_QUOTA_EXCEEDED" : "RATE_LIMITED",
-          error: msg,
+          code: "RATE_LIMITED",
+          error: `ส่งคำถามถี่เกินไป กรุณารอ ${burst.retryAfterSec || 10} วินาทีแล้วลองใหม่ครับ`,
         },
         {
           status: 429,
           headers: {
             "Cache-Control": "no-store",
-            ...(rl.retryAfterSec
-              ? { "Retry-After": String(rl.retryAfterSec) }
+            ...(burst.retryAfterSec
+              ? { "Retry-After": String(burst.retryAfterSec) }
               : {}),
           },
         }
+      );
+    }
+
+    const { data: profile } = await supabase
+      .from("m1pro_profiles")
+      .select("is_pro, stats_json")
+      .eq("user_id", user.id)
+      .maybeSingle<{ is_pro: boolean; stats_json?: unknown }>();
+    const isPro = isProActive(profile);
+    const today = getThaiDateKey();
+    const dailyLimit = isPro ? AI_DAILY_PRO_LIMIT : AI_DAILY_FREE_LIMIT;
+    const currentDaily = readPersistedAiQuota(profile?.stats_json, today);
+
+    if (currentDaily.count >= dailyLimit) {
+      const msg = isPro
+        ? `วันนี้ใช้งานพี่เหมียวติวเตอร์ AI ครบโควตา PRO ${AI_DAILY_PRO_LIMIT} ครั้งแล้ว พรุ่งนี้กลับมาถามต่อได้ครับ`
+        : `วันนี้ใช้งานพี่เหมียวติวเตอร์ AI ครบโควตาฟรี ${AI_DAILY_FREE_LIMIT} ครั้งแล้ว อัปเกรด M1Pro PRO เพื่อถามเพิ่มได้สูงสุด ${AI_DAILY_PRO_LIMIT} ครั้ง/วันครับ`;
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "AI_QUOTA_EXCEEDED",
+          error: msg,
+          aiQuota: { used: currentDaily.count, limit: dailyLimit, remaining: 0 },
+        },
+        { status: 429, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    const nextAiCount = currentDaily.count + 1;
+    const baseStats: Record<string, unknown> =
+      profile?.stats_json && typeof profile.stats_json === "object"
+        ? { ...(profile.stats_json as Record<string, unknown>) }
+        : { answered: 0, correct: 0, streak: 1 };
+    const nextStats = {
+      ...baseStats,
+      aiQuota: { date: today, count: nextAiCount },
+    };
+    const dbWriter = getM1ProAdminWriter(supabase);
+    if (profile) {
+      await dbWriter
+        .from("m1pro_profiles")
+        .update({ stats_json: nextStats, updated_at: new Date().toISOString() })
+        .eq("user_id", user.id);
+    } else {
+      await dbWriter.from("m1pro_profiles").upsert(
+        {
+          user_id: user.id,
+          display_name:
+            (user.user_metadata?.full_name as string | undefined) || "นักเรียนเตรียมสอบ ม.1",
+          daily_quota_date: today,
+          daily_quota_left: 15,
+          stats_json: nextStats,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: "user_id" }
       );
     }
 
@@ -163,7 +201,7 @@ export async function POST(req: NextRequest) {
     const userPrompt = (body.prompt || "").trim();
     if (!userPrompt) {
       return NextResponse.json(
-        { ok: false, error: "กรุณาระบุคำถามที่ต้องการถามครูอ้น AI" },
+        { ok: false, error: "กรุณาระบุคำถามที่ต้องการถามพี่เหมียวติวเตอร์ AI" },
         { status: 400 }
       );
     }
@@ -248,7 +286,15 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json(
-      { reply: replyText, success: true },
+      {
+        reply: replyText,
+        success: true,
+        aiQuota: {
+          used: nextAiCount,
+          limit: dailyLimit,
+          remaining: Math.max(0, dailyLimit - nextAiCount),
+        },
+      },
       {
         status: 200,
         headers: {
@@ -270,7 +316,7 @@ function generateRuleFallback(query: string, qc?: QuestionContext): string {
   if (qc && qc.question) {
     const trick = qc.tutorTrick || "อ่านโจทย์ให้ครบทุกคำและเช็กหน่วย/คำถามท้ายโจทย์ก่อนตอบเสมอ";
     const trap = qc.trapCaught || "ข้อสอบเข้า ม.1 มักซ่อนคำหลอกหรือให้หน่วยไม่เหมือนกัน";
-    return `ครูอ้น AI สรุปให้ฟังง่ายๆ ครับน้อง! 🎯\n\n📌 จุดที่ต้องระวัง: ${trap}\n\n💡 สูตรจำด่วนครูอ้น: "${trick}"\n\n${qc.legalRef ? `อ้างอิง: ${qc.legalRef}\n` : ""}ซ้อมบ่อยๆ แบบนี้ สอบติด ม.1 โรงเรียนในฝันแน่นอนครับ! ✌️`;
+    return `พี่เหมียวติวเตอร์ AI สรุปให้ฟังง่ายๆ ครับ! 🎯\n\n📌 จุดที่ต้องระวัง: ${trap}\n\n💡 สูตรจำด่วน: "${trick}"\n\n${qc.legalRef ? `อ้างอิง: ${qc.legalRef}\n` : ""}ซ้อมบ่อยๆ แบบนี้ สอบติด ม.1 โรงเรียนในฝันแน่นอนครับ! ✌️`;
   }
-  return `สวัสดีครับน้องคนเก่ง! สำหรับคำถาม "${query}" ครูอ้นแนะนำให้ค่อยๆ แยกคำสำคัญในโจทย์ ตรวจสูตรหรือหลักการของบทเรียน ป.6 ให้แม่น แล้วเช็กตัวเลือกทีละข้อ รับรองทำข้อสอบเข้า ม.1 ได้คะแนนปังแน่นอนครับ! ✌️`;
+  return `สวัสดีครับ! สำหรับคำถาม "${query}" พี่เหมียวแนะนำให้ค่อยๆ แยกคำสำคัญในโจทย์ ตรวจสูตรหรือหลักการของบทเรียน ป.6 ให้แม่น แล้วเช็กตัวเลือกทีละข้อ รับรองทำข้อสอบเข้า ม.1 ได้คะแนนดีขึ้นแน่นอนครับ! ✌️`;
 }
