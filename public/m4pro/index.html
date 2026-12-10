@@ -5313,7 +5313,8 @@
       document.getElementById('slipDropzone').classList.remove('hidden');
       document.getElementById('verifyProgressPanel').classList.add('hidden');
       document.getElementById('laserScanline').classList.add('hidden');
-      document.getElementById('submitSlipBtnText').innerText = 'อัปโหลดสลิป & ตรวจสอบอัตโนมัติ';
+      const submitTxt = document.getElementById('submitSlipBtnText');
+      if (submitTxt) submitTxt.innerText = 'อัปโหลดสลิป & ตรวจสอบอัตโนมัติ';
     }
 
     function triggerQuickTestSlip() {
@@ -5462,27 +5463,28 @@
 
           s3.className = 'flex items-center gap-2 text-emerald-700 font-bold';
           s3.querySelector('.step-icon').innerText = '✓';
+          const addedDaysLabel = Number(data.addedDays) > 0 ? ` (+${data.addedDays} วัน)` : '';
           s3.querySelector('span:last-child').innerText = selectedAmount === 59
             ? 'ชั้นที่ 5: เติมเครดิต +100 ข้อลงบัญชี Supabase สำเร็จ!'
-            : isProBundleSubmit
-            ? `ชั้นที่ 5: บันทึกสิทธิ์ PRO + ปลดล็อก${MAJOR_ADDON_LABELS[proMajorBumpKey] || 'เป้าหมายห้องเรียน'}สำเร็จ!`
-            : 'ชั้นที่ 5: บันทึกสิทธิ์ M4Pro PRO + ปลดล็อกชีต PDF สำเร็จ!';
+            : `ชั้นที่ 5: บันทึกสิทธิ์ M4Pro PRO${addedDaysLabel} ลงบัญชี Supabase สำเร็จ!`;
 
           btn.className = 'touch-btn w-full min-h-[46px] bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm';
           btn.innerHTML = selectedAmount === 59
-            ? '<span>🎉 เติมเครดิต +100 ข้อสำเร็จ 100%!</span>'
-            : isProBundleSubmit
-            ? '<span>🎉 อนุมัติ PRO + เป้าหมายห้องเรียน สำเร็จ 100%!</span>'
-            : '<span>🎉 อนุมัติสิทธิ์ M4Pro PRO สำเร็จ 100%!</span>';
+            ? '<span id="submitSlipBtnText">🎉 เติมเครดิต +100 ข้อสำเร็จ 100%!</span>'
+            : `<span id="submitSlipBtnText">🎉 อนุมัติสิทธิ์ M4Pro PRO${addedDaysLabel} สำเร็จ 100%!</span>`;
 
           const wasProBefore = isUserPro;
           const isNewProUnlock = data.is_pro === true && !wasProBefore && !activeMajorPurchaseKey;
 
-          playFanfareSound();
-          if (isNewProUnlock) {
-            triggerGoldConfetti();
-          } else {
-            triggerConfettiBlast();
+          try {
+            playFanfareSound();
+            if (isNewProUnlock) {
+              triggerGoldConfetti();
+            } else {
+              triggerConfettiBlast();
+            }
+          } catch (fxErr) {
+            console.warn('[M4Pro] Celebration FX skipped:', fxErr);
           }
 
           setTimeout(() => {
@@ -5495,7 +5497,7 @@
               questionCategoryCache.clear();
               updateMajorAddonUI();
             }
-            const purchasedMajor = activeMajorPurchaseKey || (isProBundleSubmit ? proMajorBumpKey : null);
+            const purchasedMajor = activeMajorPurchaseKey || null;
             activeMajorPurchaseKey = null;
             proMajorBumpChecked = false;
             resetSlipSelection();
@@ -5506,6 +5508,8 @@
               userAiQuota = { used: userAiQuota.used || 0, limit: 30, remaining: Math.max(0, 30 - (userAiQuota.used || 0)) };
               activateProState({ celebrate: isNewProUnlock });
               updateProEntitlementBadges();
+              if (typeof syncHomeLobbyUI === 'function') syncHomeLobbyUI();
+              if (typeof renderBattleLobbyUI === 'function') renderBattleLobbyUI();
             } else {
               updateQuotaDisplay();
               updateProEntitlementBadges();
@@ -5517,7 +5521,7 @@
               showToast(
                 data.message || (selectedAmount === 59
                   ? '⚡ เติมเครดิต +100 ข้อสำเร็จ! ซ้อมต่อได้ยาวๆ เลยครับ'
-                  : '👑 เปิดสิทธิ์ M4Pro PRO สำเร็จ! ซ้อมไม่อั้น + เข้าห้องสอบจำลอง + โหลดชีต 10 จุดหลอก PDF ได้ทันทีครับ'),
+                  : '👑 เปิดสิทธิ์ M4Pro PRO สำเร็จ! ซ้อมไม่อั้น + เข้าห้องสอบจำลอง + AI 30 ครั้ง/วัน ได้ทันทีครับ'),
                 'success'
               );
             }
@@ -5565,6 +5569,7 @@
         showToast('❌ ' + errMsg, 'error');
         resetSubmitBtn();
       } catch (networkErr) {
+        console.error('[M4Pro Slip Verify Error]:', networkErr);
         document.getElementById('laserScanline').classList.add('hidden');
         s1.className = 'flex items-center gap-2 text-rose-700 font-bold';
         s1.querySelector('.step-icon').innerText = '✕';
@@ -5749,6 +5754,19 @@
       }
     }
 
+    let safeConfettiInstance = null;
+    function fireSafeConfetti(opts) {
+      if (typeof confetti !== 'function') return;
+      if (!safeConfettiInstance && typeof confetti.create === 'function') {
+        safeConfettiInstance = confetti.create(undefined, { resize: true, useWorker: false });
+      }
+      if (safeConfettiInstance) {
+        safeConfettiInstance(opts);
+      } else {
+        confetti(opts);
+      }
+    }
+
     function triggerGoldConfetti() {
       if (typeof confetti !== 'function') return;
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -5756,7 +5774,7 @@
       const goldPalette = ['#D4AF37', '#F3D58D', '#FDE68A', '#C9A227', '#FFFDF7', '#F59E0B'];
       const endTime = Date.now() + 3000;
 
-      confetti({
+      fireSafeConfetti({
         particleCount: 55,
         spread: 68,
         startVelocity: 32,
@@ -5767,7 +5785,7 @@
       });
 
       const frame = () => {
-        confetti({
+        fireSafeConfetti({
           particleCount: 3,
           angle: 60,
           spread: 48,
@@ -5777,7 +5795,7 @@
           origin: { x: 0.05, y: 0.55 },
           colors: goldPalette
         });
-        confetti({
+        fireSafeConfetti({
           particleCount: 3,
           angle: 120,
           spread: 48,
@@ -5796,15 +5814,15 @@
 
     function triggerConfettiBlast() {
       if (typeof confetti === 'function') {
-        confetti({
+        fireSafeConfetti({
           particleCount: 80,
           spread: 70,
           origin: { y: 0.6 },
           colors: ['#0F766E', '#F59E0B', '#10B981', '#0EA5E9', '#E11D48']
         });
         setTimeout(() => {
-          confetti({ particleCount: 45, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#0F766E', '#F59E0B', '#10B981'] });
-          confetti({ particleCount: 45, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#0F766E', '#F59E0B', '#E11D48'] });
+          fireSafeConfetti({ particleCount: 45, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#0F766E', '#F59E0B', '#10B981'] });
+          fireSafeConfetti({ particleCount: 45, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#0F766E', '#F59E0B', '#E11D48'] });
         }, 300);
       }
     }
