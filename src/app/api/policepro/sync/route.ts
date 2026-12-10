@@ -16,7 +16,16 @@ interface PoliceProProfileRow {
   credits: number;
   daily_quota_date: string | null;
   daily_quota_left: number;
-  stats_json: { answered?: number; correct?: number; streak?: number };
+  stats_json: {
+    answered?: number;
+    correct?: number;
+    streak?: number;
+    profile_completed?: boolean;
+    boss_badges?: string[];
+    boss_wins?: number;
+    boss_last_date?: string;
+    boss_daily_count?: number;
+  };
   wrong_bank_json: Record<string, number>;
   bookmarks_json: Array<string | number>;
   subject_stats_json: Record<string, { ok: number; n: number }>;

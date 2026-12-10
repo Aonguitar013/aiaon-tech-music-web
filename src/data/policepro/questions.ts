@@ -15,6 +15,7 @@ export interface PoliceQuestion {
   subject: string;
   subtopic: string;
   isTrap: boolean;
+  is_boss?: boolean;
   trapRate: string;
   question: string;
   options: [string, string, string, string];
@@ -30,6 +31,7 @@ export interface PublicPoliceQuestion {
   subject: string;
   subtopic: string;
   isTrap: boolean;
+  is_boss?: boolean;
   trapRate: string;
   question: string;
   options: [string, string, string, string];
@@ -71,7 +73,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: เห็นเลขค่อยๆ เพิ่มไม่ก้าวกระโดด ให้ตีแฉกหาผลต่างทีละชั้นก่อนเสมอ 90% ออกใน 2 ชั้น!",
       "keyConcept": "อนุกรมเลขคณิตชั้นที่ 2 (ผลต่างของผลต่างมีค่าคงที่)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 2,
@@ -95,7 +98,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ถ้าตัวเลขขึ้นๆ ลงๆ สลับกันเกิน 6 ตัว ให้วงกลมเว้นวรรค 1 ตัวทันที แยกเป็น 2 ชุดแล้วเช็กตำแหน่งที่ถามให้แม่น!",
       "keyConcept": "อนุกรมซ้อนสลับตำแหน่ง (Alternating Series)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 3,
@@ -119,7 +123,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: เลขเกือบเป็นสองเท่าของตัวหน้าทุกพจน์ ให้ลองสูตร ×2 แล้วปรับด้วย +1 หรือ -1 ทันที!",
       "keyConcept": "อนุกรมเชิงเส้นแบบคูณแล้วบวกค่าคงที่ (a_{n+1} = 2a_n + 1)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 4,
@@ -143,7 +148,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ท่องเลขกำลังสอง 1 ถึง 15 ให้ขึ้นใจ (4, 9, 16, 25, 36, 49...) เห็นเลขห่างจากกำลังสองอยู่ 1 ตอบได้ใน 3 วินาที!",
       "keyConcept": "อนุกรมกำลังสองสมบูรณ์ปรับค่า (n² - 1)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 5,
@@ -167,7 +173,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ถ้าตีแฉกผลต่างแล้วไม่ลงตัว และบวก 2 ตัวหน้าก็ยังไม่ตรง ให้ขยับเป็นบวก 3 ตัวหน้าทันที!",
       "keyConcept": "อนุกรมสะสม 3 พจน์ (Tribonacci: a_n = a_{n-1} + a_{n-2} + a_{n-3})"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 6,
@@ -191,7 +198,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: เจออนุกรมเศษส่วน ให้ปิดตัวล่างหาตัวบนก่อน แล้วค่อยปิดตัวบนหาตัวล่าง แยกทำ 2 บรรทัดไม่มีพลาด!",
       "keyConcept": "อนุกรมเศษส่วนแบบแยกความสัมพันธ์ตัวเศษและตัวส่วน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 7,
@@ -215,7 +223,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ท่องเลขกำลังสาม 1³ ถึง 7³ ให้แม่น (1, 8, 27, 64, 125, 216, 343) เจอ 28, 65, 126 ปุ๊บรู้เลยว่าคือกำลังสามบวกหนึ่ง!",
       "keyConcept": "อนุกรมกำลังสามปรับค่า (n³ + 1)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 8,
@@ -239,7 +248,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ถ้าเลขพุ่งกระฉูดจากหลักหน่วยไปหลักร้อยเร็วมาก ให้ลองจับหารตัวหลังด้วยตัวหน้าทันที!",
       "keyConcept": "อนุกรมเรขาคณิตแบบตัวคูณเพิ่มเป็นลำดับ (Factorial Growth)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 9,
@@ -263,7 +273,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ตีแฉก 2 ชั้นยังไม่คงที่ อย่าเพิ่งยอมแพ้! ลองดูชั้นที่ 3 จะเห็นเลขคงที่ทันที",
       "keyConcept": "อนุกรมผลต่างหลายชั้น (พหุนามดีกรี 3)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 10,
@@ -287,7 +298,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: เขียนเครื่องหมาย ×2, -3 กำกับไว้บนช่องว่างทุกช่อง จะไม่หลงรอบเด็ดขาด!",
       "keyConcept": "อนุกรมสลับตัวดำเนินการ (Alternating Operations)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 11,
@@ -311,7 +323,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ลดซ้อนห้ามบวกเปอร์เซ็นต์! ให้คูณสัดส่วนที่เหลือจ่ายต่อกันเลย: ราคา × 0.8 × 0.9 จบในบรรทัดเดียว!",
       "keyConcept": "ร้อยละลดซ้อน (Successive Discount) คิดบนฐานใหม่เสมอ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": true
   },
   {
     "id": 12,
@@ -335,7 +348,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: หาต้นทุนให้ 'หาร' ด้วย (1 + กำไร%) หรือ (1 - ขาดทุน%) ห้ามเอาไปคูณย้อนกลับเด็ดขาด!",
       "keyConcept": "ต้นทุน = ราคาขาย × 100 / (100 + %กำไร)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 13,
@@ -359,7 +373,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: จำสูตรลัด 'ทุน × (100+กำไร) = ป้าย × (100-ลด)' แทนค่า 1200×125 = ป้าย×80 ย้ายข้างจบไวมาก!",
       "keyConcept": "สมการเชื่อมโยงทุนและราคาป้าย: ทุน × (100 + %กำไร) = ราคาป้าย × (100 - %ลด)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 14,
@@ -383,7 +398,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: หาค่า '1 ส่วน' ให้ได้ก่อน แล้วดูคำถามว่าถามกี่ส่วน (มาก-น้อย = 7-2 = 5 ส่วน) คูณทีเดียวจบไม่ต้องหาทุกหน่วย!",
       "keyConcept": "การแบ่งปริมาณตามอัตราส่วน (Unitary Method)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 15,
@@ -407,7 +423,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: เติมเนื้อสารลงไป ทั้งตัวเศษ (เนื้อสาร) และตัวส่วน (น้ำ+สารทั้งหมด) ต้อง +x ทั้งคู่ ห้ามลืมตัวส่วน!",
       "keyConcept": "สมการความเข้มข้นของผสม: (เนื้อสารเดิม + เนื้อสารเติม) / ปริมาตรรวมใหม่ = ความเข้มข้นใหม่"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 16,
@@ -431,7 +448,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: เชื่อมตัวกลาง B ให้เท่ากันด้วย ค.ร.น. คูณตัวกลางเท่าไร ต้องคูณคู่ของมันเท่ากันเสมอ!",
       "keyConcept": "การเชื่อมอัตราส่วนต่อเนื่องด้วย ค.ร.น. ของตัวร่วม"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 17,
@@ -455,7 +473,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: สูตรลัดหาสัตว์ 4 ขา = (ขารวม ÷ 2) - หัวรวม = (126 ÷ 2) - 45 = 63 - 45 = 18 ตัว ไวระดับ 5 วินาที!",
       "keyConcept": "ระบบสมการเชิงเส้นสองตัวแปร"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 18,
@@ -479,7 +498,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ช่วยกันทำ 2 คน ใช้สูตรลัด 'ผลคูณหารผลบวก' = (6 × 12) ÷ (6 + 12) = 72 ÷ 18 = 4 ชั่วโมงทันที!",
       "keyConcept": "อัตราการทำงานรวม: 1/T = 1/t_1 + 1/t_2 หรือ T = (t_1 × t_2) / (t_1 + t_2)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 19,
@@ -503,7 +523,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ผลต่างอายุพ่อกับลูกคงที่เสมอ (24 ปี) อีก 6 ปีข้างหน้า พ่อเป็น 3 เท่า แปลว่าผลต่าง = 2 ส่วน = 24 ปี -> ลูกอนาคต = 12 ปี -> ปัจจุบัน = 12 - 6 = 6 ปี!",
       "keyConcept": "ผลต่างอายุของคนสองคนมีค่าคงที่ตลอดทุกช่วงเวลา"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 20,
@@ -527,7 +548,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ย้อนเวลา 2 คน ต้องลบคนละ 5 (รวมลบ 10) และเมื่อคิดเสร็จอย่าลืมบวก 5 กลับมายุคปัจจุบัน!",
       "keyConcept": "การเลื่อนช่วงเวลาของผลรวมอายุต้องคูณจำนวนคนด้วยเสมอ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 21,
@@ -551,7 +573,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: โจทย์ไล่ตามกัน ใช้สูตร 'เวลาตามทัน = ระยะห่างตอนเริ่ม ÷ ผลต่างความเร็ว' ระวังหน่วยนาทีต้องแปลงเป็นชั่วโมง!",
       "keyConcept": "อัตราเร็วสัมพัทธ์ทิศทางเดียวกัน: t = Δs / (v_เร็ว - v_ช้า)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 22,
@@ -575,7 +598,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ไป-กลับระยะทางเท่ากัน ท่องคาถา '2 คูณไป คูณกลับ หารด้วย ไปบวกกลับ' = 2(60)(40)/100 = 48 จบปิ๊ง!",
       "keyConcept": "อัตราเร็วเฉลี่ยเมื่อระยะทางเท่ากัน = 2v1v2 / (v1 + v2)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": true
   },
   {
     "id": 23,
@@ -599,7 +623,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: หาเรือ = (ตาม+ทวน)÷2, หาน้ำ = (ตาม-ทวน)÷2 ดูดีๆ ว่าโจทย์ถามเรือหรือถามน้ำ!",
       "keyConcept": "ความเร็วกระแสน้ำ = (v_ตามน้ำ - v_ทวนน้ำ) / 2"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 24,
@@ -623,7 +648,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: โจทย์มีคำว่า 'พร้อมกันอีกครั้ง' = หา ค.ร.น. เสมอ! ตัด 0 ออกก่อน (4, 6, 9 -> ค.ร.น. = 36) แล้วเติม 0 กลับได้ 360 วินาทีไวมาก!",
       "keyConcept": "การประยุกต์คูณร่วมน้อย (ค.ร.น.) ในโจทย์รอบเวลา"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 25,
@@ -647,7 +673,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: โจทย์พื้นที่เปลี่ยนเป็นเปอร์เซ็นต์ ให้สมมติเดิมกว้าง 10 ยาว 10 (พื้นที่=100) แล้วจับคูณใหม่ทันที เห็นคำตอบไม่ต้องตั้งสมการ!",
       "keyConcept": "การเปลี่ยนแปลงร้อยละของผลคูณ: (1 + a)(1 - b) - 1"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 26,
@@ -671,7 +698,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ขีดเส้นใต้คำว่า 'ของทั้งหมด' ให้ชัด ถ้าเป็นฐานเดียวกันจับบวกเศษส่วนตรงๆ แล้วเทียบส่วนที่เหลือได้เลย!",
       "keyConcept": "การรวมสัดส่วนบนฐานเดียวกันและการแก้สมการเศษส่วน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 27,
@@ -695,7 +723,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: แต่งประโยคเชื่อมคู่หน้าให้ชัด เช่น 'แพทย์ใช้หูฟัง' แล้วเอาประโยคเดิมไปทาบทุกตัวเลือก 'ช่างไม้ใช้เลื่อย' ตรงเป๊ะ!",
       "keyConcept": "อุปมาอุปไมยแบบผู้กระทำกับเครื่องมือ (Worker : Tool)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 28,
@@ -719,7 +748,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ตรวจทั้ง 'ความหมาย' และ 'ทิศทางลำดับก่อน-หลัง' เสมอ อย่าตกหลุมคู่ที่สลับซ้ายขวา!",
       "keyConcept": "อุปมาอุปไมยแบบสาเหตุกับร่องรอยที่หลงเหลือ (Cause : Residual Effect)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 29,
@@ -743,7 +773,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ระวังข้อ ค. ที่ความหมายใกล้เคียงแต่สลับหน้า-หลัง! ต้องเทียบซ้ายกับซ้าย (หน่วยวัด) และขวากับขวา (ปริมาณ)",
       "keyConcept": "อุปมาอุปไมยแบบหน่วยวัดกับปริมาณ (Unit : Quantity)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 30,
@@ -767,7 +798,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: เจอคำที่มีความหมายใกล้กันให้เขียนลูกศร (น้อย -> มาก) กำกับไว้ จะตัดช้อยส์สลับทางออกได้ทันที!",
       "keyConcept": "อุปมาอุปไมยแบบระดับความเข้ม (Degree of Intensity)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 31,
@@ -791,7 +823,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: แยกให้ชัดว่าคำหน้าเป็น 'คน' หรือ 'สิ่งที่เป็นนามธรรม/ผลผลิต' กฎหมายไม่ใช่คน จึงต้องคู่กับคำพิพากษา!",
       "keyConcept": "อุปมาอุปไมยแบบผลผลิตกับองค์กรผู้สร้าง (Output : Institution)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 32,
@@ -815,7 +848,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: เมื่อทุกตัวเลือกดูเหมือนถูกหมด ให้ลงลึกไปที่ 'หน้าที่เฉพาะทาง' ของคำคู่หน้าทันที!",
       "keyConcept": "อุปมาอุปไมยแบบสิ่งมีชีวิตกับอวัยวะเฉพาะหน้าที่"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 33,
@@ -839,7 +873,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: เชื่อมด้วยคำกริยาเฉพาะ 'นาฬิกาใช้บอกเวลา' -> 'เข็มทิศใช้บอกทิศทาง' ตรงที่สุดและเป็นหมวดอุปกรณ์วัดเหมือนกัน!",
       "keyConcept": "อุปมาอุปไมยแบบเครื่องมือวัดกับสิ่งที่บอกค่า"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 34,
@@ -863,7 +898,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: เช็กความสัมพันธ์คู่หน้าก่อนเลยว่าเป็น 'พวกเดียวกัน' หรือ 'ตรงข้ามกัน' จะตัดช้อยส์ได้ทีเดียว 3 ข้อ!",
       "keyConcept": "อุปมาอุปไมยแบบคำตรงข้าม (Antonyms)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 35,
@@ -887,7 +923,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: จำหลัก 'ปฏิเสธหลัง -> ปฏิเสธหน้าได้เสมอ' (ถนนไม่ลื่น = ฝนไม่ตกหนักแน่นอน) แต่ปฏิเสธหน้าสรุปหลังไม่ได้!",
       "keyConcept": "กฎ Modus Tollens: [(P → Q) ∧ ~Q] ⇒ ~P"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 36,
@@ -911,7 +948,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: นิเสธของคำว่า 'ทุก' ต้องเปลี่ยนเป็น 'บาง...ไม่' เสมอ! ห้ามตอบ 'ทุก...ไม่' เด็ดขาด!",
       "keyConcept": "นิเสธตัวบ่งปริมาณ: ~(∀x P(x)) ≡ ∃x ~P(x)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 37,
@@ -935,7 +973,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: วาดวงกลมเล็กซ้อนในวงกลมใหญ่ (นสต. อยู่ใน ตรวจสุขภาพผ่าน) คนอยู่นอกวงใหญ่ ไม่มีทางอยู่ในวงเล็ก!",
       "keyConcept": "แผนภาพเวนน์-ออยเลอร์สำหรับการให้เหตุผลแบบนิรนัย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 38,
@@ -959,7 +998,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: กฎเหล็กตรรกศาสตร์ 'ถ้าเหตุมีคำว่า บาง ข้อสรุปต้องใช้คำว่า บาง เท่านั้น' ตัดช้อยส์ 'ทุก' ทิ้งได้ทันที!",
       "keyConcept": "การอนุมานนิรนัยระหว่างประพจน์สากล (All) และประพจน์บางส่วน (Some)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 39,
@@ -983,7 +1023,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: เขียนเครื่องหมาย > เรียงจากซ้าย (สูง) ไปขวา (เตี้ย) ให้ครบทั้ง 5 คนก่อน แล้วค่อยนับจากซ้ายไปขวา!",
       "keyConcept": "การจัดลำดับเชิงเส้น (Linear Ordering)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 40,
@@ -1007,7 +1048,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: โจทย์ตารางเวลา ให้ลง 'ตัวล็อกตายตัว' (พุธ, ศุกร์) ก่อน แล้วค่อยลง 'คู่ติดกัน' (โท-ตรี) ตัวสุดท้ายจะตกช่องเองอัตโนมัติ!",
       "keyConcept": "การแก้ปัญหาเงื่อนไขตารางแบบจำกัดขอบเขต (Constraint Satisfaction)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 41,
@@ -1031,7 +1073,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ยุบเครื่องหมายทางเดียวกัน: มี '>' โผล่แค่ตัวเดียวชนะขาดเป็น '>' แต่ถ้ามีแค่ '=' กับ '≥' ห้ามฟันธงเป็น '>' เด็ดขาด!",
       "keyConcept": "สมบัติการถ่ายทอดของอสมการ (Transitive Property)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 42,
@@ -1055,7 +1098,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ขีดเส้น 4 ขีด [1] [2] [3] [4] เขียนคำว่า ซ้าย และ ขวา กำกับไว้ แล้วไล่ต่อเป็นห่วงโซ่จากจุดเริ่มต้นที่ล็อกไว้!",
       "keyConcept": "การจัดตำแหน่งเชิงเส้นแบบต่อเนื่อง (Linear Arrangement)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 43,
@@ -1079,7 +1123,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ไม่ต้องคูณหาผลรวมก็ได้! เอาส่วนต่าง (+20) หารจำนวนคน (5) = +4 แล้วบวกเข้าค่าเฉลี่ยเดิม (74 + 4 = 78) ทันที!",
       "keyConcept": "ค่าเฉลี่ยใหม่ = ค่าเฉลี่ยเดิม + (ค่าจริง - ค่าผิด) / n"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 44,
@@ -1103,7 +1148,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: ก่อนหามัธยฐานต้อง 'เรียงเลข' เสมอ! ใครไม่เรียงเลข = ติดกับดัก 100%",
       "keyConcept": "มัธยฐาน (ค่ากลางเมื่อเรียงลำดับ) และฐานนิยม (ค่าที่มีความถี่สูงสุด)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 45,
@@ -1127,7 +1173,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: จับคู่บวกเลขให้ลงหลักสิบ/ร้อยสวยๆ ก่อน (120+140=260, 150+90=240 -> รวม 500) แล้วหาร 5 เพื่อแปลงเป็น % ได้เลย (150÷5 = 30%)!",
       "keyConcept": "ร้อยละของส่วนย่อย = (ส่วนย่อย / ผลรวมทั้งหมด) × 100"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 46,
@@ -1151,7 +1198,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: คำที่อยู่หลังคำว่า 'จาก...' หรือ 'เทียบกับ...' คือตัวหารเสมอ! สูตร: (ใหม่ - เก่า) ÷ เก่า × 100",
       "keyConcept": "ร้อยละการเปลี่ยนแปลง = [(ค่าใหม่ - ค่าเดิม) / ค่าเดิม] × 100"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 47,
@@ -1175,7 +1223,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: จำชุดสามเหลี่ยมมุมฉาก 3-4-5 ให้ขึ้นใจ! คูณ 4 เข้าไปได้ 12-16-20 ตอบ 20 เมตรได้โดยไม่ต้องยกกำลังสอง!",
       "keyConcept": "ทฤษฎีบทพีทาโกรัส (c² = a² + b²) และอัตราส่วน 3 : 4 : 5"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 48,
@@ -1199,7 +1248,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: เห็นคำว่า 'เส้นผ่านศูนย์กลาง' ให้ขีดฆ่าแล้วหาร 2 เป็นรัศมี r ทันทีก่อนเริ่มแทนสูตรทุกครั้ง!",
       "keyConcept": "พื้นที่วงกลม = πr² โดยที่ r = เส้นผ่านศูนย์กลาง / 2"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 49,
@@ -1223,7 +1273,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: มีอยู่แล้ว 2/3 แปลว่าต้องเติม 1/3 คูณ 1/3 เข้ากับปริมาตรรวมทีเดียว ไม่ต้องคำนวณสองรอบ!",
       "keyConcept": "ปริมาตรทรงสี่เหลี่ยมมุมฉาก = กว้าง × ยาว × สูง"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 50,
@@ -1247,7 +1298,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ครูอ้นแนะ: สามเหลี่ยม = 180 องศา เอา 180 หารผลรวมอัตราส่วน (9) ได้ 20 แล้วคูณตัวเลขมากสุด (4) = 80 จบใน 5 วิ!",
       "keyConcept": "ผลรวมมุมภายในรูปสามเหลี่ยม = 180 องศา"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 51,
@@ -1271,7 +1323,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำสูตรครูอ้น: 'กะทันหันไร้ ร — อานิสงส์ใช้ ส์ — ประณีตสระอะ ปราณีสระอา'",
       "keyConcept": "การสะกดคำตามพจนานุกรม ฉบับราชบัณฑิตยสถาน ต้องแม่นยำทั้งพยัญชนะควบกล้ำ รูปสระ และตัวการันต์"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 52,
@@ -1295,7 +1348,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่องจำ 3 คำมหาชน: 'อนุญาตไร้สระอิ สังเกตไร้สระอุ ศีรษะมีสระอีบน ศ'",
       "keyConcept": "แยกแยะคำที่ถูกต้องตามพจนานุกรมออกจากคำที่นิยมเขียนผิดในชีวิตประจำวัน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 53,
@@ -1319,7 +1373,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำกลุ่มครัวไร้ ร: 'กะเพรา กะทิ กะปิ กะหล่ำปลี กะละมัง' ไม่มี ร เลยสักคำ ส่วน 'กระตือรือร้น' ต้องมี ร!",
       "keyConcept": "หลักการจำคำที่ขึ้นต้นด้วย กะ (ไม่มี ร) และ กระ (มี ร) ตามพจนานุกรม"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 54,
@@ -1343,7 +1398,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำง่ายๆ: 'กฎ-ฎีกา 1 หยัก (ฎ)' ส่วน 'ปรากฏ-ปฏิรูป-ปฏิบัติ 2 หยัก (ฏ)'",
       "keyConcept": "การแยกแยะรูปพยัญชนะ ฎ (ดอ ชะ-ดา) และ ฏ (ตอ ปะ-ตัก) ในคำศัพท์ทางกฎหมายและราชการ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 55,
@@ -1367,7 +1423,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เจอคำว่า 'ญาณ' ที่แปลว่าความรู้/สติปัญญา (วิจารณญาณ, สัญญาณ, จิตวิญญาณ) ต้องจบด้วย ณ เณร เสมอ",
       "keyConcept": "รากศัพท์บาลีสันสกฤตของคำว่า ญาณ (ความรู้) สะกดด้วย ณ เณร"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 56,
@@ -1391,7 +1448,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำ 3 คำฮิตสอบราชการ: 'คลินิก(สั้น+ก) — ออฟฟิศ(ศ) — เสิร์ฟ(มี ร การันต์)'",
       "keyConcept": "หลักการทับศัพท์ภาษาอังกฤษของราชบัณฑิตยสภา (เสียงสั้น/ยาว และตัวสะกดมาตรฐาน)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 57,
@@ -1415,7 +1473,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำสูตร: 'ผัดวันฯ-ผัดหน้า-ผัดข้าว (ไม่มี ล)' ส่วน 'ผลัดเวร-ผลัดผ้า-ผลัดฟ้อง (มี ล)'",
       "keyConcept": "คำพ้องเสียงที่มีรูปสะกดและความหมายเฉพาะบริบทตามพจนานุกรม"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 58,
@@ -1439,7 +1498,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำง่ายๆ: 'ผูกพันไม่มี ธ — สัมพันธ์มี ธ — ลำไยไม้มลาย — หลงใหลไม้ม้วน'",
       "keyConcept": "หลักการใช้ไม้ม้วน 20 คำ และการแยกคำที่มีตัวการันต์กับไม่มีตัวการันต์"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 59,
@@ -1463,7 +1523,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำแม่นๆ: 'เซ็นชื่อไม่มี ต์ — เล่นเกมไม่มี ส์ — เปอร์เซ็นต์ถึงจะมี ต์'",
       "keyConcept": "การสะกดคำยืมภาษาต่างประเทศโดยไม่เติมตัวการันต์เกินความจำเป็น"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 60,
@@ -1487,7 +1548,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่องกลอน บัน: 'บันดาล บันได บันทึก บันเทิง บันลือ' นอกนั้นส่วนใหญ่ใช้ บรร เช่น บรรเทา บรรจุ บรรยาย",
       "keyConcept": "หลักการใช้ บัน กับ บรร และตัวการันต์ในคำศัพท์ราชการ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 61,
@@ -1511,7 +1573,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำภาพง่ายๆ: 'ทูล = ยกทูนหัวได้ (ของเล็ก)' ส่วน 'น้อม = ยกไม่ไหวต้องน้อมตัวถวาย (ของใหญ่)'",
       "keyConcept": "หลักการใช้คำราชาศัพท์ในการถวายสิ่งของตามขนาดและลักษณะของสิ่งของ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 62,
@@ -1535,7 +1598,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "กฎเหล็กคำว่า ทรง: 'ห้ามวางหน้ากริยาราชาศัพท์ (เสด็จ ตรัส โปรด เสวย บรรทม)' และ 'ห้ามใช้ ทรงมี + นามราชาศัพท์'",
       "keyConcept": "หลักการใช้คำว่า 'ทรง' นำหน้าคำนามสามัญ คำกริยาสามัญ และคำนามราชาศัพท์บางคำ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": true
   },
   {
     "id": 63,
@@ -1559,7 +1623,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "แยกให้ขาด: พระสงฆ์ = 'นิมนต์-ฉัน-อาพาธ-จำวัด-มรณภาพ' | เจ้านาย = 'เชิญเสด็จ-เสวย-ประชวร-บรรทม-สวรรคต/สิ้นพระชนม์'",
       "keyConcept": "การเลือกใช้คำราชาศัพท์และคำสุภาพให้ตรงตามฐานันดรศักดิ์ของบุคคล"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 64,
@@ -1583,7 +1648,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ภาษาทางการต้อง 'ไม่มีคำสแลง ไม่มีคำลงท้ายสนทนา (นะครับ/จ้า) ไม่มีสำนวนปาก และใช้คำศัพท์เฉพาะทางที่สุภาพ'",
       "keyConcept": "การจำแนกระดับภาษา (พิธีการ ทางการ กึ่งทางการ สนทนา กันเอง)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 65,
@@ -1607,7 +1673,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ดูคำขยายด้านหลังในประโยค ('ไม่เรียกรับผลประโยชน์ใดๆ') จะชี้เป้าความหมายโดยนัยได้ทันที",
       "keyConcept": "การตีความหมายโดยนัยของคำจากบริบทแวดล้อมในประโยค"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 66,
@@ -1631,7 +1698,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "คีย์เวิร์ด 'ไหวตัว / รู้ตัวก่อน' = 'แหวกหญ้าให้งูตื่น' (คล้ายๆ ตีปลาหน้าไซ)",
       "keyConcept": "ความหมายและการประยุกต์ใช้สำนวนไทยให้ตรงกับสถานการณ์จริง"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 67,
@@ -1655,7 +1723,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เวลาเช็กข้อสอบสำนวน ให้แทนที่สำนวนด้วยความหมายจริงลงในประโยค ถ้าอ่านแล้วขัดกัน ตัดทิ้งทันที!",
       "keyConcept": "ความแม่นยำในการเลือกใช้สำนวนไทยให้สอดคล้องกับความหมายของประโยค"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 68,
@@ -1679,7 +1748,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำง่ายๆ: 'ประณีต (มี ต เต่า) = ตรวจละเอียด' ส่วน 'ปราณี/ปรานี = เอ็นดูเมตตา (เช่น เมตตาปรานี)'",
       "keyConcept": "การแยกความหมายของคำที่มีรูปและเสียงใกล้เคียงกันเพื่อใช้ให้ถูกบริบท"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 69,
@@ -1703,7 +1773,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำทิศทางมือ: 'บนลงล่าง / เสมอกัน = แก่' ส่วน 'ล่างขึ้นบน (เคารพ) = แด่'",
       "keyConcept": "หลักการใช้คำบุพบท 'แก่' และ 'แด่' ตามความสัมพันธ์และอาวุโสของบุคคล"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 70,
@@ -1727,7 +1798,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เจออุปสรรค 'วิ-' หรือ 'อ-' นำหน้าคำบาลีสันสกฤต มักแปลว่า 'ไม่ / แตกต่าง / พิเศษ' เช่น สามัญ -> วิสามัญ",
       "keyConcept": "การวิเคราะห์ความหมายของคำศัพท์จากอุปสรรคและรากศัพท์ภาษาบาลีสันสกฤต"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 71,
@@ -1751,7 +1823,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "หลังพระไม่มีคนมองเห็น แต่เรายังตั้งใจปิดทอง = ทำความดีเงียบๆ ไม่หวังให้ใครเห็น",
       "keyConcept": "ความเข้าใจความหมายเชิงอุปมาของสำนวนสุภาษิตไทย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 72,
@@ -1775,7 +1848,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สแกนหาคำที่หลุดโทนออกจากความเป็นราชการ เช่น เจ๋ง, เยอะ, เพียบ, สุดยอดไปเลย",
       "keyConcept": "ความสม่ำเสมอของระดับภาษาในการเขียนและสื่อสารทางราชการ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 73,
@@ -1799,7 +1873,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรจับประโยคกำกวม: เช็กคำบอกเวลา/สถานที่ท้ายประโยคที่มีกริยา 2 ตัวขึ้นไป ดูว่ามันขยายกริยาตัวหน้าหรือตัวหลังกันแน่!",
       "keyConcept": "การวิเคราะห์ความกำกวมของประโยคอันเกิดจากการวางส่วนขยายไม่ชัดเจน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 74,
@@ -1823,7 +1898,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จับตาดูกลุ่มคำซ้ำความหมายท้ายประโยค เช่น 'แต่เพียงผู้เดียวเท่านั้น', 'เสร็จสิ้นเรียบร้อยหมดแล้ว'",
       "keyConcept": "การใช้ภาษาให้กระชับ ตรงประเด็น และหลีกเลี่ยงคำซ้ำซ้อนฟุ่มเฟือย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 75,
@@ -1847,7 +1923,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เช็กคำว่า 'ถูก' ทุกครั้ง! ห้ามใช้ 'ถูก' กับสิ่งที่ดี (เช่น ถูกเชิญ/ถูกชม) และห้ามใช้กับอกรรมกริยา (ถูกเกิดขึ้น)",
       "keyConcept": "การหลีกเลี่ยงโครงสร้างกรรมวาจก (Passive Voice) แบบภาษาต่างประเทศที่ผิดธรรมชาติภาษาไทย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 76,
@@ -1871,7 +1948,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ตัดส่วนขยายหลังคำว่า 'เพื่อ / ที่ / ซึ่ง / อัน' ออกให้หมด ถ้าเหลือแต่คำนาม ไม่มีกริยาหลัก = ประโยคไม่สมบูรณ์!",
       "keyConcept": "โครงสร้างประโยคที่สมบูรณ์ต้องมีทั้งภาคประธานและภาคแสดง (กริยาหลัก)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 77,
@@ -1895,7 +1973,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำคู่สันธานมาตรฐาน: 'แม้ว่า...แต่...', 'นอกจาก...แล้ว ยัง...', 'เพราะ...จึง...', 'ถ้า...ก็...'",
       "keyConcept": "หลักการใช้คำสันธานคู่เพื่อเชื่อมใจความให้สัมพันธ์กันอย่างถูกต้องตามไวยากรณ์ไทย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 78,
@@ -1919,7 +1998,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ถ้าเจอคำว่า 'ถูกกระทำ' + 'ของ' ให้เอะใจทันที ภาษาไทยที่ดีควรระบุกริยาให้ตรงและใช้ 'โดย' หรือเปลี่ยนเป็นรูปประโยคกระชับ",
       "keyConcept": "การเลือกใช้คำบุพบทให้ถูกต้องตามหน้าที่และธรรมชาติของภาษาไทย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 79,
@@ -1943,7 +2023,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "แก้ประโยคกำกวมต้อง 'คงความหมายเดิมตามโจทย์สั่ง' และวางคำขยายชิดกับคำนามที่ต้องการขยายมากที่สุด",
       "keyConcept": "เทคนิคการเรียบเรียงประโยคใหม่เพื่อขจัดความกำกวมโดยคงสาระสำคัญเดิม"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 80,
@@ -1967,7 +2048,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำชุดลักษณนามออกสอบบ่อย: 'ปืน-กระบอก, กระสุน-นัด, เลื่อย-ปื้น, ขลุ่ย-เลา, แห-ปาก, ธนู-คัน'",
       "keyConcept": "ความถูกต้องในการใช้คำลักษณนามตามมาตรฐานราชบัณฑิตยสถาน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 81,
@@ -1991,7 +2073,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เช็กทิศทาง 2 ประโยค: บวก+บวก (เสริมกัน) ใช้ 'และ / อีกทั้งยัง / นอกจากนี้' | บวก+ลบ (ขัดกัน) ใช้ 'แต่ / อย่างไรก็ตาม'",
       "keyConcept": "การวิเคราะห์ความสัมพันธ์ของอนุประโยคเพื่อเลือกใช้คำเชื่อมได้ตรงความหมาย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 82,
@@ -2015,7 +2098,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "หลักการเขียนราชการที่ดี: 'สั้น กระชับ ชัดเจน ตัดคำซ้อนความหมายออกให้เกลี้ยง'",
       "keyConcept": "ความกะทัดรัดและประสิทธิภาพในการสื่อสารด้วยภาษาเขียน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 83,
@@ -2039,7 +2123,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จับคำเชื่อมเวลาและคำซ้ำตัวละคร: 'เจ้าหน้าที่ประชาสัมพันธ์ (2)' -> 'เจ้าหน้าที่ส่งต่อพนักงานสอบสวน (4)' -> 'พนักงานสอบสวนซักถาม (1)' -> 'สุดท้าย (3)'",
       "keyConcept": "การเรียงลำดับข้อความตามกระบวนการและลำดับเหตุการณ์ก่อน-หลัง"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 84,
@@ -2063,7 +2148,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ขีดเส้นใต้สิ่งที่โจทย์ถาม ('ลำดับที่ 3') แล้วเขียนเลขเรียงบนกระดาษทด 2 -> 4 -> [3] -> 1 ก่อนวงคำตอบทุกครั้ง!",
       "keyConcept": "การวิเคราะห์คำเชื่อมโยงความ (อย่างไรก็ตาม, ส่งผลให้, ด้วยเหตุนี้) เพื่อจัดลำดับย่อหน้า"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 85,
@@ -2087,7 +2173,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จับคู่คำเชื่อมเงื่อนไข 'หาก (3) ... ก็จะ (4)' ไว้ติดกันเสมอ แล้วเช็กว่า (1) เปิดประเด็นใหญ่ก่อนลงสาเหตุ (2)",
       "keyConcept": "โครงสร้างย่อหน้าแบบเหตุ-ผลและข้อเสนอแนะ (ปัญหา -> สาเหตุ -> แนวทางแก้ไข -> ผลลัพธ์)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 86,
@@ -2111,7 +2198,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "หาประโยคเปิดเรื่อง (ลำดับแรก): ตัดข้อที่มีคำเชื่อม 'ดังนั้น / นอกจากนี้ / ยิ่งไปกว่านั้น / อย่างไรก็ตาม / จึง' ออกทันที!",
       "keyConcept": "ลักษณะของประโยคเปิดเรื่อง (Topic Sentence) ต้องกล่าวถึงประเด็นหลักและไม่ขึ้นต้นด้วยคำเชื่อมต่อความ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 87,
@@ -2135,7 +2223,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำลำดับกู้ชีพสากล: 'ปลอดภัยก่อน (2) -> ปลุกเรียก+โทร 1669 (4) -> เช็กหายใจ (1) -> ปั๊มหัวใจ (3)'",
       "keyConcept": "การเรียงลำดับข้อความเชิงกระบวนการโดยอาศัยตรรกะและความรู้พื้นฐานด้านความปลอดภัย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 88,
@@ -2159,7 +2248,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "หาประโยคสรุป (ลำดับสุดท้าย): มองหาคำปิดท้ายเช่น 'ด้วยเหตุนี้...จึง / ดังนั้น / สรุปได้ว่า / ท้ายที่สุด'",
       "keyConcept": "การสังเกตคำสันธานสรุปความเพื่อระบุตำแหน่งประโยคปิดท้ายย่อหน้า"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 89,
@@ -2183,7 +2273,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เช็กจุดเชื่อมติดกัน: 'วางสายทันที (3)' ต่อด้วย 'แล้วตรวจสอบ (4)' ต้องติดกัน 3-4 แน่นอน!",
       "keyConcept": "การเชื่อมโยงเหตุการณ์ตามลำดับเหตุ-ผลและการใช้คำสรรพนามชี้เฉพาะ (ในลักษณะนี้)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 90,
@@ -2207,7 +2298,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จัดกลุ่มเรื่องเดียวกันไว้ติดกันก่อน: ประโยชน์ของป่า (1)+(4) -> ผลเสียเมื่อป่าลด (2) -> สรุปทางแก้ (3)",
       "keyConcept": "การจัดกลุ่มประเด็นย่อยที่มีเนื้อหาเสริมกันให้อยู่ต่อเนื่องกันก่อนเปลี่ยนประเด็น"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 91,
@@ -2231,7 +2323,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรจับใจความ: มองหาคำชี้เป้าใจความหลัก เช่น 'หัวใจสำคัญ / สิ่งสำคัญ / แต่...' แล้วตัดตัวเลือกที่มีคำสุดโต่ง (เท่านั้น, ทุกคน, ไม่จำเป็นอีกต่อไป)",
       "keyConcept": "การแยกใจความสำคัญออกจากพลความและหลีกเลี่ยงการสรุปเกินขอบเขตข้อมูล"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 92,
@@ -2255,7 +2348,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สังเกตคำขึ้นต้น 'อย่า...' + การชี้ให้เห็นผลเสียรุนแรง = เจตนา 'เตือนสติ / โน้มน้าวใจ / รณรงค์'",
       "keyConcept": "การวิเคราะห์จุดมุ่งหมายหรือเจตนาของผู้เขียนจากถ้อยคำและกลวิธีการนำเสนอ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 93,
@@ -2279,7 +2373,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สแกนคำบอกอารมณ์ (Affective Words) เช่น น่าชื่นชม, งดงาม, แบบอย่าง -> น้ำเสียงยกย่องชื่นชมแน่นอน",
       "keyConcept": "การประเมินน้ำเสียงและทัศนคติของผู้เขียนจากการเลือกใช้ถ้อยคำ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 94,
@@ -2303,7 +2398,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เจอคำว่า 'เปรียบเสมือน' ให้ถอดรหัสทีละตัว: ตาชั่ง = กฎหมาย | ผู้ถือตาชั่ง = ผู้บังคับใช้กฎหมาย | ไม่ถ่วงน้ำหนักข้างใดข้างหนึ่ง = เป็นกลาง/ซื่อสัตย์",
       "keyConcept": "การตีความนัยประหวัดและภาพพจน์อุปมาเพื่อเข้าใจสารที่ผู้เขียนต้องการสื่อ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 95,
@@ -2327,7 +2423,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "กฎเหล็กการสรุปความ: บทความใช้คำว่า 'มีแนวโน้ม / เสี่ยง' ห้ามเลือกช้อยส์ที่ฟันธงว่า 'ทุกคน / แน่นอน / เด็ดขาด' เด็ดขาด!",
       "keyConcept": "การสรุปความโดยรักษาระดับความแน่นอนและขอบเขตของข้อมูลตามต้นฉบับ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 96,
@@ -2351,7 +2448,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "แยกข้อคิดเห็นใน 3 วิ: เจอคำว่า 'ควร / น่าจะ / สวยงาม / ยากกว่ามาก / ดีที่สุด' = ข้อคิดเห็นทันที!",
       "keyConcept": "ข้อเท็จจริงคือสิ่งที่พิสูจน์ได้เป็นรูปธรรม ส่วนข้อคิดเห็นคือการประเมินค่า ข้อเสนอแนะ หรือความรู้สึกส่วนตัว"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 97,
@@ -2375,7 +2473,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ชื่อเรื่องที่ดีต้อง 'ครอบคลุมใจความสำคัญทั้งหมด ไม่แคบเกินไป (เช่น เอาแค่ตัวอย่างท้ายเรื่อง) และไม่กว้างเกินไป'",
       "keyConcept": "หลักการตั้งชื่อเรื่องให้สอดคล้องและครอบคลุมสาระสำคัญของบทความ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 98,
@@ -2399,7 +2498,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เจอคำว่า 'ไม่สอดคล้อง / ไม่ถูกต้อง / ยกเว้น' ให้วงกลมคำนี้ไว้ใหญ่ๆ ก่อนอ่านตัวเลือก!",
       "keyConcept": "การอ่านเพื่อตรวจสอบข้อเท็จจริงและระบุข้อความที่ขัดแย้งกับสาระสำคัญ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 99,
@@ -2423,7 +2523,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "โครงสร้าง 'ไม่ควร A แต่ควร B' ให้โฟกัสที่ B เสมอ เพราะคือใจความสำคัญที่ผู้เขียนต้องการเน้น!",
       "keyConcept": "การจับประเด็นสำคัญจากโครงสร้างประโยคเปรียบเทียบขัดแย้ง (ไม่ควร...แต่ควร...)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 100,
@@ -2447,7 +2548,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรแยกเหตุ-ผล: [สาเหตุ] + 'ทำให้ / ส่งผลให้ / ก่อให้เกิด' + [ผลลัพธ์] — มองซ้ายของคำว่า 'ทำให้' เจอคำตอบทันที!",
       "keyConcept": "การจำแนกความสัมพันธ์เชิงเหตุและผลจากคำเชื่อมโยงในบทความ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 101,
@@ -2471,7 +2573,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรครูอ้น: เจอบทสนทนาตำรวจช่วยนักท่องเที่ยว ให้เลือกคำตอบที่สุภาพ เต็มใจบริการ (Certainly / Sure / My pleasure) และสอดคล้องกับประโยคหลัง",
       "keyConcept": "Polite offers of assistance in public service dialogues"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 102,
@@ -2495,7 +2598,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำสูตร 5W1H งานตำรวจ: รับแจ้งเหตุต้องถาม Where / When / What happened เป็นอันดับแรกเสมอ",
       "keyConcept": "Information-gathering questions in emergency/crime reporting"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 103,
@@ -2519,7 +2623,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ดูประโยคหลังช่องว่าง 'Here they are' แปลว่ายอมให้ดูเอกสาร ดังนั้นคำตอบต้องเป็นการตอบรับอย่างสุภาพ เช่น Sure / Of course",
       "keyConcept": "Responding politely to official requests"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 104,
@@ -2543,7 +2648,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำแพตเทิร์นรับสาย 191: 'What is your emergency?' หรือ 'What is the nature of your emergency?' เจอเมื่อไรตอบได้เลย",
       "keyConcept": "Standard emergency hotline phrasing"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 105,
@@ -2567,7 +2673,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรครูอ้น: Thank you -> ตอบ You're welcome / My pleasure / Don't mention it | Sorry -> ตอบ Never mind / That's okay",
       "keyConcept": "Appropriate responses to expressions of gratitude vs. apology"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 106,
@@ -2591,7 +2698,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เห็นคำตอบขึ้นต้นด้วย 'Yes,' ปุ๊บ ตัดช้อยส์ Wh-questions (Where/How/When) ทิ้งทันที เหลือคำถาม Yes/No Question ข้อเดียว!",
       "keyConcept": "Matching Yes/No questions with affirmative responses"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 107,
@@ -2615,7 +2723,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรครูอ้น: เจอ 'Would you mind...?' ให้จำสลับขั้ว! ยอมทำ = ตอบ No / Not at all | ไม่ยอม = ตอบ Yes",
       "keyConcept": "Responding accurately to 'Would you mind + V-ing?'"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": true
   },
   {
     "id": 108,
@@ -2639,7 +2748,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "แยก 3 สำนวน like: look like = รูปร่างหน้าตา | be like = นิสัย | do/does ... like = ชอบอะไร",
       "keyConcept": "Distinguishing 'look like', 'be like', and 'like'"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 109,
@@ -2663,7 +2773,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "คำว่า issue ในงานราชการ/ตำรวจ แปลว่า 'ออกเอกสาร/ออกใบรับรอง' (issue a report / issue a ticket)",
       "keyConcept": "Service-oriented dialogue and official vocabulary ('issue')"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 110,
@@ -2687,7 +2798,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เมื่อคนพูดยอมรับผิด ('I didn't notice...') ประโยคก่อนหน้าต้องเป็นคำขอโทษ (I'm sorry / I apologize)",
       "keyConcept": "Expressing apology in traffic-stop conversations"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 111,
@@ -2711,7 +2823,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เจอคีย์เวิร์ด noisy / didn't catch that -> มองหา Could you repeat / say that again / Pardon me",
       "keyConcept": "Polite requests for repetition in noisy environments"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 112,
@@ -2735,7 +2848,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สังเกตคำว่า minor scratch (รอยถลอกเล็กน้อย) แปลว่าอาการไม่หนัก จึงปฏิเสธรถพยาบาลอย่างสุภาพด้วย No, thank you",
       "keyConcept": "Declining medical assistance politely when uninjured"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 113,
@@ -2759,7 +2873,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำศัพท์แก๊งคดีความ: arrest (จับกุม) คู่กับ suspect (ผู้ต้องสงสัย) หรือ criminal (อาชญากร) เสมอ",
       "keyConcept": "Core law-enforcement nouns (suspect vs. witness)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 114,
@@ -2783,7 +2898,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำชุดคำ 'ห้าม' ที่ออกสอบบ่อย: prohibit = forbid = ban = not allowed",
       "keyConcept": "Synonyms for official rules and prohibitions"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 115,
@@ -2807,7 +2923,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เห็น fingerprints + CCTV + court -> ล็อกคำตอบ evidence (คำนามนับไม่ได้ ห้ามเติม s)",
       "keyConcept": "Crime-scene investigation vocabulary"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 116,
@@ -2831,7 +2948,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "Collocation ยอดฮิต: reduce the risk (ลดความเสี่ยง) / prevent accidents (ป้องกันอุบัติเหตุ)",
       "keyConcept": "Verb-noun collocations in road safety"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 117,
@@ -2855,7 +2973,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำชุดคำ 'บังคับ': mandatory = compulsory = required (ตรงข้ามกับ optional = เลือกได้)",
       "keyConcept": "High-frequency legal/regulatory synonyms"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 118,
@@ -2879,7 +2998,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สายตรวจตำรวจภาษาอังกฤษเรียกว่า patrol officer / patrol car จำคำว่า patrol = ลาดตระเวน ไว้ให้แม่น",
       "keyConcept": "Core policing verbs in context"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 119,
@@ -2903,7 +3023,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "prompt = ทันที/ฉับไว (นึกถึงปุ่ม PromptPay = จ่ายทันที!) ดังนั้น promptly = immediately",
       "keyConcept": "Adverbs of manner and speed in emergency contexts"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 120,
@@ -2927,7 +3048,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "pay a fine = จ่ายค่าปรับ | run a red light = ฝ่าไฟแดง (ออกสอบ นสต. บ่อยมาก!)",
       "keyConcept": "Multiple-meaning words in legal context ('fine')"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 121,
@@ -2951,7 +3073,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำศัพท์ยุคตำรวจไซเบอร์: online fraud / scam = การฉ้อโกงออนไลน์",
       "keyConcept": "Modern cybercrime vocabulary"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 122,
@@ -2975,7 +3098,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำ Phrasal Verb งานสืบสวน: break into (งัดแงะบุกรุก) | look into (สืบสวนตรวจสอบ) | run away (วิ่งหนี)",
       "keyConcept": "Crime-related phrasal verbs"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 123,
@@ -2999,7 +3123,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "รากศัพท์ช่วยเดา: prefix 'co-' แปลว่า 'ร่วมกัน' (co-worker, cooperate, coordinate)",
       "keyConcept": "Word roots and prefix decoding ('co-')"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 124,
@@ -3023,7 +3148,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรจำแม่นของครูอ้น: rob + คน/สถานที่ (rob a bank) | steal + สิ่งของ (steal a watch)",
       "keyConcept": "Usage distinction between 'rob' and 'steal'"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 125,
@@ -3047,7 +3173,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำสูตรคู่หูอดีต: กำลังทำอยู่ (was/were + V-ing) + when + เหตุการณ์แทรก (V2)",
       "keyConcept": "Interrupted past actions (Past Continuous + when + Past Simple)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 126,
@@ -3071,7 +3198,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรครูอ้น: เจอเครื่องหมายลูกน้ำคั่น ', along with ... ,' ให้เอามือปิดส่วนขยายในลูกน้ำทิ้ง! จะเหลือแค่ 'The captain ___ inspecting now' -> ตอบ is ทันที",
       "keyConcept": "Subject-verb agreement with 'along with' phrases"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 127,
@@ -3095,7 +3223,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เห็น since / for + เวลา (ต่อเนื่องถึงปัจจุบัน) -> ล็อกเป้า has/have + V3 ทันที",
       "keyConcept": "Present Perfect tense with 'since'"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 128,
@@ -3119,7 +3248,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เห็นประธานเป็นสิ่งของ + มีคำว่า 'by ...' + อดีต (yesterday) -> ใส่ was/were + V3 ได้เลย",
       "keyConcept": "Past Simple Passive Voice (was/were + V3)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 129,
@@ -3143,7 +3273,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "กฎเหล็ก If-Clause Type 1: ห้ามใส่ will หลัง If เด็ดขาด! ใช้ If + V1, will/please + V1",
       "keyConcept": "First Conditional with imperative main clause"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 130,
@@ -3167,7 +3298,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรครูอ้น: เห็น would + V1 ข้างหลัง -> ข้างหน้าเป็น Type 2 (V2) และ verb to be ใช้ 'were' ทุกประธาน!",
       "keyConcept": "Second Conditional subjunctive 'If I were'"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 131,
@@ -3191,7 +3323,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรจำ in/on/at: in the morning แต่ถ้ามี 'ชื่อวัน' โผล่มานำหน้า (Monday/Sunday morning) -> ใช้ 'on' ทันที",
       "keyConcept": "Prepositions of time with specific day + part of day"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 132,
@@ -3215,7 +3348,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "แยกให้ขาด: mustn't = ห้ามทำ (ผิดกฎหมาย) | don't have to = ไม่ต้องทำก็ได้ (ไม่บังคับ)",
       "keyConcept": "Distinguishing 'mustn't' (prohibition) vs. 'don't have to' (lack of obligation)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 133,
@@ -3239,7 +3373,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรเช็ก Relative Pronoun: คน + ___ + คำนาม (สิ่งของที่เป็นเจ้าของ) -> ตอบ 'whose' เสมอ!",
       "keyConcept": "Possessive relative pronoun 'whose'"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 134,
@@ -3263,7 +3398,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เห็นขอบเขต 'in the province / in the world / of all' -> ขั้นสูงสุด (the -est / the most ...)",
       "keyConcept": "Superlative adjectives with multi-syllable words"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 135,
@@ -3287,7 +3423,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่องจำสูตรครูอ้น: The number = เอก (has/is) | A number = พหู (have/are) จำว่า 'The เอก - A พหู'",
       "keyConcept": "Subject-verb agreement: 'The number of' (singular) vs. 'A number of' (plural)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": true
   },
   {
     "id": 136,
@@ -3311,7 +3448,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "กฎทองไวยากรณ์: หลัง Preposition (for/of/in/on/at/by) + V-ing เสมอ!",
       "keyConcept": "Gerunds following prepositions ('responsible for + V-ing')"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 137,
@@ -3335,7 +3473,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรแยกขัดแย้ง: Although/Though + ประโยค (S+V) | Despite/In spite of + คำนาม/V-ing",
       "keyConcept": "Contrast connectors: 'Despite' + noun phrase vs. 'Although' + clause"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 138,
@@ -3359,7 +3498,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "กฎ Question Tag: หน้าบอกเล่า -> หลังปฏิเสธ | หน้าปฏิเสธ -> หลังบอกเล่า (และต้องใช้กริยาช่วย Tense เดิม!)",
       "keyConcept": "Question tags with Past Simple negative statements"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 139,
@@ -3383,7 +3523,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ขยายกริยา (ขับ 'อย่างไร') -> เติม -ly เป็น Adverb (drive carefully / speak politely)",
       "keyConcept": "Adverbs of manner modifying action verbs"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 140,
@@ -3407,7 +3548,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เห็น 'By the time + V2' -> อีกฝั่งเป็นอดีตก่อนหน้า ใช้ 'had + V3' เสมอ",
       "keyConcept": "Past Perfect for an action completed before another past event"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 141,
@@ -3431,7 +3573,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรครูอ้น: Either...or / Neither...nor -> 'ดูตัวใกล้กริยาที่สุด!' (passengers พหูพจน์ -> were)",
       "keyConcept": "Proximity rule with 'Neither ... nor'"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 142,
@@ -3455,7 +3598,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "แยกให้ไว: used to + V1 (เคยทำในอดีต) | is/am/are/get used to + V-ing (เคยชินกับ)",
       "keyConcept": "Distinguishing 'be used to + V-ing' from 'used to + V1'"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 143,
@@ -3479,7 +3623,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำคำศัพท์ป้ายราชการ: Authorized = ได้รับอนุญาต | Personnel = บุคลากร/เจ้าหน้าที่",
       "keyConcept": "Interpreting restricted-access signs"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 144,
@@ -3503,7 +3648,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ระวังคำถามหลอก AM/PM! 10:00 PM - 5:00 AM คือช่วงกลางคืนถึงเช้ามืด ดังนั้นเวลาเปิดปกติคือหลังตี 5 ถึง 4 ทุ่ม",
       "keyConcept": "Reading time ranges (AM/PM) in traffic advisories"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 145,
@@ -3527,7 +3673,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เห็นคำว่า 'Beware of...' (ระวัง...) -> จุดประสงค์หลักคือ To warn (เพื่อเตือนภัย) ทันที",
       "keyConcept": "Identifying main purpose in public safety notices"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 146,
@@ -3551,7 +3698,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "คำตอบ Reading ที่ดีมักไม่ก๊อปคำเป๊ะ แต่ใช้คำพ้องความหมาย (heavy fog = thick fog / reduced visibility = hard to see)",
       "keyConcept": "Cause-and-effect comprehension and paraphrasing"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 147,
@@ -3575,7 +3723,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เช็กกริยาคู่ความหมาย: show valid identification = present a valid ID",
       "keyConcept": "Scanning for specific procedural details in notices"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 148,
@@ -3599,7 +3748,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำ Phrasal Verb โทรศัพท์: hang up = วางสาย (end the call) | immediately = right away",
       "keyConcept": "Understanding phrasal verbs ('hang up') in safety advisories"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 149,
@@ -3623,7 +3773,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "กฎเหล็ก Reading: ตอบเฉพาะสิ่งที่มีหลักฐานรองรับในบทความ ตัดช้อยส์ที่มีคำสุดโต่งอย่าง all / without police ออกก่อน",
       "keyConcept": "Detail comprehension and avoiding unsupported inferences"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 150,
@@ -3647,7 +3798,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "โจทย์ป้ายที่มีตัวเลขเงื่อนไข (100 ml or less) ให้สแกนตัวเลขในช้อยส์ก่อนเลย ข้อไหนเกิน 100 ตัดทิ้งทันที!",
       "keyConcept": "Applying numerical rules from security notices"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 151,
@@ -3671,7 +3823,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำง่าย ๆ: ALU = A (Arithmetic คำนวณ) + L (Logic ตรรกะ) ส่วน CU = C (Control ควบคุมสั่งการ)",
       "keyConcept": "CPU ประกอบด้วย 3 ส่วนหลัก ได้แก่ CU (หน่วยควบคุม), ALU (หน่วยคำนวณและตรรกะ) และ Register (หน่วยความจำชั่วคราวความเร็วสูง)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 152,
@@ -3695,7 +3848,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่องเรียงลำดับจากเร็วสุดไปช้าสุด: Register > Cache > RAM > SSD > HDD (รี-แคช-แรม-เอส-เอช)",
       "keyConcept": "Memory Hierarchy: ยิ่งอยู่ใกล้ CPU ความเร็วยิ่งสูง ราคาต่อหน่วยความจุยิ่งแพง และขนาดความจุยิ่งน้อย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 153,
@@ -3719,7 +3873,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำคำว่า RAM = แรม (ไฟฟ้าดับก็ 'แรมร้าง' ข้อมูลหายหมด) ส่วน ROM = รอม (ข้อมูล 'พร้อม' อยู่ตลอดไม่หาย)",
       "keyConcept": "Volatile Memory (RAM, Cache, Register) ข้อมูลหายเมื่อไม่มีไฟเลี้ยง ต่างจาก Non-Volatile Memory (ROM, HDD, SSD, Flash Drive) ที่เก็บข้อมูลถาวร"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 154,
@@ -3743,7 +3898,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำเลขศักดิ์สิทธิ์คอมพิวเตอร์: 1,024 เสมอ! 1 KB = 1,024 B, 1 MB = 1,024 KB, 1 GB = 1,024 MB, 1 TB = 1,024 GB",
       "keyConcept": "1 Byte = 8 Bits และทุกขั้นหน่วยความจำคอมพิวเตอร์ (KB, MB, GB, TB) ขยายทีละ 2^10 = 1,024 เท่า"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 155,
@@ -3767,7 +3923,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เขียนเลขประจำหลัก 32 16 8 4 2 1 ไว้บนหัวเลขฐานสอง แล้วจับเฉพาะหลักที่เป็นเลข 1 มาบวกกัน: 32+8+4+1 = 45",
       "keyConcept": "ค่าประจำหลักของเลขฐานสองเรียงจากขวาไปซ้ายคือ 2^0(1), 2^1(2), 2^2(4), 2^3(8), 2^4(16), 2^5(32), 2^6(64)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 156,
@@ -3791,7 +3948,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "วิธีหักลบเร็วกว่าหารสั้น: ตั้งหลัก 32 16 8 4 2 1 แล้วไล่ลบจาก 53: ใช้ 32 (เหลือ 21), ใช้ 16 (เหลือ 5), ข้าม 8, ใช้ 4 (เหลือ 1), ข้าม 2, ใช้ 1 -> 110101",
       "keyConcept": "การแปลงฐานสิบเป็นฐานสองทำได้ 2 วิธีคือ หาร 2 เอาเศษเรียงจากล่างขึ้นบน หรือแยกผลบวกเลขประจำหลัก 2^n"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 157,
@@ -3815,7 +3973,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "แยกง่าย ๆ: ซอฟต์แวร์ที่ช่วย 'ดูแลเครื่อง/จัดการไฟล์ระบบ' = Utility (System Software) ส่วนซอฟต์แวร์ที่ช่วย 'ทำงานเอกสาร/ดูเว็บ/แต่งรูป' = Application Software",
       "keyConcept": "ซอฟต์แวร์แบ่งเป็น 2 กลุ่มใหญ่: ซอฟต์แวร์ระบบ (OS, Utility, Device Driver, ตัวแปลภาษา) และซอฟต์แวร์ประยุกต์ (Application Software)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 158,
@@ -3839,7 +3998,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "อย่าดูแค่ชื่อค่าย! Microsoft Windows คือ OS แต่ Microsoft Edge คือเบราว์เซอร์ และ Microsoft Office คือโปรแกรมสำนักงาน",
       "keyConcept": "ตัวอย่างระบบปฏิบัติการยอดนิยม ได้แก่ Windows, macOS, Linux, Unix (สำหรับคอมพิวเตอร์) และ Android, iOS (สำหรับอุปกรณ์พกพา)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 159,
@@ -3863,7 +4023,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำสั้น ๆ: VGA = ภาพอย่างเดียว (แอนะล็อก), HDMI = ภาพ+เสียง (ดิจิทัล), RJ-45 = สาย LAN เน็ตเวิร์ก",
       "keyConcept": "พอร์ตยุคใหม่ที่ส่งได้ทั้งภาพและเสียงดิจิทัลในสายเดียว ได้แก่ HDMI, DisplayPort และ USB-C (ที่รองรับ DisplayPort Alt Mode)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 160,
@@ -3887,7 +4048,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "SSD = ชิปแฟลช ไม่มีจานหมุน = เร็ว เงียบ ทนกระแทก / HDD = จานแม่เหล็กหมุน = ช้ากว่า แต่ราคาต่อความจุถูกกว่า",
       "keyConcept": "ทั้ง SSD และ HDD เป็นหน่วยความจำสำรอง (Non-Volatile) แต่ SSD ใช้เทคโนโลยี Flash Memory จึงเหนือกว่าด้านความเร็วและความทนทาน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 161,
@@ -3911,7 +4073,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "งานสารบรรณราชการไทย + Word = ต้อง 'กระจายแบบไทย (Thai Distributed)' เท่านั้น ขอบซ้ายขวาเป๊ะ ช่องไฟไม่แตก",
       "keyConcept": "การจัดแนวข้อความใน Word มี 5 แบบหลัก: ชิดซ้าย, กึ่งกลาง, ชิดขวา, เต็มแนว (Justify) และกระจายแบบไทย (Thai Distributed)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 162,
@@ -3935,7 +4098,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เห็นโจทย์ 'เอกสารเหมือนเดิม แต่เปลี่ยนชื่อ-ที่อยู่หลายคนอัตโนมัติ' = ตอบ Mail Merge (จดหมายเวียน) ทันที!",
       "keyConcept": "Mail Merge ประกอบด้วย 2 ส่วนหลัก คือ Main Document (เอกสารต้นแบบใน Word) และ Data Source (ไฟล์รายชื่อ เช่น Excel)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 163,
@@ -3959,7 +4123,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "แยกคีย์ Enter ให้ขาด: Word ขึ้นหน้าใหม่ = Ctrl+Enter / Word ขึ้นบรรทัดใหม่ในย่อหน้าเดิม = Shift+Enter / Excel ขึ้นบรรทัดใหม่ในเซลล์ = Alt+Enter",
       "keyConcept": "การใช้ Page Break (Ctrl + Enter) ช่วยให้การจัดหน้าเอกสารไม่เลื่อนเพี้ยนเมื่อมีการเพิ่มหรือลบข้อความในหน้าก่อนหน้า"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 164,
@@ -3983,7 +4148,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำคู่ติดกัน: Z = ย้อนกลับ (Undo), Y = ยืนยันทำซ้ำ (Redo) — Z ย้อน, Y ย้ำ!",
       "keyConcept": "คีย์ลัดที่ออกสอบบ่อย: Ctrl+C (คัดลอก), Ctrl+V (วาง), Ctrl+X (ตัด), Ctrl+Z (เลิกทำ), Ctrl+Y (ทำซ้ำ), Ctrl+F (ค้นหา), Ctrl+H (แทนที่)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 165,
@@ -4007,7 +4173,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำตัว x ต่อท้ายคือรุ่นใหม่: Word = .docx, Excel = .xlsx, PowerPoint = .pptx",
       "keyConcept": "รูปแบบไฟล์ Office Open XML (.docx, .xlsx, .pptx) มีขนาดไฟล์เล็กกว่าและกู้คืนข้อมูลเมื่อไฟล์เสียหายได้ดีกว่าแบบเดิม"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 166,
@@ -4031,7 +4198,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำเครื่องหมายใน Excel: จุดคู่ (:) = 'ถึง' (เหมารวมทุกช่องระหว่างกลาง) ส่วน ลูกน้ำ (,) = 'และ' (เลือกเฉพาะช่องที่ระบุ)",
       "keyConcept": "ฟังก์ชัน SUM ใช้หาผลรวมของตัวเลขในช่วงเซลล์ที่กำหนด เช่น =SUM(A1:A4)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 167,
@@ -4055,7 +4223,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำกฎเหล็ก AVERAGE: 'ช่องว่างไม่นับ แต่เลข 0 นับ!' โจทย์นี้ B3 ว่างเปล่า จึงหารแค่ 3 ตัว ได้ 20",
       "keyConcept": "AVERAGE(range) = ผลรวมตัวเลขทั้งหมด ÷ จำนวนเซลล์ที่มีตัวเลข (ไม่นับเซลล์ว่างและข้อความ)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": true
   },
   {
     "id": 168,
@@ -4079,7 +4248,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตร IF จำ 3 ช่อง: =IF(คำถาม, ถ้าใช่ตอบนี่, ถ้าไม่ใช่ตอบนี่) และข้อความต้องอยู่ในเครื่องหมายคำพูด \"...\" เสมอ",
       "keyConcept": "ฟังก์ชัน IF ใช้ตรวจสอบเงื่อนไขทางตรรกะเพื่อเลือกแสดงผลลัพธ์อย่างใดอย่างหนึ่งตามความจริงหรือเท็จของเงื่อนไข"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 169,
@@ -4103,7 +4273,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "แยกตระกูล COUNT: COUNT = นับเลข, COUNTA = นับทุกอย่างที่ไม่ว่าง, COUNTBLANK = นับช่องว่าง, COUNTIF = นับแบบมีเงื่อนไข",
       "keyConcept": "COUNTIF(range, criteria) ใช้สำหรับนับจำนวนรายการที่ตรงเงื่อนไข ส่วน SUMIF ใช้หาผลรวมตัวเลขที่ตรงเงื่อนไข"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 170,
@@ -4127,7 +4298,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำ VLOOKUP 4 ช่อง: (หาอะไร, หาที่ตารางไหน, เอาคอลัมน์ที่เท่าไร, 0/FALSE=เป๊ะ) และ V = Vertical แนวตั้ง!",
       "keyConcept": "VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup]) ใช้ค้นหาข้อมูลแนวตั้งจากคอลัมน์ซ้ายสุดไปขวา"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": true
   },
   {
     "id": 171,
@@ -4151,7 +4323,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำง่าย ๆ: '$' เหมือนแม่กุญแจ! ล็อกหน้าตัวอักษร = ล็อกคอลัมน์, ล็อกหน้าตัวเลข = ล็อกแถว, กด F4 ช่วยใส่ $ อัตโนมัติ",
       "keyConcept": "การอ้างอิงเซลล์ใน Excel มี 3 แบบ: สัมพัทธ์ (B2), สัมบูรณ์ ($B$2) และแบบผสม ($B2 หรือ B$2)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 172,
@@ -4175,7 +4348,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "แปลตรงตัวภาษาอังกฤษ: DIV/0 = Divide by 0 (หารด้วยศูนย์) / NAME? = ชื่อสูตรผิด / REF! = อ้างอิงหาย",
       "keyConcept": "การรู้ความหมาย Error ใน Excel (#DIV/0!, #VALUE!, #NAME?, #REF!, #N/A, #####) ช่วยแก้ปัญหาสูตรได้ทันที"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 173,
@@ -4199,7 +4373,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำให้แม่น: F5 เฉย ๆ = เริ่มหน้า 1 / Shift + F5 = เริ่มหน้าปัจจุบัน / Esc = ออกจากหน้าฉายสไลด์",
       "keyConcept": "คีย์ลัดควบคุม Slide Show ที่ออกสอบบ่อย: F5 (เริ่มหน้าแรก), Shift+F5 (เริ่มหน้าปัจจุบัน), B (จอดำชั่วคราว), W (จอขาวชั่วคราว), Esc (ออก)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 174,
@@ -4223,7 +4398,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เห็นคำว่า 'วางโลโก้/ฟอนต์เหมือนกันทุกสไลด์ แก้ทีเดียวเปลี่ยนทั้งไฟล์' = Slide Master (ต้นแบบสไลด์)",
       "keyConcept": "Slide Master ช่วยคุมเอกลักษณ์งานนำเสนอและประหยัดเวลาในการจัดรูปแบบสไลด์จำนวนมาก"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 175,
@@ -4247,7 +4423,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เรียงขนาดจากเล็กไปใหญ่: PAN (รอบตัว) < LAN (ตึกเดียว) < MAN (ระดับเมือง) < WAN (ข้ามประเทศ/โลก)",
       "keyConcept": "การจำแนกเครือข่ายตามระยะทางแบ่งเป็น PAN, LAN, MAN และ WAN"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 176,
@@ -4271,7 +4448,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำหน้าที่ 3 ตัวหลัก: Repeater = ทวนสัญญาณ, Switch = เชื่อมในวง LAN เดียวกัน (MAC), Router = หาเส้นทางข้ามวง/ออกเน็ต (IP)",
       "keyConcept": "Router คืออุปกรณ์หลักในการเชื่อมต่อเครือข่ายต่างวงและกำหนดเส้นทางรับส่งแพ็กเก็ตข้อมูลบนอินเทอร์เน็ต"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 177,
@@ -4295,7 +4473,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำง่าย ๆ: DNS = สมุดหน้าเหลือง แปลง 'ชื่อเว็บ' เป็น 'เลข IP' / FTP = โอนไฟล์ / SMTP = ส่งอีเมล",
       "keyConcept": "DNS แปลง Domain Name <-> IP Address ส่วน DHCP แจก IP อัตโนมัติให้เครื่องในเครือข่าย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 178,
@@ -4319,7 +4498,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำตัว S ใน HTTPS = Secure (ปลอดภัย เข้ารหัส SSL/TLS มีรูปแม่กุญแจ พอร์ต 443) ส่วน HTTP พอร์ต 80 ไม่เข้ารหัส",
       "keyConcept": "HTTPS = HTTP + SSL/TLS Encryption ใช้พอร์ตมาตรฐาน 443 เพื่อรักษาความลับและความถูกต้องของข้อมูลบนเว็บ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 179,
@@ -4343,7 +4523,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "กฎเหล็กตรวจเลข IPv4: มี 4 ชุดคั่นด้วยจุด และทุกชุดต้องอยู่ระหว่าง 0–255 เท่านั้น เห็นเลข 256 ขึ้นไป = ผิดทันที!",
       "keyConcept": "IPv4 มีขนาด 32 บิต แบ่งเป็น 4 ชุด ชุดละ 8 บิต แทนค่าเลขฐานสิบได้ตั้งแต่ 0 ถึง 255"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 180,
@@ -4367,7 +4548,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำคู่เลข: IPv4 = 32 บิต (ฐานสิบ คั่นด้วยจุด) / IPv6 = 128 บิต (ฐานสิบหก คั่นด้วยโคลอน :)",
       "keyConcept": "IPv4 = 32 บิต (รองรับประมาณ 4.3 พันล้านหมายเลข) ส่วน IPv6 = 128 บิต รองรับอุปกรณ์อินเทอร์เน็ตยุคใหม่ได้แทบไม่จำกัด"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 181,
@@ -4391,7 +4573,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่อง 5 นามสกุล .th: go=รัฐ, ac=เรียน, co=ค้าขาย, or=มูลนิธิ/ไม่หวังกำไร, mi=ทหาร",
       "keyConcept": "รหัสโดเมนย่อยภายใต้ .th ช่วยให้ตรวจสอบความน่าเชื่อถือและประเภทองค์กรเจ้าของเว็บไซต์ได้เบื้องต้น"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 182,
@@ -4415,7 +4598,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำตัว B ใน BCC = Blind (มืดบอด/มองไม่เห็น) = ส่งสำเนาลับซ่อนรายชื่อผู้รับ!",
       "keyConcept": "To = ผู้รับหลัก, CC = สำเนาเปิดเผยทุกคนเห็นชื่อ, BCC = สำเนาลับซ่อนรายชื่อ (ช่วยรักษาความเป็นส่วนตัวและป้องกันการรั่วไหลของอีเมล)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 183,
@@ -4439,7 +4623,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำ 3 ชั้นคลาวด์: I = โครงสร้าง (เช่าเครื่องเปล่า), P = แพลตฟอร์ม (สำหรับโปรแกรมเมอร์), S = ซอฟต์แวร์สำเร็จรูป (คนทั่วไปเปิดใช้เลย)",
       "keyConcept": "รูปแบบบริการ Cloud Computing หลักมี 3 ระดับ ได้แก่ IaaS, PaaS และ SaaS"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 184,
@@ -4463,7 +4648,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำตัว D ใน DHCP = Dynamic (แจก IP อัตโนมัติเปลี่ยนได้) ไม่ต้องมานั่งกรอก IP เองทีละเครื่อง",
       "keyConcept": "DHCP ช่วยบริหารจัดการแจกจ่าย IP Address อัตโนมัติภายในเครือข่าย LAN และ Wi-Fi"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 185,
@@ -4487,7 +4673,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "Ransom แปลว่า 'ค่าไถ่' -> เห็นคำว่า 'เข้ารหัสไฟล์ + เรียกเงินปลดล็อก' = Ransomware ทันที วิธีรับมือดีสุดคือสำรองข้อมูล (Backup) แบบออฟไลน์",
       "keyConcept": "Ransomware ทำลายความพร้อมใช้งาน (Availability) ของข้อมูล การป้องกันที่ดีที่สุดคืออัปเดตแพตช์และทำ Offline Backup ตามหลัก 3-2-1"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 186,
@@ -4511,7 +4698,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "Phishing ออกเสียงเหมือน Fishing (ตกปลา) = หย่อนเหยื่อลิงก์ปลอมให้คนหลงเชื่อมากดกรอกรหัสผ่าน/OTP",
       "keyConcept": "Phishing อาศัยความตื่นตระหนกหรือความโลภของเหยื่อ ป้องกันได้โดยไม่คลิกลิงก์แปลกปลอมและตรวจสอบ URL ก่อนกรอกข้อมูลทุกครั้ง"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 187,
@@ -4535,7 +4723,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำตำนานม้าไม้เมืองทรอย: ภายนอกดูเหมือนของขวัญดี ๆ (แอปฟรี/เกมเถื่อน) แต่ข้างในซ่อนโจรไว้ = Trojan Horse!",
       "keyConcept": "จุดต่างสำคัญ: Worm แพร่กระจายเองผ่านเครือข่ายได้ ส่วน Trojan ต้องหลอกให้ผู้ใช้ติดตั้งเอง"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 188,
@@ -4559,7 +4748,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เห็นคำว่า 'Botnet ระดมยิงพร้อมกัน + ทำให้ระบบล่มให้บริการไม่ได้' = DDoS (กระทบหลัก Availability ความพร้อมใช้งาน)",
       "keyConcept": "DoS ยิงจากเครื่องเดียว ส่วน DDoS (Distributed) ยิงพร้อมกันจากหลายเครื่อง (Botnet) ทำให้ป้องกันได้ยากกว่า"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 189,
@@ -4583,7 +4773,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ปัจจัยยืนยันตัวตนมี 3 กลุ่ม: สิ่งที่รู้ (รหัสผ่าน), สิ่งที่มี (มือถือ/OTP/Token), สิ่งที่เป็น (ลายนิ้วมือ/ใบหน้า) ใช้ตั้งแต่ 2 กลุ่มขึ้นไป = 2FA/MFA",
       "keyConcept": "2FA/MFA ลดความเสี่ยงจากการถูกขโมยบัญชีได้อย่างมหาศาล แม้รหัสผ่านจะรั่วไหล"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 190,
@@ -4607,7 +4798,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่องสั้น ๆ: C-ลับ (Confidentiality), I-ครบถูก (Integrity), A-พร้อมใช้ (Availability)",
       "keyConcept": "มาตรการความมั่นคงปลอดภัยไซเบอร์ทุกอย่างออกแบบมาเพื่อปกป้อง 3 เสาหลักของ CIA Triad"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 191,
@@ -4631,7 +4823,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "Firewall = 'กำแพงไฟ/ด่านตรวจ' คัดกรองข้อมูลเข้า-ออกเครือข่าย (พอร์ต/IP) ไม่ให้ผู้บุกรุกผ่านเข้ามา",
       "keyConcept": "Firewall มีทั้งแบบฮาร์ดแวร์ (Hardware Firewall สำหรับองค์กร) และแบบซอฟต์แวร์ (Software Firewall บนเครื่องคอมพิวเตอร์)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 192,
@@ -4655,7 +4848,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เห็นโจทย์ 'Wi-Fi สาธารณะ + อุโมงค์เข้ารหัสป้องกันดักจับข้อมูล' = VPN (Virtual Private Network)",
       "keyConcept": "VPN ช่วยรักษาความลับของข้อมูล (Confidentiality) เมื่อต้องสื่อสารผ่านเครือข่ายสาธารณะที่ไม่น่าเชื่อถือ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 193,
@@ -4679,7 +4873,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรรหัสผ่านแกร่ง: 'ยาว (12+) + ผสม 4 แบบ + ไม่ใช้ข้อมูลส่วนตัว + ไม่ใช้ซ้ำทุกเว็บ'",
       "keyConcept": "ความยาวและความหลากหลายของอักขระช่วยเพิ่มความซับซ้อนในการสุ่มเดา (Brute Force) แบบทวีคูณ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 194,
@@ -4703,7 +4898,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่องสูตรเลขมาตรา พ.ร.บ.คอมพ์ฯ: มาตรา 5 เข้าระบบ / มาตรา 6 ล่วงรู้มาตรการป้องกันแล้วเปิดเผย / มาตรา 7 เข้าข้อมูล / มาตรา 8 ดักรับข้อมูล / มาตรา 9 ทำลาย-แก้ไขข้อมูล / มาตรา 10 รบกวนระบบ",
       "keyConcept": "พ.ร.บ.คอมพิวเตอร์ฯ พ.ศ. 2550 มาตรา 5 คุ้มครอง 'ระบบคอมพิวเตอร์' ส่วนมาตรา 7 คุ้มครอง 'ข้อมูลคอมพิวเตอร์'"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 195,
@@ -4727,7 +4923,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำมาตรา 14(1) = ข้อมูลปลอม/เท็จ/หลอกลวง เสียหายแก่ประชาชน (ไม่ใช่หมิ่นประมาท) โทษหนัก คุก 5 ปี ปรับ 1 แสน!",
       "keyConcept": "มาตรา 14 แห่ง พ.ร.บ.คอมพิวเตอร์ฯ (ฉบับที่ 2) พ.ศ. 2560 ครอบคลุมข้อมูลเท็จ/ปลอม, ความมั่นคง, ก่อการร้าย, ลามก และการส่งต่อข้อมูลเหล่านั้น"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 196,
@@ -4751,7 +4948,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำมาตรา 11 สแปม: ไม่มีคุก มีแต่ปรับ! วรรคหนึ่งปกปิดแหล่งที่มา ปรับ 1 แสน / วรรคสองส่งกวนไม่มีปุ่มยกเลิก ปรับ 2 แสน!",
       "keyConcept": "มาตรา 11 วรรคสอง คุ้มครองประชาชนจากข้อความโฆษณาหรืออีเมลสแปม โดยบังคับให้ผู้ส่งต้องมีช่องทางปฏิเสธ (Opt-out) ที่ชัดเจน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 197,
@@ -4775,7 +4973,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำเลขศักดิ์สิทธิ์ มาตรา 26 เก็บ Log: พื้นฐาน '90 วัน' (3 เดือน) สั่งเพิ่มพิเศษได้ไม่เกิน '2 ปี'!",
       "keyConcept": "ข้อมูลจราจรทางคอมพิวเตอร์ (Log File) เป็นพยานหลักฐานสำคัญในการสืบสวนติดตามตัวผู้กระทำความผิดทางไซเบอร์"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 198,
@@ -4799,7 +4998,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำเลขคู่: มาตรา 14 โพสต์เท็จ/ลามก, มาตรา 15 แอดมิน/ผู้ให้บริการยินยอม, มาตรา 16 ตัดต่อภาพ (16 = รูปโฉม/ตัดต่อรูป)!",
       "keyConcept": "มาตรา 16 คุ้มครองทั้งบุคคลที่มีชีวิตอยู่และผู้เสียชีวิต (กรณีทำให้บิดา มารดา คู่สมรส หรือบุตรของผู้ตายเสียชื่อเสียงหรืออับอาย)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 199,
@@ -4823,7 +5023,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำข้อมูลอ่อนไหว มาตรา 26: 'สิ่งที่เป็นตัวตนลึก ๆ / เลือกปฏิบัติได้' เช่น ศาสนา เชื้อชาติ ประวัติอาชญากรรม สุขภาพ ลายนิ้วมือ ใบหน้า",
       "keyConcept": "PDPA คุ้มครองเฉพาะ 'บุคคลธรรมดาที่มีชีวิตอยู่' และแบ่งข้อมูลเป็นข้อมูลส่วนบุคคลทั่วไป กับข้อมูลส่วนบุคคลที่มีความอ่อนไหว (มาตรา 26)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 200,
@@ -4847,7 +5048,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำหลัก PDPA: คุมทั้งกระดาษ+ดิจิทัล, ถ่ายรูปใช้ส่วนตัวไม่ทำให้ใครเสียหายทำได้, เจ้าของข้อมูลมีสิทธิ 'ดู-แก้-ลบ-โอน-คัดค้าน'",
       "keyConcept": "PDPA มุ่งสร้างสมดุลระหว่างการคุ้มครองสิทธิความเป็นส่วนตัวของเจ้าของข้อมูลกับการใช้ประโยชน์ข้อมูลอย่างโปร่งใสและชอบด้วยกฎหมาย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 201,
@@ -4871,7 +5073,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำสูตรครูอ้น: 'สห = สังคม/อยู่ร่วมกัน' (ไหว้ มารยาท ประเพณี) | 'เนติ = กฎหมาย' | 'คติ = ความเชื่อ/ธรรมะ' | 'วัตถุ = สิ่งของ'",
       "keyConcept": "สหธรรม คือ วัฒนธรรมทางสังคมที่เกี่ยวกับการติดต่อสื่อสาร มารยาท และขนบธรรมเนียมประเพณีในการอยู่ร่วมกัน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 202,
@@ -4895,7 +5098,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ไล่จากบนลงล่างตามระดับ 1-2-3 โดยดูที่นิ้วหัวแม่มือ: 'คิ้ว (พระ) - จมูก (ผู้ใหญ่) - คาง (บุคคลทั่วไป)'",
       "keyConcept": "การไหว้ไทยมี 3 ระดับ ระดับที่ 1 (พระ) หัวแม่มือจรดระหว่างคิ้ว ระดับที่ 2 (ผู้มีพระคุณ) จรดปลายจมูก ระดับที่ 3 (บุคคลทั่วไป) จรดปลายคาง"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 203,
@@ -4919,7 +5123,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำคู่เอกลักษณ์ออกพรรษา 4 ภาค: ใต้ = ชักพระ/ลากพระ | อีสาน = ไหลเรือไฟ | กลาง = ตักบาตรเทโว/รับบัว | เหนือ = จุดผางประทีป/ยี่เป็ง",
       "keyConcept": "ประเพณีชักพระเป็นมรดกวัฒนธรรมสำคัญของภาคใต้ แสดงถึงความศรัทธาในพระพุทธศาสนาและความสามัคคีของชุมชน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 204,
@@ -4943,7 +5148,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "คีย์เวิร์ด 'พื้นฐานที่สุด / อันดับแรก / ขัดเกลาตั้งแต่เกิด' = สถาบันครอบครัว เสมอ",
       "keyConcept": "สถาบันครอบครัวเป็นหน่วยสังคมขนาดเล็กที่สุดแต่สำคัญที่สุดในการหล่อหลอมบุคลิกภาพและค่านิยมพื้นฐานของสมาชิกในสังคม"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 205,
@@ -4967,7 +5173,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำ 3 ระดับบรรทัดฐานจากเบาไปหนัก: วิถีประชา (แค่นินทา/ตำหนิ) -> จารีต (ผิดศีลธรรม/สังคมประณามคว่ำบาตร) -> กฎหมาย (รัฐลงโทษจำคุก/ปรับ)",
       "keyConcept": "บรรทัดฐานทางสังคมมี 3 ระดับ ได้แก่ วิถีประชา จารีต และกฎหมาย แตกต่างกันที่ความเข้มข้นของบทลงโทษเมื่อมีการฝ่าฝืน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 206,
@@ -4991,7 +5198,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำคู่ความเชื่อ: บั้งไฟ = เดือน 6 บูชาพญาแถนขอฝน | ไหลเรือไฟ/ลอยกระทง = บูชารอยพระพุทธบาทและขอขมาพระแม่คงคา",
       "keyConcept": "บุญบั้งไฟสะท้อนวิถีชีวิตเกษตรกรรมของชาวอีสานที่ผูกพันกับธรรมชาติและฤดูกาลเพาะปลูก"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 207,
@@ -5015,7 +5223,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "กฎเหล็กคำว่า 'ทรง': ห้ามวางหน้าคำกริยาราชาศัพท์ (บรรทม เสวย เสด็จ ตรัส ประชวร) แต่ใช้นำหน้าคำนามราชาศัพท์ได้ เช่น ทรงพระอักษร ทรงพระประชวร",
       "keyConcept": "หลักการใช้ 'ทรง' ต้องไม่ซ้อนหน้าคำกริยาที่เป็นราชาศัพท์โดยสมบูรณ์อยู่แล้ว ยกเว้นคำว่า 'ทรงผนวช'"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": true
   },
   {
     "id": 208,
@@ -5039,7 +5248,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำแยกให้ขาด: วิสาขะ = ประสูติ-ตรัสรู้-ปรินิพพาน | อาสาฬหะ = ปฐมเทศนา + พระสงฆ์รูปแรก (ครบ 3 รัตนะ) | มาฆะ = 1,250 รูป + โอวาทปาติโมกข์",
       "keyConcept": "วันอาสาฬหบูชาตรงกับวันขึ้น 15 ค่ำ เดือน 8 เป็นวันแรกที่มีพระสงฆ์เกิดขึ้นในพระพุทธศาสนา ทำให้พระรัตนตรัยบริบูรณ์"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 209,
@@ -5063,7 +5273,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำ 4 คำสั้นๆ แบบแพทย์ตรวจโรค: ทุกข์ = โรค | สมุทัย = เชื้อโรค (สาเหตุ) | นิโรธ = หายป่วย | มรรค = วิธีรักษา",
       "keyConcept": "สมุทัยคือสาเหตุแห่งทุกข์ที่ต้องละ ส่วนมรรคคือหนทางปฏิบัติที่ต้องเจริญให้เกิดมีขึ้น"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 210,
@@ -5087,7 +5298,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่องลำดับมรดกจับต้องไม่ได้ UNESCO ของไทย: 'โขน (61) -> นวด (62) -> โนรา (64) -> สงกรานต์ (66) -> ต้มยำกุ้ง (67)'",
       "keyConcept": "โขนคือศิลปะการแสดงชั้นสูงของไทยที่ได้รับการรับรองจาก UNESCO เป็นมรดกวัฒนธรรมที่จับต้องไม่ได้รายการแรกของไทย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 211,
@@ -5111,7 +5323,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่อง 3 วรรคเปิดอุดมคติตำรวจให้ขึ้นใจ: 'เคารพเอื้อเฟื้อต่อหน้าที่ / กรุณาปรานีต่อประชาชน / อดทนต่อความเจ็บใจ'",
       "keyConcept": "อุดมคติตำรวจเริ่มต้นที่ความเคารพและรับผิดชอบต่อหน้าที่ของตนเองก่อนเป็นอันดับแรก"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 212,
@@ -5135,7 +5348,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เจอโจทย์ 'ปฏิเสธเงิน / ไม่รับสินบน / ไม่รับของกำนัล' ให้จับคู่กับ 'ไม่มักมากในลาภผล' ทันที",
       "keyConcept": "ความซื่อสัตย์สุจริตและไม่มักมากในลาภผลเป็นเกราะป้องกันการทุจริตของข้าราชการตำรวจ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 213,
@@ -5159,7 +5373,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เห็นคำว่า 'สถาบันหลักของประเทศ' ต้องครบ 4 อย่าง: ชาติ + ศาสนา + พระมหากษัตริย์ + ประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข",
       "keyConcept": "มาตรฐานทางจริยธรรมของข้าราชการตำรวจไทยยึดโยงกับสถาบันหลักของชาติเป็นอุดมการณ์สูงสุด"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 214,
@@ -5183,7 +5398,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จับคีย์เวิร์ดธรรมาภิบาล 6 ข้อ: เปิดเผย/ตรวจสอบได้ = โปร่งใส | ยึดกฎหมาย/เป็นธรรม = นิติธรรม | ประหยัด/เกิดประโยชน์สูงสุด = คุ้มค่า | รับฟังความเห็น = มีส่วนร่วม",
       "keyConcept": "หลักความโปร่งใสช่วยสร้างความเชื่อมั่นและศรัทธาระหว่างประชาชนกับองค์กรตำรวจ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 215,
@@ -5207,7 +5423,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ข้อสอบจริยธรรมเชิงสถานการณ์ เลือกข้อที่ 'รับผิดชอบทันที + สุภาพเห็นใจ + ยึดขั้นตอนถูกต้อง' ห้ามเลือกข้อที่ผลัดวันหรือผลักภาระ",
       "keyConcept": "จิตบริการและความเห็นอกเห็นใจ (Empathy) เป็นหัวใจสำคัญของงานบริการประชาชนในสถานีตำรวจ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 216,
@@ -5231,7 +5448,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำเกณฑ์ ป.ป.ช.: เจ้าหน้าที่รัฐห้ามรับของขวัญจากผู้มีส่วนได้เสีย (และแม้จากบุคคลอื่นโดยธรรมจรรยาต้องไม่เกิน 3,000 บาท)",
       "keyConcept": "การแยกแยะประโยชน์ส่วนตนออกจากประโยชน์ส่วนรวมคือรากฐานของการป้องกันการทุจริตในภาครัฐ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 217,
@@ -5255,7 +5473,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำพรหมวิหาร 4 แบบสั้น: เมตตา (อยากให้สุข) | กรุณา (ช่วยให้พ้นทุกข์) | มุทิตา (ยินดีเมื่อเขาได้ดี) | อุเบกขา (วางใจเป็นกลาง/ยุติธรรม)",
       "keyConcept": "อุเบกขาในงานผู้พิทักษ์สันติราษฎร์คือความเที่ยงธรรม บังคับใช้กฎหมายอย่างเท่าเทียมโดยไม่เลือกปฏิบัติ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 218,
@@ -5279,7 +5498,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำรากศัพท์: ฉันทะ (รัก/ชอบ) | โทสะ (โกรธ) | โมหะ (หลง/ไม่รู้จริง) | ภยะ (ภัย = ความกลัว)",
       "keyConcept": "ตำรวจต้องปราศจากอคติ 4 จึงจะสามารถอำนวยความยุติธรรมแก่ประชาชนได้อย่างแท้จริง"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 219,
@@ -5303,7 +5523,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "อิทธิบาท 4: ฉันทะ (รักงาน) -> วิริยะ (ขยันอดทน) -> จิตตะ (จดจ่อตั้งใจ) -> วิมังสา (วิเคราะห์/ตรวจสอบ/ปรับปรุง)",
       "keyConcept": "วิมังสาช่วยให้การทำงานของตำรวจมีความรอบคอบ แม่นยำ และลดข้อผิดพลาดทางคดี"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 220,
@@ -5327,7 +5548,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำหลักสากล: 'สันนิษฐานไว้ก่อนว่าบริสุทธิ์ (Presumption of Innocence)' ห้ามซ้อม ห้ามบังคับ ห้ามประจาน ต้องแจ้งสิทธิเสมอ",
       "keyConcept": "การคุ้มครองสิทธิมนุษยชนในชั้นจับกุมและสอบสวนเป็นมาตรฐานสากลของตำรวจยุคใหม่"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 221,
@@ -5351,7 +5573,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ข้อมูลคดี + ข้อมูลประชาชน = 'ความลับราชการและสิทธิส่วนบุคคล' ห้ามโพสต์ ห้ามแชร์ เพื่อคอนเทนต์เด็ดขาด",
       "keyConcept": "ข้าราชการตำรวจต้องรักษาความลับของทางราชการและคุ้มครองข้อมูลส่วนบุคคลของประชาชนอย่างเคร่งครัด"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 222,
@@ -5375,7 +5598,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สังคหวัตถุ 4: ทาน (ให้) | ปิยวาจา (พูดดี) | อัตถจริยา (ช่วยทำประโยชน์) | สมานัตตตา (ไม่ถือตัว/เสมอภาค)",
       "keyConcept": "ปิยวาจาช่วยสร้างมิตรไมตรี ลดความขัดแย้ง และสร้างภาพลักษณ์ที่ดีแก่องค์กรตำรวจ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 223,
@@ -5399,7 +5623,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่องสูตร 3-2 เศรษฐกิจพอเพียง: '3 ห่วง = พอ-เหตุ-ภูมิ' | '2 เงื่อนไข = รู้-ธรรม' (ความรู้ + คุณธรรม)",
       "keyConcept": "เศรษฐกิจพอเพียงจะสำเร็จได้ต้องอาศัยความรู้และคุณธรรมเป็นเงื่อนไขกำกับการตัดสินใจในทุกขั้นตอน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 224,
@@ -5423,7 +5648,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จับคีย์เวิร์ด 3 ห่วง: ไม่เกินตัว = พอประมาณ | คิดวิเคราะห์ผลดี-ผลเสีย = มีเหตุผล | เตรียมพร้อมรับความเสี่ยงในอนาคต = มีภูมิคุ้มกัน",
       "keyConcept": "การมีภูมิคุ้มกันในตัวที่ดีช่วยลดความเปราะบางทางการเงินและชีวิตเมื่อเผชิญวิกฤต"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 225,
@@ -5447,7 +5673,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำลำดับ 30-30-30-10: 'น้ำ(30) - นา(30) - สวน(30) - บ้าน(10)' บ้านใช้พื้นที่น้อยสุดคือ 10%",
       "keyConcept": "เกษตรทฤษฎีใหม่เน้นการบริหารจัดการดินและน้ำอย่างสมดุลเพื่อให้เกษตรกรพึ่งพาตนเองได้"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 226,
@@ -5471,7 +5698,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จับคู่โครงการพ่อหลวง: แก้มลิง = กักน้ำแก้น้ำท่วม | แกล้งดิน = แก้ดินเปรี้ยว | หญ้าแฝก = ยึดหน้าดิน | กังหันน้ำชัยพัฒนา = บำบัดน้ำเสีย",
       "keyConcept": "โครงการแก้มลิงเป็นการบริหารจัดการน้ำท่วมอย่างเป็นระบบโดยใช้หลักธรรมชาติช่วยธรรมชาติ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 227,
@@ -5495,7 +5723,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำลำดับ 3 ขั้น: เข้าใจ (รู้ข้อมูล/ภูมิสังคม) -> เข้าถึง (ได้ใจชาวบ้าน) -> พัฒนา (ลงมือแก้ปัญหาให้ยั่งยืน)",
       "keyConcept": "หลักเข้าใจ เข้าถึง พัฒนา เป็นแนวทางสำคัญในการทำงานร่วมกับชุมชนของเจ้าหน้าที่ตำรวจ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 228,
@@ -5519,7 +5748,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำคู่ ร.6: 'ธงไตรรงค์ (28 ก.ย. 2460) + นามสกุลไทย + กิจการลูกเสือ' ทั้งหมดเริ่มในรัชกาลที่ 6",
       "keyConcept": "ธงไตรรงค์เป็นสัญลักษณ์แห่งเอกราชและความเป็นปึกแผ่นของ 3 สถาบันหลักของชาติไทย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 229,
@@ -5543,7 +5773,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่อง 4 คำย่อพระบรมราโชบาย ร.10: 'ทัศนคติถูก - คุณธรรมมั่น - มีงานทำ - พลเมืองดี'",
       "keyConcept": "พระบรมราโชบายด้านการศึกษา 4 ด้านมุ่งสร้างคนไทยให้เป็นคนดี มีอาชีพสุจริต และเป็นกำลังสำคัญของชาติ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 230,
@@ -5567,7 +5798,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำ 3 ฝ่ายอำนาจอธิปไตย: 'นิติฯ = รัฐสภา | บริหาร = ครม. | ตุลาการ = ศาล' ต้องมีครบทั้ง 3 องค์กรนี้เท่านั้น",
       "keyConcept": "การแบ่งแยกและถ่วงดุลอำนาจอธิปไตย 3 ฝ่ายเป็นหลักการสำคัญของการปกครองระบอบประชาธิปไตย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 231,
@@ -5591,7 +5823,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำ 5 ผู้ก่อตั้งอาเซียน (2510): 'ไทย - มาเลย์ - สิงค์ - อินโด - ฟิลิป' (ยังไม่มีบรูไน บรูไนมาทีหลังคนที่ 6)",
       "keyConcept": "วันที่ 8 สิงหาคมของทุกปีคือวันอาเซียน เพื่อรำลึกการลงนามปฏิญญากรุงเทพฯ โดย 5 ประเทศผู้ก่อตั้ง"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 232,
@@ -5615,7 +5848,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำลำดับสมาชิกใหม่ 5 ประเทศหลัง: 'บรู(6) - เวียด(7) - ลาว+เมียนมา(8-9 พร้อมกัน) - กัมพูชา(10 ปิดท้าย)'",
       "keyConcept": "กัมพูชาเป็นประเทศลำดับที่ 10 ที่เข้าเป็นสมาชิกอาเซียนในปี พ.ศ. 2542"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 233,
@@ -5639,7 +5873,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำ 3 เสาหลัก: APSC (P=Political, S=Security ตำรวจ/ทหาร/อาชญากรรมข้ามชาติ) | AEC (E=Economic การค้า/ลงทุน) | ASCC (S=Socio, C=Cultural สังคม/สิ่งแวดล้อม/ภัยพิบัติ)",
       "keyConcept": "APSC มุ่งเน้นให้ภูมิภาคอาเซียนมีความสงบสุข มั่นคง และร่วมมือกันปราบปรามอาชญากรรมข้ามชาติ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 234,
@@ -5663,7 +5898,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "แยกให้ชัด: ก่อตั้ง (2510) = ปฏิญญากรุงเทพฯ | ธรรมนูญ/นิติบุคคล (15 ธ.ค. 2551) = กฎบัตรอาเซียน (ASEAN Charter)",
       "keyConcept": "กฎบัตรอาเซียนทำให้อาเซียนเปลี่ยนจากความร่วมมือแบบหลวมๆ เป็นองค์กรระหว่างประเทศที่มีกฎกติกาและสถานะนิติบุคคล"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 235,
@@ -5687,7 +5923,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำเมืองหลวงที่ชอบออกหลอกในอาเซียน: เมียนมา = เนปยีดอ (ไม่ใช่ย่างกุ้ง) | เวียดนาม = ฮานอย (ไม่ใช่โฮจิมินห์) | บรูไน = บันดาร์เสรีเบกาวัน",
       "keyConcept": "เนปยีดอคือเมืองหลวงอย่างเป็นทางการในปัจจุบันของประเทศเมียนมา"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 236,
@@ -5711,7 +5948,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่องสกุลเงินรอบบ้าน: 'ลาว-กีบ | เมียนมา-จ๊าด | เขมร-เรียล | เวียด-ดอง | มาเลย์-ริงกิต | อินโด-รูเปียห์ | ฟิลิป-เปโซ'",
       "keyConcept": "สกุลเงินของประเทศอินโดนีเซียคือรูเปียห์ (Rupiah)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 237,
@@ -5735,7 +5973,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "แยกกล้วยไม้ 2 ประเทศ: อินโด = กล้วยไม้ราตรี | สิงคโปร์ = กล้วยไม้แวนด้า | มาเลย์ = ชบา | เวียดนาม = บัว | ไทย = ราชพฤกษ์",
       "keyConcept": "ดอกกล้วยไม้ราตรี (Moon Orchid) เป็นหนึ่งในดอกไม้ประจำชาติของสาธารณรัฐอินโดนีเซีย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 238,
@@ -5759,7 +5998,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำคำย่อ 3 หนึ่งของอาเซียน: 'วิ - อัต - ประ' (วิสัยทัศน์ - อัตลักษณ์ - ประชาคม)",
       "keyConcept": "คำขวัญอาเซียนสะท้อนเป้าหมายการรวมตัวเป็นหนึ่งเดียวของประเทศสมาชิกทั้งภูมิภาค"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 239,
@@ -5783,7 +6023,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำ 4 สีอาเซียน: 'น้ำเงิน = สันติภาพ | แดง = กล้าหาญ | ขาว = บริสุทธิ์ | เหลือง = รุ่งเรือง (รวงข้าว)'",
       "keyConcept": "สีน้ำเงินในธงอาเซียนสื่อถึงสันติภาพและเสถียรภาพอันมั่นคงของภูมิภาค"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 240,
@@ -5807,7 +6048,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "แยกให้ขาด: ก่อตั้งที่ = กรุงเทพฯ (ไทย) | สำนักงานเลขาธิการอยู่ที่ = จาการ์ตา (อินโดนีเซีย)",
       "keyConcept": "กรุงจาการ์ตา ประเทศอินโดนีเซีย เป็นที่ตั้งสำนักงานเลขาธิการอาเซียนและเป็นศูนย์กลางบริหารงานประจำของอาเซียน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 241,
@@ -5831,7 +6073,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำภาพแผนที่: 'ลาว' โดนล้อมรอบ 5 ประเทศ ไม่มีทะเล จึงมียุทธศาสตร์เปลี่ยนประเทศเป็น Land-linked (ศูนย์กลางเชื่อมโยงทางบก)",
       "keyConcept": "สปป.ลาว เป็นประเทศเดียวในอาเซียนที่ไม่มีอาณาเขตติดทะเล"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 242,
@@ -5855,7 +6098,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ภาษาทำงานอาเซียน = ภาษาอังกฤษ (ข้อ 34 กฎบัตรอาเซียน) เป็นภาษากลางเดียวที่ทุกประเทศสมาชิกตกลงใช้ร่วมกัน",
       "keyConcept": "ภาษาอังกฤษเป็นภาษากลางอย่างเป็นทางการในการทำงานและการติดต่อสื่อสารของอาเซียน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 243,
@@ -5879,7 +6123,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำที่สุดของพื้นที่ไทย: 'ใหญ่สุด = โคราช (นครราชสีมา) | เล็กสุด = แม่กลอง (สมุทรสงคราม)'",
       "keyConcept": "นครราชสีมามีพื้นที่มากที่สุดและสมุทรสงครามมีพื้นที่น้อยที่สุดในประเทศไทย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 244,
@@ -5903,7 +6148,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำ 4 เพื่อนบ้านติดรั้วไทย: 'เมียนมา - ลาว - กัมพูชา - มาเลเซีย' (เวียดนามอยู่ถัดจากลาวและกัมพูชาออกไปอีกชั้น)",
       "keyConcept": "พรมแดนทางบกของไทยติดกับ 4 ประเทศ โดยพรมแดนที่ยาวที่สุดคือฝั่งประเทศเมียนมา"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 245,
@@ -5927,7 +6173,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่องให้ติดปาก: 'ปิง วัง ยม น่าน -> รวมที่ปากน้ำโพ (นครสวรรค์) = เจ้าพระยา'",
       "keyConcept": "ลุ่มน้ำเจ้าพระยาเป็นอู่ข้าวอู่น้ำสำคัญของภาคกลาง เกิดจากแม่น้ำ 4 สายหลักทางภาคเหนือ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 246,
@@ -5951,7 +6198,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำให้ขึ้นใจสำหรับว่าที่ตำรวจ: 'วันตำรวจไทยปัจจุบัน = 17 ตุลาคม' (วันสถาปนา ตร. 17 ต.ค. 2541)",
       "keyConcept": "วันที่ 17 ตุลาคมของทุกปีคือวันตำรวจไทยอย่างเป็นทางการในปัจจุบัน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 247,
@@ -5975,7 +6223,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำสายด่วนตำรวจต้องรู้: 191 เหตุด่วน | 1441 ภัยออนไลน์/AOC | 1193 ตำรวจทางหลวง | 1155 ตำรวจท่องเที่ยว | 1197 จราจร",
       "keyConcept": "สายด่วน 1441 เป็นช่องทางหลักในการระงับความเสียหายจากอาชญากรรมทางเทคโนโลยีของไทย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 248,
@@ -5999,7 +6248,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำมรดกโลกทางวัฒนธรรมใหม่ล่าสุดของไทย: 'ศรีเทพ (2566) = เพชรบูรณ์' | 'ภูพระบาท (2567) = อุดรธานี'",
       "keyConcept": "เมืองโบราณศรีเทพ จ.เพชรบูรณ์ เป็นมรดกโลกทางวัฒนธรรมแห่งที่ 4 ของประเทศไทย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 249,
@@ -6023,7 +6273,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำสั้นๆ: 'PM 2.5 = ฝุ่นขนาดเล็กไม่เกิน 2.5 ไมครอน' (เล็กมากจนทะลุเข้าปอดและเลือดได้)",
       "keyConcept": "ฝุ่น PM 2.5 คือฝุ่นละอองขนาดจิ๋วเส้นผ่านศูนย์กลางไม่เกิน 2.5 ไมครอน เป็นอันตรายต่อระบบทางเดินหายใจและหลอดเลือด"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 250,
@@ -6047,7 +6298,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำสูตรปกครองไทย: 'ส่วนภูมิภาค = 76 จังหวัด | ท้องถิ่นรูปแบบพิเศษ = 2 แห่ง (กทม. + พัทยา)'",
       "keyConcept": "กรุงเทพมหานครและเมืองพัทยาเป็นองค์กรปกครองส่วนท้องถิ่นรูปแบบพิเศษ 2 แห่งของประเทศไทย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 251,
@@ -6071,7 +6323,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรจำครูอ้น: เลือกตั้ง 18 — บรรลุนิติภาวะ 20 — เกณฑ์ทหาร 21 แยกเลขให้ขาด อย่าปนกัน!",
       "keyConcept": "ป.พ.พ. มาตรา 19 บุคคลบรรลุนิติภาวะเมื่ออายุครบ 20 ปีบริบูรณ์"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 252,
@@ -6095,7 +6348,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำคำครูอ้น: ผู้เยาว์ทำเองไม่ขออนุญาต = 'โมฆียะ' (ยังมีลุ้นให้พ่อแม่เซ็นรับรองทีหลังได้) ยกเว้น 'ทำพินัยกรรมตอนอายุต่ำกว่า 15 ปี' อันนั้นโมฆะเลย!",
       "keyConcept": "นิติกรรมที่ผู้เยาว์ทำโดยไม่ได้รับความยินยอมจากผู้แทนโดยชอบธรรมตกเป็นโมฆียะ (ป.พ.พ. มาตรา 21)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 253,
@@ -6119,7 +6373,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรจับคู่ครูอ้น: ผู้เยาว์ = ผู้แทนโดยชอบธรรม | ไร้ความสามารถ = อนุบาล (ไร้-บา) | เสมือนไร้ฯ = พิทักษ์ (เสมือน-ทักษ์)",
       "keyConcept": "คนไร้ความสามารถอยู่ในความดูแลของผู้อนุบาล ส่วนคนเสมือนไร้ความสามารถอยู่ในความดูแลของผู้พิทักษ์"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 254,
@@ -6143,7 +6398,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรจำครูอ้น: ผิด 'แบบ' = 'โมฆะ' เสมอ! ซื้อขายที่ดินต้องครบ 2 เด้งคือ 'ทำเป็นหนังสือ + จดทะเบียน'",
       "keyConcept": "นิติกรรมที่ไม่ได้ทำตามแบบที่กฎหมายกำหนดตกเป็นโมฆะตาม ป.พ.พ. มาตรา 152"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 255,
@@ -6167,7 +6423,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เทียบตัวเลขครูอ้น: กู้ยืมเกิน 2,000 | ซื้อขายสังหาฯ ตั้งแต่ 20,000 (ศูนย์เพิ่มมาอีก 1 ตัว!)",
       "keyConcept": "ซื้อขายสังหาริมทรัพย์ราคาตั้งแต่ 20,000 บาทขึ้นไป ต้องมีหลักฐานเป็นหนังสือ วางมัดจำ หรือชำระหนี้บางส่วนจึงจะฟ้องร้องได้"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 256,
@@ -6191,7 +6448,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่องให้ขึ้นใจสไตล์ครูอ้น: กู้ยืม = 'กว่า 2,000' (2,000 ถ้วนยังฟ้องได้!) | ซื้อขายสังหาฯ = 'ตั้งแต่ 20,000' (20,000 ถ้วนต้องมีหลักฐาน!)",
       "keyConcept": "ป.พ.พ. มาตรา 653 ใช้คำว่า 'กว่าสองพันบาทขึ้นไป' ดังนั้นกู้เงิน 2,000 บาทถ้วนยังฟ้องร้องได้โดยไม่ต้องมีหลักฐานเป็นหนังสือ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 257,
@@ -6215,7 +6473,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "อัปเดตล่าสุดกับครูอ้น: ไม่ได้ตกลงดอก = 3% | ผิดนัดชำระหนี้ = 3% + 2% = 5% | เพดานกู้ยืมห้ามเกิน = 15% (เลิกจำ 7.5% ได้เลย!)",
       "keyConcept": "อัตราดอกเบี้ยตามกฎหมายเมื่อไม่ได้ตกลงไว้คือร้อยละ 3 ต่อปี ส่วนเพดานดอกเบี้ยเงินกู้สูงสุดคือร้อยละ 15 ต่อปี"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": true
   },
   {
     "id": 258,
@@ -6239,7 +6498,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำ 3 คู่ประกันของครูอ้น: ค้ำประกัน = เอา 'คน' ค้ำ (เซ็นชื่อเป็นหนังสือ) | จำนอง = เอา 'บ้าน/ที่ดิน' จดทะเบียน | จำนำ = เอา 'ของ' ไปวาง",
       "keyConcept": "สัญญาค้ำประกันต้องมีหลักฐานเป็นหนังสือลงลายมือชื่อผู้ค้ำประกันจึงจะฟ้องร้องบังคับคดีได้"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 259,
@@ -6263,7 +6523,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรแยกขาดครูอ้น: จำ 'นอง' = เอาโฉนดไปจดทะเบียน บ้านยังอยู่กับเรา (ไม่ส่งมอบ) | จำ 'นำ' = 'นำ' ของ (ทอง/นาฬิกา) ไปส่งมอบให้โรงรับจำนำ!",
       "keyConcept": "จำนอง = ไม่ส่งมอบทรัพย์ + ทำเป็นหนังสือและจดทะเบียน | จำนำ = ส่งมอบสังหาริมทรัพย์ให้ผู้รับจำนำ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 260,
@@ -6287,7 +6548,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำสูตรครูอ้น: เช่าบ้าน/ที่ดิน เกิน 3 ปีไม่จดทะเบียน = 'ไม่โมฆะ แต่หดเหลือ 3 ปี!'",
       "keyConcept": "การเช่าอสังหาริมทรัพย์เกิน 3 ปี หากทำเป็นหนังสือแต่ไม่จดทะเบียน จะฟ้องร้องบังคับคดีได้เพียง 3 ปี (ป.พ.พ. มาตรา 538)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 261,
@@ -6311,7 +6573,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่อง 6 ลำดับมรดกฉบับครูอ้น: 1.ลูก(ผู้สืบสันดาน) 2.พ่อแม่ 3.พี่น้องแท้ 4.พี่น้องครึ่ง 5.ปู่ย่าตายาย 6.ลุงป้าน้าอา (คู่สมรสยืนข้างๆ รับร่วม!)",
       "keyConcept": "ทายาทโดยธรรม 6 ลำดับตาม ป.พ.พ. มาตรา 1629 เริ่มจากผู้สืบสันดาน บิดามารดา และพี่น้องร่วมบิดามารดาเดียวกัน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 262,
@@ -6335,7 +6598,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรจำครูอ้น: พินัยกรรมต้อง '15 ปีเป๊ะ' ต่ำกว่า 15 = โมฆะทันที พ่อแม่เซ็นช่วยก็ไม่ได้!",
       "keyConcept": "บุคคลอายุต่ำกว่า 15 ปีบริบูรณ์ทำพินัยกรรมตกเป็นโมฆะ (ป.พ.พ. มาตรา 25 และมาตรา 1703)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 263,
@@ -6359,7 +6623,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรเลขทะเบียนราษฎรครูอ้น: ตาย 24 ชม. | เกิด 15 วัน | ย้ายบ้าน 15 วัน | บัตรประชาชน 60 วัน!",
       "keyConcept": "การแจ้งเกิดต้องดำเนินการภายใน 15 วันนับแต่วันเกิด"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 264,
@@ -6383,7 +6648,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำง่ายๆ กับครูอ้น: ตายต้องรีบแจ้งใน '1 วัน (24 ชม.)' ส่วนเกิดกับย้ายรอได้ '15 วัน'",
       "keyConcept": "การแจ้งตายต้องแจ้งภายใน 24 ชั่วโมงนับแต่เวลาตายหรือเวลาพบศพ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 265,
@@ -6407,7 +6673,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำคู่กันครูอ้น: แจ้งเกิด = 15 วัน | แจ้งย้ายออก/ย้ายเข้า = 15 วัน เท่ากันเป๊ะ!",
       "keyConcept": "การแจ้งย้ายออกและแจ้งย้ายเข้าต้องแจ้งภายใน 15 วัน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 266,
@@ -6431,7 +6698,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรบัตรประชาชนครูอ้น: เริ่มทำ 7 ขวบ — ขอภายใน 60 วัน — ใช้ได้ 8 ปี — ครบ 70 ปีใช้ตลอดชีวิต!",
       "keyConcept": "พ.ร.บ.บัตรประจำตัวประชาชนกำหนดให้ผู้มีอายุ 7 ปีบริบูรณ์ต้องขอมีบัตรภายใน 60 วัน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 267,
@@ -6455,7 +6723,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรจำเลขครูอ้น: เลขชุดบัตรประชาชน '7 - 8 - 60 - 70' (เริ่ม 7 ขวบ, อายุบัตร 8 ปี, ทำภายใน 60 วัน, ครบ 70 ใช้ตลอดชีพ)",
       "keyConcept": "บัตรประจำตัวประชาชนมีอายุ 8 ปี และใช้ได้ตลอดชีวิตเมื่ออายุครบ 70 ปีบริบูรณ์"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 268,
@@ -6479,7 +6748,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "หัวใจละเมิดมาตรา 420 (ครูอ้น): จงใจ/ประมาท + ผิดกฎหมาย + เกิดความเสียหาย = ชดใช้ค่าสินไหมทดแทน",
       "keyConcept": "ละเมิดตาม ป.พ.พ. มาตรา 420 ครอบคลุมทั้งการกระทำโดยจงใจและประมาทเลินเล่อที่ผิดกฎหมายจนก่อให้เกิดความเสียหาย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 269,
@@ -6503,7 +6773,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่อง 5 โทษอาญาฉบับครูอ้น: 'ประหาร - จำ - กัก - ปรับ - ริบ' 5 คำนี้เท่านั้น นอกนั้น (คุมประพฤติ/กักกัน/รอลงอาญา) ไม่ใช่โทษ!",
       "keyConcept": "โทษทางอาญาตาม ป.อ. มาตรา 18 มี 5 สถาน ได้แก่ ประหารชีวิต จำคุก กักขัง ปรับ และริบทรัพย์สิน"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 270,
@@ -6527,7 +6798,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "อัปเดตกฎหมายใหม่กับครูอ้น: เด็กไม่เกิน '12 ปี' ไม่ต้องรับโทษ (เดิม 10 ปี) และอายุเกิน 12 แต่ไม่เกิน 15 ปี ไม่ต้องรับโทษแต่ศาลใช้มาตรการฝึกอบรมได้!",
       "keyConcept": "ป.อ. มาตรา 73 ฉบับแก้ไข พ.ศ. 2565 กำหนดให้เด็กอายุยังไม่เกิน 12 ปีกระทำความผิดไม่ต้องรับโทษ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": true
   },
   {
     "id": 271,
@@ -6551,7 +6823,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรแยกขาดครูอ้น: ป้องกัน (มาตรา 68) = 'ไม่มีความผิดเลย' (ขาวสะอาด) | จำเป็น (มาตรา 67) = 'ผิดแต่ไม่ลงโทษ'",
       "keyConcept": "การป้องกันโดยชอบด้วยกฎหมายและพอสมควรแก่เหตุตาม ป.อ. มาตรา 68 ส่งผลให้ผู้กระทำไม่มีความผิด"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 272,
@@ -6575,7 +6848,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "แยกให้ชัดสไตล์ครูอ้น: สู้กับคนร้าย = ป้องกัน (ไม่มีความผิด) | ถูกบังคับไปทำร้ายคนบริสุทธิ์/ของคนอื่น = จำเป็น (ผิดแต่ไม่ต้องรับโทษ)",
       "keyConcept": "การกระทำความผิดด้วยความจำเป็นตาม ป.อ. มาตรา 67 ผู้กระทำมีความผิดแต่กฎหมายยกเว้นไม่ต้องรับโทษ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 273,
@@ -6599,7 +6873,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำให้แม่นครูอ้น: มาตรา 288 ฆ่าธรรมดามี 3 ทางเลือก | มาตรา 289 ฆ่าฉกรรจ์ (บุพการี/เจ้าพนักงาน/ไตร่ตรอง) = 'ประหารชีวิตสถานเดียว!'",
       "keyConcept": "ความผิดตาม ป.อ. มาตรา 289 (ฆ่าผู้อื่นโดยไตร่ตรองไว้ก่อน/ฆ่าเจ้าพนักงาน) มีระวางโทษประหารชีวิต"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 274,
@@ -6623,7 +6898,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "เลขศักดิ์สิทธิ์งานสอบสวนครูอ้น: ทำร้ายสาหัส = รักษาตัว/ทำงานไม่ได้ 'เกินกว่า 20 วัน' (ครบ 20 วันพอดีเป๊ะยังไม่สาหัส ต้อง 21 วันขึ้นไป!)",
       "keyConcept": "เกณฑ์ระยะเวลาป่วยเจ็บหรือประกอบกรณียกิจไม่ได้ที่เป็นอันตรายสาหัสตาม ป.อ. มาตรา 297 คือ 'เกินกว่า 20 วัน'"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 275,
@@ -6647,7 +6923,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรแยก 4 ฐานทรัพย์ครูอ้น: แอบเอาไป = ลัก | ยืมมาแล้วชิ่ง = ยักยอก | หลอกให้เขาให้ = ฉ้อโกง | ทำร้ายแล้วเอาไป = ชิง!",
       "keyConcept": "ลักทรัพย์ตาม ป.อ. มาตรา 334 คือการเอาทรัพย์ของผู้อื่นหรือที่ผู้อื่นเป็นเจ้าของรวมอยู่ด้วยไปโดยทุจริต"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 276,
@@ -6671,7 +6948,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ทริกครูอ้น: 'ฉกฉวยซึ่งหน้า' = วิ่งราวทรัพย์ | ถ้าผู้เสียหายยื้อแล้วคนร้าย 'ต่อย/ผลักล้ม' ถึงจะอัปเกรดเป็นชิงทรัพย์!",
       "keyConcept": "วิ่งราวทรัพย์ตาม ป.อ. มาตรา 336 คือการลักทรัพย์โดยฉกฉวยเอาซึ่งหน้า"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 277,
@@ -6695,7 +6973,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "กฎเหล็กครูอ้น: 1-2 คน = ชิงทรัพย์ | ตั้งแต่ 3 คนขึ้นไป = ปล้นทรัพย์! นับหัวคนร้ายก่อนกาเสมอ!",
       "keyConcept": "ชิงทรัพย์ตั้งแต่ 1-2 คนยังไม่เป็นปล้นทรัพย์ ต้องร่วมกันตั้งแต่ 3 คนขึ้นไปจึงจะเป็นปล้นทรัพย์"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 278,
@@ -6719,7 +6998,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรนับคนครูอ้น: ลักทรัพย์เป็นกลุ่ม = 2 คนขึ้นไป | ปล้นทรัพย์ = 3 คนขึ้นไป | ซ่องโจร = 5 คนขึ้นไป!",
       "keyConcept": "ปล้นทรัพย์ตาม ป.อ. มาตรา 340 คือการร่วมกันชิงทรัพย์ตั้งแต่ 3 คนขึ้นไป"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 279,
@@ -6743,7 +7023,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำง่ายๆ กับครูอ้น: ยืมมาแล้วชิ่ง = ยักยอก | จำคู่ยอมความได้: 'ยักยอก - ฉ้อโกง - ทำให้เสียทรัพย์' ยอมความได้หมด!",
       "keyConcept": "การครอบครองทรัพย์ผู้อื่นแล้วเบียดบังเอาเป็นของตนคือยักยอกทรัพย์ และเป็นความผิดอันยอมความได้"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 280,
@@ -6767,7 +7048,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "คีย์เวิร์ดครูอ้น: เจอคำว่า 'หลอกลวง + ข้อความเท็จ + เหยื่อหลงเชื่อโอนเงิน/ให้ของ' = ฉ้อโกง 100%!",
       "keyConcept": "ฉ้อโกงตาม ป.อ. มาตรา 341 คือการหลอกลวงด้วยข้อความเท็จหรือปกปิดความจริงจนได้ทรัพย์สินไป"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 281,
@@ -6791,7 +7073,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำคำครูอ้น: 'ช่วยซ่อน-ช่วยขาย-ซื้อ-รับจำนำ' ของที่รู้ว่าโจรขโมยมา = รับของโจร (มาตรา 357) เต็มๆ!",
       "keyConcept": "การซื้อหรือรับไว้ซึ่งทรัพย์โดยรู้ว่าเป็นทรัพย์ที่ได้มาจากการกระทำความผิดเกี่ยวกับทรัพย์ เป็นความผิดฐานรับของโจร"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 282,
@@ -6815,7 +7098,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรอายุความยอมความได้ครูอ้น: '3 เดือน + รู้เรื่อง + รู้ตัว' ครบ 2 รู้เมื่อไหร่ เริ่มจับเวลา 3 เดือนทันที!",
       "keyConcept": "ความผิดอันยอมความได้ต้องร้องทุกข์ภายใน 3 เดือนนับแต่วันที่รู้เรื่องความผิดและรู้ตัวผู้กระทำความผิด (ป.อ. มาตรา 96)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 283,
@@ -6839,7 +7123,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำให้แม่นครูอ้น: สตช. ไม่สังกัดกระทรวงใดเลย ขึ้นตรงต่อ 'นายกรัฐมนตรี' โดยตรง!",
       "keyConcept": "สำนักงานตำรวจแห่งชาติเป็นนิติบุคคลและอยู่ในบังคับบัญชาของนายกรัฐมนตรี"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 284,
@@ -6863,7 +7148,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรจำบอร์ดตำรวจครูอ้น: ทั้ง 'ก.ต.ช.' และ 'ก.ตร.' ประธานคือ 'นายกรัฐมนตรี' ควบทั้งคู่!",
       "keyConcept": "นายกรัฐมนตรีดำรงตำแหน่งประธานกรรมการทั้ง ก.ต.ช. และ ก.ตร. ตาม พ.ร.บ.ตำรวจแห่งชาติ พ.ศ. 2565"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 285,
@@ -6887,7 +7173,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำตำแหน่ง ผบ.ตร. ใน 2 บอร์ด (ครูอ้น): ใน ก.ต.ช. ผบ.ตร. = เลขานุการ | ใน ก.ตร. ผบ.ตร. = รองประธาน!",
       "keyConcept": "ผู้บัญชาการตำรวจแห่งชาติเป็นกรรมการและเลขานุการของ ก.ต.ช."
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 286,
@@ -6911,7 +7198,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ดูชื่อเต็มก็รู้แล้วครูอ้น: ก.ต.ช. = 'นโยบาย' (วางแผน/ยุทธศาสตร์) | ก.ตร. = 'ข้าราชการตำรวจ' (บริหารคน/แต่งตั้ง/วินัย)",
       "keyConcept": "ก.ต.ช. กำหนดนโยบายและยุทธศาสตร์ ส่วน ก.ตร. บริหารงานบุคคลของข้าราชการตำรวจ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 287,
@@ -6935,7 +7223,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "อัปเดตจุดเปลี่ยน พ.ร.บ. 2565 กับครูอ้น: ตั้ง ผบ.ตร. ยุคใหม่ 'นายกฯ เสนอ -> ก.ตร. เห็นชอบ' (ไม่ใช่ ก.ต.ช. แล้ว!)",
       "keyConcept": "พ.ร.บ.ตำรวจแห่งชาติ พ.ศ. 2565 มาตรา 78 กำหนดให้นายกรัฐมนตรีเสนอชื่อ ผบ.ตร. ต่อ ก.ตร. เพื่อพิจารณาให้ความเห็นชอบ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 288,
@@ -6959,7 +7248,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำเส้นแบ่งยศครูอ้น: ประทวนจบที่ 'ดาบตำรวจ (ด.ต.)' | สัญญาบัตรสตาร์ตที่ 'ร้อยตำรวจตรี (ร.ต.ต.)' (ติดดาวบนบ่า!)",
       "keyConcept": "ยศตำรวจชั้นสัญญาบัตรเริ่มตั้งแต่ร้อยตำรวจตรี (ร.ต.ต.) จนถึงพลตำรวจเอก (พล.ต.อ.)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 289,
@@ -6983,7 +7273,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่องสายยศ นสต. ครูอ้น: จบ นสต. ติด 'ส.ต.ต. -> ส.ต.ท. -> ส.ต.อ. -> จ่า (จ.ส.ต.) -> ดาบ (ด.ต.)' ดาบสูงกว่าจ่าเสมอ!",
       "keyConcept": "ลำดับยศชั้นประทวนจากต่ำไปสูง: ส.ต.ต. < ส.ต.ท. < ส.ต.อ. < จ.ส.ต. < ด.ต."
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 290,
@@ -7007,7 +7298,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่อง 7 โทษวินัยตำรวจครูอ้น: 'ภาค - ทัณฑ์ - ยาม - ขัง - ตัด' (5 เบา) + 'ปลด - ไล่' (2 หนักร้ายแรง!)",
       "keyConcept": "โทษทางวินัยตำรวจมี 7 สถาน แบ่งเป็นไม่ร้ายแรง 5 สถาน และร้ายแรง 2 สถาน (ปลดออก, ไล่ออก)"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 291,
@@ -7031,7 +7323,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำง่ายๆ กับครูอ้น: 'ปลดออก = ยังได้บำนาญ' (มีปราณี) | 'ไล่ออก = ไม่ได้อะไรเลย' (หนักสุดในวินัย!)",
       "keyConcept": "ปลดออกมีสิทธิรับบำเหน็จบำนาญเสมือนลาออก ส่วนไล่ออกไม่มีสิทธิรับบำเหน็จบำนาญ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 292,
@@ -7055,7 +7348,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำอักษรย่อใหม่ครูอ้น: 'ก.ร.ตร.' ตัว 'ร' = 'ร้องเรียน' (ประชาชนร้องเรียนตำรวจให้ไปหา ก.ร.ตร.!)",
       "keyConcept": "ก.ร.ตร. คือคณะกรรมการพิจารณาเรื่องร้องเรียนตำรวจที่จัดตั้งขึ้นตาม พ.ร.บ.ตำรวจแห่งชาติ พ.ศ. 2565"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 293,
@@ -7079,7 +7373,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำง่ายๆ ครูอ้น: 'สัญญาบัตร' (ร.ต.ต. ขึ้นไป) = โปรดเกล้าฯ พระราชทานยศ | 'ประทวน' (ส.ต.ต.–ด.ต.) = ผบ.ตร. แต่งตั้ง",
       "keyConcept": "การแต่งตั้งยศตำรวจชั้นสัญญาบัตรต้องได้รับพระมหากรุณาธิคุณโปรดเกล้าฯ พระราชทานยศ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 294,
@@ -7103,7 +7398,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "อัปเดตวันตำรวจกับครูอ้น: จำเลข '17 ต.ค.' = วันตำรวจไทย (วันสถาปนา สตช. 17 ต.ค. 2541)!",
       "keyConcept": "วันตำรวจไทยในปัจจุบันคือวันที่ 17 ตุลาคม ของทุกปี"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 295,
@@ -7127,7 +7423,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "สูตรเป่าแอลฯ ครูอ้น: ทั่วไป = เกิน 50 | เด็กต่ำกว่า 20 / ใบชั่วคราว / ไม่มีใบขับขี่ = เกิน 20 โดนจับทันที!",
       "keyConcept": "เกณฑ์เมาแล้วขับ: บุคคลทั่วไปเกิน 50 มก.% แต่ผู้มีอายุต่ำกว่า 20 ปีหรือใบขับขี่ชั่วคราวเกิน 20 มก.%"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 296,
@@ -7151,7 +7448,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "อัปเดตจราจร 2565 ครูอ้น: ขึ้นรถเก๋ง 'คาดเข็มขัดทุกที่นั่ง' ทั้งหน้าและหลัง ฝ่าฝืนปรับไม่เกิน 2,000 บาท!",
       "keyConcept": "พ.ร.บ.จราจรทางบก (ฉบับที่ 13) พ.ศ. 2565 กำหนดให้ผู้ขับขี่และผู้โดยสารทุกที่นั่งต้องคาดเข็มขัดนิรภัย"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 297,
@@ -7175,7 +7473,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "จำสั้นๆ ครูอ้น: ขับรถ = 'ห้ามถือ ห้ามจับมือถือ' ยกเว้นต่อแฮนด์ฟรี/บลูทูธหรือวางบนแท่นยึดโดยไม่ถือ!",
       "keyConcept": "พ.ร.บ.จราจรทางบกอนุญาตให้ใช้โทรศัพท์ขณะขับรถได้เฉพาะเมื่อใช้อุปกรณ์เสริมโดยไม่ต้องถือหรือจับ"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 298,
@@ -7199,7 +7498,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "กฎจำง่ายครูอ้น: ขี่มอเตอร์ไซค์ = 'สวมหมวกทั้งคนขับและคนซ้อน' ยกเว้นพระสงฆ์/นักบวช/ผู้โพกผ้าตามศาสนา!",
       "keyConcept": "ทั้งผู้ขับขี่และผู้โดยสารรถจักรยานยนต์ต้องสวมหมวกนิรภัยตาม พ.ร.บ.จราจรทางบก มาตรา 122"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 299,
@@ -7223,7 +7523,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "หัวใจงานปราบปรามครูอ้น: จับไม่มีหมายต้องเข้า 'ซึ่งหน้า' (เห็นคาหนังคาเขา หรือเพิ่งทำมาสดๆ) ถ้าเหตุเกิดนานแล้วต้องไปขอหมายศาล!",
       "keyConcept": "เจ้าพนักงานตำรวจจับกุมโดยไม่มีหมายจับได้เมื่อเป็นความผิดซึ่งหน้าตาม ป.วิ.อ. มาตรา 78 และมาตรา 80"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   },
   {
     "id": 300,
@@ -7247,7 +7548,8 @@ export const POLICE_QUESTIONS: PoliceQuestion[] = [
       "tutorTrick": "ท่องสคริปต์จับกุมตำรวจครูอ้น: 'แจ้งข้อหา — สิทธิไม่ให้การ — คำพูดใช้เป็นหลักฐานได้ — สิทธิพบทนาย' ครบ 4 อย่างนี้เป๊ะ!",
       "keyConcept": "ป.วิ.อ. มาตรา 83 บังคับให้เจ้าพนักงานผู้จับต้องแจ้งข้อกล่าวหาและสิทธิขั้นพื้นฐานของผู้ถูกจับทุกครั้ง"
     },
-    "verified": true
+    "verified": true,
+    "is_boss": false
   }
 ];
 
@@ -7268,6 +7570,7 @@ export function stripAnswer(q: PoliceQuestion): PublicPoliceQuestion {
     subject: q.subject,
     subtopic: q.subtopic,
     isTrap: q.isTrap,
+    is_boss: Boolean(q.is_boss),
     trapRate: q.trapRate,
     question: q.question,
     options: q.options,
@@ -7291,6 +7594,7 @@ export function getCoreCategoryCounts() {
     social: social.length,
     law: law.length,
     traps_core: CORE_QUESTIONS.filter((q) => q.isTrap).length,
+    boss_raid: CORE_QUESTIONS.filter((q) => q.is_boss).length,
     total_all: POLICE_QUESTIONS.length,
   };
 }
