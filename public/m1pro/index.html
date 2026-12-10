@@ -218,9 +218,17 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .animate-pulse, .animate-bounce, .animate-ping, .scan-line, .pro-shimmer::after {
+      .animate-pulse, .animate-bounce, .animate-ping, .scan-line, .pro-shimmer::after, .pulse-dot-amber {
         animation: none !important;
       }
+    }
+    @keyframes pulseRingAmber {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65); }
+      70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(245, 158, 11, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+    .pulse-dot-amber {
+      animation: pulseRingAmber 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
     }
 
     /* ==================== PRO PRESTIGE EDITORIAL THEME (Ivory + Champagne Gold • Brand Bible V2.0) ==================== */
@@ -438,8 +446,209 @@
   <!-- MAIN CONTAINER (Mobile-First max-w-lg -> Desktop 2-Column SaaS max-w-5xl) -->
   <main id="mainContent" class="relative z-10 max-w-lg lg:max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 lg:pt-4">
 
+    <!-- ==================== TAB 0: 5-ZONE GAME LOBBY (หน้าแรกสไตล์เกม M1Pro) ==================== -->
+    <section id="tab-lobby" class="block space-y-3.5">
+
+      <!-- SIBLING ARENA SWITCHER: M1Pro <-> M4Pro -->
+      <div class="flex items-center justify-between gap-2 bg-white/90 border border-[#BAE6FD] rounded-2xl px-3 py-1.5 text-xs shadow-2xs">
+        <div class="flex items-center gap-1.5 font-bold text-[#075985] min-w-0 truncate">
+          <span aria-hidden="true">🎓</span>
+          <span class="truncate">ล็อบบี้สนามสอบ: <strong>สอบเข้า ม.1 (ป.6)</strong></span>
+        </div>
+        <a href="/M4Pro" class="touch-btn inline-flex items-center gap-1 min-h-[34px] bg-[#CCFBF1] hover:bg-[#99F6E4] border border-[#5EEAD4] text-[#0F766E] font-extrabold px-2.5 py-1 rounded-xl whitespace-nowrap flex-shrink-0 transition-colors">
+          <span>สลับไป ม.4 (M4Pro)</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- ZONE 2: DAILY MISSION BAR -->
+      <div class="editorial-card rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <div class="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] flex items-center justify-center text-lg flex-shrink-0" aria-hidden="true">🎯</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs sm:text-sm font-extrabold text-[#0F172A] truncate">ภารกิจซ้อมวันนี้ • สะสม XP ไต่ยศตำนาน ม.1</p>
+              <span id="lobbyDailyMissionText" class="text-xs font-extrabold text-[#0369A1] whitespace-nowrap flex-shrink-0 font-num tabular-nums">0/15 ข้อ</span>
+            </div>
+            <div class="w-full bg-[#E2E8F0] h-2 rounded-full mt-1.5 overflow-hidden">
+              <div id="lobbyDailyMissionBar" class="bg-gradient-to-r from-[#0369A1] to-[#F59E0B] h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+        <button type="button" onclick="openBossRaid()" class="touch-btn flex-shrink-0 min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] border border-[#F59E0B]/60 whitespace-nowrap">
+          ⚔️ ตีบอสรับ +100 XP →
+        </button>
+      </div>
+
+      <!-- DESKTOP 2-COLUMN: HERO RANK STAGE (5/12) + GAME MODES (7/12) -->
+      <div class="space-y-3.5 lg:grid lg:grid-cols-12 lg:gap-4 lg:space-y-0">
+
+        <!-- ZONE 3: HERO RANK & TARGET SCHOOL STAGE -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-[#0369A1] via-[#075985] to-[#0F172A] text-white rounded-3xl p-4 sm:p-5 shadow-md relative overflow-hidden flex flex-col justify-between">
+          <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-[#F59E0B]/20 pointer-events-none" aria-hidden="true"></div>
+
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold bg-white/15 px-2.5 py-1 rounded-full min-w-0 truncate">
+                <span aria-hidden="true">🎯</span>
+                <span id="lobbyTargetLabel" class="truncate">ห้องเรียนพิเศษ Gifted / EP</span>
+              </span>
+              <button type="button" onclick="openProfileModal()" class="touch-btn text-[11px] font-bold underline text-sky-100 hover:text-white flex-shrink-0 whitespace-nowrap">เปลี่ยนเป้า</button>
+            </div>
+
+            <div class="mt-4 flex items-center gap-3.5">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-3xl sm:text-4xl flex-shrink-0 shadow-inner" aria-hidden="true">
+                🚀
+              </div>
+              <div class="min-w-0">
+                <p id="lobbyHeroTierStep" class="text-[11px] text-sky-100 font-semibold truncate">ยศปัจจุบัน • ระดับ 1 / 5</p>
+                <h2 id="lobbyHeroRankName" class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight mt-0.5 truncate">น้องใหม่ ป.6</h2>
+                <p class="text-xs text-[#FDE68A] font-bold mt-0.5 font-num tabular-nums">
+                  <span id="lobbyHeroXpText">0 XP</span> • <span id="lobbyReadinessText">เริ่มเก็บสถิติความพร้อม</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- XP Progress Bar -->
+            <div class="mt-4 bg-black/20 rounded-2xl p-3">
+              <div class="flex items-center justify-between text-[11px] font-bold gap-2">
+                <span id="lobbyHeroNextLabel" class="text-sky-50 truncate">อีก 120 XP ขึ้น ดาวรุ่งห้องเรียน</span>
+                <span id="lobbyHeroPctLabel" class="text-[#FDE68A] font-num tabular-nums flex-shrink-0">4%</span>
+              </div>
+              <div class="w-full bg-white/20 h-2 rounded-full mt-1.5 overflow-hidden">
+                <div id="lobbyHeroXpBar" class="bg-[#F59E0B] h-full rounded-full transition-all duration-500" style="width: 4%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Smart Retry Footer -->
+          <div class="relative z-10 mt-4 pt-3 border-t border-white/15 flex items-center justify-between gap-2">
+            <div class="text-xs min-w-0 truncate">
+              <span class="text-sky-100">คลังจุดอ่อน:</span>
+              <strong id="lobbySmartRetryText" class="text-white">พร้อมวิเคราะห์จุดอ่อน</strong>
+            </div>
+            <button type="button" onclick="switchTab('weakness')" class="touch-btn flex-shrink-0 bg-white hover:bg-[#FEF3C7] text-[#075985] text-xs font-extrabold px-3 py-1.5 rounded-xl whitespace-nowrap transition-colors">
+              กราฟ & จุดอ่อน →
+            </button>
+          </div>
+        </div>
+
+        <!-- ZONE 4: GAME MODES SELECTOR -->
+        <div class="lg:col-span-7 flex flex-col gap-3">
+
+          <!-- PRIMARY CTA: BOSS RAID ARENA (GAME-2) -->
+          <div class="editorial-card border-2 border-[#F59E0B] rounded-3xl p-4 sm:p-5 relative overflow-hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2.5 py-0.5 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-[#F59E0B] pulse-dot-amber" aria-hidden="true"></span>
+                    BOSS ARENA • โหมดยอดฮิต
+                  </span>
+                  <span id="lobbyBossWinsBadge" class="text-[11px] font-extrabold text-[#0369A1]">พิชิตบอสแล้ว 0 ครั้ง</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug">⚔️ โหมดตีบอสจุดหลอก ม.1 (10 ข้อ)</h2>
+                <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">ปราบบอสข้อสอบดักหลอก ป.6 ขึ้น ม.1 ด้วยหัวใจ 3 ดวง ชนะรับ +100 XP และเหรียญตราผู้พิชิตบอสประดับชื่อ!</p>
+              </div>
+              <button type="button" onclick="openBossRaid()" class="touch-btn flex-shrink-0 min-h-[48px] bg-gradient-to-b from-[#F59E0B] to-[#D97706] hover:brightness-105 text-[#0F172A] font-extrabold text-sm sm:text-base px-5 py-3 rounded-2xl shadow-md inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <span aria-hidden="true">⚔️</span>
+                <span>ท้าดวลบอสเลย!</span>
+              </button>
+            </div>
+            <div class="mt-3 pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] font-semibold text-[#475569]">ดูกราฟใยแมงมุม 5 วิชา + การ์ดแชร์อวดคะแนน 9:16</span>
+              <button type="button" onclick="switchTab('weakness')" class="touch-btn min-h-[36px] inline-flex items-center gap-1.5 bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[#075985] font-extrabold text-xs px-3 py-1 rounded-xl whitespace-nowrap">
+                <span aria-hidden="true">📊</span>
+                <span>เปิดกราฟใยแมงมุม</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SECONDARY MODES GRID (3 CARDS) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" onclick="switchTab('quiz')" class="touch-btn text-left editorial-card hover:border-[#0369A1] rounded-2xl p-3.5 transition-all">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-10 h-10 rounded-xl bg-[#E0F2FE] text-[#0369A1] text-xl flex items-center justify-center" aria-hidden="true">📚</span>
+                <span class="text-[10px] font-extrabold bg-[#E0F2FE] text-[#075985] px-2 py-0.5 rounded-full">300 ข้อ</span>
+              </div>
+              <h3 class="font-extrabold text-[#0F172A] text-sm mt-2.5">ตะลุยโจทย์ 5 วิชา</h3>
+              <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">ฝึกทีละข้อ พร้อมเฉลย 4 มิติชี้จุดหลอก</p>
+            </button>
+
+            <button type="button" onclick="openMockSetup()" class="touch-btn text-left editorial-card hover:border-[#0369A1] rounded-2xl p-3.5 transition-all">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] text-xl flex items-center justify-center" aria-hidden="true">⏱️</span>
+                <span class="text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 rounded-full">จับเวลาจริง</span>
+              </div>
+              <h3 class="font-extrabold text-[#0F172A] text-sm mt-2.5">จำลองสนามสอบ</h3>
+              <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">Mock Exam 5 วิชา ประเมินโอกาสสอบติด</p>
+            </button>
+
+            <button type="button" onclick="switchTab('quiz'); if(typeof switchExamPart==='function') switchExamPart('traps');" class="touch-btn text-left editorial-card hover:border-[#0369A1] rounded-2xl p-3.5 transition-all">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-10 h-10 rounded-xl bg-[#FFF1F2] text-[#BE123C] text-xl flex items-center justify-center" aria-hidden="true">🎯</span>
+                <span class="text-[10px] font-extrabold bg-[#FFE4E6] text-[#9F1239] px-2 py-0.5 rounded-full">ปราบจุดหลอก</span>
+              </div>
+              <h3 class="font-extrabold text-[#0F172A] text-sm mt-2.5">ข้อสอบดักหลอก</h3>
+              <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">รวมข้อสอบ ป.6 ที่เด็กพลาดบ่อยที่สุด</p>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZONE 5: 5-SUBJECT QUICK LAUNCH STRIP -->
+      <div class="editorial-card rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#0F172A]">📊 เลือกซ้อมด่วน 5 วิชาหลักสอบเข้า ม.1</h2>
+            <p class="text-[11px] sm:text-xs text-[#475569]">แตะวิชาที่ต้องการเพื่อเข้าทำข้อสอบจริงพร้อมเฉลย 4 มิติทันที (วิชาละ 60 ข้อ)</p>
+          </div>
+          <button type="button" onclick="switchTab('quiz')" class="touch-btn hidden sm:inline-flex text-xs font-extrabold text-[#0369A1] hover:underline whitespace-nowrap">เปิดหน้าฝึกเต็ม →</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <button type="button" onclick="launchLobbySubject('math')" class="touch-btn p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#E0F2FE]/70 border border-[#E2E8F0] hover:border-[#0369A1] text-left transition-all">
+            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
+              <span>🧮 คณิต</span><span class="text-[#0369A1] text-[11px]">60 ข้อ</span>
+            </div>
+            <div class="text-[11px] text-[#475569] mt-1">แตะเพื่อลุยโจทย์ →</div>
+          </button>
+
+          <button type="button" onclick="launchLobbySubject('science')" class="touch-btn p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#E0F2FE]/70 border border-[#E2E8F0] hover:border-[#0369A1] text-left transition-all">
+            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
+              <span>🔬 วิทย์</span><span class="text-[#0369A1] text-[11px]">60 ข้อ</span>
+            </div>
+            <div class="text-[11px] text-[#475569] mt-1">แตะเพื่อลุยโจทย์ →</div>
+          </button>
+
+          <button type="button" onclick="launchLobbySubject('english')" class="touch-btn p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#E0F2FE]/70 border border-[#E2E8F0] hover:border-[#0369A1] text-left transition-all">
+            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
+              <span>🇬🇧 อังกฤษ</span><span class="text-[#0369A1] text-[11px]">60 ข้อ</span>
+            </div>
+            <div class="text-[11px] text-[#475569] mt-1">แตะเพื่อลุยโจทย์ →</div>
+          </button>
+
+          <button type="button" onclick="launchLobbySubject('thai')" class="touch-btn p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#E0F2FE]/70 border border-[#E2E8F0] hover:border-[#0369A1] text-left transition-all">
+            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
+              <span>📖 ไทย</span><span class="text-[#0369A1] text-[11px]">60 ข้อ</span>
+            </div>
+            <div class="text-[11px] text-[#475569] mt-1">แตะเพื่อลุยโจทย์ →</div>
+          </button>
+
+          <button type="button" onclick="launchLobbySubject('social')" class="touch-btn p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#E0F2FE]/70 border border-[#E2E8F0] hover:border-[#0369A1] text-left transition-all col-span-2 sm:col-span-1">
+            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
+              <span>🌏 สังคม</span><span class="text-[#0369A1] text-[11px]">60 ข้อ</span>
+            </div>
+            <div class="text-[11px] text-[#475569] mt-1">แตะเพื่อลุยโจทย์ →</div>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
     <!-- ==================== TAB 1: PRACTICE ARENA (ทำข้อสอบ) ==================== -->
-    <section id="tab-quiz" class="block">
+    <section id="tab-quiz" class="hidden">
       <div class="space-y-2.5 lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start lg:space-y-0">
 
       <!-- LEFT COLUMN (Desktop 7/12): Mode Selector, Alerts & Digital Exam Sheet -->
@@ -1117,20 +1326,25 @@
 
   <!-- ==================== BOTTOM STICKY NAVIGATION ==================== -->
   <nav aria-label="เมนูหลัก" class="fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] px-2 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
-    <div class="max-w-lg mx-auto grid grid-cols-3 gap-1">
-      <button type="button" onclick="switchTab('quiz')" id="navBtn-quiz" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl bg-[#E0F2FE] text-[#075985] font-bold transition-colors">
+    <div class="max-w-lg mx-auto grid grid-cols-4 gap-1">
+      <button type="button" onclick="switchTab('lobby')" id="navBtn-lobby" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl bg-[#E0F2FE] text-[#075985] font-bold transition-colors">
+        <span class="text-lg leading-none" aria-hidden="true">🏠</span>
+        <span class="text-[11px] sm:text-xs mt-1">ล็อบบี้</span>
+      </button>
+
+      <button type="button" onclick="switchTab('quiz')" id="navBtn-quiz" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors">
         <span class="text-lg leading-none" aria-hidden="true">📝</span>
-        <span class="text-xs mt-1">ฝึกข้อสอบ</span>
+        <span class="text-[11px] sm:text-xs mt-1">ฝึกโจทย์</span>
       </button>
 
       <button type="button" onclick="switchTab('leaderboard')" id="navBtn-leaderboard" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors">
         <span class="text-lg leading-none" aria-hidden="true">🏆</span>
-        <span class="text-xs mt-1">ทำเนียบ</span>
+        <span class="text-[11px] sm:text-xs mt-1">ทำเนียบ</span>
       </button>
 
       <button type="button" onclick="switchTab('weakness')" id="navBtn-weakness" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors">
         <span class="text-lg leading-none" aria-hidden="true">🎯</span>
-        <span class="text-xs mt-1">เจาะจุดอ่อน</span>
+        <span class="text-[11px] sm:text-xs mt-1">จุดอ่อน</span>
       </button>
     </div>
   </nav>
@@ -3073,6 +3287,7 @@
       updateProPassCardDetails();
       updateDynamicWatermarks();
       if (typeof renderRankAndRadarUI === 'function') renderRankAndRadarUI();
+      if (typeof syncHomeLobbyUI === 'function') syncHomeLobbyUI();
     }
 
     let hasPromptedOnboardingThisSession = false;
@@ -3884,9 +4099,59 @@
       }
     }
 
+    // --- HOME GAME LOBBY SYNC & QUICK LAUNCH (M1Pro) ---
+    function launchLobbySubject(catKey) {
+      switchTab('quiz');
+      if (typeof setQuizCategory === 'function') setQuizCategory(catKey);
+    }
+
+    function syncHomeLobbyUI() {
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.innerText = txt; };
+
+      if (typeof candidateMajor === 'string' && candidateMajor) {
+        setTxt('lobbyTargetLabel', candidateMajor.replace('เอก', ''));
+      }
+
+      // Daily practice mission bar
+      const todayDone = Array.isArray(answeredTodayIds) ? answeredTodayIds.length : 0;
+      const dailyTarget = typeof DAILY_FREE_QUOTA === 'number' ? DAILY_FREE_QUOTA : 15;
+      setTxt('lobbyDailyMissionText', `${todayDone}/${dailyTarget} ข้อ`);
+      const dBar = document.getElementById('lobbyDailyMissionBar');
+      if (dBar) dBar.style.width = `${Math.min(100, Math.round((todayDone / Math.max(1, dailyTarget)) * 100))}%`;
+
+      // Rank & XP Stage (GAME-1)
+      if (typeof getM1RankInfo === 'function') {
+        const info = getM1RankInfo();
+        setTxt('lobbyHeroTierStep', `ยศปัจจุบัน • ระดับ ${info.tierIndex + 1} / ${M1_RANK_TIERS.length}`);
+        setTxt('lobbyHeroRankName', info.title);
+        setTxt('lobbyHeroXpText', `${info.xp} XP`);
+        setTxt('lobbyHeroPctLabel', `${info.progressPct}%`);
+        setTxt('lobbyHeroNextLabel', info.nextTitle ? `อีก ${info.xpToNext} XP ขึ้น ${info.nextTitle}` : '👑 ระดับสูงสุด ตำนานสอบติด ม.1!');
+        const xBar = document.getElementById('lobbyHeroXpBar');
+        if (xBar) xBar.style.width = `${info.progressPct}%`;
+      }
+
+      // Boss Raid Wins (GAME-2)
+      const bossWins = (typeof myStats !== 'undefined' && Number(myStats.boss_wins)) ? Number(myStats.boss_wins) : 0;
+      setTxt('lobbyBossWinsBadge', bossWins > 0 ? `⚔️ พิชิตบอสแล้ว ${bossWins} ครั้ง` : '⚔️ ฟรี 1 รอบ/วัน • PRO ไม่อั้น');
+
+      // Readiness & Weakness Bank
+      if (typeof myStats !== 'undefined' && myStats.answered > 0) {
+        const acc = Math.round((myStats.correct / myStats.answered) * 100);
+        setTxt('lobbyReadinessText', `แม่นยำ ${acc}% (${myStats.answered} ข้อ)`);
+      } else {
+        setTxt('lobbyReadinessText', 'เริ่มเก็บสถิติความพร้อม');
+      }
+
+      if (typeof wrongBank !== 'undefined') {
+        const wrongCount = Object.keys(wrongBank).filter(id => wrongBank[id] > 0).length;
+        setTxt('lobbySmartRetryText', wrongCount > 0 ? `ต้องซ่อม ${wrongCount} ข้อ` : 'ยังไม่มีข้อผิดพลาด เยี่ยมมาก!');
+      }
+    }
+
     // --- TAB SWITCHING ---
     function switchTab(tabId) {
-      ['quiz', 'leaderboard', 'weakness'].forEach(t => {
+      ['lobby', 'quiz', 'leaderboard', 'weakness'].forEach(t => {
         const el = document.getElementById(`tab-${t}`);
         const btn = document.getElementById(`navBtn-${t}`);
         if (!el || !btn) return;
@@ -3898,7 +4163,10 @@
           btn.className = 'touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors';
         }
       });
-      if (tabId === 'leaderboard') {
+      if (tabId === 'lobby') {
+        hideStickyNextBar();
+        syncHomeLobbyUI();
+      } else if (tabId === 'leaderboard') {
         hideStickyNextBar();
         fetchLeaderboardFromBackend();
         renderLeaderboard(currentLeaderboardFilter);
@@ -6055,6 +6323,7 @@
         }
       }
       if (typeof renderRankAndRadarUI === 'function') renderRankAndRadarUI();
+      if (typeof syncHomeLobbyUI === 'function') syncHomeLobbyUI();
     }
 
     // ==================== GAME-1: M1PRO RANK TIERS & PURE SVG RADAR CHART ====================
