@@ -59,6 +59,7 @@ interface BattleProfileState {
   ticketDate: string;
   ticketsUsed: number;
   quests: BattleQuestsState;
+  recentMatchIds?: string[];
 }
 
 function getComboBonus(streak: number): number {
@@ -113,6 +114,9 @@ function normalizeBattleState(statsJson: unknown, isPro: boolean): BattleProfile
     ticketDate: today,
     ticketsUsed: sameDay ? Math.max(0, Math.floor(Number(b.ticketsUsed) || 0)) : 0,
     quests,
+    recentMatchIds: Array.isArray(b.recentMatchIds)
+      ? b.recentMatchIds.filter((x): x is string => typeof x === "string").slice(-20)
+      : [],
   };
 }
 
@@ -125,6 +129,7 @@ interface OpponentStep {
 }
 
 interface MatchTokenPayload {
+  mid?: string;
   uid: string;
   qIds: number[];
   oppName: string;
@@ -494,6 +499,7 @@ export async function POST(req: NextRequest) {
       const actualUseShield = wantShield && battleState.shields > 0;
 
       const tokenPayload: MatchTokenPayload = {
+        mid: crypto.randomUUID(),
         uid: user ? user.id : "guest",
         qIds: selected.map((q) => q.id),
         oppName: opponentInfo.name,
@@ -534,6 +540,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           ok: true,
+          serverNow: Date.now(),
+          autoAdvanceMs: 2500,
           matchToken,
           timeLimitMs: QUESTION_TIME_LIMIT_MS,
           useShield: actualUseShield,
@@ -570,12 +578,16 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: false, error: "ไม่พบข้อสอบ" }, { status: 404 });
       }
 
+      // Deterministic 50:50 elimination per (match, question) so re-calling hint can never reveal the answer
       const wrongIndices = [0, 1, 2, 3].filter((idx) => idx !== q.answerIndex);
-      for (let i = wrongIndices.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [wrongIndices[i], wrongIndices[j]] = [wrongIndices[j], wrongIndices[i]];
-      }
-      const eliminatedIndices = wrongIndices.slice(0, 2).sort((a, b) => a - b);
+      const hintSeed = crypto
+        .createHmac("sha256", getSigningKey())
+        .update(`hint:${token.mid || token.createdAt}:${q.id}`)
+        .digest();
+      const keepIdx = hintSeed[0] % wrongIndices.length;
+      const eliminatedIndices = wrongIndices
+        .filter((_, idx) => idx !== keepIdx)
+        .sort((a, b) => a - b);
 
       const quips = [
         "เอ๊าา ข้อแค่นี้ก็งงเหรอพี่? อ่ะ ตัดช้อยส์หลอกทิ้งให้ 2 ข้อ เหลือแค่นี้ยังผิดจะตีมือนะ!",
@@ -681,8 +693,14 @@ export async function POST(req: NextRequest) {
       let totalComboBonus = 0;
       let opponentScore = 0;
       let opponentCorrect = 0;
+      let oppCurCombo = 0;
+      let oppMaxCombo = 0;
+      let playerTotalMs = 0;
+      let oppTotalMs = 0;
       const playerTimes: number[] = [];
       const playerPointsArr: number[] = [];
+      const myTimeline: Array<{ q: number; answered: boolean; correct: boolean; timedOut: boolean; points: number; elapsedMs: number }> = [];
+      const oppTimeline: Array<{ q: number; answered: boolean; correct: boolean; timedOut: boolean; points: number; elapsedMs: number }> = [];
 
       for (let i = 0; i < token.qIds.length; i++) {
         const qId = token.qIds[i];
@@ -691,7 +709,22 @@ export async function POST(req: NextRequest) {
         if (!q || !oppStep) continue;
 
         opponentScore += oppStep.points;
-        if (oppStep.correct) opponentCorrect++;
+        oppTotalMs += oppStep.elapsedMs;
+        if (oppStep.correct) {
+          opponentCorrect++;
+          oppCurCombo += 1;
+          if (oppCurCombo > oppMaxCombo) oppMaxCombo = oppCurCombo;
+        } else {
+          oppCurCombo = 0;
+        }
+        oppTimeline.push({
+          q: i + 1,
+          answered: true,
+          correct: Boolean(oppStep.correct),
+          timedOut: false,
+          points: oppStep.points || 0,
+          elapsedMs: oppStep.elapsedMs || 0,
+        });
 
         const ans = rawResults.find((r) => Number(r?.questionId) === qId);
         const sel =
@@ -699,6 +732,7 @@ export async function POST(req: NextRequest) {
             ? Number(ans.selectedIndex)
             : null;
         const elapsed = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Number(ans?.elapsedMs) || QUESTION_TIME_LIMIT_MS));
+        playerTotalMs += elapsed;
         const ok = sel !== null && sel === q.answerIndex;
         if (ok) {
           currentCombo += 1;
@@ -711,17 +745,48 @@ export async function POST(req: NextRequest) {
           playerCorrect++;
           playerScore += pts;
           if (fastestMs === null || elapsed < fastestMs) fastestMs = elapsed;
+          myTimeline.push({ q: i + 1, answered: true, correct: true, timedOut: false, points: pts, elapsedMs: elapsed });
         } else {
           currentCombo = 0;
           playerTimes.push(elapsed);
           playerPointsArr.push(0);
+          myTimeline.push({ q: i + 1, answered: true, correct: false, timedOut: sel === null, points: 0, elapsedMs: elapsed });
         }
       }
+      const totalQ = Math.max(1, token.qIds.length);
+      const matchStats = {
+        totalQuestions: totalQ,
+        me: {
+          score: playerScore,
+          correct: playerCorrect,
+          accuracyPct: Math.round((playerCorrect / totalQ) * 100),
+          avgTimeMs: Math.round(playerTotalMs / totalQ),
+          maxCombo,
+          hintsUsed: Math.max(0, Math.floor(Number(body.hintsUsed) || 0)),
+          timeline: myTimeline,
+        },
+        opponent: {
+          score: opponentScore,
+          correct: opponentCorrect,
+          accuracyPct: Math.round((opponentCorrect / totalQ) * 100),
+          avgTimeMs: Math.round(oppTotalMs / totalQ),
+          maxCombo: oppMaxCombo,
+          hintsUsed: 0,
+          timeline: oppTimeline,
+        },
+      };
 
       const outcome: "win" | "loss" | "draw" =
         playerScore > opponentScore ? "win" : playerScore < opponentScore ? "loss" : "draw";
 
       const prevBattle = normalizeBattleState(profileStats, isPro);
+      const matchId = token.mid || String(token.createdAt);
+      if (user && prevBattle.recentMatchIds?.includes(matchId)) {
+        return NextResponse.json(
+          { ok: false, error: "แมตช์นี้ถูกบันทึกผลเรียบร้อยแล้วครับ" },
+          { status: 409 }
+        );
+      }
       const prevDiv = getDivisionForRp(prevBattle.rp);
 
       let nextWinStreak = prevBattle.winStreak;
@@ -767,6 +832,7 @@ export async function POST(req: NextRequest) {
         bestStreak: Math.max(prevBattle.bestStreak, nextWinStreak),
         shields: nextShields,
         quests: nextQuests,
+        recentMatchIds: [...(prevBattle.recentMatchIds || []), matchId].slice(-20),
       };
 
       if (user) {
@@ -831,6 +897,7 @@ export async function POST(req: NextRequest) {
           prevDiv,
           nextDiv,
           challengeCode,
+          matchStats,
           battle: {
             ...nextBattle,
             ticketsLeft: isPro ? 999 : Math.max(0, FREE_DAILY_TICKETS - nextBattle.ticketsUsed),
