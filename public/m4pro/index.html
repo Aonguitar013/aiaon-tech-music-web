@@ -1534,7 +1534,13 @@
           <span class="text-xs font-extrabold text-[#0F766E] bg-[#CCFBF1] border border-[#99F6E4] px-3 py-1 rounded-full">
             ⚔️ M4Pro Battle League • ซีซั่น 1
           </span>
-          <button type="button" onclick="closeBattleModal()" aria-label="ปิดสนามดวล" class="touch-btn w-10 h-10 rounded-full bg-white border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="battleBgmToggleLobby" onclick="toggleBattleBgmMute()" aria-label="เปิดหรือปิดเพลงดวล" class="touch-btn h-10 px-3 rounded-full bg-white border border-[#E2E8F0] text-[#0F766E] flex items-center justify-center gap-1 text-xs font-extrabold whitespace-nowrap">
+              <span class="battleBgmIcon">🔊</span>
+              <span class="battleBgmLabel">เพลงดวล</span>
+            </button>
+            <button type="button" onclick="closeBattleModal()" aria-label="ปิดสนามดวล" class="touch-btn w-10 h-10 rounded-full bg-white border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
+          </div>
         </div>
 
         <!-- Division Rank Card -->
@@ -1681,10 +1687,16 @@
             <div id="battleTimerBar" class="h-full bg-[#0F766E] rounded-full transition-all duration-100" style="width: 100%"></div>
           </div>
 
-          <!-- Opponent Live Status Pill -->
-          <div class="flex items-center justify-between text-[11px]">
-            <span id="battleQuestionSubjectPill" class="font-bold text-[#0F766E] bg-[#CCFBF1] px-2 py-0.5 rounded-full">คณิตศาสตร์</span>
-            <span id="battleOppStatusPill" class="font-bold text-[#64748B]">⏳ คู่แข่งกำลังคิด...</span>
+          <!-- Opponent Live Status Pill + BGM Toggle -->
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span id="battleQuestionSubjectPill" class="font-bold text-[#0F766E] bg-[#CCFBF1] px-2 py-0.5 rounded-full truncate">คณิตศาสตร์</span>
+              <button type="button" id="battleBgmToggleArena" onclick="toggleBattleBgmMute()" aria-label="เปิดหรือปิดเพลงดวล" class="touch-btn inline-flex items-center gap-1 bg-[#FAF8F5] hover:bg-[#FEF3C7] border border-[#E2E8F0] text-[#334155] font-bold px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
+                <span class="battleBgmIcon">🔊</span>
+                <span class="battleBgmLabel">เพลง</span>
+              </button>
+            </div>
+            <span id="battleOppStatusPill" class="font-bold text-[#64748B] truncate">⏳ คู่แข่งกำลังคิด...</span>
           </div>
         </div>
 
@@ -6363,6 +6375,7 @@
 
     function closeBattleModal() {
       clearBattleTimers();
+      stopBattleBgm();
       const modal = document.getElementById('battleModal');
       if (modal) {
         modal.classList.add('hidden');
@@ -6420,6 +6433,8 @@
         renderBattleLobbyUI();
         return;
       }
+      // Unlock Web Audio on user gesture
+      try { if (typeof initAudio === 'function') initAudio(); } catch {}
       showBattleScreen('battleMatching');
       const vsCard = document.getElementById('battleVsCard');
       const spinner = document.getElementById('battleRadarSpinner');
@@ -6485,9 +6500,11 @@
           if (!battleMatch) return;
           if (spinner) spinner.classList.add('hidden');
           if (vsCard) vsCard.classList.remove('hidden');
+          playBattleVsSting();
           setTimeout(() => {
             if (!battleMatch) return;
             showBattleScreen('battleArena');
+            startBattleBgm();
             renderBattleQuestion();
           }, 1500);
         }, 900);
@@ -6507,6 +6524,7 @@
       battleMatch.locked = false;
       battleMatch.qStartAt = Date.now();
       battleMatch.hintUsedOnCurrentQ = false;
+      setBattleBgmPanic(false);
       hideBattleMascot();
       updateBattleHintButtonUI();
 
@@ -6563,6 +6581,7 @@
           barEl.style.width = pct + '%';
           barEl.className = 'h-full rounded-full transition-all duration-100 ' + (left < 4000 ? 'bg-rose-500' : left < 8000 ? 'bg-amber-500' : 'bg-[#0F766E]');
         }
+        setBattleBgmPanic(left > 0 && left <= 4000);
         if (left <= 0) {
           submitBattleAnswer(null);
         }
@@ -6661,6 +6680,7 @@
     async function finishBattleMatch() {
       if (!battleMatch) return;
       clearBattleTimers();
+      stopBattleBgm();
       const m = battleMatch;
 
       try {
@@ -7033,8 +7053,213 @@
       showToast('🥋 อาจารย์รับเข้าสำนักแล้ว! เริ่มฝึกวิชาลับกันเลยครับ', 'success');
     }
 
-    // Initialize Battle Badge on load
-    setTimeout(() => { updateBattleEntryBadge(); refreshBattleProfile(); }, 600);
+    // ==================== 🎵 COMBO ADAPTIVE BATTLE BGM ENGINE (Web Audio + Auto Suno MP3) ====================
+    const BATTLE_BGM_MP3_URL = '/m4pro/audio/battle-bgm.mp3';
+    let battleBgmMuted = (() => {
+      try { return localStorage.getItem('m4pro_battle_bgm_muted') === '1'; } catch { return false; }
+    })();
+    let battleBgmRunning = false;
+    let battleBgmPanic = false;
+    let battleBgmStep = 0;
+    let battleBgmTimer = null;
+    let battleBgmMp3State = 'unknown'; // 'unknown' | 'available' | 'missing'
+    let battleBgmAudioEl = null;
+
+    function syncBattleBgmToggleUI() {
+      document.querySelectorAll('.battleBgmIcon').forEach(el => {
+        el.innerText = battleBgmMuted ? '🔇' : '🔊';
+      });
+      document.querySelectorAll('.battleBgmLabel').forEach(el => {
+        const inLobby = el.closest('#battleBgmToggleLobby');
+        el.innerText = battleBgmMuted ? (inLobby ? 'ปิดเพลง' : 'ปิด') : (inLobby ? 'เพลงดวล' : 'เพลง');
+      });
+    }
+
+    function toggleBattleBgmMute() {
+      battleBgmMuted = !battleBgmMuted;
+      try { localStorage.setItem('m4pro_battle_bgm_muted', battleBgmMuted ? '1' : '0'); } catch {}
+      syncBattleBgmToggleUI();
+      if (battleBgmMuted) {
+        stopBattleBgm();
+      } else if (battleMatch && !document.getElementById('battleArena')?.classList.contains('hidden')) {
+        startBattleBgm();
+      }
+    }
+
+    function playBattleVsSting() {
+      if (battleBgmMuted) return;
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        // 3 punchy esports intro hits + rising synth swell
+        [0, 0.16, 0.32].forEach((offset, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(146.83 * (1 + i * 0.25), now + offset);
+          osc.frequency.exponentialRampToValueAtTime(55, now + offset + 0.13);
+          gain.gain.setValueAtTime(0.11, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.14);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.15);
+        });
+        const lead = audioCtx.createOscillator();
+        const lGain = audioCtx.createGain();
+        lead.type = 'triangle';
+        lead.frequency.setValueAtTime(293.66, now + 0.45);
+        lead.frequency.exponentialRampToValueAtTime(587.33, now + 0.9);
+        lGain.gain.setValueAtTime(0.08, now + 0.45);
+        lGain.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+        lead.connect(lGain);
+        lGain.connect(audioCtx.destination);
+        lead.start(now + 0.45);
+        lead.stop(now + 0.96);
+      } catch {}
+    }
+
+    function scheduleBattleSynthStep() {
+      if (!battleBgmRunning || battleBgmMuted) return;
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        const step = battleBgmStep % 16;
+        // D-minor driving esports pattern
+        const bassSeq = [73.42, 73.42, 73.42, 87.31, 98.0, 98.0, 87.31, 82.41];
+        const arpSeq  = [293.66, 349.23, 440.0, 523.25, 587.33, 440.0, 349.23, 329.63];
+
+        // Kick on quarter notes (0, 4, 8, 12)
+        if (step % 4 === 0) {
+          const kick = audioCtx.createOscillator();
+          const kGain = audioCtx.createGain();
+          kick.type = 'sine';
+          kick.frequency.setValueAtTime(battleBgmPanic ? 150 : 130, now);
+          kick.frequency.exponentialRampToValueAtTime(42, now + 0.09);
+          kGain.gain.setValueAtTime(0.11, now);
+          kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          kick.connect(kGain);
+          kGain.connect(audioCtx.destination);
+          kick.start(now);
+          kick.stop(now + 0.11);
+        }
+
+        // Driving Bass on 8th notes
+        if (step % 2 === 0) {
+          const bassFreq = bassSeq[(step / 2) % bassSeq.length];
+          const bass = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const bGain = audioCtx.createGain();
+          bass.type = 'sawtooth';
+          bass.frequency.setValueAtTime(bassFreq, now);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(battleBgmPanic ? 720 : 520, now);
+          bGain.gain.setValueAtTime(0.055, now);
+          bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          bass.connect(filter);
+          filter.connect(bGain);
+          bGain.connect(audioCtx.destination);
+          bass.start(now);
+          bass.stop(now + 0.15);
+        }
+
+        // Plucky Esports Arpeggio on offbeats / 16ths
+        const arpFreq = arpSeq[step % arpSeq.length] * (battleBgmPanic && step >= 8 ? 1.5 : 1);
+        const arp = audioCtx.createOscillator();
+        const aGain = audioCtx.createGain();
+        arp.type = 'triangle';
+        arp.frequency.setValueAtTime(arpFreq, now);
+        aGain.gain.setValueAtTime(battleBgmPanic ? 0.042 : 0.032, now);
+        aGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        arp.connect(aGain);
+        aGain.connect(audioCtx.destination);
+        arp.start(now);
+        arp.stop(now + 0.1);
+
+        // Final 4s Panic Tick on every beat
+        if (battleBgmPanic && step % 4 === 2) {
+          const tick = audioCtx.createOscillator();
+          const tGain = audioCtx.createGain();
+          tick.type = 'square';
+          tick.frequency.setValueAtTime(1174.66, now);
+          tGain.gain.setValueAtTime(0.028, now);
+          tGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+          tick.connect(tGain);
+          tGain.connect(audioCtx.destination);
+          tick.start(now);
+          tick.stop(now + 0.045);
+        }
+      } catch {}
+
+      battleBgmStep += 1;
+      // 134 BPM (112ms/16th) normal -> 164 BPM (91ms/16th) in final 4s Panic Mode
+      const stepMs = battleBgmPanic ? 91 : 112;
+      battleBgmTimer = setTimeout(scheduleBattleSynthStep, stepMs);
+    }
+
+    async function startBattleBgm() {
+      if (battleBgmMuted) return;
+      stopBattleBgm();
+      battleBgmRunning = true;
+      battleBgmStep = 0;
+
+      // Auto-detect optional Suno MP3 file (/m4pro/audio/battle-bgm.mp3) once per session
+      if (battleBgmMp3State === 'unknown') {
+        try {
+          const headRes = await fetch(BATTLE_BGM_MP3_URL, { method: 'HEAD' });
+          battleBgmMp3State = headRes.ok ? 'available' : 'missing';
+        } catch {
+          battleBgmMp3State = 'missing';
+        }
+      }
+
+      if (!battleBgmRunning || battleBgmMuted) return;
+
+      if (battleBgmMp3State === 'available') {
+        try {
+          if (!battleBgmAudioEl) {
+            battleBgmAudioEl = new Audio(BATTLE_BGM_MP3_URL);
+            battleBgmAudioEl.loop = true;
+            battleBgmAudioEl.volume = 0.32;
+          }
+          battleBgmAudioEl.currentTime = 0;
+          battleBgmAudioEl.playbackRate = battleBgmPanic ? 1.18 : 1.0;
+          await battleBgmAudioEl.play();
+          return;
+        } catch {
+          // Fallback to Web Audio Synth seamlessly
+        }
+      }
+
+      scheduleBattleSynthStep();
+    }
+
+    function setBattleBgmPanic(isPanic) {
+      if (battleBgmPanic === isPanic) return;
+      battleBgmPanic = isPanic;
+      if (battleBgmAudioEl && !battleBgmAudioEl.paused) {
+        try { battleBgmAudioEl.playbackRate = isPanic ? 1.18 : 1.0; } catch {}
+      }
+    }
+
+    function stopBattleBgm() {
+      battleBgmRunning = false;
+      battleBgmPanic = false;
+      if (battleBgmTimer) {
+        clearTimeout(battleBgmTimer);
+        battleBgmTimer = null;
+      }
+      if (battleBgmAudioEl) {
+        try { battleBgmAudioEl.pause(); } catch {}
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopBattleBgm();
+    });
+
+    // Initialize Battle Badge & BGM Toggle on load
+    setTimeout(() => { syncBattleBgmToggleUI(); updateBattleEntryBadge(); refreshBattleProfile(); }, 600);
 
   </script>
 
