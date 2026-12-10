@@ -538,9 +538,9 @@
             </div>
             <div class="mt-3 pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2 flex-wrap">
               <span class="text-[11px] font-semibold text-[#475569]">อยากดวลสดกับเพื่อนห้องเดียวกัน?</span>
-              <button type="button" onclick="openBattleLobby(); setTimeout(() => { if(typeof createLiveBattleRoom==='function') createLiveBattleRoom(); }, 150);" class="touch-btn min-h-[36px] inline-flex items-center gap-1.5 bg-[#CCFBF1] hover:bg-[#99F6E4] text-[#115E59] font-extrabold text-xs px-3 py-1 rounded-xl whitespace-nowrap">
+              <button type="button" onclick="openBattleLobby(); setTimeout(() => { const el=document.getElementById('liveRoomSetupCard'); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); }, 140);" class="touch-btn min-h-[36px] inline-flex items-center gap-1.5 bg-[#CCFBF1] hover:bg-[#99F6E4] text-[#115E59] font-extrabold text-xs px-3 py-1 rounded-xl whitespace-nowrap">
                 <span aria-hidden="true">🎮</span>
-                <span>สร้างห้องรหัส 6 หลัก</span>
+                <span>ตั้งค่า &amp; สร้างห้อง 6 หลัก</span>
               </button>
             </div>
           </div>
@@ -1844,12 +1844,51 @@
           <span id="btnStartBattleText">จับคู่ดวล 1v1 ทันที!</span>
         </button>
 
-        <!-- 🎮 LIVE 6-DIGIT FRIEND MATCH ROOM (eFootball Mobile Style!) -->
-        <div class="rounded-2xl p-3.5 bg-gradient-to-br from-[#F0FDFA] to-[#CCFBF1]/70 border-2 border-[#0F766E]/40 space-y-2.5">
+        <!-- 🎮 LIVE 6-DIGIT FRIEND MATCH ROOM (eFootball Mobile Style + Match Settings!) -->
+        <div id="liveRoomSetupCard" class="rounded-2xl p-3.5 bg-gradient-to-br from-[#F0FDFA] to-[#CCFBF1]/70 border-2 border-[#0F766E]/40 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-[#115E59]">🎮 ดวลสดกับเพื่อนพร้อมกัน (รหัส 6 หลัก)</span>
-            <span class="text-[10px] font-extrabold bg-[#0F766E] text-white px-2 py-0.5 rounded-full">LIVE 1v1</span>
+            <span class="text-[10px] font-extrabold bg-[#0F766E] text-white px-2 py-0.5 rounded-full">eFootball Match</span>
           </div>
+
+          <!-- ⚙️ eFootball-Style Match Settings Panel -->
+          <div class="bg-white/90 border border-[#99F6E4] rounded-xl p-2.5 space-y-2 text-[11px]">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-[#115E59]">⚙️ ตั้งค่าแมตช์ (Match Settings)</span>
+              <span class="text-[10px] text-[#475569]">ใช้วิชาที่เลือกด้านบน</span>
+            </div>
+
+            <!-- Question Count -->
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-[#334155] shrink-0">📝 จำนวนข้อ:</span>
+              <div class="grid grid-cols-3 gap-1 flex-1 max-w-[210px]">
+                <button type="button" onclick="setLiveRoomSetting('questionCount', 5)" data-lr-q="5" class="lr-chip-q touch-btn py-1 rounded-lg font-extrabold bg-[#0F766E] text-white">5 ข้อ</button>
+                <button type="button" onclick="setLiveRoomSetting('questionCount', 10)" data-lr-q="10" class="lr-chip-q touch-btn py-1 rounded-lg font-bold bg-[#FAF8F5] text-[#475569] border border-[#E2E8F0]">10 ข้อ</button>
+                <button type="button" onclick="setLiveRoomSetting('questionCount', 15)" data-lr-q="15" class="lr-chip-q touch-btn py-1 rounded-lg font-bold bg-[#FAF8F5] text-[#475569] border border-[#E2E8F0]">15 ข้อ</button>
+              </div>
+            </div>
+
+            <!-- Time Limit per Question -->
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-[#334155] shrink-0">⏱️ เวลา/ข้อ:</span>
+              <div class="grid grid-cols-3 gap-1 flex-1 max-w-[210px]">
+                <button type="button" onclick="setLiveRoomSetting('timeLimitSec', 10)" data-lr-t="10" class="lr-chip-t touch-btn py-1 rounded-lg font-bold bg-[#FAF8F5] text-[#475569] border border-[#E2E8F0]">10 วิ ⚡</button>
+                <button type="button" onclick="setLiveRoomSetting('timeLimitSec', 15)" data-lr-t="15" class="lr-chip-t touch-btn py-1 rounded-lg font-extrabold bg-[#0F766E] text-white">15 วิ</button>
+                <button type="button" onclick="setLiveRoomSetting('timeLimitSec', 25)" data-lr-t="25" class="lr-chip-t touch-btn py-1 rounded-lg font-bold bg-[#FAF8F5] text-[#475569] border border-[#E2E8F0]">25 วิ</button>
+              </div>
+            </div>
+
+            <!-- Difficulty + Hint Toggle -->
+            <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+              <button type="button" id="lrDifficultyBtn" onclick="toggleLiveRoomDifficulty()" class="touch-btn py-1.5 px-2 rounded-lg font-bold bg-[#FAF8F5] text-[#334155] border border-[#CBD5E1] text-center truncate">
+                🎯 โจทย์: คละปกติ
+              </button>
+              <button type="button" id="lrHintBtn" onclick="toggleLiveRoomAllowHint()" class="touch-btn py-1.5 px-2 rounded-lg font-bold bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/60 text-center truncate">
+                😼 50:50: เปิด
+              </button>
+            </div>
+          </div>
+
           <button type="button" onclick="createLiveBattleRoom()" class="touch-btn w-full min-h-[44px] rounded-xl bg-white hover:bg-[#FEF9EF] border-2 border-[#0F766E] text-[#0F766E] font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-2xs">
             <span>🔑</span>
             <span>สร้างห้องดวลสด (รับรหัส 6 หลักให้เพื่อน)</span>
@@ -1904,6 +1943,9 @@
           <div class="text-xs font-bold text-[#475569]">บอกรหัสห้อง 6 หลักนี้ให้เพื่อนกรอกเข้าห้องได้เลย:</div>
           <div id="liveRoomCodeDisplay" class="font-num tabular-nums text-4xl sm:text-5xl font-extrabold tracking-[0.22em] text-[#0F766E] bg-[#F0FDFA] border-2 border-dashed border-[#0F766E]/50 rounded-2xl py-4 px-3 select-all">
             000000
+          </div>
+          <div id="liveRoomSettingsSummary" class="text-[11px] font-bold text-[#115E59] bg-[#FAF8F5] border border-[#E2E8F0] rounded-xl py-2 px-3 leading-relaxed">
+            ⚙️ 5 ข้อ • 15 วิ/ข้อ • คละปกติ • เปิด 50:50
           </div>
           <div class="flex items-center justify-center gap-2 text-xs font-bold text-[#92400E] bg-[#FEF9EF] border border-[#FDE68A] rounded-xl py-2 px-3">
             <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#F59E0B] animate-ping"></span>
@@ -1961,7 +2003,7 @@
               <div id="battleLivePlayerScore" class="font-num tabular-nums text-xl font-extrabold text-[#0F172A]">0</div>
             </div>
             <div class="flex flex-col items-center">
-              <span class="text-[11px] font-extrabold bg-[#0F172A] text-white px-2.5 py-0.5 rounded-full font-num tabular-nums">ข้อ <span id="battleQIndex">1</span>/5</span>
+              <span class="text-[11px] font-extrabold bg-[#0F172A] text-white px-2.5 py-0.5 rounded-full font-num tabular-nums">ข้อ <span id="battleQIndex">1</span>/<span id="battleQTotal">5</span></span>
               <span id="battleTimerSec" class="font-num tabular-nums text-lg font-extrabold text-[#0F766E] mt-0.5">15.0s</span>
             </div>
             <div class="text-right">
@@ -6942,6 +6984,8 @@
       updateBattleHintButtonUI();
 
       document.getElementById('battleQIndex').innerText = String(battleMatch.idx + 1);
+      const qTotalEl = document.getElementById('battleQTotal');
+      if (qTotalEl) qTotalEl.innerText = String((battleMatch.qs || []).length || 5);
       document.getElementById('battleLivePlayerScore').innerText = String(battleMatch.playerScore);
       document.getElementById('battleLiveOppScore').innerText = String(battleMatch.oppScore);
       document.getElementById('battleQuestionSubjectPill').innerText = q.category || 'ม.4';
@@ -7361,6 +7405,13 @@
       const btn = document.getElementById('battleHintBtn');
       const badge = document.getElementById('battleHintCountBadge');
       if (!btn || !badge || !battleMatch) return;
+      if (battleMatch.hintsMax === 0) {
+        badge.innerText = '🚫 ปิด (ดวลสดล้วน)';
+        btn.disabled = true;
+        btn.className = 'touch-btn flex-1 min-h-[44px] rounded-2xl bg-[#F1F5F9] border-2 border-[#CBD5E1] text-[#64748B] font-extrabold text-xs px-3.5 py-2 flex items-center justify-between gap-2 opacity-80 cursor-not-allowed';
+        return;
+      }
+      btn.disabled = false;
       const left = Math.max(0, battleMatch.hintsMax - battleMatch.hintsUsed);
       badge.innerText = isUserPro ? `เหลือ ${left}/${battleMatch.hintsMax} 👑` : `เหลือ ${left}/${battleMatch.hintsMax}`;
       if (battleMatch.hintUsedOnCurrentQ) {
@@ -8241,6 +8292,70 @@
       }
     }
 
+    // --- eFootball-Style Match Settings for 6-Digit Live Room ---
+    let liveRoomSettings = {
+      questionCount: 5,
+      timeLimitSec: 15,
+      difficulty: 'normal',
+      allowHint: true
+    };
+    let activeLiveRoomSettings = null;
+
+    function formatLiveRoomSettingsLabel(subject, s) {
+      const subjNames = { all: 'รวม 5 วิชา', math: 'คณิตศาสตร์', science: 'วิทยาศาสตร์', english: 'ภาษาอังกฤษ', thai: 'ภาษาไทย', social: 'สังคมศึกษา' };
+      const st = s || liveRoomSettings;
+      const diffTxt = st.difficulty === 'traps' ? '🔥 ดักหลอกล้วน' : '🎯 คละปกติ';
+      const hintTxt = st.allowHint === false ? '🚫 ปิด 50:50 (สดล้วน)' : '😼 เปิด 50:50';
+      return `📚 ${subjNames[subject] || 'รวม 5 วิชา'} • 📝 ${st.questionCount || 5} ข้อ • ⏱️ ${st.timeLimitSec || 15} วิ/ข้อ • ${diffTxt} • ${hintTxt}`;
+    }
+
+    function setLiveRoomSetting(key, val) {
+      liveRoomSettings[key] = val;
+      if (key === 'questionCount') {
+        document.querySelectorAll('.lr-chip-q').forEach(btn => {
+          const active = Number(btn.getAttribute('data-lr-q')) === val;
+          btn.className = active
+            ? 'lr-chip-q touch-btn py-1 rounded-lg font-extrabold bg-[#0F766E] text-white'
+            : 'lr-chip-q touch-btn py-1 rounded-lg font-bold bg-[#FAF8F5] text-[#475569] border border-[#E2E8F0]';
+        });
+      } else if (key === 'timeLimitSec') {
+        document.querySelectorAll('.lr-chip-t').forEach(btn => {
+          const active = Number(btn.getAttribute('data-lr-t')) === val;
+          btn.className = active
+            ? 'lr-chip-t touch-btn py-1 rounded-lg font-extrabold bg-[#0F766E] text-white'
+            : 'lr-chip-t touch-btn py-1 rounded-lg font-bold bg-[#FAF8F5] text-[#475569] border border-[#E2E8F0]';
+        });
+      }
+    }
+
+    function toggleLiveRoomDifficulty() {
+      liveRoomSettings.difficulty = liveRoomSettings.difficulty === 'traps' ? 'normal' : 'traps';
+      const btn = document.getElementById('lrDifficultyBtn');
+      if (btn) {
+        if (liveRoomSettings.difficulty === 'traps') {
+          btn.innerText = '🔥 โจทย์: ดักหลอกล้วน';
+          btn.className = 'touch-btn py-1.5 px-2 rounded-lg font-extrabold bg-rose-50 text-rose-700 border border-rose-300 text-center truncate';
+        } else {
+          btn.innerText = '🎯 โจทย์: คละปกติ';
+          btn.className = 'touch-btn py-1.5 px-2 rounded-lg font-bold bg-[#FAF8F5] text-[#334155] border border-[#CBD5E1] text-center truncate';
+        }
+      }
+    }
+
+    function toggleLiveRoomAllowHint() {
+      liveRoomSettings.allowHint = !liveRoomSettings.allowHint;
+      const btn = document.getElementById('lrHintBtn');
+      if (btn) {
+        if (liveRoomSettings.allowHint) {
+          btn.innerText = '😼 50:50: เปิด';
+          btn.className = 'touch-btn py-1.5 px-2 rounded-lg font-bold bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/60 text-center truncate';
+        } else {
+          btn.innerText = '🚫 50:50: ปิด (สดล้วน)';
+          btn.className = 'touch-btn py-1.5 px-2 rounded-lg font-extrabold bg-slate-100 text-slate-700 border border-slate-300 text-center truncate';
+        }
+      }
+    }
+
     async function createLiveBattleRoom() {
       try { if (typeof initAudio === 'function') initAudio(); } catch {}
       clearBattleTimers();
@@ -8255,6 +8370,7 @@
           body: JSON.stringify({
             action: 'create',
             subject: battleSelectedSubject,
+            settings: liveRoomSettings,
             playerId: getLivePlayerId(),
             playerName: myName,
             playerDiv: myDiv
@@ -8267,8 +8383,11 @@
         }
         currentLiveRoomCode = data.room.roomCode;
         currentLiveMatchSeq = data.room.matchSeq || 1;
+        activeLiveRoomSettings = data.room.settings || liveRoomSettings;
         const disp = document.getElementById('liveRoomCodeDisplay');
         if (disp) disp.innerText = currentLiveRoomCode;
+        const sumEl = document.getElementById('liveRoomSettingsSummary');
+        if (sumEl) sumEl.innerText = formatLiveRoomSettingsLabel(data.room.subject, activeLiveRoomSettings);
         const st = document.getElementById('liveRoomWaitStatus');
         if (st) st.innerText = 'กำลังรอเพื่อนกรอกรหัส 6 หลัก...';
         showBattleScreen('battleLiveRoomWait');
@@ -8352,7 +8471,8 @@
     async function shareLiveRoomInvite() {
       if (!currentLiveRoomCode) return;
       const url = `${window.location.origin}/M4Pro?room=${currentLiveRoomCode}`;
-      const txt = `🎮 มาดวลสดสอบเข้า ม.4 กัน! กรอกรหัสห้อง 6 หลัก: ${currentLiveRoomCode} (หรือกดลิงก์เข้าห้องทันที)\n👉 ${url}`;
+      const rules = formatLiveRoomSettingsLabel(battleSelectedSubject, activeLiveRoomSettings || liveRoomSettings);
+      const txt = `🎮 มาดวลสดสอบเข้า ม.4 กัน! รหัสห้อง 6 หลัก: ${currentLiveRoomCode}\n⚙️ กติกา: ${rules}\n👉 กดลิงก์เข้าห้องทันที: ${url}`;
       try {
         if (navigator.share) {
           await navigator.share({ title: `🎮 ดวลสด M4Pro ห้อง ${currentLiveRoomCode}`, text: `กรอกรหัสห้อง 6 หลัก: ${currentLiveRoomCode}`, url });
@@ -8397,7 +8517,7 @@
         locked: false,
         timeLimitMs: room.timeLimitMs || 15000,
         useShield: false,
-        hintsMax: isUserPro ? 3 : 1,
+        hintsMax: room.settings && room.settings.allowHint === false ? 0 : (isUserPro ? 3 : 1),
         hintsUsed: 0,
         hintUsedOnCurrentQ: false,
         combo: 0,

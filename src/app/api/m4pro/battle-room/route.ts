@@ -9,8 +9,15 @@ import {
 
 export const runtime = "nodejs";
 
-const BATTLE_QUESTION_COUNT = 5;
-const QUESTION_TIME_LIMIT_MS = 15_000;
+const DEFAULT_QUESTION_COUNT = 5;
+const DEFAULT_TIME_LIMIT_SEC = 15;
+
+interface RoomMatchSettings {
+  questionCount: 5 | 10 | 15;
+  timeLimitSec: 10 | 15 | 25;
+  difficulty: "normal" | "traps";
+  allowHint: boolean;
+}
 
 interface RoundAnswerEntry {
   picked: number | null;
@@ -22,10 +29,14 @@ interface RoundAnswerEntry {
 }
 
 interface RoomAnswersMap {
-  [qIdx: string]: {
-    host?: RoundAnswerEntry;
-    guest?: RoundAnswerEntry;
-  };
+  _settings?: RoomMatchSettings;
+  [qIdx: string]:
+    | {
+        host?: RoundAnswerEntry;
+        guest?: RoundAnswerEntry;
+      }
+    | RoomMatchSettings
+    | undefined;
 }
 
 interface BattleRoomRow {
@@ -76,19 +87,58 @@ function getPoolBySubject(subject: string): M4Question[] {
   }
 }
 
-function pickRandomQuestionIds(subject: string): number[] {
-  const pool = [...getPoolBySubject(subject)];
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  return pool.slice(0, BATTLE_QUESTION_COUNT).map((q) => q.id);
+function normalizeMatchSettings(raw: unknown): RoomMatchSettings {
+  const obj = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  const qNum = Number(obj.questionCount);
+  const questionCount: 5 | 10 | 15 = qNum === 10 ? 10 : qNum === 15 ? 15 : DEFAULT_QUESTION_COUNT;
+  const tNum = Number(obj.timeLimitSec);
+  const timeLimitSec: 10 | 15 | 25 = tNum === 10 ? 10 : tNum === 25 ? 25 : DEFAULT_TIME_LIMIT_SEC;
+  const difficulty: "normal" | "traps" = obj.difficulty === "traps" ? "traps" : "normal";
+  const allowHint = obj.allowHint === false ? false : true;
+  return { questionCount, timeLimitSec, difficulty, allowHint };
 }
 
-function computeSpeedPoints(isCorrect: boolean, elapsedMs: number): number {
+function getRoomSettings(room: BattleRoomRow): RoomMatchSettings {
+  const ans = room.answers_json && typeof room.answers_json === "object" ? room.answers_json : {};
+  return normalizeMatchSettings(ans._settings);
+}
+
+function getRoundEntry(
+  answers: RoomAnswersMap,
+  idx: number
+): { host?: RoundAnswerEntry; guest?: RoundAnswerEntry } | undefined {
+  const v = answers[String(idx)];
+  if (!v || typeof v !== "object" || "questionCount" in v) return undefined;
+  return v as { host?: RoundAnswerEntry; guest?: RoundAnswerEntry };
+}
+
+function pickRandomQuestionIds(subject: string, settings: RoomMatchSettings): number[] {
+  const basePool = [...getPoolBySubject(subject)];
+  const shuffle = <T,>(arr: T[]) => {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  };
+
+  if (settings.difficulty === "traps") {
+    const traps = shuffle(basePool.filter((q) => q.isTrap));
+    if (traps.length >= settings.questionCount) {
+      return traps.slice(0, settings.questionCount).map((q) => q.id);
+    }
+    const trapIdSet = new Set(traps.map((q) => q.id));
+    const filler = shuffle(basePool.filter((q) => !trapIdSet.has(q.id)));
+    return [...traps, ...filler].slice(0, settings.questionCount).map((q) => q.id);
+  }
+
+  return shuffle(basePool).slice(0, settings.questionCount).map((q) => q.id);
+}
+
+function computeSpeedPoints(isCorrect: boolean, elapsedMs: number, timeLimitMs: number): number {
   if (!isCorrect) return 0;
-  const clamped = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Math.floor(elapsedMs)));
-  const speedRatio = Math.max(0, 1 - clamped / QUESTION_TIME_LIMIT_MS);
+  const clamped = Math.max(400, Math.min(timeLimitMs, Math.floor(elapsedMs)));
+  const speedRatio = Math.max(0, 1 - clamped / timeLimitMs);
   return 500 + Math.round(500 * speedRatio);
 }
 
@@ -117,13 +167,14 @@ function buildClientSnapshot(room: BattleRoomRow, playerId: string) {
   const oppRole: "host" | "guest" = role === "host" ? "guest" : "host";
   const answers: RoomAnswersMap =
     room.answers_json && typeof room.answers_json === "object" ? room.answers_json : {};
+  const settings = getRoomSettings(room);
 
   const qs = (Array.isArray(room.question_ids) ? room.question_ids : [])
     .map((id) => getQuestionById(Number(id)))
     .filter((x): x is M4Question => Boolean(x));
+  const qCount = Math.max(1, qs.length || settings.questionCount);
 
-  const curKey = String(room.current_q);
-  const curRound = answers[curKey] || {};
+  const curRound = getRoundEntry(answers, room.current_q) || {};
   const myRound = curRound[role] || null;
   const oppRound = curRound[oppRole] || null;
   const bothAnsweredCurrent = Boolean(myRound && oppRound);
@@ -131,8 +182,8 @@ function buildClientSnapshot(room: BattleRoomRow, playerId: string) {
   // Compute correct counts
   let myCorrect = 0;
   let oppCorrect = 0;
-  for (let i = 0; i < BATTLE_QUESTION_COUNT; i++) {
-    const r = answers[String(i)];
+  for (let i = 0; i < qCount; i++) {
+    const r = getRoundEntry(answers, i);
     if (r?.[role]?.correct) myCorrect += 1;
     if (r?.[oppRole]?.correct) oppCorrect += 1;
   }
@@ -141,10 +192,12 @@ function buildClientSnapshot(room: BattleRoomRow, playerId: string) {
     roomCode: room.room_code,
     status: room.status,
     subject: room.subject,
+    settings,
+    totalQuestions: qCount,
     matchSeq: room.match_seq || 1,
     role,
     currentQ: room.current_q,
-    timeLimitMs: QUESTION_TIME_LIMIT_MS,
+    timeLimitMs: settings.timeLimitSec * 1000,
     me: {
       name: role === "host" ? room.host_name : room.guest_name || "ผู้ท้าชิง",
       div: role === "host" ? room.host_div : room.guest_div || 5,
@@ -244,7 +297,8 @@ export async function POST(req: NextRequest) {
       const subject = String(body.subject || "all").trim();
       const hostName = sanitizeName(body.playerName, "เจ้าห้อง ม.4");
       const hostDiv = Math.max(1, Math.min(5, Math.floor(Number(body.playerDiv) || 5)));
-      const qIds = pickRandomQuestionIds(subject);
+      const settings = normalizeMatchSettings(body.settings);
+      const qIds = pickRandomQuestionIds(subject, settings);
 
       // Clean up expired rooms opportunistically (non-blocking)
       void admin.from("m4pro_battle_rooms").delete().lt("expires_at", new Date().toISOString());
@@ -264,7 +318,7 @@ export async function POST(req: NextRequest) {
             host_name: hostName,
             host_div: hostDiv,
             current_q: 0,
-            answers_json: {},
+            answers_json: { _settings: settings },
             host_score: 0,
             guest_score: 0,
             expires_at: new Date(Date.now() + 30 * 60_000).toISOString(),
@@ -366,8 +420,18 @@ export async function POST(req: NextRequest) {
     // -----------------------------------------------------
     // 3. HINT (CHEEKY MASCOT 50:50 INSIDE LIVE ROOM)
     // -----------------------------------------------------
+    const roomSettings = getRoomSettings(room);
+    const roomQCount = Math.max(1, (room.question_ids || []).length || roomSettings.questionCount);
+    const roomTimeLimitMs = roomSettings.timeLimitSec * 1000;
+
     if (action === "hint") {
-      const qIndex = Math.max(0, Math.min(BATTLE_QUESTION_COUNT - 1, Math.floor(Number(body.qIndex) || 0)));
+      if (!roomSettings.allowHint) {
+        return NextResponse.json(
+          { ok: false, error: "ห้องนี้เจ้าห้องปิดตัวช่วย 50:50 (ดวลสดล้วน No-Item!)" },
+          { status: 403 }
+        );
+      }
+      const qIndex = Math.max(0, Math.min(roomQCount - 1, Math.floor(Number(body.qIndex) || 0)));
       const qId = Number((room.question_ids || [])[qIndex]);
       const q = getQuestionById(qId);
       if (!q) {
@@ -400,7 +464,7 @@ export async function POST(req: NextRequest) {
     // 4. ANSWER QUESTION IN LIVE ROOM
     // -----------------------------------------------------
     if (action === "answer") {
-      const qIndex = Math.max(0, Math.min(BATTLE_QUESTION_COUNT - 1, Math.floor(Number(body.qIndex) || 0)));
+      const qIndex = Math.max(0, Math.min(roomQCount - 1, Math.floor(Number(body.qIndex) || 0)));
       const qId = Number((room.question_ids || [])[qIndex]);
       const q = getQuestionById(qId);
       if (!q) {
@@ -411,39 +475,41 @@ export async function POST(req: NextRequest) {
         body.selectedIndex === null || body.selectedIndex === undefined
           ? null
           : Number(body.selectedIndex);
-      const elapsedMs = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Number(body.elapsedMs) || QUESTION_TIME_LIMIT_MS));
-      const prevCombo = Math.max(0, Math.min(4, Math.floor(Number(body.prevCombo) || 0)));
+      const elapsedMs = Math.max(400, Math.min(roomTimeLimitMs, Number(body.elapsedMs) || roomTimeLimitMs));
+      const prevCombo = Math.max(0, Math.min(14, Math.floor(Number(body.prevCombo) || 0)));
 
       const answers: RoomAnswersMap =
         room.answers_json && typeof room.answers_json === "object"
           ? JSON.parse(JSON.stringify(room.answers_json))
           : {};
+      if (!answers._settings) answers._settings = roomSettings;
       const key = String(qIndex);
-      if (!answers[key]) answers[key] = {};
+      const roundObj = getRoundEntry(answers, qIndex) || {};
+      answers[key] = roundObj;
 
       // Idempotent guard: if already answered this question, return existing grade
-      let myEntry = answers[key][role];
+      let myEntry = roundObj[role];
       if (!myEntry) {
         const isCorrect = selectedIndex !== null && selectedIndex === q.answerIndex;
         const comboStreak = isCorrect ? prevCombo + 1 : 0;
         const comboBonus = isCorrect ? getComboBonus(comboStreak) : 0;
-        const points = computeSpeedPoints(isCorrect, elapsedMs) + comboBonus;
+        const points = computeSpeedPoints(isCorrect, elapsedMs, roomTimeLimitMs) + comboBonus;
         myEntry = { picked: selectedIndex, elapsedMs, correct: isCorrect, points, comboStreak, comboBonus };
-        answers[key][role] = myEntry;
+        roundObj[role] = myEntry;
       }
 
       // Recalculate totals cleanly from answers map
       let hostScore = 0;
       let guestScore = 0;
-      let allFiveFinished = true;
-      for (let i = 0; i < BATTLE_QUESTION_COUNT; i++) {
-        const r = answers[String(i)];
+      let allQuestionsFinished = true;
+      for (let i = 0; i < roomQCount; i++) {
+        const r = getRoundEntry(answers, i);
         if (r?.host) hostScore += r.host.points || 0;
         if (r?.guest) guestScore += r.guest.points || 0;
-        if (!r?.host || !r?.guest) allFiveFinished = false;
+        if (!r?.host || !r?.guest) allQuestionsFinished = false;
       }
 
-      const nextStatus: "playing" | "finished" = allFiveFinished ? "finished" : "playing";
+      const nextStatus: "playing" | "finished" = allQuestionsFinished ? "finished" : "playing";
 
       const { data: updated, error: updErr } = await admin
         .from("m4pro_battle_rooms")
@@ -482,8 +548,8 @@ export async function POST(req: NextRequest) {
     // 5. ADVANCE TO NEXT QUESTION (IDEMPOTENT)
     // -----------------------------------------------------
     if (action === "advance") {
-      const fromQ = Math.max(0, Math.min(BATTLE_QUESTION_COUNT - 1, Math.floor(Number(body.fromQ) || 0)));
-      if (room.current_q === fromQ && fromQ < BATTLE_QUESTION_COUNT - 1) {
+      const fromQ = Math.max(0, Math.min(roomQCount - 1, Math.floor(Number(body.fromQ) || 0)));
+      if (room.current_q === fromQ && fromQ < roomQCount - 1) {
         const { data: updated } = await admin
           .from("m4pro_battle_rooms")
           .update({
@@ -521,14 +587,14 @@ export async function POST(req: NextRequest) {
       };
 
       if (nextHostRematch && nextGuestRematch) {
-        // Both agreed! Deal 5 fresh questions & start Match #N+1 immediately!
+        // Both agreed! Deal fresh questions with the SAME Match Settings & start Match #N+1 immediately!
         patch = {
           status: "playing",
           match_seq: (room.match_seq || 1) + 1,
-          question_ids: pickRandomQuestionIds(room.subject || "all"),
+          question_ids: pickRandomQuestionIds(room.subject || "all", roomSettings),
           current_q: 0,
           round_started_at: new Date().toISOString(),
-          answers_json: {},
+          answers_json: { _settings: roomSettings },
           host_score: 0,
           guest_score: 0,
           host_rematch: false,
