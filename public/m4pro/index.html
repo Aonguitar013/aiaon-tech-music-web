@@ -437,6 +437,21 @@
         </a>
       </div>
 
+      <!-- ⚔️ 1v1 BATTLE ARENA ENTRY CARD (eFootball × Free Fire Mode) -->
+      <button type="button" id="battleArenaEntryBtn" onclick="openBattleLobby()" class="touch-btn w-full text-left rounded-2xl p-3 bg-gradient-to-r from-[#0F766E] via-[#115E59] to-[#0F172A] text-white shadow-sm border border-[#14B8A6]/40 flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-lg flex-shrink-0" aria-hidden="true">⚔️</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-extrabold text-xs sm:text-sm tracking-tight">ดวล 1v1 ไต่แรงก์ Division</span>
+              <span id="battleEntryDivBadge" class="text-[10px] font-extrabold bg-[#F59E0B] text-[#0F172A] px-2 py-0.5 rounded-full whitespace-nowrap">Div 5 • 0 RP</span>
+            </div>
+            <div class="text-[11px] text-teal-100 truncate mt-0.5">แข่ง 5 ข้อ (15 วิ/ข้อ) ตอบไวได้แต้มเยอะ • <span id="battleEntryTicketsText">ตั๋วฟรี 3/3</span></div>
+          </div>
+        </div>
+        <span class="text-xs font-extrabold bg-white text-[#0F766E] px-3 py-1.5 rounded-xl flex-shrink-0 whitespace-nowrap shadow-xs">เข้าดวล →</span>
+      </button>
+
       <!-- COMPACT EXAM MODE & SUBJECT SELECTOR CARD (Above-the-Fold Optimized) -->
       <div class="editorial-card rounded-2xl p-2.5 space-y-2">
         <!-- Segmented Mode Switcher: M4Pro Quick Modes -->
@@ -1505,6 +1520,220 @@
         <button type="button" onclick="closeMockPreviewModal()" class="touch-btn w-full min-h-[40px] bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] font-semibold text-xs py-2 px-4 rounded-xl">
           ไว้ก่อน กลับไปซ้อมโหมดปกติ
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ⚔️ 1v1 BATTLE ARENA MODAL (eFootball × Free Fire Mode) ==================== -->
+  <div id="battleModal" role="dialog" aria-modal="true" aria-label="สนามดวล 1v1 ไต่แรงก์ M4Pro" class="fixed inset-0 z-[65] bg-[#FAF8F5] hidden flex-col overflow-y-auto">
+    <div class="max-w-lg w-full mx-auto px-4 py-4 flex-1 flex flex-col">
+
+      <!-- SCREEN 1: BATTLE LOBBY (Division Card + Subject + Shield + Start) -->
+      <div id="battleLobby" class="hidden space-y-3.5 pb-6">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-[#0F766E] bg-[#CCFBF1] border border-[#99F6E4] px-3 py-1 rounded-full">
+            ⚔️ M4Pro Battle League • ซีซั่น 1
+          </span>
+          <button type="button" onclick="closeBattleModal()" aria-label="ปิดสนามดวล" class="touch-btn w-10 h-10 rounded-full bg-white border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
+        </div>
+
+        <!-- Division Rank Card -->
+        <div class="rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-[#0F172A] via-[#115E59] to-[#0F766E] text-white shadow-lg relative overflow-hidden">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <div>
+              <div class="text-[11px] font-bold text-teal-200 uppercase tracking-wider">ระดับแรงก์ปัจจุบันของคุณ</div>
+              <div id="battleLobbyDivName" class="text-2xl font-extrabold tracking-tight mt-0.5">Division 5</div>
+              <div id="battleLobbyTierName" class="text-xs font-semibold text-[#FDE68A]">Bronze Challenger</div>
+            </div>
+            <div class="text-right">
+              <div id="battleLobbyRpText" class="font-num tabular-nums text-2xl font-extrabold text-[#FBBF24]">0 RP</div>
+              <div id="battleLobbyRecord" class="text-[11px] text-teal-100 mt-0.5">ชนะ 0 • แพ้ 0 • ชนะรวด 0</div>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] text-teal-100 font-semibold">
+              <span id="battleLobbyNextLabel">อีก 100 RP ขึ้น Division 4</span>
+              <span id="battleLobbyPctLabel" class="font-num tabular-nums">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
+              <div id="battleLobbyProgressBar" class="h-full bg-gradient-to-r from-[#F59E0B] to-[#FDE68A] rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="mt-3.5 pt-3 border-t border-white/15 flex items-center justify-between text-xs">
+            <span class="font-bold text-teal-100">🎟️ ตั๋วลงแข่งวันนี้: <strong id="battleLobbyTickets" class="text-white font-num tabular-nums">3 / 3</strong></span>
+            <span class="font-bold text-[#FDE68A]">🛡️ โล่กันตก: <strong id="battleLobbyShields" class="text-white font-num tabular-nums">1</strong> ใบ</span>
+          </div>
+        </div>
+
+        <!-- Subject Selector for 1v1 -->
+        <div class="editorial-card rounded-2xl p-3.5 space-y-2">
+          <div class="text-xs font-extrabold text-[#0F172A]">📚 เลือกวิชาที่จะลงดวล (5 ข้อ • ข้อละ 15 วินาที):</div>
+          <div class="grid grid-cols-3 gap-1.5" id="battleSubjectGrid">
+            <button type="button" data-bsubj="all" onclick="selectBattleSubject('all')" class="touch-btn min-h-[40px] rounded-xl text-xs font-extrabold bg-[#0F766E] text-white border border-[#0F766E]">📚 รวม 5 วิชา</button>
+            <button type="button" data-bsubj="math" onclick="selectBattleSubject('math')" class="touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]">🧮 คณิต</button>
+            <button type="button" data-bsubj="science" onclick="selectBattleSubject('science')" class="touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]">🔬 วิทย์</button>
+            <button type="button" data-bsubj="english" onclick="selectBattleSubject('english')" class="touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]">🇬🇧 อังกฤษ</button>
+            <button type="button" data-bsubj="thai" onclick="selectBattleSubject('thai')" class="touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]">📖 ไทย</button>
+            <button type="button" data-bsubj="social" onclick="selectBattleSubject('social')" class="touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]">🌏 สังคม</button>
+          </div>
+        </div>
+
+        <!-- Rank Shield Toggle -->
+        <button type="button" id="battleShieldToggleBtn" onclick="toggleBattleShield()" aria-pressed="false" class="touch-btn w-full editorial-card rounded-2xl p-3.5 flex items-center justify-between gap-3 text-left border-2 border-[#E2E8F0]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-xl flex-shrink-0" aria-hidden="true">🛡️</span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-extrabold text-[#0F172A]">เปิดใช้โล่กันแต้มตก (Rank Shield)</div>
+              <div class="text-[11px] text-[#475569]">ถ้าแมตช์นี้แพ้ จะไม่เสีย -10 RP (หักโล่เฉพาะตอนแพ้เท่านั้น)</div>
+            </div>
+          </div>
+          <span id="battleShieldStatePill" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#475569] border border-[#CBD5E1] flex-shrink-0 whitespace-nowrap">ปิดอยู่</span>
+        </button>
+
+        <!-- Rules Mini Card -->
+        <div class="rounded-2xl bg-[#FFFDF7] border border-[#FDE68A] p-3 text-xs text-[#78350F] space-y-1">
+          <div class="font-extrabold text-[#92400E]">⚡ กติกาดวลความเร็ว 1v1:</div>
+          <div>• ตอบถูกไวที่สุดได้สูงสุด <strong>1,000 แต้ม/ข้อ</strong> (ตอบช้าแต้มลดตามเวลา • ผิดได้ 0)</div>
+          <div>• ชนะ <strong>+25 RP</strong> (ชนะรวด 3 ตาติดรับโบนัส <strong>+30 RP!</strong>) • เสมอ <strong>+8 RP</strong> • แพ้ <strong>-10 RP</strong></div>
+        </div>
+
+        <!-- Primary Matchmaking CTA -->
+        <button type="button" id="btnStartBattleMatch" onclick="startBattleMatch()" class="touch-btn w-full min-h-[56px] rounded-2xl bg-[#0F766E] hover:bg-[#115E59] text-white font-extrabold text-base shadow-md flex items-center justify-center gap-2">
+          <span>⚔️</span>
+          <span>จับคู่ดวล 1v1 ทันที!</span>
+        </button>
+
+        <!-- Out of Tickets Upgrade CTA (Shown when 0 tickets left for Free) -->
+        <div id="battleOutOfTicketsBox" class="hidden rounded-2xl bg-[#FEF9EF] border-2 border-[#F59E0B] p-3.5 text-xs space-y-2">
+          <div class="font-extrabold text-[#92400E]">🎟️ ตั๋วดวลฟรีครบ 3/3 แมตช์วันนี้แล้ว!</div>
+          <p class="text-[#78350F]">อัปเกรด <strong>M4Pro PRO (199 ฿)</strong> เพื่อปลดล็อกดวล 1v1 ไม่อั้น + โล่กันตก 3 ใบ + ห้องสอบจำลองเต็มรูปแบบครับ</p>
+          <button type="button" onclick="closeBattleModal(); openProModal(199);" class="touch-btn w-full min-h-[44px] rounded-xl bg-[#F59E0B] text-[#0F172A] font-extrabold text-xs">
+            👑 อัปเกรด M4Pro PRO (199 ฿) — ดวลไม่อั้น!
+          </button>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: MATCHMAKING RADAR + VS CARD -->
+      <div id="battleMatching" class="hidden flex-1 flex flex-col items-center justify-center text-center py-8 space-y-5">
+        <div id="battleRadarSpinner" class="w-24 h-24 rounded-full bg-[#CCFBF1] border-4 border-[#0F766E] flex items-center justify-center text-4xl animate-pulse shadow-lg">
+          ⚔️
+        </div>
+        <div>
+          <div id="battleMatchStatusTitle" class="text-xl font-extrabold text-[#0F172A]">กำลังจับคู่ผู้ท้าชิง...</div>
+          <div id="battleMatchStatusSub" class="text-xs text-[#475569] mt-1">กำลังค้นหาคู่แข่งระดับ Division ใกล้เคียงคุณ</div>
+        </div>
+
+        <!-- VS Reveal Card -->
+        <div id="battleVsCard" class="hidden w-full editorial-card rounded-3xl p-5 border-2 border-[#0F766E] space-y-4">
+          <div class="text-xs font-extrabold text-[#0F766E] uppercase tracking-wider">⚡ พบคู่แข่งแล้ว! เตรียมพร้อมเข้าสนาม</div>
+          <div class="grid grid-cols-3 items-center gap-2">
+            <div class="space-y-1">
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-[#CCFBF1] border-2 border-[#0F766E] flex items-center justify-center text-2xl">🎓</div>
+              <div id="battleVsPlayerName" class="text-xs font-extrabold text-[#0F172A] truncate">คุณ</div>
+              <div id="battleVsPlayerDiv" class="text-[11px] font-bold text-[#0F766E]">Div 5</div>
+            </div>
+            <div class="text-3xl font-extrabold text-[#F59E0B]">VS</div>
+            <div class="space-y-1">
+              <div id="battleVsOppAvatar" class="w-14 h-14 mx-auto rounded-2xl bg-rose-50 border-2 border-rose-400 flex items-center justify-center text-2xl">🔥</div>
+              <div id="battleVsOppName" class="text-xs font-extrabold text-[#0F172A] truncate">คู่แข่ง</div>
+              <div id="battleVsOppDiv" class="text-[11px] font-bold text-rose-700">Div 5</div>
+            </div>
+          </div>
+          <div id="battleCountdownText" class="text-sm font-extrabold text-[#0F766E]">เริ่มใน 2 วินาที...</div>
+        </div>
+      </div>
+
+      <!-- SCREEN 3: LIVE 1v1 SPEED DUEL -->
+      <div id="battleArena" class="hidden flex-1 flex flex-col space-y-3">
+        <!-- Live Scoreboard Header -->
+        <div class="editorial-card rounded-2xl p-3 space-y-2">
+          <div class="grid grid-cols-3 items-center gap-2 text-center">
+            <div class="text-left">
+              <div class="text-[11px] font-bold text-[#0F766E] truncate" id="battleLivePlayerName">คุณ</div>
+              <div id="battleLivePlayerScore" class="font-num tabular-nums text-xl font-extrabold text-[#0F172A]">0</div>
+            </div>
+            <div class="flex flex-col items-center">
+              <span class="text-[11px] font-extrabold bg-[#0F172A] text-white px-2.5 py-0.5 rounded-full font-num tabular-nums">ข้อ <span id="battleQIndex">1</span>/5</span>
+              <span id="battleTimerSec" class="font-num tabular-nums text-lg font-extrabold text-[#0F766E] mt-0.5">15.0s</span>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] font-bold text-rose-700 truncate" id="battleLiveOppName">คู่แข่ง</div>
+              <div id="battleLiveOppScore" class="font-num tabular-nums text-xl font-extrabold text-[#0F172A]">0</div>
+            </div>
+          </div>
+
+          <!-- Smooth 15s Timer Bar -->
+          <div class="w-full h-2 bg-[#F1F5F9] rounded-full overflow-hidden">
+            <div id="battleTimerBar" class="h-full bg-[#0F766E] rounded-full transition-all duration-100" style="width: 100%"></div>
+          </div>
+
+          <!-- Opponent Live Status Pill -->
+          <div class="flex items-center justify-between text-[11px]">
+            <span id="battleQuestionSubjectPill" class="font-bold text-[#0F766E] bg-[#CCFBF1] px-2 py-0.5 rounded-full">คณิตศาสตร์</span>
+            <span id="battleOppStatusPill" class="font-bold text-[#64748B]">⏳ คู่แข่งกำลังคิด...</span>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="exam-sheet no-copy-zone rounded-3xl p-4 space-y-3">
+          <div id="battleQText" class="font-exam text-[16px] sm:text-[17px] font-bold text-[#0F172A] leading-[1.65]"></div>
+          <div id="battleOptions" class="space-y-2"></div>
+        </div>
+
+        <!-- Round Mini-Feedback Banner -->
+        <div id="battleRoundBanner" class="hidden rounded-2xl p-3 text-xs font-bold flex items-center justify-between gap-2">
+          <span id="battleRoundBannerText"></span>
+          <button type="button" onclick="battleAdvanceNext()" class="touch-btn bg-white border border-current px-3 py-1.5 rounded-xl font-extrabold whitespace-nowrap">ข้อต่อไป →</button>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: VICTORY / BOOYAH! RESULT -->
+      <div id="battleResult" class="hidden space-y-4 pb-8">
+        <div id="battleOutcomeCard" class="rounded-3xl p-5 text-center shadow-lg border-2">
+          <div id="battleOutcomeEmoji" class="text-5xl mb-2">🏆</div>
+          <h3 id="battleOutcomeTitle" class="text-2xl font-extrabold">VICTORY! คุณชนะแล้ว!</h3>
+          <p id="battleOutcomeSub" class="text-xs sm:text-sm font-semibold mt-1"></p>
+
+          <!-- Score Comparison -->
+          <div class="grid grid-cols-2 gap-3 mt-4">
+            <div class="rounded-2xl bg-white/90 border border-[#E2E8F0] p-3 text-[#0F172A]">
+              <div class="text-[11px] font-bold text-[#0F766E]">คะแนนของคุณ</div>
+              <div id="battleResPlayerScore" class="font-num tabular-nums text-2xl font-extrabold">0</div>
+              <div id="battleResPlayerMeta" class="text-[11px] text-[#475569]">ถูก 0/5 ข้อ</div>
+            </div>
+            <div class="rounded-2xl bg-white/90 border border-[#E2E8F0] p-3 text-[#0F172A]">
+              <div id="battleResOppName" class="text-[11px] font-bold text-rose-700 truncate">คู่แข่ง</div>
+              <div id="battleResOppScore" class="font-num tabular-nums text-2xl font-extrabold">0</div>
+              <div id="battleResOppMeta" class="text-[11px] text-[#475569]">ถูก 0/5 ข้อ</div>
+            </div>
+          </div>
+
+          <!-- RP & Division Delta Pill -->
+          <div id="battleRpResultPill" class="mt-3.5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0F172A] text-white text-xs font-extrabold">
+            +25 RP • Division 5
+          </div>
+          <div id="battlePromotedBanner" class="hidden mt-2.5 rounded-xl bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E] px-3 py-2 text-xs font-extrabold">
+            🎉 เลื่อนชั้นขึ้น Division ใหม่แล้ว! ยอดเยี่ยมมาก!
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="openBattleLobby()" class="touch-btn min-h-[48px] rounded-2xl bg-[#0F766E] hover:bg-[#115E59] text-white font-extrabold text-sm">
+            ⚔️ ดวลตาต่อไป
+          </button>
+          <button type="button" onclick="closeBattleModal()" class="touch-btn min-h-[48px] rounded-2xl bg-white border border-[#CBD5E1] text-[#334155] font-bold text-sm">
+            กลับหน้าซ้อมเดี่ยว
+          </button>
+        </div>
+
+        <!-- 4D Wrong Question Review -->
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-[#0F172A]">📖 สรุปเฉลย 4 มิติ (ทบทวนข้อที่พลาดจากแมตช์นี้):</div>
+          <div id="battleWrongReview" class="space-y-2"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -5862,6 +6091,575 @@
         showToast('⚠️ โหลดชุดติวซ่อมไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'warning');
       }
     }
+
+    // ==================== ⚔️ 1v1 BATTLE ARENA ENGINE (eFootball × Free Fire Mode) ====================
+    const BATTLE_LOCAL_KEY = 'm4pro_battle_state_v1';
+    const BATTLE_DIVISIONS = [
+      { div: 5, name: 'Division 5', tier: 'Bronze Challenger', minRp: 0, nextRp: 100 },
+      { div: 4, name: 'Division 4', tier: 'Silver Tactician', minRp: 100, nextRp: 250 },
+      { div: 3, name: 'Division 3', tier: 'Gold Striker', minRp: 250, nextRp: 450 },
+      { div: 2, name: 'Division 2', tier: 'Platinum Ace', minRp: 450, nextRp: 700 },
+      { div: 1, name: 'Division 1', tier: 'Grandmaster ม.4', minRp: 700, nextRp: null }
+    ];
+
+    function getBattleDivInfo(rp) {
+      const safe = Math.max(0, Math.floor(Number(rp) || 0));
+      for (let i = BATTLE_DIVISIONS.length - 1; i >= 0; i--) {
+        if (safe >= BATTLE_DIVISIONS[i].minRp) return BATTLE_DIVISIONS[i];
+      }
+      return BATTLE_DIVISIONS[0];
+    }
+
+    function loadLocalBattleState() {
+      const today = new Date().toISOString().slice(0, 10);
+      try {
+        const raw = JSON.parse(localStorage.getItem(BATTLE_LOCAL_KEY) || '{}');
+        const sameDay = raw.ticketDate === today;
+        return {
+          rp: Math.max(0, Math.floor(Number(raw.rp) || 0)),
+          wins: Math.max(0, Math.floor(Number(raw.wins) || 0)),
+          losses: Math.max(0, Math.floor(Number(raw.losses) || 0)),
+          draws: Math.max(0, Math.floor(Number(raw.draws) || 0)),
+          winStreak: Math.max(0, Math.floor(Number(raw.winStreak) || 0)),
+          bestStreak: Math.max(0, Math.floor(Number(raw.bestStreak) || 0)),
+          shields: typeof raw.shields === 'number' ? Math.max(0, raw.shields) : (isUserPro ? 3 : 1),
+          ticketDate: today,
+          ticketsUsed: sameDay ? Math.max(0, Math.floor(Number(raw.ticketsUsed) || 0)) : 0
+        };
+      } catch {
+        return { rp: 0, wins: 0, losses: 0, draws: 0, winStreak: 0, bestStreak: 0, shields: 1, ticketDate: today, ticketsUsed: 0 };
+      }
+    }
+
+    function saveLocalBattleState(st) {
+      try { localStorage.setItem(BATTLE_LOCAL_KEY, JSON.stringify(st)); } catch {}
+    }
+
+    let battleState = loadLocalBattleState();
+    let battleSelectedSubject = 'all';
+    let battleUseShield = false;
+    let battleMatch = null; // { token, qs, opp, idx, playerScore, oppScore, results, wrongList, timerId, oppTimerId, qStartAt, locked, timeLimitMs }
+
+    function updateBattleEntryBadge() {
+      const divInfo = getBattleDivInfo(battleState.rp);
+      const badgeEl = document.getElementById('battleEntryDivBadge');
+      if (badgeEl) badgeEl.innerText = `Div ${divInfo.div} • ${battleState.rp} RP`;
+      const tEl = document.getElementById('battleEntryTicketsText');
+      if (tEl) {
+        if (isUserPro) {
+          tEl.innerText = '👑 PRO ดวลไม่อั้น (∞)';
+        } else {
+          const left = Math.max(0, 3 - (battleState.ticketsUsed || 0));
+          tEl.innerText = `ตั๋วฟรี ${left}/3`;
+        }
+      }
+    }
+
+    async function refreshBattleProfile() {
+      try {
+        const res = await fetch('/api/m4pro/battle', { credentials: 'same-origin', cache: 'no-store' });
+        const data = await res.json().catch(() => null);
+        if (data && data.ok && data.authenticated && data.battle) {
+          battleState = {
+            ...battleState,
+            rp: data.battle.rp,
+            wins: data.battle.wins,
+            losses: data.battle.losses,
+            draws: data.battle.draws,
+            winStreak: data.battle.winStreak,
+            bestStreak: data.battle.bestStreak,
+            shields: data.battle.shields,
+            ticketsUsed: isUserPro ? 0 : Math.max(0, 3 - (data.battle.ticketsLeft ?? 3))
+          };
+          saveLocalBattleState(battleState);
+        }
+      } catch {}
+      updateBattleEntryBadge();
+      renderBattleLobbyUI();
+    }
+
+    function showBattleScreen(id) {
+      ['battleLobby', 'battleMatching', 'battleArena', 'battleResult'].forEach(s => {
+        const el = document.getElementById(s);
+        if (el) el.classList.toggle('hidden', s !== id);
+      });
+    }
+
+    function renderBattleLobbyUI() {
+      const divInfo = getBattleDivInfo(battleState.rp);
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.innerText = txt; };
+      setTxt('battleLobbyDivName', divInfo.name);
+      setTxt('battleLobbyTierName', divInfo.tier);
+      setTxt('battleLobbyRpText', `${battleState.rp} RP`);
+      setTxt('battleLobbyRecord', `ชนะ ${battleState.wins} • แพ้ ${battleState.losses} • ชนะรวด ${battleState.winStreak}`);
+
+      if (divInfo.nextRp !== null) {
+        const span = Math.max(1, divInfo.nextRp - divInfo.minRp);
+        const prog = Math.min(100, Math.max(0, Math.round(((battleState.rp - divInfo.minRp) / span) * 100)));
+        setTxt('battleLobbyNextLabel', `อีก ${Math.max(0, divInfo.nextRp - battleState.rp)} RP ขึ้น Division ${divInfo.div - 1}`);
+        setTxt('battleLobbyPctLabel', `${prog}%`);
+        const bar = document.getElementById('battleLobbyProgressBar');
+        if (bar) bar.style.width = `${prog}%`;
+      } else {
+        setTxt('battleLobbyNextLabel', '👑 ระดับสูงสุด Grandmaster ม.4!');
+        setTxt('battleLobbyPctLabel', 'MAX');
+        const bar = document.getElementById('battleLobbyProgressBar');
+        if (bar) bar.style.width = '100%';
+      }
+
+      const ticketsLeft = isUserPro ? 999 : Math.max(0, 3 - (battleState.ticketsUsed || 0));
+      setTxt('battleLobbyTickets', isUserPro ? '∞ (PRO)' : `${ticketsLeft} / 3`);
+      setTxt('battleLobbyShields', String(battleState.shields));
+
+      const outBox = document.getElementById('battleOutOfTicketsBox');
+      const startBtn = document.getElementById('btnStartBattleMatch');
+      if (outBox && startBtn) {
+        const exhausted = !isUserPro && ticketsLeft <= 0;
+        outBox.classList.toggle('hidden', !exhausted);
+        startBtn.classList.toggle('hidden', exhausted);
+      }
+
+      if (battleState.shields <= 0) battleUseShield = false;
+      updateBattleShieldUI();
+    }
+
+    function openBattleLobby() {
+      clearBattleTimers();
+      const modal = document.getElementById('battleModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      renderBattleLobbyUI();
+      showBattleScreen('battleLobby');
+      refreshBattleProfile();
+    }
+
+    function closeBattleModal() {
+      clearBattleTimers();
+      const modal = document.getElementById('battleModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      battleMatch = null;
+      updateBattleEntryBadge();
+    }
+
+    function selectBattleSubject(subj) {
+      battleSelectedSubject = subj;
+      document.querySelectorAll('#battleSubjectGrid button[data-bsubj]').forEach(btn => {
+        const active = btn.getAttribute('data-bsubj') === subj;
+        btn.className = active
+          ? 'touch-btn min-h-[40px] rounded-xl text-xs font-extrabold bg-[#0F766E] text-white border border-[#0F766E]'
+          : 'touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]';
+      });
+    }
+
+    function updateBattleShieldUI() {
+      const btn = document.getElementById('battleShieldToggleBtn');
+      const pill = document.getElementById('battleShieldStatePill');
+      if (!btn || !pill) return;
+      btn.setAttribute('aria-pressed', battleUseShield ? 'true' : 'false');
+      if (battleUseShield) {
+        btn.className = 'touch-btn w-full editorial-card rounded-2xl p-3.5 flex items-center justify-between gap-3 text-left border-2 border-[#0F766E] bg-[#CCFBF1]/40';
+        pill.className = 'text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#0F766E] text-white flex-shrink-0 whitespace-nowrap';
+        pill.innerText = 'เปิดใช้งาน ✓';
+      } else {
+        btn.className = 'touch-btn w-full editorial-card rounded-2xl p-3.5 flex items-center justify-between gap-3 text-left border-2 border-[#E2E8F0]';
+        pill.className = 'text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#475569] border border-[#CBD5E1] flex-shrink-0 whitespace-nowrap';
+        pill.innerText = battleState.shields > 0 ? 'ปิดอยู่' : 'หมด (0 ใบ)';
+      }
+    }
+
+    function toggleBattleShield() {
+      if (battleState.shields <= 0) {
+        showToast('🛡️ โล่กันแต้มตกหมดแล้ว (อัปเกรด PRO เพื่อรับเพิ่ม 3 ใบครับ)', 'warning');
+        return;
+      }
+      battleUseShield = !battleUseShield;
+      updateBattleShieldUI();
+    }
+
+    function clearBattleTimers() {
+      if (battleMatch) {
+        if (battleMatch.timerId) clearInterval(battleMatch.timerId);
+        if (battleMatch.oppTimerId) clearTimeout(battleMatch.oppTimerId);
+        if (battleMatch.nextTimerId) clearTimeout(battleMatch.nextTimerId);
+      }
+    }
+
+    async function startBattleMatch() {
+      if (!isUserPro && (battleState.ticketsUsed || 0) >= 3) {
+        renderBattleLobbyUI();
+        return;
+      }
+      showBattleScreen('battleMatching');
+      const vsCard = document.getElementById('battleVsCard');
+      const spinner = document.getElementById('battleRadarSpinner');
+      if (vsCard) vsCard.classList.add('hidden');
+      if (spinner) spinner.classList.remove('hidden');
+
+      try {
+        const res = await fetch('/api/m4pro/battle', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'start',
+            subject: battleSelectedSubject,
+            useShield: battleUseShield
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          showToast(data?.error || 'ไม่สามารถเริ่มแมตช์ดวลได้ กรุณาลองใหม่', 'warning');
+          openBattleLobby();
+          return;
+        }
+
+        if (!isUserPro) {
+          battleState.ticketsUsed = (battleState.ticketsUsed || 0) + 1;
+          saveLocalBattleState(battleState);
+          updateBattleEntryBadge();
+        }
+
+        battleMatch = {
+          token: data.matchToken,
+          qs: data.questions,
+          opp: data.opponent,
+          idx: 0,
+          playerScore: 0,
+          oppScore: 0,
+          results: [],
+          wrongList: [],
+          timerId: null,
+          oppTimerId: null,
+          nextTimerId: null,
+          qStartAt: 0,
+          locked: false,
+          timeLimitMs: data.timeLimitMs || 15000,
+          useShield: Boolean(data.useShield)
+        };
+
+        const myName = (candidateName || 'คุณ').replace(' (คุณเอง)', '');
+        const myDiv = getBattleDivInfo(battleState.rp).div;
+        document.getElementById('battleVsPlayerName').innerText = myName;
+        document.getElementById('battleVsPlayerDiv').innerText = `Division ${myDiv}`;
+        document.getElementById('battleVsOppAvatar').innerText = data.opponent.avatar || '🔥';
+        document.getElementById('battleVsOppName').innerText = data.opponent.name;
+        document.getElementById('battleVsOppDiv').innerText = `Division ${data.opponent.div}`;
+        document.getElementById('battleLivePlayerName').innerText = myName;
+        document.getElementById('battleLiveOppName').innerText = data.opponent.name;
+
+        setTimeout(() => {
+          if (!battleMatch) return;
+          if (spinner) spinner.classList.add('hidden');
+          if (vsCard) vsCard.classList.remove('hidden');
+          setTimeout(() => {
+            if (!battleMatch) return;
+            showBattleScreen('battleArena');
+            renderBattleQuestion();
+          }, 1500);
+        }, 900);
+      } catch (err) {
+        console.error('Start battle error:', err);
+        showToast('เชื่อมต่อเซิร์ฟเวอร์ดวลไม่ได้ กรุณาลองใหม่', 'warning');
+        openBattleLobby();
+      }
+    }
+
+    function renderBattleQuestion() {
+      if (!battleMatch) return;
+      clearBattleTimers();
+      const q = battleMatch.qs[battleMatch.idx];
+      if (!q) { finishBattleMatch(); return; }
+
+      battleMatch.locked = false;
+      battleMatch.qStartAt = Date.now();
+
+      document.getElementById('battleQIndex').innerText = String(battleMatch.idx + 1);
+      document.getElementById('battleLivePlayerScore').innerText = String(battleMatch.playerScore);
+      document.getElementById('battleLiveOppScore').innerText = String(battleMatch.oppScore);
+      document.getElementById('battleQuestionSubjectPill').innerText = q.category || 'ม.4';
+      document.getElementById('battleQText').innerText = q.question;
+
+      const oppPill = document.getElementById('battleOppStatusPill');
+      if (oppPill) {
+        oppPill.className = 'font-bold text-[#64748B]';
+        oppPill.innerText = '⏳ คู่แข่งกำลังคิด...';
+      }
+      const banner = document.getElementById('battleRoundBanner');
+      if (banner) banner.classList.add('hidden');
+
+      const optWrap = document.getElementById('battleOptions');
+      optWrap.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.id = `battleOpt-${i}`;
+        b.className = 'touch-btn w-full min-h-[48px] text-left bg-[#FAF8F5] hover:bg-[#CCFBF1]/50 border-2 border-[#E2E8F0] hover:border-[#0F766E] rounded-2xl px-3.5 py-2.5 text-sm font-exam font-semibold text-[#0F172A] transition-all';
+        b.innerText = opt;
+        b.onclick = () => submitBattleAnswer(i);
+        optWrap.appendChild(b);
+      });
+
+      // Live Opponent "Answered!" indicator
+      const oppMs = (battleMatch.opp.answerTimesMs && battleMatch.opp.answerTimesMs[battleMatch.idx]) || 5000;
+      battleMatch.oppTimerId = setTimeout(() => {
+        if (!battleMatch || battleMatch.locked) return;
+        if (oppPill) {
+          oppPill.className = 'font-extrabold text-amber-700';
+          oppPill.innerText = `⚡ ${battleMatch.opp.name} ตอบแล้ว!`;
+        }
+      }, oppMs);
+
+      // 15-second countdown bar
+      const limit = battleMatch.timeLimitMs;
+      battleMatch.timerId = setInterval(() => {
+        if (!battleMatch || battleMatch.locked) return;
+        const elapsed = Date.now() - battleMatch.qStartAt;
+        const left = Math.max(0, limit - elapsed);
+        const pct = Math.max(0, (left / limit) * 100);
+        const secEl = document.getElementById('battleTimerSec');
+        const barEl = document.getElementById('battleTimerBar');
+        if (secEl) {
+          secEl.innerText = (left / 1000).toFixed(1) + 's';
+          secEl.className = 'font-num tabular-nums text-lg font-extrabold mt-0.5 ' + (left < 4000 ? 'text-rose-600' : left < 8000 ? 'text-amber-600' : 'text-[#0F766E]');
+        }
+        if (barEl) {
+          barEl.style.width = pct + '%';
+          barEl.className = 'h-full rounded-full transition-all duration-100 ' + (left < 4000 ? 'bg-rose-500' : left < 8000 ? 'bg-amber-500' : 'bg-[#0F766E]');
+        }
+        if (left <= 0) {
+          submitBattleAnswer(null);
+        }
+      }, 100);
+    }
+
+    async function submitBattleAnswer(selectedIndex) {
+      if (!battleMatch || battleMatch.locked) return;
+      battleMatch.locked = true;
+      clearBattleTimers();
+
+      const q = battleMatch.qs[battleMatch.idx];
+      const elapsedMs = Math.min(battleMatch.timeLimitMs, Math.max(400, Date.now() - battleMatch.qStartAt));
+      battleMatch.results.push({ questionId: q.id, selectedIndex, elapsedMs });
+
+      try {
+        const res = await fetch('/api/m4pro/battle', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'answer',
+            matchToken: battleMatch.token,
+            questionId: q.id,
+            selectedIndex,
+            elapsedMs
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          battleAdvanceNext();
+          return;
+        }
+
+        battleMatch.playerScore += data.playerPoints || 0;
+        battleMatch.oppScore += (data.opponent && data.opponent.points) || 0;
+        document.getElementById('battleLivePlayerScore').innerText = String(battleMatch.playerScore);
+        document.getElementById('battleLiveOppScore').innerText = String(battleMatch.oppScore);
+
+        // Highlight options
+        for (let i = 0; i < 4; i++) {
+          const b = document.getElementById(`battleOpt-${i}`);
+          if (!b) continue;
+          b.disabled = true;
+          if (i === data.answerIndex) {
+            b.className = 'w-full min-h-[48px] text-left bg-emerald-50 border-2 border-emerald-500 text-emerald-900 rounded-2xl px-3.5 py-2.5 text-sm font-exam font-bold';
+          } else if (i === selectedIndex) {
+            b.className = 'w-full min-h-[48px] text-left bg-rose-50 border-2 border-rose-500 text-rose-800 rounded-2xl px-3.5 py-2.5 text-sm font-exam font-semibold';
+          }
+        }
+
+        if (data.isCorrect) {
+          if (typeof playCorrectSound === 'function') playCorrectSound();
+        } else {
+          if (typeof playWrongSound === 'function') playWrongSound();
+          battleMatch.wrongList.push({
+            q,
+            picked: selectedIndex,
+            answerIndex: data.answerIndex,
+            legalRef: data.legalRef,
+            aiExplanation: data.aiExplanation
+          });
+        }
+
+        const oppPts = (data.opponent && data.opponent.points) || 0;
+        const banner = document.getElementById('battleRoundBanner');
+        const bTxt = document.getElementById('battleRoundBannerText');
+        if (banner && bTxt) {
+          banner.classList.remove('hidden');
+          if (data.isCorrect) {
+            banner.className = 'rounded-2xl p-3 text-xs font-bold flex items-center justify-between gap-2 bg-emerald-50 border border-emerald-300 text-emerald-900';
+            bTxt.innerText = `✅ ถูกต้อง! +${data.playerPoints} แต้ม (${(elapsedMs / 1000).toFixed(1)} วิ) | คู่แข่ง +${oppPts}`;
+          } else {
+            banner.className = 'rounded-2xl p-3 text-xs font-bold flex items-center justify-between gap-2 bg-rose-50 border border-rose-300 text-rose-900';
+            bTxt.innerText = `${selectedIndex === null ? '⏰ หมดเวลา!' : '❌ พลาด!'} +0 แต้ม | คู่แข่ง +${oppPts}`;
+          }
+        }
+
+        battleMatch.nextTimerId = setTimeout(() => battleAdvanceNext(), 1650);
+      } catch {
+        battleAdvanceNext();
+      }
+    }
+
+    function battleAdvanceNext() {
+      if (!battleMatch) return;
+      clearBattleTimers();
+      battleMatch.idx += 1;
+      if (battleMatch.idx >= battleMatch.qs.length) {
+        finishBattleMatch();
+      } else {
+        renderBattleQuestion();
+      }
+    }
+
+    async function finishBattleMatch() {
+      if (!battleMatch) return;
+      clearBattleTimers();
+      const m = battleMatch;
+
+      try {
+        const res = await fetch('/api/m4pro/battle', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'finish',
+            matchToken: m.token,
+            results: m.results
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          showToast('สรุปผลดวลไม่สำเร็จ กรุณาลองใหม่', 'warning');
+          openBattleLobby();
+          return;
+        }
+
+        // Update local & state (supports both authenticated & guest smoothly)
+        const prevDivLocal = getBattleDivInfo(battleState.rp);
+        if (cloudUser && data.battle) {
+          battleState = {
+            ...battleState,
+            rp: data.battle.rp,
+            wins: data.battle.wins,
+            losses: data.battle.losses,
+            draws: data.battle.draws,
+            winStreak: data.battle.winStreak,
+            bestStreak: data.battle.bestStreak,
+            shields: data.battle.shields
+          };
+        } else {
+          // Guest local RP update
+          let delta = data.rpDelta;
+          let shieldUsed = false;
+          if (data.outcome === 'loss' && m.useShield && battleState.shields > 0) {
+            delta = 0;
+            shieldUsed = true;
+            battleState.shields -= 1;
+          }
+          battleState.rp = Math.max(0, battleState.rp + delta);
+          if (data.outcome === 'win') {
+            battleState.wins += 1;
+            battleState.winStreak += 1;
+            battleState.bestStreak = Math.max(battleState.bestStreak, battleState.winStreak);
+          } else if (data.outcome === 'loss') {
+            battleState.losses += 1;
+            battleState.winStreak = 0;
+          } else {
+            battleState.draws += 1;
+          }
+          data.shieldTriggered = shieldUsed;
+          data.rpDelta = delta;
+        }
+        saveLocalBattleState(battleState);
+        updateBattleEntryBadge();
+
+        const nextDiv = getBattleDivInfo(battleState.rp);
+        const promoted = nextDiv.div < prevDivLocal.div;
+
+        const card = document.getElementById('battleOutcomeCard');
+        const emoji = document.getElementById('battleOutcomeEmoji');
+        const title = document.getElementById('battleOutcomeTitle');
+        const sub = document.getElementById('battleOutcomeSub');
+        const fastStr = data.fastestMs ? ` • ตอบไวสุด ${(data.fastestMs / 1000).toFixed(1)} วิ` : '';
+
+        if (data.outcome === 'win') {
+          card.className = 'rounded-3xl p-5 text-center shadow-lg border-2 bg-gradient-to-b from-[#FEF9EF] to-[#ECFDF5] border-[#10B981] text-[#065F46]';
+          emoji.innerText = battleState.winStreak >= 3 ? '🔥🏆' : '🏆';
+          title.innerText = battleState.winStreak >= 3 ? `VICTORY! ชนะรวด ${battleState.winStreak} ตาติด!` : 'VICTORY! คุณชนะแมตช์นี้!';
+          sub.innerText = `ยอดเยี่ยมมากครับว่าที่นักเรียน ม.4${fastStr}`;
+          if (typeof playFanfareSound === 'function') playFanfareSound();
+          if (typeof triggerGoldConfetti === 'function') triggerGoldConfetti();
+        } else if (data.outcome === 'draw') {
+          card.className = 'rounded-3xl p-5 text-center shadow-lg border-2 bg-[#FEF9EF] border-[#F59E0B] text-[#78350F]';
+          emoji.innerText = '🤝';
+          title.innerText = 'DRAW! เสมอกันสุดมันส์!';
+          sub.innerText = `สูสีมาก ลองดวลอีกรอบเพื่อคว้าชัย${fastStr}`;
+        } else {
+          card.className = 'rounded-3xl p-5 text-center shadow-lg border-2 bg-rose-50 border-rose-300 text-rose-900';
+          emoji.innerText = data.shieldTriggered ? '🛡️' : '💪';
+          title.innerText = data.shieldTriggered ? 'โล่กันแต้มตกช่วยไว้ได้!' : 'DEFEAT — เกือบชนะแล้ว!';
+          sub.innerText = data.shieldTriggered
+            ? 'แมตช์นี้แพ้แต่โล่ป้องกันไม่ให้เสีย RP เรียบร้อย ทวนข้อที่พลาดแล้วแก้มือเลย!'
+            : `ทวนเฉลย 4 มิติข้อที่พลาดด้านล่าง แล้วกดแก้มือได้เลยครับ${fastStr}`;
+        }
+
+        document.getElementById('battleResPlayerScore').innerText = String(data.playerScore);
+        document.getElementById('battleResPlayerMeta').innerText = `ถูก ${data.playerCorrect}/5 ข้อ`;
+        document.getElementById('battleResOppName').innerText = m.opp.name;
+        document.getElementById('battleResOppScore').innerText = String(data.opponentScore);
+        document.getElementById('battleResOppMeta').innerText = `ถูก ${data.opponentCorrect}/5 ข้อ`;
+
+        const sign = data.rpDelta > 0 ? `+${data.rpDelta}` : String(data.rpDelta);
+        document.getElementById('battleRpResultPill').innerText = `${sign} RP • ${nextDiv.name} (${battleState.rp} RP)`;
+        const promoEl = document.getElementById('battlePromotedBanner');
+        if (promoEl) {
+          promoEl.classList.toggle('hidden', !promoted);
+          if (promoted) promoEl.innerText = `🎉 เลื่อนชั้นขึ้น ${nextDiv.name} (${nextDiv.tier}) แล้ว!`;
+        }
+
+        // Render 4D Wrong Review
+        const rev = document.getElementById('battleWrongReview');
+        rev.innerHTML = '';
+        if (m.wrongList.length === 0) {
+          rev.innerHTML = '<div class="editorial-card rounded-2xl p-4 text-xs text-emerald-700 font-bold">🎉 สุดยอด! ตอบถูกครบ 5/5 ข้อ ไม่มีข้อพลาดเลย!</div>';
+        } else {
+          m.wrongList.forEach(({ q, picked, answerIndex, aiExplanation }) => {
+            const box = document.createElement('div');
+            box.className = 'editorial-card rounded-2xl p-3.5 text-xs space-y-1.5';
+            const qt = document.createElement('div'); qt.className = 'font-bold text-[#0F172A] text-sm'; qt.innerText = q.question;
+            const ok = document.createElement('div'); ok.className = 'text-emerald-700 font-bold'; ok.innerText = '✓ เฉลย: ' + (q.options[answerIndex] || '');
+            const pk = document.createElement('div'); pk.className = 'text-rose-700'; pk.innerText = picked === null ? '✕ หมดเวลา' : '✕ คุณตอบ: ' + (q.options[picked] || '');
+            const tr = document.createElement('div'); tr.className = 'bg-[#FEF9EF] border border-[#FDE68A] text-[#78350F] p-2 rounded-xl'; tr.innerText = '💡 ' + (aiExplanation?.tutorTrick || aiExplanation?.correct || '');
+            box.append(qt, ok, pk, tr);
+            rev.appendChild(box);
+          });
+        }
+
+        showBattleScreen('battleResult');
+      } catch (err) {
+        console.error('Finish battle error:', err);
+        openBattleLobby();
+      }
+    }
+
+    // Initialize Battle Badge on load
+    setTimeout(() => { updateBattleEntryBadge(); refreshBattleProfile(); }, 600);
+
   </script>
 
 </body>

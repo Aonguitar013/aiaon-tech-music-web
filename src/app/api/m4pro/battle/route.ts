@@ -1,0 +1,582 @@
+import crypto from "node:crypto";
+import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@/utils/supabase/server";
+import {
+  CORE_QUESTIONS,
+  getQuestionById,
+  stripAnswer,
+  type M4Question,
+} from "@/data/m4pro/questions";
+import { getTodayDateStr } from "@/utils/m4pro/quotaCookie";
+
+export const runtime = "nodejs";
+
+const FREE_DAILY_TICKETS = 3;
+const BATTLE_QUESTION_COUNT = 5;
+const QUESTION_TIME_LIMIT_MS = 15_000;
+
+export interface DivisionInfo {
+  div: number;
+  name: string;
+  tier: string;
+  minRp: number;
+  nextRp: number | null;
+  color: string;
+}
+
+const DIVISIONS: DivisionInfo[] = [
+  { div: 5, name: "Division 5", tier: "Bronze Challenger", minRp: 0, nextRp: 100, color: "#B45309" },
+  { div: 4, name: "Division 4", tier: "Silver Tactician", minRp: 100, nextRp: 250, color: "#475569" },
+  { div: 3, name: "Division 3", tier: "Gold Striker", minRp: 250, nextRp: 450, color: "#D97706" },
+  { div: 2, name: "Division 2", tier: "Platinum Ace", minRp: 450, nextRp: 700, color: "#0F766E" },
+  { div: 1, name: "Division 1", tier: "Grandmaster M.4", minRp: 700, nextRp: null, color: "#7C3AED" },
+];
+
+function getDivisionForRp(rp: number): DivisionInfo {
+  const safe = Math.max(0, Math.floor(rp));
+  for (let i = DIVISIONS.length - 1; i >= 0; i--) {
+    if (safe >= DIVISIONS[i].minRp) return DIVISIONS[i];
+  }
+  return DIVISIONS[0];
+}
+
+interface BattleProfileState {
+  rp: number;
+  wins: number;
+  losses: number;
+  draws: number;
+  winStreak: number;
+  bestStreak: number;
+  shields: number;
+  ticketDate: string;
+  ticketsUsed: number;
+}
+
+function normalizeBattleState(statsJson: unknown, isPro: boolean): BattleProfileState {
+  const today = getTodayDateStr();
+  const root =
+    statsJson && typeof statsJson === "object"
+      ? (statsJson as Record<string, unknown>)
+      : {};
+  const b =
+    root.battle && typeof root.battle === "object"
+      ? (root.battle as Record<string, unknown>)
+      : {};
+
+  const sameDay = b.ticketDate === today;
+  const defaultShields = isPro ? 3 : 1;
+  return {
+    rp: Math.max(0, Math.floor(Number(b.rp) || 0)),
+    wins: Math.max(0, Math.floor(Number(b.wins) || 0)),
+    losses: Math.max(0, Math.floor(Number(b.losses) || 0)),
+    draws: Math.max(0, Math.floor(Number(b.draws) || 0)),
+    winStreak: Math.max(0, Math.floor(Number(b.winStreak) || 0)),
+    bestStreak: Math.max(0, Math.floor(Number(b.bestStreak) || 0)),
+    shields:
+      typeof b.shields === "number" && Number.isFinite(b.shields)
+        ? Math.max(0, Math.floor(b.shields))
+        : defaultShields,
+    ticketDate: today,
+    ticketsUsed: sameDay ? Math.max(0, Math.floor(Number(b.ticketsUsed) || 0)) : 0,
+  };
+}
+
+interface OpponentStep {
+  qId: number;
+  correct: boolean;
+  picked: number;
+  elapsedMs: number;
+  points: number;
+}
+
+interface MatchTokenPayload {
+  uid: string;
+  qIds: number[];
+  oppName: string;
+  oppDiv: number;
+  oppAvatar: string;
+  oppSteps: OpponentStep[];
+  useShield: boolean;
+  createdAt: number;
+}
+
+function getSigningKey(): Buffer {
+  const seed =
+    process.env.M4PRO_QUOTA_SECRET ||
+    process.env.KRURANK_QUOTA_SECRET ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    "m4pro-battle-dev";
+  return crypto.createHash("sha256").update(`m4pro-battle-v1:${seed}`).digest();
+}
+
+function signMatchToken(payload: MatchTokenPayload): string {
+  const b64 = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
+  const sig = crypto.createHmac("sha256", getSigningKey()).update(b64).digest("base64url");
+  return `${b64}.${sig}`;
+}
+
+function verifyMatchToken(token: string): MatchTokenPayload | null {
+  if (!token || !token.includes(".")) return null;
+  const idx = token.lastIndexOf(".");
+  const b64 = token.slice(0, idx);
+  const sig = token.slice(idx + 1);
+  if (!b64 || !sig) return null;
+  const expected = crypto.createHmac("sha256", getSigningKey()).update(b64).digest("base64url");
+  const a = Buffer.from(sig);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+  try {
+    const parsed = JSON.parse(Buffer.from(b64, "base64url").toString("utf8")) as MatchTokenPayload;
+    if (!parsed || !Array.isArray(parsed.qIds) || Date.now() - parsed.createdAt > 15 * 60_000) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function shuffleCopy<T>(items: readonly T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function computeSpeedPoints(isCorrect: boolean, elapsedMs: number): number {
+  if (!isCorrect) return 0;
+  const clamped = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Math.floor(elapsedMs)));
+  const speedRatio = Math.max(0, 1 - clamped / QUESTION_TIME_LIMIT_MS);
+  return 500 + Math.round(500 * speedRatio);
+}
+
+const GHOST_OPPONENTS = [
+  { name: "น้องพีช วิทย์-คณิต", avatar: "🧪" },
+  { name: "กัปตัน SMTE ม.3", avatar: "🚀" },
+  { name: "มิ้นท์ เตรียมฯ 69", avatar: "⭐" },
+  { name: "ต้นกล้า สายคำนวณ", avatar: "🧮" },
+  { name: "บอส ม.3/1", avatar: "🔥" },
+  { name: "แพรวา ห้อง EP", avatar: "🌍" },
+  { name: "ฟิล์ม ตัวเต็ง ม.4", avatar: "⚡" },
+  { name: "น้ำใส สายวิทย์", avatar: "🔬" },
+  { name: "เจมส์ เก่งทุกวิชา", avatar: "🏆" },
+  { name: "ข้าวปั้น ม.3", avatar: "🎯" },
+];
+
+function buildGhostOpponent(playerDiv: number, qs: M4Question[]) {
+  const pick = GHOST_OPPONENTS[Math.floor(Math.random() * GHOST_OPPONENTS.length)];
+  const oppDiv = Math.max(1, Math.min(5, playerDiv + (Math.random() < 0.25 ? -1 : 0)));
+  // Higher division = higher accuracy & slightly faster response
+  const accByDiv: Record<number, number> = { 5: 0.55, 4: 0.65, 3: 0.74, 2: 0.82, 1: 0.88 };
+  const baseAcc = accByDiv[oppDiv] ?? 0.65;
+
+  const steps: OpponentStep[] = qs.map((q) => {
+    const correct = Math.random() < baseAcc;
+    let picked = q.answerIndex;
+    if (!correct) {
+      const wrongChoices = [0, 1, 2, 3].filter((i) => i !== q.answerIndex);
+      picked = wrongChoices[Math.floor(Math.random() * wrongChoices.length)];
+    }
+    const minMs = oppDiv <= 2 ? 2400 : 3400;
+    const maxMs = oppDiv <= 2 ? 8500 : 11800;
+    const elapsedMs = Math.floor(minMs + Math.random() * (maxMs - minMs));
+    const points = computeSpeedPoints(correct, elapsedMs);
+    return { qId: q.id, correct, picked, elapsedMs, points };
+  });
+
+  return {
+    name: pick.name,
+    avatar: pick.avatar,
+    div: oppDiv,
+    tier: getDivisionForRp(DIVISIONS.find((d) => d.div === oppDiv)?.minRp ?? 0).tier,
+    steps,
+  };
+}
+
+function getPoolBySubject(subject: string): M4Question[] {
+  switch (subject) {
+    case "math":
+      return CORE_QUESTIONS.filter((q) => q.category === "คณิตศาสตร์");
+    case "science":
+      return CORE_QUESTIONS.filter((q) => q.category === "วิทยาศาสตร์");
+    case "english":
+      return CORE_QUESTIONS.filter((q) => q.category === "ภาษาอังกฤษ");
+    case "thai":
+      return CORE_QUESTIONS.filter((q) => q.category === "ภาษาไทย");
+    case "social":
+      return CORE_QUESTIONS.filter((q) => q.category === "สังคมศึกษา");
+    default:
+      return CORE_QUESTIONS;
+  }
+}
+
+export async function GET() {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+
+    if (!user) {
+      const divInfo = getDivisionForRp(0);
+      return NextResponse.json({
+        ok: true,
+        authenticated: false,
+        isPro: false,
+        battle: {
+          rp: 0,
+          wins: 0,
+          losses: 0,
+          draws: 0,
+          winStreak: 0,
+          bestStreak: 0,
+          shields: 1,
+          ticketsLeft: FREE_DAILY_TICKETS,
+          ticketsMax: FREE_DAILY_TICKETS,
+          division: divInfo,
+        },
+      });
+    }
+
+    const { data: profile } = await supabase
+      .from("m4pro_profiles")
+      .select("is_pro, stats_json")
+      .eq("user_id", user.id)
+      .maybeSingle<{ is_pro: boolean; stats_json?: unknown }>();
+
+    const isPro = Boolean(profile?.is_pro);
+    const state = normalizeBattleState(profile?.stats_json, isPro);
+    const divInfo = getDivisionForRp(state.rp);
+
+    return NextResponse.json(
+      {
+        ok: true,
+        authenticated: true,
+        isPro,
+        battle: {
+          ...state,
+          ticketsLeft: isPro ? 999 : Math.max(0, FREE_DAILY_TICKETS - state.ticketsUsed),
+          ticketsMax: FREE_DAILY_TICKETS,
+          division: divInfo,
+        },
+      },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  } catch (err) {
+    console.error("[M4Pro Battle GET] Error:", err);
+    return NextResponse.json({ ok: false, error: "ไม่สามารถโหลดข้อมูล Battle ได้" }, { status: 500 });
+  }
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+    if (!body || typeof body !== "object") {
+      return NextResponse.json({ ok: false, error: "คำขอไม่ถูกต้อง" }, { status: 400 });
+    }
+
+    const action = String(body.action || "");
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+
+    let isPro = false;
+    let profileStats: Record<string, unknown> = {};
+    let hasProfileRow = false;
+
+    if (user) {
+      const { data: profile } = await supabase
+        .from("m4pro_profiles")
+        .select("is_pro, stats_json")
+        .eq("user_id", user.id)
+        .maybeSingle<{ is_pro: boolean; stats_json?: unknown }>();
+      if (profile) {
+        hasProfileRow = true;
+        isPro = Boolean(profile.is_pro);
+        if (profile.stats_json && typeof profile.stats_json === "object") {
+          profileStats = profile.stats_json as Record<string, unknown>;
+        }
+      }
+    }
+
+    // =====================================================
+    // ACTION 1: START 1v1 BATTLE MATCH (5 Questions)
+    // =====================================================
+    if (action === "start") {
+      const subject = String(body.subject || "all").trim();
+      const wantShield = Boolean(body.useShield);
+      const battleState = normalizeBattleState(profileStats, isPro);
+
+      if (user && !isPro && battleState.ticketsUsed >= FREE_DAILY_TICKETS) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "BATTLE_TICKETS_EXHAUSTED",
+            error: "ตั๋วดวล 1v1 ฟรีครบ 3 แมตช์วันนี้แล้ว! อัปเกรด M4Pro PRO (199 ฿) เพื่อดวลไต่แรงก์ไม่อั้น + โล่กันตกครับ",
+          },
+          { status: 403 }
+        );
+      }
+
+      const pool = getPoolBySubject(subject);
+      const selected = shuffleCopy(pool).slice(0, BATTLE_QUESTION_COUNT);
+      if (selected.length < BATTLE_QUESTION_COUNT) {
+        return NextResponse.json({ ok: false, error: "คลังข้อสอบไม่เพียงพอ" }, { status: 500 });
+      }
+
+      const playerDiv = getDivisionForRp(battleState.rp).div;
+      const ghost = buildGhostOpponent(playerDiv, selected);
+      const actualUseShield = wantShield && battleState.shields > 0;
+
+      const tokenPayload: MatchTokenPayload = {
+        uid: user ? user.id : "guest",
+        qIds: selected.map((q) => q.id),
+        oppName: ghost.name,
+        oppDiv: ghost.div,
+        oppAvatar: ghost.avatar,
+        oppSteps: ghost.steps,
+        useShield: actualUseShield,
+        createdAt: Date.now(),
+      };
+      const matchToken = signMatchToken(tokenPayload);
+
+      // Deduct 1 free ticket on server for logged-in free user
+      if (user && !isPro) {
+        const nextBattle: BattleProfileState = {
+          ...battleState,
+          ticketsUsed: battleState.ticketsUsed + 1,
+        };
+        const nextStats = { ...profileStats, battle: nextBattle };
+        if (hasProfileRow) {
+          await supabase
+            .from("m4pro_profiles")
+            .update({ stats_json: nextStats, updated_at: new Date().toISOString() })
+            .eq("user_id", user.id);
+        } else {
+          await supabase.from("m4pro_profiles").upsert(
+            {
+              user_id: user.id,
+              display_name:
+                (user.user_metadata?.full_name as string | undefined) || "นักเรียนเตรียมสอบ ม.4",
+              stats_json: nextStats,
+              updated_at: new Date().toISOString(),
+            },
+            { onConflict: "user_id" }
+          );
+        }
+      }
+
+      return NextResponse.json(
+        {
+          ok: true,
+          matchToken,
+          timeLimitMs: QUESTION_TIME_LIMIT_MS,
+          useShield: actualUseShield,
+          opponent: {
+            name: ghost.name,
+            avatar: ghost.avatar,
+            div: ghost.div,
+            tier: ghost.tier,
+            // Send only opponent answer timestamps so UI can show "⚡ คู่แข่งตอบแล้ว!" live
+            answerTimesMs: ghost.steps.map((s) => s.elapsedMs),
+          },
+          questions: selected.map(stripAnswer),
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    // =====================================================
+    // ACTION 2: GRADE SINGLE QUESTION IN BATTLE
+    // =====================================================
+    if (action === "answer") {
+      const token = verifyMatchToken(String(body.matchToken || ""));
+      if (!token) {
+        return NextResponse.json({ ok: false, error: "เซสชันการดวลหมดอายุ กรุณาเริ่มแมตช์ใหม่" }, { status: 400 });
+      }
+      const questionId = Number(body.questionId);
+      const selectedIndex =
+        body.selectedIndex === null || body.selectedIndex === undefined
+          ? null
+          : Number(body.selectedIndex);
+      const elapsedMs = Number(body.elapsedMs) || QUESTION_TIME_LIMIT_MS;
+
+      const stepIdx = token.qIds.indexOf(questionId);
+      if (stepIdx < 0) {
+        return NextResponse.json({ ok: false, error: "ไม่พบข้อสอบในแมตช์นี้" }, { status: 400 });
+      }
+
+      const q = getQuestionById(questionId);
+      if (!q) {
+        return NextResponse.json({ ok: false, error: "ไม่พบข้อสอบ" }, { status: 404 });
+      }
+
+      const isCorrect = selectedIndex !== null && selectedIndex === q.answerIndex;
+      const playerPoints = computeSpeedPoints(isCorrect, elapsedMs);
+      const oppStep = token.oppSteps[stepIdx];
+
+      return NextResponse.json(
+        {
+          ok: true,
+          questionId: q.id,
+          isCorrect,
+          answerIndex: q.answerIndex,
+          playerPoints,
+          opponent: {
+            picked: oppStep.picked,
+            correct: oppStep.correct,
+            elapsedMs: oppStep.elapsedMs,
+            points: oppStep.points,
+          },
+          legalRef: q.legalRef,
+          aiExplanation: q.aiExplanation,
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    // =====================================================
+    // ACTION 3: FINISH BATTLE & UPDATE DIVISION RP
+    // =====================================================
+    if (action === "finish") {
+      const token = verifyMatchToken(String(body.matchToken || ""));
+      if (!token) {
+        return NextResponse.json({ ok: false, error: "เซสชันการดวลหมดอายุ" }, { status: 400 });
+      }
+
+      const rawResults = Array.isArray(body.results)
+        ? (body.results as Array<{ questionId?: number; selectedIndex?: number | null; elapsedMs?: number }>)
+        : [];
+
+      let playerScore = 0;
+      let playerCorrect = 0;
+      let fastestMs: number | null = null;
+      let opponentScore = 0;
+      let opponentCorrect = 0;
+
+      for (let i = 0; i < token.qIds.length; i++) {
+        const qId = token.qIds[i];
+        const q = getQuestionById(qId);
+        const oppStep = token.oppSteps[i];
+        if (!q || !oppStep) continue;
+
+        opponentScore += oppStep.points;
+        if (oppStep.correct) opponentCorrect++;
+
+        const ans = rawResults.find((r) => Number(r?.questionId) === qId);
+        const sel =
+          ans && ans.selectedIndex !== null && ans.selectedIndex !== undefined
+            ? Number(ans.selectedIndex)
+            : null;
+        const elapsed = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Number(ans?.elapsedMs) || QUESTION_TIME_LIMIT_MS));
+        const ok = sel !== null && sel === q.answerIndex;
+        if (ok) {
+          playerCorrect++;
+          playerScore += computeSpeedPoints(true, elapsed);
+          if (fastestMs === null || elapsed < fastestMs) fastestMs = elapsed;
+        }
+      }
+
+      const outcome: "win" | "loss" | "draw" =
+        playerScore > opponentScore ? "win" : playerScore < opponentScore ? "loss" : "draw";
+
+      const prevBattle = normalizeBattleState(profileStats, isPro);
+      const prevDiv = getDivisionForRp(prevBattle.rp);
+
+      let nextWinStreak = prevBattle.winStreak;
+      let rpDelta = 0;
+      let shieldTriggered = false;
+      let nextShields = prevBattle.shields;
+
+      if (outcome === "win") {
+        nextWinStreak = prevBattle.winStreak + 1;
+        rpDelta = nextWinStreak >= 3 ? 30 : 25;
+      } else if (outcome === "draw") {
+        rpDelta = 8;
+      } else {
+        nextWinStreak = 0;
+        if (token.useShield && prevBattle.shields > 0) {
+          rpDelta = 0;
+          shieldTriggered = true;
+          nextShields = prevBattle.shields - 1;
+        } else {
+          rpDelta = -10;
+        }
+      }
+
+      const nextRp = Math.max(0, prevBattle.rp + rpDelta);
+      const nextDiv = getDivisionForRp(nextRp);
+      const promoted = nextDiv.div < prevDiv.div;
+
+      const nextBattle: BattleProfileState = {
+        ...prevBattle,
+        rp: nextRp,
+        wins: prevBattle.wins + (outcome === "win" ? 1 : 0),
+        losses: prevBattle.losses + (outcome === "loss" ? 1 : 0),
+        draws: prevBattle.draws + (outcome === "draw" ? 1 : 0),
+        winStreak: nextWinStreak,
+        bestStreak: Math.max(prevBattle.bestStreak, nextWinStreak),
+        shields: nextShields,
+      };
+
+      if (user) {
+        const nextStats = {
+          ...profileStats,
+          answered: (Number(profileStats.answered) || 0) + token.qIds.length,
+          correct: (Number(profileStats.correct) || 0) + playerCorrect,
+          battle: nextBattle,
+        };
+        if (hasProfileRow) {
+          await supabase
+            .from("m4pro_profiles")
+            .update({ stats_json: nextStats, updated_at: new Date().toISOString() })
+            .eq("user_id", user.id);
+        } else {
+          await supabase.from("m4pro_profiles").upsert(
+            {
+              user_id: user.id,
+              display_name:
+                (user.user_metadata?.full_name as string | undefined) || "นักเรียนเตรียมสอบ ม.4",
+              stats_json: nextStats,
+              updated_at: new Date().toISOString(),
+            },
+            { onConflict: "user_id" }
+          );
+        }
+      }
+
+      return NextResponse.json(
+        {
+          ok: true,
+          outcome,
+          playerScore,
+          playerCorrect,
+          fastestMs,
+          opponentScore,
+          opponentCorrect,
+          rpDelta,
+          shieldTriggered,
+          promoted,
+          prevDiv,
+          nextDiv,
+          battle: {
+            ...nextBattle,
+            ticketsLeft: isPro ? 999 : Math.max(0, FREE_DAILY_TICKETS - nextBattle.ticketsUsed),
+            ticketsMax: FREE_DAILY_TICKETS,
+            division: nextDiv,
+          },
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    return NextResponse.json({ ok: false, error: "action ไม่ถูกต้อง" }, { status: 400 });
+  } catch (err) {
+    console.error("[M4Pro Battle POST] Error:", err);
+    return NextResponse.json({ ok: false, error: "เกิดข้อผิดพลาดในระบบ Battle" }, { status: 500 });
+  }
+}
