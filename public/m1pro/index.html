@@ -5213,7 +5213,7 @@
         document.body.appendChild(toast);
       }
 
-      const base = 'fixed left-1/2 -translate-x-1/2 z-[70] max-w-sm w-[92%] px-4 py-3 rounded-2xl shadow-lg border transition-all duration-300 transform pointer-events-none text-xs sm:text-sm font-semibold flex items-center gap-2';
+      const base = 'fixed inset-x-4 mx-auto z-[95] max-w-sm px-4 py-3 rounded-2xl shadow-xl border transition-all duration-300 pointer-events-none text-xs sm:text-sm font-semibold flex items-center justify-center text-center gap-2 leading-relaxed';
       if (type === 'success') {
         toast.className = `${base} bg-emerald-50 border-emerald-300 text-emerald-950`;
       } else if (type === 'warning') {
@@ -5229,14 +5229,14 @@
 
       requestAnimationFrame(() => {
         toast.style.opacity = '1';
-        toast.style.transform = 'translate(-50%, 0)';
+        toast.style.transform = 'translateY(0)';
       });
 
       clearTimeout(toast._hideTimer);
       toast._hideTimer = setTimeout(() => {
         toast.style.opacity = '0';
-        toast.style.transform = 'translate(-50%, 14px)';
-      }, 3400);
+        toast.style.transform = 'translateY(14px)';
+      }, 3600);
     }
 
     // Backward-compatible alias

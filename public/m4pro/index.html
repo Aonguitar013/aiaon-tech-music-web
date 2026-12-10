@@ -417,11 +417,11 @@
           <span id="headerUserName" class="block truncate max-w-[54px] sm:max-w-[92px]">ผู้สอบ</span>
         </button>
 
-        <div class="min-h-[44px] inline-flex items-center gap-1 bg-[#FEF9EF] border border-[#FDE68A] px-2 sm:px-2.5 rounded-xl text-xs font-bold text-[#92400E]" aria-label="สถิติการซ้อมต่อเนื่อง">
+        <button type="button" onclick="showToast(`🔥 สถิติเข้าซ้อมต่อเนื่อง ${userStreak} วันติดกัน! เข้ามาซ้อมทุกวันเพื่อรักษาไฟต่อเนื่องนะครับ`, 'info')" class="touch-btn min-h-[44px] inline-flex items-center gap-0.5 sm:gap-1 bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] px-2 sm:px-2.5 rounded-xl text-xs font-bold text-[#92400E] whitespace-nowrap" title="สถิติการเข้าซ้อมต่อเนื่อง (วัน)" aria-label="สถิติการซ้อมต่อเนื่อง">
           <span aria-hidden="true">🔥</span>
-          <span id="streakCount" class="font-num tabular-nums">5</span>
-          <span class="hidden sm:inline">วัน</span>
-        </div>
+          <span id="streakCount" class="font-num tabular-nums">1</span>
+          <span class="text-[10px] sm:text-xs font-semibold">วัน</span>
+        </button>
 
         <button type="button" id="headerProUpgradeBtn" onclick="openProModal()" class="touch-btn min-h-[44px] bg-[#F59E0B] hover:bg-[#F59E0B] text-[#0F172A] font-extrabold text-xs px-3 rounded-xl shadow-xs inline-flex items-center gap-1 flex-shrink-0">
           <span aria-hidden="true">👑</span>
@@ -2811,7 +2811,7 @@
     let currentQuestionIndex = 0;
     let userQuota = loadDailyQuota();
     let userCredits = 0; // Server-authoritative only (never trust tampered localStorage for guests)
-    let userStreak = 5;
+    let userStreak = 1;
     let isUserPro = false;
     let userProExpiresAt = null;
     let userProDaysLeft = null;
@@ -3028,6 +3028,47 @@
       }
     }
 
+    function clearM4ProLocalAccountCache() {
+      const keysToClear = [
+        'm4pro_pro',
+        'm4pro_credits',
+        'm4pro_user_name',
+        'm4pro_user_major',
+        'm4pro_user_area',
+        'm4pro_profile_onboarded',
+        'm4pro_stats',
+        'm4pro_wrong_bank',
+        'm4pro_bookmarks',
+        'm4pro_subject_stats',
+        'm4pro_quota_date',
+        'm4pro_quota_left',
+        'm4pro_answered_today',
+        'm4pro_answered_today_date',
+        'm4pro_last_uid'
+      ];
+      keysToClear.forEach(k => {
+        try { localStorage.removeItem(k); } catch {}
+      });
+      candidateName = 'นักเรียนเตรียมสอบ ม.4 (คุณเอง)';
+      candidateMajor = 'สายวิทย์-คณิต / Gifted / SMTE';
+      candidateArea = 'เตรียมสอบเข้า ม.4 โรงเรียนดัง';
+      isProfileCompleted = false;
+      isUserPro = false;
+      userProExpiresAt = null;
+      userProDaysLeft = null;
+      userTrialMockUsed = false;
+      userCredits = 0;
+      userStreak = 1;
+      unlockedMajors = [];
+      myStats = { answered: 0, correct: 0 };
+      wrongBank = {};
+      bookmarkBank = [];
+      subjectStats = {};
+      answeredTodayIds = [];
+      const streakEl = document.getElementById('streakCount');
+      if (streakEl) streakEl.innerText = '1';
+    }
+
     async function switchM4ProAccount() {
       const btn = document.getElementById('btnSwitchAccount');
       if (btn) {
@@ -3039,8 +3080,7 @@
       } catch (err) {
         console.warn('Logout request note:', err);
       }
-      localStorage.removeItem('m4pro_pro');
-      localStorage.removeItem('m4pro_credits');
+      clearM4ProLocalAccountCache();
       window.location.href = '/login?next=/M4Pro';
     }
 
@@ -3105,6 +3145,12 @@
         }
 
         cloudUser = data.user;
+        // Isolate multi-account data on the same device: if a DIFFERENT user signed in, wipe previous account's localStorage cache!
+        const prevCachedUid = localStorage.getItem('m4pro_last_uid');
+        if (prevCachedUid && prevCachedUid !== cloudUser.id) {
+          clearM4ProLocalAccountCache();
+        }
+        try { localStorage.setItem('m4pro_last_uid', cloudUser.id); } catch {}
         const providerMeta = getAuthProviderMeta(cloudUser);
         saveLastAuthProvider(providerMeta.key);
         updateCloudAuthUI(
@@ -3119,6 +3165,8 @@
             localStorage.setItem('m4pro_user_name', candidateName);
             initUserProfile();
           }
+          updateQuotaDisplay();
+          updateProEntitlementBadges();
           return;
         }
 
@@ -3129,17 +3177,30 @@
         }
 
         const cloudAnswered = (p.stats_json && p.stats_json.answered) || 0;
-        // If user practiced as guest first and cloud is brand new, push local progress up to cloud
+        // If user practiced as guest first (same browser, no prior different UID) and cloud is brand new, push local progress up to cloud
         if (cloudAnswered === 0 && myStats.answered > 0) {
           if (cloudUser.name && candidateName === 'นักเรียนเตรียมสอบ ม.4 (คุณเอง)') {
             candidateName = cloudUser.name;
             localStorage.setItem('m4pro_user_name', candidateName);
           }
+          userProExpiresAt = p.pro_expires_at || (p.stats_json && p.stats_json.proExpiresAt) || null;
+          userProDaysLeft = typeof p.pro_days_left === 'number' ? p.pro_days_left : null;
+          userTrialMockUsed = Boolean(p.trial_mock_used || (p.stats_json && p.stats_json.trialMockUsed));
+          userAiQuota = (p.ai_quota && typeof p.ai_quota === 'object')
+            ? { used: Number(p.ai_quota.used) || 0, limit: Number(p.ai_quota.limit) || (p.is_pro ? 30 : 3), remaining: Number(p.ai_quota.remaining) || 0 }
+            : { used: 0, limit: p.is_pro ? 30 : 3, remaining: p.is_pro ? 30 : 3 };
           if (p.is_pro) activateProState();
           userCredits = Math.max(0, Math.floor(typeof p.credits === 'number' ? p.credits : 0));
           saveCredits();
+          const todayNew = getLocalThaiDateKey();
+          if (p.daily_quota_date === todayNew && typeof p.daily_quota_left === 'number') {
+            userQuota = Math.max(0, Math.min(DAILY_FREE_QUOTA, p.daily_quota_left));
+            saveDailyQuota(userQuota);
+          }
           initUserProfile();
           updateQuotaDisplay();
+          updateProEntitlementBadges();
+          if (typeof syncHomeLobbyUI === 'function') syncHomeLobbyUI();
           await syncToCloud();
           if (!cloudCompleted && !isProfileCompleted) {
             setTimeout(() => openFirstLoginOnboarding(), 350);
@@ -3202,7 +3263,11 @@
             correct: Number(p.stats_json.correct) || 0
           };
           saveStats();
-          if (p.stats_json.streak) userStreak = Number(p.stats_json.streak) || userStreak;
+          if (p.stats_json.streak) {
+            userStreak = Number(p.stats_json.streak) || 1;
+            const streakEl = document.getElementById('streakCount');
+            if (streakEl) streakEl.innerText = String(userStreak);
+          }
           if (Array.isArray(p.stats_json.unlocked_majors)) {
             unlockedMajors = p.stats_json.unlocked_majors.slice();
             questionCategoryCache.clear();
@@ -5867,7 +5932,7 @@
       toast.style.bottom = stickyVisible ? '144px' : '82px';
     }
 
-    // Editorial Floating Toast Notification
+    // Editorial Floating Toast Notification (Dead-center on mobile & desktop, zero Tailwind v4 double-translate clipping)
     function showToast(message, type = 'info') {
       let toast = document.getElementById('editorialToast');
       if (!toast) {
@@ -5875,10 +5940,12 @@
         toast.id = 'editorialToast';
         toast.setAttribute('role', 'status');
         toast.setAttribute('aria-live', 'polite');
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(14px)';
         document.body.appendChild(toast);
       }
 
-      const base = 'fixed left-1/2 -translate-x-1/2 z-[70] max-w-sm w-[92%] px-4 py-3 rounded-2xl shadow-lg border transition-all duration-300 transform pointer-events-none text-xs sm:text-sm font-semibold flex items-center gap-2';
+      const base = 'fixed inset-x-4 mx-auto z-[95] max-w-sm px-4 py-3 rounded-2xl shadow-xl border transition-all duration-300 pointer-events-none text-xs sm:text-sm font-semibold flex items-center justify-center text-center gap-2 leading-relaxed';
       if (type === 'success') {
         toast.className = `${base} bg-emerald-50 border-emerald-300 text-emerald-950`;
       } else if (type === 'warning') {
@@ -5890,18 +5957,18 @@
       }
       syncToastPosition();
 
-      toast.innerHTML = `<span class="flex-1">${message}</span>`;
+      toast.innerHTML = `<span class="flex-1 break-words">${message}</span>`;
 
       requestAnimationFrame(() => {
         toast.style.opacity = '1';
-        toast.style.transform = 'translate(-50%, 0)';
+        toast.style.transform = 'translateY(0)';
       });
 
       clearTimeout(toast._hideTimer);
       toast._hideTimer = setTimeout(() => {
         toast.style.opacity = '0';
-        toast.style.transform = 'translate(-50%, 14px)';
-      }, 3400);
+        toast.style.transform = 'translateY(14px)';
+      }, 3600);
     }
 
     // Backward-compatible alias
