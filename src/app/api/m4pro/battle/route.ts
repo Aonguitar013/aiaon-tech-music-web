@@ -7,13 +7,18 @@ import {
   stripAnswer,
   type M4Question,
 } from "@/data/m4pro/questions";
-import { getTodayDateStr } from "@/utils/m4pro/quotaCookie";
+import {
+  getThaiDateKey,
+  getThaiWeekKey,
+  isProActive,
+} from "@/utils/m4pro/quotaCookie";
 
 export const runtime = "nodejs";
 
 const FREE_DAILY_TICKETS = 3;
 const BATTLE_QUESTION_COUNT = 5;
 const QUESTION_TIME_LIMIT_MS = 15_000;
+const FAIR_PLAY_HINTS_MAX = 1; // Fair Play: everyone gets 1 hint per match
 
 export interface DivisionInfo {
   div: number;
@@ -56,6 +61,7 @@ interface BattleProfileState {
   winStreak: number;
   bestStreak: number;
   shields: number;
+  shieldWeek: string;
   ticketDate: string;
   ticketsUsed: number;
   quests: BattleQuestsState;
@@ -71,7 +77,8 @@ function getComboBonus(streak: number): number {
 }
 
 function normalizeBattleState(statsJson: unknown, isPro: boolean): BattleProfileState {
-  const today = getTodayDateStr();
+  const today = getThaiDateKey();
+  const currentWeek = getThaiWeekKey();
   const root =
     statsJson && typeof statsJson === "object"
       ? (statsJson as Record<string, unknown>)
@@ -82,7 +89,8 @@ function normalizeBattleState(statsJson: unknown, isPro: boolean): BattleProfile
       : {};
 
   const sameDay = b.ticketDate === today;
-  const defaultShields = isPro ? 3 : 1;
+  const sameWeek = b.shieldWeek === currentWeek;
+  const weeklyShields = isPro ? 3 : 1;
 
   const rawQ =
     b.quests && typeof b.quests === "object"
@@ -108,9 +116,10 @@ function normalizeBattleState(statsJson: unknown, isPro: boolean): BattleProfile
     winStreak: Math.max(0, Math.floor(Number(b.winStreak) || 0)),
     bestStreak: Math.max(0, Math.floor(Number(b.bestStreak) || 0)),
     shields:
-      typeof b.shields === "number" && Number.isFinite(b.shields)
+      sameWeek && typeof b.shields === "number" && Number.isFinite(b.shields)
         ? Math.max(0, Math.floor(b.shields))
-        : defaultShields,
+        : weeklyShields,
+    shieldWeek: currentWeek,
     ticketDate: today,
     ticketsUsed: sameDay ? Math.max(0, Math.floor(Number(b.ticketsUsed) || 0)) : 0,
     quests,
@@ -321,6 +330,7 @@ export async function GET() {
       return NextResponse.json({
         ok: true,
         authenticated: false,
+        requiresLogin: true,
         isPro: false,
         battle: {
           rp: 0,
@@ -329,8 +339,8 @@ export async function GET() {
           draws: 0,
           winStreak: 0,
           bestStreak: 0,
-          shields: 1,
-          ticketsLeft: FREE_DAILY_TICKETS,
+          shields: 0,
+          ticketsLeft: 0,
           ticketsMax: FREE_DAILY_TICKETS,
           division: divInfo,
         },
@@ -343,7 +353,7 @@ export async function GET() {
       .eq("user_id", user.id)
       .maybeSingle<{ is_pro: boolean; stats_json?: unknown }>();
 
-    const isPro = Boolean(profile?.is_pro);
+    const isPro = isProActive(profile);
     const state = normalizeBattleState(profile?.stats_json, isPro);
     const divInfo = getDivisionForRp(state.rp);
 
@@ -392,7 +402,7 @@ export async function POST(req: NextRequest) {
         .maybeSingle<{ is_pro: boolean; stats_json?: unknown }>();
       if (profile) {
         hasProfileRow = true;
-        isPro = Boolean(profile.is_pro);
+        isPro = isProActive(profile);
         if (profile.stats_json && typeof profile.stats_json === "object") {
           profileStats = profile.stats_json as Record<string, unknown>;
         }
@@ -437,17 +447,27 @@ export async function POST(req: NextRequest) {
     // ACTION 1: START 1v1 BATTLE MATCH (5 Questions — Random or Friend Challenge)
     // =====================================================
     if (action === "start") {
+      if (!user) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "AUTH_REQUIRED",
+            error: "โหมดดวล 1vs1 ไต่แรงก์ Division สงวนสิทธิ์สำหรับสมาชิกที่เข้าสู่ระบบฟรี (LINE / Google) ครับ!",
+          },
+          { status: 401 }
+        );
+      }
       const subject = String(body.subject || "all").trim();
       const wantShield = Boolean(body.useShield);
       const rawChallengeCode = String(body.challengeCode || "").trim();
       const battleState = normalizeBattleState(profileStats, isPro);
 
-      if (user && !isPro && battleState.ticketsUsed >= FREE_DAILY_TICKETS) {
+      if (!isPro && battleState.ticketsUsed >= FREE_DAILY_TICKETS) {
         return NextResponse.json(
           {
             ok: false,
             code: "BATTLE_TICKETS_EXHAUSTED",
-            error: "ตั๋วดวล 1v1 ฟรีครบ 3 แมตช์วันนี้แล้ว! อัปเกรด M4Pro PRO (199 ฿) เพื่อดวลไต่แรงก์ไม่อั้น + โล่กันตกครับ",
+            error: "ตั๋วดวล 1v1 ฟรีครบ 3 แมตช์วันนี้แล้ว! อัปเกรด M4Pro PRO เพื่อดวลไต่แรงก์ไม่อั้น + โล่กันตก 3 ใบ/สัปดาห์ครับ",
           },
           { status: 403 }
         );
@@ -545,7 +565,7 @@ export async function POST(req: NextRequest) {
           matchToken,
           timeLimitMs: QUESTION_TIME_LIMIT_MS,
           useShield: actualUseShield,
-          hintsMax: isPro ? 3 : 1,
+          hintsMax: FAIR_PLAY_HINTS_MAX,
           opponent: {
             name: opponentInfo.name,
             avatar: opponentInfo.avatar,
@@ -612,7 +632,7 @@ export async function POST(req: NextRequest) {
           eliminatedIndices,
           quip,
           clueText,
-          hintsMax: isPro ? 3 : 1,
+          hintsMax: FAIR_PLAY_HINTS_MAX,
         },
         { headers: { "Cache-Control": "no-store" } }
       );
@@ -816,7 +836,7 @@ export async function POST(req: NextRequest) {
 
       const nextQuests: BattleQuestsState = {
         ...prevBattle.quests,
-        date: getTodayDateStr(),
+        date: getThaiDateKey(),
         played: prevBattle.quests.played + 1,
         fastCorrect: prevBattle.quests.fastCorrect + (fastestMs !== null && fastestMs <= 5000 ? 1 : 0),
         wins: prevBattle.quests.wins + (outcome === "win" ? 1 : 0),

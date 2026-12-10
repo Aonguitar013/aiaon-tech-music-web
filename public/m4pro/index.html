@@ -516,6 +516,11 @@
               </div>
             </div>
 
+            <!-- PRO / Quota Status Strip -->
+            <div id="lobbyProStatusBadge" class="mt-2.5 inline-flex flex-wrap items-center gap-1.5 text-[11px] font-bold bg-black/25 border border-white/15 text-teal-50 px-2.5 py-1 rounded-xl">
+              <span>👤 ผู้เยี่ยมชม • ลองซ้อมฟรี 5 ข้อ/วัน</span>
+            </div>
+
             <!-- RP Progress Bar -->
             <div class="mt-4 bg-black/20 rounded-2xl p-3">
               <div class="flex items-center justify-between text-[11px] font-bold gap-2">
@@ -1335,25 +1340,33 @@
       <!-- Responsive 2-Column Body on Desktop (md:grid-cols-2) -->
       <div class="space-y-2.5 md:space-y-0 md:grid md:grid-cols-2 md:gap-5 md:items-start">
 
-        <!-- LEFT COLUMN: Plan Selection + Benefits + Delivery + LINE OA -->
+        <!-- LEFT COLUMN: 3 PRO Day-Pack Cards + Entitlement Comparison Table -->
         <div class="space-y-2.5">
-          <!-- PRO Plan Highlight Card (Single Clean Focus: Launch Price 199 THB vs Regular 399 THB) -->
-          <div id="proPlanSelectorGrid" class="text-center">
-            <div id="plan-199" class="border-2 border-[#F59E0B] bg-[#FEF9EF] p-3.5 rounded-2xl shadow-sm relative text-center space-y-1.5">
-              <span class="absolute -top-2.5 right-3 bg-[#DC2626] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-xs">
-                🔥 ราคาเปิดตัวเท่านั้น
+          <!-- 3 PRO Day-Pack Selector Cards (99 / 199 / 399 THB) -->
+          <div id="proPlanSelectorGrid" class="grid grid-cols-3 gap-2 text-center">
+            <button type="button" id="plan-99" onclick="selectPlan(99)" class="touch-btn relative rounded-2xl p-2.5 border-2 border-[#E2E8F0] bg-white hover:border-[#0F766E] text-center space-y-1 transition-all">
+              <div class="text-[11px] font-extrabold text-[#475569]">30 วัน</div>
+              <div class="text-lg sm:text-xl font-extrabold text-[#0F172A] font-num tabular-nums leading-none">99 ฿</div>
+              <div class="text-[10px] font-semibold text-[#64748B]">3.3 ฿/วัน</div>
+            </button>
+
+            <button type="button" id="plan-199" onclick="selectPlan(199)" class="touch-btn relative rounded-2xl p-2.5 border-2 border-[#F59E0B] bg-[#FEF9EF] shadow-sm text-center space-y-1 transition-all">
+              <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-[#DC2626] text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-xs whitespace-nowrap">
+                🔥 คุ้มสุด / ยอดนิยม
               </span>
-              <div class="text-xs text-[#92400E] font-bold">👑 M4Pro PRO ไม่อั้น (ครบ 4 วิชา สอบเข้า ม.4 • 300 ข้อ)</div>
-              <div class="flex items-baseline justify-center gap-2">
-                <span class="text-2xl font-extrabold text-[#0F172A] font-num tabular-nums">199 ฿</span>
-                <span class="text-sm text-[#64748B] line-through font-num font-bold">399 ฿</span>
-                <span class="text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-200 px-2 py-0.5 rounded-full">ลด 50%</span>
-              </div>
-              <div class="text-xs text-emerald-700 font-bold">ซ้อมไม่อั้นตลอดฤดูกาลสอบ + ห้องสอบจำลองจับเวลา + เฉลย 4 มิติชี้จุดหลอก</div>
-              <div class="mt-1.5 rounded-xl bg-rose-50 border border-rose-200 px-2.5 py-1.5 text-[11px] font-extrabold text-rose-800 leading-snug">
-                ⏰ ราคานี้เฉพาะช่วงเปิดตัว — หลังจากนี้ปรับเป็นราคาปกติ <span class="underline">PRO 399 ฿</span>
-              </div>
-            </div>
+              <div class="text-[11px] font-extrabold text-[#92400E] pt-0.5">90 วัน</div>
+              <div class="text-lg sm:text-xl font-extrabold text-[#0F172A] font-num tabular-nums leading-none">199 ฿</div>
+              <div class="text-[10px] font-bold text-emerald-700">2.2 ฿/วัน</div>
+            </button>
+
+            <button type="button" id="plan-399" onclick="selectPlan(399)" class="touch-btn relative rounded-2xl p-2.5 border-2 border-[#E2E8F0] bg-white hover:border-[#0F766E] text-center space-y-1 transition-all">
+              <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-[#0F766E] text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-xs whitespace-nowrap">
+                👑 ตลอดปี
+              </span>
+              <div class="text-[11px] font-extrabold text-[#115E59] pt-0.5">365 วัน</div>
+              <div class="text-lg sm:text-xl font-extrabold text-[#0F172A] font-num tabular-nums leading-none">399 ฿</div>
+              <div class="text-[10px] font-bold text-[#0F766E]">1.1 ฿/วัน</div>
+            </button>
           </div>
 
           <!-- Hidden legacy bump container (M4Pro has no Major Add-on) -->
@@ -1363,24 +1376,43 @@
           </div>
 
           <!-- Dynamic Perks List -->
-          <div id="proModalPerks" class="bg-[#FAF8F5] rounded-2xl p-3.5 border border-[#E2E8F0] text-xs space-y-2 text-[#1E293B]">
+          <div id="proModalPerks" class="bg-[#FAF8F5] rounded-2xl p-3 border border-[#E2E8F0] text-xs space-y-2 text-[#1E293B]">
             <!-- Rendered dynamically by renderPlanDetails() -->
           </div>
 
-          <!-- Clear Pricing Clarification Box (Launch Price 199 THB vs Regular 399 THB) -->
-          <div class="bg-white rounded-2xl p-3 border border-[#E2E8F0] text-[11px] text-[#475569] space-y-1">
-            <div class="font-extrabold text-[#0F172A] text-xs mb-1">📋 สรุปราคาเปิดตัว M4Pro (จากปกติ 399 ฿)</div>
-            <div class="flex justify-between gap-2"><span>• <strong>PRO เปิดตัว 199 ฿</strong> <span class="line-through text-[#94A3B8]">399 ฿</span> (สอบเข้า ม.4 300 ข้อไม่อั้น + สอบจำลอง)</span><span class="font-semibold text-[#92400E] flex-shrink-0">ฤดูกาล 69–70</span></div>
-            <div class="flex justify-between gap-2"><span>• <strong>ตรวจสลิปอัตโนมัติ 24 ชม.</strong> (ผูกบัญชีถาวรข้ามเครื่อง)</span><span class="font-semibold text-emerald-700 flex-shrink-0">ปลดล็อกทันที</span></div>
+          <!-- Compact 3-Tier Comparison Table -->
+          <div class="bg-white rounded-2xl p-3 border border-[#E2E8F0] text-[11px] text-[#334155]">
+            <div class="font-extrabold text-[#0F172A] text-xs mb-2">📊 ตารางเทียบสิทธิ์ (Guest / ฟรี / PRO)</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[#E2E8F0] text-[10px] text-[#64748B]">
+                    <th class="py-1 pr-1 font-bold">ฟีเจอร์</th>
+                    <th class="py-1 px-1 text-center font-bold">ผู้เยี่ยมชม</th>
+                    <th class="py-1 px-1 text-center font-bold text-[#0F766E]">ล็อกอินฟรี</th>
+                    <th class="py-1 pl-1 text-center font-extrabold text-[#92400E] bg-[#FEF9EF] rounded-t-lg">👑 PRO</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#F1F5F9] text-[10px] sm:text-[11px]">
+                  <tr><td class="py-1 pr-1 font-semibold">ซ้อม 5 วิชา</td><td class="py-1 px-1 text-center">5 ข้อ/วัน</td><td class="py-1 px-1 text-center">15 ข้อ/วัน</td><td class="py-1 pl-1 text-center font-extrabold text-emerald-700 bg-[#FEF9EF]">ไม่อั้น</td></tr>
+                  <tr><td class="py-1 pr-1 font-semibold">AI ติวเตอร์</td><td class="py-1 px-1 text-center text-[#94A3B8]">🔒</td><td class="py-1 px-1 text-center">3 ครั้ง/วัน</td><td class="py-1 pl-1 text-center font-extrabold text-emerald-700 bg-[#FEF9EF]">30 ครั้ง/วัน</td></tr>
+                  <tr><td class="py-1 pr-1 font-semibold">ดวลไต่แรงก์</td><td class="py-1 px-1 text-center text-[#94A3B8]">🔒</td><td class="py-1 px-1 text-center">3 ตา/วัน</td><td class="py-1 pl-1 text-center font-extrabold text-emerald-700 bg-[#FEF9EF]">ไม่อั้น</td></tr>
+                  <tr><td class="py-1 pr-1 font-semibold">ดวลสด 6 หลัก</td><td class="py-1 px-1 text-center">ลอง 1 ตา</td><td class="py-1 px-1 text-center font-bold text-[#0F766E]">ไม่อั้น</td><td class="py-1 pl-1 text-center font-extrabold text-emerald-700 bg-[#FEF9EF]">ไม่อั้น</td></tr>
+                  <tr><td class="py-1 pr-1 font-semibold">โล่กันตกแรงก์</td><td class="py-1 px-1 text-center text-[#94A3B8]">-</td><td class="py-1 px-1 text-center">1 ใบ/สัปดาห์</td><td class="py-1 pl-1 text-center font-extrabold text-emerald-700 bg-[#FEF9EF]">3 ใบ/สัปดาห์</td></tr>
+                  <tr><td class="py-1 pr-1 font-semibold">คำใบ้ 50:50</td><td class="py-1 px-1 text-center" colspan="3"><span class="font-bold text-[#0F766E]">1 รอบ/แมตช์ เท่ากันทุกคน (Fair Play)</span></td></tr>
+                  <tr><td class="py-1 pr-1 font-semibold">ห้องสอบจำลอง</td><td class="py-1 px-1 text-center text-[#94A3B8]">🔒</td><td class="py-1 px-1 text-center">ฟรี 1 ชุด</td><td class="py-1 pl-1 text-center font-extrabold text-emerald-700 bg-[#FEF9EF] rounded-b-lg">ไม่อั้นทุกชุด</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <!-- Auto Unlock Instructions -->
+          <!-- Auto Unlock & Stacking Rule Note -->
           <div id="proAlbumDeliveryNote" class="bg-[#CCFBF1] border border-[#99F6E4] rounded-2xl p-3 text-xs text-[#0F766E] leading-relaxed">
             <div class="font-extrabold flex items-center gap-1.5 mb-0.5">
               <span aria-hidden="true">⚡</span>
-              <span>ปลดล็อกสิทธิ์ M4Pro PRO อัตโนมัติทันที</span>
+              <span>ปลดล็อกอัตโนมัติ 24 ชม. • เติมวันทบยอดได้ (Stacking)</span>
             </div>
-            <p>หลังตรวจสลิปผ่าน ระบบจะเปิดสิทธิ์ซ้อมไม่อั้นครบ 300 ข้อ + ห้องสอบจำลองจับเวลา + ตรวจเกณฑ์ผ่าน 3 หมวด ม.4 ทันทีในบัญชีนี้ครับ</p>
+            <p>ถ้ายังเป็น PRO อยู่แล้วโอนเติมเพิ่ม ระบบจะบวกวันต่อจากวันหมดอายุเดิมให้ทันที และเมื่อหมดอายุประวัติ/RP ยังอยู่ครบครับ</p>
           </div>
 
           <!-- Mobile-only Scroll Hint to QR & Slip section -->
@@ -1672,6 +1704,44 @@
         </div>
         <div id="modalAiResponseText" class="text-[#1E293B] leading-relaxed bg-[#FAF8F5] p-3.5 rounded-2xl border border-[#E2E8F0] max-h-48 overflow-y-auto whitespace-pre-line"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONVERSION MODAL (Guest -> Free Login / Free -> PRO Upgrade) ==================== -->
+  <div id="conversionModal" role="dialog" aria-modal="true" aria-labelledby="conversionModalTitle" onclick="if(event.target===this) closeConversionModal()" class="fixed inset-0 z-[85] bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="editorial-card rounded-3xl max-w-sm w-full p-5 shadow-2xl relative border-2 border-[#F59E0B]/60 space-y-3.5 text-center">
+      <button type="button" onclick="closeConversionModal()" aria-label="ปิดหน้าต่าง" class="touch-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] font-bold flex items-center justify-center">✕</button>
+      <div id="conversionModalIcon" class="w-12 h-12 mx-auto rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center text-2xl">🔐</div>
+      <div class="space-y-1">
+        <h3 id="conversionModalTitle" class="text-base font-extrabold text-[#0F172A]">เข้าสู่ระบบฟรีเพื่อปลดล็อก</h3>
+        <p id="conversionModalDesc" class="text-xs text-[#475569] leading-relaxed">เข้าสู่ระบบด้วย LINE หรือ Google ฟรี 100% เพื่อรับสิทธิ์เพิ่มทันที!</p>
+      </div>
+      <!-- Login Actions (Guest Mode) -->
+      <div id="conversionLoginActions" class="space-y-2">
+        <div class="rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] p-2.5 text-[11px] text-[#115E59] font-semibold text-left space-y-1">
+          <div>✓ ซ้อมเพิ่มจาก 5 เป็น <strong>15 ข้อ/วัน</strong> + AI ติวเตอร์ <strong>3 ครั้ง/วัน</strong></div>
+          <div>✓ ปลดล็อก <strong>ดวล 1vs1 ไต่แรงก์ (3 ตา/วัน)</strong> + ดวลสด 6 หลักไม่อั้น</div>
+          <div>✓ ทดลอง <strong>ห้องสอบจำลอง Mini Mock ฟรี 1 ชุด</strong> + ซิงก์ข้ามเครื่อง</div>
+        </div>
+        <a href="/api/auth/line/start?next=/M4Pro" onclick="saveLastAuthProvider('line')" class="touch-btn w-full min-h-[46px] bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold text-sm rounded-xl flex items-center justify-center gap-1.5 shadow-xs">
+          <span>💬 เข้าสู่ระบบฟรีด้วย LINE (1 คลิก)</span>
+        </a>
+        <a href="/login?next=/M4Pro" class="touch-btn w-full min-h-[44px] bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5">
+          <span>🔐 เข้าสู่ระบบด้วย Google</span>
+        </a>
+      </div>
+      <!-- Upgrade Actions (Free Member Mode) -->
+      <div id="conversionUpgradeActions" class="hidden space-y-2">
+        <div class="rounded-2xl bg-[#FEF9EF] border border-[#FDE68A] p-2.5 text-[11px] text-[#78350F] font-semibold text-left space-y-1">
+          <div>👑 ซ้อมข้อสอบ <strong>ไม่อั้น 300+ ข้อ</strong> + ห้องสอบจำลองเต็มรูปแบบ</div>
+          <div>👑 ครูอ้น AI ติวเตอร์ <strong>30 ครั้ง/วัน</strong> + ดวลไต่แรงก์ไม่อั้น</div>
+          <div>👑 โล่กันตกแรงก์ <strong>3 ใบ/สัปดาห์</strong> • เริ่มต้นเพียง <strong>99 ฿ / 30 วัน</strong></div>
+        </div>
+        <button type="button" onclick="closeConversionModal(); openProModal(199);" class="touch-btn w-full min-h-[48px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-sm rounded-xl shadow-sm">
+          👑 ดูแพ็กเกจ M4Pro PRO (เริ่มต้น 99 ฿)
+        </button>
+      </div>
+      <button type="button" onclick="closeConversionModal()" class="touch-btn w-full min-h-[38px] text-xs font-bold text-[#64748B] hover:text-[#0F172A]">ไว้ก่อน</button>
     </div>
   </div>
 
@@ -2393,30 +2463,39 @@
           </button>
         </div>
 
-        <!-- Open Exam Envelope Buttons (Full PRO Mode — M4Pro Part A Standard) -->
+        <!-- Open Exam Envelope Buttons (Full PRO Mode — Shows Lock Badges for Free Users) -->
         <div id="mockFullStartBtns" class="space-y-2.5">
-          <button type="button" onclick="startMock('full')" class="touch-btn w-full min-h-[60px] text-left bg-[#0F766E] hover:bg-[#115E59] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
-            <div>
-              <div class="font-extrabold text-sm">เปิดซองข้อสอบ: 🏆 จำลองสอบเข้า ม.4 รวม 5 วิชาหลัก (100 ข้อ)</div>
+          <button type="button" id="btnMockFull" onclick="startMock('full')" class="touch-btn w-full min-h-[60px] text-left bg-[#0F766E] hover:bg-[#115E59] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-extrabold text-sm flex items-center gap-1.5 flex-wrap">
+                <span>🏆 จำลองสอบเข้า ม.4 รวม 5 วิชาหลัก (100 ข้อ)</span>
+                <span class="mock-pro-lock-badge hidden text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 rounded-full">🔒 PRO</span>
+              </div>
               <div id="mockPartAInfo" class="text-xs text-teal-100 mt-0.5">สุ่ม 100 ข้อ (คณิต 20 / วิทย์ 20 / อังกฤษ 20 / ไทย 20 / สังคม 20) • จับเวลา 120 นาที</div>
             </div>
-            <span class="text-lg font-bold flex-shrink-0" aria-hidden="true">→</span>
+            <span class="mock-pro-arrow text-lg font-bold flex-shrink-0" aria-hidden="true">→</span>
           </button>
 
-          <button type="button" onclick="startMock('gifted')" class="touch-btn w-full min-h-[60px] text-left editorial-card rounded-2xl p-4 hover:border-[#0F766E] flex items-center justify-between gap-3">
-            <div>
-              <div class="font-extrabold text-[#0F172A] text-sm">เปิดซองข้อสอบ: 🧪 เจาะลึกห้องเรียนพิเศษ Gifted วิทย์-คณิต (60 ข้อ)</div>
+          <button type="button" id="btnMockGifted" onclick="startMock('gifted')" class="touch-btn w-full min-h-[60px] text-left editorial-card rounded-2xl p-4 hover:border-[#0F766E] flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-extrabold text-[#0F172A] text-sm flex items-center gap-1.5 flex-wrap">
+                <span>🧪 เจาะลึกห้องเรียนพิเศษ Gifted วิทย์-คณิต (60 ข้อ)</span>
+                <span class="mock-pro-lock-badge hidden text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 rounded-full">🔒 PRO</span>
+              </div>
               <div id="mockPartBInfo" class="text-xs text-[#475569] mt-0.5">สุ่ม 60 ข้อ (คณิตศาสตร์ 30 + วิทยาศาสตร์ 30) • เป้าหมาย ≥75% • จับเวลา 90 นาที</div>
             </div>
-            <span class="text-lg font-bold text-[#0F766E] flex-shrink-0" aria-hidden="true">→</span>
+            <span class="mock-pro-arrow text-lg font-bold text-[#0F766E] flex-shrink-0" aria-hidden="true">→</span>
           </button>
 
-          <button type="button" onclick="startMock('english')" class="touch-btn w-full min-h-[60px] text-left editorial-card rounded-2xl p-4 hover:border-[#F59E0B] bg-[#FFFDF7] flex items-center justify-between gap-3">
-            <div>
-              <div class="font-extrabold text-[#0F172A] text-sm">เปิดซองข้อสอบ: 🇬🇧 เจาะลึกภาษาอังกฤษ ม.4 / ห้อง EP (30 ข้อ)</div>
+          <button type="button" id="btnMockEnglish" onclick="startMock('english')" class="touch-btn w-full min-h-[60px] text-left editorial-card rounded-2xl p-4 hover:border-[#F59E0B] bg-[#FFFDF7] flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-extrabold text-[#0F172A] text-sm flex items-center gap-1.5 flex-wrap">
+                <span>🇬🇧 เจาะลึกภาษาอังกฤษ ม.4 / ห้อง EP (30 ข้อ)</span>
+                <span class="mock-pro-lock-badge hidden text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 rounded-full">🔒 PRO</span>
+              </div>
               <div id="mockAllInfo" class="text-xs text-[#475569] mt-0.5">สุ่ม 30 ข้อจากคลัง 60 ข้อ • เป้าหมาย ≥70% • จับเวลา 45 นาที</div>
             </div>
-            <span class="text-lg font-bold text-[#F59E0B] flex-shrink-0" aria-hidden="true">→</span>
+            <span class="mock-pro-arrow text-lg font-bold text-[#F59E0B] flex-shrink-0" aria-hidden="true">→</span>
           </button>
         </div>
       </div>
@@ -2714,7 +2793,78 @@
     let userCredits = 0; // Server-authoritative only (never trust tampered localStorage for guests)
     let userStreak = 5;
     let isUserPro = false;
+    let userProExpiresAt = null;
+    let userProDaysLeft = null;
+    let userTrialMockUsed = false;
+    let userAiQuota = { used: 0, limit: 3, remaining: 3 };
+    let guestQuotaMax = 5;
+    let guestLiveRoomLeft = 1;
     let selectedAmount = 199;
+
+    function getLocalThaiDateKey() {
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Bangkok',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).formatToParts(new Date());
+        const y = parts.find(p => p.type === 'year')?.value || '2026';
+        const m = parts.find(p => p.type === 'month')?.value || '01';
+        const d = parts.find(p => p.type === 'day')?.value || '01';
+        return `${y}-${m}-${d}`;
+      } catch {
+        return new Date().toISOString().slice(0, 10);
+      }
+    }
+
+    function openConversionModal(mode, title, desc) {
+      const modal = document.getElementById('conversionModal');
+      if (!modal) {
+        if (mode === 'upgrade') openProModal(199);
+        return;
+      }
+      const iconEl = document.getElementById('conversionModalIcon');
+      const titleEl = document.getElementById('conversionModalTitle');
+      const descEl = document.getElementById('conversionModalDesc');
+      const loginBox = document.getElementById('conversionLoginActions');
+      const upgBox = document.getElementById('conversionUpgradeActions');
+      const isUpg = mode === 'upgrade';
+      if (iconEl) iconEl.innerText = isUpg ? '👑' : '🔐';
+      if (titleEl) titleEl.innerText = title || (isUpg ? 'อัปเกรด M4Pro PRO เพื่อไปต่อไม่อั้น!' : 'เข้าสู่ระบบฟรีเพื่อปลดล็อกฟีเจอร์นี้');
+      if (descEl) descEl.innerText = desc || (isUpg ? 'ปลดล็อกซ้อมไม่อั้น + ห้องสอบจำลอง + AI 30 ครั้ง/วัน เริ่มต้น 99 ฿ / 30 วัน' : 'เข้าสู่ระบบด้วย LINE หรือ Google ฟรี 100% เพื่อรับสิทธิ์เพิ่มทันที!');
+      if (loginBox) loginBox.classList.toggle('hidden', isUpg);
+      if (upgBox) upgBox.classList.toggle('hidden', !isUpg);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConversionModal() {
+      const modal = document.getElementById('conversionModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateProEntitlementBadges() {
+      const badge = document.getElementById('lobbyProStatusBadge');
+      if (badge) {
+        if (isUserPro) {
+          const expTxt = typeof userProDaysLeft === 'number'
+            ? `เหลืออีก ${userProDaysLeft} วัน`
+            : 'สมาชิก PRO';
+          badge.innerHTML = `<span class="text-[#FDE68A]">👑 PRO • ${expTxt}</span><span>•</span><span>🤖 AI ${userAiQuota.remaining}/${userAiQuota.limit}</span>`;
+        } else if (cloudUser) {
+          badge.innerHTML = `<span>🔓 สมาชิกฟรี</span><span>•</span><span>📝 เหลือ ${userQuota}/15</span><span>•</span><span>🤖 AI ${userAiQuota.remaining}/${userAiQuota.limit}</span>`;
+        } else {
+          badge.innerHTML = `<span>👤 ผู้เยี่ยมชม</span><span>•</span><span>📝 ลองฟรี ${Math.min(userQuota, guestQuotaMax)}/${guestQuotaMax} ข้อ</span><span>•</span><span>🎮 ดวลสด ${guestLiveRoomLeft}/1 ตา</span>`;
+        }
+      }
+      const syncTxt = document.getElementById('cloudSyncStatusText');
+      if (syncTxt && cloudUser && isUserPro && typeof userProDaysLeft === 'number') {
+        syncTxt.innerText = `👑 PRO (เหลือ ${userProDaysLeft} วัน)`;
+      }
+    }
     let currentLeaderboardFilter = 'all';
     let answeredCurrent = false;
     let isAdvancingQuestion = false;
@@ -2875,12 +3025,21 @@
         const data = await res.json();
         if (!data || !data.authenticated) {
           isUserPro = false;
+          userProExpiresAt = null;
+          userProDaysLeft = null;
+          userTrialMockUsed = false;
           userCredits = 0;
           unlockedMajors = [];
           localStorage.removeItem('m4pro_pro');
           localStorage.removeItem('m4pro_credits');
+          if (typeof data?.guestQuotaMax === 'number') {
+            guestQuotaMax = data.guestQuotaMax;
+          }
+          if (typeof data?.guestLiveRoomLeft === 'number') {
+            guestLiveRoomLeft = data.guestLiveRoomLeft;
+          }
           if (typeof data?.guestQuotaLeft === 'number') {
-            userQuota = Math.max(0, Math.min(DAILY_FREE_QUOTA, data.guestQuotaLeft));
+            userQuota = Math.max(0, Math.min(guestQuotaMax, data.guestQuotaLeft));
             saveDailyQuota(userQuota);
           }
           if (Array.isArray(data?.guestAnsweredTodayIds) && data.guestAnsweredTodayIds.length > 0) {
@@ -2891,6 +3050,7 @@
           applyProThemeUI(false);
           updateCloudAuthUI(false);
           updateQuotaDisplay();
+          updateProEntitlementBadges();
           return;
         }
 
@@ -2954,6 +3114,19 @@
           localStorage.setItem('m4pro_user_area', candidateArea);
         }
 
+        userProExpiresAt = p.pro_expires_at || (p.stats_json && p.stats_json.proExpiresAt) || null;
+        userProDaysLeft = typeof p.pro_days_left === 'number' ? p.pro_days_left : null;
+        userTrialMockUsed = Boolean(p.trial_mock_used || (p.stats_json && p.stats_json.trialMockUsed));
+        if (p.ai_quota && typeof p.ai_quota === 'object') {
+          userAiQuota = {
+            used: Number(p.ai_quota.used) || 0,
+            limit: Number(p.ai_quota.limit) || (p.is_pro ? 30 : 3),
+            remaining: Number(p.ai_quota.remaining) || 0
+          };
+        } else {
+          userAiQuota = { used: 0, limit: p.is_pro ? 30 : 3, remaining: p.is_pro ? 30 : 3 };
+        }
+
         if (p.is_pro) {
           isUserPro = true;
           localStorage.setItem('m4pro_pro', 'true');
@@ -2967,11 +3140,12 @@
           userCredits = Math.max(0, Math.floor(p.credits));
           saveCredits();
         }
-        const today = new Date().toISOString().slice(0, 10);
+        const today = getLocalThaiDateKey();
         if (p.daily_quota_date === today && typeof p.daily_quota_left === 'number') {
           userQuota = Math.max(0, Math.min(DAILY_FREE_QUOTA, p.daily_quota_left));
           saveDailyQuota(userQuota);
         }
+        updateProEntitlementBadges();
         if (p.stats_json && typeof p.stats_json === 'object') {
           myStats = {
             answered: Number(p.stats_json.answered) || 0,
@@ -4705,7 +4879,7 @@
       }
     }
 
-    function openProModal() {
+    function openProModal(presetAmount) {
       activeMajorPurchaseKey = null;
       proMajorBumpChecked = false;
       const profileKey = MAJOR_TO_SELECT_KEY[candidateMajor];
@@ -4714,10 +4888,11 @@
       }
       const grid = document.getElementById('proPlanSelectorGrid');
       if (grid) grid.classList.remove('hidden');
-      selectedAmount = 199;
+      const amt = (presetAmount === 99 || presetAmount === 399) ? presetAmount : 199;
+      selectedAmount = amt;
       document.getElementById('proModal').classList.remove('hidden');
       document.getElementById('proModal').classList.add('flex');
-      selectPlan(199);
+      selectPlan(amt);
       updateProModalAuthGate();
     }
 
@@ -4789,87 +4964,43 @@
       const lineText = document.getElementById('proLineOrderText');
       const step3Text = document.getElementById('verifyStep3Text');
 
-      if (amount === 59) {
-        if (iconEl) {
-          iconEl.innerText = '⚡';
-          iconEl.className = 'w-12 h-12 mx-auto rounded-2xl bg-[#CCFBF1] border border-[#99F6E4] flex items-center justify-center text-2xl mb-2';
-        }
-        if (titleEl) titleEl.innerText = 'เติมเครดิตซ้อมเพิ่ม (+100 ข้อ)';
-        if (subtitleEl) {
-          subtitleEl.innerText = 'แพ็กเติมเครดิต 59 ฿: ซ้อมเพิ่ม +100 ข้อ ไม่มีวันหมดอายุ';
-          subtitleEl.className = 'text-xs text-[#115E59] font-semibold mt-0.5';
-        }
-        if (perksEl) {
-          perksEl.innerHTML = `
-            <div class="flex items-start gap-2">
-              <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>เติมเครดิตซ้อมทำข้อสอบเพิ่มทันที <strong>+100 ข้อ</strong> (ใช้ได้ครบแกนหลัก 300 ข้อ: 5 วิชาหลัก ครบ 4 วิชา + ห้องเรียนพิเศษ วิชาการศึกษา)</span>
-            </div>
-            <div class="flex items-start gap-2">
-              <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>เครดิต <strong>ไม่มีวันหมดอายุ</strong> สะสมใช้ข้ามวันได้เมื่อสิทธิ์ฟรี 15 ข้อ/วันหมด</span>
-            </div>
-            <div class="flex items-start gap-2">
-              <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>อ่านเฉลยเจาะลึกชี้จุดหลอก + สูตรจำด่วน + วิเคราะห์จุดอ่อนรายบุคคลครบทุกข้อ</span>
-            </div>
-            <div class="flex items-start gap-2 text-[#64748B] pt-1 border-t border-[#E2E8F0]">
-              <span class="text-rose-600 font-extrabold">✕</span>
-              <span><strong>ไม่รวม</strong> ห้องสอบจำลองจับเวลาเต็มระบบ, ชีต 10 จุดหลอก PDF และตรามงกุฎ PRO</span>
-            </div>
-          `;
-        }
-        if (albumNoteEl) albumNoteEl.classList.add('hidden');
-        if (lineBtn) {
-          lineBtn.href = 'https://line.me/R/oaMessage/%40deu6776s/?' + encodeURIComponent('สวัสดีครับครูอ้น สนใจเติมเครดิต M4Pro +100 ข้อ (59 บาท) ครับ 🙏');
-        }
-        if (lineText) lineText.innerText = 'สั่งเติมเครดิต 59 ฿ ทาง LINE OA (@deu6776s)';
-        if (step3Text) step3Text.innerText = 'ชั้นที่ 5: เติมเครดิต +100 ข้อ & แจ้งเตือนครูอ้น...';
-      } else {
-        const isBundle = amount === 298 && proMajorBumpChecked && proMajorBumpKey;
-        const bundleLabel = isBundle ? (MAJOR_ADDON_LABELS[proMajorBumpKey] || 'เป้าหมายห้องเรียนที่เลือก') : '';
-        if (iconEl) {
-          iconEl.innerText = isBundle ? '👑' : '👑';
-          iconEl.className = 'w-12 h-12 mx-auto rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center text-2xl mb-2';
-        }
-        if (titleEl) titleEl.innerText = isBundle ? 'M4Pro PRO + เป้าหมายห้องเรียน (จบในสลิปเดียว)' : 'อัปเกรด M4Pro PRO';
-        if (subtitleEl) {
-          subtitleEl.innerText = 'ราคาเปิดตัว 199 ฿ (จากปกติ 399 ฿ ตลอดฤดูกาลสอบ 2569–2570)';
-          subtitleEl.className = 'text-xs text-rose-700 font-bold mt-0.5';
-        }
-        if (perksEl) {
-          perksEl.innerHTML = `
-            <div class="flex items-start gap-2">
-              <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อกทำข้อสอบเข้า ม.4 <strong>ไม่อั้นครบ 4 วิชา (300 ข้อ)</strong> คิดวิเคราะห์ • ภาษาไทย • ภาษาอังกฤษ • 5 วิชาหลักสอบเข้า ม.4 ตลอดฤดูกาลสอบ 2569–2570</span>
-            </div>
-            <div class="flex items-start gap-2">
-              <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อก <strong>ห้องสอบจำลองเสมือนจริง (จับเวลา)</strong> พร้อมสรุปผลผ่าน-ไม่ผ่านตามเกณฑ์ 3 หมวด ม.4 (60%/65% • 50% • 60%)</span>
-            </div>
-            <div class="flex items-start gap-2">
-              <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อก <strong>เฉลย 4 มิติชี้จุดหลอก + ติวเตอร์ AI ม.4</strong> ช่วยอธิบายสูตรลัดและมาตราสำคัญได้ทันที</span>
-            </div>
-            <div class="flex items-start gap-2">
-              <span class="text-emerald-700 font-extrabold">✓</span>
-              <span><strong>ตรามงกุฎ PRO</strong> ในทำเนียบประเทศ + ซิงค์สถิติข้ามเครื่องถาวรด้วยบัญชี LINE หรือ Google</span>
-            </div>
-          `;
-        }
-        if (albumNoteEl) albumNoteEl.classList.remove('hidden');
-        if (lineBtn) {
-          lineBtn.href = 'https://line.me/R/oaMessage/%40deu6776s/?' + encodeURIComponent(
-            isBundle
-              ? `สวัสดีครับครูอ้น สนใจสมัคร M4Pro PRO + ${bundleLabel} (298 บาท) ครับ 🙏`
-              : 'สวัสดีครับครูอ้น สนใจสมัคร M4Pro PRO โปรเปิดตัว 199 บาทครับ 🙏'
-          );
-        }
-        if (lineText) lineText.innerText = isBundle ? 'สั่งซื้อแพ็ก PRO + เป้าหมายห้องเรียน 298 ฿ ทาง LINE OA (@deu6776s)' : 'สั่งซื้อแพ็ก PRO 199 ฿ ทาง LINE OA (@deu6776s)';
-        if (step3Text) step3Text.innerText = isBundle
-          ? `ชั้นที่ 5: บันทึกสิทธิ์ PRO + ปลดล็อก${bundleLabel}ลงบัญชี Supabase ทันที`
-          : 'ชั้นที่ 5: บันทึกสิทธิ์ PRO & แจ้งเตือนครูอ้น...';
+      const PRO_PACK_META = {
+        99: { days: 30, label: 'M4Pro PRO 30 วัน (99 ฿)', sub: '99 ฿ / 30 วัน (เฉลี่ย 3.3 ฿/วัน) • เหมาะสำหรับเร่งโค้งสุดท้ายก่อนสอบ' },
+        199: { days: 90, label: 'M4Pro PRO 90 วัน — แพ็กเกจแนะนำ! (199 ฿)', sub: '199 ฿ / 90 วัน (เฉลี่ย 2.2 ฿/วัน) • คุ้มสุด ยอดนิยมที่สุด!' },
+        399: { days: 365, label: 'M4Pro PRO 365 วัน (399 ฿)', sub: '399 ฿ / 365 วัน (เฉลี่ย 1.1 ฿/วัน) • ซ้อมยาวตลอดปีสอบเข้า ม.4' }
+      };
+      const pack = PRO_PACK_META[amount] || PRO_PACK_META[199];
+      if (iconEl) {
+        iconEl.innerText = '👑';
+        iconEl.className = 'w-12 h-12 mx-auto rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center text-2xl mb-2';
       }
+      if (titleEl) titleEl.innerText = pack.label;
+      if (subtitleEl) {
+        subtitleEl.innerText = pack.sub;
+        subtitleEl.className = 'text-xs text-[#92400E] font-bold mt-0.5';
+      }
+      if (perksEl) {
+        perksEl.innerHTML = `
+          <div class="flex items-start gap-2">
+            <span class="text-emerald-700 font-extrabold">✓</span>
+            <span>ซ้อมทำข้อสอบเข้า ม.4 <strong>ไม่อั้นครบ 5 วิชา (300+ ข้อ)</strong> พร้อมเฉลย 4 มิติชี้จุดหลอกตลอด <strong>${pack.days} วัน</strong></span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="text-emerald-700 font-extrabold">✓</span>
+            <span>ปลดล็อก <strong>ห้องสอบจำลองจับเวลาเต็มรูปแบบทุกชุด</strong> (100 ข้อ / Gifted 60 ข้อ / EP 30 ข้อ)</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="text-emerald-700 font-extrabold">✓</span>
+            <span><strong>ครูอ้น AI ติวเตอร์ 30 ครั้ง/วัน</strong> + <strong>ดวล 1vs1 ไต่แรงก์ไม่อั้น</strong> + โล่กันตก <strong>3 ใบ/สัปดาห์</strong></span>
+          </div>
+        `;
+      }
+      if (albumNoteEl) albumNoteEl.classList.remove('hidden');
+      if (lineBtn) {
+        lineBtn.href = 'https://line.me/R/oaMessage/%40deu6776s/?' + encodeURIComponent(`สวัสดีครับครูอ้น สนใจสมัคร ${pack.label} ครับ 🙏`);
+      }
+      if (lineText) lineText.innerText = `สอบถาม/แจ้งสลิป ${amount} ฿ ทาง LINE OA (@deu6776s)`;
+      if (step3Text) step3Text.innerText = `ชั้นที่ 5: บันทึกสิทธิ์ M4Pro PRO (+${pack.days} วัน) ลงบัญชีทันที...`;
 
       if (currentSlipDataUrl && cloudUser) {
         const submitText = document.getElementById('submitSlipBtnText');
@@ -4951,10 +5082,19 @@
       document.getElementById('slipFileInput').click();
     }
 
-    function selectPlan() {
-      selectedAmount = proMajorBumpChecked ? 298 : 199;
-      syncProMajorBumpOptions();
-      document.getElementById('payAmountText').innerText = selectedAmount.toFixed(2);
+    function selectPlan(amt) {
+      const nextAmt = (amt === 99 || amt === 399) ? amt : 199;
+      selectedAmount = nextAmt;
+      [99, 199, 399].forEach(p => {
+        const card = document.getElementById(`plan-${p}`);
+        if (!card) return;
+        const active = p === nextAmt;
+        card.className = active
+          ? 'touch-btn relative rounded-2xl p-2.5 border-2 border-[#F59E0B] bg-[#FEF9EF] shadow-sm text-center space-y-1 transition-all scale-[1.02]'
+          : 'touch-btn relative rounded-2xl p-2.5 border-2 border-[#E2E8F0] bg-white hover:border-[#0F766E] text-center space-y-1 transition-all';
+      });
+      const payEl = document.getElementById('payAmountText');
+      if (payEl) payEl.innerText = selectedAmount.toFixed(2);
       renderPlanDetails(selectedAmount);
       generateQrCode(selectedAmount);
     }
@@ -4963,7 +5103,7 @@
     const qrPreloadCache = {};
 
     function preloadQrCodes() {
-      [199, 298].forEach(amt => {
+      [99, 199, 399].forEach(amt => {
         const img = new Image();
         img.src = `https://promptpay.io/${PROMPTPAY_NUMBER}/${amt}.png`;
         qrPreloadCache[amt] = img;
@@ -5201,12 +5341,11 @@
       try {
         const formData = new FormData();
         formData.append('slip', currentSlipFile);
-        const isProBundleSubmit = !activeMajorPurchaseKey && selectedAmount === 298 && proMajorBumpChecked && proMajorBumpKey;
-        const submitPlanKey = activeMajorPurchaseKey
-          ? `major_${activeMajorPurchaseKey}`
-          : isProBundleSubmit
-          ? `pro_bundle_${proMajorBumpKey}`
-          : (selectedAmount === 59 ? 'credits_59' : 'pro_199');
+        const submitPlanKey = selectedAmount === 99
+          ? 'pro_99'
+          : selectedAmount === 399
+          ? 'pro_399'
+          : 'pro_199';
         formData.append('plan', submitPlanKey);
 
         const res = await fetch('/api/m4pro/verify-slip', {
@@ -5271,9 +5410,14 @@
             resetSlipSelection();
             closeProModal();
             if (data.is_pro === true) {
+              if (data.proExpiresAt) userProExpiresAt = data.proExpiresAt;
+              if (typeof data.proDaysLeft === 'number') userProDaysLeft = data.proDaysLeft;
+              userAiQuota = { used: userAiQuota.used || 0, limit: 30, remaining: Math.max(0, 30 - (userAiQuota.used || 0)) };
               activateProState({ celebrate: isNewProUnlock });
+              updateProEntitlementBadges();
             } else {
               updateQuotaDisplay();
+              updateProEntitlementBadges();
             }
             if (purchasedMajor && activeExamPart === 'major') {
               setQuizCategory(`major_${purchasedMajor}`);
@@ -5625,6 +5769,14 @@
 
     // --- ASK AI MORE MODAL ---
     function openAskAiModal() {
+      if (!cloudUser) {
+        openConversionModal(
+          'login',
+          '🤖 ปลดล็อกครูอ้น AI ติวเตอร์',
+          'เข้าสู่ระบบฟรี (LINE / Google) เพื่อถามข้อสงสัยเจาะลึกกับครูอ้น AI ติวเตอร์ได้ฟรีวันละ 3 ครั้งครับ!'
+        );
+        return;
+      }
       const q = activeQuestions[currentQuestionIndex];
       const v = q && q._verified ? q._verified : null;
       const ansText = v && q.options[v.answerIndex] ? ` (เฉลย: ${q.options[v.answerIndex]})` : '';
@@ -5885,24 +6037,57 @@
     }
 
     function openMockSetup() {
-      if (!isUserPro) { openMockPreviewModal(); return; }
+      if (!cloudUser) {
+        openConversionModal(
+          'login',
+          '⏱️ ห้องสอบจำลองจับเวลาจริง',
+          'เข้าสู่ระบบฟรี (LINE / Google) เพื่อรับสิทธิ์ทดลองสอบ Mini Mock (5 ข้อ / 5 นาที) ฟรี 1 ชุดทันทีครับ!'
+        );
+        return;
+      }
       const m = document.getElementById('mockModal');
       m.classList.remove('hidden'); m.classList.add('flex');
       const badge = document.getElementById('mockSetupBadge');
       const timerNote = document.getElementById('mockCoverTimerNote');
       const trialWrap = document.getElementById('mockTrialStartWrap');
       const fullBtns = document.getElementById('mockFullStartBtns');
-      if (badge) badge.innerText = `⏱️ ห้องสอบจำลอง สอบเข้า ม.4 (คลัง ${coreCounts.core_all || 300} ข้อ)`;
-      if (timerNote) timerNote.innerText = '( จับเวลาตามมาตรฐานสอบเข้า ม.4 • ตรวจเกณฑ์ผ่าน 3 หมวดอัตโนมัติ )';
-      if (trialWrap) trialWrap.classList.add('hidden');
+      const miniBtn = document.getElementById('btnStartMiniMock');
+
+      if (isUserPro) {
+        if (badge) badge.innerText = `👑 ห้องสอบจำลอง PRO สอบเข้า ม.4 (คลัง ${coreCounts.core_all || 300} ข้อ)`;
+        if (timerNote) timerNote.innerText = '( จับเวลาตามมาตรฐานสอบเข้า ม.4 • ปลดล็อกทุกชุดไม่อั้น )';
+        if (trialWrap) trialWrap.classList.add('hidden');
+      } else {
+        if (badge) badge.innerText = userTrialMockUsed
+          ? '⏱️ ห้องสอบจำลอง สอบเข้า ม.4 (ใช้สิทธิ์ทดลองฟรีครบ 1 ชุดแล้ว)'
+          : '🎁 ห้องสอบจำลอง สอบเข้า ม.4 (ทดลองฟรี 1 ชุด Mini Mock!)';
+        if (timerNote) timerNote.innerText = '( สายฟรีทดลอง Mini Mock ได้ 1 ชุด • ชุดเต็มสงวนสิทธิ์เฉพาะสมาชิก PRO )';
+        if (trialWrap) trialWrap.classList.remove('hidden');
+        if (miniBtn) {
+          if (userTrialMockUsed) {
+            miniBtn.className = 'touch-btn w-full min-h-[60px] text-left bg-[#FEF9EF] hover:bg-[#FEF3C7] border-2 border-[#F59E0B] text-[#92400E] rounded-2xl p-4 shadow-xs flex items-center justify-between gap-3';
+            miniBtn.innerHTML = `<div><div class="font-extrabold text-sm">🔒 ใช้สิทธิ์ทดลอง Mini Mock ฟรี 1 ชุดครบแล้ว</div><div class="text-xs text-[#78350F] mt-0.5">อัปเกรด M4Pro PRO (เริ่มต้น 99 ฿ / 30 วัน) เพื่อสอบจำลองไม่อั้นทุกชุดครับ</div></div><span class="text-lg font-bold flex-shrink-0" aria-hidden="true">👑</span>`;
+          } else {
+            miniBtn.className = 'touch-btn w-full min-h-[60px] text-left bg-[#0F766E] hover:bg-[#115E59] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3';
+            miniBtn.innerHTML = `<div><div class="font-extrabold text-sm">🎁 เปิดซองทดลองฟรี 1 ชุด: Mini Mock เข้า ม.4 (5 ข้อ / 5 นาที)</div><div class="text-xs text-teal-100 mt-0.5">สุ่มครบ 5 วิชาหลัก (คณิต / วิทย์ / อังกฤษ / ไทย / สังคม วิชาละ 1 ข้อ) • จับเวลา 05:00 นาที</div></div><span class="text-lg font-bold flex-shrink-0" aria-hidden="true">→</span>`;
+          }
+        }
+      }
+
       if (fullBtns) fullBtns.classList.remove('hidden');
+      document.querySelectorAll('.mock-pro-lock-badge').forEach(el => {
+        el.classList.toggle('hidden', isUserPro);
+      });
+      document.querySelectorAll('.mock-pro-arrow').forEach(el => {
+        el.innerText = isUserPro ? '→' : '🔒';
+      });
 
       const partAEl = document.getElementById('mockPartAInfo');
       const partBEl = document.getElementById('mockPartBInfo');
       const allEl = document.getElementById('mockAllInfo');
-      if (partAEl) partAEl.innerText = `สุ่ม 100 ข้อ (คิดวิเคราะห์+ไทย 50 / อังกฤษ 25 / 5 วิชาหลัก ม.4 25) • จับเวลา 180 นาที`;
-      if (partBEl) partBEl.innerText = `สุ่ม 25 ข้อจากคลังกฎหมาย ม.4 ${coreCounts.partA_law || 120} ข้อ • เกณฑ์ผ่าน 60% • จับเวลา 30 นาที`;
-      if (allEl) allEl.innerText = `สุ่ม 25 ข้อจากคลังภาษาอังกฤษ ${coreCounts.partA_english || 100} ข้อ • เกณฑ์ผ่าน 50% • จับเวลา 30 นาที`;
+      if (partAEl) partAEl.innerText = `สุ่ม 100 ข้อ (คณิต 20 / วิทย์ 20 / อังกฤษ 20 / ไทย 20 / สังคม 20) • จับเวลา 120 นาที`;
+      if (partBEl) partBEl.innerText = `สุ่ม 60 ข้อ (คณิตศาสตร์ 30 + วิทยาศาสตร์ 30) • เป้าหมาย ≥75% • จับเวลา 90 นาที`;
+      if (allEl) allEl.innerText = `สุ่ม 30 ข้อจากคลัง 60 ข้อ • เป้าหมาย ≥70% • จับเวลา 45 นาที`;
       const signerInput = document.getElementById('mockCoverSignerInput');
       const meta = document.getElementById('mockCoverCandidateMeta');
       if (signerInput) signerInput.value = candidateName.replace(' (คุณเอง)', '');
@@ -5952,6 +6137,22 @@
         }
 
         const isTrial = (scope === 'mini_trial');
+        if (!isTrial && !isUserPro) {
+          openConversionModal(
+            'upgrade',
+            '👑 ห้องสอบจำลองชุดเต็มเฉพาะสมาชิก PRO',
+            'อัปเกรด M4Pro PRO (เริ่มต้น 99 ฿ / 30 วัน) เพื่อปลดล็อกห้องสอบจำลอง 100 ข้อ / Gifted 60 ข้อ / EP 30 ข้อ ไม่อั้นครับ!'
+          );
+          return;
+        }
+        if (isTrial && !isUserPro && userTrialMockUsed) {
+          openConversionModal(
+            'upgrade',
+            '👑 ใช้สิทธิ์ทดลอง Mini Mock ฟรีครบ 1 ชุดแล้ว',
+            'อัปเกรด M4Pro PRO (เริ่มต้น 99 ฿ / 30 วัน) เพื่อเข้าห้องสอบจำลองจับเวลาจริงได้ไม่อั้นทุกชุดครับ!'
+          );
+          return;
+        }
         const majorKey = '';
         const apiCat = isTrial
           ? 'mock_mini'
@@ -6120,6 +6321,9 @@
           return;
         }
         graded = data;
+        if (data.trialMockUsed === true) {
+          userTrialMockUsed = true;
+        }
       } catch (err) {
         console.error('Mock grading error:', err);
         showToast('⚠️ เชื่อมต่อเซิร์ฟเวอร์ตรวจข้อสอบไม่ได้ กรุณาลองใหม่', 'warning');
@@ -7032,8 +7236,21 @@
 
     async function startBattleMatch() {
       if (battleStartInFlight) return;
+      if (!cloudUser) {
+        openConversionModal(
+          'login',
+          '⚔️ ดวล 1vs1 ไต่แรงก์ Division 5→1',
+          'เข้าสู่ระบบฟรี (LINE / Google) เพื่อเก็บแต้ม RP ไต่แรงก์ Division ฟรีวันละ 3 แมตช์ + รับโล่กันตก 1 ใบ/สัปดาห์ครับ!'
+        );
+        return;
+      }
       if (!isUserPro && (battleState.ticketsUsed || 0) >= 3) {
         renderBattleLobbyUI();
+        openConversionModal(
+          'upgrade',
+          '🎟️ ตั๋วดวล 1vs1 ฟรีครบ 3/3 แมตช์วันนี้แล้ว!',
+          'อัปเกรด M4Pro PRO (เริ่มต้น 99 ฿ / 30 วัน) เพื่อดวลไต่แรงก์ไม่อั้น + โล่กันตก 3 ใบ/สัปดาห์ครับ!'
+        );
         return;
       }
       battleStartInFlight = true;
@@ -7103,7 +7320,7 @@
           finishing: false,
           timeLimitMs: data.timeLimitMs || 15000,
           useShield: Boolean(data.useShield),
-          hintsMax: Number(data.hintsMax) || (isUserPro ? 3 : 1),
+          hintsMax: Number(data.hintsMax) || 1,
           hintsUsed: 0,
           hintUsedOnCurrentQ: false,
           combo: 0,
@@ -8898,8 +9115,22 @@
           calibrateBattleClock(data.serverNow || data.room.serverNow, t0, t1);
         }
         if (!res.ok || !data || !data.ok || !data.room) {
+          if (res.status === 401 || data?.code === 'AUTH_REQUIRED') {
+            guestLiveRoomLeft = 0;
+            updateProEntitlementBadges();
+            openConversionModal(
+              'login',
+              '🎮 ดวลสดรหัส 6 หลักไม่อั้นกับเพื่อน!',
+              data?.error || 'สิทธิ์ทดลองดวลสดสำหรับผู้เยี่ยมชมครบ 1 แมตช์แล้ว เข้าสู่ระบบฟรี (LINE / Google) เพื่อดวลสดกับเพื่อนไม่อั้นครับ!'
+            );
+            return;
+          }
           showToast(data?.error || 'สร้างห้องดวลสดไม่สำเร็จ กรุณาลองใหม่', 'warning');
           return;
+        }
+        if (!cloudUser) {
+          guestLiveRoomLeft = Math.max(0, guestLiveRoomLeft - 1);
+          updateProEntitlementBadges();
         }
         activeLiveRoomPlayerId = lockedPid;
         currentLiveRoomCode = data.room.roomCode;
@@ -8982,8 +9213,22 @@
         }
         if (!res.ok || !data || !data.ok || !data.room) {
           clearLiveRoomSession();
+          if (res.status === 401 || data?.code === 'AUTH_REQUIRED') {
+            guestLiveRoomLeft = 0;
+            updateProEntitlementBadges();
+            openConversionModal(
+              'login',
+              '🎮 ดวลสดรหัส 6 หลักไม่อั้นกับเพื่อน!',
+              data?.error || 'สิทธิ์ทดลองดวลสดสำหรับผู้เยี่ยมชมครบ 1 แมตช์แล้ว เข้าสู่ระบบฟรี (LINE / Google) เพื่อดวลสดกับเพื่อนไม่อั้นครับ!'
+            );
+            return;
+          }
           showToast(data?.error || 'เข้าห้องดวลสดไม่สำเร็จ กรุณาเช็กรหัส 6 หลักอีกครั้ง', 'warning');
           return;
+        }
+        if (!cloudUser) {
+          guestLiveRoomLeft = Math.max(0, guestLiveRoomLeft - 1);
+          updateProEntitlementBadges();
         }
         if (inp) inp.value = '';
         activeLiveRoomPlayerId = lockedPid;
@@ -9089,7 +9334,7 @@
         finalRendered: false,
         timeLimitMs: room.timeLimitMs || 15000,
         useShield: false,
-        hintsMax: room.settings && room.settings.allowHint === false ? 0 : (isUserPro ? 3 : 1),
+        hintsMax: room.settings && room.settings.allowHint === false ? 0 : 1,
         hintsUsed: Number(room.hintsUsed) || 0,
         hintUsedOnCurrentQ: false,
         combo: 0,

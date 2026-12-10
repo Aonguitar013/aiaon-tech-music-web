@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
+import { createClient } from "@/utils/supabase/server";
+import {
+  GUEST_LIVE_ROOM_MAX_MATCHES,
+  readGuestQuotaCookie,
+  writeGuestQuotaCookie,
+} from "@/utils/m4pro/quotaCookie";
 import {
   CORE_QUESTIONS,
   getQuestionById,
@@ -8,6 +14,8 @@ import {
 } from "@/data/m4pro/questions";
 
 export const runtime = "nodejs";
+
+const FAIR_PLAY_MAX_HINTS = 1; // Fair Play: 1 hint per match for everyone (Guest/Free/PRO)
 
 const DEFAULT_QUESTION_COUNT = 5;
 const DEFAULT_TIME_LIMIT_SEC = 15;
@@ -554,9 +562,27 @@ export async function POST(req: NextRequest) {
     }
 
     // -----------------------------------------------------
-    // 1. CREATE 6-DIGIT ROOM (HOST)
+    // 1. CREATE 6-DIGIT ROOM (HOST — Guest limited to 1 trial match via Signed Cookie)
     // -----------------------------------------------------
     if (action === "create") {
+      const supabase = await createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+      const guestCookie = user ? null : readGuestQuotaCookie(req);
+
+      if (!user && guestCookie && guestCookie.liveRoomMatches >= GUEST_LIVE_ROOM_MAX_MATCHES) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "AUTH_REQUIRED",
+            error:
+              "สิทธิ์ทดลองดวลสดรหัส 6 หลักสำหรับผู้เยี่ยมชมครบ 1 แมตช์แล้ว กรุณาเข้าสู่ระบบฟรี (LINE / Google) เพื่อดวลสดกับเพื่อนไม่อั้นครับ!",
+          },
+          { status: 401, headers: { "Cache-Control": "no-store" } }
+        );
+      }
+
       const subject = String(body.subject || "all").trim();
       const hostName = sanitizeName(body.playerName, "เจ้าห้อง ม.4");
       const hostDiv = Math.max(1, Math.min(5, Math.floor(Number(body.playerDiv) || 5)));
@@ -605,10 +631,21 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: false, error: "สร้างห้องดวลสดไม่สำเร็จ กรุณาลองใหม่" }, { status: 500 });
       }
 
-      return NextResponse.json(
+      const createRes = NextResponse.json(
         { ok: true, serverNow: Date.now(), room: buildClientSnapshot(created, playerId) },
         { headers: { "Cache-Control": "no-store" } }
       );
+      if (!user && guestCookie) {
+        writeGuestQuotaCookie(
+          createRes,
+          {
+            ...guestCookie,
+            liveRoomMatches: guestCookie.liveRoomMatches + 1,
+          },
+          req
+        );
+      }
+      return createRes;
     }
 
     // All remaining actions require roomCode
@@ -644,6 +681,25 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: false, error: "ห้องนี้มีผู้เล่นครบ 2 คนแล้วครับ!" }, { status: 409 });
       }
 
+      // Guest trial limit check (1 match via Signed Cookie)
+      const supabase = await createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+      const guestCookie = user ? null : readGuestQuotaCookie(req);
+
+      if (!user && guestCookie && guestCookie.liveRoomMatches >= GUEST_LIVE_ROOM_MAX_MATCHES) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "AUTH_REQUIRED",
+            error:
+              "สิทธิ์ทดลองดวลสดรหัส 6 หลักสำหรับผู้เยี่ยมชมครบ 1 แมตช์แล้ว กรุณาเข้าสู่ระบบฟรี (LINE / Google) เพื่อดวลสดกับเพื่อนไม่อั้นครับ!",
+          },
+          { status: 401, headers: { "Cache-Control": "no-store" } }
+        );
+      }
+
       const guestName = sanitizeName(body.playerName, "ผู้ท้าชิง ม.4");
       const guestDiv = Math.max(1, Math.min(5, Math.floor(Number(body.playerDiv) || 5)));
 
@@ -673,10 +729,21 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: false, error: "ห้องนี้มีผู้เล่นครบ 2 คนแล้วครับ!" }, { status: 409 });
       }
 
-      return NextResponse.json(
+      const joinRes = NextResponse.json(
         { ok: true, serverNow: Date.now(), room: buildClientSnapshot(updated, playerId) },
         { headers: { "Cache-Control": "no-store" } }
       );
+      if (!user && guestCookie) {
+        writeGuestQuotaCookie(
+          joinRes,
+          {
+            ...guestCookie,
+            liveRoomMatches: guestCookie.liveRoomMatches + 1,
+          },
+          req
+        );
+      }
+      return joinRes;
     }
 
     // Verify membership for playing actions
@@ -707,8 +774,8 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: false, error: "ไม่พบข้อสอบ" }, { status: 404 });
       }
 
-      // Server-side quota enforcement (max 3 hints per match, persisted via CAS in _hints)
-      const maxServerHints = 3;
+      // Server-side quota enforcement (Fair Play: 1 hint per match for everyone, persisted via CAS in _hints)
+      const maxServerHints = FAIR_PLAY_MAX_HINTS;
       let latest = room;
       for (let attempt = 0; attempt < MAX_CAS_RETRIES; attempt++) {
         const answers: RoomAnswersMap =

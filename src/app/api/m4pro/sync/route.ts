@@ -2,8 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import {
   GUEST_DAILY_SINGLE_LIMIT,
+  GUEST_LIVE_ROOM_MAX_MATCHES,
   extractServerAnsweredToday,
-  getTodayDateStr,
+  getProDaysLeft,
+  getProExpiresAt,
+  getThaiDateKey,
+  isProActive,
   readGuestQuotaCookie,
 } from "@/utils/m4pro/quotaCookie";
 
@@ -37,10 +41,16 @@ export async function GET(request: NextRequest) {
         0,
         GUEST_DAILY_SINGLE_LIMIT - guestCookie.singleIds.length
       );
+      const guestLiveRoomLeft = Math.max(
+        0,
+        GUEST_LIVE_ROOM_MAX_MATCHES - (guestCookie.liveRoomMatches || 0)
+      );
       return NextResponse.json(
         {
           authenticated: false,
           guestQuotaLeft,
+          guestQuotaMax: GUEST_DAILY_SINGLE_LIMIT,
+          guestLiveRoomLeft,
           guestAnsweredTodayIds: guestCookie.singleIds.map(String),
         },
         {
@@ -100,15 +110,40 @@ export async function GET(request: NextRequest) {
     }
 
     if (existing) {
-      return NextResponse.json({
-        authenticated: true,
-        syncReady: true,
-        user: userPayload,
-        profile: existing,
-      });
+      const today = getThaiDateKey();
+      const activePro = isProActive(existing);
+      const proExpiresAt = getProExpiresAt(existing.stats_json);
+      const proDaysLeft = getProDaysLeft(existing);
+      const statsObj =
+        existing.stats_json && typeof existing.stats_json === "object"
+          ? (existing.stats_json as Record<string, unknown>)
+          : {};
+      const rawAi =
+        statsObj.aiQuota && typeof statsObj.aiQuota === "object"
+          ? (statsObj.aiQuota as Record<string, unknown>)
+          : {};
+      const aiUsed = rawAi.date === today ? Math.max(0, Math.floor(Number(rawAi.count) || 0)) : 0;
+      const aiLimit = activePro ? 30 : 3;
+
+      return NextResponse.json(
+        {
+          authenticated: true,
+          syncReady: true,
+          user: userPayload,
+          profile: {
+            ...existing,
+            is_pro: activePro,
+            pro_expires_at: proExpiresAt,
+            pro_days_left: proDaysLeft,
+            trial_mock_used: Boolean(statsObj.trialMockUsed),
+            ai_quota: { used: aiUsed, limit: aiLimit, remaining: Math.max(0, aiLimit - aiUsed) },
+          },
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
     }
 
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getThaiDateKey();
     const { data: created, error: insertError } = await supabase
       .from("m4pro_profiles")
       .insert({
@@ -174,19 +209,37 @@ export async function POST(request: Request) {
         stats_json?: unknown;
       }>();
 
-    const today = getTodayDateStr();
+    const today = getThaiDateKey();
     const serverAnsweredToday = extractServerAnsweredToday(
       current?.stats_json,
       today
     );
+    const existingStats =
+      current?.stats_json && typeof current.stats_json === "object"
+        ? (current.stats_json as Record<string, unknown>)
+        : {};
     const incomingStats =
       body.stats_json && typeof body.stats_json === "object"
         ? (body.stats_json as Record<string, unknown>)
         : { answered: 0, correct: 0, streak: 1 };
-    const safeStatsJson = {
+    // Preserve all server-authoritative fields in stats_json so client sync can never tamper with PRO expiry or quotas
+    const safeStatsJson: Record<string, unknown> = {
       ...incomingStats,
       answered_today: { date: today, ids: serverAnsweredToday },
     };
+    for (const protectedKey of [
+      "proExpiresAt",
+      "lastProPlan",
+      "lastProPaidAt",
+      "aiQuota",
+      "trialMockUsed",
+      "trialMockUsedAt",
+      "battle",
+    ]) {
+      if (existingStats[protectedKey] !== undefined) {
+        safeStatsJson[protectedKey] = existingStats[protectedKey];
+      }
+    }
 
     const serverQuotaLeft =
       current && current.daily_quota_date === today
