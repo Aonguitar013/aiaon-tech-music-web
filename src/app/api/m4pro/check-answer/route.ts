@@ -8,6 +8,7 @@ import {
 } from "@/data/m4pro/questions";
 import {
   GUEST_DAILY_SINGLE_LIMIT,
+  applyDailyStudyStreak,
   extractServerAnsweredToday,
   getThaiDateKey,
   isProActive,
@@ -459,6 +460,14 @@ export async function POST(req: NextRequest) {
       isGuest: !user,
       isReview: false,
     };
+    let streakUpdate: {
+      streak: number;
+      changed: boolean;
+      studiedToday: boolean;
+      milestonesClaimed: number[];
+      nextMilestone: { days: number; rpBonus: number; shieldBonus: number; label: string } | null;
+      reward: { days: number; rpBonus: number; shieldBonus: number; message: string } | null;
+    } | null = null;
 
     if (!isPro) {
       if (user) {
@@ -501,8 +510,17 @@ export async function POST(req: NextRequest) {
                 ? (profile.stats_json as Record<string, unknown>)
                 : {};
             const nextAnsweredIds = [...answeredTodayIds, questionId].slice(-600);
+            const streakRes = applyDailyStudyStreak(existingStats, today);
+            streakUpdate = {
+              streak: streakRes.streak,
+              changed: streakRes.changed,
+              studiedToday: streakRes.studiedToday,
+              milestonesClaimed: streakRes.milestonesClaimed,
+              nextMilestone: streakRes.nextMilestone,
+              reward: streakRes.reward,
+            };
             const updatedStats = {
-              ...existingStats,
+              ...streakRes.nextStats,
               answered_today: { date: today, ids: nextAnsweredIds },
             };
 
@@ -598,6 +616,27 @@ export async function POST(req: NextRequest) {
           isReview: guestCheck.isReview,
         };
       }
+    } else if (user && supabase) {
+      // PRO members also update Study Streak & auto-award Milestone Rewards on their first answer of the day!
+      const streakRes = applyDailyStudyStreak(profile?.stats_json, today);
+      streakUpdate = {
+        streak: streakRes.streak,
+        changed: streakRes.changed,
+        studiedToday: streakRes.studiedToday,
+        milestonesClaimed: streakRes.milestonesClaimed,
+        nextMilestone: streakRes.nextMilestone,
+        reward: streakRes.reward,
+      };
+      if (streakRes.changed && profile) {
+        const dbWriter = getM4ProAdminWriter(supabase);
+        await dbWriter
+          .from("m4pro_profiles")
+          .update({
+            stats_json: streakRes.nextStats,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("user_id", user.id);
+      }
     }
 
     const isCorrect = selectedIndex === q.answerIndex;
@@ -611,6 +650,7 @@ export async function POST(req: NextRequest) {
         legalRef: q.legalRef,
         aiExplanation: q.aiExplanation,
         quota: quotaInfo,
+        streakUpdate,
       },
       {
         status: 200,

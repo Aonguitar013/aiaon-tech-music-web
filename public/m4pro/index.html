@@ -486,9 +486,9 @@
           <span id="headerUserName" class="block truncate max-w-[54px] sm:max-w-[92px]">ผู้สอบ</span>
         </button>
 
-        <button type="button" onclick="showToast(`🔥 สถิติเข้าซ้อมต่อเนื่อง ${userStreak} วันติดกัน! เข้ามาซ้อมทุกวันเพื่อรักษาไฟต่อเนื่องนะครับ`, 'info')" class="touch-btn min-h-[44px] inline-flex items-center gap-0.5 sm:gap-1 bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] px-2 sm:px-2.5 rounded-xl text-xs font-bold text-[#92400E] whitespace-nowrap" title="สถิติการเข้าซ้อมต่อเนื่อง (วัน)" aria-label="สถิติการซ้อมต่อเนื่อง">
+        <button type="button" id="headerStreakBtn" onclick="openStreakModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-0.5 sm:gap-1 bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] px-2 sm:px-2.5 rounded-xl text-xs font-bold text-[#92400E] whitespace-nowrap" title="สถิติการเข้าซ้อมต่อเนื่อง & รางวัล Streak" aria-label="เปิดดูสถิติการซ้อมต่อเนื่องและรางวัล">
           <span aria-hidden="true">🔥</span>
-          <span id="streakCount" class="font-num tabular-nums">1</span>
+          <span id="streakCount" class="font-num tabular-nums">0</span>
           <span class="text-[10px] sm:text-xs font-semibold">วัน</span>
         </button>
 
@@ -1793,6 +1793,49 @@
     </div>
   </div>
 
+  <!-- ==================== STUDY STREAK & MILESTONE REWARDS MODAL ==================== -->
+  <div id="streakModal" role="dialog" aria-modal="true" aria-labelledby="streakModalTitle" onclick="if(event.target===this) closeStreakModal()" class="fixed inset-0 z-[80] bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="editorial-card rounded-3xl max-w-sm w-full p-5 shadow-2xl relative border-2 border-[#F59E0B]/60 space-y-4 bg-[#FFFDF7]">
+      <button type="button" onclick="closeStreakModal()" aria-label="ปิดหน้าต่างสถิติซ้อมต่อเนื่อง" class="touch-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-[#FAF8F5] hover:bg-[#FEF3C7] border border-[#E2E8F0] text-[#475569] font-bold flex items-center justify-center">✕</button>
+
+      <div class="text-center space-y-1.5 pt-1">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#FEF3C7] to-[#FDE68A] border border-[#F59E0B]/60 flex items-center justify-center text-3xl shadow-xs">🔥</div>
+        <h3 id="streakModalTitle" class="font-extrabold text-lg text-[#0F172A]">
+          ซ้อมต่อเนื่อง <span id="streakModalDays" class="text-[#D97706] font-num tabular-nums">0</span> วันติดกัน
+        </h3>
+        <div id="streakTodayStatusPill" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-[#FEF9EF] text-[#92400E] border border-[#FDE68A]">
+          ⏳ ซ้อมอีก 1 ข้อวันนี้เพื่อต่อไฟ!
+        </div>
+      </div>
+
+      <!-- Milestone Progress Bar -->
+      <div class="rounded-2xl bg-white border border-[#E2E8F0] p-3.5 space-y-2">
+        <div class="flex items-center justify-between text-xs font-bold">
+          <span id="streakNextGoalLabel" class="text-[#0F172A]">เป้าหมายถัดไป: 3 วัน (+15 RP)</span>
+          <span id="streakProgressFraction" class="text-[#D97706] font-num tabular-nums">0/3 วัน</span>
+        </div>
+        <div class="w-full h-2.5 bg-[#F1F5F9] rounded-full overflow-hidden">
+          <div id="streakProgressBar" class="h-full bg-gradient-to-r from-[#F59E0B] to-[#EA580C] rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 4 Milestone Reward Cards -->
+      <div class="space-y-1.5">
+        <div class="text-xs font-extrabold text-[#475569]">🎁 รางวัลสะสมวันซ้อมต่อเนื่อง (แจกอัตโนมัติ):</div>
+        <div id="streakMilestonesList" class="grid grid-cols-2 gap-2 text-xs"></div>
+      </div>
+
+      <p class="text-[11px] text-[#64748B] leading-relaxed text-center">
+        นับวันตามเวลาไทย (UTC+7) • ซ้อมอย่างน้อย 1 ข้อหรือดวล 1 ตาต่อวันเพื่อรักษาไฟต่อเนื่อง (หากขาดซ้อมเกิน 1 วันจะเริ่มนับ 1 ใหม่)
+      </p>
+
+      <button type="button" id="streakModalActionBtn" onclick="closeStreakModal(); switchTab('quiz');" class="touch-btn w-full min-h-[46px] rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-extrabold text-sm shadow-sm flex items-center justify-center gap-1.5">
+        <span>📝 ซ้อม 1 ข้อเพื่อต่อไฟวันนี้เลย</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
   <!-- ==================== CONVERSION MODAL (Guest -> Free Login / Free -> PRO Upgrade) ==================== -->
   <div id="conversionModal" role="dialog" aria-modal="true" aria-labelledby="conversionModalTitle" onclick="if(event.target===this) closeConversionModal()" class="fixed inset-0 z-[85] bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="editorial-card rounded-3xl max-w-sm w-full p-5 shadow-2xl relative border-2 border-[#F59E0B]/60 space-y-3.5 text-center">
@@ -2880,7 +2923,20 @@
     let currentQuestionIndex = 0;
     let userQuota = loadDailyQuota();
     let userCredits = 0; // Server-authoritative only (never trust tampered localStorage for guests)
-    let userStreak = 1;
+    let userStreak = 0;
+    let userStreakInfo = {
+      streak: 0,
+      lastStreakDate: null,
+      studiedToday: false,
+      milestonesClaimed: [],
+      nextMilestone: { days: 3, rpBonus: 15, shieldBonus: 0, label: '+15 RP' }
+    };
+    const STREAK_MILESTONES_UI = [
+      { days: 3, rpBonus: 15, shieldBonus: 0, label: '+15 RP' },
+      { days: 7, rpBonus: 25, shieldBonus: 1, label: '🛡️ โล่ +1 & +25 RP' },
+      { days: 14, rpBonus: 40, shieldBonus: 1, label: '🛡️ โล่ +1 & +40 RP' },
+      { days: 30, rpBonus: 80, shieldBonus: 2, label: '🛡️ โล่ +2 & +80 RP' }
+    ];
     let isUserPro = false;
     let userProExpiresAt = null;
     let userProDaysLeft = null;
@@ -3129,7 +3185,14 @@
       userProDaysLeft = null;
       userTrialMockUsed = false;
       userCredits = 0;
-      userStreak = 1;
+      userStreak = 0;
+      userStreakInfo = {
+        streak: 0,
+        lastStreakDate: null,
+        studiedToday: false,
+        milestonesClaimed: [],
+        nextMilestone: STREAK_MILESTONES_UI[0]
+      };
       unlockedMajors = [];
       myStats = { answered: 0, correct: 0 };
       wrongBank = {};
@@ -3137,7 +3200,7 @@
       subjectStats = {};
       answeredTodayIds = [];
       const streakEl = document.getElementById('streakCount');
-      if (streakEl) streakEl.innerText = '1';
+      if (streakEl) streakEl.innerText = '0';
     }
 
     async function switchM4ProAccount() {
@@ -3334,11 +3397,21 @@
             correct: Number(p.stats_json.correct) || 0
           };
           saveStats();
-          if (p.stats_json.streak) {
-            userStreak = Number(p.stats_json.streak) || 1;
-            const streakEl = document.getElementById('streakCount');
-            if (streakEl) streakEl.innerText = String(userStreak);
+          if (p.streak_info && typeof p.streak_info === 'object') {
+            userStreakInfo = {
+              streak: Math.max(0, Number(p.streak_info.streak) || 0),
+              lastStreakDate: p.streak_info.lastStreakDate || null,
+              studiedToday: Boolean(p.streak_info.studiedToday),
+              milestonesClaimed: Array.isArray(p.streak_info.milestonesClaimed) ? p.streak_info.milestonesClaimed : [],
+              nextMilestone: p.streak_info.nextMilestone || null
+            };
+            userStreak = userStreakInfo.streak;
+          } else if (p.stats_json.streak) {
+            userStreak = Math.max(0, Number(p.stats_json.streak) || 0);
+            userStreakInfo.streak = userStreak;
           }
+          const streakEl = document.getElementById('streakCount');
+          if (streakEl) streakEl.innerText = String(userStreak);
           if (Array.isArray(p.stats_json.unlocked_majors)) {
             unlockedMajors = p.stats_json.unlocked_majors.slice();
             questionCategoryCache.clear();
@@ -4440,6 +4513,9 @@
       isCheckingAnswer = false;
       answeredCurrent = true;
       lastVerifiedResult = verified;
+      if (verified && verified.streakUpdate) {
+        applyServerStreakUpdate(verified.streakUpdate);
+      }
 
       const resolvedQ = {
         ...q,
@@ -5746,7 +5822,7 @@
           icon: '🥈',
           shortLabel: 'SILVER',
           badgeText: '✓ SILVER PRO • 90 วัน',
-          passTitle: 'M4Pro SILVER PRO Pass',
+          passTitle: 'M4Pro SILVER Pass',
           accentText: 'text-[#334155]',
           mutedText: 'text-[#475569]',
           barGradient: 'linear-gradient(90deg, #64748B 0%, #CBD5E1 52%, #94A3B8 100%)',
@@ -5771,7 +5847,7 @@
           icon: '💚',
           shortLabel: 'JADE',
           badgeText: '✓ JADE PRO • 30 วัน',
-          passTitle: 'M4Pro JADE PRO Pass',
+          passTitle: 'M4Pro JADE Pass',
           accentText: 'text-[#065F46]',
           mutedText: 'text-[#047857]',
           barGradient: 'linear-gradient(90deg, #059669 0%, #34D399 52%, #6EE7B7 100%)',
@@ -5795,7 +5871,7 @@
         icon: '👑',
         shortLabel: 'GOLD',
         badgeText: '✓ GOLD PRO • 365 วัน',
-        passTitle: 'M4Pro GOLD PRO Pass',
+        passTitle: 'M4Pro GOLD Pass',
         accentText: 'text-[#92400E]',
         mutedText: 'text-[#78350F]',
         barGradient: 'linear-gradient(90deg, #C9A227 0%, #F59E0B 55%, #E7C97A 100%)',
@@ -6147,6 +6223,127 @@
       const stickyBar = document.getElementById('stickyNextBar');
       const stickyVisible = Boolean(stickyBar && !stickyBar.classList.contains('hidden'));
       toast.style.bottom = stickyVisible ? '144px' : '82px';
+    }
+
+    // ==================== STUDY STREAK & MILESTONE REWARDS UI ====================
+    function renderStreakModal() {
+      const daysEl = document.getElementById('streakModalDays');
+      const statusEl = document.getElementById('streakTodayStatusPill');
+      const goalEl = document.getElementById('streakNextGoalLabel');
+      const fracEl = document.getElementById('streakProgressFraction');
+      const barEl = document.getElementById('streakProgressBar');
+      const listEl = document.getElementById('streakMilestonesList');
+      const actBtn = document.getElementById('streakModalActionBtn');
+
+      const s = Math.max(0, Number(userStreakInfo?.streak ?? userStreak) || 0);
+      const studiedToday = Boolean(userStreakInfo?.studiedToday);
+      const claimed = Array.isArray(userStreakInfo?.milestonesClaimed) ? userStreakInfo.milestonesClaimed : [];
+      const nextMs = STREAK_MILESTONES_UI.find(m => m.days > s) || STREAK_MILESTONES_UI[STREAK_MILESTONES_UI.length - 1];
+
+      if (daysEl) daysEl.innerText = String(s);
+      if (statusEl) {
+        if (!cloudUser) {
+          statusEl.className = 'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-[#CCFBF1] text-[#115E59] border border-[#99F6E4]';
+          statusEl.innerText = '🔐 ล็อกอินฟรีเพื่อเริ่มสะสมวันและรับรางวัล RP/โล่!';
+        } else if (studiedToday) {
+          statusEl.className = 'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200';
+          statusEl.innerText = '✅ วันนี้ต่อไฟซ้อมต่อเนื่องสำเร็จแล้ว!';
+        } else {
+          statusEl.className = 'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-[#FEF9EF] text-[#92400E] border border-[#FDE68A]';
+          statusEl.innerText = '⏳ ซ้อมอีก 1 ข้อวันนี้เพื่อต่อไฟ!';
+        }
+      }
+      if (goalEl) {
+        goalEl.innerText = s >= 30
+          ? '👑 ครบทุกเป้าหมาย Streak 30 วันแล้ว!'
+          : `เป้าหมายถัดไป: ${nextMs.days} วัน (${nextMs.label})`;
+      }
+      if (fracEl) fracEl.innerText = `${Math.min(s, nextMs.days)}/${nextMs.days} วัน`;
+      if (barEl) {
+        const pct = Math.min(100, Math.round((s / Math.max(1, nextMs.days)) * 100));
+        barEl.style.width = `${pct}%`;
+      }
+      if (listEl) {
+        listEl.innerHTML = STREAK_MILESTONES_UI.map(m => {
+          const done = claimed.includes(m.days) || s >= m.days;
+          return `
+            <div class="rounded-xl p-2.5 border ${done ? 'bg-emerald-50 border-emerald-300' : 'bg-white border-[#E2E8F0]'}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-extrabold ${done ? 'text-emerald-800' : 'text-[#0F172A]'}">🔥 ${m.days} วัน</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full ${done ? 'bg-emerald-600 text-white' : 'bg-[#FEF3C7] text-[#92400E]'}">${done ? '✓ รับแล้ว' : 'รอปลด'}</span>
+              </div>
+              <div class="text-[11px] font-bold mt-1 ${done ? 'text-emerald-700' : 'text-[#92400E]'}">${m.label}</div>
+            </div>
+          `;
+        }).join('');
+      }
+      if (actBtn) {
+        if (!cloudUser) {
+          actBtn.innerHTML = '<span>🔐 เข้าสู่ระบบฟรีเพื่อเริ่มสะสมไฟ</span><span aria-hidden="true">→</span>';
+          actBtn.onclick = () => {
+            closeStreakModal();
+            openConversionModal('login', '🔥 สะสมวันซ้อมต่อเนื่อง & รับรางวัลฟรี!', 'เข้าสู่ระบบฟรี (LINE / Google) เพื่อสะสมไฟต่อเนื่อง ครบ 3 วันรับ +15 RP และครบ 7 วันรับโล่กันตกฟรี +1 ใบครับ!');
+          };
+        } else {
+          actBtn.innerHTML = studiedToday
+            ? '<span>🔥 ซ้อมต่อให้เป๊ะขึ้นอีก</span><span aria-hidden="true">→</span>'
+            : '<span>📝 ซ้อม 1 ข้อเพื่อต่อไฟวันนี้เลย</span><span aria-hidden="true">→</span>';
+          actBtn.onclick = () => {
+            closeStreakModal();
+            switchTab('quiz');
+          };
+        }
+      }
+    }
+
+    function openStreakModal() {
+      if (typeof closeProfileModal === 'function') closeProfileModal();
+      renderStreakModal();
+      const modal = document.getElementById('streakModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeStreakModal() {
+      const modal = document.getElementById('streakModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function applyServerStreakUpdate(su) {
+      if (!su || typeof su !== 'object') return;
+      userStreakInfo = {
+        streak: Math.max(0, Number(su.streak) || 0),
+        lastStreakDate: su.lastStreakDate || getLocalThaiDateKey(),
+        studiedToday: Boolean(su.studiedToday),
+        milestonesClaimed: Array.isArray(su.milestonesClaimed) ? su.milestonesClaimed : userStreakInfo.milestonesClaimed,
+        nextMilestone: su.nextMilestone || null
+      };
+      userStreak = userStreakInfo.streak;
+      const streakEl = document.getElementById('streakCount');
+      if (streakEl) streakEl.innerText = String(userStreak);
+
+      if (su.changed) {
+        if (su.reward && su.reward.message) {
+          if (typeof battleState !== 'undefined' && battleState) {
+            battleState.rp = (Number(battleState.rp) || 0) + (Number(su.reward.rpBonus) || 0);
+            battleState.shields = (Number(battleState.shields) || 0) + (Number(su.reward.shieldBonus) || 0);
+            if (typeof syncHomeLobbyUI === 'function') syncHomeLobbyUI();
+            if (typeof renderBattleLobbyUI === 'function') renderBattleLobbyUI();
+          }
+          try {
+            playFanfareSound();
+            fireSafeConfetti({ particleCount: 70, spread: 68, origin: { y: 0.6 }, colors: ['#F59E0B', '#EA580C', '#10B981', '#FDE68A'] });
+          } catch {}
+          showToast(su.reward.message, 'success');
+        } else {
+          showToast(`🔥 ต่อไฟซ้อมต่อเนื่องสำเร็จ! สะสม ${userStreak} วันติดกันแล้วครับ`, 'success');
+        }
+      }
     }
 
     // Editorial Floating Toast Notification (Dead-center on mobile & desktop, zero Tailwind v4 double-translate clipping)
@@ -8256,6 +8453,7 @@
             });
             data = await res.json().catch(() => null);
             if (res.ok && data && data.ok) {
+              if (data.streakUpdate) applyServerStreakUpdate(data.streakUpdate);
               lastOk = true;
               break;
             }

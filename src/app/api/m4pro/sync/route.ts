@@ -4,6 +4,7 @@ import { getM4ProAdminWriter } from "@/utils/m4pro/adminClient";
 import {
   GUEST_DAILY_SINGLE_LIMIT,
   GUEST_LIVE_ROOM_MAX_MATCHES,
+  computeEffectiveStudyStreak,
   extractServerAnsweredToday,
   getProDaysLeft,
   getProExpiresAt,
@@ -125,6 +126,7 @@ export async function GET(request: NextRequest) {
           : {};
       const aiUsed = rawAi.date === today ? Math.max(0, Math.floor(Number(rawAi.count) || 0)) : 0;
       const aiLimit = activePro ? 30 : 3;
+      const streakInfo = computeEffectiveStudyStreak(existing.stats_json, today);
 
       return NextResponse.json(
         {
@@ -138,6 +140,7 @@ export async function GET(request: NextRequest) {
             pro_days_left: proDaysLeft,
             trial_mock_used: Boolean(statsObj.trialMockUsed),
             ai_quota: { used: aiUsed, limit: aiLimit, remaining: Math.max(0, aiLimit - aiUsed) },
+            streak_info: streakInfo,
           },
         },
         { headers: { "Cache-Control": "no-store" } }
@@ -236,6 +239,9 @@ export async function POST(request: Request) {
       "trialMockUsed",
       "trialMockUsedAt",
       "battle",
+      "streak",
+      "lastStreakDate",
+      "streakMilestones",
     ]) {
       if (existingStats[protectedKey] !== undefined) {
         safeStatsJson[protectedKey] = existingStats[protectedKey];

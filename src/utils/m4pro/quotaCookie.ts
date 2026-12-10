@@ -58,6 +58,171 @@ export function getTodayDateStr(): string {
   return getThaiDateKey();
 }
 
+/**
+ * Yesterday's date key (YYYY-MM-DD) relative to a Thai date key (Asia/Bangkok UTC+7).
+ */
+export function getThaiYesterdayKey(todayKey: string = getThaiDateKey()): string {
+  const [y, m, d] = todayKey.split("-").map(Number);
+  const utc = new Date(Date.UTC(y || 2026, (m || 1) - 1, (d || 1) - 1));
+  const yy = utc.getUTCFullYear();
+  const mm = String(utc.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(utc.getUTCDate()).padStart(2, "0");
+  return `${yy}-${mm}-${dd}`;
+}
+
+export interface StreakMilestoneDef {
+  days: number;
+  rpBonus: number;
+  shieldBonus: number;
+  label: string;
+}
+
+export const STUDY_STREAK_MILESTONES: readonly StreakMilestoneDef[] = [
+  { days: 3, rpBonus: 15, shieldBonus: 0, label: "+15 RP" },
+  { days: 7, rpBonus: 25, shieldBonus: 1, label: "🛡️ โล่ +1 & +25 RP" },
+  { days: 14, rpBonus: 40, shieldBonus: 1, label: "🛡️ โล่ +1 & +40 RP" },
+  { days: 30, rpBonus: 80, shieldBonus: 2, label: "🛡️ โล่ +2 & +80 RP" },
+];
+
+export interface StreakRewardAward {
+  days: number;
+  rpBonus: number;
+  shieldBonus: number;
+  message: string;
+}
+
+export interface StudyStreakInfo {
+  streak: number;
+  lastStreakDate: string | null;
+  studiedToday: boolean;
+  milestonesClaimed: number[];
+  nextMilestone: StreakMilestoneDef | null;
+}
+
+export interface StudyStreakApplyResult extends StudyStreakInfo {
+  changed: boolean;
+  nextStats: Record<string, unknown>;
+  reward: StreakRewardAward | null;
+}
+
+export function computeEffectiveStudyStreak(
+  statsJson: unknown,
+  todayKey: string = getThaiDateKey()
+): StudyStreakInfo {
+  const stats =
+    statsJson && typeof statsJson === "object"
+      ? (statsJson as Record<string, unknown>)
+      : {};
+  const yesterdayKey = getThaiYesterdayKey(todayKey);
+  const lastDate =
+    typeof stats.lastStreakDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(stats.lastStreakDate)
+      ? stats.lastStreakDate
+      : null;
+  const rawStreak = Math.max(0, Math.floor(Number(stats.streak) || 0));
+  const rawClaimed = Array.isArray(stats.streakMilestones)
+    ? stats.streakMilestones.map((x) => Math.floor(Number(x))).filter((n) => Number.isFinite(n) && n > 0)
+    : [];
+
+  const studiedToday = lastDate === todayKey;
+  const isAlive = lastDate === todayKey || lastDate === yesterdayKey;
+  const effectiveStreak = isAlive ? Math.max(1, rawStreak) : 0;
+  const milestonesClaimed = isAlive ? Array.from(new Set(rawClaimed)) : [];
+  const nextMilestone =
+    STUDY_STREAK_MILESTONES.find((m) => m.days > effectiveStreak) || null;
+
+  return {
+    streak: effectiveStreak,
+    lastStreakDate: lastDate,
+    studiedToday,
+    milestonesClaimed,
+    nextMilestone,
+  };
+}
+
+/**
+ * Server-authoritative daily Study Streak updater (Asia/Bangkok UTC+7, Zero-Migration).
+ * - First study action of today extends yesterday's streak (+1) or starts a fresh 1-day streak.
+ * - Automatically credits Milestone Rewards (RP & Rank Shields) directly into stats_json.battle.
+ */
+export function applyDailyStudyStreak(
+  statsJson: unknown,
+  todayKey: string = getThaiDateKey()
+): StudyStreakApplyResult {
+  const baseStats: Record<string, unknown> =
+    statsJson && typeof statsJson === "object"
+      ? { ...(statsJson as Record<string, unknown>) }
+      : { answered: 0, correct: 0, streak: 0 };
+
+  const current = computeEffectiveStudyStreak(baseStats, todayKey);
+  if (current.studiedToday) {
+    return {
+      ...current,
+      changed: false,
+      nextStats: baseStats,
+      reward: null,
+    };
+  }
+
+  const yesterdayKey = getThaiYesterdayKey(todayKey);
+  const continuedFromYesterday = current.lastStreakDate === yesterdayKey && current.streak > 0;
+  const nextStreak = continuedFromYesterday ? current.streak + 1 : 1;
+  const milestonesClaimed = continuedFromYesterday ? [...current.milestonesClaimed] : [];
+
+  let reward: StreakRewardAward | null = null;
+  const hitMilestone = STUDY_STREAK_MILESTONES.find(
+    (m) => m.days === nextStreak && !milestonesClaimed.includes(m.days)
+  );
+
+  const nextStats: Record<string, unknown> = {
+    ...baseStats,
+    streak: nextStreak,
+    lastStreakDate: todayKey,
+    streakMilestones: milestonesClaimed,
+  };
+
+  if (hitMilestone) {
+    milestonesClaimed.push(hitMilestone.days);
+    nextStats.streakMilestones = milestonesClaimed;
+
+    const prevBattle =
+      baseStats.battle && typeof baseStats.battle === "object"
+        ? { ...(baseStats.battle as Record<string, unknown>) }
+        : { rp: 0, wins: 0, losses: 0, winStreak: 0, maxWinStreak: 0, shields: 1 };
+
+    const nextRp = Math.max(0, Math.floor(Number(prevBattle.rp) || 0)) + hitMilestone.rpBonus;
+    const nextShields = Math.max(0, Math.floor(Number(prevBattle.shields) || 0)) + hitMilestone.shieldBonus;
+    nextStats.battle = {
+      ...prevBattle,
+      rp: nextRp,
+      shields: nextShields,
+    };
+
+    const parts: string[] = [];
+    if (hitMilestone.shieldBonus > 0) parts.push(`🛡️ โล่กันตกฟรี +${hitMilestone.shieldBonus} ใบ`);
+    if (hitMilestone.rpBonus > 0) parts.push(`+${hitMilestone.rpBonus} RP`);
+    reward = {
+      days: hitMilestone.days,
+      rpBonus: hitMilestone.rpBonus,
+      shieldBonus: hitMilestone.shieldBonus,
+      message: `🔥 ซ้อมต่อเนื่องครบ ${hitMilestone.days} วันติด! รับรางวัล ${parts.join(" และ ")} ทันที!`,
+    };
+  }
+
+  const nextMilestone =
+    STUDY_STREAK_MILESTONES.find((m) => m.days > nextStreak) || null;
+
+  return {
+    changed: true,
+    streak: nextStreak,
+    lastStreakDate: todayKey,
+    studiedToday: true,
+    milestonesClaimed,
+    nextMilestone,
+    nextStats,
+    reward,
+  };
+}
+
 export interface ProProfileLike {
   is_pro?: boolean | null;
   stats_json?: unknown;

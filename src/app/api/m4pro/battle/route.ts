@@ -9,6 +9,7 @@ import {
   type M4Question,
 } from "@/data/m4pro/questions";
 import {
+  applyDailyStudyStreak,
   getThaiDateKey,
   getThaiWeekKey,
   isProActive,
@@ -857,13 +858,32 @@ export async function POST(req: NextRequest) {
         recentMatchIds: [...(prevBattle.recentMatchIds || []), matchId].slice(-20),
       };
 
+      let streakUpdate: {
+        streak: number;
+        changed: boolean;
+        studiedToday: boolean;
+        milestonesClaimed: number[];
+        nextMilestone: { days: number; rpBonus: number; shieldBonus: number; label: string } | null;
+        reward: { days: number; rpBonus: number; shieldBonus: number; message: string } | null;
+      } | null = null;
+
       if (user) {
-        const nextStats = {
+        const baseFinishStats = {
           ...profileStats,
           answered: (Number(profileStats.answered) || 0) + token.qIds.length,
           correct: (Number(profileStats.correct) || 0) + playerCorrect,
           battle: nextBattle,
         };
+        const streakRes = applyDailyStudyStreak(baseFinishStats, getThaiDateKey());
+        streakUpdate = {
+          streak: streakRes.streak,
+          changed: streakRes.changed,
+          studiedToday: streakRes.studiedToday,
+          milestonesClaimed: streakRes.milestonesClaimed,
+          nextMilestone: streakRes.nextMilestone,
+          reward: streakRes.reward,
+        };
+        const nextStats = streakRes.nextStats;
         const dbWriter = getM4ProAdminWriter(supabase);
         if (hasProfileRow) {
           await dbWriter
@@ -918,6 +938,7 @@ export async function POST(req: NextRequest) {
           shieldTriggered,
           promoted,
           prevDiv,
+          streakUpdate,
           nextDiv,
           challengeCode,
           matchStats,

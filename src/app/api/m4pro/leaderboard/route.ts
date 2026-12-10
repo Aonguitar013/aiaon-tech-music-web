@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/server";
+import { computeEffectiveStudyStreak } from "@/utils/m4pro/quotaCookie";
 
 interface RawProfileRow {
   user_id: string;
@@ -54,7 +55,7 @@ export async function GET() {
           0,
           Math.min(answered, Number(row.stats_json?.correct) || 0)
         );
-        const streak = Math.max(1, Number(row.stats_json?.streak) || 1);
+        const streak = computeEffectiveStudyStreak(row.stats_json).streak;
         const scoreRate =
           answered > 0 ? Math.round((correct / answered) * 1000) / 10 : 0;
         const major = (row.major || "สายวิทย์-คณิต / Gifted / SMTE").trim();
