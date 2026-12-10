@@ -311,8 +311,38 @@ interface SlipOkVerifiedData {
 }
 
 type SlipOkCallResult =
-  | { ok: true; data: SlipOkVerifiedData }
+  | { ok: true; data: SlipOkVerifiedData; slipOkCode?: number }
   | { ok: false; code: number; message: string; httpStatus: number };
+
+function extractSlipOkVerifiedData(d: Record<string, unknown>): SlipOkVerifiedData {
+  const receiver = (d.receiver && typeof d.receiver === "object"
+    ? d.receiver
+    : {}) as Record<string, unknown>;
+  const receiverAccount = (receiver.account && typeof receiver.account === "object"
+    ? receiver.account
+    : {}) as Record<string, unknown>;
+  const receiverProxy = (receiver.proxy && typeof receiver.proxy === "object"
+    ? receiver.proxy
+    : {}) as Record<string, unknown>;
+  const sender = (d.sender && typeof d.sender === "object"
+    ? d.sender
+    : {}) as Record<string, unknown>;
+
+  return {
+    transRef: String(d.transRef || "").trim(),
+    sendingBank: String(d.sendingBank || "").trim(),
+    receivingBank: String(d.receivingBank || "").trim(),
+    transDate: String(d.transDate || "").trim(),
+    transTime: String(d.transTime || "").trim(),
+    transTimestamp: String(d.transTimestamp || "").trim(),
+    amount: Number(d.amount ?? d.paidLocalAmount ?? 0),
+    receiverDisplayName: String(receiver.displayName || "").trim(),
+    receiverName: String(receiver.name || "").trim(),
+    receiverAccountValue: String(receiverAccount.value || "").trim(),
+    receiverProxyValue: String(receiverProxy.value || "").trim(),
+    senderDisplayName: String(sender.displayName || sender.name || "").trim(),
+  };
+}
 
 async function callSlipOkVerifyApi(
   imageBuffer: ArrayBuffer,
@@ -355,28 +385,28 @@ async function callSlipOkVerifyApi(
     const json = await res.json().catch(() => null);
 
     if (res.ok && json?.success === true && json?.data) {
-      const d = json.data;
       return {
         ok: true,
-        data: {
-          transRef: String(d.transRef || "").trim(),
-          sendingBank: String(d.sendingBank || "").trim(),
-          receivingBank: String(d.receivingBank || "").trim(),
-          transDate: String(d.transDate || "").trim(),
-          transTime: String(d.transTime || "").trim(),
-          transTimestamp: String(d.transTimestamp || "").trim(),
-          amount: Number(d.amount ?? d.paidLocalAmount ?? 0),
-          receiverDisplayName: String(d.receiver?.displayName || "").trim(),
-          receiverName: String(d.receiver?.name || "").trim(),
-          receiverAccountValue: String(d.receiver?.account?.value || "").trim(),
-          receiverProxyValue: String(d.receiver?.proxy?.value || "").trim(),
-          senderDisplayName: String(d.sender?.displayName || d.sender?.name || "").trim(),
-        },
+        data: extractSlipOkVerifiedData(json.data as Record<string, unknown>),
       };
     }
 
     const errCode = Number(json?.code ?? json?.data?.code ?? 0);
     const errMsg = String(json?.message ?? json?.data?.message ?? `HTTP ${res.status}`);
+
+    // Real-world Thai bank quirk: Some banks (e.g. Krungthai NEXT) return PDPA-masked receiver
+    // ("นาย จิรวัฒน์ เ" / "JIRAWAT D" / "XXXXXX2942") which can trigger SlipOK code 1014 when
+    // SlipOK stores "0066987262942" or full surname "เดชเส้ง". Even on 1014, SlipOK includes
+    // the genuine bank-verified `data` (`data.success === true`). Pass it through to our strict
+    // server-side receiver (name + account digits) + exact amount + Supabase atomic lock checks!
+    if (errCode === 1014 && json?.data?.success === true && json?.data?.transRef) {
+      return {
+        ok: true,
+        data: extractSlipOkVerifiedData(json.data as Record<string, unknown>),
+        slipOkCode: 1014,
+      };
+    }
+
     return {
       ok: false,
       code: errCode,
@@ -399,30 +429,43 @@ async function callSlipOkVerifyApi(
 function doesSlipReceiverMatchKruAon(data: SlipOkVerifiedData): boolean {
   const combinedName = `${data.receiverDisplayName} ${data.receiverName}`
     .toLowerCase()
-    .replace(/\s+/g, " ");
+    .replace(/\s+/g, " ")
+    .trim();
 
-  if (
+  const hasKruAonName =
     combinedName.includes("จิรวัฒน์") ||
     combinedName.includes("เดชเส้ง") ||
     combinedName.includes("jirawat") ||
-    combinedName.includes("dechseng")
-  ) {
-    return true;
-  }
+    combinedName.includes("dechseng");
 
-  // Fallback check against masked account/proxy digits (PromptPay 098-726-2942 / SCB 850-290019-4)
+  // Masked account/proxy digits from BOT Open Banking:
+  // PromptPay 098-726-2942 -> "XXXXXX2942" / "0987262942"
+  // SCB 850-290019-4       -> "XXX-X-X0019-4" / "XXX-X-X0019-X" / "8502900194"
   const digitsProxy = data.receiverProxyValue.replace(/[^0-9]/g, "");
   const digitsAccount = data.receiverAccountValue.replace(/[^0-9]/g, "");
-  if (
+  const hasAnyReceiverDigits = digitsProxy.length >= 3 || digitsAccount.length >= 3;
+
+  const hasKruAonAccount =
     digitsProxy.endsWith("2942") ||
     digitsAccount.endsWith("2942") ||
+    digitsProxy.includes("6294") ||
     digitsAccount.endsWith("0194") ||
-    digitsAccount.includes("290019")
-  ) {
-    return true;
+    digitsAccount.includes("0019") ||
+    digitsAccount.includes("290019");
+
+  // Strict dual-factor match when bank provides receiver digits (prevents same-first-name collision)
+  if (hasAnyReceiverDigits) {
+    return hasKruAonName && hasKruAonAccount;
   }
 
-  return false;
+  // Fallback when bank omits account/proxy digits completely: require full/initial surname too
+  return (
+    hasKruAonName &&
+    (combinedName.includes("เดชเส้ง") ||
+      combinedName.includes("dechseng") ||
+      /จิรวัฒน์\s+เ/.test(combinedName) ||
+      /jirawat\s+d\b/.test(combinedName))
+  );
 }
 
 function parseSlipTimestampMs(data: SlipOkVerifiedData): number | null {
