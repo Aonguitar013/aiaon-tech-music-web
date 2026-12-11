@@ -338,6 +338,89 @@
       pointer-events: none;
     }
 
+    /* ==================== ⚔️ 5-TIER METALLIC DIVISION CARDS (GorPorPro Adult Civil-Servant Warm Editorial • WCAG AA) ==================== */
+    .division-rank-card {
+      position: relative;
+      overflow: hidden;
+      color: #FFFFFF;
+      border-width: 1.5px;
+      border-style: solid;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .division-rank-card[data-div="5"] {
+      background: linear-gradient(135deg, #431A09 0%, #7C2D12 52%, #B45309 100%);
+      border-color: rgba(251, 191, 36, 0.45);
+      box-shadow: 0 12px 26px rgba(124, 45, 18, 0.28), inset 0 1px 0 rgba(254, 215, 170, 0.25);
+    }
+    .division-rank-card[data-div="4"] {
+      background: linear-gradient(135deg, #1E293B 0%, #334155 50%, #64748B 100%);
+      border-color: rgba(203, 213, 225, 0.65);
+      box-shadow: 0 12px 26px rgba(30, 41, 59, 0.28), inset 0 1px 0 rgba(248, 250, 252, 0.3);
+    }
+    .division-rank-card[data-div="3"] {
+      background: linear-gradient(135deg, #713F12 0%, #B45309 48%, #D97706 100%);
+      border-color: rgba(253, 224, 71, 0.8);
+      box-shadow: 0 14px 30px rgba(180, 83, 9, 0.34), inset 0 1px 0 rgba(254, 240, 138, 0.45);
+    }
+    .division-rank-card[data-div="2"] {
+      background: linear-gradient(135deg, #0F172A 0%, #172554 48%, #1E3A8A 100%);
+      border-color: rgba(147, 197, 253, 0.85);
+      box-shadow: 0 14px 30px rgba(30, 58, 138, 0.36), inset 0 1px 0 rgba(219, 234, 254, 0.45);
+    }
+    .division-rank-card[data-div="1"] {
+      background: linear-gradient(135deg, #2E1065 0%, #5B21B6 48%, #7C3AED 88%, #9333EA 100%);
+      border-width: 2px;
+      border-color: #FBBF24;
+      box-shadow: 0 16px 34px rgba(91, 33, 182, 0.42), 0 0 0 1px rgba(251, 191, 36, 0.35), inset 0 1px 0 rgba(253, 230, 138, 0.48);
+    }
+    .division-card-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      pointer-events: none;
+    }
+    .division-rank-card[data-div="1"].division-card-shimmer::after {
+      background: linear-gradient(90deg, transparent, rgba(253, 230, 138, 0.38), transparent);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .division-card-shimmer::after {
+        animation: proSheen 4.2s ease-in-out infinite;
+      }
+    }
+    .division-tier-badge {
+      border-width: 1px;
+      border-style: solid;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .division-tier-badge[data-div="5"] {
+      background: #9A3412;
+      border-color: #FDBA74;
+      color: #FFFBEB;
+    }
+    .division-tier-badge[data-div="4"] {
+      background: #E2E8F0;
+      border-color: #94A3B8;
+      color: #0F172A;
+    }
+    .division-tier-badge[data-div="3"] {
+      background: #FEF08A;
+      border-color: #F59E0B;
+      color: #713F12;
+    }
+    .division-tier-badge[data-div="2"] {
+      background: #DBEAFE;
+      border-color: #3B82F6;
+      color: #1E3A8A;
+    }
+    .division-tier-badge[data-div="1"] {
+      background: linear-gradient(90deg, #5B21B6, #7C3AED);
+      border-color: #FBBF24;
+      color: #FEF3C7;
+    }
+
     /* Native <dialog> Top-Layer Animation & Scroll Containment (Modern Web Guidance) */
     dialog.krurank-dialog {
       margin: auto;
@@ -580,7 +663,7 @@
       <div id="guestProfilePromptBanner" class="hidden editorial-card rounded-2xl p-3 bg-[#EFF6FF] border border-[#BFDBFE] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         <div class="flex items-start gap-2 text-[#1E3A8A] leading-snug">
           <span class="text-base leading-none flex-shrink-0" aria-hidden="true">🏅</span>
-          <span id="guestProfilePromptText">ซ้อมครบ 3 ข้อแล้ว! ตั้งชื่อและเขต สพม./สพป. (10 วิ) เพื่อเทียบอันดับกับเพื่อนร่วมเอกครับ</span>
+          <span id="guestProfilePromptText">ซ้อมครบ 3 ข้อแล้ว! ตั้งชื่อและระดับวุฒิ (10 วิ) เพื่อเทียบอันดับกับเพื่อนร่วมสนาม ก.พ. ครับ</span>
         </div>
         <div class="flex items-center gap-1.5 flex-shrink-0">
           <button type="button" onclick="dismissGuestProfileBanner(); openProfileModal();" class="touch-btn min-h-[44px] bg-[#1E3A8A] hover:bg-[#172554] text-white font-bold px-3 rounded-xl whitespace-nowrap">
@@ -1089,6 +1172,227 @@
 
     </section>
 
+    <!-- ==================== TAB 4: 1v1 RANKED BATTLE ARENA & LIVE 6-DIGIT ROOMS ==================== -->
+    <section id="tab-lobby" class="hidden space-y-4 max-w-lg lg:max-w-3xl mx-auto">
+
+      <!-- Friend Challenge Deep-Link Banner (?duel=GPD-...) -->
+      <div id="gpChallengeBanner" class="hidden editorial-card rounded-3xl p-4 border-2 border-[#D97706] bg-gradient-to-br from-[#FFFDF7] to-[#FEF9EF] space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#92400E] bg-[#FEF3C7] border border-[#FCD34D] px-2.5 py-0.5 rounded-full">
+              🤝 คำท้าประลองจากเพื่อนร่วมสนามสอบ ก.พ.
+            </span>
+            <h3 id="gpChallengeTitle" class="font-extrabold text-sm sm:text-base text-[#0F172A] mt-1.5">กำลังโหลดข้อมูลคำท้า...</h3>
+            <p id="gpChallengeMeta" class="text-xs text-[#475569] mt-0.5"></p>
+          </div>
+          <button type="button" onclick="dismissGpChallengeBanner()" aria-label="ปิดคำท้าประลอง" class="touch-btn w-9 h-9 rounded-full bg-white border border-[#E2E8F0] text-[#475569] font-bold flex items-center justify-center flex-shrink-0">✕</button>
+        </div>
+        <button type="button" onclick="acceptGpChallenge()" class="touch-btn w-full min-h-[46px] bg-[#1E3A8A] hover:bg-[#172554] text-white font-extrabold text-sm rounded-2xl shadow-sm">
+          ⚔️ รับคำท้าประลองชุดข้อสอบเดียวกัน
+        </button>
+      </div>
+
+      <!-- 5-Tier Dynamic Metallic Division Card + Ladder Strip (390px Polish Built-In) -->
+      <div id="gpBattleDivCard" data-div="5" class="division-rank-card rounded-3xl p-5 space-y-4">
+        <div class="relative z-10 flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider bg-black/25 border border-white/20 px-2.5 py-0.5 rounded-full text-white/95 whitespace-nowrap">
+              <span>⚔️ Arena V2</span>
+              <span>•</span>
+              <span id="gpBattleDivCode">Division 5</span>
+            </div>
+            <h2 id="gpBattleDivTier" class="font-extrabold text-base sm:text-2xl text-white mt-1.5 leading-snug">
+              ผู้เตรียมสอบ ก.พ. (Bronze)
+            </h2>
+            <p id="gpBattleRecordLine" class="text-xs text-white/85 font-semibold mt-0.5 font-num tabular-nums">
+              ชนะ 0 • แพ้ 0 • เสมอ 0 • สตรีคสูงสุด 0
+            </p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <div class="text-[11px] font-bold text-white/80">คะแนนแรงก์ (RP)</div>
+            <div id="gpBattleRpValue" class="font-num tabular-nums font-black text-3xl text-[#FDE68A] leading-none mt-0.5">0</div>
+            <div id="gpBattleNextRpHint" class="text-[11px] font-semibold text-white/85 mt-1 font-num tabular-nums">อีก 100 RP ขึ้น Div 4</div>
+          </div>
+        </div>
+
+        <!-- RP Progress Bar -->
+        <div class="relative z-10 space-y-1.5">
+          <div class="w-full h-2.5 bg-black/30 rounded-full overflow-hidden border border-white/15">
+            <div id="gpBattleRpBar" class="h-full bg-gradient-to-r from-[#D97706] to-[#FDE68A] rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <!-- 5-Tier Division Ladder Strip (D5 -> D1) -->
+          <div id="gpDivisionLadder" class="grid grid-cols-5 gap-1 pt-1 text-center text-[10px] font-extrabold">
+            <div data-ladder-div="5" class="py-1 rounded-lg bg-white/25 text-white border border-white/40">🥉 D5</div>
+            <div data-ladder-div="4" class="py-1 rounded-lg bg-black/20 text-white/70 border border-white/10">🥈 D4</div>
+            <div data-ladder-div="3" class="py-1 rounded-lg bg-black/20 text-white/70 border border-white/10">🥇 D3</div>
+            <div data-ladder-div="2" class="py-1 rounded-lg bg-black/20 text-white/70 border border-white/10">💎 D2</div>
+            <div data-ladder-div="1" class="py-1 rounded-lg bg-black/20 text-white/70 border border-white/10">👑 D1</div>
+          </div>
+        </div>
+
+        <!-- Resource Strip: Tickets / Shields / Study-to-Earn Hourglass -->
+        <div class="relative z-10 grid grid-cols-3 gap-2 text-center">
+          <div class="bg-black/25 border border-white/15 rounded-2xl p-2 sm:p-2.5">
+            <div class="text-[10px] font-bold text-white/80 whitespace-nowrap">สิทธิ์วันนี้</div>
+            <div id="gpBattleTicketsVal" class="font-num tabular-nums font-extrabold text-sm text-white mt-0.5">3 / 3</div>
+          </div>
+          <div class="bg-black/25 border border-white/15 rounded-2xl p-2 sm:p-2.5">
+            <div class="text-[10px] font-bold text-white/80 whitespace-nowrap">🛡️ โล่กันตก</div>
+            <div id="gpBattleShieldsVal" class="font-num tabular-nums font-extrabold text-sm text-[#FDE68A] mt-0.5">1 ใบ</div>
+          </div>
+          <div class="bg-black/25 border border-white/15 rounded-2xl p-2 sm:p-2.5">
+            <div class="text-[10px] font-bold text-white/80 whitespace-nowrap">⏳ เวลา +10 วิ</div>
+            <div id="gpBattleHourglassVal" class="font-num tabular-nums font-extrabold text-sm text-emerald-200 mt-0.5">2 / 5</div>
+            <div id="gpBattleStudyProg" class="text-[9px] text-white/75 font-num tabular-nums whitespace-nowrap">ซ้อมถูก 0/5</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guest Login Callout for Ranked Mode -->
+      <div id="gpBattleAuthGate" class="hidden editorial-card rounded-3xl p-4 border-2 border-[#BFDBFE] bg-[#EFF6FF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs text-[#1E3A8A] leading-relaxed">
+          <div class="font-extrabold text-sm text-[#0F172A]">🔐 เข้าสู่ระบบฟรีเพื่อบันทึกแรงก์ Division & รับนาฬิกาทราย</div>
+          <div>ล็อกอินด้วย LINE หรือ Google เพื่อประลอง 1v1 ฟรีวันละ 3 แมตช์ + สะสมคะแนนแรงก์ (RP) ขึ้นทำเนียบประเทศ</div>
+        </div>
+        <button type="button" onclick="openGpLoginPage()" class="touch-btn min-h-[44px] px-4 py-2 bg-[#1E3A8A] hover:bg-[#172554] text-white font-extrabold text-xs rounded-xl whitespace-nowrap flex-shrink-0">
+          เข้าสู่ระบบฟรี →
+        </button>
+      </div>
+
+      <!-- Two-Column Grid on Desktop: Ranked 1v1 + Live 6-Digit Room -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+        <!-- Card 1: 1v1 Ranked Battle Matchmaking -->
+        <div class="editorial-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#1E3A8A] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-0.5 rounded-full">
+                ⚔️ 5 ข้อ × 15 วิ • ข้อ 5 คะแนน ×2
+              </span>
+              <h3 class="font-extrabold text-base text-[#0F172A] mt-1.5">ประลอง 1v1 ไต่แรงก์ Division</h3>
+              <p class="text-xs text-[#475569] mt-0.5">จับคู่คู่แข่งระดับใกล้เคียง • ชนะดิวิชั่นสูงกว่าได้โบนัส Giant Killer +5 RP</p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div>
+              <label for="gpBattleSubjectSelect" class="block text-xs font-bold text-[#334155] mb-1">เลือกหมวดข้อสอบประลอง</label>
+              <select id="gpBattleSubjectSelect" class="w-full min-h-[44px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#1E3A8A] rounded-xl px-3 text-xs sm:text-sm font-bold text-[#0F172A]">
+                <option value="all">🏆 รวม 4 วิชา ก.พ. ภาค ก (420 ข้อ)</option>
+                <option value="partA_law">⚖️ กฎหมาย ก.พ. 6 ฉบับ (120 ข้อ)</option>
+                <option value="partA_analytical">🧠 ความสามารถในการคิดวิเคราะห์ (100 ข้อ)</option>
+                <option value="partA_thai">📖 ภาษาไทย (100 ข้อ)</option>
+                <option value="partA_english">🌐 ภาษาอังกฤษ (100 ข้อ)</option>
+              </select>
+            </div>
+
+            <label class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#FFFDF7] border border-[#FDE68A] cursor-pointer">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-[#0F172A]">🛡️ เปิดใช้โล่ป้องกันแรงก์ในแมตช์นี้</div>
+                <div class="text-[11px] text-[#78350F]">หากแพ้จะไม่เสีย -10 RP (หักโล่เฉพาะเมื่อแพ้เท่านั้น)</div>
+              </div>
+              <input type="checkbox" id="gpBattleUseShieldToggle" class="w-5 h-5 accent-[#1E3A8A] flex-shrink-0">
+            </label>
+          </div>
+
+          <button type="button" id="btnStartGpBattle" onclick="startGpBattle()" class="touch-btn w-full min-h-[50px] bg-gradient-to-r from-[#0F172A] via-[#172554] to-[#1E3A8A] hover:opacity-95 text-white font-extrabold text-sm rounded-2xl shadow-sm flex items-center justify-center gap-2">
+            <span>⚔️ เริ่มประลอง 1v1 ไต่แรงก์</span>
+          </button>
+        </div>
+
+        <!-- Card 2: Live 6-Digit Friend Match Room -->
+        <div class="editorial-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+          <div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#92400E] bg-[#FEF9EF] border border-[#FDE68A] px-2.5 py-0.5 rounded-full">
+              🤝 ห้องดวลสดรหัส 6 หลัก (Real-Time)
+            </span>
+            <h3 class="font-extrabold text-base text-[#0F172A] mt-1.5">สร้าง / เข้าร่วมห้องประลองกับเพื่อน</h3>
+            <p class="text-xs text-[#475569] mt-0.5">ชวนเพื่อนเตรียมสอบ ก.พ. มาวัดความแม่นยำพร้อมกันแบบเรียลไทม์</p>
+          </div>
+
+          <!-- Waiting Room View (shown when host created a room) -->
+          <div id="gpLiveWaitingCard" class="hidden rounded-2xl border-2 border-[#1E3A8A] bg-[#EFF6FF] p-4 space-y-3 text-center">
+            <div class="text-xs font-extrabold text-[#1E3A8A]">รหัสห้องประลอง 6 หลักของคุณ</div>
+            <div id="gpLiveRoomCodeDisplay" class="font-num tabular-nums font-black text-4xl tracking-[0.22em] text-[#0F172A] bg-white rounded-2xl py-2.5 border border-[#BFDBFE]">000000</div>
+            <div id="gpLiveWaitingStatus" class="text-xs font-semibold text-[#1E3A8A]">⏳ กำลังรอเพื่อนกรอกรหัสเข้าร่วมห้อง...</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="copyGpLiveRoomInvite()" class="touch-btn min-h-[42px] bg-[#1E3A8A] hover:bg-[#172554] text-white text-xs font-extrabold rounded-xl px-3">
+                📋 คัดลอกลิงก์ชวนเพื่อน
+              </button>
+              <button type="button" onclick="leaveGpLiveWaitingRoom()" class="touch-btn min-h-[42px] bg-white hover:bg-rose-50 border border-[#CBD5E1] text-rose-700 text-xs font-bold rounded-xl px-3">
+                ยกเลิกห้อง
+              </button>
+            </div>
+          </div>
+
+          <!-- Create / Join Controls -->
+          <div id="gpLiveRoomControls" class="space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="gpLiveQCount" class="block text-[11px] font-bold text-[#475569] mb-1">จำนวนข้อ</label>
+                <select id="gpLiveQCount" class="w-full min-h-[40px] bg-[#FAF8F5] border border-[#CBD5E1] rounded-xl px-2.5 text-xs font-bold text-[#0F172A]">
+                  <option value="5">5 ข้อ (ไว)</option>
+                  <option value="10">10 ข้อ (มาตรฐาน)</option>
+                  <option value="15">15 ข้อ (เข้มข้น)</option>
+                </select>
+              </div>
+              <div>
+                <label for="gpLiveTimeLimit" class="block text-[11px] font-bold text-[#475569] mb-1">เวลาต่อข้อ</label>
+                <select id="gpLiveTimeLimit" class="w-full min-h-[40px] bg-[#FAF8F5] border border-[#CBD5E1] rounded-xl px-2.5 text-xs font-bold text-[#0F172A]">
+                  <option value="15">15 วินาที (มาตรฐาน)</option>
+                  <option value="10">10 วินาที (สปีด)</option>
+                  <option value="25">25 วินาที (วิเคราะห์)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="gpLiveDifficulty" class="block text-[11px] font-bold text-[#475569] mb-1">ความเข้มข้นโจทย์</label>
+                <select id="gpLiveDifficulty" class="w-full min-h-[40px] bg-[#FAF8F5] border border-[#CBD5E1] rounded-xl px-2.5 text-xs font-bold text-[#0F172A]">
+                  <option value="normal">คละมาตรฐาน</option>
+                  <option value="traps">เน้นข้อจุดหลอก</option>
+                </select>
+              </div>
+              <div class="flex items-end">
+                <label class="w-full min-h-[40px] flex items-center justify-between gap-1.5 px-2.5 rounded-xl bg-[#FAF8F5] border border-[#CBD5E1] text-[11px] font-bold text-[#0F172A] cursor-pointer">
+                  <span>💡 เปิด 50:50</span>
+                  <input type="checkbox" id="gpLiveAllowHint" checked class="w-4 h-4 accent-[#1E3A8A]">
+                </label>
+              </div>
+            </div>
+
+            <button type="button" id="btnCreateGpLiveRoom" onclick="createGpLiveRoom()" class="touch-btn w-full min-h-[44px] bg-[#0F172A] hover:bg-[#1E293B] text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-xs">
+              + สร้างห้องดวลสด 6 หลัก
+            </button>
+
+            <div class="pt-2 border-t border-[#E2E8F0] flex items-center gap-2">
+              <label for="gpLiveRoomCodeInput" class="sr-only">กรอกรหัสห้อง 6 หลัก</label>
+              <input type="text" id="gpLiveRoomCodeInput" inputmode="numeric" maxlength="6" placeholder="กรอกรหัส 6 หลัก..." class="flex-1 min-w-0 min-h-[44px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#1E3A8A] rounded-xl px-3 text-sm font-num font-extrabold tracking-widest text-[#0F172A]">
+              <button type="button" id="btnJoinGpLiveRoom" onclick="joinGpLiveRoom()" class="touch-btn min-h-[44px] px-4 bg-[#1E3A8A] hover:bg-[#172554] text-white font-extrabold text-xs sm:text-sm rounded-xl whitespace-nowrap flex-shrink-0">
+                เข้าร่วม →
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Daily Battle Quests Card -->
+      <div id="gpBattleQuestsCard" class="editorial-card rounded-3xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-sm sm:text-base text-[#0F172A]">📋 ภารกิจประลองประจำวัน</h3>
+            <p class="text-[11px] text-[#475569]">รีเซ็ตทุกวันเวลา 00:00 น. (เวลาประเทศไทย)</p>
+          </div>
+        </div>
+        <div id="gpBattleQuestsList" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <!-- Rendered dynamically by renderGpBattleQuests() -->
+        </div>
+      </div>
+
+    </section>
+
   </main>
 
   <!-- ==================== STICKY NEXT-QUESTION ACTION BAR (Shown while Feedback Box is open) ==================== -->
@@ -1106,21 +1410,26 @@
   </div>
 
   <!-- ==================== BOTTOM STICKY NAVIGATION ==================== -->
-  <nav aria-label="เมนูหลัก" class="fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] px-2 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
-    <div class="max-w-lg mx-auto grid grid-cols-3 gap-1">
-      <button type="button" onclick="switchTab('quiz')" id="navBtn-quiz" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl bg-[#EFF6FF] text-[#172554] font-bold transition-colors">
+  <nav aria-label="เมนูหลัก" class="fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] px-1.5 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
+    <div class="max-w-lg mx-auto grid grid-cols-4 gap-1">
+      <button type="button" onclick="switchTab('quiz')" id="navBtn-quiz" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl bg-[#EFF6FF] text-[#172554] font-bold transition-colors px-1">
         <span class="text-lg leading-none" aria-hidden="true">📝</span>
-        <span class="text-xs mt-1">ฝึกข้อสอบ</span>
+        <span class="text-[11px] sm:text-xs mt-1 whitespace-nowrap">ฝึกข้อสอบ</span>
       </button>
 
-      <button type="button" onclick="switchTab('leaderboard')" id="navBtn-leaderboard" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors">
+      <button type="button" onclick="switchTab('lobby')" id="navBtn-lobby" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-1">
+        <span class="text-lg leading-none" aria-hidden="true">⚔️</span>
+        <span class="text-[11px] sm:text-xs mt-1 whitespace-nowrap">ประลอง 1v1</span>
+      </button>
+
+      <button type="button" onclick="switchTab('leaderboard')" id="navBtn-leaderboard" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-1">
         <span class="text-lg leading-none" aria-hidden="true">🏆</span>
-        <span class="text-xs mt-1">ทำเนียบ</span>
+        <span class="text-[11px] sm:text-xs mt-1 whitespace-nowrap">ทำเนียบ</span>
       </button>
 
-      <button type="button" onclick="switchTab('weakness')" id="navBtn-weakness" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors">
+      <button type="button" onclick="switchTab('weakness')" id="navBtn-weakness" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-1">
         <span class="text-lg leading-none" aria-hidden="true">🎯</span>
-        <span class="text-xs mt-1">เจาะจุดอ่อน</span>
+        <span class="text-[11px] sm:text-xs mt-1 whitespace-nowrap">จุดอ่อน</span>
       </button>
     </div>
   </nav>
@@ -1887,6 +2196,188 @@
     </div>
   </div>
 
+  <!-- ==================== 1v1 BATTLE ARENA OVERLAY (RANKED & LIVE 6-DIGIT ROOM) ==================== -->
+  <div id="gpBattleModal" role="dialog" aria-modal="true" aria-label="สนามประลอง 1v1 GorPorPro" class="fixed inset-0 z-[65] bg-[#FAF8F5] hidden flex-col overflow-y-auto">
+    <div class="max-w-lg lg:max-w-3xl w-full mx-auto px-3 sm:px-4 py-4 flex-1 flex flex-col">
+
+      <!-- Screen A: VS Intro Splash -->
+      <div id="gpBattleIntro" class="hidden flex-1 flex flex-col items-center justify-center text-center space-y-5 py-10">
+        <span id="gpBattleIntroTag" class="text-xs font-extrabold text-[#1E3A8A] bg-[#EFF6FF] border border-[#BFDBFE] px-3.5 py-1 rounded-full">
+          ⚔️ สนามประลอง 1v1 GorPorPro
+        </span>
+        <div class="w-full max-w-md grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+          <div class="editorial-card rounded-3xl p-4 space-y-1.5">
+            <div class="text-3xl">🏛️</div>
+            <div id="gpBattleIntroMeName" class="font-extrabold text-sm text-[#0F172A] truncate">ผู้เตรียมสอบ ก.พ.</div>
+            <span id="gpBattleIntroMeDiv" class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full division-tier-badge" data-div="5">Div 5</span>
+          </div>
+          <div class="font-black text-2xl text-[#D97706] tracking-tight">VS</div>
+          <div class="editorial-card rounded-3xl p-4 space-y-1.5">
+            <div id="gpBattleIntroOppAvatar" class="text-3xl">⚖️</div>
+            <div id="gpBattleIntroOppName" class="font-extrabold text-sm text-[#0F172A] truncate">คู่ประลอง</div>
+            <span id="gpBattleIntroOppDiv" class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full division-tier-badge" data-div="5">Div 5</span>
+          </div>
+        </div>
+        <div id="gpBattleIntroCountdown" class="text-sm font-extrabold text-[#0F172A] animate-pulse">กำลังเตรียมชุดข้อสอบ...</div>
+      </div>
+
+      <!-- Screen B: Live Battle Arena -->
+      <div id="gpBattleArena" class="hidden flex-1 flex flex-col space-y-3 pb-6">
+        <!-- Top Scoreboard -->
+        <div class="editorial-card rounded-2xl p-3 flex items-center justify-between gap-2 sticky top-0 z-10 bg-white/95 backdrop-blur-md">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <button type="button" onclick="exitGpBattle(true)" aria-label="ออกจากสนามประลอง" class="touch-btn w-9 h-9 rounded-xl bg-[#FAF8F5] border border-[#CBD5E1] text-[#334155] font-bold flex items-center justify-center flex-shrink-0">✕</button>
+            <div class="min-w-0">
+              <div id="gpArenaMeName" class="text-[11px] font-bold text-[#475569] truncate">ผู้เตรียมสอบ ก.พ.</div>
+              <div id="gpArenaMeScore" class="font-num tabular-nums font-black text-lg text-[#1E3A8A] leading-none">0</div>
+            </div>
+          </div>
+
+          <div class="text-center flex-shrink-0 px-2">
+            <div id="gpArenaQProgress" class="text-[11px] font-extrabold text-[#0F172A] font-num tabular-nums">ข้อ 1 / 5</div>
+            <div id="gpArenaTimerText" class="font-num tabular-nums font-black text-base text-[#92400E] leading-tight">15.0s</div>
+          </div>
+
+          <div class="text-right min-w-0 flex-1">
+            <div id="gpArenaOppName" class="text-[11px] font-bold text-[#475569] truncate">คู่ประลอง</div>
+            <div id="gpArenaOppScore" class="font-num tabular-nums font-black text-lg text-[#0F172A] leading-none">0</div>
+            <div id="gpArenaOppStatus" class="text-[10px] font-bold text-[#64748B] truncate">กำลังคิด...</div>
+          </div>
+        </div>
+
+        <!-- Timer Progress Bar + Badges -->
+        <div class="space-y-1.5">
+          <div class="w-full h-2 bg-[#E2E8F0] rounded-full overflow-hidden">
+            <div id="gpArenaTimerBar" class="h-full bg-[#1E3A8A] rounded-full transition-all duration-100" style="width: 100%"></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center gap-1.5">
+              <span id="gpArenaFinalBadge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 font-extrabold">🔥 FINAL ROUND ×2</span>
+              <span id="gpArenaComboBadge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-extrabold">⚡ COMBO ×2</span>
+            </div>
+            <!-- Fair Play Lifelines -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btnGpTimeBoost" onclick="useGpBattleTimeBoost()" class="touch-btn min-h-[32px] px-2.5 py-1 rounded-xl bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#D97706] text-[#92400E] font-extrabold text-[11px] disabled:opacity-45 disabled:cursor-not-allowed">
+                ⏳ +10 วิ (<span id="gpArenaBoostLeft" class="font-num">0</span>)
+              </button>
+              <button type="button" id="btnGpHint5050" onclick="useGpBattleHint()" class="touch-btn min-h-[32px] px-2.5 py-1 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#93C5FD] text-[#1E3A8A] font-extrabold text-[11px] disabled:opacity-45 disabled:cursor-not-allowed">
+                💡 50:50 (<span id="gpArenaHintLeft" class="font-num">1</span>)
+              </button>
+              <button type="button" id="btnGpPoll" onclick="useGpBattlePoll()" class="touch-btn min-h-[32px] px-2.5 py-1 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#CBD5E1] text-[#334155] font-extrabold text-[11px] disabled:opacity-45 disabled:cursor-not-allowed">
+                📊 โพลล์ (<span id="gpArenaPollLeft" class="font-num">1</span>)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coach Hint Box -->
+        <div id="gpBattleHintBox" class="hidden rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] p-3 text-xs text-[#1E3A8A] space-y-1">
+          <div class="font-extrabold text-[#172554]">🏛️ โค้ชครูอ้น AI (50:50)</div>
+          <div id="gpBattleHintQuip" class="leading-relaxed"></div>
+          <div id="gpBattleHintClue" class="font-bold text-[#0F172A]"></div>
+        </div>
+
+        <!-- Audience Poll Box -->
+        <div id="gpBattlePollBox" class="hidden rounded-2xl border border-[#E2E8F0] bg-white p-3 text-xs space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-[#0F172A]">📊 โพลล์ผู้เข้าสอบ ก.พ. ภาค ก</span>
+            <span id="gpBattlePollNote" class="text-[11px] text-[#64748B]"></span>
+          </div>
+          <div id="gpBattlePollBars" class="grid grid-cols-4 gap-2 text-center"></div>
+        </div>
+
+        <!-- Exam Question Card -->
+        <div class="exam-sheet no-copy-zone rounded-3xl p-4 sm:p-5">
+          <div class="relative z-10">
+            <div id="gpArenaQMeta" class="text-xs font-bold text-[#172554] pb-2 mb-3 border-b border-[#CBD5E1]"></div>
+            <div id="gpArenaQText" class="font-exam text-[17px] font-bold text-[#0F172A] leading-[1.8] mb-4"></div>
+            <div id="gpArenaOptions" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Instant Round Feedback -->
+        <div id="gpArenaRoundFeedback" class="hidden editorial-card rounded-2xl p-3.5 text-xs space-y-1.5 border-l-4 border-[#1E3A8A]">
+          <div id="gpArenaRoundHeadline" class="font-extrabold text-sm text-[#0F172A]"></div>
+          <div id="gpArenaRoundTrick" class="text-[#1E293B] leading-relaxed"></div>
+          <div id="gpArenaRoundRef" class="text-[#475569] font-semibold"></div>
+        </div>
+      </div>
+
+      <!-- Screen C: Post-Match Report + Full Legal Ref & 4D Review -->
+      <div id="gpBattleResult" class="hidden space-y-4 pb-8">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-extrabold text-lg text-[#0F172A]">📊 รายงานผลการประลอง 1v1</h3>
+          <button type="button" onclick="exitGpBattle(false)" aria-label="ปิดรายงานผลการประลอง" class="touch-btn w-10 h-10 rounded-full bg-white border border-[#E2E8F0] text-[#475569] font-bold flex items-center justify-center">✕</button>
+        </div>
+
+        <!-- Outcome Banner Card -->
+        <div id="gpResultHeroCard" class="division-rank-card rounded-3xl p-5 text-center space-y-2" data-div="5">
+          <div id="gpResultOutcomeBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/25 border border-white/25 text-xs font-extrabold text-[#FDE68A]">
+            🏆 ชนะการประลอง
+          </div>
+          <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 pt-1">
+            <div>
+              <div id="gpResultMeName" class="text-xs font-bold text-white/85 truncate">ผู้เตรียมสอบ ก.พ.</div>
+              <div id="gpResultMeScore" class="font-num tabular-nums font-black text-3xl text-white">0</div>
+            </div>
+            <div class="text-sm font-black text-white/75">VS</div>
+            <div>
+              <div id="gpResultOppName" class="text-xs font-bold text-white/85 truncate">คู่ประลอง</div>
+              <div id="gpResultOppScore" class="font-num tabular-nums font-black text-3xl text-white/90">0</div>
+            </div>
+          </div>
+          <div id="gpResultRpLine" class="text-sm font-extrabold text-[#FDE68A]"></div>
+          <div id="gpResultBonusLine" class="text-xs font-semibold text-white/90"></div>
+        </div>
+
+        <!-- Head-to-Head Stats -->
+        <div id="gpResultStatsBox" class="editorial-card rounded-3xl p-4 space-y-2.5 text-xs"></div>
+
+        <!-- Result Actions -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" onclick="openGpBattleShareCard()" class="touch-btn min-h-[46px] bg-[#0F172A] hover:bg-[#1E293B] text-white font-extrabold text-xs sm:text-sm rounded-2xl px-4">
+            🖼️ สร้างการ์ดแชร์ผลประลอง (9:16)
+          </button>
+          <button type="button" id="btnGpResultSecondary" onclick="handleGpResultSecondaryAction()" class="touch-btn min-h-[46px] bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#D97706] text-[#92400E] font-extrabold text-xs sm:text-sm rounded-2xl px-4">
+            🔗 คัดลอกลิงก์ท้าดวลเพื่อน
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="btnGpResultRematch" onclick="playGpBattleAgain()" class="touch-btn min-h-[46px] bg-[#1E3A8A] hover:bg-[#172554] text-white font-extrabold text-xs sm:text-sm rounded-2xl">
+            ⚔️ ประลองรอบใหม่
+          </button>
+          <button type="button" onclick="exitGpBattle(false)" class="touch-btn min-h-[46px] bg-white hover:bg-[#F1F5F9] border border-[#CBD5E1] text-[#0F172A] font-bold text-xs sm:text-sm rounded-2xl">
+            กลับห้องประลอง
+          </button>
+        </div>
+
+        <!-- Full Legal Ref & 4-Dimension Explanations -->
+        <div class="space-y-2.5">
+          <h4 class="font-extrabold text-sm text-[#0F172A]">📚 เฉลย 4 มิติ & อ้างอิงหลักกฎหมาย ก.พ. ครบทุกข้อในแมตช์นี้</h4>
+          <div id="gpBattleReviewList" class="space-y-3 no-copy-zone"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== DYNAMIC 9:16 BATTLE SHARE CARD MODAL ==================== -->
+  <div id="gpBattleShareModal" role="dialog" aria-modal="true" aria-label="การ์ดแชร์ผลประลอง GorPorPro" onclick="if(event.target===this) closeGpBattleShareCard()" class="fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="editorial-card rounded-3xl max-w-sm w-full p-4 space-y-3 shadow-2xl relative max-h-[92dvh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="font-extrabold text-sm text-[#0F172A]">🖼️ การ์ดสรุปผลประลอง (9:16)</h3>
+        <button type="button" onclick="closeGpBattleShareCard()" aria-label="ปิดการ์ดแชร์" class="touch-btn w-9 h-9 rounded-full bg-[#FAF8F5] border border-[#E2E8F0] text-[#475569] font-bold flex items-center justify-center">✕</button>
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-[#CBD5E1] bg-[#0F172A]">
+        <canvas id="gpBattleShareCanvas" width="1080" height="1920" class="w-full h-auto block"></canvas>
+      </div>
+      <button type="button" onclick="downloadGpBattleShareCard()" class="touch-btn w-full min-h-[46px] bg-[#1E3A8A] hover:bg-[#172554] text-white font-extrabold text-sm rounded-2xl">
+        ⬇️ บันทึกภาพการ์ดแชร์ (.PNG)
+      </button>
+    </div>
+  </div>
+
   <!-- ==================== SHARE CARD MODAL (1080x1920) ==================== -->
   <div id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" onclick="if(event.target===this) closeShareModal()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="editorial-card rounded-3xl max-w-sm w-full p-5 shadow-2xl max-h-[94vh] overflow-y-auto">
@@ -2478,7 +2969,7 @@
       else if (!document.getElementById('profileModal').classList.contains('hidden')) closeProfileModal();
     });
 
-    // --- EXAM PART SWITCHER (ก.พ. ภาค ก 420: ภาค ก 4 วิชา | ภาค ข วิชาการศึกษา | 14 วิชาเอก Add-on) ---
+    // --- EXAM PART SWITCHER (ก.พ. ภาค ก 420 ข้อ: 4 วิชาหลัก | กฎหมาย 6 ฉบับ | จุดหลอก) ---
     function syncMajorDropdownLabels() {
       const sel = document.getElementById('majorAddonSelect');
       if (!sel) return;
@@ -3487,12 +3978,10 @@
       saveStats();
       renderLeaderboard(currentLeaderboardFilter);
 
-      // Record Real Personal Weakness & Sub-Subject Mastery (ก.พ. ภาค ก 420: Part A 4 Subjects + Part B Education)
+      // Record Real Personal Weakness & Sub-Subject Mastery (ก.พ. ภาค ก 420: 4 OCSC Part A Subjects)
       const gKey = q.category.includes('ภาค ก')
         ? getPartAGroup(q)
-        : q.category.includes('ภาค ข')
-          ? getPartBGroup(q)
-          : null;
+        : null;
       if (gKey) {
         if (!subjectStats[gKey]) subjectStats[gKey] = { ok: 0, n: 0 };
         subjectStats[gKey].n += 1;
@@ -3851,19 +4340,22 @@
 
     // --- TAB SWITCHING ---
     function switchTab(tabId) {
-      ['quiz', 'leaderboard', 'weakness'].forEach(t => {
+      ['quiz', 'lobby', 'leaderboard', 'weakness'].forEach(t => {
         const el = document.getElementById(`tab-${t}`);
         const btn = document.getElementById(`navBtn-${t}`);
         if (!el || !btn) return;
         if (t === tabId) {
           el.classList.remove('hidden');
-          btn.className = 'touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl bg-[#EFF6FF] text-[#172554] font-bold transition-colors';
+          btn.className = 'touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl bg-[#EFF6FF] text-[#172554] font-bold transition-colors px-1';
         } else {
           el.classList.add('hidden');
-          btn.className = 'touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors';
+          btn.className = 'touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-1';
         }
       });
-      if (tabId === 'leaderboard') {
+      if (tabId === 'lobby') {
+        hideStickyNextBar();
+        loadGpBattleState();
+      } else if (tabId === 'leaderboard') {
         hideStickyNextBar();
         fetchLeaderboardFromBackend();
         renderLeaderboard(currentLeaderboardFilter);
@@ -4108,7 +4600,7 @@
           perksEl.innerHTML = `
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>เติมเครดิตซ้อมทำข้อสอบเพิ่มทันที <strong>+100 ข้อ</strong> (ใช้ได้ครบแกนหลัก 420 ข้อ: ภาค ก ครบ 4 วิชา + ภาค ข วิชาการศึกษา)</span>
+              <span>เติมเครดิตซ้อมทำข้อสอบเพิ่มทันที <strong>+100 ข้อ</strong> (ใช้ได้ครบ 420 ข้อ ก.พ. ภาค ก: คิดวิเคราะห์ / ไทย / อังกฤษ / กฎหมาย 6 ฉบับ)</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
@@ -6425,6 +6917,1333 @@
         showToast('⚠️ โหลดชุดติวซ่อมไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'warning');
       }
     }
+
+    // ==================== ⚔️ GORPORPRO ENGINE V2: 1v1 RANKED BATTLE ARENA & LIVE 6-DIGIT ROOMS ====================
+    let gpBattleProfile = null;
+    let gpBattleAuthenticated = false;
+    let gpPendingChallengeCode = '';
+    let gpArenaState = null; // { mode: 'ranked'|'live', ... }
+    let gpArenaTimerId = null;
+    let gpLivePollId = null;
+    let gpLiveWaitingRoomCode = '';
+    let gpLastBattleResult = null;
+
+    function getGpBattlePlayerId() {
+      let pid = localStorage.getItem('gorporpro_live_pid');
+      if (!pid) {
+        pid = 'gp_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+        localStorage.setItem('gorporpro_live_pid', pid);
+      }
+      return pid;
+    }
+
+    async function loadGpBattleState() {
+      try {
+        const res = await fetch('/api/gorporpro/battle', { credentials: 'same-origin', cache: 'no-store' });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) return;
+        gpBattleAuthenticated = Boolean(data.authenticated);
+        gpBattleProfile = data.battle || null;
+        renderGpBattleLobby();
+      } catch (err) {
+        console.error('Failed to load GorPorPro battle state:', err);
+      }
+    }
+
+    function renderGpBattleLobby() {
+      const b = gpBattleProfile || {
+        rp: 0, wins: 0, losses: 0, draws: 0, bestStreak: 0, shields: 0,
+        ticketsLeft: 0, ticketsMax: 3, timeBoosts: 0, maxTimeBoosts: 5,
+        studyProgress: 0, studyTarget: 5,
+        division: { div: 5, name: 'Division 5', tier: 'ผู้เตรียมสอบ ก.พ. (Bronze)', minRp: 0, nextRp: 100 },
+        quests: { played: 0, fastCorrect: 0, wins: 0, claimed: [] }
+      };
+      const div = b.division || { div: 5, name: 'Division 5', tier: 'ผู้เตรียมสอบ ก.พ. (Bronze)', minRp: 0, nextRp: 100 };
+      const divNum = Number(div.div) || 5;
+
+      const card = document.getElementById('gpBattleDivCard');
+      if (card) {
+        card.setAttribute('data-div', String(divNum));
+        card.classList.toggle('division-card-shimmer', divNum <= 3);
+      }
+      const codeEl = document.getElementById('gpBattleDivCode');
+      const tierEl = document.getElementById('gpBattleDivTier');
+      const recEl = document.getElementById('gpBattleRecordLine');
+      const rpEl = document.getElementById('gpBattleRpValue');
+      const nextEl = document.getElementById('gpBattleNextRpHint');
+      const barEl = document.getElementById('gpBattleRpBar');
+      const tixEl = document.getElementById('gpBattleTicketsVal');
+      const shEl = document.getElementById('gpBattleShieldsVal');
+      const hgEl = document.getElementById('gpBattleHourglassVal');
+      const spEl = document.getElementById('gpBattleStudyProg');
+      const authGate = document.getElementById('gpBattleAuthGate');
+
+      if (codeEl) codeEl.innerText = div.name || `Division ${divNum}`;
+      if (tierEl) tierEl.innerText = div.tier || 'ผู้เตรียมสอบ ก.พ. (Bronze)';
+      if (recEl) recEl.innerText = `ชนะ ${b.wins || 0} • แพ้ ${b.losses || 0} • เสมอ ${b.draws || 0} • สตรีคสูงสุด ${b.bestStreak || 0}`;
+      if (rpEl) rpEl.innerText = String(b.rp || 0);
+
+      let pct = 100;
+      if (div.nextRp !== null && div.nextRp > div.minRp) {
+        const remain = Math.max(0, div.nextRp - (b.rp || 0));
+        pct = Math.max(0, Math.min(100, Math.round(((b.rp - div.minRp) / (div.nextRp - div.minRp)) * 100)));
+        if (nextEl) nextEl.innerText = `อีก ${remain} RP ขึ้น Div ${divNum - 1}`;
+      } else if (nextEl) {
+        nextEl.innerText = 'ระดับสูงสุด Division 1';
+      }
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      document.querySelectorAll('#gpDivisionLadder [data-ladder-div]').forEach(el => {
+        const d = Number(el.getAttribute('data-ladder-div'));
+        if (d === divNum) {
+          el.className = 'py-1 rounded-lg bg-white/30 text-white border border-[#FDE68A] shadow-xs';
+        } else if (d > divNum) {
+          el.className = 'py-1 rounded-lg bg-white/15 text-white/90 border border-white/20';
+        } else {
+          el.className = 'py-1 rounded-lg bg-black/20 text-white/60 border border-white/10';
+        }
+      });
+
+      if (tixEl) tixEl.innerText = b.ticketsLeft >= 999 ? '♾️ PRO' : `${b.ticketsLeft ?? 0} / ${b.ticketsMax ?? 3}`;
+      if (shEl) shEl.innerText = `${b.shields ?? 0} ใบ`;
+      if (hgEl) hgEl.innerText = `${b.timeBoosts ?? 0} / ${b.maxTimeBoosts ?? 5}`;
+      if (spEl) spEl.innerText = `ซ้อมถูก ${b.studyProgress ?? 0}/${b.studyTarget ?? 5}`;
+      if (authGate) authGate.classList.toggle('hidden', gpBattleAuthenticated);
+
+      const shieldToggle = document.getElementById('gpBattleUseShieldToggle');
+      if (shieldToggle) {
+        shieldToggle.disabled = (b.shields ?? 0) <= 0;
+        if ((b.shields ?? 0) <= 0) shieldToggle.checked = false;
+      }
+
+      renderGpBattleQuests(b.quests || { played: 0, fastCorrect: 0, wins: 0, claimed: [] });
+    }
+
+    function renderGpBattleQuests(q) {
+      const box = document.getElementById('gpBattleQuestsList');
+      if (!box) return;
+      const defs = [
+        { id: 'play1', title: 'ลงสนามประลอง 1 แมตช์', prog: Math.min(1, q.played || 0), target: 1, reward: '+10 RP' },
+        { id: 'fast1', title: 'ตอบถูกไวไม่เกิน 5 วิ', prog: Math.min(1, q.fastCorrect || 0), target: 1, reward: '+15 RP & ⏳+1' },
+        { id: 'win2', title: 'ชนะการประลอง 2 แมตช์', prog: Math.min(2, q.wins || 0), target: 2, reward: '🛡️ โล่ +1 ใบ' },
+      ];
+      const claimed = Array.isArray(q.claimed) ? q.claimed : [];
+      box.innerHTML = defs.map(d => {
+        const isClaimed = claimed.includes(d.id);
+        const canClaim = !isClaimed && d.prog >= d.target && gpBattleAuthenticated;
+        return `
+          <div class="rounded-2xl border ${isClaimed ? 'border-emerald-200 bg-emerald-50/60' : 'border-[#E2E8F0] bg-[#FAF8F5]'} p-3 flex flex-col justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-[#0F172A]">${d.title}</div>
+              <div class="text-[11px] text-[#475569] mt-0.5 font-num tabular-nums">ความคืบหน้า: ${d.prog}/${d.target} • รางวัล: <span class="font-bold text-[#1E3A8A]">${d.reward}</span></div>
+            </div>
+            <button type="button" onclick="claimGpQuest('${d.id}')" ${canClaim ? '' : 'disabled'} class="touch-btn min-h-[34px] rounded-xl text-[11px] font-extrabold px-3 py-1 ${
+              isClaimed
+                ? 'bg-emerald-100 text-emerald-800 cursor-default'
+                : canClaim
+                  ? 'bg-[#1E3A8A] hover:bg-[#172554] text-white'
+                  : 'bg-[#E2E8F0] text-[#64748B] cursor-not-allowed'
+            }">
+              ${isClaimed ? '✓ รับรางวัลแล้ว' : canClaim ? '🎁 รับรางวัล' : 'ยังไม่ครบเงื่อนไข'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function claimGpQuest(questId) {
+      try {
+        const res = await fetch('/api/gorporpro/battle', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'claim_quest', questId })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          showToast(data?.error || 'ไม่สามารถรับรางวัลภารกิจได้', 'warning');
+          return;
+        }
+        if (data.battle) {
+          gpBattleProfile = data.battle;
+          renderGpBattleLobby();
+        }
+        showToast(`🎁 รับรางวัลสำเร็จ: ${data.rewardText || 'โบนัสประจำวัน'}`, 'success');
+      } catch (err) {
+        console.error('Claim quest error:', err);
+        showToast('⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ', 'warning');
+      }
+    }
+
+    function openGpLoginPage() {
+      window.location.href = '/login?next=/GorPorPro';
+    }
+
+    function showGpBattleScreen(name) {
+      ['gpBattleIntro', 'gpBattleArena', 'gpBattleResult'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle('hidden', id !== name);
+        if (id === name && (name === 'gpBattleIntro' || name === 'gpBattleArena')) {
+          el.classList.add('flex');
+        } else {
+          el.classList.remove('flex');
+        }
+      });
+    }
+
+    function stopGpBattleTimers() {
+      if (gpArenaTimerId) {
+        clearInterval(gpArenaTimerId);
+        gpArenaTimerId = null;
+      }
+      if (gpLivePollId) {
+        clearInterval(gpLivePollId);
+        gpLivePollId = null;
+      }
+    }
+
+    function exitGpBattle(confirmFirst) {
+      if (confirmFirst && gpArenaState && !gpArenaState.finished && !confirm('ออกจากการประลองตอนนี้? ผลการประลองรอบนี้จะถูกยกเลิก')) {
+        return;
+      }
+      stopGpBattleTimers();
+      gpArenaState = null;
+      const m = document.getElementById('gpBattleModal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+      loadGpBattleState();
+    }
+
+    async function startGpBattle(challengeCodeOverride) {
+      const subjectEl = document.getElementById('gpBattleSubjectSelect');
+      const shieldEl = document.getElementById('gpBattleUseShieldToggle');
+      const subject = subjectEl ? subjectEl.value : 'all';
+      const useShield = Boolean(shieldEl && shieldEl.checked);
+      const challengeCode = typeof challengeCodeOverride === 'string' ? challengeCodeOverride : '';
+
+      const btn = document.getElementById('btnStartGpBattle');
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch('/api/gorporpro/battle', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'start', subject, useShield, challengeCode: challengeCode || undefined })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          if (data?.code === 'AUTH_REQUIRED') {
+            showToast(data.error, 'warning');
+            openGpLoginPage();
+            return;
+          }
+          if (data?.code === 'BATTLE_TICKETS_EXHAUSTED') {
+            showToast(data.error, 'warning');
+            openProModal(199);
+            return;
+          }
+          showToast(data?.error || 'เริ่มการประลองไม่สำเร็จ กรุณาลองใหม่', 'warning');
+          return;
+        }
+
+        const myName = candidateName.replace(' (คุณเอง)', '') || 'ผู้เตรียมสอบ ก.พ.';
+        const myDiv = gpBattleProfile?.division?.div || 5;
+        gpArenaState = {
+          mode: 'ranked',
+          matchToken: data.matchToken,
+          questions: data.questions || [],
+          opponent: data.opponent,
+          timeLimitMs: data.timeLimitMs || 15000,
+          timeBoostExtraMs: data.timeBoostExtraMs || 10000,
+          timeBoostsBag: data.timeBoostsBag || 0,
+          timeBoostsUsedThisMatch: 0,
+          timeBoostMaxPerMatch: data.timeBoostMaxPerMatch || 2,
+          hintsLeft: data.hintsMax || 1,
+          hintsUsed: 0,
+          pollsLeft: data.pollsMax || 1,
+          idx: 0,
+          myScore: 0,
+          oppScore: 0,
+          combo: 0,
+          results: [],
+          qStartedAt: 0,
+          qExtraMs: 0,
+          qBoostReceipt: null,
+          qLocked: false,
+          finished: false,
+          myName,
+          myDiv,
+        };
+
+        const modal = document.getElementById('gpBattleModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+        document.getElementById('gpBattleIntroTag').innerText = data.opponent?.isFriendChallenge
+          ? '🤝 ศึกท้าประลองจากเพื่อนร่วมสนามสอบ ก.พ.'
+          : '⚔️ ประลอง 1v1 ไต่แรงก์ GorPorPro';
+        document.getElementById('gpBattleIntroMeName').innerText = myName;
+        const meDivEl = document.getElementById('gpBattleIntroMeDiv');
+        meDivEl.innerText = `Div ${myDiv}`;
+        meDivEl.setAttribute('data-div', String(myDiv));
+
+        document.getElementById('gpBattleIntroOppAvatar').innerText = data.opponent?.avatar || '⚖️';
+        document.getElementById('gpBattleIntroOppName').innerText = data.opponent?.name || 'คู่ประลอง';
+        const oppDivEl = document.getElementById('gpBattleIntroOppDiv');
+        const oDiv = data.opponent?.div || 5;
+        oppDivEl.innerText = `Div ${oDiv}`;
+        oppDivEl.setAttribute('data-div', String(oDiv));
+        document.getElementById('gpBattleIntroCountdown').innerText = 'กำลังเข้าสู่สนามประลอง...';
+
+        showGpBattleScreen('gpBattleIntro');
+        setTimeout(() => {
+          if (!gpArenaState || gpArenaState.mode !== 'ranked') return;
+          showGpBattleScreen('gpBattleArena');
+          renderGpArenaQuestion();
+        }, 1400);
+      } catch (err) {
+        console.error('Start battle error:', err);
+        showToast('⚠️ เชื่อมต่อระบบสนามประลองไม่สำเร็จ', 'warning');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function renderGpArenaQuestion() {
+      const st = gpArenaState;
+      if (!st || !st.questions || !st.questions[st.idx]) return;
+      stopGpBattleTimers();
+
+      const q = st.questions[st.idx];
+      const total = st.questions.length;
+      const isFinal = st.mode === 'ranked' && st.idx === total - 1;
+
+      st.qStartedAt = Date.now();
+      st.qExtraMs = 0;
+      st.qBoostReceipt = null;
+      st.qLocked = false;
+
+      document.getElementById('gpArenaMeName').innerText = st.myName;
+      document.getElementById('gpArenaMeScore').innerText = String(st.myScore);
+      document.getElementById('gpArenaOppName').innerText = st.opponent?.name || 'คู่ประลอง';
+      document.getElementById('gpArenaOppScore').innerText = String(st.oppScore);
+      document.getElementById('gpArenaOppStatus').innerText = 'กำลังพิจารณาโจทย์...';
+      document.getElementById('gpArenaQProgress').innerText = `ข้อ ${st.idx + 1} / ${total}`;
+
+      const finalBadge = document.getElementById('gpArenaFinalBadge');
+      if (finalBadge) finalBadge.classList.toggle('hidden', !isFinal);
+      const comboBadge = document.getElementById('gpArenaComboBadge');
+      if (comboBadge) {
+        comboBadge.classList.toggle('hidden', st.combo < 2);
+        comboBadge.innerText = `⚡ COMBO ×${st.combo}`;
+      }
+
+      // Lifelines visibility & counters
+      const boostBtn = document.getElementById('btnGpTimeBoost');
+      const hintBtn = document.getElementById('btnGpHint5050');
+      const pollBtn = document.getElementById('btnGpPoll');
+      if (boostBtn) {
+        boostBtn.classList.toggle('hidden', st.mode !== 'ranked');
+        boostBtn.disabled = st.timeBoostsBag <= 0 || st.timeBoostsUsedThisMatch >= st.timeBoostMaxPerMatch;
+        document.getElementById('gpArenaBoostLeft').innerText = String(st.timeBoostsBag || 0);
+      }
+      if (hintBtn) {
+        const allowHint = st.mode === 'ranked' || Boolean(st.liveSettings?.allowHint !== false);
+        hintBtn.classList.toggle('hidden', !allowHint);
+        hintBtn.disabled = st.hintsLeft <= 0;
+        document.getElementById('gpArenaHintLeft').innerText = String(st.hintsLeft || 0);
+      }
+      if (pollBtn) {
+        pollBtn.classList.toggle('hidden', st.mode !== 'ranked');
+        pollBtn.disabled = st.pollsLeft <= 0;
+        document.getElementById('gpArenaPollLeft').innerText = String(st.pollsLeft || 0);
+      }
+
+      document.getElementById('gpBattleHintBox').classList.add('hidden');
+      document.getElementById('gpBattlePollBox').classList.add('hidden');
+      document.getElementById('gpArenaRoundFeedback').classList.add('hidden');
+
+      document.getElementById('gpArenaQMeta').innerText = `ข้อที่ ${st.idx + 1} • ${q.category} — ${q.subject}`;
+      document.getElementById('gpArenaQText').innerText = `${st.idx + 1}. ${q.question}`;
+
+      const optsBox = document.getElementById('gpArenaOptions');
+      optsBox.innerHTML = '';
+      const letters = ['ก', 'ข', 'ค', 'ง'];
+      (q.options || []).forEach((optText, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.id = `gpArenaOpt-${i}`;
+        b.className = 'touch-btn w-full min-h-[52px] text-left font-exam text-[16px] py-3 px-3.5 rounded-2xl flex items-start gap-3 border border-[#E2E8F0] bg-[#FAF8F5]/80 hover:bg-[#EFF6FF] hover:border-[#1E3A8A] text-[#0F172A] font-medium transition-all';
+        b.innerHTML = `
+          <span class="omr-bubble mt-0.5 bg-white text-[#1E293B]">${letters[i] || ''}</span>
+          <span class="leading-[1.65] flex-1"></span>
+        `;
+        b.children[1].innerText = String(optText || '').replace(/^[ก-ง]\.\s*/, '');
+        b.onclick = () => submitGpArenaAnswer(i);
+        optsBox.appendChild(b);
+      });
+
+      const oppTargetMs = st.mode === 'ranked' && st.opponent?.answerTimesMs
+        ? Number(st.opponent.answerTimesMs[st.idx]) || 7000
+        : null;
+
+      gpArenaTimerId = setInterval(() => {
+        if (!gpArenaState || gpArenaState.qLocked) return;
+        const limit = gpArenaState.timeLimitMs + gpArenaState.qExtraMs;
+        const elapsed = Date.now() - gpArenaState.qStartedAt;
+        const remain = Math.max(0, limit - elapsed);
+        const pct = Math.max(0, Math.min(100, (remain / limit) * 100));
+
+        const tText = document.getElementById('gpArenaTimerText');
+        const tBar = document.getElementById('gpArenaTimerBar');
+        if (tText) {
+          tText.innerText = (remain / 1000).toFixed(1) + 's';
+          tText.className = 'font-num tabular-nums font-black text-base leading-tight ' + (
+            remain <= 4000 ? 'text-rose-600 animate-pulse' : gpArenaState.qExtraMs > 0 ? 'text-emerald-700' : 'text-[#92400E]'
+          );
+        }
+        if (tBar) {
+          tBar.style.width = `${pct}%`;
+          tBar.className = 'h-full rounded-full transition-all duration-100 ' + (
+            remain <= 4000 ? 'bg-rose-500' : gpArenaState.qExtraMs > 0 ? 'bg-emerald-500' : 'bg-[#1E3A8A]'
+          );
+        }
+        if (oppTargetMs !== null && elapsed >= oppTargetMs) {
+          const oppSt = document.getElementById('gpArenaOppStatus');
+          if (oppSt) oppSt.innerText = '⚡ คู่ประลองตอบแล้ว!';
+        }
+        if (remain <= 0) {
+          submitGpArenaAnswer(null);
+        }
+      }, 100);
+    }
+
+    async function useGpBattleTimeBoost() {
+      const st = gpArenaState;
+      if (!st || st.mode !== 'ranked' || st.qLocked || st.qExtraMs > 0) return;
+      const q = st.questions[st.idx];
+      const btn = document.getElementById('btnGpTimeBoost');
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch('/api/gorporpro/battle', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'use_time_boost', matchToken: st.matchToken, questionId: q.id })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          showToast(data?.error || 'ไม่สามารถใช้นาฬิกาทรายได้', 'warning');
+          return;
+        }
+        st.qExtraMs = data.extraMs || 10000;
+        st.qBoostReceipt = data.boostReceipt || null;
+        st.timeBoostsBag = data.timeBoostsLeft ?? Math.max(0, st.timeBoostsBag - 1);
+        st.timeBoostsUsedThisMatch += 1;
+        document.getElementById('gpArenaBoostLeft').innerText = String(st.timeBoostsBag);
+        showToast('⏳ ต่อเวลาเพิ่ม +10 วินาทีเรียบร้อยครับ!', 'success');
+      } catch (err) {
+        console.error('Time boost error:', err);
+      }
+    }
+
+    async function useGpBattleHint() {
+      const st = gpArenaState;
+      if (!st || st.qLocked || st.hintsLeft <= 0) return;
+      const q = st.questions[st.idx];
+      const btn = document.getElementById('btnGpHint5050');
+      if (btn) btn.disabled = true;
+      try {
+        const endpoint = st.mode === 'live' ? '/api/gorporpro/battle-room' : '/api/gorporpro/battle';
+        const payload = st.mode === 'live'
+          ? { action: 'hint', roomCode: st.roomCode, playerId: getGpBattlePlayerId(), qIndex: st.idx }
+          : { action: 'hint', matchToken: st.matchToken, questionId: q.id };
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          showToast(data?.error || 'ไม่สามารถใช้ตัวช่วย 50:50 ได้', 'warning');
+          return;
+        }
+        st.hintsLeft = Math.max(0, st.hintsLeft - 1);
+        st.hintsUsed += 1;
+        document.getElementById('gpArenaHintLeft').innerText = String(st.hintsLeft);
+        (data.eliminatedIndices || []).forEach(idx => {
+          const optBtn = document.getElementById(`gpArenaOpt-${idx}`);
+          if (optBtn) {
+            optBtn.disabled = true;
+            optBtn.classList.add('opacity-35', 'line-through', 'cursor-not-allowed');
+          }
+        });
+        document.getElementById('gpBattleHintQuip').innerText = data.quip || '';
+        document.getElementById('gpBattleHintClue').innerText = data.clueText || '';
+        document.getElementById('gpBattleHintBox').classList.remove('hidden');
+      } catch (err) {
+        console.error('Battle hint error:', err);
+      }
+    }
+
+    async function useGpBattlePoll() {
+      const st = gpArenaState;
+      if (!st || st.mode !== 'ranked' || st.qLocked || st.pollsLeft <= 0) return;
+      const q = st.questions[st.idx];
+      const btn = document.getElementById('btnGpPoll');
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch('/api/gorporpro/battle', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'audience_poll', matchToken: st.matchToken, questionId: q.id })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          showToast(data?.error || 'ไม่สามารถเปิดโพลล์ผู้เข้าสอบได้', 'warning');
+          return;
+        }
+        st.pollsLeft = Math.max(0, st.pollsLeft - 1);
+        document.getElementById('gpArenaPollLeft').innerText = String(st.pollsLeft);
+        document.getElementById('gpBattlePollNote').innerText = data.note || '';
+        const letters = ['ก', 'ข', 'ค', 'ง'];
+        const bars = document.getElementById('gpBattlePollBars');
+        bars.innerHTML = (data.percentages || [25, 25, 25, 25]).map((pct, i) => `
+          <div class="rounded-xl bg-[#FAF8F5] border border-[#E2E8F0] p-2 space-y-1">
+            <div class="font-num tabular-nums font-extrabold text-[#1E3A8A]">${pct}%</div>
+            <div class="w-full h-1.5 bg-[#E2E8F0] rounded-full overflow-hidden">
+              <div class="h-full bg-[#1E3A8A] rounded-full" style="width:${pct}%"></div>
+            </div>
+            <div class="text-[11px] font-bold text-[#0F172A]">ข้อ ${letters[i]}</div>
+          </div>
+        `).join('');
+        document.getElementById('gpBattlePollBox').classList.remove('hidden');
+      } catch (err) {
+        console.error('Battle poll error:', err);
+      }
+    }
+
+    async function submitGpArenaAnswer(selectedIndex) {
+      const st = gpArenaState;
+      if (!st || st.qLocked) return;
+      st.qLocked = true;
+      if (gpArenaTimerId) {
+        clearInterval(gpArenaTimerId);
+        gpArenaTimerId = null;
+      }
+
+      const elapsedMs = Math.max(400, Date.now() - st.qStartedAt);
+      const q = st.questions[st.idx];
+      document.querySelectorAll('#gpArenaOptions button').forEach(b => { b.disabled = true; });
+
+      if (st.mode === 'live') {
+        await submitGpLiveRoomAnswer(selectedIndex);
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/gorporpro/battle', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'answer',
+            matchToken: st.matchToken,
+            questionId: q.id,
+            selectedIndex,
+            elapsedMs,
+            prevCombo: st.combo,
+            boostReceipt: st.qBoostReceipt
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          showToast(data?.error || 'ตรวจคำตอบไม่สำเร็จ', 'warning');
+          return;
+        }
+
+        st.results.push({
+          questionId: q.id,
+          selectedIndex,
+          elapsedMs,
+          boostReceipt: st.qBoostReceipt
+        });
+        st.myScore += data.playerPoints || 0;
+        st.oppScore += data.opponent?.points || 0;
+        st.combo = data.comboStreak || 0;
+
+        document.getElementById('gpArenaMeScore').innerText = String(st.myScore);
+        document.getElementById('gpArenaOppScore').innerText = String(st.oppScore);
+        document.getElementById('gpArenaOppStatus').innerText = data.opponent?.correct
+          ? `✓ คู่ประลองถูก (+${data.opponent.points})`
+          : '✕ คู่ประลองพลาด';
+
+        paintGpArenaAnswerFeedback(selectedIndex, data);
+
+        setTimeout(() => {
+          if (!gpArenaState || gpArenaState.mode !== 'ranked') return;
+          if (gpArenaState.idx + 1 < gpArenaState.questions.length) {
+            gpArenaState.idx += 1;
+            renderGpArenaQuestion();
+          } else {
+            finishGpRankedBattle();
+          }
+        }, 2200);
+      } catch (err) {
+        console.error('Submit battle answer error:', err);
+        showToast('⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ', 'warning');
+      }
+    }
+
+    function paintGpArenaAnswerFeedback(selectedIndex, data) {
+      const ansIdx = data.answerIndex;
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById(`gpArenaOpt-${i}`);
+        if (!b) continue;
+        if (i === ansIdx) {
+          b.className = 'touch-btn w-full min-h-[52px] text-left font-exam text-[16px] py-3 px-3.5 rounded-2xl flex items-start gap-3 border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-bold';
+        } else if (i === selectedIndex) {
+          b.className = 'touch-btn w-full min-h-[52px] text-left font-exam text-[16px] py-3 px-3.5 rounded-2xl flex items-start gap-3 border-2 border-rose-500 bg-rose-50 text-rose-950 font-bold';
+        }
+      }
+      const fb = document.getElementById('gpArenaRoundFeedback');
+      const hl = document.getElementById('gpArenaRoundHeadline');
+      const tr = document.getElementById('gpArenaRoundTrick');
+      const rf = document.getElementById('gpArenaRoundRef');
+      if (hl) {
+        hl.innerText = data.isCorrect
+          ? `✓ ถูกต้อง! +${data.playerPoints || 0} คะแนน${data.comboBonus ? ` (คอมโบ +${data.comboBonus})` : ''}`
+          : selectedIndex === null
+            ? '⏱️ หมดเวลา — พิจารณาหลักการด้านล่าง'
+            : '✕ ยังไม่ตรงเฉลย — เก็บจุดหลอกนี้ไว้ครับ';
+        hl.className = 'font-extrabold text-sm ' + (data.isCorrect ? 'text-emerald-700' : 'text-rose-700');
+      }
+      if (tr) tr.innerText = data.aiExplanation?.tutorTrick ? `💡 ${data.aiExplanation.tutorTrick}` : '';
+      if (rf) rf.innerText = data.legalRef ? `📌 อ้างอิง: ${data.legalRef}` : '';
+      if (fb) fb.classList.remove('hidden');
+    }
+
+    async function finishGpRankedBattle() {
+      const st = gpArenaState;
+      if (!st || st.finished) return;
+      st.finished = true;
+      try {
+        const res = await fetch('/api/gorporpro/battle', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'finish',
+            matchToken: st.matchToken,
+            results: st.results,
+            hintsUsed: st.hintsUsed,
+            playerName: st.myName
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          showToast(data?.error || 'สรุปผลประลองไม่สำเร็จ', 'warning');
+          return;
+        }
+        if (data.battle) {
+          gpBattleProfile = data.battle;
+          renderGpBattleLobby();
+        }
+        renderGpBattleReport({
+          mode: 'ranked',
+          outcome: data.outcome,
+          myName: st.myName,
+          oppName: st.opponent?.name || 'คู่ประลอง',
+          myScore: data.playerScore,
+          oppScore: data.opponentScore,
+          rpDelta: data.rpDelta,
+          giantKillerBonus: data.giantKillerBonus || 0,
+          shieldTriggered: Boolean(data.shieldTriggered),
+          promoted: Boolean(data.promoted),
+          nextDiv: data.nextDiv || { div: 5, name: 'Division 5', tier: 'ผู้เตรียมสอบ ก.พ. (Bronze)' },
+          challengeCode: data.challengeCode || '',
+          matchStats: data.matchStats,
+          reviewItems: data.reviewItems || []
+        });
+      } catch (err) {
+        console.error('Finish battle error:', err);
+        showToast('⚠️ บันทึกผลการประลองไม่สำเร็จ', 'warning');
+      }
+    }
+
+    function renderGpBattleReport(rep) {
+      gpLastBattleResult = rep;
+      const divNum = Number(rep.nextDiv?.div) || 5;
+      const hero = document.getElementById('gpResultHeroCard');
+      if (hero) {
+        hero.setAttribute('data-div', String(divNum));
+        hero.classList.toggle('division-card-shimmer', divNum <= 3);
+      }
+      const badge = document.getElementById('gpResultOutcomeBadge');
+      if (badge) {
+        badge.innerText = rep.outcome === 'win'
+          ? '🏆 ชนะการประลอง!'
+          : rep.outcome === 'draw'
+            ? '🤝 เสมอกันอย่างสูสี'
+            : '📌 พ่ายแพ้ — ทบทวนจุดพลาดด้านล่าง';
+      }
+      document.getElementById('gpResultMeName').innerText = rep.myName;
+      document.getElementById('gpResultMeScore').innerText = String(rep.myScore || 0);
+      document.getElementById('gpResultOppName').innerText = rep.oppName;
+      document.getElementById('gpResultOppScore').innerText = String(rep.oppScore || 0);
+
+      const rpLine = document.getElementById('gpResultRpLine');
+      const bonusLine = document.getElementById('gpResultBonusLine');
+      if (rep.mode === 'ranked') {
+        const sign = rep.rpDelta > 0 ? '+' : '';
+        rpLine.innerText = `${sign}${rep.rpDelta} RP • ${rep.nextDiv?.name || 'Division 5'} (${rep.nextDiv?.tier || ''})`;
+        const extras = [];
+        if (rep.promoted) extras.push('🎉 เลื่อนขั้นดิวิชั่นใหม่!');
+        if (rep.giantKillerBonus > 0) extras.push(`⚡ Giant Killer +${rep.giantKillerBonus} RP`);
+        if (rep.shieldTriggered) extras.push('🛡️ โล่ป้องกันแรงก์ทำงาน (ไม่เสีย RP)');
+        bonusLine.innerText = extras.join(' • ');
+      } else {
+        rpLine.innerText = `🤝 แมตช์กระชับมิตรห้องรหัส ${rep.roomCode || ''}`;
+        bonusLine.innerText = 'ไม่หัก/เพิ่มคะแนนแรงก์ Division — วัดฝีมือกันสดๆ แบบเรียลไทม์';
+      }
+
+      const secBtn = document.getElementById('btnGpResultSecondary');
+      if (secBtn) {
+        secBtn.innerText = rep.mode === 'live' ? '🔄 ขอประลองแก้มือ (Rematch)' : '🔗 คัดลอกลิงก์ท้าดวลเพื่อน';
+      }
+
+      const statsBox = document.getElementById('gpResultStatsBox');
+      const ms = rep.matchStats;
+      if (statsBox && ms) {
+        const me = ms.me || {};
+        const op = ms.opponent || {};
+        const renderDots = (tl) => (tl || []).map(p =>
+          `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-[10px] font-extrabold ${p.correct ? 'bg-emerald-600 text-white' : 'bg-rose-500 text-white'}">${p.q}</span>`
+        ).join('');
+        statsBox.innerHTML = `
+          <div class="font-extrabold text-sm text-[#0F172A] mb-1">สถิติเทียบกันข้อต่อข้อ</div>
+          <div class="grid grid-cols-3 gap-2 text-center bg-[#FAF8F5] rounded-2xl p-3 border border-[#E2E8F0]">
+            <div class="font-num font-extrabold text-[#1E3A8A]">${me.accuracyPct ?? 0}%</div>
+            <div class="text-[#64748B] font-bold">ความแม่นยำ</div>
+            <div class="font-num font-extrabold text-[#0F172A]">${op.accuracyPct ?? 0}%</div>
+            <div class="font-num font-extrabold text-[#1E3A8A]">${((me.avgTimeMs || 0) / 1000).toFixed(1)}s</div>
+            <div class="text-[#64748B] font-bold">เวลาเฉลี่ย/ข้อ</div>
+            <div class="font-num font-extrabold text-[#0F172A]">${((op.avgTimeMs || 0) / 1000).toFixed(1)}s</div>
+            <div class="font-num font-extrabold text-[#1E3A8A]">${me.maxCombo ?? 0}</div>
+            <div class="text-[#64748B] font-bold">คอมโบสูงสุด</div>
+            <div class="font-num font-extrabold text-[#0F172A]">${op.maxCombo ?? 0}</div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <span class="font-bold text-[#475569]">ผลของผู้สอบ:</span>
+            <div class="flex flex-wrap gap-1">${renderDots(me.timeline)}</div>
+          </div>
+        `;
+      }
+
+      const revList = document.getElementById('gpBattleReviewList');
+      if (revList) {
+        const letters = ['ก', 'ข', 'ค', 'ง'];
+        const items = Array.isArray(rep.reviewItems) ? rep.reviewItems : [];
+        revList.innerHTML = '';
+        items.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'editorial-card rounded-2xl p-4 text-xs space-y-2 border-l-4 ' + (item.isCorrect ? 'border-emerald-600' : 'border-rose-500');
+          const fmtOpt = (idx) => {
+            if (idx === null || idx === undefined) return 'ไม่ได้ตอบ (หมดเวลา)';
+            const raw = String((item.options || [])[idx] || '').replace(/^[ก-ง]\.\s*/, '');
+            return `${letters[idx] || ''}. ${raw}`;
+          };
+          const exp = item.aiExplanation || {};
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-[#1E3A8A]">ข้อที่ ${item.index} • ${item.category || ''}</span>
+              <span class="font-bold px-2 py-0.5 rounded-full ${item.isCorrect ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${item.isCorrect ? `✓ ถูก (+${item.points})` : '✕ พลาด'}</span>
+            </div>
+            <div class="font-exam font-bold text-sm text-[#0F172A] leading-relaxed"></div>
+            <div class="text-emerald-700 font-bold"></div>
+            <div class="${item.isCorrect ? 'text-emerald-800' : 'text-rose-700'} font-semibold"></div>
+            <div class="rounded-xl bg-[#FAF8F5] border border-[#E2E8F0] p-2.5 space-y-1.5 leading-relaxed">
+              <div class="text-[#0F172A]"></div>
+              <div class="text-rose-800"></div>
+              <div class="text-[#78350F] bg-[#FEF9EF] border border-[#FDE68A] p-2 rounded-lg"></div>
+              <div class="text-[#1E3A8A] font-semibold"></div>
+            </div>
+            <div class="text-[#475569] font-semibold"></div>
+          `;
+          card.children[1].innerText = item.question || '';
+          card.children[2].innerText = `✓ เฉลย: ${fmtOpt(item.answerIndex)}`;
+          card.children[3].innerText = `คำตอบของผู้สอบ: ${fmtOpt(item.picked)}`;
+          const box4d = card.children[4];
+          box4d.children[0].innerText = exp.correct ? `✅ เหตุผลที่ถูก: ${exp.correct}` : '';
+          box4d.children[1].innerText = exp.trapCaught ? `⚠️ จุดหลอกที่ต้องระวัง: ${exp.trapCaught}` : '';
+          box4d.children[2].innerText = exp.tutorTrick ? `💡 เทคนิคจำครูอ้น: ${exp.tutorTrick}` : '';
+          box4d.children[3].innerText = exp.keyConcept ? `🎯 แก่นความรู้: ${exp.keyConcept}` : '';
+          card.children[5].innerText = item.legalRef ? `📌 อ้างอิงมาตรา / หลักฐาน: ${item.legalRef}` : '';
+          revList.appendChild(card);
+        });
+      }
+
+      showGpBattleScreen('gpBattleResult');
+    }
+
+    function handleGpResultSecondaryAction() {
+      if (!gpLastBattleResult) return;
+      if (gpLastBattleResult.mode === 'live') {
+        requestGpLiveRematch();
+      } else {
+        copyGpChallengeLink();
+      }
+    }
+
+    function copyGpChallengeLink() {
+      const code = gpLastBattleResult?.challengeCode;
+      if (!code) {
+        showToast('ไม่พบรหัสท้าดวลสำหรับแมตช์นี้', 'warning');
+        return;
+      }
+      const url = `${window.location.origin}/GorPorPro?duel=${encodeURIComponent(code)}`;
+      navigator.clipboard?.writeText(url).then(
+        () => showToast('🔗 คัดลอกลิงก์ท้าดวลส่งให้เพื่อนเรียบร้อยแล้วครับ!', 'success'),
+        () => showToast(url, 'info')
+      );
+    }
+
+    function playGpBattleAgain() {
+      if (gpLastBattleResult?.mode === 'live') {
+        requestGpLiveRematch();
+      } else {
+        startGpBattle();
+      }
+    }
+
+    // --- LIVE 6-DIGIT FRIEND MATCH ROOMS ---
+    async function createGpLiveRoom() {
+      const btn = document.getElementById('btnCreateGpLiveRoom');
+      if (btn) btn.disabled = true;
+      try {
+        const subject = document.getElementById('gpBattleSubjectSelect')?.value || 'all';
+        const questionCount = Number(document.getElementById('gpLiveQCount')?.value || 5);
+        const timeLimitSec = Number(document.getElementById('gpLiveTimeLimit')?.value || 15);
+        const difficulty = document.getElementById('gpLiveDifficulty')?.value || 'normal';
+        const allowHint = Boolean(document.getElementById('gpLiveAllowHint')?.checked);
+        const myName = candidateName.replace(' (คุณเอง)', '') || 'เจ้าห้องสอบ';
+        const myDiv = gpBattleProfile?.division?.div || 5;
+
+        const res = await fetch('/api/gorporpro/battle-room', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'create',
+            playerId: getGpBattlePlayerId(),
+            playerName: myName,
+            playerDiv: myDiv,
+            subject,
+            settings: { questionCount, timeLimitSec, difficulty, allowHint }
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          if (data?.code === 'AUTH_REQUIRED') {
+            showToast(data.error, 'warning');
+            openGpLoginPage();
+            return;
+          }
+          showToast(data?.error || 'สร้างห้องดวลสดไม่สำเร็จ', 'warning');
+          return;
+        }
+        gpLiveWaitingRoomCode = data.room.roomCode;
+        document.getElementById('gpLiveRoomCodeDisplay').innerText = gpLiveWaitingRoomCode;
+        document.getElementById('gpLiveWaitingStatus').innerText = '⏳ กำลังรอเพื่อนกรอกรหัสเข้าร่วมห้อง...';
+        document.getElementById('gpLiveWaitingCard').classList.remove('hidden');
+        document.getElementById('gpLiveRoomControls').classList.add('hidden');
+        startGpLiveWaitingPoll(gpLiveWaitingRoomCode);
+        showToast(`✓ สร้างห้องดวลรหัส ${gpLiveWaitingRoomCode} เรียบร้อยแล้วครับ`, 'success');
+      } catch (err) {
+        console.error('Create live room error:', err);
+        showToast('⚠️ สร้างห้องดวลสดไม่สำเร็จ', 'warning');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function copyGpLiveRoomInvite() {
+      if (!gpLiveWaitingRoomCode) return;
+      const url = `${window.location.origin}/GorPorPro?room=${gpLiveWaitingRoomCode}`;
+      navigator.clipboard?.writeText(url).then(
+        () => showToast(`📋 คัดลอกลิงก์ชวนเพื่อนห้อง ${gpLiveWaitingRoomCode} เรียบร้อยแล้วครับ!`, 'success'),
+        () => showToast(url, 'info')
+      );
+    }
+
+    function leaveGpLiveWaitingRoom() {
+      stopGpBattleTimers();
+      gpLiveWaitingRoomCode = '';
+      document.getElementById('gpLiveWaitingCard').classList.add('hidden');
+      document.getElementById('gpLiveRoomControls').classList.remove('hidden');
+    }
+
+    function startGpLiveWaitingPoll(roomCode) {
+      stopGpBattleTimers();
+      gpLivePollId = setInterval(async () => {
+        try {
+          const res = await fetch(`/api/gorporpro/battle-room?code=${encodeURIComponent(roomCode)}&playerId=${encodeURIComponent(getGpBattlePlayerId())}`, {
+            credentials: 'same-origin',
+            cache: 'no-store'
+          });
+          const data = await res.json().catch(() => null);
+          if (!res.ok || !data || !data.ok) return;
+          if (data.room && data.room.status === 'playing') {
+            stopGpBattleTimers();
+            document.getElementById('gpLiveWaitingCard').classList.add('hidden');
+            document.getElementById('gpLiveRoomControls').classList.remove('hidden');
+            enterGpLiveRoomArena(data.room);
+          }
+        } catch {
+          // ignore transient poll errors
+        }
+      }, 1500);
+    }
+
+    async function joinGpLiveRoom(codeOverride) {
+      const inputEl = document.getElementById('gpLiveRoomCodeInput');
+      const roomCode = String(codeOverride || inputEl?.value || '').replace(/\D/g, '').slice(0, 6);
+      if (roomCode.length !== 6) {
+        showToast('กรุณากรอกรหัสห้อง 6 หลักให้ครบครับ', 'warning');
+        return;
+      }
+      const btn = document.getElementById('btnJoinGpLiveRoom');
+      if (btn) btn.disabled = true;
+      try {
+        const myName = candidateName.replace(' (คุณเอง)', '') || 'ผู้ร่วมประลอง';
+        const myDiv = gpBattleProfile?.division?.div || 5;
+        const res = await fetch('/api/gorporpro/battle-room', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'join',
+            roomCode,
+            playerId: getGpBattlePlayerId(),
+            playerName: myName,
+            playerDiv: myDiv
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          if (data?.code === 'AUTH_REQUIRED') {
+            showToast(data.error, 'warning');
+            openGpLoginPage();
+            return;
+          }
+          showToast(data?.error || 'เข้าร่วมห้องไม่สำเร็จ', 'warning');
+          return;
+        }
+        if (data.room.status === 'waiting') {
+          gpLiveWaitingRoomCode = data.room.roomCode;
+          document.getElementById('gpLiveRoomCodeDisplay').innerText = gpLiveWaitingRoomCode;
+          document.getElementById('gpLiveWaitingCard').classList.remove('hidden');
+          document.getElementById('gpLiveRoomControls').classList.add('hidden');
+          startGpLiveWaitingPoll(gpLiveWaitingRoomCode);
+        } else {
+          enterGpLiveRoomArena(data.room);
+        }
+      } catch (err) {
+        console.error('Join live room error:', err);
+        showToast('⚠️ เข้าร่วมห้องไม่สำเร็จ', 'warning');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function enterGpLiveRoomArena(room) {
+      gpArenaState = {
+        mode: 'live',
+        roomCode: room.roomCode,
+        matchSeq: room.matchSeq || 1,
+        questions: room.questions || [],
+        liveSettings: room.settings || { questionCount: 5, timeLimitSec: 15, allowHint: true },
+        opponent: room.opponent || { name: 'เพื่อนร่วมสนามสอบ', div: 5, avatar: '⚖️' },
+        timeLimitMs: room.timeLimitMs || 15000,
+        hintsLeft: room.settings?.allowHint === false ? 0 : Math.max(0, 1 - (room.hintsUsed || 0)),
+        hintsUsed: room.hintsUsed || 0,
+        pollsLeft: 0,
+        timeBoostsBag: 0,
+        idx: room.currentQ || 0,
+        myScore: room.me?.score || 0,
+        oppScore: room.opponent?.score || 0,
+        combo: 0,
+        qStartedAt: 0,
+        qExtraMs: 0,
+        qLocked: false,
+        finished: false,
+        myName: room.me?.name || candidateName.replace(' (คุณเอง)', '') || 'ผู้เตรียมสอบ ก.พ.',
+        myDiv: room.me?.div || 5
+      };
+
+      const modal = document.getElementById('gpBattleModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      document.getElementById('gpBattleIntroTag').innerText = `🤝 ห้องดวลสดรหัส ${room.roomCode}`;
+      document.getElementById('gpBattleIntroMeName').innerText = gpArenaState.myName;
+      document.getElementById('gpBattleIntroMeDiv').innerText = `Div ${gpArenaState.myDiv}`;
+      document.getElementById('gpBattleIntroOppAvatar').innerText = gpArenaState.opponent?.avatar || '⚖️';
+      document.getElementById('gpBattleIntroOppName').innerText = gpArenaState.opponent?.name || 'เพื่อนร่วมสนามสอบ';
+      document.getElementById('gpBattleIntroOppDiv').innerText = `Div ${gpArenaState.opponent?.div || 5}`;
+      document.getElementById('gpBattleIntroCountdown').innerText = 'เพื่อนเข้าร่วมครบแล้ว กำลังเริ่มพร้อมกัน...';
+      showGpBattleScreen('gpBattleIntro');
+
+      setTimeout(() => {
+        if (!gpArenaState || gpArenaState.mode !== 'live') return;
+        showGpBattleScreen('gpBattleArena');
+        renderGpArenaQuestion();
+        startGpLiveArenaPoll();
+      }, 1500);
+    }
+
+    async function submitGpLiveRoomAnswer(selectedIndex) {
+      const st = gpArenaState;
+      if (!st || st.mode !== 'live') return;
+      try {
+        const res = await fetch('/api/gorporpro/battle-room', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'answer',
+            roomCode: st.roomCode,
+            playerId: getGpBattlePlayerId(),
+            qIndex: st.idx,
+            selectedIndex
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          showToast(data?.error || 'ส่งคำตอบไม่สำเร็จ', 'warning');
+          return;
+        }
+        st.myScore = data.room?.me?.score ?? st.myScore;
+        st.oppScore = data.room?.opponent?.score ?? st.oppScore;
+        st.combo = data.comboStreak || 0;
+        document.getElementById('gpArenaMeScore').innerText = String(st.myScore);
+        document.getElementById('gpArenaOppScore').innerText = String(st.oppScore);
+        paintGpArenaAnswerFeedback(selectedIndex, data);
+        if (data.room?.bothAnsweredCurrent) {
+          setTimeout(() => advanceGpLiveRoom(st.idx), 2000);
+        }
+      } catch (err) {
+        console.error('Live room answer error:', err);
+      }
+    }
+
+    async function advanceGpLiveRoom(fromQ) {
+      const st = gpArenaState;
+      if (!st || st.mode !== 'live' || st.finished) return;
+      try {
+        const res = await fetch('/api/gorporpro/battle-room', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'advance',
+            roomCode: st.roomCode,
+            playerId: getGpBattlePlayerId(),
+            fromQ
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.ok && data.room) {
+          syncGpLiveRoomSnapshot(data.room);
+        }
+      } catch {
+        // poll will recover
+      }
+    }
+
+    function startGpLiveArenaPoll() {
+      if (gpLivePollId) clearInterval(gpLivePollId);
+      gpLivePollId = setInterval(async () => {
+        const st = gpArenaState;
+        if (!st || st.mode !== 'live') {
+          clearInterval(gpLivePollId);
+          gpLivePollId = null;
+          return;
+        }
+        try {
+          const res = await fetch(`/api/gorporpro/battle-room?code=${encodeURIComponent(st.roomCode)}&playerId=${encodeURIComponent(getGpBattlePlayerId())}`, {
+            credentials: 'same-origin',
+            cache: 'no-store'
+          });
+          const data = await res.json().catch(() => null);
+          if (res.ok && data?.ok && data.room) {
+            syncGpLiveRoomSnapshot(data.room);
+          }
+        } catch {
+          // ignore transient poll error
+        }
+      }, 1500);
+    }
+
+    function syncGpLiveRoomSnapshot(room) {
+      const st = gpArenaState;
+      if (!st || st.mode !== 'live') return;
+
+      st.myScore = room.me?.score ?? st.myScore;
+      st.oppScore = room.opponent?.score ?? st.oppScore;
+      document.getElementById('gpArenaMeScore').innerText = String(st.myScore);
+      document.getElementById('gpArenaOppScore').innerText = String(st.oppScore);
+      document.getElementById('gpArenaOppStatus').innerText = room.oppAnsweredCurrent
+        ? '⚡ เพื่อนตอบข้อนี้แล้ว!'
+        : 'กำลังพิจารณาโจทย์...';
+
+      if (room.status === 'playing' && room.matchSeq > st.matchSeq) {
+        enterGpLiveRoomArena(room);
+        return;
+      }
+
+      if (room.status === 'finished' && !st.finished) {
+        st.finished = true;
+        if (gpArenaTimerId) { clearInterval(gpArenaTimerId); gpArenaTimerId = null; }
+        const mySc = room.me?.score || 0;
+        const oppSc = room.opponent?.score || 0;
+        const outcome = mySc > oppSc ? 'win' : mySc < oppSc ? 'loss' : 'draw';
+        renderGpBattleReport({
+          mode: 'live',
+          roomCode: room.roomCode,
+          outcome,
+          myName: room.me?.name || st.myName,
+          oppName: room.opponent?.name || 'เพื่อนร่วมสนามสอบ',
+          myScore: mySc,
+          oppScore: oppSc,
+          rpDelta: 0,
+          nextDiv: { div: room.me?.div || 5, name: `Division ${room.me?.div || 5}`, tier: '' },
+          matchStats: room.matchStats,
+          reviewItems: room.reviewItems || []
+        });
+        return;
+      }
+
+      if (room.status === 'playing' && room.currentQ > st.idx) {
+        st.idx = room.currentQ;
+        renderGpArenaQuestion();
+      } else if (room.status === 'playing' && room.bothAnsweredCurrent && st.qLocked) {
+        advanceGpLiveRoom(st.idx);
+      }
+    }
+
+    async function requestGpLiveRematch() {
+      const roomCode = gpLastBattleResult?.roomCode || gpArenaState?.roomCode;
+      if (!roomCode) return;
+      try {
+        const res = await fetch('/api/gorporpro/battle-room', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'rematch', roomCode, playerId: getGpBattlePlayerId() })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          showToast(data?.error || 'ขอแก้มือไม่สำเร็จ', 'warning');
+          return;
+        }
+        if (data.room.status === 'playing') {
+          enterGpLiveRoomArena(data.room);
+        } else {
+          showToast('✓ ส่งคำขอแก้มือแล้ว รอเพื่อนกดยืนยันอีกฝั่งครับ', 'info');
+          startGpLiveArenaPoll();
+        }
+      } catch (err) {
+        console.error('Rematch error:', err);
+      }
+    }
+
+    // --- DYNAMIC 9:16 BATTLE SHARE CARD (Warm Editorial OCSC Navy + Gold) ---
+    function openGpBattleShareCard() {
+      const rep = gpLastBattleResult;
+      if (!rep) return;
+      const modal = document.getElementById('gpBattleShareModal');
+      const canvas = document.getElementById('gpBattleShareCanvas');
+      if (!modal || !canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1920;
+
+      const divPalette = {
+        5: ['#431A09', '#7C2D12', '#B45309'],
+        4: ['#0F172A', '#334155', '#64748B'],
+        3: ['#713F12', '#B45309', '#D97706'],
+        2: ['#0F172A', '#172554', '#1E3A8A'],
+        1: ['#2E1065', '#5B21B6', '#7C3AED'],
+      };
+      const divNum = Number(rep.nextDiv?.div) || 5;
+      const pal = divPalette[divNum] || divPalette[5];
+
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#FAF8F5');
+      bgGrad.addColorStop(1, '#EFF6FF');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Header OCSC Navy Banner
+      const hdrGrad = ctx.createLinearGradient(0, 0, W, 680);
+      hdrGrad.addColorStop(0, pal[0]);
+      hdrGrad.addColorStop(0.55, pal[1]);
+      hdrGrad.addColorStop(1, pal[2]);
+      ctx.fillStyle = hdrGrad;
+      ctx.fillRect(0, 0, W, 680);
+
+      // Gold accent line
+      ctx.fillStyle = '#D97706';
+      ctx.fillRect(0, 672, W, 12);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FDE68A';
+      ctx.font = 'bold 34px Prompt, sans-serif';
+      ctx.fillText('GORPORPRO — สนามซ้อมสอบ ก.พ. ภาค ก', W / 2, 130);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 72px Prompt, sans-serif';
+      const headline = rep.outcome === 'win' ? '🏆 ชนะการประลอง 1v1' : rep.outcome === 'draw' ? '🤝 เสมออย่างสูสี' : '📚 สรุปผลการประลอง 1v1';
+      ctx.fillText(headline, W / 2, 260);
+
+      ctx.fillStyle = '#FDE68A';
+      ctx.font = 'bold 46px Prompt, sans-serif';
+      ctx.fillText(`${rep.nextDiv?.name || 'Division 5'} • ${rep.nextDiv?.tier || ''}`, W / 2, 360);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 42px Prompt, sans-serif';
+      ctx.fillText(rep.myName || 'ผู้เตรียมสอบ ก.พ.', W / 2, 460);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      ctx.font = 'bold 32px Prompt, sans-serif';
+      ctx.fillText(`${candidateMajor || 'ปริญญาตรี'} • ${candidateArea || 'สอบ ก.พ. ภาค ก (e-Exam)'}`, W / 2, 535);
+
+      // Score Card
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(80, 760, W - 160, 420, 42);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#1E3A8A';
+      ctx.font = '900 116px Inter, Prompt, sans-serif';
+      ctx.fillText(String(rep.myScore || 0), 300, 960);
+      ctx.fillStyle = '#475569';
+      ctx.font = 'bold 34px Prompt, sans-serif';
+      ctx.fillText(String(rep.myName || 'ผู้เตรียมสอบ ก.พ.').slice(0, 14), 300, 1040);
+
+      ctx.fillStyle = '#D97706';
+      ctx.font = '900 60px Inter, sans-serif';
+      ctx.fillText('VS', W / 2, 945);
+
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '900 116px Inter, Prompt, sans-serif';
+      ctx.fillText(String(rep.oppScore || 0), W - 300, 960);
+      ctx.fillStyle = '#475569';
+      ctx.font = 'bold 34px Prompt, sans-serif';
+      ctx.fillText(String(rep.oppName || 'คู่ประลอง').slice(0, 14), W - 300, 1040);
+
+      // Match Stats
+      const me = rep.matchStats?.me || {};
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 40px Prompt, sans-serif';
+      ctx.fillText(`ความแม่นยำ ${me.accuracyPct ?? 0}%  •  เฉลี่ย ${((me.avgTimeMs || 0) / 1000).toFixed(1)} วิ/ข้อ  •  คอมโบสูงสุด ${me.maxCombo ?? 0}`, W / 2, 1300);
+
+      if (rep.mode === 'ranked') {
+        ctx.fillStyle = '#1E3A8A';
+        ctx.font = '800 44px Prompt, sans-serif';
+        const sign = rep.rpDelta > 0 ? '+' : '';
+        ctx.fillText(`คะแนนแรงก์แมตช์นี้: ${sign}${rep.rpDelta} RP`, W / 2, 1400);
+      }
+
+      // Footer
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(0, H - 220, W, 220);
+      ctx.fillStyle = '#FDE68A';
+      ctx.font = '800 42px Prompt, sans-serif';
+      ctx.fillText('ซ้อมฟรี + ประลอง 1v1 ที่ www.aiaon.tech/GorPorPro', W / 2, H - 120);
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '600 30px Prompt, sans-serif';
+      ctx.fillText('คลังข้อสอบ ก.พ. ภาค ก 420 ข้อ • กฎหมาย 6 ฉบับครบ', W / 2, H - 62);
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGpBattleShareCard() {
+      const modal = document.getElementById('gpBattleShareModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function downloadGpBattleShareCard() {
+      const canvas = document.getElementById('gpBattleShareCanvas');
+      if (!canvas) return;
+      const a = document.createElement('a');
+      a.download = `GorPorPro-Battle-Report-${Date.now()}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast('✓ บันทึกภาพการ์ดแชร์ผลประลองเรียบร้อยครับ', 'success');
+    }
+
+    // --- FRIEND CHALLENGE (?duel=GPD-...) & LIVE ROOM (?room=XXXXXX) DEEP-LINK HANDLERS ---
+    function dismissGpChallengeBanner() {
+      gpPendingChallengeCode = '';
+      document.getElementById('gpChallengeBanner')?.classList.add('hidden');
+    }
+
+    function acceptGpChallenge() {
+      if (!gpPendingChallengeCode) return;
+      const code = gpPendingChallengeCode;
+      dismissGpChallengeBanner();
+      startGpBattle(code);
+    }
+
+    async function initGpBattleDeepLinks() {
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        const roomParam = (sp.get('room') || '').replace(/\D/g, '').slice(0, 6);
+        const duelParam = (sp.get('duel') || '').trim();
+        if (roomParam.length === 6) {
+          switchTab('lobby');
+          const inp = document.getElementById('gpLiveRoomCodeInput');
+          if (inp) inp.value = roomParam;
+          showToast(`🤝 พบลิงก์ห้องดวลสดรหัส ${roomParam} — กดปุ่ม "เข้าร่วม" ได้เลยครับ`, 'info');
+        } else if (duelParam) {
+          switchTab('lobby');
+          const res = await fetch('/api/gorporpro/battle', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'preview_challenge', challengeCode: duelParam })
+          });
+          const data = await res.json().catch(() => null);
+          if (res.ok && data?.ok && data.challenger) {
+            gpPendingChallengeCode = duelParam;
+            document.getElementById('gpChallengeTitle').innerText = `${data.challenger.name} (Div ${data.challenger.div}) ท้าคุณประลอง!`;
+            document.getElementById('gpChallengeMeta').innerText = `หมวด: ${data.challenger.subjectLabel} • คะแนนที่ทำไว้: ${data.challenger.score} (ถูก ${data.challenger.correctCount}/5 ข้อ)`;
+            document.getElementById('gpChallengeBanner').classList.remove('hidden');
+          }
+        }
+      } catch (err) {
+        console.error('Battle deep-link init error:', err);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initGpBattleDeepLinks();
+    });
   </script>
 
 </body>
