@@ -328,27 +328,31 @@ const GHOST_OPPONENTS_BY_DIV: Record<number, Array<{ name: string; avatar: strin
     { name: "ข้าวปั้น ป.6", avatar: "🎯" },
     { name: "น้องมีน เริ่มซ้อม", avatar: "🌱" },
     { name: "บอส ป.6/1", avatar: "🔥" },
-    { name: "น้ำใส สายวิทย์", avatar: "🔬" },
+    { name: "น้องดำ สายศิลป์ ป.6", avatar: "🐈‍⬛" },
   ],
   4: [
     { name: "มิ้นท์ เตรียมเข้า ม.1", avatar: "⭐" },
     { name: "ต้นกล้า สายคำนวณ", avatar: "🧮" },
     { name: "แพรวา ห้อง EP", avatar: "🌍" },
+    { name: "ชาบู สายซน ป.6", avatar: "🐱" },
   ],
   3: [
     { name: "กัปตัน ห้องคิง", avatar: "🚀" },
     { name: "น้องพีช วิทย์-คณิต", avatar: "🧪" },
     { name: "ฟิล์ม ตัวเต็ง ม.1", avatar: "⚡" },
+    { name: "บ๊อบ นักผจญภัย EP", avatar: "🧡" },
   ],
   2: [
     { name: "เจมส์ มือวาง Gifted", avatar: "💎" },
     { name: "แพรว สายโอลิมปิก", avatar: "🏅" },
     { name: "ไทเกอร์ ห้องพิเศษ", avatar: "🦁" },
+    { name: "แซลมอน นักสืบ Gifted", avatar: "🔎" },
   ],
   1: [
     { name: "อาร์ต แชมป์ Gifted ม.1", avatar: "👑" },
     { name: "พราว Grandmaster", avatar: "🌟" },
     { name: "เคน มือวางอันดับ 1", avatar: "🏆" },
+    { name: "ข้าวต้ม แชมป์ ม.1", avatar: "😼" },
   ],
 };
 
