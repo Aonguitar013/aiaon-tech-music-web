@@ -568,18 +568,18 @@
             </span>
           </div>
           <p class="text-[10px] sm:text-xs text-[#475569] leading-tight whitespace-nowrap">
-            สนามซ้อมสอบเข้า ม.1
+            <span class="sm:hidden">สอบเข้า ม.1</span><span class="hidden sm:inline">สนามซ้อมสอบเข้า ม.1</span>
           </p>
         </div>
       </div>
 
       <!-- Profile, Streak & PRO CTA -->
       <div class="flex items-center gap-1 sm:gap-1.5 min-w-0 justify-end">
-        <button type="button" id="headerProfileBtn" onclick="openProfileModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-1 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0369A1] px-2 sm:px-2.5 rounded-xl text-xs font-semibold text-[#0F172A] shadow-xs max-w-[116px] sm:max-w-[168px]" aria-label="แก้ไขข้อมูลโปรไฟล์ผู้สอบ">
+        <button type="button" id="headerProfileBtn" onclick="openProfileModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-1 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0369A1] px-1.5 sm:px-2.5 rounded-xl text-xs font-semibold text-[#0F172A] shadow-xs max-w-[96px] sm:max-w-[220px]" aria-label="แก้ไขข้อมูลโปรไฟล์ผู้สอบ">
           <span id="headerProCrown" class="hidden flex-shrink-0 text-xs" aria-hidden="true">👑</span>
           <span id="headerBossBadge" class="hidden flex-shrink-0 text-xs" title="เหรียญตราผู้พิชิตบอส ม.1" aria-hidden="true">⚔️</span>
           <span id="headerUserIcon" aria-hidden="true" class="flex-shrink-0">👤</span>
-          <span id="headerUserName" class="block truncate max-w-[54px] sm:max-w-[92px]">ผู้สอบ</span>
+          <span id="headerUserName" class="block truncate max-w-[66px] sm:max-w-[175px]">ผู้สอบ</span>
         </button>
 
         <button type="button" id="headerStreakBtn" onclick="openStreakModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-0.5 sm:gap-1 bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] px-2 sm:px-2.5 rounded-xl text-xs font-bold text-[#92400E] whitespace-nowrap" title="สถิติการเข้าซ้อมต่อเนื่อง &amp; รางวัล Streak" aria-label="เปิดดูสถิติการซ้อมต่อเนื่องและรางวัล">
@@ -588,7 +588,7 @@
           <span class="text-[10px] sm:text-xs font-semibold">วัน</span>
         </button>
 
-        <button type="button" id="headerProUpgradeBtn" onclick="openProModal()" class="touch-btn min-h-[44px] bg-[#F59E0B] hover:bg-[#F59E0B] text-[#0F172A] font-extrabold text-xs px-3 rounded-xl shadow-xs inline-flex items-center gap-1 flex-shrink-0">
+        <button type="button" id="headerProUpgradeBtn" onclick="openProModal()" class="touch-btn min-h-[44px] bg-[#F59E0B] hover:bg-[#F59E0B] text-[#0F172A] font-extrabold text-xs px-2.5 sm:px-3 rounded-xl shadow-xs inline-flex items-center gap-1 flex-shrink-0">
           <span aria-hidden="true">👑</span>
           <span>PRO</span>
         </button>
@@ -765,7 +765,7 @@
                 <span class="text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 rounded-full">OMR 2B</span>
               </div>
               <h3 class="font-extrabold text-[#0F172A] text-xs sm:text-sm mt-2">จำลองสนามสอบ</h3>
-              <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">Mock Exam 5 วิชา จับเวลาจริง</p>
+              <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">Mock Exam จับเวลา (ล็อกอินฟรี 1 ชุด)</p>
             </button>
 
             <button type="button" onclick="switchTab('quiz'); if(typeof switchExamPart==='function') switchExamPart('traps');" class="touch-btn text-left editorial-card hover:border-[#0369A1] rounded-2xl p-3.5 transition-all">
@@ -864,14 +864,14 @@
       <div class="editorial-card rounded-2xl p-2.5 space-y-2">
         <!-- Segmented Mode Switcher: M1Pro Quick Modes -->
         <div class="grid grid-cols-3 gap-1 bg-[#FAF8F5] p-1 rounded-xl border border-[#E2E8F0]" role="tablist" aria-label="เลือกโหมดซ้อมสอบเข้า ม.1">
-          <button type="button" role="tab" aria-selected="true" id="modeBtn-all" onclick="switchExamPart('all')" class="touch-btn min-h-[44px] rounded-lg text-[11px] sm:text-xs font-extrabold bg-[#0369A1] text-white shadow-xs transition-all px-1.5 whitespace-nowrap">
-            📚 รวม 5 วิชา ม.1
+          <button type="button" role="tab" aria-selected="true" id="modeBtn-all" onclick="switchExamPart('all')" class="touch-btn min-h-[44px] rounded-lg text-[11px] sm:text-xs font-extrabold bg-[#0369A1] text-white shadow-xs transition-all px-1 sm:px-1.5 whitespace-nowrap">
+            📚 <span class="sm:hidden">รวม 5 วิชา</span><span class="hidden sm:inline">รวม 5 วิชา ม.1</span>
           </button>
-          <button type="button" role="tab" aria-selected="false" id="modeBtn-gifted" onclick="switchExamPart('gifted')" class="touch-btn min-h-[44px] rounded-lg text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1.5 whitespace-nowrap">
+          <button type="button" role="tab" aria-selected="false" id="modeBtn-gifted" onclick="switchExamPart('gifted')" class="touch-btn min-h-[44px] rounded-lg text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1 sm:px-1.5 whitespace-nowrap">
             🧪 วิทย์-คณิต
           </button>
-          <button type="button" role="tab" aria-selected="false" id="modeBtn-traps" onclick="switchExamPart('traps')" class="touch-btn min-h-[44px] rounded-lg text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1.5 whitespace-nowrap">
-            🎯 ข้อสอบดักหลอก
+          <button type="button" role="tab" aria-selected="false" id="modeBtn-traps" onclick="switchExamPart('traps')" class="touch-btn min-h-[44px] rounded-lg text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1 sm:px-1.5 whitespace-nowrap">
+            🎯 <span class="sm:hidden">จุดดักหลอก</span><span class="hidden sm:inline">ข้อสอบดักหลอก</span>
           </button>
         </div>
 
@@ -912,7 +912,7 @@
           <button type="button" id="mockExamEntryBtn" onclick="openMockSetup()" class="touch-btn flex-1 min-h-[44px] bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] font-bold text-xs sm:text-sm py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 min-w-0">
             <span aria-hidden="true" class="flex-shrink-0">⏱️</span>
             <span class="truncate">ห้องสอบจำลองจับเวลา</span>
-            <span id="mockExamProTag" class="text-[11px] bg-[#F59E0B] text-[#0F172A] px-2 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0">ลองฟรี</span>
+            <span id="mockExamProTag" class="text-[11px] bg-[#F59E0B] text-[#0F172A] px-2 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0">ล็อกอิน · ลองฟรี</span>
             <span id="mockExamUnlockedTag" class="hidden text-[11px] bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0">✓ พร้อมใช้</span>
           </button>
         </div>
@@ -921,7 +921,7 @@
         <button type="button" id="bossRaidEntryBtn" onclick="openBossRaid()" class="touch-btn w-full min-h-[46px] bg-gradient-to-r from-[#FFF1F2] via-[#FEF9EF] to-[#E0F2FE] hover:from-[#FFE4E6] hover:to-[#BAE6FD] border border-[#FDA4AF] text-[#881337] font-extrabold text-xs sm:text-sm py-2 px-3 rounded-xl flex items-center justify-between gap-2 shadow-2xs transition-all">
           <span class="flex items-center gap-1.5 min-w-0">
             <span aria-hidden="true" class="text-base leading-none flex-shrink-0">⚔️</span>
-            <span class="truncate">โหมดตีบอสจุดหลอก ม.1 (10 ข้อปราบเซียน)</span>
+            <span class="truncate">โหมดตีบอสจุดหลอก ม.1 <span class="hidden sm:inline">(10 ข้อปราบเซียน)</span></span>
           </span>
           <span id="bossRaidQuotaPill" class="text-[11px] bg-rose-600 text-white px-2.5 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0">ฟรี 1 รอบ/วัน</span>
         </button>
@@ -1184,18 +1184,18 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1 min-w-0">
             <span class="inline-flex items-center gap-1 text-xs font-extrabold bg-[#F59E0B] text-[#0F172A] px-2.5 py-0.5 rounded-full">
-              👑 โปรเปิดตัว 199 ฿ (จากปกติ 399 ฿)
+              🔥 แพ็กยอดนิยม 90 วัน · 199 ฿ (2.2 ฿/วัน)
             </span>
             <h3 class="text-sm font-extrabold text-[#0F172A]">
               M1Pro PRO: ซ้อมไม่อั้น + ห้องสอบจำลองจับเวลา
             </h3>
             <p class="text-xs text-[#475569]">
-              ทำข้อสอบเข้า ม.1 ครบ 5 วิชาหลักไม่อั้น (300 ข้อ: คณิตศาสตร์ • วิทยาศาสตร์ • ภาษาอังกฤษ • ภาษาไทย • สังคมศึกษา) + ห้องสอบเสมือนจริง + เฉลย 4 มิติชี้จุดหลอก ตลอดฤดูกาลสอบ 2569–2570
+              ทำข้อสอบเข้า ม.1 ครบ 5 วิชาหลักไม่อั้น (300 ข้อ) + ห้องสอบจำลอง OMR 2B + เฉลย 4 มิติชี้จุดหลอก • เลือกเติมได้ 99 ฿ (30 วัน) / 199 ฿ (90 วัน) / 399 ฿ (365 วัน)
             </p>
           </div>
           <div class="flex sm:flex-col gap-2 flex-shrink-0">
             <button type="button" onclick="openProModal(199)" class="touch-btn flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold whitespace-nowrap">
-              ปลดล็อก 199 ฿
+              ดูแพ็ก PRO (เริ่มต้น 99 ฿)
             </button>
             <a href="/refund" class="touch-btn flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-[#E0F2FE] border border-[#E2E8F0] text-[#075985] text-xs font-bold inline-flex items-center justify-center whitespace-nowrap">
               เงื่อนไข / คืนเงิน
@@ -2216,7 +2216,7 @@
         <div id="liveRoomSetupCard" class="rounded-2xl p-3.5 bg-gradient-to-br from-[#F0F9FF] to-[#E0F2FE]/80 border-2 border-[#0369A1]/40 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-[#075985]">🎮 ดวลสดกับเพื่อนพร้อมกัน (รหัส 6 หลัก)</span>
-            <span class="text-[10px] font-extrabold bg-[#0369A1] text-white px-2 py-0.5 rounded-full">eFootball Match</span>
+            <span class="text-[10px] font-extrabold bg-[#0369A1] text-white px-2 py-0.5 rounded-full">ห้องดวลสด</span>
           </div>
 
           <!-- ⚙️ eFootball-Style Match Settings Panel -->
@@ -3320,6 +3320,16 @@
       if (syncTxt && cloudUser && isUserPro && typeof userProDaysLeft === 'number') {
         syncTxt.innerText = `${tier.icon} ${tier.shortLabel} PRO (เหลือ ${userProDaysLeft} วัน)`;
       }
+      const mockProTag = document.getElementById('mockExamProTag');
+      if (mockProTag && !isUserPro) {
+        if (!cloudUser) {
+          mockProTag.innerText = 'ล็อกอิน · ลองฟรี';
+        } else if (userTrialMockUsed) {
+          mockProTag.innerText = 'PRO';
+        } else {
+          mockProTag.innerText = 'ลองฟรี 1 ชุด';
+        }
+      }
     }
 
     function handleQuotaUpsellCta() {
@@ -3915,8 +3925,8 @@
       const btnAll = document.getElementById('modeBtn-all');
       const btnGifted = document.getElementById('modeBtn-gifted');
       const btnT = document.getElementById('modeBtn-traps');
-      const activeCls = 'touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-extrabold bg-[#0369A1] text-white shadow-xs transition-all px-1.5 whitespace-nowrap';
-      const idleCls = 'touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1.5 whitespace-nowrap';
+      const activeCls = 'touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-extrabold bg-[#0369A1] text-white shadow-xs transition-all px-1 sm:px-1.5 whitespace-nowrap';
+      const idleCls = 'touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1 sm:px-1.5 whitespace-nowrap';
 
       [btnAll, btnGifted, btnT].forEach(b => {
         if (!b) return;
@@ -3944,8 +3954,8 @@
       const btnAll = document.getElementById('modeBtn-all');
       const btnGifted = document.getElementById('modeBtn-gifted');
       const btnT = document.getElementById('modeBtn-traps');
-      const activeCls = 'touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-extrabold bg-[#0369A1] text-white shadow-xs transition-all px-1.5 whitespace-nowrap';
-      const idleCls = 'touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1.5 whitespace-nowrap';
+      const activeCls = 'touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-extrabold bg-[#0369A1] text-white shadow-xs transition-all px-1 sm:px-1.5 whitespace-nowrap';
+      const idleCls = 'touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1 sm:px-1.5 whitespace-nowrap';
 
       [btnAll, btnGifted, btnT].forEach(b => {
         if (!b) return;
@@ -5002,7 +5012,9 @@
       if (desktopPh) desktopPh.classList.add('hidden');
 
       const isOutOfQuota = !isUserPro && userQuota <= 0 && userCredits <= 0;
-      const nextLabel = isOutOfQuota ? 'ปลดล็อกเพื่อทำข้อถัดไป 👑' : 'ข้อถัดไป';
+      const nextLabel = isOutOfQuota
+        ? (!cloudUser ? 'ล็อกอินรับ 15 ข้อ/วัน 🔐' : 'ปลดล็อกซ้อมไม่อั้น 👑')
+        : 'ข้อถัดไป';
       showStickyNextBar(isCorrect, nextLabel);
 
       if (window.innerWidth < 1024) {
@@ -5089,7 +5101,7 @@
       const nextQ = activeQuestions[nextIdx];
       const isNextFreeReview = Boolean(nextQ && answeredTodayIds.includes(String(nextQ.id)));
       if (!isUserPro && !isNextFreeReview && userQuota <= 0 && userCredits <= 0) {
-        openProModal();
+        handleQuotaUpsellCta();
         return;
       }
       isAdvancingQuestion = true;
@@ -8235,14 +8247,25 @@
     function getM1StrengthNickname() {
       let best = null;
       let bestPct = -1;
+      let bestN = 0;
+      let totalSubjectN = 0;
       PART_A_GROUPS.forEach(g => {
         const st = subjectStats[g.key] || { ok: 0, n: 0 };
-        if (st.n > 0) {
+        totalSubjectN += Number(st.n) || 0;
+        if (st.n >= 3) {
           const pct = Math.round((st.ok / st.n) * 100);
-          if (pct > bestPct) { bestPct = pct; best = g; }
+          if (pct > bestPct || (pct === bestPct && st.n > bestN)) {
+            bestPct = pct;
+            bestN = st.n;
+            best = g;
+          }
         }
       });
-      if (!best) return 'นักสู้สนามสอบเข้า ม.1';
+      if (!best) {
+        return totalSubjectN > 0
+          ? `กำลังเก็บสถิติ 5 วิชา (${totalSubjectN} ข้อ)`
+          : 'นักสู้สนามสอบเข้า ม.1';
+      }
       return best.nick + ' (' + bestPct + '%)';
     }
 
