@@ -2281,6 +2281,33 @@
           </div>
         </div>
 
+        <!-- ⏳ STUDY-TO-EARN ITEM BAG (Hourglass +10s & Audience Poll Info) -->
+        <div id="battleItemBagCard" class="editorial-card rounded-2xl p-3.5 border border-[#F59E0B]/45 bg-gradient-to-r from-[#FFFDF7] to-[#FEF9EF] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-9 h-9 rounded-xl bg-[#FEF3C7] border border-[#F59E0B]/50 flex items-center justify-center text-lg flex-shrink-0" aria-hidden="true">⏳</span>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-[#0F172A] truncate">กระเป๋าไอเทม: นาฬิกาทราย (+10 วิ)</div>
+                <div class="text-[11px] font-semibold text-[#78350F]">
+                  มีในกระเป๋า <strong id="battleLobbyTimeBoosts" class="font-num tabular-nums text-[#B45309]">2 / 5</strong> ชิ้น • พร้อม <strong>📊 โพลห้องสอบ</strong> (1/แมตช์)
+                </div>
+              </div>
+            </div>
+            <button type="button" onclick="closeBattleModal(); switchTab('quiz');" class="touch-btn flex-shrink-0 min-h-[34px] px-2.5 py-1 rounded-xl bg-[#0369A1] hover:bg-[#075985] text-white font-extrabold text-[11px] whitespace-nowrap shadow-2xs">
+              ฝึกเก็บ ⏳ →
+            </button>
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-bold text-[#78350F]">
+              <span id="battleStudyProgressLabel">ฟาร์มจากฝึกโจทย์ถูกทุก 5 ข้อ = รับฟรี 1 ชิ้น</span>
+              <span id="battleStudyProgressCount" class="font-num tabular-nums text-[#0369A1]">0 / 5 ข้อ</span>
+            </div>
+            <div class="w-full h-1.5 bg-[#FDE68A]/60 rounded-full overflow-hidden">
+              <div id="battleStudyProgressBar" class="h-full bg-gradient-to-r from-[#F59E0B] to-[#0369A1] rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
         <!-- 🤝 ACTIVE FRIEND CHALLENGE BANNER (Shown when ?duel= or code loaded) -->
         <div id="battleFriendChallengeBanner" class="hidden rounded-2xl p-3.5 bg-gradient-to-r from-rose-50 via-[#FEF9EF] to-[#FEF3C7] border-2 border-rose-400 shadow-sm space-y-1.5">
           <div class="flex items-center justify-between gap-2">
@@ -2327,9 +2354,10 @@
 
         <!-- Rules Mini Card -->
         <div class="rounded-2xl bg-[#FFFDF7] border border-[#FDE68A] p-3 text-xs text-[#78350F] space-y-1">
-          <div class="font-extrabold text-[#92400E]">⚡ กติกาดวลความเร็ว 1v1:</div>
-          <div>• ตอบถูกไวที่สุดได้สูงสุด <strong>1,000 แต้ม/ข้อ</strong> (ตอบช้าแต้มลดตามเวลา • ผิดได้ 0)</div>
-          <div>• ชนะ <strong>+25 RP</strong> (ชนะรวด 3 ตาติดรับโบนัส <strong>+30 RP!</strong>) • เสมอ <strong>+8 RP</strong> • แพ้ <strong>-10 RP</strong></div>
+          <div class="font-extrabold text-[#92400E]">⚡ กติกาดวลความเร็ว 1v1 (Arena V2):</div>
+          <div>• ตอบไวได้สูงสุด <strong>1,000 แต้ม/ข้อ</strong> + คอมโบ ×5 • <strong>ข้อที่ 5 ข้อตัดสินท้ายเกม คะแนน ×2!</strong></div>
+          <div>• ยิ่งดิวิชั่นสูง ยิ่งเจอโจทย์ดักหลอก &amp; AI โหดขึ้น — ล้ม AI ดิวิชั่นสูงกว่าได้ <strong>⚡ Giant Killer +5 RP!</strong></div>
+          <div>• ชนะ <strong>+25 RP</strong> (ชนะรวด 3 ตา <strong>+30 RP</strong>) • เสมอ <strong>+8 RP</strong> • แพ้ <strong>-10 RP</strong></div>
         </div>
 
         <!-- Primary Matchmaking CTA -->
@@ -2417,10 +2445,10 @@
         </div>
       </div>
 
-      <!-- SCREEN 1.5: LIVE 6-DIGIT ROOM WAITING SCREEN (eFootball Friend Match) -->
+      <!-- SCREEN 1.5: LIVE 6-DIGIT ROOM WAITING SCREEN -->
       <div id="battleLiveRoomWait" class="hidden flex-1 flex flex-col items-center justify-center text-center py-6 space-y-4">
         <span class="text-xs font-extrabold text-[#075985] bg-[#E0F2FE] border border-[#BAE6FD] px-3 py-1 rounded-full">
-          🎮 ห้องดวลสด 1v1 • สไตล์ eFootball Friend Match
+          🎮 ห้องดวลสด 1v1 • แข่งพร้อมกันแบบเรียลไทม์
         </span>
         <div class="w-full editorial-card rounded-3xl p-5 border-2 border-[#0369A1] shadow-lg space-y-4">
           <div class="text-xs font-bold text-[#475569]">บอกรหัสห้อง 6 หลักนี้ให้เพื่อนกรอกเข้าห้องได้เลย:</div>
@@ -2516,6 +2544,11 @@
           <div id="battleComboBadge" class="hidden rounded-xl px-3 py-1.5 text-center text-xs font-extrabold tracking-wide shadow-xs transition-all">
             🔥 COMBO ×2! (+50 โบนัส)
           </div>
+
+          <!-- ⚡ FINAL ROUND x2 DOUBLE POINTS BANNER (Shown on Q5 Ranked!) -->
+          <div id="battleFinalRoundBanner" class="hidden rounded-xl px-3 py-1.5 text-center text-xs font-extrabold tracking-wide bg-gradient-to-r from-[#B45309] via-[#F59E0B] to-[#B45309] text-[#0F172A] border border-[#FDE047] shadow-sm">
+            🔥 ข้อตัดสินท้ายเกม (ข้อ 5/5) • คะแนน ×2 พลิกเกมได้ทันที!
+          </div>
         </div>
 
         <!-- 🔄 LIVE CONNECTION STATUS BANNER (Auto-Reconnect indicator) -->
@@ -2535,17 +2568,44 @@
           </div>
 
           <div id="battleQText" class="font-exam text-[16px] sm:text-[17px] font-bold text-[#0F172A] leading-[1.65]"></div>
+
+          <!-- 📊 AUDIENCE POLL RESULT CARD (โพลห้องสอบ) -->
+          <div id="battlePollCard" class="hidden rounded-2xl bg-[#F0F9FF] border-2 border-[#38BDF8] p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold text-[#075985]">📊 โพลห้องสอบ (สถิติเพื่อนร่วมสนาม)</span>
+              <span id="battlePollSampleBadge" class="text-[10px] font-bold text-[#0369A1] bg-white border border-[#BAE6FD] px-2 py-0.5 rounded-full">240 คน</span>
+            </div>
+            <div id="battlePollBars" class="space-y-1.5"></div>
+            <div id="battlePollNote" class="text-[10px] font-semibold text-[#475569]"></div>
+          </div>
+
           <div id="battleOptions" class="space-y-2"></div>
         </div>
 
-        <!-- 😼 CHEEKY MASCOT 50:50 HINT BAR (Fair Play: 1 Hint/Match) -->
-        <div class="flex items-center justify-between gap-2">
-          <button type="button" id="battleHintBtn" onclick="requestBattleHint()" class="touch-btn flex-1 min-h-[44px] rounded-2xl bg-gradient-to-r from-[#FEF9EF] to-[#FEF3C7] hover:from-[#FEF3C7] hover:to-[#FDE68A] border-2 border-[#F59E0B] text-[#92400E] font-extrabold text-xs px-3.5 py-2 flex items-center justify-between gap-2 shadow-2xs transition-all">
-            <span class="flex items-center gap-1.5 min-w-0 truncate">
-              <span class="text-base" aria-hidden="true">😼</span>
-              <span class="truncate">เรียกพี่เหมียวใบ้ 50:50</span>
+        <!-- 🧰 TV QUIZ LIFELINES DOCK (50:50 • Hourglass +10s • Audience Poll) -->
+        <div id="battleLifelinesDock" class="grid grid-cols-3 gap-1.5">
+          <button type="button" id="battleHintBtn" onclick="requestBattleHint()" class="touch-btn min-h-[46px] rounded-2xl bg-gradient-to-r from-[#FEF9EF] to-[#FEF3C7] hover:from-[#FEF3C7] hover:to-[#FDE68A] border-2 border-[#F59E0B] text-[#92400E] font-extrabold text-[11px] sm:text-xs px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 shadow-2xs transition-all">
+            <span class="flex items-center gap-1 leading-tight">
+              <span aria-hidden="true">😼</span>
+              <span>50:50</span>
             </span>
-            <span id="battleHintCountBadge" class="text-[11px] font-extrabold bg-[#92400E] text-white px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">เหลือ 1/1</span>
+            <span id="battleHintCountBadge" class="text-[10px] font-extrabold bg-[#92400E] text-white px-2 py-0.5 rounded-full whitespace-nowrap">เหลือ 1/1</span>
+          </button>
+
+          <button type="button" id="battleTimeBoostBtn" onclick="requestBattleTimeBoost()" class="touch-btn min-h-[46px] rounded-2xl bg-gradient-to-r from-[#FFFDF7] to-[#FEF3C7] hover:from-[#FEF3C7] hover:to-[#FDE68A] border-2 border-[#D97706] text-[#92400E] font-extrabold text-[11px] sm:text-xs px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 shadow-2xs transition-all">
+            <span class="flex items-center gap-1 leading-tight">
+              <span aria-hidden="true">⏳</span>
+              <span>+10 วิ</span>
+            </span>
+            <span id="battleTimeBoostBadge" class="text-[10px] font-extrabold bg-[#B45309] text-white px-2 py-0.5 rounded-full whitespace-nowrap">มี 2</span>
+          </button>
+
+          <button type="button" id="battlePollBtn" onclick="requestBattleAudiencePoll()" class="touch-btn min-h-[46px] rounded-2xl bg-gradient-to-r from-[#F0F9FF] to-[#E0F2FE] hover:from-[#E0F2FE] hover:to-[#BAE6FD] border-2 border-[#0369A1] text-[#075985] font-extrabold text-[11px] sm:text-xs px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 shadow-2xs transition-all">
+            <span class="flex items-center gap-1 leading-tight">
+              <span aria-hidden="true">📊</span>
+              <span>โพลห้องสอบ</span>
+            </span>
+            <span id="battlePollCountBadge" class="text-[10px] font-extrabold bg-[#0369A1] text-white px-2 py-0.5 rounded-full whitespace-nowrap">เหลือ 1/1</span>
           </button>
         </div>
 
@@ -4989,6 +5049,16 @@
       lastVerifiedResult = verified;
       if (verified && verified.streakUpdate) {
         applyServerStreakUpdate(verified.streakUpdate);
+      }
+      if (verified && verified.studyReward && typeof battleState !== 'undefined' && battleState) {
+        battleState.timeBoosts = verified.studyReward.timeBoosts;
+        battleState.maxTimeBoosts = verified.studyReward.maxTimeBoosts;
+        battleState.studyProgress = verified.studyReward.studyProgress;
+        if (typeof saveLocalBattleState === 'function') saveLocalBattleState(battleState);
+        if (typeof renderBattleLobbyUI === 'function') renderBattleLobbyUI();
+        if (verified.studyReward.earnedNow) {
+          showToast(`⏳ สะสมฝึกถูกครบ 5 ข้อ! รับฟรี นาฬิกาทราย +10 วิ (รวมมี ${verified.studyReward.timeBoosts}/${verified.studyReward.maxTimeBoosts} ชิ้น)`, 'success');
+        }
       }
 
       const resolvedQ = {
@@ -9055,11 +9125,14 @@
           winStreak: Math.max(0, Math.floor(Number(raw.winStreak) || 0)),
           bestStreak: Math.max(0, Math.floor(Number(raw.bestStreak) || 0)),
           shields: typeof raw.shields === 'number' ? Math.max(0, raw.shields) : (isUserPro ? 3 : 1),
+          timeBoosts: typeof raw.timeBoosts === 'number' ? Math.max(0, Math.floor(raw.timeBoosts)) : 2,
+          maxTimeBoosts: typeof raw.maxTimeBoosts === 'number' ? Math.max(5, Math.floor(raw.maxTimeBoosts)) : (isUserPro ? 10 : 5),
+          studyProgress: typeof raw.studyProgress === 'number' ? Math.max(0, Math.min(4, Math.floor(raw.studyProgress))) : 0,
           ticketDate: today,
           ticketsUsed: sameDay ? Math.max(0, Math.floor(Number(raw.ticketsUsed) || 0)) : 0
         };
       } catch {
-        return { rp: 0, wins: 0, losses: 0, draws: 0, winStreak: 0, bestStreak: 0, shields: 1, ticketDate: today, ticketsUsed: 0 };
+        return { rp: 0, wins: 0, losses: 0, draws: 0, winStreak: 0, bestStreak: 0, shields: 1, timeBoosts: 2, maxTimeBoosts: 5, studyProgress: 0, ticketDate: today, ticketsUsed: 0 };
       }
     }
 
@@ -9107,6 +9180,9 @@
             winStreak: data.battle.winStreak,
             bestStreak: data.battle.bestStreak,
             shields: data.battle.shields,
+            timeBoosts: typeof data.battle.timeBoosts === 'number' ? data.battle.timeBoosts : (battleState.timeBoosts ?? 2),
+            maxTimeBoosts: typeof data.battle.maxTimeBoosts === 'number' ? data.battle.maxTimeBoosts : (isUserPro ? 10 : 5),
+            studyProgress: typeof data.battle.studyProgress === 'number' ? data.battle.studyProgress : (battleState.studyProgress ?? 0),
             ticketsUsed: isUserPro ? 0 : Math.max(0, 3 - (data.battle.ticketsLeft ?? 3)),
             quests: data.battle.quests || battleState.quests
           };
@@ -9151,6 +9227,20 @@
       const ticketsLeft = isUserPro ? 999 : Math.max(0, 3 - (battleState.ticketsUsed || 0));
       setTxt('battleLobbyTickets', isUserPro ? '∞ (PRO)' : `${ticketsLeft} / 3`);
       setTxt('battleLobbyShields', String(battleState.shields));
+
+      const maxTb = battleState.maxTimeBoosts || (isUserPro ? 10 : 5);
+      const curTb = Math.max(0, Math.floor(Number(battleState.timeBoosts ?? 2)));
+      const curProg = Math.max(0, Math.min(4, Math.floor(Number(battleState.studyProgress || 0))));
+      setTxt('battleLobbyTimeBoosts', `${curTb} / ${maxTb}`);
+      setTxt('battleStudyProgressCount', curTb >= maxTb ? 'เต็มกระเป๋า!' : `${curProg} / 5 ข้อ`);
+      const progLbl = document.getElementById('battleStudyProgressLabel');
+      if (progLbl) {
+        progLbl.innerText = curTb >= maxTb
+          ? '🎒 กระเป๋านาฬิกาทรายเต็มแล้ว! กดลงดวลเพื่อใช้ได้เลย'
+          : `ฝึกโจทย์ถูกอีก ${5 - curProg} ข้อ รับฟรี ⏳ นาฬิกาทราย +1`;
+      }
+      const progBar = document.getElementById('battleStudyProgressBar');
+      if (progBar) progBar.style.width = `${curTb >= maxTb ? 100 : Math.round((curProg / 5) * 100)}%`;
 
       const outBox = document.getElementById('battleOutOfTicketsBox');
       const startBtn = document.getElementById('btnStartBattleMatch');
@@ -9414,13 +9504,27 @@
           locked: false,
           finishing: false,
           timeLimitMs: data.timeLimitMs || 15000,
+          timeBoostExtraMs: Number(data.timeBoostExtraMs) || 10000,
+          timeBoostMaxPerMatch: Number(data.timeBoostMaxPerMatch) || 2,
+          timeBoostsUsedInMatch: 0,
+          currentQExtraMs: 0,
+          currentQBoostReceipt: null,
+          finalRoundMultiplier: Number(data.finalRoundMultiplier) || 2,
           useShield: Boolean(data.useShield),
           hintsMax: Number(data.hintsMax) || 1,
           hintsUsed: 0,
           hintUsedOnCurrentQ: false,
+          pollsMax: Number(data.pollsMax) || 1,
+          pollsUsed: 0,
+          pollUsedOnCurrentQ: false,
           combo: 0,
           maxCombo: 0
         };
+        if (typeof data.timeBoostsBag === 'number') {
+          battleState.timeBoosts = data.timeBoostsBag;
+          if (typeof data.maxTimeBoosts === 'number') battleState.maxTimeBoosts = data.maxTimeBoosts;
+          saveLocalBattleState(battleState);
+        }
         updateBattleComboHUD(0);
 
         const myName = (candidateName || 'คุณ').replace(' (คุณเอง)', '');
@@ -9462,10 +9566,11 @@
       if (!battleMatch) return;
       if (battleMatch.timerId) { clearInterval(battleMatch.timerId); battleMatch.timerId = null; }
       battleMatch.qStartAt = startMs;
-      const limit = battleMatch.timeLimitMs;
 
       const tick = () => {
         if (!battleMatch || battleMatch.locked) return;
+        const limit = battleMatch.timeLimitMs + (battleMatch.currentQExtraMs || 0);
+        const boosted = (battleMatch.currentQExtraMs || 0) > 0;
         const nowMs = battleMatch.liveRoomCode ? getBattleServerNow() : Date.now();
         const elapsed = Math.max(0, nowMs - battleMatch.qStartAt);
         const left = Math.max(0, limit - elapsed);
@@ -9473,12 +9578,12 @@
         const secEl = document.getElementById('battleTimerSec');
         const barEl = document.getElementById('battleTimerBar');
         if (secEl) {
-          secEl.innerText = (left / 1000).toFixed(1) + 's';
-          secEl.className = 'font-num tabular-nums text-lg font-extrabold mt-0.5 ' + (left < 4000 ? 'text-rose-600' : left < 8000 ? 'text-amber-600' : 'text-[#0369A1]');
+          secEl.innerText = (boosted ? '⏳ ' : '') + (left / 1000).toFixed(1) + 's';
+          secEl.className = 'font-num tabular-nums text-lg font-extrabold mt-0.5 ' + (left < 4000 ? 'text-rose-600' : boosted ? 'text-[#B45309]' : left < 8000 ? 'text-amber-600' : 'text-[#0369A1]');
         }
         if (barEl) {
           barEl.style.width = pct + '%';
-          barEl.className = 'h-full rounded-full transition-all duration-100 ' + (left < 4000 ? 'bg-rose-500' : left < 8000 ? 'bg-amber-500' : 'bg-[#0369A1]');
+          barEl.className = 'h-full rounded-full transition-all duration-100 ' + (left < 4000 ? 'bg-rose-500' : boosted ? 'bg-gradient-to-r from-[#F59E0B] to-[#FDE047]' : left < 8000 ? 'bg-amber-500' : 'bg-[#0369A1]');
         }
         setBattleBgmPanic(left > 0 && left <= 4000);
         if (left <= 0) {
@@ -9501,9 +9606,21 @@
       battleMatch.locked = false;
       battleMatch.advanceScheduled = false;
       battleMatch.hintUsedOnCurrentQ = false;
+      battleMatch.pollUsedOnCurrentQ = false;
+      battleMatch.currentQExtraMs = 0;
+      battleMatch.currentQBoostReceipt = null;
       setBattleBgmPanic(false);
       hideBattleMascot();
+      hideBattlePollCard();
       updateBattleHintButtonUI();
+      updateBattleLifelinesUI();
+
+      const isRankedFinal = !battleMatch.liveRoomCode && battleMatch.idx === (battleMatch.qs.length - 1);
+      const finalBanner = document.getElementById('battleFinalRoundBanner');
+      if (finalBanner) {
+        finalBanner.classList.toggle('hidden', !isRankedFinal);
+        if (isRankedFinal) playBattleFinalRoundSting();
+      }
 
       document.getElementById('battleQIndex').innerText = String(battleMatch.idx + 1);
       const qTotalEl = document.getElementById('battleQTotal');
@@ -9626,8 +9743,10 @@
 
       const q = battleMatch.qs[battleMatch.idx];
       const nowRef = battleMatch.liveRoomCode ? getBattleServerNow() : Date.now();
-      const elapsedMs = Math.min(battleMatch.timeLimitMs, Math.max(400, Math.round(nowRef - battleMatch.qStartAt)));
-      battleMatch.results.push({ questionId: q.id, selectedIndex, elapsedMs });
+      const effectiveLimitMs = battleMatch.timeLimitMs + (battleMatch.currentQExtraMs || 0);
+      const elapsedMs = Math.min(effectiveLimitMs, Math.max(400, Math.round(nowRef - battleMatch.qStartAt)));
+      const boostReceipt = battleMatch.currentQBoostReceipt || null;
+      battleMatch.results.push({ questionId: q.id, selectedIndex, elapsedMs, boostReceipt });
 
       if (battleMatch.liveRoomCode) {
         await submitLiveRoomAnswer(selectedIndex, elapsedMs, q);
@@ -9645,6 +9764,7 @@
             questionId: q.id,
             selectedIndex,
             elapsedMs,
+            boostReceipt,
             prevCombo: battleMatch.combo || 0
           })
         });
@@ -9700,8 +9820,10 @@
           banner.classList.remove('hidden');
           if (data.isCorrect) {
             const comboTag = battleMatch.combo >= 2 ? ` • 🔥 COMBO ×${battleMatch.combo} (+${data.comboBonus || 0})` : '';
+            const finalTag = data.isFinalRound ? ' • ⚡ FINAL ×2!' : '';
+            const boostTag = data.usedTimeBoost ? ' • ⏳+10วิ' : '';
             banner.className = 'rounded-2xl p-3 text-xs font-bold space-y-1.5 bg-emerald-50 border border-emerald-300 text-emerald-900';
-            bTxt.innerText = `✅ ถูกต้อง! +${data.playerPoints} แต้ม (${(elapsedMs / 1000).toFixed(1)} วิ)${comboTag} | คู่แข่ง +${oppPts}`;
+            bTxt.innerText = `✅ ถูกต้อง! +${data.playerPoints} แต้ม (${(elapsedMs / 1000).toFixed(1)} วิ)${comboTag}${finalTag}${boostTag} | คู่แข่ง +${oppPts}`;
           } else {
             banner.className = 'rounded-2xl p-3 text-xs font-bold space-y-1.5 bg-rose-50 border border-rose-300 text-rose-900';
             bTxt.innerText = `${selectedIndex === null ? '⏰ หมดเวลา!' : '❌ พลาด!'} +0 แต้ม | คู่แข่ง +${oppPts}`;
@@ -9861,9 +9983,10 @@
                   icon = '✕';
                 }
               }
-              dots.push(`<div title="ข้อ ${i + 1}" class="flex flex-col items-center gap-0.5 min-w-[26px]">
+              const isLastRankedDot = !battleMatch?.liveRoomCode && i === qCount - 1 && qCount === 5;
+              dots.push(`<div title="ข้อ ${i + 1}${isLastRankedDot ? ' (FINAL ×2)' : ''}" class="flex flex-col items-center gap-0.5 min-w-[26px]">
                 <span class="w-6 h-6 rounded-full border text-[11px] font-extrabold flex items-center justify-center ${cls}">${icon}</span>
-                <span class="text-[9px] font-num font-bold text-[#94A3B8]">${i + 1}</span>
+                <span class="text-[9px] font-num font-bold ${isLastRankedDot ? 'text-[#B45309]' : 'text-[#94A3B8]'}">${isLastRankedDot ? '5×2' : (i + 1)}</span>
               </div>`);
             }
             return `
@@ -9968,6 +10091,9 @@
             winStreak: data.battle.winStreak,
             bestStreak: data.battle.bestStreak,
             shields: data.battle.shields,
+            timeBoosts: typeof data.battle.timeBoosts === 'number' ? data.battle.timeBoosts : (battleState.timeBoosts ?? 2),
+            maxTimeBoosts: typeof data.battle.maxTimeBoosts === 'number' ? data.battle.maxTimeBoosts : (isUserPro ? 10 : 5),
+            studyProgress: typeof data.battle.studyProgress === 'number' ? data.battle.studyProgress : (battleState.studyProgress ?? 0),
             quests: data.battle.quests || battleState.quests
           };
         } else {
@@ -10058,10 +10184,11 @@
         renderBattleMatchReport(data.matchStats, myDisplayName, m.opp.name, totalQ);
 
         const sign = data.rpDelta > 0 ? `+${data.rpDelta}` : String(data.rpDelta);
+        const gkTag = data.giantKillerBonus > 0 ? ` ⚡ Giant Killer +${data.giantKillerBonus}!` : '';
         const rpPillEl = document.getElementById('battleRpResultPill');
         if (rpPillEl) {
           rpPillEl.dataset.div = String(nextDiv.div);
-          rpPillEl.innerText = `${nextDiv.icon} ${sign} RP • ${nextDiv.name} (${battleState.rp} RP)`;
+          rpPillEl.innerText = `${nextDiv.icon} ${sign} RP${gkTag} • ${nextDiv.name} (${battleState.rp} RP)`;
         }
         const promoEl = document.getElementById('battlePromotedBanner');
         if (promoEl) {
@@ -10142,24 +10269,233 @@
       }
     }
 
-    // ==================== 😼 CHEEKY MASCOT 50:50 HINT (FAIR PLAY 1 HINT / MATCH) ====================
+    // ==================== 😼 CHEEKY MASCOT 50:50 HINT + ⏳ HOURGLASS + 📊 AUDIENCE POLL ====================
     function updateBattleHintButtonUI() {
       const btn = document.getElementById('battleHintBtn');
       const badge = document.getElementById('battleHintCountBadge');
       if (!btn || !badge || !battleMatch) return;
+      const isLive = Boolean(battleMatch.liveRoomCode);
       if (battleMatch.hintsMax === 0) {
-        badge.innerText = '🚫 ปิด (ดวลสดล้วน)';
+        badge.innerText = 'ปิด';
         btn.disabled = true;
-        btn.className = 'touch-btn flex-1 min-h-[44px] rounded-2xl bg-[#F1F5F9] border-2 border-[#CBD5E1] text-[#64748B] font-extrabold text-xs px-3.5 py-2 flex items-center justify-between gap-2 opacity-80 cursor-not-allowed';
+        btn.className = `touch-btn ${isLive ? 'col-span-3' : ''} min-h-[46px] rounded-2xl bg-[#F1F5F9] border-2 border-[#CBD5E1] text-[#64748B] font-extrabold text-[11px] sm:text-xs px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 opacity-80 cursor-not-allowed`;
         return;
       }
       btn.disabled = false;
       const left = Math.max(0, battleMatch.hintsMax - battleMatch.hintsUsed);
       badge.innerText = `เหลือ ${left}/${battleMatch.hintsMax}`;
       if (battleMatch.hintUsedOnCurrentQ || left <= 0) {
-        btn.className = 'touch-btn flex-1 min-h-[44px] rounded-2xl bg-[#F1F5F9] border-2 border-[#CBD5E1] text-[#64748B] font-extrabold text-xs px-3.5 py-2 flex items-center justify-between gap-2 transition-all';
+        btn.className = `touch-btn ${isLive ? 'col-span-3' : ''} min-h-[46px] rounded-2xl bg-[#F1F5F9] border-2 border-[#CBD5E1] text-[#64748B] font-extrabold text-[11px] sm:text-xs px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 transition-all`;
       } else {
-        btn.className = 'touch-btn flex-1 min-h-[44px] rounded-2xl bg-gradient-to-r from-[#FEF9EF] to-[#FEF3C7] hover:from-[#FEF3C7] hover:to-[#FDE68A] border-2 border-[#F59E0B] text-[#92400E] font-extrabold text-xs px-3.5 py-2 flex items-center justify-between gap-2 shadow-2xs transition-all';
+        btn.className = `touch-btn ${isLive ? 'col-span-3' : ''} min-h-[46px] rounded-2xl bg-gradient-to-r from-[#FEF9EF] to-[#FEF3C7] hover:from-[#FEF3C7] hover:to-[#FDE68A] border-2 border-[#F59E0B] text-[#92400E] font-extrabold text-[11px] sm:text-xs px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 shadow-2xs transition-all`;
+      }
+    }
+
+    function updateBattleLifelinesUI() {
+      const tbBtn = document.getElementById('battleTimeBoostBtn');
+      const tbBadge = document.getElementById('battleTimeBoostBadge');
+      const pollBtn = document.getElementById('battlePollBtn');
+      const pollBadge = document.getElementById('battlePollCountBadge');
+      if (!battleMatch) return;
+      const isLive = Boolean(battleMatch.liveRoomCode);
+      if (tbBtn) tbBtn.classList.toggle('hidden', isLive);
+      if (pollBtn) pollBtn.classList.toggle('hidden', isLive);
+      if (isLive) return;
+
+      if (tbBtn && tbBadge) {
+        const bag = Math.max(0, Math.floor(Number(battleState.timeBoosts ?? 0)));
+        const usedMatch = battleMatch.timeBoostsUsedInMatch || 0;
+        const maxMatch = battleMatch.timeBoostMaxPerMatch || 2;
+        const usedHere = (battleMatch.currentQExtraMs || 0) > 0;
+        const canUse = !usedHere && usedMatch < maxMatch && bag > 0;
+        tbBadge.innerText = usedHere ? 'ต่อเวลาแล้ว!' : `มี ${bag}`;
+        tbBtn.className = canUse
+          ? 'touch-btn min-h-[46px] rounded-2xl bg-gradient-to-r from-[#FFFDF7] to-[#FEF3C7] hover:from-[#FEF3C7] hover:to-[#FDE68A] border-2 border-[#D97706] text-[#92400E] font-extrabold text-[11px] sm:text-xs px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 shadow-2xs transition-all'
+          : 'touch-btn min-h-[46px] rounded-2xl bg-[#F1F5F9] border-2 border-[#CBD5E1] text-[#64748B] font-extrabold text-[11px] sm:text-xs px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 transition-all';
+      }
+
+      if (pollBtn && pollBadge) {
+        const pollsLeft = Math.max(0, (battleMatch.pollsMax || 1) - (battleMatch.pollsUsed || 0));
+        pollBadge.innerText = `เหลือ ${pollsLeft}/${battleMatch.pollsMax || 1}`;
+        const canPoll = !battleMatch.pollUsedOnCurrentQ && pollsLeft > 0;
+        pollBtn.className = canPoll
+          ? 'touch-btn min-h-[46px] rounded-2xl bg-gradient-to-r from-[#F0F9FF] to-[#E0F2FE] hover:from-[#E0F2FE] hover:to-[#BAE6FD] border-2 border-[#0369A1] text-[#075985] font-extrabold text-[11px] sm:text-xs px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 shadow-2xs transition-all'
+          : 'touch-btn min-h-[46px] rounded-2xl bg-[#F1F5F9] border-2 border-[#CBD5E1] text-[#64748B] font-extrabold text-[11px] sm:text-xs px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 transition-all';
+      }
+    }
+
+    function hideBattlePollCard() {
+      const card = document.getElementById('battlePollCard');
+      if (card) card.classList.add('hidden');
+    }
+
+    function playBattleTimeBoostSound() {
+      if (battleBgmMuted) return;
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.06);
+          gain.gain.setValueAtTime(0.09, now + i * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.16);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.06);
+          osc.stop(now + i * 0.06 + 0.17);
+        });
+      } catch {}
+    }
+
+    function playBattleFinalRoundSting() {
+      if (battleBgmMuted) return;
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        [392.0, 523.25, 659.25].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now + i * 0.09);
+          gain.gain.setValueAtTime(0.075, now + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 0.24);
+        });
+      } catch {}
+    }
+
+    async function requestBattleTimeBoost() {
+      if (!battleMatch || battleMatch.locked || battleMatch.preRevealWaiting || battleMatch.liveRoomCode) return;
+      if ((battleMatch.currentQExtraMs || 0) > 0) {
+        showToast('⏳ ข้อนี้ต่อเวลา +10 วิ ไปแล้วครับ!', 'info');
+        return;
+      }
+      if ((battleMatch.timeBoostsUsedInMatch || 0) >= (battleMatch.timeBoostMaxPerMatch || 2)) {
+        showToast(`⏳ ใช้นาฬิกาทรายครบ ${battleMatch.timeBoostMaxPerMatch || 2} ครั้งสำหรับแมตช์นี้แล้วครับ`, 'warning');
+        return;
+      }
+      if ((battleState.timeBoosts || 0) <= 0) {
+        showBattleMascot('⏳ นาฬิกาทรายหมดกระเป๋าแล้ว! ไปฝึกทำโจทย์ถูก 5 ข้อในหน้าฝึกโจทย์ เดี๋ยวพี่เหมียวแจกฟรีอีก 1 ชิ้น!', '');
+        return;
+      }
+
+      const reqMatch = battleMatch;
+      const reqIdx = battleMatch.idx;
+      const q = battleMatch.qs[reqIdx];
+      if (!q) return;
+
+      const tbBtn = document.getElementById('battleTimeBoostBtn');
+      if (tbBtn) tbBtn.disabled = true;
+
+      try {
+        const res = await fetch('/api/m1pro/battle', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'use_time_boost',
+            matchToken: battleMatch.token,
+            questionId: q.id
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (tbBtn) tbBtn.disabled = false;
+        if (battleMatch !== reqMatch || battleMatch.idx !== reqIdx || battleMatch.locked) return;
+        if (!res.ok || !data || !data.ok) {
+          showToast(data?.error || 'ใช้นาฬิกาทรายไม่ได้ กรุณาลองใหม่', 'warning');
+          return;
+        }
+
+        battleMatch.currentQExtraMs = Number(data.extraMs) || 10000;
+        battleMatch.currentQBoostReceipt = data.boostReceipt || null;
+        battleMatch.timeBoostsUsedInMatch = (battleMatch.timeBoostsUsedInMatch || 0) + 1;
+        battleState.timeBoosts = typeof data.timeBoostsLeft === 'number' ? data.timeBoostsLeft : Math.max(0, (battleState.timeBoosts || 1) - 1);
+        saveLocalBattleState(battleState);
+        updateBattleLifelinesUI();
+        playBattleTimeBoostSound();
+        showBattleMascot('⏳ ฟิ้ววว! พี่เหมียวพลิกนาฬิกาทรายต่อเวลาให้ +10 วินาทีแล้ว ค่อยๆ คิดให้แม่นเลย!', 'ตอบถูกในช่วงต่อเวลายังได้ 500 แต้มฐาน + รักษา Combo ไม่ให้ขาด!');
+      } catch (err) {
+        console.error('Time boost error:', err);
+        if (tbBtn) tbBtn.disabled = false;
+      }
+    }
+
+    async function requestBattleAudiencePoll() {
+      if (!battleMatch || battleMatch.locked || battleMatch.preRevealWaiting || battleMatch.liveRoomCode) return;
+      if (battleMatch.pollUsedOnCurrentQ) {
+        showToast('📊 เปิดโพลห้องสอบข้อนี้ไปแล้วครับ!', 'info');
+        return;
+      }
+      if ((battleMatch.pollsUsed || 0) >= (battleMatch.pollsMax || 1)) {
+        showBattleMascot('📊 ใช้ตัวช่วยโพลห้องสอบครบ 1 รอบสำหรับแมตช์นี้แล้วนะ ลุยต่อด้วยฝีมือตัวเองเลย!', '');
+        return;
+      }
+
+      const reqMatch = battleMatch;
+      const reqIdx = battleMatch.idx;
+      const q = battleMatch.qs[reqIdx];
+      if (!q) return;
+      battleMatch.pollUsedOnCurrentQ = true;
+      updateBattleLifelinesUI();
+
+      try {
+        const res = await fetch('/api/m1pro/battle', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'audience_poll',
+            matchToken: battleMatch.token,
+            questionId: q.id
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (battleMatch !== reqMatch || battleMatch.idx !== reqIdx || battleMatch.locked) return;
+        if (!res.ok || !data || !data.ok) {
+          battleMatch.pollUsedOnCurrentQ = false;
+          updateBattleLifelinesUI();
+          showToast(data?.error || 'เปิดโพลห้องสอบไม่สำเร็จ กรุณาลองใหม่', 'warning');
+          return;
+        }
+
+        battleMatch.pollsUsed = (battleMatch.pollsUsed || 0) + 1;
+        updateBattleLifelinesUI();
+        playBattleTimeBoostSound();
+
+        const card = document.getElementById('battlePollCard');
+        const barsEl = document.getElementById('battlePollBars');
+        const sampleEl = document.getElementById('battlePollSampleBadge');
+        const noteEl = document.getElementById('battlePollNote');
+        const labels = ['ก', 'ข', 'ค', 'ง'];
+        const pcts = Array.isArray(data.percentages) ? data.percentages : [25, 25, 25, 25];
+        const maxPct = Math.max(...pcts);
+
+        if (sampleEl) sampleEl.innerText = `${data.sampleSize || 200} คน`;
+        if (noteEl) noteEl.innerText = data.note || 'ผลโหวตจากเพื่อนร่วมสนามสอบเข้า ม.1';
+        if (barsEl) {
+          barsEl.innerHTML = pcts.map((p, idx) => {
+            const isTop = p === maxPct;
+            return `<div class="flex items-center gap-2 text-[11px]">
+              <span class="w-5 text-center font-extrabold ${isTop ? 'text-[#0369A1]' : 'text-[#475569]'}">${labels[idx]}</span>
+              <div class="flex-1 h-2.5 bg-white rounded-full overflow-hidden border border-[#BAE6FD]">
+                <div class="h-full rounded-full transition-all duration-500 ${isTop ? 'bg-[#0369A1]' : 'bg-[#94A3B8]'}" style="width:${p}%"></div>
+              </div>
+              <span class="w-9 text-right font-num tabular-nums font-extrabold ${isTop ? 'text-[#0369A1]' : 'text-[#475569]'}">${p}%</span>
+            </div>`;
+          }).join('');
+        }
+        if (card) card.classList.remove('hidden');
+      } catch (err) {
+        console.error('Audience poll error:', err);
+        if (battleMatch === reqMatch && battleMatch.idx === reqIdx) {
+          battleMatch.pollUsedOnCurrentQ = false;
+          updateBattleLifelinesUI();
+        }
       }
     }
 
@@ -10636,7 +10972,7 @@
 
     const BATTLE_DAILY_QUEST_DEFS = [
       { id: 'play1', icon: '⚔️', title: 'ลงดวลครบ 1 ตาวันนี้', target: 1, key: 'played', reward: '+10 RP' },
-      { id: 'fast1', icon: '⚡', title: 'ตอบไวกว่า 5 วิ ใน 1 ข้อ', target: 1, key: 'fastCorrect', reward: '+15 RP' },
+      { id: 'fast1', icon: '⚡', title: 'ตอบไวกว่า 5 วิ ใน 1 ข้อ', target: 1, key: 'fastCorrect', reward: '+15 RP + ⏳ +1' },
       { id: 'win2',  icon: '🏆', title: 'ชนะดวลครบ 2 ตาวันนี้', target: 2, key: 'wins', reward: '🛡️ โล่กันตก +1' }
     ];
 
@@ -10710,6 +11046,8 @@
             ...battleState,
             rp: data.battle.rp,
             shields: data.battle.shields,
+            timeBoosts: typeof data.battle.timeBoosts === 'number' ? data.battle.timeBoosts : (battleState.timeBoosts ?? 2),
+            maxTimeBoosts: typeof data.battle.maxTimeBoosts === 'number' ? data.battle.maxTimeBoosts : (isUserPro ? 10 : 5),
             quests: data.battle.quests || qState
           };
         } else {

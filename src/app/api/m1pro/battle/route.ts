@@ -9,7 +9,10 @@ import {
   type M1Question,
 } from "@/data/m1pro/questions";
 import {
+  DEFAULT_STARTER_TIME_BOOSTS,
+  STUDY_CORRECT_PER_TIME_BOOST,
   applyDailyStudyStreak,
+  getMaxTimeBoosts,
   getThaiDateKey,
   getThaiWeekKey,
   isProActive,
@@ -20,7 +23,12 @@ export const runtime = "nodejs";
 const FREE_DAILY_TICKETS = 3;
 const BATTLE_QUESTION_COUNT = 5;
 const QUESTION_TIME_LIMIT_MS = 15_000;
+const TIME_BOOST_EXTRA_MS = 10_000;
+const TIME_BOOST_MAX_PER_MATCH = 2;
 const FAIR_PLAY_HINTS_MAX = 1; // Fair Play: everyone gets 1 hint per match
+const FAIR_PLAY_POLLS_MAX = 1; // Fair Play: everyone gets 1 audience poll per match
+const FINAL_ROUND_MULTIPLIER = 2; // Final question (Q5) doubles points for dramatic comebacks
+const GIANT_KILLER_RP_BONUS = 5; // Bonus RP for defeating a higher-division AI opponent
 
 export interface DivisionInfo {
   div: number;
@@ -66,6 +74,8 @@ interface BattleProfileState {
   shieldWeek: string;
   ticketDate: string;
   ticketsUsed: number;
+  timeBoosts: number;
+  studyProgress: number;
   quests: BattleQuestsState;
   recentMatchIds?: string[];
 }
@@ -124,6 +134,14 @@ function normalizeBattleState(statsJson: unknown, isPro: boolean): BattleProfile
     shieldWeek: currentWeek,
     ticketDate: today,
     ticketsUsed: sameDay ? Math.max(0, Math.floor(Number(b.ticketsUsed) || 0)) : 0,
+    timeBoosts:
+      typeof b.timeBoosts === "number" && Number.isFinite(b.timeBoosts)
+        ? Math.max(0, Math.floor(b.timeBoosts))
+        : DEFAULT_STARTER_TIME_BOOSTS,
+    studyProgress:
+      typeof b.studyProgress === "number" && Number.isFinite(b.studyProgress)
+        ? Math.max(0, Math.min(STUDY_CORRECT_PER_TIME_BOOST - 1, Math.floor(b.studyProgress)))
+        : 0,
     quests,
     recentMatchIds: Array.isArray(b.recentMatchIds)
       ? b.recentMatchIds.filter((x): x is string => typeof x === "string").slice(-20)
@@ -185,6 +203,47 @@ function verifyMatchToken(token: string): MatchTokenPayload | null {
     return parsed;
   } catch {
     return null;
+  }
+}
+
+interface TimeBoostReceiptPayload {
+  mid: string;
+  qId: number;
+  extraMs: number;
+}
+
+function signTimeBoostReceipt(payload: TimeBoostReceiptPayload): string {
+  const b64 = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
+  const sig = crypto
+    .createHmac("sha256", getSigningKey())
+    .update(`tb:${b64}`)
+    .digest("base64url");
+  return `${b64}.${sig}`;
+}
+
+function verifyTimeBoostReceipt(
+  receipt: unknown,
+  expectedMid: string,
+  expectedQId: number
+): number {
+  if (typeof receipt !== "string" || !receipt.includes(".")) return 0;
+  const idx = receipt.lastIndexOf(".");
+  const b64 = receipt.slice(0, idx);
+  const sig = receipt.slice(idx + 1);
+  if (!b64 || !sig) return 0;
+  const expected = crypto
+    .createHmac("sha256", getSigningKey())
+    .update(`tb:${b64}`)
+    .digest("base64url");
+  const a = Buffer.from(sig);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return 0;
+  try {
+    const parsed = JSON.parse(Buffer.from(b64, "base64url").toString("utf8")) as TimeBoostReceiptPayload;
+    if (parsed.mid !== expectedMid || Number(parsed.qId) !== expectedQId) return 0;
+    return Math.max(0, Math.min(TIME_BOOST_EXTRA_MS, Math.floor(Number(parsed.extraMs) || 0)));
+  } catch {
+    return 0;
   }
 }
 
@@ -253,44 +312,135 @@ function shuffleCopy<T>(items: readonly T[]): T[] {
   return arr;
 }
 
-function computeSpeedPoints(isCorrect: boolean, elapsedMs: number): number {
+function computeSpeedPoints(isCorrect: boolean, elapsedMs: number, extraTimeMs = 0): number {
   if (!isCorrect) return 0;
+  const maxAllowed = QUESTION_TIME_LIMIT_MS + Math.max(0, extraTimeMs);
+  if (elapsedMs > maxAllowed) return 0;
+  // Answering inside the Hourglass (+10s) bonus window grants 500 base points + keeps Combo alive!
+  if (elapsedMs > QUESTION_TIME_LIMIT_MS) return 500;
   const clamped = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Math.floor(elapsedMs)));
   const speedRatio = Math.max(0, 1 - clamped / QUESTION_TIME_LIMIT_MS);
   return 500 + Math.round(500 * speedRatio);
 }
 
-const GHOST_OPPONENTS = [
-  { name: "น้องพีช วิทย์-คณิต", avatar: "🧪" },
-  { name: "กัปตัน Gifted ป.6", avatar: "🚀" },
-  { name: "มิ้นท์ เตรียมเข้า ม.1", avatar: "⭐" },
-  { name: "ต้นกล้า สายคำนวณ", avatar: "🧮" },
-  { name: "บอส ป.6/1", avatar: "🔥" },
-  { name: "แพรวา ห้อง EP", avatar: "🌍" },
-  { name: "ฟิล์ม ตัวเต็ง ม.1", avatar: "⚡" },
-  { name: "น้ำใส สายวิทย์", avatar: "🔬" },
-  { name: "เจมส์ เก่งทุกวิชา", avatar: "🏆" },
-  { name: "ข้าวปั้น ป.6", avatar: "🎯" },
-];
+const GHOST_OPPONENTS_BY_DIV: Record<number, Array<{ name: string; avatar: string }>> = {
+  5: [
+    { name: "ข้าวปั้น ป.6", avatar: "🎯" },
+    { name: "น้องมีน เริ่มซ้อม", avatar: "🌱" },
+    { name: "บอส ป.6/1", avatar: "🔥" },
+    { name: "น้ำใส สายวิทย์", avatar: "🔬" },
+  ],
+  4: [
+    { name: "มิ้นท์ เตรียมเข้า ม.1", avatar: "⭐" },
+    { name: "ต้นกล้า สายคำนวณ", avatar: "🧮" },
+    { name: "แพรวา ห้อง EP", avatar: "🌍" },
+  ],
+  3: [
+    { name: "กัปตัน ห้องคิง", avatar: "🚀" },
+    { name: "น้องพีช วิทย์-คณิต", avatar: "🧪" },
+    { name: "ฟิล์ม ตัวเต็ง ม.1", avatar: "⚡" },
+  ],
+  2: [
+    { name: "เจมส์ มือวาง Gifted", avatar: "💎" },
+    { name: "แพรว สายโอลิมปิก", avatar: "🏅" },
+    { name: "ไทเกอร์ ห้องพิเศษ", avatar: "🦁" },
+  ],
+  1: [
+    { name: "อาร์ต แชมป์ Gifted ม.1", avatar: "👑" },
+    { name: "พราว Grandmaster", avatar: "🌟" },
+    { name: "เคน มือวางอันดับ 1", avatar: "🏆" },
+  ],
+};
+
+function selectQuestionsByDivision(pool: M1Question[], playerDiv: number): M1Question[] {
+  const bossPool = shuffleCopy(pool.filter((q) => Boolean(q.is_boss)));
+  const trapPool = shuffleCopy(pool.filter((q) => Boolean(q.isTrap) && !q.is_boss));
+  const normalPool = shuffleCopy(pool.filter((q) => !q.isTrap && !q.is_boss));
+
+  // Scale exam difficulty cleanly from Div 5 (friendly warm-up) -> Div 1 (all traps + boss!)
+  const trapTargetByDiv: Record<number, { trapCount: number; bossCount: number }> = {
+    5: { trapCount: 1, bossCount: 0 },
+    4: { trapCount: 2, bossCount: 0 },
+    3: { trapCount: 3, bossCount: 0 },
+    2: { trapCount: 3, bossCount: 1 },
+    1: { trapCount: 4, bossCount: 1 },
+  };
+  const cfg = trapTargetByDiv[playerDiv] ?? trapTargetByDiv[5];
+
+  const picked: M1Question[] = [];
+  const usedIds = new Set<number>();
+  const takeFrom = (src: M1Question[], count: number) => {
+    for (const q of src) {
+      if (count <= 0) break;
+      if (usedIds.has(q.id)) continue;
+      picked.push(q);
+      usedIds.add(q.id);
+      count--;
+    }
+  };
+
+  // Pick hard questions (boss + traps) and normal questions to match Division tier
+  const bossPicked: M1Question[] = [];
+  for (const q of bossPool) {
+    if (bossPicked.length >= cfg.bossCount) break;
+    bossPicked.push(q);
+    usedIds.add(q.id);
+  }
+  const trapsNeeded = Math.max(0, cfg.trapCount + (cfg.bossCount - bossPicked.length));
+  takeFrom(trapPool, trapsNeeded);
+  const normalsNeeded = Math.max(0, BATTLE_QUESTION_COUNT - picked.length - bossPicked.length);
+  takeFrom(normalPool, normalsNeeded);
+
+  // Graceful backfill if a single subject has fewer normal/trap questions
+  if (picked.length + bossPicked.length < BATTLE_QUESTION_COUNT) {
+    takeFrom(shuffleCopy(pool), BATTLE_QUESTION_COUNT - picked.length - bossPicked.length);
+  }
+
+  // Place the hardest question (boss or trap) as Question 5 (Final Round x2!)
+  let finalQ: M1Question | null = bossPicked.shift() || null;
+  if (!finalQ) {
+    const trapIdx = picked.findIndex((q) => q.isTrap);
+    if (trapIdx >= 0) {
+      finalQ = picked.splice(trapIdx, 1)[0];
+    }
+  }
+  const front = shuffleCopy([...picked, ...bossPicked]);
+  if (finalQ) front.push(finalQ);
+  return front.slice(0, BATTLE_QUESTION_COUNT);
+}
 
 function buildGhostOpponent(playerDiv: number, qs: M1Question[]) {
-  const pick = GHOST_OPPONENTS[Math.floor(Math.random() * GHOST_OPPONENTS.length)];
   const oppDiv = Math.max(1, Math.min(5, playerDiv + (Math.random() < 0.25 ? -1 : 0)));
-  // Higher division = higher accuracy & slightly faster response
-  const accByDiv: Record<number, number> = { 5: 0.55, 4: 0.65, 3: 0.74, 2: 0.82, 1: 0.88 };
-  const baseAcc = accByDiv[oppDiv] ?? 0.65;
+  const roster = GHOST_OPPONENTS_BY_DIV[oppDiv] || GHOST_OPPONENTS_BY_DIV[5];
+  const pick = roster[Math.floor(Math.random() * roster.length)];
 
-  const steps: OpponentStep[] = qs.map((q) => {
-    const correct = Math.random() < baseAcc;
+  // 5-Tier AI Accuracy & Speed Scaling + Fair Combo & Final Round x2
+  const aiProfileByDiv: Record<number, { acc: number; minMs: number; maxMs: number }> = {
+    5: { acc: 0.55, minMs: 4500, maxMs: 12500 },
+    4: { acc: 0.64, minMs: 3900, maxMs: 11000 },
+    3: { acc: 0.73, minMs: 3200, maxMs: 9400 },
+    2: { acc: 0.82, minMs: 2400, maxMs: 7600 },
+    1: { acc: 0.90, minMs: 1800, maxMs: 6000 },
+  };
+  const aiCfg = aiProfileByDiv[oppDiv] ?? aiProfileByDiv[5];
+
+  let oppCombo = 0;
+  const steps: OpponentStep[] = qs.map((q, idx) => {
+    const correct = Math.random() < aiCfg.acc;
     let picked = q.answerIndex;
     if (!correct) {
       const wrongChoices = [0, 1, 2, 3].filter((i) => i !== q.answerIndex);
       picked = wrongChoices[Math.floor(Math.random() * wrongChoices.length)];
     }
-    const minMs = oppDiv <= 2 ? 2400 : 3400;
-    const maxMs = oppDiv <= 2 ? 8500 : 11800;
-    const elapsedMs = Math.floor(minMs + Math.random() * (maxMs - minMs));
-    const points = computeSpeedPoints(correct, elapsedMs);
+    const elapsedMs = Math.floor(aiCfg.minMs + Math.random() * (aiCfg.maxMs - aiCfg.minMs));
+    let points = 0;
+    if (correct) {
+      oppCombo += 1;
+      const mult = idx === qs.length - 1 ? FINAL_ROUND_MULTIPLIER : 1;
+      points = (computeSpeedPoints(true, elapsedMs) + getComboBonus(oppCombo)) * mult;
+    } else {
+      oppCombo = 0;
+    }
     return { qId: q.id, correct, picked, elapsedMs, points };
   });
 
@@ -344,6 +494,10 @@ export async function GET() {
           shields: 0,
           ticketsLeft: 0,
           ticketsMax: FREE_DAILY_TICKETS,
+          timeBoosts: 0,
+          maxTimeBoosts: getMaxTimeBoosts(false),
+          studyProgress: 0,
+          studyTarget: STUDY_CORRECT_PER_TIME_BOOST,
           division: divInfo,
         },
       });
@@ -368,6 +522,8 @@ export async function GET() {
           ...state,
           ticketsLeft: isPro ? 999 : Math.max(0, FREE_DAILY_TICKETS - state.ticketsUsed),
           ticketsMax: FREE_DAILY_TICKETS,
+          maxTimeBoosts: getMaxTimeBoosts(isPro),
+          studyTarget: STUDY_CORRECT_PER_TIME_BOOST,
           division: divInfo,
         },
       },
@@ -510,11 +666,11 @@ export async function POST(req: NextRequest) {
         };
       } else {
         const pool = getPoolBySubject(subject);
-        selected = shuffleCopy(pool).slice(0, BATTLE_QUESTION_COUNT);
+        const playerDiv = getDivisionForRp(battleState.rp).div;
+        selected = selectQuestionsByDivision(pool, playerDiv);
         if (selected.length < BATTLE_QUESTION_COUNT) {
           return NextResponse.json({ ok: false, error: "คลังข้อสอบไม่เพียงพอ" }, { status: 500 });
         }
-        const playerDiv = getDivisionForRp(battleState.rp).div;
         opponentInfo = buildGhostOpponent(playerDiv, selected);
       }
 
@@ -567,8 +723,14 @@ export async function POST(req: NextRequest) {
           autoAdvanceMs: 2500,
           matchToken,
           timeLimitMs: QUESTION_TIME_LIMIT_MS,
+          timeBoostExtraMs: TIME_BOOST_EXTRA_MS,
+          timeBoostMaxPerMatch: TIME_BOOST_MAX_PER_MATCH,
+          timeBoostsBag: battleState.timeBoosts,
+          maxTimeBoosts: getMaxTimeBoosts(isPro),
+          finalRoundMultiplier: FINAL_ROUND_MULTIPLIER,
           useShield: actualUseShield,
           hintsMax: FAIR_PLAY_HINTS_MAX,
+          pollsMax: FAIR_PLAY_POLLS_MAX,
           opponent: {
             name: opponentInfo.name,
             avatar: opponentInfo.avatar,
@@ -642,6 +804,148 @@ export async function POST(req: NextRequest) {
     }
 
     // =====================================================
+    // ACTION 1.6: HOURGLASS TIME BOOST (+10s, STUDY-TO-EARN CONSUMABLE)
+    // =====================================================
+    if (action === "use_time_boost") {
+      if (!user) {
+        return NextResponse.json({ ok: false, error: "กรุณาเข้าสู่ระบบเพื่อใช้นาฬิกาทรายครับ" }, { status: 401 });
+      }
+      const token = verifyMatchToken(String(body.matchToken || ""));
+      if (!token) {
+        return NextResponse.json({ ok: false, error: "เซสชันการดวลหมดอายุ กรุณาเริ่มแมตช์ใหม่" }, { status: 400 });
+      }
+      const questionId = Number(body.questionId);
+      if (!token.qIds.includes(questionId)) {
+        return NextResponse.json({ ok: false, error: "ไม่พบข้อสอบในแมตช์นี้" }, { status: 400 });
+      }
+
+      const prevBattle = normalizeBattleState(profileStats, isPro);
+      if (prevBattle.timeBoosts <= 0) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "NO_TIME_BOOSTS",
+            error: "⏳ นาฬิกาทรายหมดแล้ว! ไปฝึกทำโจทย์ถูก 5 ข้อในแท็บฝึกโจทย์เพื่อรับเพิ่มฟรี 1 ชิ้นครับ",
+          },
+          { status: 403 }
+        );
+      }
+
+      const nextTimeBoosts = Math.max(0, prevBattle.timeBoosts - 1);
+      const nextBattle: BattleProfileState = {
+        ...prevBattle,
+        timeBoosts: nextTimeBoosts,
+      };
+      const nextStats = { ...profileStats, battle: nextBattle };
+      const dbWriter = getM1ProAdminWriter(supabase);
+      if (hasProfileRow) {
+        await dbWriter
+          .from("m1pro_profiles")
+          .update({ stats_json: nextStats, updated_at: new Date().toISOString() })
+          .eq("user_id", user.id);
+      } else {
+        await dbWriter.from("m1pro_profiles").upsert(
+          {
+            user_id: user.id,
+            display_name:
+              (user.user_metadata?.full_name as string | undefined) || "นักเรียนเตรียมสอบ ม.1",
+            stats_json: nextStats,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: "user_id" }
+        );
+      }
+
+      const mid = token.mid || String(token.createdAt);
+      const boostReceipt = signTimeBoostReceipt({
+        mid,
+        qId: questionId,
+        extraMs: TIME_BOOST_EXTRA_MS,
+      });
+
+      return NextResponse.json(
+        {
+          ok: true,
+          questionId,
+          extraMs: TIME_BOOST_EXTRA_MS,
+          timeBoostsLeft: nextTimeBoosts,
+          maxTimeBoosts: getMaxTimeBoosts(isPro),
+          boostReceipt,
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    // =====================================================
+    // ACTION 1.7: AUDIENCE POLL (โพลห้องสอบ — REALISTIC 4-CHOICE STATS)
+    // =====================================================
+    if (action === "audience_poll") {
+      const token = verifyMatchToken(String(body.matchToken || ""));
+      if (!token) {
+        return NextResponse.json({ ok: false, error: "เซสชันการดวลหมดอายุ กรุณาเริ่มแมตช์ใหม่" }, { status: 400 });
+      }
+      const questionId = Number(body.questionId);
+      if (!token.qIds.includes(questionId)) {
+        return NextResponse.json({ ok: false, error: "ไม่พบข้อสอบในแมตช์นี้" }, { status: 400 });
+      }
+      const q = getQuestionById(questionId);
+      if (!q) {
+        return NextResponse.json({ ok: false, error: "ไม่พบข้อสอบ" }, { status: 404 });
+      }
+
+      // Deterministic poll per (match, question) so re-calling never leaks extra info
+      const seed = crypto
+        .createHmac("sha256", getSigningKey())
+        .update(`poll:${token.mid || token.createdAt}:${q.id}`)
+        .digest();
+
+      const isHard = Boolean(q.isTrap || q.is_boss);
+      const correctPct = isHard ? 43 + (seed[0] % 15) : 56 + (seed[0] % 17); // Hard: 43-57%, Normal: 56-72%
+      const remaining = 100 - correctPct;
+
+      const wrongIndices = [0, 1, 2, 3].filter((i) => i !== q.answerIndex);
+      const distractorPos = seed[1] % wrongIndices.length;
+      const decoyIdx = wrongIndices[distractorPos];
+      const others = wrongIndices.filter((i) => i !== decoyIdx);
+
+      // Tempting decoy gets a realistic chunk on trap questions so students still think!
+      const decoyShare = isHard
+        ? Math.min(remaining - 6, Math.max(18, Math.round(remaining * (0.52 + (seed[2] % 16) / 100))))
+        : Math.min(remaining - 6, Math.max(10, Math.round(remaining * (0.42 + (seed[2] % 16) / 100))));
+      const tail = Math.max(2, remaining - decoyShare);
+      const otherA = Math.max(1, Math.round(tail * (0.4 + (seed[3] % 25) / 100)));
+      const otherB = Math.max(1, tail - otherA);
+
+      const percentages = [0, 0, 0, 0];
+      percentages[q.answerIndex] = correctPct;
+      percentages[decoyIdx] = decoyShare;
+      percentages[others[0]] = otherA;
+      percentages[others[1]] = otherB;
+      // Ensure exact sum === 100
+      const sum = percentages.reduce((a, b) => a + b, 0);
+      if (sum !== 100) {
+        percentages[q.answerIndex] += 100 - sum;
+      }
+
+      const sampleSize = 180 + (seed[4] % 240);
+      const note = isHard
+        ? `ผลโหวตจากเพื่อนในห้องสอบ ${sampleSize} คน (ข้อนี้มีตัวลวงเนียน ลองอ่านดีๆ นะ!)`
+        : `ผลโหวตจากเพื่อนร่วมสนามสอบเข้า ม.1 จำนวน ${sampleSize} คน`;
+
+      return NextResponse.json(
+        {
+          ok: true,
+          questionId: q.id,
+          percentages,
+          sampleSize,
+          note,
+          pollsMax: FAIR_PLAY_POLLS_MAX,
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    // =====================================================
     // ACTION 2: GRADE SINGLE QUESTION IN BATTLE
     // =====================================================
     if (action === "answer") {
@@ -670,7 +974,12 @@ export async function POST(req: NextRequest) {
       const prevCombo = Math.max(0, Math.min(4, Math.floor(Number(body.prevCombo) || 0)));
       const comboStreak = isCorrect ? prevCombo + 1 : 0;
       const comboBonus = isCorrect ? getComboBonus(comboStreak) : 0;
-      const playerPoints = computeSpeedPoints(isCorrect, elapsedMs) + comboBonus;
+      const mid = token.mid || String(token.createdAt);
+      const extraMs = verifyTimeBoostReceipt(body.boostReceipt, mid, q.id);
+      const isFinalRound = stepIdx === token.qIds.length - 1;
+      const roundMultiplier = isFinalRound ? FINAL_ROUND_MULTIPLIER : 1;
+      const basePts = computeSpeedPoints(isCorrect, elapsedMs, extraMs);
+      const playerPoints = isCorrect && basePts > 0 ? (basePts + comboBonus) * roundMultiplier : 0;
       const oppStep = token.oppSteps[stepIdx];
 
       return NextResponse.json(
@@ -682,6 +991,9 @@ export async function POST(req: NextRequest) {
           playerPoints,
           comboStreak,
           comboBonus,
+          isFinalRound,
+          roundMultiplier,
+          usedTimeBoost: extraMs > 0,
           opponent: {
             picked: oppStep.picked,
             correct: oppStep.correct,
@@ -705,8 +1017,9 @@ export async function POST(req: NextRequest) {
       }
 
       const rawResults = Array.isArray(body.results)
-        ? (body.results as Array<{ questionId?: number; selectedIndex?: number | null; elapsedMs?: number }>)
+        ? (body.results as Array<{ questionId?: number; selectedIndex?: number | null; elapsedMs?: number; boostReceipt?: string | null }>)
         : [];
+      const tokenMid = token.mid || String(token.createdAt);
 
       let playerScore = 0;
       let playerCorrect = 0;
@@ -754,15 +1067,20 @@ export async function POST(req: NextRequest) {
           ans && ans.selectedIndex !== null && ans.selectedIndex !== undefined
             ? Number(ans.selectedIndex)
             : null;
-        const elapsed = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Number(ans?.elapsedMs) || QUESTION_TIME_LIMIT_MS));
+        const extraMs = verifyTimeBoostReceipt(ans?.boostReceipt, tokenMid, qId);
+        const maxAllowedMs = QUESTION_TIME_LIMIT_MS + extraMs;
+        const elapsed = Math.max(400, Math.min(maxAllowedMs, Number(ans?.elapsedMs) || maxAllowedMs));
         playerTotalMs += elapsed;
         const ok = sel !== null && sel === q.answerIndex;
+        const isFinalRound = i === token.qIds.length - 1;
+        const roundMult = isFinalRound ? FINAL_ROUND_MULTIPLIER : 1;
         if (ok) {
           currentCombo += 1;
           if (currentCombo > maxCombo) maxCombo = currentCombo;
           const bonus = getComboBonus(currentCombo);
-          totalComboBonus += bonus;
-          const pts = computeSpeedPoints(true, elapsed) + bonus;
+          totalComboBonus += bonus * roundMult;
+          const basePts = computeSpeedPoints(true, elapsed, extraMs);
+          const pts = basePts > 0 ? (basePts + bonus) * roundMult : 0;
           playerTimes.push(elapsed);
           playerPointsArr.push(pts);
           playerCorrect++;
@@ -814,12 +1132,14 @@ export async function POST(req: NextRequest) {
 
       let nextWinStreak = prevBattle.winStreak;
       let rpDelta = 0;
+      let giantKillerBonus = 0;
       let shieldTriggered = false;
       let nextShields = prevBattle.shields;
 
       if (outcome === "win") {
         nextWinStreak = prevBattle.winStreak + 1;
-        rpDelta = nextWinStreak >= 3 ? 30 : 25;
+        giantKillerBonus = token.oppDiv < prevDiv.div ? GIANT_KILLER_RP_BONUS : 0;
+        rpDelta = (nextWinStreak >= 3 ? 30 : 25) + giantKillerBonus;
       } else if (outcome === "draw") {
         rpDelta = 8;
       } else {
@@ -945,6 +1265,7 @@ export async function POST(req: NextRequest) {
           opponentScore,
           opponentCorrect,
           rpDelta,
+          giantKillerBonus,
           shieldTriggered,
           promoted,
           prevDiv,
@@ -956,6 +1277,8 @@ export async function POST(req: NextRequest) {
             ...finalBattle,
             ticketsLeft: isPro ? 999 : Math.max(0, FREE_DAILY_TICKETS - finalBattle.ticketsUsed),
             ticketsMax: FREE_DAILY_TICKETS,
+            maxTimeBoosts: getMaxTimeBoosts(isPro),
+            studyTarget: STUDY_CORRECT_PER_TIME_BOOST,
             division: nextDiv,
           },
         },
@@ -968,10 +1291,10 @@ export async function POST(req: NextRequest) {
     // =====================================================
     if (action === "claim_quest") {
       const questId = String(body.questId || "").trim();
-      const validQuests: Record<string, { check: (q: BattleQuestsState) => boolean; rp: number; shields: number; label: string }> = {
-        play1: { check: (q) => q.played >= 1, rp: 10, shields: 0, label: "+10 RP โบนัส" },
-        fast1: { check: (q) => q.fastCorrect >= 1, rp: 15, shields: 0, label: "+15 RP โบนัส" },
-        win2: { check: (q) => q.wins >= 2, rp: 0, shields: 1, label: "🛡️ โล่กันตกฟรี +1 ใบ" },
+      const validQuests: Record<string, { check: (q: BattleQuestsState) => boolean; rp: number; shields: number; timeBoosts: number; label: string }> = {
+        play1: { check: (q) => q.played >= 1, rp: 10, shields: 0, timeBoosts: 0, label: "+10 RP โบนัส" },
+        fast1: { check: (q) => q.fastCorrect >= 1, rp: 15, shields: 0, timeBoosts: 1, label: "+15 RP + ⏳ นาฬิกาทราย +1" },
+        win2: { check: (q) => q.wins >= 2, rp: 0, shields: 1, timeBoosts: 0, label: "🛡️ โล่กันตกฟรี +1 ใบ" },
       };
       const def = validQuests[questId];
       if (!def) {
@@ -989,10 +1312,12 @@ export async function POST(req: NextRequest) {
 
         const nextRp = prevBattle.rp + def.rp;
         const nextShields = prevBattle.shields + def.shields;
+        const nextTimeBoosts = Math.min(getMaxTimeBoosts(isPro), prevBattle.timeBoosts + def.timeBoosts);
         const nextBattle: BattleProfileState = {
           ...prevBattle,
           rp: nextRp,
           shields: nextShields,
+          timeBoosts: nextTimeBoosts,
           quests: {
             ...prevBattle.quests,
             claimed: [...prevBattle.quests.claimed, questId],
@@ -1028,6 +1353,8 @@ export async function POST(req: NextRequest) {
               ...nextBattle,
               ticketsLeft: isPro ? 999 : Math.max(0, FREE_DAILY_TICKETS - nextBattle.ticketsUsed),
               ticketsMax: FREE_DAILY_TICKETS,
+              maxTimeBoosts: getMaxTimeBoosts(isPro),
+              studyTarget: STUDY_CORRECT_PER_TIME_BOOST,
               division: nextDiv,
             },
           },

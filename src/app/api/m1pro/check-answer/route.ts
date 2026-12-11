@@ -9,11 +9,13 @@ import {
 import {
   GUEST_DAILY_SINGLE_LIMIT,
   applyDailyStudyStreak,
+  applyStudyCorrectForTimeBoost,
   extractServerAnsweredToday,
   getThaiDateKey,
   isProActive,
   readGuestQuotaCookie,
   writeGuestQuotaCookie,
+  type StudyTimeBoostReward,
 } from "@/utils/m1pro/quotaCookie";
 
 export const runtime = "nodejs";
@@ -470,6 +472,8 @@ export async function POST(req: NextRequest) {
     } | null = null;
 
     const isBossMode = body.mode === "boss";
+    const isCorrect = selectedIndex === q.answerIndex;
+    let studyReward: StudyTimeBoostReward | null = null;
 
     if (!isPro && !isBossMode) {
       if (user) {
@@ -521,8 +525,14 @@ export async function POST(req: NextRequest) {
               nextMilestone: streakRes.nextMilestone,
               reward: streakRes.reward,
             };
+            let mergedStats: Record<string, unknown> = streakRes.nextStats;
+            if (isCorrect) {
+              const tbRes = applyStudyCorrectForTimeBoost(mergedStats, false);
+              mergedStats = tbRes.nextStats;
+              studyReward = tbRes.reward;
+            }
             const updatedStats = {
-              ...streakRes.nextStats,
+              ...mergedStats,
               answered_today: { date: today, ids: nextAnsweredIds },
             };
 
@@ -619,7 +629,9 @@ export async function POST(req: NextRequest) {
         };
       }
     } else if (user && supabase) {
-      // PRO members & Boss Raid players also update Study Streak & auto-award Milestone Rewards on their first answer of the day!
+      // PRO members & Boss Raid players also update Study Streak + earn Study-to-Earn Hourglass (+10s) items!
+      const answeredTodayIds = extractServerAnsweredToday(profile?.stats_json, today);
+      const isServerReview = answeredTodayIds.includes(questionId);
       const streakRes = applyDailyStudyStreak(profile?.stats_json, today);
       streakUpdate = {
         streak: streakRes.streak,
@@ -629,19 +641,28 @@ export async function POST(req: NextRequest) {
         nextMilestone: streakRes.nextMilestone,
         reward: streakRes.reward,
       };
-      if (streakRes.changed && profile) {
+      let mergedStats: Record<string, unknown> = streakRes.nextStats;
+      let shouldWrite = streakRes.changed;
+      if (isCorrect && !isServerReview) {
+        const tbRes = applyStudyCorrectForTimeBoost(mergedStats, isPro);
+        mergedStats = {
+          ...tbRes.nextStats,
+          answered_today: { date: today, ids: [...answeredTodayIds, questionId].slice(-600) },
+        };
+        studyReward = tbRes.reward;
+        shouldWrite = true;
+      }
+      if (shouldWrite && profile) {
         const dbWriter = getM1ProAdminWriter(supabase);
         await dbWriter
           .from("m1pro_profiles")
           .update({
-            stats_json: streakRes.nextStats,
+            stats_json: mergedStats,
             updated_at: new Date().toISOString(),
           })
           .eq("user_id", user.id);
       }
     }
-
-    const isCorrect = selectedIndex === q.answerIndex;
 
     const singleRes = NextResponse.json(
       {
@@ -653,6 +674,7 @@ export async function POST(req: NextRequest) {
         aiExplanation: q.aiExplanation,
         quota: quotaInfo,
         streakUpdate,
+        studyReward,
       },
       {
         status: 200,

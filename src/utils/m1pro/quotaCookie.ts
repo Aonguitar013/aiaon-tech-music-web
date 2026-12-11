@@ -406,3 +406,94 @@ export function extractServerAnsweredToday(
   if (rec.date !== today) return [];
   return sanitizeIdList(rec.ids, 300);
 }
+
+export const STUDY_CORRECT_PER_TIME_BOOST = 5;
+export const DEFAULT_STARTER_TIME_BOOSTS = 2;
+export const MAX_TIME_BOOSTS_FREE = 5;
+export const MAX_TIME_BOOSTS_PRO = 10;
+
+export interface StudyTimeBoostReward {
+  timeBoosts: number;
+  maxTimeBoosts: number;
+  studyProgress: number;
+  targetProgress: number;
+  earnedNow: boolean;
+  capped: boolean;
+}
+
+export function getMaxTimeBoosts(isPro: boolean): number {
+  return isPro ? MAX_TIME_BOOSTS_PRO : MAX_TIME_BOOSTS_FREE;
+}
+
+export function applyStudyCorrectForTimeBoost(
+  statsJson: unknown,
+  isPro: boolean
+): {
+  nextStats: Record<string, unknown>;
+  reward: StudyTimeBoostReward;
+  changed: boolean;
+} {
+  const root: Record<string, unknown> =
+    statsJson && typeof statsJson === "object"
+      ? { ...(statsJson as Record<string, unknown>) }
+      : {};
+  const existingBattle: Record<string, unknown> =
+    root.battle && typeof root.battle === "object"
+      ? { ...(root.battle as Record<string, unknown>) }
+      : {};
+
+  const maxTimeBoosts = getMaxTimeBoosts(isPro);
+  const currentBoosts =
+    typeof existingBattle.timeBoosts === "number" &&
+    Number.isFinite(existingBattle.timeBoosts)
+      ? Math.max(0, Math.floor(existingBattle.timeBoosts))
+      : DEFAULT_STARTER_TIME_BOOSTS;
+  const currentProgress =
+    typeof existingBattle.studyProgress === "number" &&
+    Number.isFinite(existingBattle.studyProgress)
+      ? Math.max(0, Math.min(STUDY_CORRECT_PER_TIME_BOOST - 1, Math.floor(existingBattle.studyProgress)))
+      : 0;
+
+  if (currentBoosts >= maxTimeBoosts) {
+    return {
+      nextStats: root,
+      reward: {
+        timeBoosts: currentBoosts,
+        maxTimeBoosts,
+        studyProgress: currentProgress,
+        targetProgress: STUDY_CORRECT_PER_TIME_BOOST,
+        earnedNow: false,
+        capped: true,
+      },
+      changed: false,
+    };
+  }
+
+  let nextProgress = currentProgress + 1;
+  let nextBoosts = currentBoosts;
+  let earnedNow = false;
+  if (nextProgress >= STUDY_CORRECT_PER_TIME_BOOST) {
+    nextBoosts = Math.min(maxTimeBoosts, currentBoosts + 1);
+    nextProgress = 0;
+    earnedNow = true;
+  }
+
+  root.battle = {
+    ...existingBattle,
+    timeBoosts: nextBoosts,
+    studyProgress: nextProgress,
+  };
+
+  return {
+    nextStats: root,
+    reward: {
+      timeBoosts: nextBoosts,
+      maxTimeBoosts,
+      studyProgress: nextProgress,
+      targetProgress: STUDY_CORRECT_PER_TIME_BOOST,
+      earnedNow,
+      capped: nextBoosts >= maxTimeBoosts,
+    },
+    changed: true,
+  };
+}
