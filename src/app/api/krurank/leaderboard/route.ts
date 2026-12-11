@@ -1,6 +1,19 @@
 import { NextResponse } from "next/server";
 import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/server";
+import {
+  computeEffectiveStudyStreak,
+  isProActive,
+} from "@/utils/krurank/quotaCookie";
+
+interface RawBattleStats {
+  rp?: number;
+  wins?: number;
+  losses?: number;
+  draws?: number;
+  winStreak?: number;
+  bestStreak?: number;
+}
 
 interface RawProfileRow {
   user_id: string;
@@ -8,21 +21,46 @@ interface RawProfileRow {
   major: string | null;
   area: string | null;
   is_pro: boolean | null;
-  stats_json: { answered?: number; correct?: number; streak?: number } | null;
+  stats_json: {
+    answered?: number;
+    correct?: number;
+    streak?: number;
+    lastStreakDate?: string;
+    proExpiresAt?: string;
+    battle?: RawBattleStats;
+  } | null;
 }
 
+/** KruRank Engine V2 Division ladder (ตรงกับ /api/krurank/battle: Div 5 → Div 1) */
+function getBattleDivNumber(rp: number): number {
+  if (rp >= 700) return 1;
+  if (rp >= 450) return 2;
+  if (rp >= 250) return 3;
+  if (rp >= 100) return 4;
+  return 5;
+}
+
+function toSafeInt(value: unknown): number {
+  return Math.max(0, Math.floor(Number(value) || 0));
+}
+
+/** อวตารประจำ 14 วิชาเอก (ครบทุกเอกตาม dropdown สนามสอบครูผู้ช่วย) */
 const MAJOR_AVATAR: Record<string, string> = {
   เอกดนตรีสากล: "🎵",
   เอกปฐมวัย: "🧸",
   เอกภาษาไทย: "📖",
   เอกคณิตศาสตร์: "📐",
-  เอกภาษาอังกฤษ: "🇬🇧",
   เอกคอมพิวเตอร์: "💻",
-  เอกวิทยาศาสตร์: "🔬",
+  เอกภาษาอังกฤษ: "🇬🇧",
   เอกสังคมศึกษา: "🏛️",
+  เอกวิทยาศาสตร์: "🔬",
+  เอกวิทยาศาสตร์ทั่วไป: "🔬",
   เอกพลศึกษา: "🏃",
-  เอกศิลปศึกษา: "🎨",
   เอกประถมศึกษา: "🧑‍🏫",
+  เอกศิลปศึกษา: "🎨",
+  เอกดนตรีไทย: "🪕",
+  เอกนาฏศิลป์: "💃",
+  เอกภาษาจีน: "🀄",
 };
 
 export async function GET() {
@@ -47,7 +85,7 @@ export async function GET() {
     const { data, error } = await queryClient
       .from("krurank_profiles")
       .select("user_id, display_name, major, area, is_pro, stats_json")
-      .limit(200);
+      .limit(300);
 
     if (error || !Array.isArray(data)) {
       console.error("[KruRank Leaderboard] Query error:", error?.message);
@@ -57,16 +95,25 @@ export async function GET() {
       );
     }
 
-    const entries = (data as RawProfileRow[])
+    const allEntries = (data as RawProfileRow[])
       .map((row) => {
-        const answered = Math.max(0, Number(row.stats_json?.answered) || 0);
-        const correct = Math.max(
-          0,
-          Math.min(answered, Number(row.stats_json?.correct) || 0)
-        );
-        const streak = Math.max(1, Number(row.stats_json?.streak) || 1);
+        const answered = toSafeInt(row.stats_json?.answered);
+        const correct = Math.min(answered, toSafeInt(row.stats_json?.correct));
+        // Server-authoritative Study Streak (Asia/Bangkok) — ขาดซ้อมเกิน 1 วัน = 0 อัตโนมัติ
+        const streak = computeEffectiveStudyStreak(row.stats_json).streak;
         const scoreRate =
           answered > 0 ? Math.round((correct / answered) * 1000) / 10 : 0;
+
+        // 1v1 Ranked Battle stats (Zero-Migration: stats_json.battle)
+        const b = row.stats_json?.battle;
+        const battleRp = toSafeInt(b?.rp);
+        const battleWins = toSafeInt(b?.wins);
+        const battleLosses = toSafeInt(b?.losses);
+        const battleDraws = toSafeInt(b?.draws);
+        const battleMatches = battleWins + battleLosses + battleDraws;
+        const battleWinStreak = toSafeInt(b?.winStreak);
+        const battleDiv = getBattleDivNumber(battleRp);
+
         const major = (row.major || "เอกดนตรีสากล").trim();
         const area = (row.area || "สพม.สงขลา สตูล").trim();
         const displayName = (row.display_name || "คุณครู").trim().slice(0, 60);
@@ -80,7 +127,14 @@ export async function GET() {
           totalCorrect: correct,
           totalAnswered: answered,
           streak,
-          isVIP: Boolean(row.is_pro),
+          battleRp,
+          battleWins,
+          battleLosses,
+          battleDraws,
+          battleMatches,
+          battleWinStreak,
+          battleDiv,
+          isVIP: isProActive(row),
           isCurrentPlayer: Boolean(user && row.user_id === user.id),
           avatar: MAJOR_AVATAR[major] || "👩‍🏫",
           badge:
@@ -91,18 +145,42 @@ export async function GET() {
                 : "เริ่มต้นซ้อมสอบ",
         };
       })
-      .filter((entry) => entry.totalAnswered > 0)
+      .filter(
+        (entry) =>
+          entry.totalAnswered > 0 || entry.battleMatches > 0 || entry.battleRp > 0
+      );
+
+    // Dual-Tab: รวม Top 100 ความแม่นยำ + Top 100 Battle RP (ไม่ตกหล่นนักดวลที่ยังซ้อมน้อย)
+    const accuracyTop = [...allEntries]
+      .filter((e) => e.totalAnswered > 0)
       .sort(
         (a, b) =>
           b.scoreRate - a.scoreRate ||
           b.totalCorrect - a.totalCorrect ||
-          b.totalAnswered - a.totalAnswered
+          b.battleRp - a.battleRp
       )
-      .slice(0, 50)
-      .map((entry, idx) => ({
-        ...entry,
-        rank: idx + 1,
-      }));
+      .slice(0, 100);
+    const battleTop = [...allEntries]
+      .filter((e) => e.battleMatches > 0 || e.battleRp > 0)
+      .sort(
+        (a, b) =>
+          b.battleRp - a.battleRp ||
+          b.battleWins - a.battleWins ||
+          b.battleWinStreak - a.battleWinStreak ||
+          b.scoreRate - a.scoreRate
+      )
+      .slice(0, 100);
+
+    const accuracyRank = new Map(accuracyTop.map((e, i) => [e.id, i + 1]));
+    const battleRank = new Map(battleTop.map((e, i) => [e.id, i + 1]));
+    const merged = new Map<string, (typeof allEntries)[number]>();
+    [...accuracyTop, ...battleTop].forEach((e) => merged.set(e.id, e));
+
+    const entries = Array.from(merged.values()).map((entry) => ({
+      ...entry,
+      rank: accuracyRank.get(entry.id) ?? null,
+      battleRank: battleRank.get(entry.id) ?? null,
+    }));
 
     return NextResponse.json(
       {
