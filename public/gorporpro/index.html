@@ -987,9 +987,19 @@
         <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] mt-1">
           ทำเนียบว่าที่ข้าราชการ ก.พ.คนต่อไป
         </h2>
-        <p class="text-xs sm:text-sm text-[#475569] mt-1">
-          จัดอันดับคะแนน ความแม่นยำ และสถิติซ้อมต่อเนื่องทั่วประเทศ
+        <p id="leaderboardSubtitle" class="text-xs sm:text-sm text-[#475569] mt-1">
+          จัดอันดับแรงก์ดวล 1v1 (Division 5→1) สดจากผู้เตรียมสอบ ก.พ. ภาค ก ทั่วประเทศ
         </p>
+      </div>
+
+      <!-- Dual-Tab Leaderboard Mode Switcher (1v1 Battle RP vs Overall Accuracy) -->
+      <div class="grid grid-cols-2 gap-1.5 bg-[#FAF8F5] p-1.5 rounded-2xl border border-[#CBD5E1] shadow-xs" role="tablist" aria-label="เลือกประเภททำเนียบจัดอันดับ">
+        <button type="button" role="tab" aria-selected="true" aria-controls="leaderboardList" onclick="switchLeaderboardMode('battle')" id="lbModeBtn-battle" class="touch-btn min-h-[44px] px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#1E3A8A] text-white shadow-xs transition-all whitespace-nowrap">
+          🏆 ทำเนียบดวล 1v1 (RP)
+        </button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="leaderboardList" onclick="switchLeaderboardMode('accuracy')" id="lbModeBtn-accuracy" class="touch-btn min-h-[44px] px-2 rounded-xl text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] hover:bg-white transition-all whitespace-nowrap">
+          🎯 ความแม่นยำรวม
+        </button>
       </div>
 
       <!-- Filter Pills -->
@@ -1025,17 +1035,23 @@
             <div class="text-sm font-bold text-[#0F172A] flex items-center gap-1.5 flex-wrap">
               <span id="stickyPlayerName" class="truncate">ผู้เตรียมสอบ ก.พ. (คุณเอง)</span>
               <span id="stickyPlayerProBadge" class="hidden inline-flex items-center gap-0.5 text-[11px] bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] text-[#78350F] border border-[#D4AF37]/70 px-2 py-0.5 rounded-full font-extrabold">👑 PRO</span>
-              <span id="stickyPlayerMajor" class="text-xs bg-white border border-[#BFDBFE] px-2 py-0.5 rounded-full text-[#172554] font-semibold">ดนตรีสากล</span>
+              <span id="stickyPlayerMajor" class="text-xs bg-white border border-[#BFDBFE] px-2 py-0.5 rounded-full text-[#172554] font-semibold">ปริญญาตรี</span>
               <button type="button" onclick="openProfileModal()" class="touch-btn min-h-[44px] px-2.5 -my-2 inline-flex items-center text-xs text-[#1E3A8A] hover:underline font-semibold">✏️ แก้ไข</button>
             </div>
-            <div class="text-xs text-[#475569] mt-0.5">
-              แม่นยำ <span id="stickyPlayerAcc" class="text-emerald-700 font-bold font-num tabular-nums">0%</span> (ถูก <span id="stickyPlayerCorrect" class="font-num tabular-nums font-bold">0/0</span> ข้อ) • <span id="stickyPlayerArea">สอบ ก.พ. ภาค ก (e-Exam)</span>
+            <div id="stickyPlayerStatLine" class="hidden text-xs text-[#475569] mt-0.5">
+              แม่นยำ <span id="stickyPlayerAcc" class="text-emerald-700 font-bold font-num tabular-nums">0%</span> (ถูก <span id="stickyPlayerCorrect" class="font-num tabular-nums font-bold">0/0</span> ข้อ) • 🔥 <span id="stickyPlayerStreak" class="font-num tabular-nums font-bold">0</span> วัน
             </div>
+            <div id="stickyPlayerBattleLine" class="text-xs text-[#475569] mt-1 flex items-center gap-1.5 flex-wrap">
+              <span id="stickyPlayerDivBadge" data-div="5" class="division-tier-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap">🥉 Div 5</span>
+              <span id="stickyPlayerBattleRp" class="font-extrabold text-[#0F172A] font-num tabular-nums">0 RP</span>
+              <span id="stickyPlayerBattleRecord" class="text-[#475569] font-num tabular-nums">• ชนะ 0 แพ้ 0</span>
+            </div>
+            <div class="text-[11px] text-[#64748B] mt-0.5 truncate">📍 <span id="stickyPlayerArea">สอบ ก.พ. ภาค ก (e-Exam)</span></div>
             <div id="stickyPlayerPodiumHint" class="hidden text-[11px] text-[#172554] font-semibold mt-0.5"></div>
           </div>
         </div>
-        <button type="button" onclick="switchTab('quiz')" class="touch-btn min-h-[44px] bg-[#1E3A8A] hover:bg-[#172554] text-white text-xs font-bold px-3.5 rounded-xl shadow-xs flex-shrink-0">
-          ไต่อันดับ 🔥
+        <button type="button" id="stickyPlayerActionBtn" onclick="handleStickyLeaderboardAction()" class="touch-btn min-h-[44px] bg-[#1E3A8A] hover:bg-[#172554] text-white text-xs font-bold px-3 rounded-xl shadow-xs flex-shrink-0 whitespace-nowrap">
+          ⚔️ ดวลไต่แรงก์
         </button>
       </div>
 
@@ -2595,6 +2611,7 @@
     let isUserPro = false;
     let selectedAmount = 199;
     let currentLeaderboardFilter = 'all';
+    let currentLeaderboardMode = 'battle';
     let answeredCurrent = false;
     let isAdvancingQuestion = false;
     let quizCategoryRequestSeq = 0;
@@ -2947,6 +2964,58 @@
       currentP.totalAnswered = myStats.answered || 0;
       currentP.streak = userStreak;
       currentP.isVIP = Boolean(isUserPro);
+      const snap = getMyGpBattleSnapshot();
+      currentP.battleRp = snap.rp;
+      currentP.battleWins = snap.wins;
+      currentP.battleLosses = snap.losses;
+      currentP.battleDraws = snap.draws;
+      currentP.battleMatches = snap.matches;
+      currentP.battleWinStreak = snap.winStreak;
+      currentP.battleBestStreak = snap.bestStreak;
+      currentP.battleDiv = getGpDivInfo(snap.rp).div;
+    }
+    // --- 1v1 Battle snapshot (TDZ-safe: gpBattleProfile ถูกประกาศด้านล่างสคริปต์) ---
+    function getMyGpBattleSnapshot() {
+      let b = null;
+      try { b = gpBattleProfile; } catch (_) { b = null; }
+      const n = (v) => Math.max(0, Math.floor(Number(v) || 0));
+      const rp = n(b && b.rp);
+      const wins = n(b && b.wins);
+      const losses = n(b && b.losses);
+      const draws = n(b && b.draws);
+      return {
+        rp,
+        wins,
+        losses,
+        draws,
+        matches: wins + losses + draws,
+        winStreak: n(b && b.winStreak),
+        bestStreak: n(b && b.bestStreak)
+      };
+    }
+    function getGpDivInfo(rp) {
+      const v = Math.max(0, Number(rp) || 0);
+      if (v >= 700) return { div: 1, icon: '👑', tier: 'ว่าที่ข้าราชการท็อป ก.พ.' };
+      if (v >= 450) return { div: 2, icon: '💎', tier: 'ผู้เชี่ยวชาญ ก.พ. (Platinum)' };
+      if (v >= 250) return { div: 3, icon: '🥇', tier: 'ตัวเต็งภาค ก (Gold)' };
+      if (v >= 100) return { div: 4, icon: '🥈', tier: 'ผู้ผ่านเกณฑ์พื้นฐาน (Silver)' };
+      return { div: 5, icon: '🥉', tier: 'ผู้เตรียมสอบ ก.พ. (Bronze)' };
+    }
+    function sortByBattleRp(a, b) {
+      return (b.battleRp || 0) - (a.battleRp || 0)
+        || (b.battleWins || 0) - (a.battleWins || 0)
+        || (b.battleWinStreak || 0) - (a.battleWinStreak || 0)
+        || (b.scoreRate || 0) - (a.scoreRate || 0);
+    }
+    function myBattleRank() {
+      syncCurrentPlayerLeaderboardEntry();
+      const snap = getMyGpBattleSnapshot();
+      if (snap.matches <= 0 && snap.rp <= 0) return null;
+      const all = [...MOCK_LEADERBOARD]
+        .filter(p => (p.battleMatches || 0) > 0 || (p.battleRp || 0) > 0)
+        .sort(sortByBattleRp);
+      const idx = all.findIndex(p => p.isCurrentPlayer);
+      return idx >= 0 ? idx + 1 : null;
     }
     function myOverallRank() {
       syncCurrentPlayerLeaderboardEntry();
@@ -4191,7 +4260,35 @@
       }, 350);
     }
 
-    // --- LEADERBOARD LOGIC ---
+    // --- LEADERBOARD LOGIC (Dual-Tab: 1v1 Battle RP + Overall Accuracy) ---
+    function switchLeaderboardMode(mode) {
+      currentLeaderboardMode = mode === 'accuracy' ? 'accuracy' : 'battle';
+      ['battle', 'accuracy'].forEach(m => {
+        const btn = document.getElementById(`lbModeBtn-${m}`);
+        if (!btn) return;
+        const active = m === currentLeaderboardMode;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'touch-btn min-h-[44px] px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#1E3A8A] text-white shadow-xs transition-all whitespace-nowrap'
+          : 'touch-btn min-h-[44px] px-2 rounded-xl text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] hover:bg-white transition-all whitespace-nowrap';
+      });
+      const subEl = document.getElementById('leaderboardSubtitle');
+      if (subEl) {
+        subEl.innerText = currentLeaderboardMode === 'battle'
+          ? 'จัดอันดับแรงก์ดวล 1v1 (Division 5→1) สดจากผู้เตรียมสอบ ก.พ. ภาค ก ทั่วประเทศ'
+          : 'จัดอันดับความแม่นยำ จำนวนข้อที่ทำถูก และสถิติซ้อมต่อเนื่องทั่วประเทศ';
+      }
+      renderLeaderboard(currentLeaderboardFilter);
+    }
+
+    function handleStickyLeaderboardAction() {
+      if (currentLeaderboardMode === 'battle') {
+        switchTab('lobby');
+      } else {
+        switchTab('quiz');
+      }
+    }
+
     function switchLeaderboardFilter(filter) {
       currentLeaderboardFilter = filter;
       ['all', 'major', 'area'].forEach(f => {
@@ -4209,6 +4306,7 @@
       syncCurrentPlayerLeaderboardEntry();
       updateStickyStats();
 
+      const isBattleMode = currentLeaderboardMode === 'battle';
       const MIN_PODIUM_ANSWERED = 15;
       let list = [...MOCK_LEADERBOARD];
 
@@ -4218,14 +4316,21 @@
         list = list.filter(item => item.area.includes(candidateArea.substring(0, 4)) || item.isCurrentPlayer);
       }
 
-      const qualifiedList = list
-        .filter(item => (item.totalAnswered || 0) >= MIN_PODIUM_ANSWERED)
-        .sort((a, b) => b.scoreRate - a.scoreRate || b.totalCorrect - a.totalCorrect)
-        .map((p, i) => ({ ...p, rank: i + 1 }));
+      const qualifiedList = isBattleMode
+        ? list
+            .filter(item => (item.battleMatches || 0) > 0 || (item.battleRp || 0) > 0)
+            .sort(sortByBattleRp)
+            .map((p, i) => ({ ...p, rank: i + 1 }))
+        : list
+            .filter(item => (item.totalAnswered || 0) >= MIN_PODIUM_ANSWERED)
+            .sort((a, b) => b.scoreRate - a.scoreRate || b.totalCorrect - a.totalCorrect || (b.streak || 0) - (a.streak || 0))
+            .map((p, i) => ({ ...p, rank: i + 1 }));
 
-      const practicingList = list
-        .filter(item => (item.totalAnswered || 0) < MIN_PODIUM_ANSWERED && !item.isCurrentPlayer && (item.totalAnswered || 0) > 0)
-        .sort((a, b) => b.totalAnswered - a.totalAnswered || b.scoreRate - a.scoreRate);
+      const practicingList = isBattleMode
+        ? []
+        : list
+            .filter(item => (item.totalAnswered || 0) < MIN_PODIUM_ANSWERED && !item.isCurrentPlayer && (item.totalAnswered || 0) > 0)
+            .sort((a, b) => b.totalAnswered - a.totalAnswered || b.scoreRate - a.scoreRate);
 
       const podium = document.getElementById('podiumContainer');
       podium.innerHTML = '';
@@ -4233,13 +4338,24 @@
 
       if (top3.length === 0) {
         podium.className = 'pt-1';
-        podium.innerHTML = `
+        podium.innerHTML = isBattleMode
+          ? `
+          <div class="editorial-card rounded-2xl p-4 bg-[#FFFDF7] border border-dashed border-[#FDE68A] text-center text-xs text-[#78350F] space-y-2">
+            <div class="text-2xl" aria-hidden="true">⚔️</div>
+            <div class="font-extrabold text-[#92400E]">ทำเนียบดวล 1v1 • Division 5→1 (RP)</div>
+            <div class="text-[#475569]">ยังไม่มีผู้ลงสนามดวลในตัวกรองนี้ — ลงดวลแมตช์แรกเพื่อปักหมุดอันดับ #1 ของว่าที่ข้าราชการ ก.พ. ได้เลยครับ</div>
+            <button type="button" onclick="switchTab('lobby')" class="touch-btn min-h-[44px] px-4 py-1.5 rounded-xl bg-[#1E3A8A] hover:bg-[#172554] text-white font-extrabold text-xs shadow-xs">
+              ⚔️ เข้าสนามดวล 1v1 →
+            </button>
+          </div>
+          `
+          : `
           <div class="editorial-card rounded-2xl p-4 bg-[#FFFDF7] border border-dashed border-[#FDE68A] text-center text-xs text-[#78350F] space-y-1">
             <div class="text-xl" aria-hidden="true">🏆</div>
             <div class="font-extrabold text-[#92400E]">เกณฑ์ขึ้นโพเดียมทำเนียบประเทศ: ซ้อมครบ 15 ข้อขึ้นไป</div>
             <div class="text-[#475569]">ยังไม่มีผู้สอบครบ 15 ข้อในตัวกรองนี้ — ซ้อมครบ 15 ข้อเป็นคนแรกเพื่อขึ้นครองอันดับ #1 ได้เลยครับ!</div>
           </div>
-        `;
+          `;
       } else {
         podium.className = 'grid grid-cols-3 gap-2.5 pt-2';
         const podiumOrder = [top3[1], top3[0], top3[2]];
@@ -4252,7 +4368,7 @@
             const emptyCol = document.createElement('div');
             emptyCol.className = 'flex flex-col items-center justify-end text-center min-w-0 opacity-60';
             emptyCol.innerHTML = `
-              <div class="text-[11px] text-[#64748B] font-semibold mb-1.5">ว่าง (ครบ 15 ข้อ)</div>
+              <div class="text-[11px] text-[#64748B] font-semibold mb-1.5">${isBattleMode ? 'ว่าง (ดวล 1 แมตช์)' : 'ว่าง (ครบ 15 ข้อ)'}</div>
               <div class="w-full ${heights[idx]} bg-white/70 border border-dashed border-[#CBD5E1] rounded-t-2xl flex flex-col items-center justify-center p-2">
                 <span class="text-xl">${medals[idx]}</span>
                 <span class="text-[11px] font-bold text-[#64748B] mt-1">อันดับ ${ranks[idx]}</span>
@@ -4269,12 +4385,19 @@
             : (player.isVIP
               ? 'bg-gradient-to-b from-[#FFFDF7] to-[#FEF9EB] border border-[#E7C97A] shadow-xs'
               : 'bg-white border border-[#E2E8F0] shadow-xs');
+          const divInfo = getGpDivInfo(player.battleRp || 0);
+          const metricHtml = isBattleMode
+            ? `<span data-div="${divInfo.div}" class="division-tier-badge inline-flex items-center gap-0.5 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full mb-1 whitespace-nowrap">${divInfo.icon} Div ${divInfo.div}</span>
+               <div class="text-xs text-[#172554] font-extrabold mb-0.5 font-num tabular-nums">${player.battleRp || 0} RP</div>
+               <div class="text-[10px] text-[#475569] mb-1.5 font-num tabular-nums truncate w-full">ชนะ ${player.battleWins || 0} • แพ้ ${player.battleLosses || 0}</div>`
+            : `<div class="text-xs text-[#172554] font-extrabold mb-0.5 font-num tabular-nums">${player.scoreRate}%</div>
+               <div class="text-[10px] text-[#475569] mb-1.5 font-num tabular-nums truncate w-full">ถูก ${player.totalCorrect || 0} ข้อ • 🔥 ${player.streak || 0}</div>`;
           col.innerHTML = `
             <div class="text-xs mb-0.5 font-bold truncate w-full ${isFirst || player.isVIP ? 'text-[#92400E]' : 'text-[#0F172A]'}">
               ${player.avatar} ${player.name.split(' ')[0]}
             </div>
             ${player.isVIP ? '<span class="inline-flex items-center gap-0.5 text-[10px] bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] text-[#78350F] border border-[#D4AF37]/70 px-1.5 py-0.2 rounded-full font-extrabold mb-1">👑 PRO</span>' : ''}
-            <div class="text-xs text-[#172554] font-extrabold mb-1.5 font-num tabular-nums">${player.scoreRate}%</div>
+            ${metricHtml}
             <div class="w-full ${heights[idx]} ${podiumSurface} rounded-t-2xl flex flex-col items-center justify-center p-2">
               <span class="text-2xl">${medals[idx]}</span>
               <span class="text-xs font-bold text-[#0F172A] mt-1">อันดับ ${ranks[idx]}</span>
@@ -4305,6 +4428,17 @@
           ? `ถูก ${player.totalCorrect}/${player.totalAnswered} ข้อ`
           : (player.totalCorrect > 0 ? `ถูก ${player.totalCorrect} ข้อ` : 'ยังไม่ได้ซ้อม');
 
+        const divInfo = getGpDivInfo(player.battleRp || 0);
+        const showDivPill = isBattleMode || (player.battleRp || 0) > 0;
+        const divPillHtml = showDivPill
+          ? `<span data-div="${divInfo.div}" class="division-tier-badge text-[10px] font-extrabold px-1.5 py-0.5 rounded-full whitespace-nowrap">${divInfo.icon} D${divInfo.div}</span>`
+          : '';
+        const rightColHtml = isBattleMode
+          ? `<div class="font-extrabold ${isVip ? 'text-[#92400E]' : 'text-[#172554]'} text-sm font-num tabular-nums">${player.battleRp || 0} RP</div>
+             <div class="text-[11px] text-[#475569] font-num tabular-nums whitespace-nowrap">ชนะ ${player.battleWins || 0} • แพ้ ${player.battleLosses || 0}${(player.battleWinStreak || 0) >= 2 ? ` • 🔥×${player.battleWinStreak}` : ''}</div>`
+          : `<div class="font-extrabold ${isVip ? 'text-[#92400E]' : 'text-[#172554]'} text-sm font-num tabular-nums">${player.scoreRate}%</div>
+             <div class="text-[11px] text-[#475569] font-num tabular-nums whitespace-nowrap">${countLabel} • 🔥 ${player.streak || 0} วัน</div>`;
+
         item.innerHTML = `
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="font-extrabold ${isVip ? 'text-[#92400E]' : 'text-[#475569]'} w-6 text-center font-num tabular-nums flex-shrink-0">${player.rank}</span>
@@ -4312,6 +4446,7 @@
             <div class="min-w-0">
               <div class="font-bold text-sm text-[#0F172A] flex items-center gap-1.5 flex-wrap">
                 <span class="truncate">${player.name}</span>
+                ${divPillHtml}
                 ${isVip ? '<span class="inline-flex items-center gap-0.5 text-[11px] bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] text-[#78350F] border border-[#D4AF37]/70 px-2 py-0.5 rounded-full font-extrabold shadow-2xs">👑 PRO</span>' : ''}
               </div>
               <div class="text-xs text-[#475569] truncate">
@@ -4320,8 +4455,7 @@
             </div>
           </div>
           <div class="text-right flex-shrink-0">
-            <div class="font-extrabold ${isVip ? 'text-[#92400E]' : 'text-[#172554]'} text-sm font-num tabular-nums">${player.scoreRate}%</div>
-            <div class="text-[11px] text-[#475569] font-num tabular-nums">${countLabel} • 🔥 ${player.streak} วัน</div>
+            ${rightColHtml}
           </div>
         `;
         listContainer.appendChild(item);
@@ -4330,7 +4464,12 @@
       if (qualifiedList.length <= 3) {
         const liveNotice = document.createElement('div');
         liveNotice.className = 'editorial-card rounded-2xl p-3.5 bg-[#FAF8F5] border border-dashed border-[#CBD5E1] text-center text-xs text-[#475569] leading-relaxed';
-        liveNotice.innerHTML = `
+        liveNotice.innerHTML = isBattleMode
+          ? `
+          <div class="font-bold text-[#0F172A] mb-0.5">⚔️ ทำเนียบดวล 1v1 สดจากผู้สอบจริง (รวมทุกวิชา ก.พ. ภาค ก ไว้ในแรงก์เดียว)</div>
+          <div>ไม่มีรายชื่อจำลอง — เข้าสู่ระบบ LINE หรือ Google แล้วลงดวล 1v1 เพื่อสะสม RP ไต่จาก 🥉 Division 5 สู่ 👑 Division 1 ว่าที่ข้าราชการท็อป ก.พ. ครับ</div>
+          `
+          : `
           <div class="font-bold text-[#0F172A] mb-0.5">🏆 ทำเนียบสดจากผู้สอบจริง (เกณฑ์จัดอันดับ: ซ้อมครบ 15 ข้อขึ้นไป)</div>
           <div>ไม่มีรายชื่อจำลอง — เข้าสู่ระบบ LINE หรือ Google และซ้อมครบ 15 ข้อขึ้นไปเพื่อบันทึกคะแนนขึ้นอันดับจริงในระดับวุฒิของคุณครับ${practicingList.length > 0 ? ` (มีเพื่อนผู้เตรียมสอบกำลังซ้อมสะสมอีก ${practicingList.length} คน)` : ''}</div>
         `;
@@ -4359,6 +4498,10 @@
         hideStickyNextBar();
         fetchLeaderboardFromBackend();
         renderLeaderboard(currentLeaderboardFilter);
+        loadGpBattleState().then(() => {
+          const lbTab = document.getElementById('tab-leaderboard');
+          if (lbTab && !lbTab.classList.contains('hidden')) renderLeaderboard(currentLeaderboardFilter);
+        });
         maybePromptOnboarding('leaderboard');
       } else if (tabId === 'weakness') {
         hideStickyNextBar();
@@ -5611,7 +5754,15 @@
             totalCorrect: 0,
             totalAnswered: 0,
             streak: userStreak,
-            badge: 'เริ่มต้นไต่อันดับก.พ. ภาค ก',
+            badge: 'เริ่มต้นไต่อันดับ ก.พ. ภาค ก',
+            battleRp: 0,
+            battleWins: 0,
+            battleLosses: 0,
+            battleDraws: 0,
+            battleMatches: 0,
+            battleWinStreak: 0,
+            battleBestStreak: 0,
+            battleDiv: 5,
             isVIP: Boolean(isUserPro),
             isCurrentPlayer: true,
             avatar: '⭐'
@@ -5621,19 +5772,32 @@
           const remoteOthers = resData.data.filter(p => !p.isCurrentPlayer && (!cloudUser || p.id !== cloudUser.id));
           MOCK_LEADERBOARD.length = 0;
           remoteOthers.forEach(p => {
+            const toInt = (v) => Math.max(0, Math.floor(Number(v) || 0));
+            const bWins = toInt(p.battleWins);
+            const bLosses = toInt(p.battleLosses);
+            const bDraws = toInt(p.battleDraws);
+            const bRp = toInt(p.battleRp);
             MOCK_LEADERBOARD.push({
               rank: Number(p.rank) || 1,
-              name: p.name || 'ผู้สอบ',
+              name: p.name || 'ผู้เตรียมสอบ ก.พ.',
               major: p.major || 'ปริญญาตรี',
               area: p.area || 'สอบ ก.พ. ภาค ก (e-Exam)',
               scoreRate: Number(p.scoreRate) || 0,
               totalCorrect: Number(p.totalCorrect) || 0,
               totalAnswered: Number(p.totalAnswered) || 0,
-              streak: Number(p.streak) || 1,
+              streak: toInt(p.streak),
+              battleRp: bRp,
+              battleWins: bWins,
+              battleLosses: bLosses,
+              battleDraws: bDraws,
+              battleMatches: bWins + bLosses + bDraws,
+              battleWinStreak: toInt(p.battleWinStreak),
+              battleBestStreak: toInt(p.battleBestStreak),
+              battleDiv: Number(p.battleDiv) || getGpDivInfo(bRp).div,
               badge: p.badge || 'ว่าที่ข้าราชการ ก.พ.',
               isVIP: Boolean(p.isVIP),
               isCurrentPlayer: false,
-              avatar: p.avatar || '👩‍🏫'
+              avatar: p.avatar || '🏛️'
             });
           });
           MOCK_LEADERBOARD.push(currentEntry);
@@ -6432,11 +6596,16 @@
     // --- SOCIAL VIRAL SHARE CARD (HTML5 Canvas 1080x1920 • Warm Premium Editorial) ---
     function updateStickyStats() {
       const MIN_PODIUM_ANSWERED = 15;
+      const isBattleMode = currentLeaderboardMode === 'battle';
       const acc = myAccuracy();
       const accEl = document.getElementById('stickyPlayerAcc');
       const corEl = document.getElementById('stickyPlayerCorrect');
       const rankEl = document.getElementById('stickyPlayerRank');
       const hintEl = document.getElementById('stickyPlayerPodiumHint');
+      const statLine = document.getElementById('stickyPlayerStatLine');
+      const battleLine = document.getElementById('stickyPlayerBattleLine');
+      const actionBtn = document.getElementById('stickyPlayerActionBtn');
+      const streakEl = document.getElementById('stickyPlayerStreak');
       const answered = myStats.answered || 0;
       if (accEl) {
         accEl.innerText = (acc !== null ? acc : 0) + '%';
@@ -6444,6 +6613,40 @@
       if (corEl) {
         corEl.innerText = `${myStats.correct || 0}/${answered}`;
       }
+      if (streakEl) streakEl.innerText = String(Math.max(0, Number(userStreak) || 0));
+      if (statLine) statLine.classList.toggle('hidden', isBattleMode);
+      if (battleLine) battleLine.classList.toggle('hidden', !isBattleMode);
+      if (actionBtn) actionBtn.innerText = isBattleMode ? '⚔️ ดวลไต่แรงก์' : '🎯 ซ้อมไต่อันดับ';
+
+      if (isBattleMode) {
+        const snap = getMyGpBattleSnapshot();
+        const divInfo = getGpDivInfo(snap.rp);
+        const divBadge = document.getElementById('stickyPlayerDivBadge');
+        if (divBadge) {
+          divBadge.setAttribute('data-div', String(divInfo.div));
+          divBadge.innerText = `${divInfo.icon} Div ${divInfo.div}`;
+          divBadge.title = divInfo.tier;
+        }
+        const rpEl = document.getElementById('stickyPlayerBattleRp');
+        if (rpEl) rpEl.innerText = `${snap.rp} RP`;
+        const recEl = document.getElementById('stickyPlayerBattleRecord');
+        if (recEl) {
+          recEl.innerText = `• ชนะ ${snap.wins} แพ้ ${snap.losses}${snap.winStreak >= 2 ? ` • 🔥×${snap.winStreak}` : ''}`;
+        }
+        if (snap.matches <= 0 && snap.rp <= 0) {
+          if (rankEl) rankEl.innerText = '—';
+          if (hintEl) {
+            hintEl.innerText = 'ลงดวล 1v1 แมตช์แรกเพื่อขึ้นทำเนียบแรงก์ว่าที่ข้าราชการ ก.พ. ทั่วประเทศ';
+            hintEl.classList.remove('hidden');
+          }
+        } else {
+          const r = myBattleRank();
+          if (rankEl) rankEl.innerText = r || '—';
+          if (hintEl) hintEl.classList.add('hidden');
+        }
+        return;
+      }
+
       if (answered < MIN_PODIUM_ANSWERED) {
         if (rankEl) rankEl.innerText = '—';
         if (hintEl) {
