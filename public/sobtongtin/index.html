@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>SobTongtin — สนามซ้อมสอบท้องถิ่น ภาค ก (อปท.)</title>
-  <meta name="description" content="SobTongtin — สนามซ้อมสอบท้องถิ่น ภาค ก (อปท.) ซ้อมทำข้อสอบท้องถิ่น (กสถ. / อปท.) ฟรีวันละ 15 ข้อ ครบ 3 หมวด คิดวิเคราะห์ ภาษาอังกฤษ และกฎหมายท้องถิ่น 11 ฉบับ พร้อมเฉลยเจาะลึกชี้จุดหลอก ห้องสอบจำลองจับเวลา และทำเนียบจัดอันดับ โดยครูอ้น AiAon Tech">
+  <meta name="description" content="SobTongtin — สนามซ้อมสอบท้องถิ่น ภาค ก (อปท.) ซ้อมทำข้อสอบท้องถิ่น (กสถ. / อปท.) ฟรีวันละ 15 ข้อ ครบ 4 หมวด คิดวิเคราะห์ ภาษาอังกฤษ และกฎหมายท้องถิ่น 11 ฉบับ พร้อมเฉลยเจาะลึกชี้จุดหลอก ห้องสอบจำลองจับเวลา และทำเนียบจัดอันดับ โดยครูอ้น AiAon Tech">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.aiaon.tech/SobTongtin">
   <meta property="og:title" content="SobTongtin — สนามซ้อมสอบท้องถิ่น ภาค ก (อปท.)">
@@ -526,7 +526,7 @@
         <div class="shrink-0">
           <div class="flex items-center gap-1">
             <h1 class="font-extrabold text-[15px] sm:text-base tracking-tight text-[#0F172A] whitespace-nowrap leading-tight">
-              GorPor<span class="text-[#5B21B6]">Pro</span>
+              Sob<span class="text-[#5B21B6]">Tongtin</span>
             </h1>
             <span id="vipBadgeHeader" class="hidden text-[10px] sm:text-[11px] bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] text-[#78350F] border border-[#D4AF37]/70 px-1.5 sm:px-2 py-0.5 rounded-full font-extrabold flex-shrink-0 shadow-2xs whitespace-nowrap">
               <span class="hidden sm:inline">👑 </span>PRO
@@ -596,7 +596,7 @@
             📘 รวม ท้องถิ่น ภาค ก
           </button>
           <button type="button" role="tab" aria-selected="false" id="modeBtn-law" onclick="switchExamPart('law')" class="touch-btn min-h-[44px] rounded-lg text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1.5 whitespace-nowrap">
-            ⚖️ กฎหมาย 6 ฉบับ
+            ⚖️ กฎหมาย 11 ฉบับ
           </button>
           <button type="button" role="tab" aria-selected="false" id="modeBtn-traps" onclick="switchExamPart('traps')" class="touch-btn min-h-[44px] rounded-lg text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1.5 whitespace-nowrap">
             🎯 ข้อสอบดักหลอก
@@ -604,13 +604,13 @@
         </div>
 
         <label for="categorySelect" id="categorySelectLabel" class="sr-only">
-          <span>เลือกวิชาย่อยใน ท้องถิ่น ภาค ก (ครบ 3 หมวด 420 ข้อ)</span>
+          <span>เลือกวิชาย่อยใน ท้องถิ่น ภาค ก (ครบ 4 หมวด 400 ข้อ)</span>
         </label>
 
-        <!-- Dropdown for ท้องถิ่น ภาค ก Sub-subjects (ครบ 3 หมวด 420 ข้อ) -->
+        <!-- Dropdown for ท้องถิ่น ภาค ก Sub-subjects (ครบ 4 หมวด 400 ข้อ) -->
         <div id="partASelectWrap">
           <select id="categorySelect" onchange="setQuizCategory(this.value)" class="w-full min-h-[44px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#5B21B6] focus:border-[#5B21B6] text-[#0F172A] font-medium text-xs sm:text-sm rounded-xl py-2 px-3 transition-all cursor-pointer">
-            <option value="partA_all" id="opt-cat-partA_all" selected>📘 รวม ท้องถิ่น ภาค ก ครบ 3 หมวด (420 ข้อ)</option>
+            <option value="partA_all" id="opt-cat-partA_all" selected>📘 รวม ท้องถิ่น ภาค ก ครบ 4 หมวด (400 ข้อ)</option>
             <optgroup label="📐 หมวด 1–2: ความสามารถทั่วไป &amp; ภาษาอังกฤษ (300 ข้อ)">
               <option value="partA_analytical" id="opt-cat-partA_analytical">🧮 คิดวิเคราะห์ &amp; คณิตศาสตร์ (100 ข้อ)</option>
               <option value="partA_thai" id="opt-cat-partA_thai">📖 ภาษาไทย ภาค ก (100 ข้อ)</option>
@@ -627,9 +627,9 @@
         <!-- Compact Summary + Mock Exam Action Row -->
         <div class="flex items-center gap-2">
           <span id="catQuestionCountBadge" class="min-h-[44px] inline-flex items-center justify-center text-xs font-bold text-[#4C1D95] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 rounded-xl flex-shrink-0 font-num tabular-nums whitespace-nowrap">
-            420 ข้อ
+            400 ข้อ
           </span>
-          <span id="coreBankSummaryPill" class="sr-only">รวม 420 ข้อ</span>
+          <span id="coreBankSummaryPill" class="sr-only">รวม 400 ข้อ</span>
           <button type="button" id="mockExamEntryBtn" onclick="openMockSetup()" class="touch-btn flex-1 min-h-[44px] bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] font-bold text-xs sm:text-sm py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 min-w-0">
             <span aria-hidden="true" class="flex-shrink-0">⏱️</span>
             <span class="truncate">ห้องสอบจำลองจับเวลา</span>
@@ -878,7 +878,7 @@
                 <span class="truncate">ห้องสอบจำลองจับเวลา ท้องถิ่น</span>
               </div>
               <div class="text-[11px] text-[#78350F] font-semibold mt-0.5 truncate">
-                🎯 ซ้อมเสมือนจริง + เช็กเกณฑ์ผ่าน 3 หมวด
+                🎯 ซ้อมเสมือนจริง + เช็กเกณฑ์ผ่านรวม 60% กสถ.
               </div>
             </div>
             <span class="text-[#92400E] font-bold text-xs flex-shrink-0" aria-hidden="true">→</span>
@@ -911,7 +911,7 @@
               SobTongtin PRO: ซ้อมไม่อั้น + ห้องสอบจำลองจับเวลา
             </h3>
             <p class="text-xs text-[#475569]">
-              ทำข้อสอบท้องถิ่น ภาค ก (อปท.) ครบ 4 วิชาไม่อั้น (420 ข้อ: คิดวิเคราะห์ • ภาษาไทย • ภาษาอังกฤษ • กฎหมายท้องถิ่น 11 ฉบับ) + ห้องสอบเสมือนจริง + เฉลย 4 มิติชี้จุดหลอก ตลอดฤดูกาลสอบ 2569–2570
+              ทำข้อสอบท้องถิ่น ภาค ก (อปท.) ครบ 4 วิชาไม่อั้น (400 ข้อ: คิดวิเคราะห์ • ภาษาไทย • ภาษาอังกฤษ • กฎหมายท้องถิ่น 11 ฉบับ) + ห้องสอบเสมือนจริง + เฉลย 4 มิติชี้จุดหลอก ตลอดฤดูกาลสอบ 2569–2570
             </p>
           </div>
           <div class="flex sm:flex-col gap-2 flex-shrink-0">
@@ -1165,7 +1165,7 @@
               <img src="assets/cat-tutor.webp?v=1" width="32" height="32" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover" onerror="this.src='assets/cat-tutor.png?v=1'">
             </div>
             <div class="bg-[#FAF8F5] text-[#1E293B] p-3.5 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed border border-[#E2E8F0]">
-              สวัสดีครับผู้สอบ! พี่เหมียวติวเตอร์ AI พร้อมช่วยตอบทุกข้อสงสัยเกี่ยวกับข้อสอบท้องถิ่น ภาค ก (อปท.) ทั้ง 3 หมวด (คิดวิเคราะห์-ภาษาไทย / ภาษาอังกฤษ / กฎหมายท้องถิ่น 11 ฉบับ) สงสัยข้อไหนหรืออยากได้สูตรจำจุดหลอก พิมพ์ถามพี่เหมียวได้เลยครับ!
+              สวัสดีครับผู้สอบ! พี่เหมียวติวเตอร์ AI พร้อมช่วยตอบทุกข้อสงสัยเกี่ยวกับข้อสอบท้องถิ่น ภาค ก (อปท.) ทั้ง 4 หมวด (คิดวิเคราะห์-ภาษาไทย / ภาษาอังกฤษ / กฎหมายท้องถิ่น 11 ฉบับ) สงสัยข้อไหนหรืออยากได้สูตรจำจุดหลอก พิมพ์ถามพี่เหมียวได้เลยครับ!
             </div>
           </div>
         </div>
@@ -1288,7 +1288,7 @@
             <div>
               <label for="gpBattleSubjectSelect" class="block text-xs font-bold text-[#334155] mb-1">เลือกหมวดข้อสอบประลอง</label>
               <select id="gpBattleSubjectSelect" class="w-full min-h-[44px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#5B21B6] rounded-xl px-3 text-xs sm:text-sm font-bold text-[#0F172A]">
-                <option value="all">🏆 รวม 4 วิชา ท้องถิ่น ภาค ก (420 ข้อ)</option>
+                <option value="all">🏆 รวม 4 วิชา ท้องถิ่น ภาค ก (400 ข้อ)</option>
                 <option value="partA_law">⚖️ กฎหมายท้องถิ่น 11 ฉบับ (120 ข้อ)</option>
                 <option value="partA_analytical">🧠 ความสามารถทั่วไป (100 ข้อ)</option>
                 <option value="partA_thai">📖 ภาษาไทย (100 ข้อ)</option>
@@ -1459,7 +1459,7 @@
         </div>
         <h3 id="proModalTitle" class="font-extrabold text-base sm:text-lg text-[#0F172A]">อัปเกรด SobTongtin PRO</h3>
         <p id="proModalSubtitle" class="text-xs text-[#92400E] font-semibold mt-0.5">
-          โปรเปิดตัว 199 ฿: ซ้อมไม่อั้น 420 ข้อ + ห้องสอบจำลอง + ตรวจเกณฑ์ผ่าน 3 หมวด ท้องถิ่น
+          โปรเปิดตัว 199 ฿: ซ้อมไม่อั้น 400 ข้อ + ห้องสอบจำลอง + ตรวจเกณฑ์ผ่านรวม 60% กสถ. ท้องถิ่น
         </p>
       </div>
 
@@ -1474,7 +1474,7 @@
               <span class="absolute -top-2.5 right-3 bg-[#DC2626] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-xs">
                 🔥 ราคาเปิดตัวเท่านั้น
               </span>
-              <div class="text-xs text-[#92400E] font-bold">👑 SobTongtin PRO ไม่อั้น (ครบ 4 วิชา ท้องถิ่น ภาค ก • 420 ข้อ)</div>
+              <div class="text-xs text-[#92400E] font-bold">👑 SobTongtin PRO ไม่อั้น (ครบ 4 วิชา ท้องถิ่น ภาค ก • 400 ข้อ)</div>
               <div class="flex items-baseline justify-center gap-2">
                 <span class="text-2xl font-extrabold text-[#0F172A] font-num tabular-nums">199 ฿</span>
                 <span class="text-sm text-[#64748B] line-through font-num font-bold">399 ฿</span>
@@ -1501,7 +1501,7 @@
           <!-- Clear Pricing Clarification Box (Launch Price 199 THB vs Regular 399 THB) -->
           <div class="bg-white rounded-2xl p-3 border border-[#E2E8F0] text-[11px] text-[#475569] space-y-1">
             <div class="font-extrabold text-[#0F172A] text-xs mb-1">📋 สรุปราคาเปิดตัว SobTongtin (จากปกติ 399 ฿)</div>
-            <div class="flex justify-between gap-2"><span>• <strong>PRO เปิดตัว 199 ฿</strong> <span class="line-through text-[#94A3B8]">399 ฿</span> (ท้องถิ่น ภาค ก 420 ข้อไม่อั้น + สอบจำลอง)</span><span class="font-semibold text-[#92400E] flex-shrink-0">ฤดูกาล 69–70</span></div>
+            <div class="flex justify-between gap-2"><span>• <strong>PRO เปิดตัว 199 ฿</strong> <span class="line-through text-[#94A3B8]">399 ฿</span> (ท้องถิ่น ภาค ก 400 ข้อไม่อั้น + สอบจำลอง)</span><span class="font-semibold text-[#92400E] flex-shrink-0">ฤดูกาล 69–70</span></div>
             <div class="flex justify-between gap-2"><span>• <strong>ตรวจสลิปอัตโนมัติ 24 ชม.</strong> (ผูกบัญชีถาวรข้ามเครื่อง)</span><span class="font-semibold text-emerald-700 flex-shrink-0">ปลดล็อกทันที</span></div>
           </div>
 
@@ -1511,7 +1511,7 @@
               <span aria-hidden="true">⚡</span>
               <span>ปลดล็อกสิทธิ์ SobTongtin PRO อัตโนมัติทันที</span>
             </div>
-            <p>หลังตรวจสลิปผ่าน ระบบจะเปิดสิทธิ์ซ้อมไม่อั้นครบ 420 ข้อ + ห้องสอบจำลองจับเวลา + ตรวจเกณฑ์ผ่าน 3 หมวด ท้องถิ่น ทันทีในบัญชีนี้ครับ</p>
+            <p>หลังตรวจสลิปผ่าน ระบบจะเปิดสิทธิ์ซ้อมไม่อั้นครบ 400 ข้อ + ห้องสอบจำลองจับเวลา + ตรวจเกณฑ์ผ่านรวม 60% กสถ. ท้องถิ่น ทันทีในบัญชีนี้ครับ</p>
           </div>
 
           <!-- Mobile-only Scroll Hint to QR & Slip section -->
@@ -1739,14 +1739,14 @@
         <div class="grid grid-cols-3 gap-1.5 text-center relative z-10 text-[11px]">
           <div class="bg-white/85 border border-[#E7C97A]/80 rounded-xl px-2 py-1.5">
             <div class="font-extrabold text-[#0F172A]">♾️ ไม่อั้น</div>
-            <div class="text-[10px] text-[#78350F]">คลัง 420 ข้อ</div>
+            <div class="text-[10px] text-[#78350F]">คลัง 400 ข้อ</div>
           </div>
           <div class="bg-white/85 border border-[#E7C97A]/80 rounded-xl px-2 py-1.5">
             <div class="font-extrabold text-[#0F172A]">⏱️ Mock</div>
             <div class="text-[10px] text-[#78350F]">จับเวลาจริง</div>
           </div>
           <div class="bg-white/85 border border-[#E7C97A]/80 rounded-xl px-2 py-1.5">
-            <div class="font-extrabold text-[#92400E]">📊 3 หมวด</div>
+            <div class="font-extrabold text-[#92400E]">📊 4 หมวด</div>
             <div class="text-[10px] text-[#78350F]">เช็กเกณฑ์ผ่าน</div>
           </div>
         </div>
@@ -1972,7 +1972,7 @@
           <button type="button" id="btnStartMiniMock" onclick="startMock('mini_trial')" class="touch-btn w-full min-h-[60px] text-left bg-[#5B21B6] hover:bg-[#4C1D95] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
             <div>
               <div class="font-extrabold text-sm">เปิดซองข้อสอบทดลองฟรี: Mini Mock ท้องถิ่น (4 ข้อ / 3 นาที)</div>
-              <div class="text-xs text-blue-100 mt-0.5">สุ่มครบ 4 วิชา ท้องถิ่น ภาค ก (คิดวิเคราะห์ / ไทย / อังกฤษ / กฎหมาย 6 ฉบับ) • จับเวลา 03:00 นาที</div>
+              <div class="text-xs text-blue-100 mt-0.5">สุ่มครบ 4 วิชา ท้องถิ่น ภาค ก (คิดวิเคราะห์ / ไทย / อังกฤษ / กฎหมายท้องถิ่น 11 ฉบับ) • จับเวลา 03:00 นาที</div>
             </div>
             <span class="text-lg font-bold flex-shrink-0" aria-hidden="true">→</span>
           </button>
@@ -1983,7 +1983,7 @@
           <button type="button" onclick="startMock('partA')" class="touch-btn w-full min-h-[60px] text-left bg-[#5B21B6] hover:bg-[#4C1D95] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
             <div>
               <div class="font-extrabold text-sm">เปิดซองข้อสอบ: 🏆 จำลองสอบ ท้องถิ่น ภาค ก เต็มรูปแบบ (100 ข้อ)</div>
-              <div id="mockPartAInfo" class="text-xs text-blue-100 mt-0.5">สุ่ม 100 ข้อ (คิดวิเคราะห์+ไทย 50 / อังกฤษ 25 / กฎหมาย 6 ฉบับ 25) • ตรวจเกณฑ์ผ่าน 3 หมวดอัตโนมัติ (180 นาที)</div>
+              <div id="mockPartAInfo" class="text-xs text-blue-100 mt-0.5">สุ่ม 100 ข้อ (กฎหมายท้องถิ่น 30 / ความสามารถทั่วไป 30 / ไทย 20 / อังกฤษ 20) • ตรวจเกณฑ์ผ่านรวม 60% กสถ.อัตโนมัติ (180 นาที)</div>
             </div>
             <span class="text-lg font-bold flex-shrink-0" aria-hidden="true">→</span>
           </button>
@@ -2189,7 +2189,7 @@
             <div>
               <div class="font-extrabold text-sm text-[#0F172A]">ทดลอง Mini Mock 5 ข้อครบแล้ว — พร้อมลุยสนามใหญ่หรือยังครับ?</div>
               <p class="text-xs text-[#78350F] mt-0.5 leading-relaxed">
-                อัปเกรด <strong>แพ็ก SobTongtin PRO 199 ฿</strong> เพื่อปลดล็อกห้องสอบจำลองเต็มรูปแบบ (ครบ 4 วิชา ท้องถิ่น ภาค ก • 420 ข้อ) + ทำข้อสอบไม่อั้น + ตรวจเกณฑ์ผ่าน 3 หมวด ท้องถิ่น
+                อัปเกรด <strong>แพ็ก SobTongtin PRO 199 ฿</strong> เพื่อปลดล็อกห้องสอบจำลองเต็มรูปแบบ (ครบ 4 วิชา ท้องถิ่น ภาค ก • 400 ข้อ) + ทำข้อสอบไม่อั้น + ตรวจเกณฑ์ผ่านรวม 60% กสถ. ท้องถิ่น
               </p>
             </div>
           </div>
@@ -3022,7 +3022,7 @@
       else if (!document.getElementById('profileModal').classList.contains('hidden')) closeProfileModal();
     });
 
-    // --- EXAM PART SWITCHER (ท้องถิ่น ภาค ก 420 ข้อ: 4 วิชาหลัก | กฎหมาย 6 ฉบับ | จุดหลอก) ---
+    // --- EXAM PART SWITCHER (ท้องถิ่น ภาค ก 400 ข้อ: 4 วิชาหลัก | กฎหมายท้องถิ่น 11 ฉบับ | จุดหลอก) ---
     function syncMajorDropdownLabels() {
       const sel = document.getElementById('majorAddonSelect');
       if (!sel) return;
@@ -4709,7 +4709,7 @@
           perksEl.innerHTML = `
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>เติมเครดิตซ้อมทำข้อสอบเพิ่มทันที <strong>+100 ข้อ</strong> (ใช้ได้ครบ 420 ข้อ ท้องถิ่น ภาค ก: คิดวิเคราะห์ / ไทย / อังกฤษ / กฎหมาย 6 ฉบับ)</span>
+              <span>เติมเครดิตซ้อมทำข้อสอบเพิ่มทันที <strong>+100 ข้อ</strong> (ใช้ได้ครบ 400 ข้อ ท้องถิ่น ภาค ก: คิดวิเคราะห์ / ไทย / อังกฤษ / กฎหมายท้องถิ่น 11 ฉบับ)</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
@@ -4747,11 +4747,11 @@
           perksEl.innerHTML = `
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อกทำข้อสอบท้องถิ่น ภาค ก (อปท.) <strong>ไม่อั้นครบ 4 วิชา (420 ข้อ)</strong> คิดวิเคราะห์ • ภาษาไทย • ภาษาอังกฤษ • กฎหมายท้องถิ่น 11 ฉบับ ตลอดฤดูกาลสอบ 2569–2570</span>
+              <span>ปลดล็อกทำข้อสอบท้องถิ่น ภาค ก (อปท.) <strong>ไม่อั้นครบ 4 วิชา (400 ข้อ)</strong> คิดวิเคราะห์ • ภาษาไทย • ภาษาอังกฤษ • กฎหมายท้องถิ่น 11 ฉบับ ตลอดฤดูกาลสอบ 2569–2570</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อก <strong>ห้องสอบจำลองเสมือนจริง (จับเวลา)</strong> พร้อมสรุปผลผ่าน-ไม่ผ่านตามเกณฑ์ 3 หมวด ท้องถิ่น (60%/65% • 50% • 60%)</span>
+              <span>ปลดล็อก <strong>ห้องสอบจำลองเสมือนจริง (จับเวลา)</strong> พร้อมสรุปผลผ่าน-ไม่ผ่านตามเกณฑ์รวม 60% กสถ. ท้องถิ่น (60%/65% • 50% • 60%)</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
@@ -5344,7 +5344,7 @@
       } else {
         if (eyebrow) eyebrow.innerText = '👑 บัตรสมาชิกดิจิทัล';
         if (title) title.innerText = 'SobTongtin PRO Pass ของผู้สอบ';
-        if (subtitle) subtitle.innerText = 'สถานะ VERIFIED PRO — ซ้อมไม่อั้น 420 ข้อ + ห้องสอบจำลอง + ตรวจเกณฑ์ผ่าน 3 หมวด ท้องถิ่น';
+        if (subtitle) subtitle.innerText = 'สถานะ VERIFIED PRO — ซ้อมไม่อั้น 400 ข้อ + ห้องสอบจำลอง + ตรวจเกณฑ์ผ่านรวม 60% กสถ. ท้องถิ่น';
       }
 
       if (!dialog.open) {
@@ -5685,7 +5685,7 @@
       }
 
       if (!tutorReply && !chatAuthBlocked) {
-        tutorReply = `เรื่องที่ผู้สอบถามมาออกข้อสอบท้องถิ่น ภาค ก (อปท.) บ่อยมากครับ! จำคีย์เวิร์ดสั้นๆ เข้าห้องสอบได้เลย:\n\n• เกณฑ์ผ่าน กสถ. (รวม 60%) ภาค ก: คิดวิเคราะห์+ภาษาไทย ≥60% (ป.โท 65%), ภาษาอังกฤษ ≥50%, กฎหมาย 6 ฉบับ ≥60%\n• กฎหมายท้องถิ่น ที่ออกบ่อย: พ.ร.บ. ระเบียบบริหารฯ, พ.ร.ฎ. บ้านเมืองที่ดี, วิปกครอง, ป.อาญา (ความผิดต่อตำแหน่ง), ละเมิดของเจ้าหน้าที่, มาตรฐานจริยธรรม\n\nมีจุดไหนในวิชา ท้องถิ่น ภาค ก ที่ยังไม่มั่นใจ บอกพี่เหมียวได้เลยนะครับ!`;
+        tutorReply = `เรื่องที่ผู้สอบถามมาออกข้อสอบท้องถิ่น ภาค ก (อปท.) บ่อยมากครับ! จำคีย์เวิร์ดสั้นๆ เข้าห้องสอบได้เลย:\n\n• เกณฑ์ผ่าน กสถ. (รวม 60%) ภาค ก: คิดวิเคราะห์+ภาษาไทย ≥60% (ป.โท 65%), ภาษาอังกฤษ ≥50%, กฎหมายท้องถิ่น 11 ฉบับ ≥60%\n• กฎหมายท้องถิ่น ที่ออกบ่อย: พ.ร.บ. ระเบียบบริหารฯ, พ.ร.ฎ. บ้านเมืองที่ดี, วิปกครอง, ป.อาญา (ความผิดต่อตำแหน่ง), ละเมิดของเจ้าหน้าที่, มาตรฐานจริยธรรม\n\nมีจุดไหนในวิชา ท้องถิ่น ภาค ก ที่ยังไม่มั่นใจ บอกพี่เหมียวได้เลยนะครับ!`;
       }
 
       const indicator = document.getElementById('tutorTypingIndicator');
@@ -5831,14 +5831,14 @@
       const trialWrap = document.getElementById('mockTrialStartWrap');
       const fullBtns = document.getElementById('mockFullStartBtns');
       if (badge) badge.innerText = `⏱️ ห้องสอบจำลอง ท้องถิ่น ภาค ก (คลัง ${coreCounts.core_all || 420} ข้อ)`;
-      if (timerNote) timerNote.innerText = '( จับเวลาตามมาตรฐานกสถ. (ท้องถิ่น) • ตรวจเกณฑ์ผ่าน 3 หมวดอัตโนมัติ )';
+      if (timerNote) timerNote.innerText = '( จับเวลาตามมาตรฐานกสถ. (ท้องถิ่น) • ตรวจเกณฑ์ผ่านรวม 60% กสถ.อัตโนมัติ )';
       if (trialWrap) trialWrap.classList.add('hidden');
       if (fullBtns) fullBtns.classList.remove('hidden');
 
       const partAEl = document.getElementById('mockPartAInfo');
       const partBEl = document.getElementById('mockPartBInfo');
       const allEl = document.getElementById('mockAllInfo');
-      if (partAEl) partAEl.innerText = `สุ่ม 100 ข้อ (คิดวิเคราะห์+ไทย 50 / อังกฤษ 25 / กฎหมาย 6 ฉบับ 25) • จับเวลา 180 นาที`;
+      if (partAEl) partAEl.innerText = `สุ่ม 100 ข้อ (กฎหมายท้องถิ่น 30 / ความสามารถทั่วไป 30 / ไทย 20 / อังกฤษ 20) • จับเวลา 180 นาที`;
       if (partBEl) partBEl.innerText = `สุ่ม 25 ข้อจากคลังกฎหมายท้องถิ่น ${coreCounts.partA_law || 120} ข้อ • เกณฑ์ผ่าน 60% • จับเวลา 30 นาที`;
       if (allEl) allEl.innerText = `สุ่ม 25 ข้อจากคลังภาษาอังกฤษ ${coreCounts.partA_english || 100} ข้อ • เกณฑ์ผ่าน 50% • จับเวลา 30 นาที`;
       const signerInput = document.getElementById('mockCoverSignerInput');
@@ -8342,7 +8342,7 @@
       ctx.fillText('ซ้อมฟรี + ประลอง 1v1 ที่ www.aiaon.tech/SobTongtin', W / 2, H - 120);
       ctx.fillStyle = '#CBD5E1';
       ctx.font = '600 30px Prompt, sans-serif';
-      ctx.fillText('คลังข้อสอบท้องถิ่น ภาค ก (อปท.) 420 ข้อ • กฎหมาย 6 ฉบับครบ', W / 2, H - 62);
+      ctx.fillText('คลังข้อสอบท้องถิ่น ภาค ก (อปท.) 400 ข้อ • กฎหมายท้องถิ่น 11 ฉบับครบ', W / 2, H - 62);
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
