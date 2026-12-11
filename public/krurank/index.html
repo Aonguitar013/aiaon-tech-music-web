@@ -1252,12 +1252,12 @@
       <div id="kruBattleDivCard" data-div="5" class="division-rank-card rounded-3xl p-5 space-y-4">
         <div class="relative z-10 flex items-start justify-between gap-3">
           <div class="min-w-0">
-            <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-black/25 border border-white/20 px-2.5 py-0.5 rounded-full text-white/95">
-              <span>⚔️ KruRank Arena V2</span>
+            <div class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider bg-black/25 border border-white/20 px-2.5 py-0.5 rounded-full text-white/95 whitespace-nowrap">
+              <span>⚔️ Arena V2</span>
               <span>•</span>
               <span id="kruBattleDivCode">Division 5</span>
             </div>
-            <h2 id="kruBattleDivTier" class="font-extrabold text-xl sm:text-2xl text-white mt-1.5 leading-tight truncate">
+            <h2 id="kruBattleDivTier" class="font-extrabold text-base sm:text-2xl text-white mt-1.5 leading-snug">
               ผู้เข้าสอบภาค ก (Bronze)
             </h2>
             <p id="kruBattleRecordLine" class="text-xs text-white/85 font-semibold mt-0.5 font-num tabular-nums">
@@ -1288,18 +1288,18 @@
 
         <!-- Resource Strip: Tickets / Shields / Study-to-Earn Hourglass -->
         <div class="relative z-10 grid grid-cols-3 gap-2 text-center">
-          <div class="bg-black/25 border border-white/15 rounded-2xl p-2.5">
-            <div class="text-[10px] font-bold text-white/80">สิทธิ์ประลองวันนี้</div>
+          <div class="bg-black/25 border border-white/15 rounded-2xl p-2 sm:p-2.5">
+            <div class="text-[10px] font-bold text-white/80 whitespace-nowrap">สิทธิ์วันนี้</div>
             <div id="kruBattleTicketsVal" class="font-num tabular-nums font-extrabold text-sm text-white mt-0.5">3 / 3</div>
           </div>
-          <div class="bg-black/25 border border-white/15 rounded-2xl p-2.5">
-            <div class="text-[10px] font-bold text-white/80">🛡️ โล่ป้องกันแรงก์</div>
+          <div class="bg-black/25 border border-white/15 rounded-2xl p-2 sm:p-2.5">
+            <div class="text-[10px] font-bold text-white/80 whitespace-nowrap">🛡️ โล่กันตก</div>
             <div id="kruBattleShieldsVal" class="font-num tabular-nums font-extrabold text-sm text-[#FDE68A] mt-0.5">1 ใบ</div>
           </div>
-          <div class="bg-black/25 border border-white/15 rounded-2xl p-2.5">
-            <div class="text-[10px] font-bold text-white/80">⏳ นาฬิกาทราย +10 วิ</div>
+          <div class="bg-black/25 border border-white/15 rounded-2xl p-2 sm:p-2.5">
+            <div class="text-[10px] font-bold text-white/80 whitespace-nowrap">⏳ เวลา +10 วิ</div>
             <div id="kruBattleHourglassVal" class="font-num tabular-nums font-extrabold text-sm text-emerald-200 mt-0.5">2 / 5</div>
-            <div id="kruBattleStudyProg" class="text-[9px] text-white/75 font-num tabular-nums">ซ้อมถูก 0/5</div>
+            <div id="kruBattleStudyProg" class="text-[9px] text-white/75 font-num tabular-nums whitespace-nowrap">ซ้อมถูก 0/5</div>
           </div>
         </div>
       </div>
@@ -5780,7 +5780,7 @@
         document.body.appendChild(toast);
       }
 
-      const base = 'fixed left-1/2 -translate-x-1/2 z-[70] max-w-sm w-[92%] px-4 py-3 rounded-2xl shadow-lg border transition-all duration-300 transform pointer-events-none text-xs sm:text-sm font-semibold flex items-center gap-2';
+      const base = 'fixed left-1/2 z-[70] max-w-sm w-[92%] px-4 py-3 rounded-2xl shadow-lg border transition-all duration-300 pointer-events-none text-xs sm:text-sm font-semibold flex items-center gap-2';
       if (type === 'success') {
         toast.className = `${base} bg-emerald-50 border-emerald-300 text-emerald-950`;
       } else if (type === 'warning') {
