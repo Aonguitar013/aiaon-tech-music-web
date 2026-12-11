@@ -9649,7 +9649,37 @@ export const SOBTONGTIN_QUESTIONS: SobTongtinQuestion[] = [
   }
 ];
 
-export function isCoreQuestion(q: SobTongtinQuestion): boolean {
+export const PART_A_CATEGORIES = SOBTONGTIN_CATEGORIES;
+export const CORE_CATEGORIES = [...SOBTONGTIN_CATEGORIES] as const;
+
+export type PartAGroupKey =
+  | "partA_law"
+  | "partA_analytical"
+  | "partA_thai"
+  | "partA_english";
+
+export function isPartAQuestion(q: Pick<SobTongtinQuestion, "category">): boolean {
+  return (SOBTONGTIN_CATEGORIES as readonly string[]).includes(q.category);
+}
+
+export function getPartAGroup(
+  q: Pick<SobTongtinQuestion, "category">
+): PartAGroupKey | null {
+  switch (q.category) {
+    case "ภาค ก (กฎหมายท้องถิ่น)":
+      return "partA_law";
+    case "ภาค ก (ความสามารถทั่วไป)":
+      return "partA_analytical";
+    case "ภาค ก (ภาษาไทย)":
+      return "partA_thai";
+    case "ภาค ก (ภาษาอังกฤษ)":
+      return "partA_english";
+    default:
+      return null;
+  }
+}
+
+export function isCoreQuestion(q: Pick<SobTongtinQuestion, "category">): boolean {
   return (SOBTONGTIN_CATEGORIES as readonly string[]).includes(q.category);
 }
 
@@ -9699,11 +9729,16 @@ export function getCoreCategoryCounts() {
   );
   return {
     core_all: CORE_QUESTIONS.length,
+    partA_all: CORE_QUESTIONS.length,
     all_subjects: CORE_QUESTIONS.length,
     local_law: localLaw.length,
+    partA_law: localLaw.length,
     general_ability: generalAbility.length,
+    partA_analytical: generalAbility.length,
     thai_lang: thaiLang.length,
+    partA_thai: thaiLang.length,
     english: english.length,
+    partA_english: english.length,
     traps_core: CORE_QUESTIONS.filter((q) => q.isTrap).length,
     boss_core: CORE_QUESTIONS.filter((q) => q.is_boss).length,
     total_all: SOBTONGTIN_QUESTIONS.length,

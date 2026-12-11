@@ -1,29 +1,22 @@
-import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/server";
-import { getSobTongtinServiceClient } from "@/utils/sobtongtin/adminClient";
+import {
+  GUEST_LIVE_ROOM_MAX_MATCHES,
+  readGuestQuotaCookie,
+  writeGuestQuotaCookie,
+} from "@/utils/sobtongtin/quotaCookie";
 import {
   CORE_QUESTIONS,
   getQuestionById,
   stripAnswer,
   type SobTongtinQuestion,
 } from "@/data/sobtongtin/questions";
-import { getDivisionByRp } from "@/data/sobtongtin/tracks";
-import {
-  GUEST_LIVE_ROOM_MAX_MATCHES,
-  NO_STORE_HEADERS,
-  readGuestQuotaCookie,
-  writeGuestQuotaCookie,
-} from "@/utils/sobtongtin/quotaCookie";
 
 export const runtime = "nodejs";
 
-const RESPONSE_HEADERS = {
-  ...NO_STORE_HEADERS,
-  "X-Content-Type-Options": "nosniff",
-} as const;
-
 const FAIR_PLAY_MAX_HINTS = 1;
+
 const DEFAULT_QUESTION_COUNT = 5;
 const DEFAULT_TIME_LIMIT_SEC = 15;
 const REVEAL_BUFFER_MS = 2000;
@@ -58,7 +51,10 @@ interface RoomAnswersMap {
   _settings?: RoomMatchSettings;
   _hints?: RoomHintsMap;
   [qIdx: string]:
-    | { host?: RoundAnswerEntry; guest?: RoundAnswerEntry }
+    | {
+        host?: RoundAnswerEntry;
+        guest?: RoundAnswerEntry;
+      }
     | RoomMatchSettings
     | RoomHintsMap
     | undefined;
@@ -87,28 +83,28 @@ interface BattleRoomRow {
   expires_at: string;
 }
 
-function shuffleCopy<T>(items: readonly T[]): T[] {
-  const arr = [...items];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
-}
-
-function generateRoomCode(): string {
-  return String(crypto.randomInt(100000, 999999));
+function getAdminClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !serviceKey) return null;
+  return createSupabaseAdmin(url, serviceKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
 }
 
 function getPoolBySubject(subject: string): SobTongtinQuestion[] {
   switch (subject) {
     case "local_law":
-      return CORE_QUESTIONS.filter((q) => q.category === "ภาค ก (กฎหมายท้องถิ่น)");
+    case "partA_law":
+      return CORE_QUESTIONS.filter((q) => q.category === "ภาค ก (กฎหมาย)");
     case "general_ability":
+    case "partA_analytical":
       return CORE_QUESTIONS.filter((q) => q.category === "ภาค ก (ความสามารถทั่วไป)");
     case "thai_lang":
+    case "partA_thai":
       return CORE_QUESTIONS.filter((q) => q.category === "ภาค ก (ภาษาไทย)");
     case "english":
+    case "partA_english":
       return CORE_QUESTIONS.filter((q) => q.category === "ภาค ก (ภาษาอังกฤษ)");
     default:
       return [...CORE_QUESTIONS];
@@ -136,691 +132,1013 @@ function getRoundEntry(
   idx: number
 ): { host?: RoundAnswerEntry; guest?: RoundAnswerEntry } | undefined {
   const v = answers[String(idx)];
-  if (!v || typeof v !== "object" || "questionCount" in v) return undefined;
+  if (!v || typeof v !== "object" || "questionCount" in v) {
+    return undefined;
+  }
   if (Array.isArray((v as RoomHintsMap).host) || Array.isArray((v as RoomHintsMap).guest)) {
     return undefined;
   }
   return v as { host?: RoundAnswerEntry; guest?: RoundAnswerEntry };
 }
 
-function pickRoomQuestionIds(subject: string, settings: RoomMatchSettings): number[] {
-  let pool = getPoolBySubject(subject);
-  if (settings.difficulty === "traps") {
-    const traps = pool.filter((q) => q.isTrap);
-    if (traps.length >= settings.questionCount) {
-      pool = traps;
-    }
-  }
-  return shuffleCopy(pool)
-    .slice(0, settings.questionCount)
-    .map((q) => q.id);
-}
-
-function computeComboBefore(
+function computeServerComboBefore(
   answers: RoomAnswersMap,
   role: "host" | "guest",
-  beforeIdx: number
+  qIndex: number
 ): number {
   let streak = 0;
-  for (let i = beforeIdx - 1; i >= 0; i--) {
-    const entry = getRoundEntry(answers, i)?.[role];
-    if (entry && entry.correct) streak += 1;
-    else break;
+  for (let i = qIndex - 1; i >= 0; i--) {
+    const r = getRoundEntry(answers, i);
+    if (r?.[role]?.correct) {
+      streak += 1;
+    } else {
+      break;
+    }
   }
   return streak;
 }
 
-function serializeRoomForClient(room: BattleRoomRow, viewerId: string) {
-  const settings = getRoomSettings(room);
-  const answers = (room.answers_json || {}) as RoomAnswersMap;
-  const qids = Array.isArray(room.question_ids) ? room.question_ids : [];
-  const role: "host" | "guest" | "spectator" =
-    viewerId === room.host_id
-      ? "host"
-      : viewerId === room.guest_id
-      ? "guest"
-      : "spectator";
+function pickRandomQuestionIds(subject: string, settings: RoomMatchSettings): number[] {
+  const basePool = [...getPoolBySubject(subject)];
+  const shuffle = <T,>(arr: T[]) => {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  };
 
-  // SECURITY: stripAnswer() on all questions; only reveal correctIndex for completed rounds or finished match
-  const questions = qids
-    .map((id) => getQuestionById(id))
-    .filter((q): q is SobTongtinQuestion => Boolean(q))
-    .map((q, idx) => {
-      const pub = stripAnswer(q);
-      const round = getRoundEntry(answers, idx);
-      const roundDone =
-        room.status === "finished" ||
-        idx < room.current_q ||
-        Boolean(round?.host && round?.guest);
-      return roundDone
-        ? {
-            ...pub,
-            correctIndex: q.answerIndex,
+  if (settings.difficulty === "traps") {
+    const traps = shuffle(basePool.filter((q) => q.isTrap));
+    if (traps.length >= settings.questionCount) {
+      return traps.slice(0, settings.questionCount).map((q) => q.id);
+    }
+    const trapIdSet = new Set(traps.map((q) => q.id));
+    const filler = shuffle(basePool.filter((q) => !trapIdSet.has(q.id)));
+    return [...traps, ...filler].slice(0, settings.questionCount).map((q) => q.id);
+  }
+
+  return shuffle(basePool).slice(0, settings.questionCount).map((q) => q.id);
+}
+
+function computeSpeedPoints(isCorrect: boolean, elapsedMs: number, timeLimitMs: number): number {
+  if (!isCorrect) return 0;
+  const clamped = Math.max(400, Math.min(timeLimitMs, Math.floor(elapsedMs)));
+  const speedRatio = Math.max(0, 1 - clamped / timeLimitMs);
+  return 500 + Math.round(500 * speedRatio);
+}
+
+function getComboBonus(streak: number): number {
+  if (streak <= 1) return 0;
+  if (streak === 2) return 50;
+  if (streak === 3) return 100;
+  if (streak === 4) return 150;
+  return 200;
+}
+
+function generate6DigitCode(): string {
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+function sanitizeName(raw: unknown, fallback: string): string {
+  const s = String(raw || "")
+    .replace(" (คุณเอง)", "")
+    .trim()
+    .slice(0, 18);
+  return s || fallback;
+}
+
+function pickDeterministicEliminated(
+  roomCode: string,
+  matchSeq: number,
+  qIndex: number,
+  role: "host" | "guest",
+  answerIndex: number
+): number[] {
+  const wrongIndices = [0, 1, 2, 3].filter((idx) => idx !== answerIndex);
+  let hash = 0;
+  const seed = `${roomCode}:${matchSeq}:${qIndex}:${role}`;
+  for (let i = 0; i < seed.length; i++) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  const keepIdx = hash % wrongIndices.length;
+  return wrongIndices.filter((_, idx) => idx !== keepIdx).sort((a, b) => a - b);
+}
+
+async function maybeAutoResolveTimedOutRound(
+  admin: NonNullable<ReturnType<typeof getAdminClient>>,
+  room: BattleRoomRow
+): Promise<BattleRoomRow> {
+  if (room.status !== "playing" || !room.round_started_at) return room;
+  const settings = getRoomSettings(room);
+  const timeLimitMs = settings.timeLimitSec * 1000;
+  const revealAtMs = new Date(room.round_started_at).getTime();
+  if (!Number.isFinite(revealAtMs)) return room;
+
+  if (Date.now() <= revealAtMs + timeLimitMs + ROUND_TIMEOUT_GRACE_MS) {
+    return room;
+  }
+
+  const answers: RoomAnswersMap =
+    room.answers_json && typeof room.answers_json === "object"
+      ? JSON.parse(JSON.stringify(room.answers_json))
+      : {};
+  if (!answers._settings) answers._settings = settings;
+
+  const qIdx = room.current_q;
+  const key = String(qIdx);
+  const roundObj = getRoundEntry(answers, qIdx) || {};
+  let changed = false;
+
+  if (!roundObj.host) {
+    roundObj.host = {
+      picked: null,
+      elapsedMs: timeLimitMs,
+      correct: false,
+      points: 0,
+      comboStreak: 0,
+      comboBonus: 0,
+    };
+    changed = true;
+  }
+  if (!roundObj.guest) {
+    roundObj.guest = {
+      picked: null,
+      elapsedMs: timeLimitMs,
+      correct: false,
+      points: 0,
+      comboStreak: 0,
+      comboBonus: 0,
+    };
+    changed = true;
+  }
+  if (!changed) return room;
+
+  answers[key] = roundObj;
+  const qCount = Math.max(1, (room.question_ids || []).length || settings.questionCount);
+  let hostScore = 0;
+  let guestScore = 0;
+  let allQuestionsFinished = true;
+  for (let i = 0; i < qCount; i++) {
+    const r = getRoundEntry(answers, i);
+    if (r?.host) hostScore += r.host.points || 0;
+    if (r?.guest) guestScore += r.guest.points || 0;
+    if (!r?.host || !r?.guest) allQuestionsFinished = false;
+  }
+
+  const nextStatus: "playing" | "finished" = allQuestionsFinished ? "finished" : "playing";
+  const { data: updated } = await admin
+    .from("sobtongtin_battle_rooms")
+    .update({
+      answers_json: answers,
+      host_score: hostScore,
+      guest_score: guestScore,
+      status: nextStatus,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("room_code", room.room_code)
+    .eq("updated_at", room.updated_at)
+    .select("*")
+    .maybeSingle<BattleRoomRow>();
+
+  return updated || room;
+}
+
+function buildClientSnapshot(room: BattleRoomRow, playerId: string) {
+  const role: "host" | "guest" = room.host_id === playerId ? "host" : "guest";
+  const oppRole: "host" | "guest" = role === "host" ? "guest" : "host";
+  const answers: RoomAnswersMap =
+    room.answers_json && typeof room.answers_json === "object" ? room.answers_json : {};
+  const settings = getRoomSettings(room);
+
+  const qs = (Array.isArray(room.question_ids) ? room.question_ids : [])
+    .map((id) => getQuestionById(Number(id)))
+    .filter((x): x is SobTongtinQuestion => Boolean(x));
+  const qCount = Math.max(1, qs.length || settings.questionCount);
+
+  const curRound = getRoundEntry(answers, room.current_q) || {};
+  const myRound = curRound[role] || null;
+  const oppRound = curRound[oppRole] || null;
+  const bothAnsweredCurrent = Boolean(myRound && oppRound);
+
+  let myCorrect = 0;
+  let oppCorrect = 0;
+  let myTotalMs = 0;
+  let myCountMs = 0;
+  let oppTotalMs = 0;
+  let oppCountMs = 0;
+  let myCurCombo = 0;
+  let myMaxCombo = 0;
+  let oppCurCombo = 0;
+  let oppMaxCombo = 0;
+
+  interface TimelinePoint {
+    q: number;
+    answered: boolean;
+    correct: boolean;
+    timedOut: boolean;
+    points: number;
+    elapsedMs: number;
+  }
+  const myTimeline: TimelinePoint[] = [];
+  const oppTimeline: TimelinePoint[] = [];
+
+  for (let i = 0; i < qCount; i++) {
+    const r = getRoundEntry(answers, i);
+    const mine = r?.[role];
+    const theirs = r?.[oppRole];
+
+    if (mine) {
+      if (mine.correct) {
+        myCorrect += 1;
+        myCurCombo += 1;
+        if (myCurCombo > myMaxCombo) myMaxCombo = myCurCombo;
+      } else {
+        myCurCombo = 0;
+      }
+      if (Number.isFinite(mine.elapsedMs)) {
+        myTotalMs += mine.elapsedMs;
+        myCountMs += 1;
+      }
+      myTimeline.push({
+        q: i + 1,
+        answered: true,
+        correct: Boolean(mine.correct),
+        timedOut: mine.picked === null || mine.picked === undefined,
+        points: mine.points || 0,
+        elapsedMs: mine.elapsedMs || 0,
+      });
+    } else {
+      myTimeline.push({ q: i + 1, answered: false, correct: false, timedOut: false, points: 0, elapsedMs: 0 });
+    }
+
+    if (theirs) {
+      if (theirs.correct) {
+        oppCorrect += 1;
+        oppCurCombo += 1;
+        if (oppCurCombo > oppMaxCombo) oppMaxCombo = oppCurCombo;
+      } else {
+        oppCurCombo = 0;
+      }
+      if (Number.isFinite(theirs.elapsedMs)) {
+        oppTotalMs += theirs.elapsedMs;
+        oppCountMs += 1;
+      }
+      oppTimeline.push({
+        q: i + 1,
+        answered: true,
+        correct: Boolean(theirs.correct),
+        timedOut: theirs.picked === null || theirs.picked === undefined,
+        points: theirs.points || 0,
+        elapsedMs: theirs.elapsedMs || 0,
+      });
+    } else {
+      oppTimeline.push({ q: i + 1, answered: false, correct: false, timedOut: false, points: 0, elapsedMs: 0 });
+    }
+  }
+
+  const serverNow = Date.now();
+  const revealAt = room.round_started_at
+    ? new Date(room.round_started_at).getTime()
+    : serverNow;
+
+  const curQ = qs[room.current_q];
+  const currentReview =
+    myRound && curQ
+      ? {
+          answerIndex: curQ.answerIndex,
+          legalRef: curQ.legalRef,
+          aiExplanation: curQ.aiExplanation,
+        }
+      : null;
+
+  const reviewItems =
+    room.status === "finished"
+      ? qs.map((q, idx) => {
+          const r = getRoundEntry(answers, idx);
+          const mine = r?.[role];
+          return {
+            index: idx + 1,
+            questionId: q.id,
+            category: q.category,
+            subject: q.subject,
+            question: q.question,
+            options: q.options,
+            picked: mine?.picked ?? null,
+            answerIndex: q.answerIndex,
+            isCorrect: Boolean(mine?.correct),
+            points: mine?.points ?? 0,
+            elapsedMs: mine?.elapsedMs ?? settings.timeLimitSec * 1000,
             legalRef: q.legalRef,
             aiExplanation: q.aiExplanation,
-          }
-        : pub;
-    });
+          };
+        })
+      : [];
+
+  const myHintsList = answers._hints?.[role] || [];
+  const oppHintsList = answers._hints?.[oppRole] || [];
+  const myHintsUsed = Array.isArray(myHintsList) ? myHintsList.length : 0;
+  const oppHintsUsed = Array.isArray(oppHintsList) ? oppHintsList.length : 0;
 
   return {
     roomCode: room.room_code,
     status: room.status,
     subject: room.subject,
-    matchSeq: room.match_seq,
     settings,
+    totalQuestions: qCount,
+    matchSeq: room.match_seq || 1,
     role,
-    host: { name: room.host_name, div: room.host_div, score: room.host_score, rematch: room.host_rematch },
-    guest: room.guest_id
-      ? { name: room.guest_name, div: room.guest_div ?? 5, score: room.guest_score, rematch: room.guest_rematch }
-      : null,
     currentQ: room.current_q,
-    roundStartedAt: room.round_started_at,
-    serverNow: new Date().toISOString(),
+    timeLimitMs: settings.timeLimitSec * 1000,
+    serverNow,
+    revealAt,
     revealBufferMs: REVEAL_BUFFER_MS,
-    autoAdvanceReviewMs: AUTO_ADVANCE_REVIEW_MS,
-    answers,
-    questions,
-    expiresAt: room.expires_at,
+    autoAdvanceMs: AUTO_ADVANCE_REVIEW_MS,
+    hintsUsed: myHintsUsed,
+    me: {
+      name: role === "host" ? room.host_name : room.guest_name || "ผู้ร่วมประลอง",
+      div: role === "host" ? room.host_div : room.guest_div || 5,
+      score: role === "host" ? room.host_score : room.guest_score,
+      correct: myCorrect,
+      rematch: role === "host" ? room.host_rematch : room.guest_rematch,
+    },
+    opponent: room.guest_id
+      ? {
+          name: oppRole === "host" ? room.host_name : room.guest_name || "เพื่อนร่วมสนามสอบ",
+          div: oppRole === "host" ? room.host_div : room.guest_div || 5,
+          score: oppRole === "host" ? room.host_score : room.guest_score,
+          correct: oppCorrect,
+          rematch: oppRole === "host" ? room.host_rematch : room.guest_rematch,
+          avatar: oppRole === "host" ? "👑" : "⚖️",
+        }
+      : null,
+    matchStats: {
+      totalQuestions: qCount,
+      me: {
+        score: role === "host" ? room.host_score : room.guest_score,
+        correct: myCorrect,
+        accuracyPct: Math.round((myCorrect / qCount) * 100),
+        avgTimeMs: myCountMs > 0 ? Math.round(myTotalMs / myCountMs) : 0,
+        maxCombo: myMaxCombo,
+        hintsUsed: myHintsUsed,
+        timeline: myTimeline,
+      },
+      opponent: room.guest_id
+        ? {
+            score: oppRole === "host" ? room.host_score : room.guest_score,
+            correct: oppCorrect,
+            accuracyPct: Math.round((oppCorrect / qCount) * 100),
+            avgTimeMs: oppCountMs > 0 ? Math.round(oppTotalMs / oppCountMs) : 0,
+            maxCombo: oppMaxCombo,
+            hintsUsed: oppHintsUsed,
+            timeline: oppTimeline,
+          }
+        : null,
+    },
+    myCurrentAnswer: myRound,
+    oppAnsweredCurrent: Boolean(oppRound),
+    oppCurrentPoints: bothAnsweredCurrent && oppRound ? oppRound.points : null,
+    bothAnsweredCurrent,
+    currentReview,
+    reviewItems,
+    questions: room.status !== "waiting" ? qs.map(stripAnswer) : [],
   };
 }
 
-async function resolvePlayerIdentity(req: NextRequest, body: Record<string, unknown>) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+// ============================================================================
+// GET /api/sobtongtin/battle-room?code=482910&playerId=...
+// ============================================================================
+export async function GET(req: NextRequest) {
+  try {
+    const admin = getAdminClient();
+    if (!admin) {
+      return NextResponse.json({ ok: false, error: "ระบบห้องดวลสดยังไม่พร้อมใช้งาน" }, { status: 500 });
+    }
 
-  if (user) {
-    const admin = getSobTongtinServiceClient();
-    const { data: profile } = admin
-      ? await admin
-          .from("sobtongtin_profiles")
-          .select("display_name, stats_json")
-          .eq("user_id", user.id)
-          .maybeSingle<{ display_name?: string | null; stats_json?: Record<string, unknown> | null }>()
-      : { data: null };
-    const rp = Number((profile?.stats_json?.battle as Record<string, unknown> | undefined)?.rp) || 0;
-    return {
-      isGuest: false,
-      playerId: user.id,
-      playerName: (profile?.display_name || String(body.playerName || "ผู้เข้าสอบท้องถิ่น")).trim().slice(0, 40),
-      playerDiv: getDivisionByRp(rp).div,
-    };
+    const code = String(req.nextUrl.searchParams.get("code") || "").replace(/\D/g, "").slice(0, 6);
+    const playerId = String(req.nextUrl.searchParams.get("playerId") || "").trim();
+    if (code.length !== 6 || !playerId) {
+      return NextResponse.json({ ok: false, error: "รหัสห้องต้องเป็นตัวเลข 6 หลักครับ" }, { status: 400 });
+    }
+
+    const { data: rawRoom, error } = await admin
+      .from("sobtongtin_battle_rooms")
+      .select("*")
+      .eq("room_code", code)
+      .maybeSingle<BattleRoomRow>();
+
+    if (error) {
+      return NextResponse.json(
+        { ok: false, error: "ไม่พบตารางห้องดวลสด (กรุณารัน SQL sobtongtin_battle_rooms ใน Supabase ก่อนครับ)" },
+        { status: 500 }
+      );
+    }
+    if (!rawRoom) {
+      return NextResponse.json({ ok: false, error: "ไม่พบห้องดวลรหัสนี้ หรือห้องหมดอายุแล้ว" }, { status: 404 });
+    }
+    if (new Date(rawRoom.expires_at).getTime() < Date.now()) {
+      return NextResponse.json({ ok: false, error: "ห้องดวลนี้หมดอายุแล้ว กรุณาสร้างห้องใหม่ครับ" }, { status: 410 });
+    }
+    if (rawRoom.host_id !== playerId && rawRoom.guest_id !== playerId) {
+      return NextResponse.json({ ok: false, error: "คุณไม่ได้อยู่ในห้องดวลนี้" }, { status: 403 });
+    }
+
+    const room = await maybeAutoResolveTimedOutRound(admin, rawRoom);
+
+    return NextResponse.json(
+      { ok: true, serverNow: Date.now(), room: buildClientSnapshot(room, playerId) },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  } catch (err) {
+    console.error("[SobTongtin Battle Room GET] Error:", err);
+    return NextResponse.json({ ok: false, error: "เชื่อมต่อห้องดวลสดไม่สำเร็จ" }, { status: 500 });
   }
-
-  const rawGuestId = String(body.guestId || "").trim().slice(0, 48);
-  const playerId = rawGuestId || `guest_${crypto.randomBytes(6).toString("hex")}`;
-  return {
-    isGuest: true,
-    playerId,
-    playerName: String(body.playerName || "ผู้ท้าชิง (Guest)").trim().slice(0, 40),
-    playerDiv: 5,
-  };
 }
 
+// ============================================================================
+// POST /api/sobtongtin/battle-room
+// Actions: "create" | "join" | "answer" | "advance" | "hint" | "rematch"
+// ============================================================================
 export async function POST(req: NextRequest) {
   try {
-    const admin = getSobTongtinServiceClient();
+    const admin = getAdminClient();
     if (!admin) {
-      return NextResponse.json(
-        { ok: false, error: "ระบบห้องดวลสดยังไม่พร้อมใช้งาน (ขาด service_role key)" },
-        { status: 503, headers: RESPONSE_HEADERS }
-      );
+      return NextResponse.json({ ok: false, error: "ระบบห้องดวลสดยังไม่พร้อมใช้งาน" }, { status: 500 });
     }
 
-    const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
-    if (!body) {
-      return NextResponse.json(
-        { ok: false, error: "ข้อมูลคำขอไม่ถูกต้อง" },
-        { status: 400, headers: RESPONSE_HEADERS }
-      );
-    }
-
+    const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
     const action = String(body.action || "").trim();
-    const identity = await resolvePlayerIdentity(req, body);
+    const playerId = String(body.playerId || "").trim().slice(0, 64);
 
-    // -------------------------------------------------------------------------
-    // ACTION 1: CREATE 6-DIGIT ROOM
-    // -------------------------------------------------------------------------
+    if (!playerId) {
+      return NextResponse.json({ ok: false, error: "ไม่พบรหัสผู้เล่น กรุณารีเฟรชหน้าเว็บ" }, { status: 400 });
+    }
+
+    // -----------------------------------------------------
+    // 1. CREATE 6-DIGIT ROOM (HOST)
+    // -----------------------------------------------------
     if (action === "create") {
-      const guestCookie = identity.isGuest ? readGuestQuotaCookie(req) : null;
-      if (identity.isGuest && guestCookie && guestCookie.liveRoomMatches >= GUEST_LIVE_ROOM_MAX_MATCHES) {
+      const supabase = await createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+      const guestCookie = user ? null : readGuestQuotaCookie(req);
+
+      if (!user && guestCookie && guestCookie.liveRoomMatches >= GUEST_LIVE_ROOM_MAX_MATCHES) {
         return NextResponse.json(
           {
             ok: false,
-            code: "GUEST_LIVE_ROOM_LIMIT",
-            error: "ทดลองสร้างห้องดวลสดฟรีครบ 1 แมตช์แล้ว เข้าสู่ระบบ LINE หรือ Google ฟรีเพื่อเล่นต่อได้ไม่อั้นครับ",
+            code: "AUTH_REQUIRED",
+            error:
+              "สิทธิ์ทดลองดวลสดรหัส 6 หลักสำหรับผู้เยี่ยมชมครบ 1 แมตช์แล้ว กรุณาเข้าสู่ระบบฟรี (LINE / Google) เพื่อดวลสดกับเพื่อนร่วมสนามสอบไม่อั้นครับ",
           },
-          { status: 403, headers: RESPONSE_HEADERS }
+          { status: 401, headers: { "Cache-Control": "no-store" } }
         );
       }
 
       const subject = String(body.subject || "all").trim();
+      const hostName = sanitizeName(body.playerName, "เจ้าห้องสอบ");
+      const hostDiv = Math.max(1, Math.min(5, Math.floor(Number(body.playerDiv) || 5)));
       const settings = normalizeMatchSettings(body.settings);
-      const questionIds = pickRoomQuestionIds(subject, settings);
+      const qIds = pickRandomQuestionIds(subject, settings);
 
-      let roomCode = generateRoomCode();
+      void admin.from("sobtongtin_battle_rooms").delete().lt("expires_at", new Date().toISOString());
+
+      let created: BattleRoomRow | null = null;
       for (let attempt = 0; attempt < 5; attempt++) {
-        const { data: exists } = await admin
+        const roomCode = generate6DigitCode();
+        const { data, error } = await admin
           .from("sobtongtin_battle_rooms")
-          .select("room_code")
-          .eq("room_code", roomCode)
-          .maybeSingle();
-        if (!exists) break;
-        roomCode = generateRoomCode();
+          .insert({
+            room_code: roomCode,
+            status: "waiting",
+            subject,
+            match_seq: 1,
+            question_ids: qIds,
+            host_id: playerId,
+            host_name: hostName,
+            host_div: hostDiv,
+            current_q: 0,
+            answers_json: { _settings: settings, _hints: { host: [], guest: [] } },
+            host_score: 0,
+            guest_score: 0,
+            expires_at: new Date(Date.now() + 30 * 60_000).toISOString(),
+          })
+          .select("*")
+          .single<BattleRoomRow>();
+
+        if (!error && data) {
+          created = data;
+          break;
+        }
+        if (error && error.code === "42P01") {
+          return NextResponse.json(
+            { ok: false, error: "ยังไม่ได้รัน SQL สร้างตาราง sobtongtin_battle_rooms ใน Supabase ครับ" },
+            { status: 500 }
+          );
+        }
       }
 
-      const nowIso = new Date().toISOString();
-      const expiresIso = new Date(Date.now() + 30 * 60_000).toISOString();
-      const { data: created, error } = await admin
-        .from("sobtongtin_battle_rooms")
-        .insert({
-          room_code: roomCode,
-          status: "waiting",
-          subject,
-          match_seq: 1,
-          question_ids: questionIds,
-          host_id: identity.playerId,
-          host_name: identity.playerName,
-          host_div: identity.playerDiv,
-          current_q: 0,
-          answers_json: { _settings: settings, _hints: { host: [], guest: [] } },
-          updated_at: nowIso,
-          expires_at: expiresIso,
-        })
-        .select("*")
-        .single<BattleRoomRow>();
-
-      if (error || !created) {
-        console.error("[SobTongtin Battle-Room create] error:", error?.message);
-        return NextResponse.json(
-          { ok: false, error: "ไม่สามารถสร้างห้องดวลสดได้ กรุณาลองใหม่" },
-          { status: 500, headers: RESPONSE_HEADERS }
-        );
+      if (!created) {
+        return NextResponse.json({ ok: false, error: "สร้างห้องดวลสดไม่สำเร็จ กรุณาลองใหม่" }, { status: 500 });
       }
 
-      const res = NextResponse.json(
-        {
-          ok: true,
-          playerId: identity.playerId,
-          room: serializeRoomForClient(created, identity.playerId),
-        },
-        { status: 200, headers: RESPONSE_HEADERS }
+      const createRes = NextResponse.json(
+        { ok: true, serverNow: Date.now(), room: buildClientSnapshot(created, playerId) },
+        { headers: { "Cache-Control": "no-store" } }
       );
-      if (identity.isGuest && guestCookie) {
+      if (!user && guestCookie) {
         writeGuestQuotaCookie(
-          res,
-          { ...guestCookie, liveRoomMatches: guestCookie.liveRoomMatches + 1 },
+          createRes,
+          {
+            ...guestCookie,
+            liveRoomMatches: guestCookie.liveRoomMatches + 1,
+          },
           req
         );
       }
-      return res;
+      return createRes;
     }
 
     const roomCode = String(body.roomCode || "").replace(/\D/g, "").slice(0, 6);
     if (roomCode.length !== 6) {
-      return NextResponse.json(
-        { ok: false, error: "กรุณากรอกรหัสห้อง 6 หลักให้ถูกต้อง" },
-        { status: 400, headers: RESPONSE_HEADERS }
-      );
+      return NextResponse.json({ ok: false, error: "กรุณากรอกรหัสห้อง 6 หลักให้ครบครับ" }, { status: 400 });
     }
 
-    // -------------------------------------------------------------------------
-    // ACTION 2: JOIN 6-DIGIT ROOM (Atomic CAS)
-    // -------------------------------------------------------------------------
+    const { data: room, error: fetchErr } = await admin
+      .from("sobtongtin_battle_rooms")
+      .select("*")
+      .eq("room_code", roomCode)
+      .maybeSingle<BattleRoomRow>();
+
+    if (fetchErr || !room) {
+      return NextResponse.json({ ok: false, error: "ไม่พบห้องดวลรหัสนี้ กรุณาตรวจสอบรหัส 6 หลักกับเพื่อนอีกครั้ง" }, { status: 404 });
+    }
+    if (new Date(room.expires_at).getTime() < Date.now()) {
+      return NextResponse.json({ ok: false, error: "ห้องดวลนี้หมดอายุแล้ว กรุณาสร้างห้องใหม่" }, { status: 410 });
+    }
+
+    // -----------------------------------------------------
+    // 2. JOIN 6-DIGIT ROOM (GUEST)
+    // -----------------------------------------------------
     if (action === "join") {
-      for (let attempt = 0; attempt < MAX_CAS_RETRIES; attempt++) {
-        const { data: room } = await admin
-          .from("sobtongtin_battle_rooms")
-          .select("*")
-          .eq("room_code", roomCode)
-          .maybeSingle<BattleRoomRow>();
-
-        if (!room) {
-          return NextResponse.json(
-            { ok: false, error: "ไม่พบห้องดวลรหัสนี้ หรือห้องหมดอายุแล้ว" },
-            { status: 404, headers: RESPONSE_HEADERS }
-          );
-        }
-        if (new Date(room.expires_at).getTime() < Date.now()) {
-          return NextResponse.json(
-            { ok: false, error: "ห้องดวลนี้หมดเวลาแล้ว กรุณาสร้างห้องใหม่" },
-            { status: 410, headers: RESPONSE_HEADERS }
-          );
-        }
-        if (room.host_id === identity.playerId || room.guest_id === identity.playerId) {
-          return NextResponse.json(
-            { ok: true, playerId: identity.playerId, room: serializeRoomForClient(room, identity.playerId) },
-            { status: 200, headers: RESPONSE_HEADERS }
-          );
-        }
-        if (room.status !== "waiting" || room.guest_id) {
-          return NextResponse.json(
-            { ok: false, error: "ห้องนี้มีผู้เล่นครบ 2 คนแล้ว" },
-            { status: 409, headers: RESPONSE_HEADERS }
-          );
-        }
-
-        const startAt = new Date(Date.now() + INITIAL_VS_SPLASH_MS).toISOString();
-        const nextUpdatedAt = new Date().toISOString();
-
-        const { data: updated } = await admin
-          .from("sobtongtin_battle_rooms")
-          .update({
-            status: "playing",
-            guest_id: identity.playerId,
-            guest_name: identity.playerName,
-            guest_div: identity.playerDiv,
-            current_q: 0,
-            round_started_at: startAt,
-            updated_at: nextUpdatedAt,
-          })
-          .eq("room_code", roomCode)
-          .eq("updated_at", room.updated_at) // Optimistic CAS
-          .select("*")
-          .maybeSingle<BattleRoomRow>();
-
-        if (updated) {
-          return NextResponse.json(
-            { ok: true, playerId: identity.playerId, room: serializeRoomForClient(updated, identity.playerId) },
-            { status: 200, headers: RESPONSE_HEADERS }
-          );
-        }
+      if (room.host_id === playerId || room.guest_id === playerId) {
+        return NextResponse.json(
+          { ok: true, serverNow: Date.now(), room: buildClientSnapshot(room, playerId) },
+          { headers: { "Cache-Control": "no-store" } }
+        );
+      }
+      if (room.guest_id && room.guest_id !== playerId) {
+        return NextResponse.json({ ok: false, error: "ห้องนี้มีผู้เข้าประลองครบ 2 ท่านแล้วครับ" }, { status: 409 });
       }
 
-      return NextResponse.json(
-        { ok: false, error: "มีผู้เล่นเข้าห้องพร้อมกัน กรุณาลองอีกครั้ง" },
-        { status: 409, headers: RESPONSE_HEADERS }
-      );
-    }
+      const supabase = await createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+      const guestCookie = user ? null : readGuestQuotaCookie(req);
 
-    // -------------------------------------------------------------------------
-    // ACTION 3: POLL ROOM STATE (with Server-Authoritative Timeout Auto-Advance CAS)
-    // -------------------------------------------------------------------------
-    if (action === "poll") {
-      for (let attempt = 0; attempt < MAX_CAS_RETRIES; attempt++) {
-        const { data: room } = await admin
-          .from("sobtongtin_battle_rooms")
-          .select("*")
-          .eq("room_code", roomCode)
-          .maybeSingle<BattleRoomRow>();
-
-        if (!room) {
-          return NextResponse.json(
-            { ok: false, error: "ไม่พบห้องดวลนี้" },
-            { status: 404, headers: RESPONSE_HEADERS }
-          );
-        }
-
-        if (room.status === "playing" && room.round_started_at) {
-          const settings = getRoomSettings(room);
-          const roundStartMs = new Date(room.round_started_at).getTime();
-          const deadlineMs =
-            roundStartMs + settings.timeLimitSec * 1000 + ROUND_TIMEOUT_GRACE_MS;
-          const answers: RoomAnswersMap = { ...(room.answers_json || {}) };
-          const curEntry = { ...(getRoundEntry(answers, room.current_q) || {}) };
-
-          if (Date.now() > deadlineMs && (!curEntry.host || !curEntry.guest)) {
-            if (!curEntry.host) {
-              curEntry.host = {
-                picked: null,
-                elapsedMs: settings.timeLimitSec * 1000,
-                correct: false,
-                points: 0,
-                comboStreak: 0,
-                comboBonus: 0,
-              };
-            }
-            if (!curEntry.guest) {
-              curEntry.guest = {
-                picked: null,
-                elapsedMs: settings.timeLimitSec * 1000,
-                correct: false,
-                points: 0,
-                comboStreak: 0,
-                comboBonus: 0,
-              };
-            }
-            answers[String(room.current_q)] = curEntry;
-
-            const isLast = room.current_q + 1 >= room.question_ids.length;
-            const nextStatus = isLast ? "finished" : "playing";
-            const nextQ = isLast ? room.current_q : room.current_q + 1;
-            const nextStart = isLast
-              ? room.round_started_at
-              : new Date(Date.now() + AUTO_ADVANCE_REVIEW_MS).toISOString();
-
-            const { data: advanced } = await admin
-              .from("sobtongtin_battle_rooms")
-              .update({
-                status: nextStatus,
-                current_q: nextQ,
-                round_started_at: nextStart,
-                answers_json: answers,
-                updated_at: new Date().toISOString(),
-              })
-              .eq("room_code", roomCode)
-              .eq("updated_at", room.updated_at) // Optimistic CAS
-              .select("*")
-              .maybeSingle<BattleRoomRow>();
-
-            if (advanced) {
-              return NextResponse.json(
-                { ok: true, room: serializeRoomForClient(advanced, identity.playerId) },
-                { status: 200, headers: RESPONSE_HEADERS }
-              );
-            }
-            continue; // CAS conflict -> retry loop
-          }
-        }
-
+      if (!user && guestCookie && guestCookie.liveRoomMatches >= GUEST_LIVE_ROOM_MAX_MATCHES) {
         return NextResponse.json(
-          { ok: true, room: serializeRoomForClient(room, identity.playerId) },
-          { status: 200, headers: RESPONSE_HEADERS }
+          {
+            ok: false,
+            code: "AUTH_REQUIRED",
+            error:
+              "สิทธิ์ทดลองดวลสดรหัส 6 หลักสำหรับผู้เยี่ยมชมครบ 1 แมตช์แล้ว กรุณาเข้าสู่ระบบฟรี (LINE / Google) เพื่อดวลสดกับเพื่อนร่วมสนามสอบไม่อั้นครับ",
+          },
+          { status: 401, headers: { "Cache-Control": "no-store" } }
         );
       }
 
+      const guestName = sanitizeName(body.playerName, "ผู้ร่วมประลอง");
+      const guestDiv = Math.max(1, Math.min(5, Math.floor(Number(body.playerDiv) || 5)));
+      const q1RevealAt = new Date(Date.now() + INITIAL_VS_SPLASH_MS + REVEAL_BUFFER_MS).toISOString();
+
+      const { data: updated, error: updErr } = await admin
+        .from("sobtongtin_battle_rooms")
+        .update({
+          guest_id: playerId,
+          guest_name: guestName,
+          guest_div: guestDiv,
+          status: "playing",
+          current_q: 0,
+          round_started_at: q1RevealAt,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("room_code", roomCode)
+        .is("guest_id", null)
+        .select("*")
+        .maybeSingle<BattleRoomRow>();
+
+      if (updErr) {
+        return NextResponse.json({ ok: false, error: "เข้าห้องดวลไม่สำเร็จ กรุณาลองใหม่" }, { status: 500 });
+      }
+      if (!updated) {
+        return NextResponse.json({ ok: false, error: "ห้องนี้มีผู้เข้าประลองครบ 2 ท่านแล้วครับ" }, { status: 409 });
+      }
+
+      const joinRes = NextResponse.json(
+        { ok: true, serverNow: Date.now(), room: buildClientSnapshot(updated, playerId) },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+      if (!user && guestCookie) {
+        writeGuestQuotaCookie(
+          joinRes,
+          {
+            ...guestCookie,
+            liveRoomMatches: guestCookie.liveRoomMatches + 1,
+          },
+          req
+        );
+      }
+      return joinRes;
+    }
+
+    const role: "host" | "guest" | null =
+      room.host_id === playerId ? "host" : room.guest_id === playerId ? "guest" : null;
+    if (!role) {
+      return NextResponse.json({ ok: false, error: "คุณไม่ได้อยู่ในห้องดวลนี้" }, { status: 403 });
+    }
+
+    const roomSettings = getRoomSettings(room);
+    const roomQCount = Math.max(1, (room.question_ids || []).length || roomSettings.questionCount);
+    const roomTimeLimitMs = roomSettings.timeLimitSec * 1000;
+
+    // -----------------------------------------------------
+    // 3. HINT (COACH KRU-AON AI 50:50)
+    // -----------------------------------------------------
+    if (action === "hint") {
+      if (!roomSettings.allowHint) {
+        return NextResponse.json(
+          { ok: false, error: "ห้องนี้เจ้าห้องปิดตัวช่วย 50:50 (ประลองสดล้วนไม่ใช้ตัวช่วย)" },
+          { status: 403 }
+        );
+      }
+      const qIndex = Math.max(0, Math.min(roomQCount - 1, Math.floor(Number(body.qIndex) || 0)));
+      const qId = Number((room.question_ids || [])[qIndex]);
+      const q = getQuestionById(qId);
+      if (!q) {
+        return NextResponse.json({ ok: false, error: "ไม่พบข้อสอบ" }, { status: 404 });
+      }
+
+      const maxServerHints = FAIR_PLAY_MAX_HINTS;
+      let latest = room;
+      for (let attempt = 0; attempt < MAX_CAS_RETRIES; attempt++) {
+        const answers: RoomAnswersMap =
+          latest.answers_json && typeof latest.answers_json === "object"
+            ? JSON.parse(JSON.stringify(latest.answers_json))
+            : {};
+        if (!answers._settings) answers._settings = roomSettings;
+        const hintsObj: RoomHintsMap =
+          answers._hints && typeof answers._hints === "object"
+            ? { host: [...(answers._hints.host || [])], guest: [...(answers._hints.guest || [])] }
+            : { host: [], guest: [] };
+
+        const myHints = hintsObj[role] || [];
+        if (!myHints.includes(qIndex)) {
+          if (myHints.length >= maxServerHints) {
+            return NextResponse.json(
+              { ok: false, error: "ใช้โควตาคำใบ้ 50:50 ครบสำหรับแมตช์นี้แล้วครับ" },
+              { status: 403 }
+            );
+          }
+          myHints.push(qIndex);
+          hintsObj[role] = myHints;
+          answers._hints = hintsObj;
+
+          const { data: updated } = await admin
+            .from("sobtongtin_battle_rooms")
+            .update({
+              answers_json: answers,
+              updated_at: new Date().toISOString(),
+            })
+            .eq("room_code", roomCode)
+            .eq("updated_at", latest.updated_at)
+            .select("*")
+            .maybeSingle<BattleRoomRow>();
+
+          if (updated) break;
+          const { data: refetched } = await admin
+            .from("sobtongtin_battle_rooms")
+            .select("*")
+            .eq("room_code", roomCode)
+            .maybeSingle<BattleRoomRow>();
+          if (!refetched) break;
+          latest = refetched;
+        } else {
+          break;
+        }
+      }
+
+      const eliminatedIndices = pickDeterministicEliminated(
+        roomCode,
+        room.match_seq || 1,
+        qIndex,
+        role,
+        q.answerIndex
+      );
+      const quips = [
+        "ครูอ้น AI คัดตัวลวงออก 2 ข้อให้แล้วครับ เหลือ 2 ตัวเลือกสำคัญ พิจารณาให้แม่นแล้วตัดสินใจเลย",
+        "ใช้ตัวช่วย 50:50 แล้วครับ เทียบหลักการของ 2 ตัวเลือกที่เหลือให้ชัดเจนก่อนหมดเวลาครับ",
+        "คัดกรองช้อยส์หลอกให้แล้ว 2 ข้อครับ โฟกัสประเด็นหลักในโจทย์แล้วชิงคะแนนเลยครับ",
+      ];
+      const quip = quips[(qIndex + (room.match_seq || 1)) % quips.length];
+      const rawRef = (q.legalRef || "").trim();
+      const clueText = rawRef
+        ? `อ้างอิงจุดโฟกัส: ${rawRef.slice(0, 96)}`
+        : `โฟกัสคีย์เวิร์ดหลักของหมวด${q.category || "ท้องถิ่น ภาค ก (อปท.)"} แล้วเทียบ 2 ตัวเลือกที่เหลือครับ`;
+
       return NextResponse.json(
-        { ok: false, error: "ไม่สามารถซิงก์สถานะห้องได้ชั่วคราว" },
-        { status: 409, headers: RESPONSE_HEADERS }
+        { ok: true, serverNow: Date.now(), eliminatedIndices, quip, clueText },
+        { headers: { "Cache-Control": "no-store" } }
       );
     }
 
-    // -------------------------------------------------------------------------
-    // ACTION 4: SUBMIT ROUND ANSWER (Server-Authoritative Timing + Atomic CAS)
-    // -------------------------------------------------------------------------
+    // -----------------------------------------------------
+    // 4. ANSWER QUESTION IN LIVE ROOM (CAS)
+    // -----------------------------------------------------
     if (action === "answer") {
-      const qIndex = Number(body.qIndex);
-      const picked =
+      const qIndex = Math.max(0, Math.min(roomQCount - 1, Math.floor(Number(body.qIndex) || 0)));
+      const qId = Number((room.question_ids || [])[qIndex]);
+      const q = getQuestionById(qId);
+      if (!q) {
+        return NextResponse.json({ ok: false, error: "ไม่พบข้อสอบ" }, { status: 404 });
+      }
+
+      const selectedIndex =
         body.selectedIndex === null || body.selectedIndex === undefined
           ? null
           : Number(body.selectedIndex);
 
+      const nowMs = Date.now();
+      let latest: BattleRoomRow = room;
+      let savedRoom: BattleRoomRow | null = null;
+      let finalEntry: RoundAnswerEntry | null = null;
+
       for (let attempt = 0; attempt < MAX_CAS_RETRIES; attempt++) {
-        const { data: room } = await admin
-          .from("sobtongtin_battle_rooms")
-          .select("*")
-          .eq("room_code", roomCode)
-          .maybeSingle<BattleRoomRow>();
+        const revealAtMs = latest.round_started_at
+          ? new Date(latest.round_started_at).getTime()
+          : nowMs;
 
-        if (!room || room.status !== "playing") {
+        const rawServerElapsed = nowMs - revealAtMs;
+        if (qIndex === latest.current_q && rawServerElapsed < -350 && selectedIndex !== null) {
           return NextResponse.json(
-            { ok: false, error: "ห้องไม่ได้อยู่ในสถานะกำลังแข่ง" },
-            { status: 400, headers: RESPONSE_HEADERS }
+            { ok: false, error: "ยังไม่ถึงเวลาเปิดโจทย์ กรุณารอสัญญาณเริ่มพร้อมกันครับ" },
+            { status: 400 }
           );
         }
 
-        const role: "host" | "guest" | null =
-          identity.playerId === room.host_id
-            ? "host"
-            : identity.playerId === room.guest_id
-            ? "guest"
-            : null;
-        if (!role) {
-          return NextResponse.json(
-            { ok: false, error: "คุณไม่ได้เป็นผู้เล่นในห้องนี้" },
-            { status: 403, headers: RESPONSE_HEADERS }
-          );
-        }
-        if (qIndex !== room.current_q) {
-          return NextResponse.json(
-            { ok: true, room: serializeRoomForClient(room, identity.playerId) },
-            { status: 200, headers: RESPONSE_HEADERS }
-          );
-        }
+        const timedOutOnServer =
+          qIndex === latest.current_q && rawServerElapsed > roomTimeLimitMs + ANSWER_NETWORK_GRACE_MS;
+        const effectiveSelected = timedOutOnServer ? null : selectedIndex;
+        const serverElapsedMs = Math.max(
+          400,
+          Math.min(roomTimeLimitMs, Math.floor(Math.max(0, rawServerElapsed)))
+        );
 
-        const settings = getRoomSettings(room);
-        const answers: RoomAnswersMap = { ...(room.answers_json || {}) };
-        const round = { ...(getRoundEntry(answers, qIndex) || {}) };
+        const answers: RoomAnswersMap =
+          latest.answers_json && typeof latest.answers_json === "object"
+            ? JSON.parse(JSON.stringify(latest.answers_json))
+            : {};
+        if (!answers._settings) answers._settings = roomSettings;
+        const key = String(qIndex);
+        const roundObj = getRoundEntry(answers, qIndex) || {};
+        answers[key] = roundObj;
 
-        if (round[role]) {
-          return NextResponse.json(
-            { ok: true, room: serializeRoomForClient(room, identity.playerId) },
-            { status: 200, headers: RESPONSE_HEADERS }
-          );
+        let myEntry = roundObj[role];
+        if (myEntry) {
+          finalEntry = myEntry;
+          savedRoom = latest;
+          break;
         }
 
-        // Server-Authoritative elapsed time from round_started_at
-        const startMs = room.round_started_at ? new Date(room.round_started_at).getTime() : Date.now();
-        const limitMs = settings.timeLimitSec * 1000;
-        const rawElapsed = Math.max(0, Date.now() - startMs);
-        const inTime = rawElapsed <= limitMs + ANSWER_NETWORK_GRACE_MS;
-
-        const qid = room.question_ids[qIndex];
-        const q = qid ? getQuestionById(qid) : undefined;
-        const isCorrect = Boolean(q && picked !== null && picked === q.answerIndex && inTime);
-        const prevCombo = computeComboBefore(answers, role, qIndex);
+        const isCorrect = effectiveSelected !== null && effectiveSelected === q.answerIndex;
+        const prevCombo = computeServerComboBefore(answers, role, qIndex);
         const comboStreak = isCorrect ? prevCombo + 1 : 0;
-        const comboBonus = isCorrect && comboStreak >= 2 ? (comboStreak - 1) * 15 : 0;
-        const speedBonus = isCorrect
-          ? Math.max(0, Math.round(((limitMs - Math.min(rawElapsed, limitMs)) / limitMs) * 60))
-          : 0;
-        const isFinal = qIndex === room.question_ids.length - 1;
-        const points = isCorrect ? (100 + speedBonus + comboBonus) * (isFinal ? 2 : 1) : 0;
-
-        round[role] = {
-          picked,
-          elapsedMs: Math.min(rawElapsed, limitMs),
+        const comboBonus = isCorrect ? getComboBonus(comboStreak) : 0;
+        const points = computeSpeedPoints(isCorrect, serverElapsedMs, roomTimeLimitMs) + comboBonus;
+        myEntry = {
+          picked: effectiveSelected,
+          elapsedMs: serverElapsedMs,
           correct: isCorrect,
           points,
           comboStreak,
           comboBonus,
         };
-        answers[String(qIndex)] = round;
+        roundObj[role] = myEntry;
 
-        const nextHostScore = room.host_score + (role === "host" ? points : 0);
-        const nextGuestScore = room.guest_score + (role === "guest" ? points : 0);
-        const bothAnswered = Boolean(round.host && round.guest);
-        const isLast = qIndex + 1 >= room.question_ids.length;
+        let hostScore = 0;
+        let guestScore = 0;
+        let allQuestionsFinished = true;
+        const lastRoundBothDone =
+          qIndex === roomQCount - 1 && Boolean(roundObj.host && roundObj.guest);
 
-        const nextStatus = bothAnswered && isLast ? "finished" : "playing";
-        const nextQ = bothAnswered && !isLast ? qIndex + 1 : room.current_q;
-        const nextRoundStart =
-          bothAnswered && !isLast
-            ? new Date(Date.now() + REVEAL_BUFFER_MS).toISOString()
-            : room.round_started_at;
+        for (let i = 0; i < roomQCount; i++) {
+          const r = getRoundEntry(answers, i);
+          if (r?.host) hostScore += r.host.points || 0;
+          if (r?.guest) guestScore += r.guest.points || 0;
+          if (!r?.host || !r?.guest) allQuestionsFinished = false;
+        }
 
-        const { data: updated } = await admin
+        const nextStatus: "playing" | "finished" =
+          allQuestionsFinished || lastRoundBothDone ? "finished" : "playing";
+
+        const { data: updated, error: updErr } = await admin
           .from("sobtongtin_battle_rooms")
           .update({
-            status: nextStatus,
-            current_q: nextQ,
-            round_started_at: nextRoundStart,
             answers_json: answers,
-            host_score: nextHostScore,
-            guest_score: nextGuestScore,
+            host_score: hostScore,
+            guest_score: guestScore,
+            status: nextStatus,
             updated_at: new Date().toISOString(),
           })
           .eq("room_code", roomCode)
-          .eq("updated_at", room.updated_at) // Optimistic CAS
+          .eq("updated_at", latest.updated_at)
           .select("*")
           .maybeSingle<BattleRoomRow>();
 
-        if (updated) {
-          return NextResponse.json(
-            { ok: true, room: serializeRoomForClient(updated, identity.playerId) },
-            { status: 200, headers: RESPONSE_HEADERS }
-          );
+        if (!updErr && updated) {
+          finalEntry = myEntry;
+          savedRoom = updated;
+          break;
         }
-      }
 
-      return NextResponse.json(
-        { ok: false, error: "ระบบกำลังบันทึกคำตอบพร้อมกัน กรุณากดส่งอีกครั้ง" },
-        { status: 409, headers: RESPONSE_HEADERS }
-      );
-    }
-
-    // -------------------------------------------------------------------------
-    // ACTION 5: HINT 50:50 (Fair Play — max 1 hint per player per match, CAS)
-    // -------------------------------------------------------------------------
-    if (action === "hint") {
-      const qIndex = Number(body.qIndex);
-      for (let attempt = 0; attempt < MAX_CAS_RETRIES; attempt++) {
-        const { data: room } = await admin
+        const { data: refetched } = await admin
           .from("sobtongtin_battle_rooms")
           .select("*")
           .eq("room_code", roomCode)
           .maybeSingle<BattleRoomRow>();
+        if (!refetched) break;
+        latest = refetched;
+      }
 
-        if (!room || room.status !== "playing") {
-          return NextResponse.json(
-            { ok: false, error: "ไม่สามารถใช้ตัวช่วยในสถานะนี้ได้" },
-            { status: 400, headers: RESPONSE_HEADERS }
-          );
-        }
-        const settings = getRoomSettings(room);
-        if (!settings.allowHint) {
-          return NextResponse.json(
-            { ok: false, error: "ห้องนี้ปิดการใช้ตัวช่วย 50:50" },
-            { status: 403, headers: RESPONSE_HEADERS }
-          );
-        }
-        const role: "host" | "guest" | null =
-          identity.playerId === room.host_id
-            ? "host"
-            : identity.playerId === room.guest_id
-            ? "guest"
-            : null;
-        if (!role) {
-          return NextResponse.json(
-            { ok: false, error: "คุณไม่ได้เป็นผู้เล่นในห้องนี้" },
-            { status: 403, headers: RESPONSE_HEADERS }
-          );
-        }
+      if (!savedRoom || !finalEntry) {
+        return NextResponse.json({ ok: false, error: "บันทึกคำตอบไม่สำเร็จ กรุณาลองอีกครั้ง" }, { status: 500 });
+      }
 
-        const answers: RoomAnswersMap = { ...(room.answers_json || {}) };
-        const hints: RoomHintsMap = {
-          host: [...(answers._hints?.host || [])],
-          guest: [...(answers._hints?.guest || [])],
-        };
-        const usedList = hints[role] || [];
-        if (usedList.length >= FAIR_PLAY_MAX_HINTS && !usedList.includes(qIndex)) {
-          return NextResponse.json(
-            { ok: false, error: "ใช้สิทธิ์ตัวช่วย 50:50 ครบแล้วในแมตช์นี้" },
-            { status: 403, headers: RESPONSE_HEADERS }
-          );
-        }
+      return NextResponse.json(
+        {
+          ok: true,
+          serverNow: Date.now(),
+          isCorrect: finalEntry.correct,
+          answerIndex: q.answerIndex,
+          playerPoints: finalEntry.points,
+          elapsedMs: finalEntry.elapsedMs,
+          comboStreak: finalEntry.comboStreak,
+          comboBonus: finalEntry.comboBonus,
+          legalRef: q.legalRef,
+          aiExplanation: q.aiExplanation,
+          room: buildClientSnapshot(savedRoom, playerId),
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
 
-        const qid = room.question_ids[qIndex];
-        const q = qid ? getQuestionById(qid) : undefined;
-        if (!q) {
-          return NextResponse.json(
-            { ok: false, error: "ไม่พบข้อสอบ" },
-            { status: 404, headers: RESPONSE_HEADERS }
-          );
-        }
+    // -----------------------------------------------------
+    // 5. ADVANCE TO NEXT QUESTION
+    // -----------------------------------------------------
+    if (action === "advance") {
+      const resolvedRoom = await maybeAutoResolveTimedOutRound(admin, room);
+      const fromQ = Math.max(0, Math.min(roomQCount - 1, Math.floor(Number(body.fromQ) || 0)));
+      const answers: RoomAnswersMap =
+        resolvedRoom.answers_json && typeof resolvedRoom.answers_json === "object"
+          ? resolvedRoom.answers_json
+          : {};
+      const curRound = getRoundEntry(answers, fromQ);
+      const bothReady = Boolean(curRound?.host && curRound?.guest);
 
-        if (!usedList.includes(qIndex)) {
-          hints[role] = [...usedList, qIndex];
-          answers._hints = hints;
-          const { data: updated } = await admin
-            .from("sobtongtin_battle_rooms")
-            .update({ answers_json: answers, updated_at: new Date().toISOString() })
-            .eq("room_code", roomCode)
-            .eq("updated_at", room.updated_at) // Optimistic CAS
-            .select("room_code")
-            .maybeSingle();
-          if (!updated) continue;
-        }
+      if (
+        resolvedRoom.status === "playing" &&
+        resolvedRoom.current_q === fromQ &&
+        fromQ >= roomQCount - 1 &&
+        bothReady
+      ) {
+        const { data: finishedRow } = await admin
+          .from("sobtongtin_battle_rooms")
+          .update({
+            status: "finished",
+            updated_at: new Date().toISOString(),
+          })
+          .eq("room_code", roomCode)
+          .eq("status", "playing")
+          .select("*")
+          .maybeSingle<BattleRoomRow>();
 
-        const eliminatedIndices = shuffleCopy(
-          [0, 1, 2, 3].filter((i) => i !== q.answerIndex)
-        ).slice(0, 2);
         return NextResponse.json(
-          { ok: true, eliminatedIndices },
-          { status: 200, headers: RESPONSE_HEADERS }
+          { ok: true, serverNow: Date.now(), room: buildClientSnapshot(finishedRow || resolvedRoom, playerId) },
+          { headers: { "Cache-Control": "no-store" } }
         );
       }
 
+      if (
+        resolvedRoom.status === "playing" &&
+        resolvedRoom.current_q === fromQ &&
+        fromQ < roomQCount - 1 &&
+        bothReady
+      ) {
+        const nextRevealAt = new Date(Date.now() + REVEAL_BUFFER_MS).toISOString();
+        const { data: updated } = await admin
+          .from("sobtongtin_battle_rooms")
+          .update({
+            current_q: fromQ + 1,
+            round_started_at: nextRevealAt,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("room_code", roomCode)
+          .eq("current_q", fromQ)
+          .select("*")
+          .maybeSingle<BattleRoomRow>();
+
+        return NextResponse.json(
+          { ok: true, serverNow: Date.now(), room: buildClientSnapshot(updated || resolvedRoom, playerId) },
+          { headers: { "Cache-Control": "no-store" } }
+        );
+      }
+
+      const { data: fresh } = await admin
+        .from("sobtongtin_battle_rooms")
+        .select("*")
+        .eq("room_code", roomCode)
+        .maybeSingle<BattleRoomRow>();
+
       return NextResponse.json(
-        { ok: false, error: "กรุณาลองกดใช้ตัวช่วยอีกครั้ง" },
-        { status: 409, headers: RESPONSE_HEADERS }
+        { ok: true, serverNow: Date.now(), room: buildClientSnapshot(fresh || resolvedRoom, playerId) },
+        { headers: { "Cache-Control": "no-store" } }
       );
     }
 
-    // -------------------------------------------------------------------------
-    // ACTION 6: REMATCH (Preserves Match Settings, Atomic CAS)
-    // -------------------------------------------------------------------------
+    // -----------------------------------------------------
+    // 6. REMATCH IN SAME ROOM
+    // -----------------------------------------------------
     if (action === "rematch") {
+      let latest = room;
+      let savedRoom: BattleRoomRow | null = null;
+
       for (let attempt = 0; attempt < MAX_CAS_RETRIES; attempt++) {
-        const { data: room } = await admin
-          .from("sobtongtin_battle_rooms")
-          .select("*")
-          .eq("room_code", roomCode)
-          .maybeSingle<BattleRoomRow>();
+        const nextHostRematch = role === "host" ? true : latest.host_rematch;
+        const nextGuestRematch = role === "guest" ? true : latest.guest_rematch;
 
-        if (!room || room.status !== "finished") {
-          return NextResponse.json(
-            { ok: false, error: "ยังไม่สามารถขอแข่งใหม่ได้" },
-            { status: 400, headers: RESPONSE_HEADERS }
-          );
-        }
-
-        const isHost = identity.playerId === room.host_id;
-        const isGuest = identity.playerId === room.guest_id;
-        if (!isHost && !isGuest) {
-          return NextResponse.json(
-            { ok: false, error: "คุณไม่ได้เป็นผู้เล่นในห้องนี้" },
-            { status: 403, headers: RESPONSE_HEADERS }
-          );
-        }
-
-        const nextHostRematch = isHost ? true : room.host_rematch;
-        const nextGuestRematch = isGuest ? true : room.guest_rematch;
-        const bothReady = nextHostRematch && nextGuestRematch;
-
-        const settings = getRoomSettings(room);
-        const patch: Record<string, unknown> = {
+        let patch: Record<string, unknown> = {
           host_rematch: nextHostRematch,
           guest_rematch: nextGuestRematch,
           updated_at: new Date().toISOString(),
         };
 
-        if (bothReady) {
-          patch.status = "playing";
-          patch.match_seq = room.match_seq + 1;
-          patch.question_ids = pickRoomQuestionIds(room.subject, settings);
-          patch.current_q = 0;
-          patch.round_started_at = new Date(Date.now() + INITIAL_VS_SPLASH_MS).toISOString();
-          patch.answers_json = { _settings: settings, _hints: { host: [], guest: [] } };
-          patch.host_score = 0;
-          patch.guest_score = 0;
-          patch.host_rematch = false;
-          patch.guest_rematch = false;
-          patch.expires_at = new Date(Date.now() + 30 * 60_000).toISOString();
+        if (nextHostRematch && nextGuestRematch) {
+          const rematchRevealAt = new Date(
+            Date.now() + INITIAL_VS_SPLASH_MS + REVEAL_BUFFER_MS
+          ).toISOString();
+          patch = {
+            status: "playing",
+            match_seq: (latest.match_seq || 1) + 1,
+            question_ids: pickRandomQuestionIds(latest.subject || "all", roomSettings),
+            current_q: 0,
+            round_started_at: rematchRevealAt,
+            answers_json: { _settings: roomSettings, _hints: { host: [], guest: [] } },
+            host_score: 0,
+            guest_score: 0,
+            host_rematch: false,
+            guest_rematch: false,
+            expires_at: new Date(Date.now() + 30 * 60_000).toISOString(),
+            updated_at: new Date().toISOString(),
+          };
         }
 
-        const { data: updated } = await admin
+        const { data: updated, error: updErr } = await admin
           .from("sobtongtin_battle_rooms")
           .update(patch)
           .eq("room_code", roomCode)
-          .eq("updated_at", room.updated_at) // Optimistic CAS
+          .eq("updated_at", latest.updated_at)
           .select("*")
           .maybeSingle<BattleRoomRow>();
 
-        if (updated) {
-          return NextResponse.json(
-            { ok: true, room: serializeRoomForClient(updated, identity.playerId) },
-            { status: 200, headers: RESPONSE_HEADERS }
-          );
+        if (!updErr && updated) {
+          savedRoom = updated;
+          break;
         }
+
+        const { data: refetched } = await admin
+          .from("sobtongtin_battle_rooms")
+          .select("*")
+          .eq("room_code", roomCode)
+          .maybeSingle<BattleRoomRow>();
+        if (!refetched) break;
+        latest = refetched;
+      }
+
+      if (!savedRoom) {
+        return NextResponse.json({ ok: false, error: "ไม่สามารถขอแก้มือได้ กรุณาลองใหม่" }, { status: 500 });
       }
 
       return NextResponse.json(
-        { ok: false, error: "กรุณากดแข่งใหม่อีกครั้ง" },
-        { status: 409, headers: RESPONSE_HEADERS }
+        { ok: true, serverNow: Date.now(), room: buildClientSnapshot(savedRoom, playerId) },
+        { headers: { "Cache-Control": "no-store" } }
       );
     }
 
-    return NextResponse.json(
-      { ok: false, error: `ไม่รองรับคำสั่ง '${action}'` },
-      { status: 400, headers: RESPONSE_HEADERS }
-    );
+    return NextResponse.json({ ok: false, error: "action ไม่ถูกต้อง" }, { status: 400 });
   } catch (err) {
-    console.error("[SobTongtin Battle-Room] Error:", err);
-    return NextResponse.json(
-      { ok: false, error: "เกิดข้อผิดพลาดในห้องดวลสด" },
-      { status: 500, headers: RESPONSE_HEADERS }
-    );
+    console.error("[SobTongtin Battle Room POST] Error:", err);
+    return NextResponse.json({ ok: false, error: "เกิดข้อผิดพลาดในระบบห้องดวลสด" }, { status: 500 });
   }
 }

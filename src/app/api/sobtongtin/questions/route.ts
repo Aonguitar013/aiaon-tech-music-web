@@ -55,7 +55,15 @@ export async function GET(req: NextRequest) {
     }
 
     // PRO Entitlement Gate for Full Mock (100 Qs / 120 min)
-    if (category === "mock_full" || category === "mock_partA") {
+    if (
+      category === "mock_full" ||
+      category === "mock_partA" ||
+      category === "mock_core" ||
+      category === "mock_partA_law" ||
+      category === "mock_partA_analytical" ||
+      category === "mock_partA_thai" ||
+      category === "mock_partA_english"
+    ) {
       const supabase = await createClient();
       const {
         data: { user },
@@ -132,15 +140,19 @@ export async function GET(req: NextRequest) {
           pool = [...CORE_QUESTIONS];
           break;
         case "local_law":
+        case "partA_law":
           pool = [...localLaw];
           break;
         case "general_ability":
+        case "partA_analytical":
           pool = [...generalAbility];
           break;
         case "thai_lang":
+        case "partA_thai":
           pool = [...thaiLang];
           break;
         case "english":
+        case "partA_english":
           pool = [...english];
           break;
         case "traps_core":
@@ -154,7 +166,20 @@ export async function GET(req: NextRequest) {
           break;
         case "mock_full":
         case "mock_partA":
+        case "mock_core":
           pool = buildDistributedMockPool(SOBTONGTIN_MOCK_MODES.full.distribution);
+          break;
+        case "mock_partA_law":
+          pool = shuffleCopy(localLaw).slice(0, 30);
+          break;
+        case "mock_partA_analytical":
+          pool = shuffleCopy(generalAbility).slice(0, 30);
+          break;
+        case "mock_partA_thai":
+          pool = shuffleCopy(thaiLang).slice(0, 20);
+          break;
+        case "mock_partA_english":
+          pool = shuffleCopy(english).slice(0, 20);
           break;
         default:
           pool = [...CORE_QUESTIONS];
