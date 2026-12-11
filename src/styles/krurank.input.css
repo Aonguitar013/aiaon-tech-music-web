@@ -18,3 +18,9 @@
   --color-lineGreen: #06C755;
   --color-lineInk: #052E16;
 }
+
+.hidden.inline-flex,
+.hidden.inline-block,
+.hidden.inline {
+  display: none;
+}

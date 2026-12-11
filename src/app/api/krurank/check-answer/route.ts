@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { getKruRankAdminWriter } from "@/utils/krurank/adminClient";
 import {
   getQuestionById,
   isCoreQuestion,
@@ -15,10 +16,14 @@ import {
 import {
   GUEST_DAILY_SINGLE_LIMIT,
   GUEST_DAILY_TRIAL_MOCK_LIMIT,
+  applyDailyStudyStreak,
+  applyStudyCorrectForTimeBoost,
   extractServerAnsweredToday,
-  getTodayDateStr,
+  getThaiDateKey,
+  isProActive,
   readGuestQuotaCookie,
   writeGuestQuotaCookie,
+  type StudyTimeBoostReward,
 } from "@/utils/krurank/quotaCookie";
 
 export const runtime = "nodejs";
@@ -251,11 +256,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const today = getTodayDateStr();
+    const today = getThaiDateKey();
     const ip = getClientIp(req);
     const { supabase, user, profile, unlockedMajors } = await getUserEntitlement();
     const rateKey = user ? `u:${user.id}` : `ip:${ip}`;
-    const isPro = Boolean(profile?.is_pro);
+    const isPro = isProActive(profile);
 
     // =====================================================
     // MODE A: BATCH MOCK EXAM GRADING (Mini Mock / Full PRO)
@@ -448,6 +453,7 @@ export async function POST(req: NextRequest) {
             date: today,
             singleIds: guestCookieForTrial.singleIds,
             trialMockIds: nextGuestTrialIds,
+            liveRoomMatches: guestCookieForTrial.liveRoomMatches,
           },
           req
         );
@@ -526,11 +532,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Server-side Free/PRO Quota Guard (bypassed if PRO or if user unlocked this major)
+    // Server-side Free/PRO Quota Guard + Daily Study Streak + Study-to-Earn Hourglass
     let guestCookieToSet: {
       date: string;
       singleIds: number[];
       trialMockIds: number[];
+      liveRoomMatches: number;
     } | null = null;
     let quotaInfo = {
       left: 15,
@@ -539,6 +546,17 @@ export async function POST(req: NextRequest) {
       isGuest: !user,
       isReview: false,
     };
+    let streakUpdate: {
+      streak: number;
+      changed: boolean;
+      studiedToday: boolean;
+      milestonesClaimed: number[];
+      nextMilestone: { days: number; rpBonus: number; shieldBonus: number; label: string } | null;
+      reward: { days: number; rpBonus: number; shieldBonus: number; message: string } | null;
+    } | null = null;
+
+    const isCorrect = selectedIndex === q.answerIndex;
+    let studyReward: StudyTimeBoostReward | null = null;
 
     if (!isPro && !hasUnlockedThisMajor) {
       if (user) {
@@ -581,13 +599,29 @@ export async function POST(req: NextRequest) {
                 ? (profile.stats_json as Record<string, unknown>)
                 : {};
             const nextAnsweredIds = [...answeredTodayIds, questionId].slice(-600);
+            const streakRes = applyDailyStudyStreak(existingStats, today);
+            streakUpdate = {
+              streak: streakRes.streak,
+              changed: streakRes.changed,
+              studiedToday: streakRes.studiedToday,
+              milestonesClaimed: streakRes.milestonesClaimed,
+              nextMilestone: streakRes.nextMilestone,
+              reward: streakRes.reward,
+            };
+            let mergedStats: Record<string, unknown> = streakRes.nextStats;
+            if (isCorrect) {
+              const tbRes = applyStudyCorrectForTimeBoost(mergedStats, false);
+              mergedStats = tbRes.nextStats;
+              studyReward = tbRes.reward;
+            }
             const updatedStats = {
-              ...existingStats,
+              ...mergedStats,
               answered_today: { date: today, ids: nextAnsweredIds },
             };
 
+            const dbWriter = getKruRankAdminWriter(supabase);
             if (profile) {
-              const { error: updErr } = await supabase
+              const { error: updErr } = await dbWriter
                 .from("krurank_profiles")
                 .update({
                   daily_quota_date: today,
@@ -604,7 +638,7 @@ export async function POST(req: NextRequest) {
                 );
               }
             } else {
-              const { error: upsertErr } = await supabase
+              const { error: upsertErr } = await dbWriter
                 .from("krurank_profiles")
                 .upsert(
                   {
@@ -663,6 +697,7 @@ export async function POST(req: NextRequest) {
               date: today,
               singleIds: guestCheck.nextSingleIds,
               trialMockIds: guestCookie.trialMockIds,
+              liveRoomMatches: guestCookie.liveRoomMatches,
             },
             req
           );
@@ -673,6 +708,7 @@ export async function POST(req: NextRequest) {
           date: today,
           singleIds: guestCheck.nextSingleIds,
           trialMockIds: guestCookie.trialMockIds,
+          liveRoomMatches: guestCookie.liveRoomMatches,
         };
         quotaInfo = {
           left: guestCheck.remaining,
@@ -682,9 +718,50 @@ export async function POST(req: NextRequest) {
           isReview: guestCheck.isReview,
         };
       }
+    } else if (user && supabase) {
+      // PRO / Unlocked-Major members also update Daily Study Streak + earn Study-to-Earn Hourglass (+10s)
+      const answeredTodayIds = extractServerAnsweredToday(profile?.stats_json, today);
+      const isServerReview = answeredTodayIds.includes(questionId);
+      const streakRes = applyDailyStudyStreak(profile?.stats_json, today);
+      streakUpdate = {
+        streak: streakRes.streak,
+        changed: streakRes.changed,
+        studiedToday: streakRes.studiedToday,
+        milestonesClaimed: streakRes.milestonesClaimed,
+        nextMilestone: streakRes.nextMilestone,
+        reward: streakRes.reward,
+      };
+      let mergedStats: Record<string, unknown> = streakRes.nextStats;
+      let shouldWrite = streakRes.changed;
+      if (isCorrect && !isServerReview) {
+        const tbRes = applyStudyCorrectForTimeBoost(mergedStats, isPro);
+        mergedStats = {
+          ...tbRes.nextStats,
+          answered_today: {
+            date: today,
+            ids: [...answeredTodayIds, questionId].slice(-600),
+          },
+        };
+        studyReward = tbRes.reward;
+        shouldWrite = true;
+      }
+      if (shouldWrite && profile) {
+        const dbWriter = getKruRankAdminWriter(supabase);
+        const { error: proUpdErr } = await dbWriter
+          .from("krurank_profiles")
+          .update({
+            stats_json: mergedStats,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("user_id", user.id);
+        if (proUpdErr) {
+          console.error(
+            "[KruRank Check-Answer] PRO streak/studyReward update failed:",
+            proUpdErr.message
+          );
+        }
+      }
     }
-
-    const isCorrect = selectedIndex === q.answerIndex;
 
     const singleRes = NextResponse.json(
       {
@@ -695,6 +772,8 @@ export async function POST(req: NextRequest) {
         legalRef: q.legalRef,
         aiExplanation: q.aiExplanation,
         quota: quotaInfo,
+        streakUpdate,
+        studyReward,
       },
       {
         status: 200,
