@@ -1,0 +1,31 @@
+@import "tailwindcss" source(none);
+@source "../../public/sobtongtin/index.html";
+@source "../../public/sobtongtin/leaderboard.js";
+
+@theme {
+  --font-sans: 'Prompt', sans-serif;
+  --font-display: 'Prompt', sans-serif;
+  --font-exam: 'Sarabun', 'Prompt', sans-serif;
+  --font-num: 'Inter', 'Prompt', sans-serif;
+  /* Brand Bible V2.0 — Warm Editorial × ราชสีห์มหาดไทย (Royal Plum & Gold) */
+  --color-paper: #FAF8F5;
+  --color-cream: #FFFDF7;
+  --color-ink: #0F172A;
+  --color-body: #1E293B;
+  --color-muted: #475569;
+  --color-plum: #5B21B6;
+  --color-plumDark: #4C1D95;
+  --color-plumSoft: #F5F3FF;
+  --color-amberGold: #D97706;
+  --color-goldSoft: #FEF3C7;
+  --color-lineGreen: #06C755;
+  --color-lineInk: #052E16;
+}
+
+/* Ensure .hidden overrides .inline-flex/.inline-block/.inline when toggled via JS,
+   without breaking responsive utilities like sm:inline */
+.hidden.inline-flex,
+.hidden.inline-block,
+.hidden.inline {
+  display: none;
+}

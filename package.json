@@ -11,7 +11,8 @@
     "build:gorporpro-css": "node scripts/build-gorporpro-css.mjs",
     "build:m1pro-css": "node scripts/build-m1pro-css.mjs",
     "build:policepro-css": "node scripts/build-policepro-css.mjs",
-    "build:m4pro-css": "node scripts/build-m4pro-css.mjs"
+    "build:m4pro-css": "node scripts/build-m4pro-css.mjs",
+    "build:sobtongtin-css": "node scripts/build-sobtongtin-css.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.0",

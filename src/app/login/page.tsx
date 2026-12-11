@@ -26,7 +26,9 @@ function LoginPageContent() {
     safeNext.startsWith("/PolicePro") || safeNext.startsWith("/policepro");
   const isM4Pro =
     safeNext.startsWith("/M4Pro") || safeNext.startsWith("/m4pro");
-  const isExamApp = isKruRank || isGorPorPro || isM1Pro || isPolicePro || isM4Pro;
+  const isSobTongtin =
+    safeNext.startsWith("/SobTongtin") || safeNext.startsWith("/sobtongtin");
+  const isExamApp = isKruRank || isGorPorPro || isM1Pro || isPolicePro || isM4Pro || isSobTongtin;
 
   const [isLogin, setIsLogin] = useState(true);
   const urlError = searchParams.get("error");
@@ -175,7 +177,9 @@ function LoginPageContent() {
             <div className="text-center mb-6">
               <div
                 className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl mb-4 border ${
-                  isM4Pro
+                  isSobTongtin
+                    ? "bg-[#F5F3FF] border-[#DDD6FE]"
+                    : isM4Pro
                     ? "bg-[#CCFBF1] border-[#99F6E4]"
                     : isPolicePro
                     ? "bg-[#FEF2F2] border-[#FECACA]"
@@ -188,7 +192,9 @@ function LoginPageContent() {
               >
                 <img
                   src={
-                    isM4Pro
+                    isSobTongtin
+                      ? "/sobtongtin/assets/icon.webp?v=1"
+                      : isM4Pro
                       ? "/m4pro/assets/icon.webp?v=4"
                       : isPolicePro
                       ? "/policepro/assets/icon.webp?v=4"
@@ -198,12 +204,16 @@ function LoginPageContent() {
                       ? "/gorporpro/assets/icon.webp?v=4"
                       : "/krurank/assets/icon.png"
                   }
-                  alt={isM4Pro ? "โลโก้ M4Pro" : isPolicePro ? "โลโก้ PolicePro" : isM1Pro ? "โลโก้ M1Pro" : isGorPorPro ? "โลโก้ GorPorPro" : "โลโก้ KruRank"}
+                  alt={isSobTongtin ? "โลโก้ SobTongtin" : isM4Pro ? "โลโก้ M4Pro" : isPolicePro ? "โลโก้ PolicePro" : isM1Pro ? "โลโก้ M1Pro" : isGorPorPro ? "โลโก้ GorPorPro" : "โลโก้ KruRank"}
                   className="w-8 h-8 rounded-lg object-cover bg-white border border-[#E2E8F0]"
                 />
                 <div className="text-left">
                   <div className="font-prompt font-extrabold text-base leading-tight text-[#0F172A]">
-                    {isM4Pro ? (
+                    {isSobTongtin ? (
+                      <>
+                        Sob<span className="text-[#5B21B6]">Tongtin</span>
+                      </>
+                    ) : isM4Pro ? (
                       <>
                         M4<span className="text-[#0F766E]">Pro</span>
                       </>
@@ -226,7 +236,9 @@ function LoginPageContent() {
                     )}
                   </div>
                   <div className="font-prompt text-[11px] text-[#475569] leading-tight">
-                    {isM4Pro
+                    {isSobTongtin
+                      ? "สนามซ้อมสอบท้องถิ่น ภาค ก (อปท.) • โดยครูอ้น AiAon Tech"
+                      : isM4Pro
                       ? "สนามซ้อมสอบเข้า ม.4 • โดยครูอ้น AiAon Tech"
                       : isPolicePro
                       ? "สนามซ้อมสอบนายสิบตำรวจ นสต. • โดยครูอ้น AiAon Tech"
@@ -239,7 +251,9 @@ function LoginPageContent() {
                 </div>
               </div>
               <h1 className="font-prompt text-xl md:text-2xl font-extrabold text-[#0F172A] mb-2 leading-snug">
-                {isM4Pro
+                {isSobTongtin
+                  ? "SobTongtin — สนามซ้อมสอบท้องถิ่น ภาค ก (อปท.)"
+                  : isM4Pro
                   ? "M4Pro — สนามซ้อมสอบเข้า ม.4"
                   : isPolicePro
                   ? "PolicePro — สนามซ้อมสอบนายสิบตำรวจ (นสต.)"
@@ -542,11 +556,11 @@ function LoginPageContent() {
           {isExamApp && (
             <div className="mt-5 pt-4 border-t border-[#E2E8F0] text-center">
               <a
-                href={isM4Pro ? "/M4Pro" : isPolicePro ? "/PolicePro" : isM1Pro ? "/M1Pro" : isGorPorPro ? "/GorPorPro" : "/krurank"}
+                href={isSobTongtin ? "/SobTongtin" : isM4Pro ? "/M4Pro" : isPolicePro ? "/PolicePro" : isM1Pro ? "/M1Pro" : isGorPorPro ? "/GorPorPro" : "/krurank"}
                 className="inline-flex items-center gap-1.5 text-xs font-prompt font-semibold text-[#475569] hover:text-[#1D4ED8] transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>{isM4Pro ? "กลับหน้าซ้อมสอบ M4Pro" : isPolicePro ? "กลับหน้าซ้อมสอบ PolicePro" : isM1Pro ? "กลับหน้าซ้อมสอบ M1Pro" : isGorPorPro ? "กลับหน้าซ้อมสอบ GorPorPro" : "กลับหน้าซ้อมสอบ KruRank"}</span>
+                <span>{isSobTongtin ? "กลับหน้าซ้อมสอบ SobTongtin" : isM4Pro ? "กลับหน้าซ้อมสอบ M4Pro" : isPolicePro ? "กลับหน้าซ้อมสอบ PolicePro" : isM1Pro ? "กลับหน้าซ้อมสอบ M1Pro" : isGorPorPro ? "กลับหน้าซ้อมสอบ GorPorPro" : "กลับหน้าซ้อมสอบ KruRank"}</span>
               </a>
             </div>
           )}

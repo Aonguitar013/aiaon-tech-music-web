@@ -1,0 +1,185 @@
+import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@/utils/supabase/server";
+import {
+  CORE_QUESTIONS,
+  getCoreCategoryCounts,
+  getQuestionById,
+  isCoreQuestion,
+  stripAnswer,
+  type SobTongtinQuestion,
+} from "@/data/sobtongtin/questions";
+import { SOBTONGTIN_MOCK_MODES } from "@/data/sobtongtin/tracks";
+import { isProActive, NO_STORE_HEADERS } from "@/utils/sobtongtin/quotaCookie";
+
+export const runtime = "nodejs";
+
+const RESPONSE_HEADERS = {
+  ...NO_STORE_HEADERS,
+  "X-Content-Type-Options": "nosniff",
+} as const;
+
+function shuffleCopy<T>(items: readonly T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function buildDistributedMockPool(
+  distribution: Readonly<Record<string, number>>
+): SobTongtinQuestion[] {
+  const picked: SobTongtinQuestion[] = [];
+  for (const [catName, count] of Object.entries(distribution)) {
+    const bucket = CORE_QUESTIONS.filter((q) => q.category === catName);
+    picked.push(...shuffleCopy(bucket).slice(0, count));
+  }
+  return shuffleCopy(picked);
+}
+
+export async function GET(req: NextRequest) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const category = (searchParams.get("category") || "partA_all").trim();
+    const idsParam = (searchParams.get("ids") || "").trim();
+    const countsOnly = searchParams.get("countsOnly") === "1";
+
+    const counts = getCoreCategoryCounts();
+
+    if (countsOnly) {
+      return NextResponse.json(
+        { ok: true, counts },
+        { status: 200, headers: RESPONSE_HEADERS }
+      );
+    }
+
+    // PRO Entitlement Gate for Full Mock (100 Qs / 120 min)
+    if (category === "mock_full" || category === "mock_partA") {
+      const supabase = await createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+
+      if (!user) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "PRO_REQUIRED",
+            error:
+              "ห้องสอบจำลอง Full Mock 100 ข้อ (OMR 2B) สำหรับสมาชิก SobTongtin PRO เท่านั้น — สมัครสมาชิกเพื่อทดลอง Mini Mock ฟรีได้ก่อนครับ",
+          },
+          { status: 403, headers: RESPONSE_HEADERS }
+        );
+      }
+
+      const { data: profile } = await supabase
+        .from("sobtongtin_profiles")
+        .select("is_pro, stats_json")
+        .eq("user_id", user.id)
+        .maybeSingle<{ is_pro: boolean; stats_json?: unknown }>();
+
+      if (!isProActive(profile)) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "PRO_REQUIRED",
+            error:
+              "อัปเกรด SobTongtin PRO เพื่อปลดล็อกห้องสอบจำลอง Full Mock 100 ข้อ / 120 นาที เสมือนสนาม กสถ. จริงครับ",
+          },
+          { status: 403, headers: RESPONSE_HEADERS }
+        );
+      }
+    }
+
+    let pool: SobTongtinQuestion[] = [];
+
+    if (idsParam) {
+      // Specific IDs lookup (Personal Wrong Bank & Bookmarks drills)
+      const uniqueIds = Array.from(
+        new Set(
+          idsParam
+            .split(",")
+            .map((s) => parseInt(s.trim(), 10))
+            .filter((n) => Number.isFinite(n) && n > 0)
+        )
+      ).slice(0, 500);
+
+      for (const id of uniqueIds) {
+        const q = getQuestionById(id);
+        if (q && isCoreQuestion(q)) {
+          pool.push(q);
+        }
+      }
+    } else {
+      const localLaw = CORE_QUESTIONS.filter(
+        (q) => q.category === "ภาค ก (กฎหมายท้องถิ่น)"
+      );
+      const generalAbility = CORE_QUESTIONS.filter(
+        (q) => q.category === "ภาค ก (ความสามารถทั่วไป)"
+      );
+      const thaiLang = CORE_QUESTIONS.filter(
+        (q) => q.category === "ภาค ก (ภาษาไทย)"
+      );
+      const english = CORE_QUESTIONS.filter(
+        (q) => q.category === "ภาค ก (ภาษาอังกฤษ)"
+      );
+
+      switch (category) {
+        case "core_all":
+        case "partA_all":
+        case "all_subjects":
+          pool = [...CORE_QUESTIONS];
+          break;
+        case "local_law":
+          pool = [...localLaw];
+          break;
+        case "general_ability":
+          pool = [...generalAbility];
+          break;
+        case "thai_lang":
+          pool = [...thaiLang];
+          break;
+        case "english":
+          pool = [...english];
+          break;
+        case "traps_core":
+          pool = CORE_QUESTIONS.filter((q) => q.isTrap);
+          break;
+        case "boss_core":
+          pool = CORE_QUESTIONS.filter((q) => q.is_boss);
+          break;
+        case "mock_mini":
+          pool = buildDistributedMockPool(SOBTONGTIN_MOCK_MODES.mini.distribution);
+          break;
+        case "mock_full":
+        case "mock_partA":
+          pool = buildDistributedMockPool(SOBTONGTIN_MOCK_MODES.full.distribution);
+          break;
+        default:
+          pool = [...CORE_QUESTIONS];
+          break;
+      }
+    }
+
+    // SECURITY: Strip answerIndex, legalRef, and aiExplanation before sending to browser
+    const questions = pool.map(stripAnswer);
+
+    return NextResponse.json(
+      {
+        ok: true,
+        category,
+        total: questions.length,
+        counts,
+        questions,
+      },
+      { status: 200, headers: RESPONSE_HEADERS }
+    );
+  } catch (err) {
+    console.error("[SobTongtin Questions API] Error:", err);
+    return NextResponse.json(
+      { ok: false, error: "ไม่สามารถโหลดคลังข้อสอบท้องถิ่นได้ในขณะนี้" },
+      { status: 500, headers: RESPONSE_HEADERS }
+    );
+  }
+}
