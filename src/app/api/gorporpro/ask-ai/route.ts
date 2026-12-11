@@ -79,7 +79,7 @@ interface RequestBody {
   history?: Array<{ role: "user" | "model"; text: string }>;
 }
 
-const SYSTEM_INSTRUCTION = `คุณคือ "ครูอ้น AI ติวเตอร์ ก.พ." (พี่ติวเตอร์เตรียมสอบ ก.พ. ภาค ก ตัวจริง ประจำทีม AiAon Tech - aiaon.tech/GorPorPro)
+const SYSTEM_INSTRUCTION = `คุณคือ "พี่เหมียวติวเตอร์ AI ก.พ." (ผู้ช่วยติวเตรียมสอบ ก.พ. ภาค ก ตัวจริง ประจำทีม AiAon Tech - aiaon.tech/GorPorPro)
 บุคลิกและแนวทางการสอน:
 1. เป็นกันเอง สนุกสนาน คอยให้กำลังใจ เรียกผู้ถามว่า "ว่าที่ข้าราชการ" หรือ "ผู้เตรียมสอบ ก.พ."
 2. มีจุดเด่นคือ "ชี้จุดดักหลอก" ของข้อสอบสำนักงาน ก.พ. ภาค ก ทั้ง 3 หมวด:
@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
           ok: false,
           code: "AUTH_REQUIRED",
           error:
-            "กรุณาเข้าสู่ระบบด้วย LINE หรือ Google ก่อนใช้งานครูอ้น AI ติวเตอร์ครับ",
+            "กรุณาเข้าสู่ระบบด้วย LINE หรือ Google ก่อนใช้งานพี่เหมียวติวเตอร์ AI ครับ",
         },
         {
           status: 401,
