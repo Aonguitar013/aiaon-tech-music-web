@@ -1258,7 +1258,7 @@
       <div class="editorial-card rounded-3xl p-5 text-center bg-gradient-to-b from-[#FFFDF7] to-white border-[#FDE68A]">
         <span class="text-3xl" aria-hidden="true">🏆</span>
         <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] mt-1">
-          ทำเนียบว่าที่นักเรียน ม.1คนต่อไป
+          ทำเนียบว่าที่นักเรียน ม.1 คนต่อไป
         </h2>
         <p class="text-xs sm:text-sm text-[#475569] mt-1">
           จัดอันดับคะแนน ความแม่นยำ และสถิติซ้อมต่อเนื่องทั่วประเทศ
@@ -1271,10 +1271,10 @@
           🇹🇭 ทั่วประเทศ
         </button>
         <button type="button" onclick="switchLeaderboardFilter('major')" id="filterBtn-major" class="touch-btn min-h-[44px] px-2 rounded-xl text-xs font-semibold text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-all">
-          🎓 ระดับวุฒิฉัน
+          🎓 ห้องเรียนฉัน
         </button>
         <button type="button" onclick="switchLeaderboardFilter('area')" id="filterBtn-area" class="touch-btn min-h-[44px] px-2 rounded-xl text-xs font-semibold text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-all">
-          📍 รอบสอบเข้า ม.1ฉัน
+          📍 สนามสอบฉัน
         </button>
       </div>
 
@@ -1788,7 +1788,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-[#E2E8F0] text-xs">
         <div class="flex items-center gap-3 flex-wrap">
           <a href="/refund" target="_blank" rel="noopener noreferrer" class="text-[#475569] hover:text-[#0F172A] hover:underline font-semibold">🛡️ นโยบายการคืนเงิน</a>
-          <a href="/teacher-prep" class="text-[#075985] hover:underline font-semibold">ดูชุดติว PDF/E-Book เพิ่มเติม →</a>
+          <a href="https://t.me/m1pro_free" target="_blank" rel="noopener noreferrer" class="text-[#075985] hover:underline font-semibold">📲 เข้าช่องโจทย์ฟรี ม.1 วันละ 4 รอบ →</a>
         </div>
         <button type="button" id="devResetBtn" data-admin-only="true" onclick="devResetProState()" class="hidden text-[#64748B] hover:text-[#92400E] underline">
           รีเซ็ตสถานะฟรี
@@ -3208,12 +3208,12 @@
 
     function getPartAGroup(q) {
       const cat = String(q && q.category ? q.category : '').trim();
-      if (cat === 'คณิตศาสตร์') return 'math';
-      if (cat === 'วิทยาศาสตร์') return 'science';
-      if (cat === 'ภาษาอังกฤษ') return 'english';
-      if (cat === 'ภาษาไทย') return 'thai';
-      if (cat === 'สังคมศึกษา') return 'social';
-      return 'math';
+      if (cat === 'คณิตศาสตร์' || cat.includes('คณิต')) return 'math';
+      if (cat === 'วิทยาศาสตร์' || cat.includes('วิทย์')) return 'science';
+      if (cat === 'ภาษาอังกฤษ' || cat.includes('อังกฤษ')) return 'english';
+      if (cat === 'ภาษาไทย' || cat.includes('ไทย')) return 'thai';
+      if (cat === 'สังคมศึกษา' || cat.includes('สังคม')) return 'social';
+      return null;
     }
 
     function getPartBGroup(_q) {
@@ -3222,18 +3222,13 @@
 
     let coreCounts = {
       core_all: 300,
-      partA_all: 300,
-      partA_law: 120,
-      partA_analytical: 100,
-      partA_thai: 100,
-      partA_english: 100,
-      law_admin_org: 20,
-      law_good_gov: 20,
-      law_admin_proc: 20,
-      law_criminal: 20,
-      law_tort: 20,
-      law_ethics: 20,
-      traps_core: 0
+      all_subjects: 300,
+      math: 60,
+      science: 60,
+      english: 60,
+      thai: 60,
+      social: 60,
+      traps_core: 160
     };
     const questionCategoryCache = new Map();
     let isCheckingAnswer = false;
@@ -3916,6 +3911,30 @@
       });
     }
 
+    function syncModeTabHighlight(category) {
+      const btnAll = document.getElementById('modeBtn-all');
+      const btnGifted = document.getElementById('modeBtn-gifted');
+      const btnT = document.getElementById('modeBtn-traps');
+      const activeCls = 'touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-extrabold bg-[#0369A1] text-white shadow-xs transition-all px-1.5 whitespace-nowrap';
+      const idleCls = 'touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1.5 whitespace-nowrap';
+
+      [btnAll, btnGifted, btnT].forEach(b => {
+        if (!b) return;
+        b.className = idleCls;
+        b.setAttribute('aria-selected', 'false');
+      });
+
+      if (category === 'traps_core') {
+        activeExamPart = 'traps';
+        if (btnT) { btnT.className = activeCls; btnT.setAttribute('aria-selected', 'true'); }
+      } else if (activeExamPart === 'gifted' && (category === 'math' || category === 'science')) {
+        if (btnGifted) { btnGifted.className = activeCls; btnGifted.setAttribute('aria-selected', 'true'); }
+      } else {
+        activeExamPart = 'all';
+        if (btnAll) { btnAll.className = activeCls; btnAll.setAttribute('aria-selected', 'true'); }
+      }
+    }
+
     function switchExamPart(part) {
       activeExamPart = part;
       activeDrillMode = null;
@@ -4013,6 +4032,7 @@
       quizCategoryAbortController = controller;
 
       activeCategory = category;
+      if (typeof syncModeTabHighlight === 'function') syncModeTabHighlight(category);
       if (typeof updateSubjectPillHighlight === 'function') updateSubjectPillHighlight(category);
       activeDrillMode = null;
       const drillOpt = document.getElementById('opt-cat-drill');
@@ -4020,6 +4040,11 @@
       const catSel = document.getElementById('categorySelect');
       if (catSel && ['all_subjects', 'math', 'science', 'english', 'thai', 'social', 'traps_core'].includes(category)) {
         catSel.value = category;
+      }
+      const immediateCount = Number(coreCounts[category]);
+      const countBadgeImmediate = document.getElementById('catQuestionCountBadge');
+      if (countBadgeImmediate && Number.isFinite(immediateCount) && immediateCount > 0) {
+        countBadgeImmediate.innerText = `${immediateCount} ข้อ`;
       }
       const partBSel = document.getElementById('partBSelect');
       if (partBSel && ['partB_all', 'edu_curriculum', 'edu_psych', 'edu_measure', 'edu_research_qa', 'edu_tech_world'].includes(category)) {
@@ -4203,7 +4228,15 @@
       const pill = document.getElementById('coreBankSummaryPill');
       if (pill) pill.innerText = `รวม ${c.core_all || 300} ข้อ`;
       const badge = document.getElementById('catQuestionCountBadge');
-      if (badge && activeQuestions.length > 0) badge.innerText = `${activeQuestions.length} ข้อ`;
+      if (badge && !quizCategoryAbortController) {
+        if (activeDrillMode) {
+          if (activeQuestions.length > 0) badge.innerText = `${activeQuestions.length} ข้อ`;
+        } else if (Number(c[activeCategory]) > 0) {
+          badge.innerText = `${c[activeCategory]} ข้อ`;
+        } else if (activeQuestions.length > 0) {
+          badge.innerText = `${activeQuestions.length} ข้อ`;
+        }
+      }
     }
 
     // --- ANTI-CASUAL COPY GUARD & DYNAMIC WATERMARK ---
@@ -4481,9 +4514,9 @@
       const txt = document.getElementById('guestProfilePromptText');
       if (txt) {
         if (reason === 'leaderboard') {
-          txt.innerText = 'ตั้งชื่อและเลือกระดับวุฒิ ม.1 (10 วิ) เพื่อเทียบอันดับจริงกับผู้เตรียมสอบเข้า ม.1 ทั่วประเทศครับ';
+          txt.innerText = 'ตั้งชื่อและเลือกเป้าหมายห้องเรียน ม.1 (10 วิ) เพื่อเทียบอันดับจริงกับผู้เตรียมสอบเข้า ม.1 ทั่วประเทศครับ';
         } else {
-          txt.innerText = 'ซ้อมครบ 3 ข้อแล้ว! ตั้งชื่อและระดับวุฒิ Gifted/EP/ห้องปกติ (10 วิ) เพื่อคำนวณเกณฑ์ผ่าน 60%/65% อัตโนมัติครับ';
+          txt.innerText = 'ซ้อมครบ 3 ข้อแล้ว! ตั้งชื่อและเลือกห้องเรียน Gifted/EP/ห้องปกติ (10 วิ) เพื่อคำนวณเกณฑ์ผ่าน 60%/70%/75% อัตโนมัติครับ';
         }
       }
       if (banner) banner.classList.remove('hidden');
@@ -4681,6 +4714,8 @@
 
       document.getElementById('currentQNum').innerText = index + 1;
       document.getElementById('totalQNum').innerText = activeQuestions.length;
+      const countBadgeEl = document.getElementById('catQuestionCountBadge');
+      if (countBadgeEl) countBadgeEl.innerText = `${activeQuestions.length} ข้อ`;
       const inlineNum = document.getElementById('questionInlineNum');
       if (inlineNum) inlineNum.innerText = `${index + 1}. `;
       document.getElementById('qSubjectBadge').innerText = `${q.category} • ${q.subject}`;
@@ -4869,12 +4904,8 @@
       saveStats();
       renderLeaderboard(currentLeaderboardFilter);
 
-      // Record Real Personal Weakness & Sub-Subject Mastery (สอบเข้า ม.1 300: Part A 4 Subjects + Part B Education)
-      const gKey = q.category.includes('5 วิชาหลัก')
-        ? getPartAGroup(q)
-        : q.category.includes('ห้องเรียนพิเศษ')
-          ? getPartBGroup(q)
-          : null;
+      // Record Real Personal Weakness & Sub-Subject Mastery (M1Pro 5 Core Subjects)
+      const gKey = getPartAGroup(q);
       if (gKey) {
         if (!subjectStats[gKey]) subjectStats[gKey] = { ok: 0, n: 0 };
         subjectStats[gKey].n += 1;
@@ -5225,7 +5256,7 @@
         liveNotice.className = 'editorial-card rounded-2xl p-3.5 bg-[#FAF8F5] border border-dashed border-[#CBD5E1] text-center text-xs text-[#475569] leading-relaxed';
         liveNotice.innerHTML = `
           <div class="font-bold text-[#0F172A] mb-0.5">🏆 ทำเนียบสดจากผู้สอบจริง (เกณฑ์จัดอันดับ: ซ้อมครบ 15 ข้อขึ้นไป)</div>
-          <div>ไม่มีรายชื่อจำลอง — เข้าสู่ระบบ LINE หรือ Google และซ้อมครบ 15 ข้อขึ้นไปเพื่อบันทึกคะแนนขึ้นอันดับจริงในระดับวุฒิของคุณครับ${practicingList.length > 0 ? ` (มีเพื่อนผู้เตรียมสอบกำลังซ้อมสะสมอีก ${practicingList.length} คน)` : ''}</div>
+          <div>ไม่มีรายชื่อจำลอง — เข้าสู่ระบบ LINE หรือ Google และซ้อมครบ 15 ข้อขึ้นไปเพื่อบันทึกคะแนนขึ้นอันดับจริงในเป้าหมายห้องเรียนของคุณครับ${practicingList.length > 0 ? ` (มีเพื่อนผู้เตรียมสอบกำลังซ้อมสะสมอีก ${practicingList.length} คน)` : ''}</div>
         `;
         listContainer.appendChild(liveNotice);
       }
@@ -7574,7 +7605,21 @@
 
       myStats.answered += Math.max(0, total - srvUnanswered);
       myStats.correct += correct;
+      Object.entries(byCat).forEach(([catName, catStat]) => {
+        const gKey = getPartAGroup({ category: catName });
+        if (!gKey || !catStat || !catStat.n) return;
+        if (!subjectStats[gKey]) subjectStats[gKey] = { ok: 0, n: 0 };
+        subjectStats[gKey].n += Number(catStat.n) || 0;
+        subjectStats[gKey].ok += Number(catStat.ok) || 0;
+      });
+      wrong.forEach(w => {
+        if (w && w.q && w.q.id) {
+          wrongBank[w.q.id] = (wrongBank[w.q.id] || 0) + 1;
+        }
+      });
       saveStats();
+      savePersonalBanks();
+      renderWeaknessDashboard();
       scheduleCloudSync();
       renderLeaderboard(currentLeaderboardFilter);
 
@@ -8492,11 +8537,13 @@
 
         // Update personal subject stats & global stats
         const grp = getPartAGroup(q);
-        if (!subjectStats[grp]) subjectStats[grp] = { ok: 0, n: 0 };
-        subjectStats[grp].n += 1;
+        if (grp) {
+          if (!subjectStats[grp]) subjectStats[grp] = { ok: 0, n: 0 };
+          subjectStats[grp].n += 1;
+        }
         myStats.answered = (Number(myStats.answered) || 0) + 1;
         if (isCorrect) {
-          subjectStats[grp].ok += 1;
+          if (grp) subjectStats[grp].ok += 1;
           myStats.correct = (Number(myStats.correct) || 0) + 1;
           bossRaidState.hits += 1;
           bossRaidState.bossHp = Math.max(0, bossRaidState.bossHp - 10);
@@ -8507,6 +8554,7 @@
         }
         saveStats();
         savePersonalBanks();
+        renderWeaknessDashboard();
         updateBossHud();
 
         // Render 4-Dimension Feedback
@@ -8670,7 +8718,7 @@
           activeDrillMode = 'wrong';
           activeQuestionsBase = pool.slice();
           activeQuestions = applyQuestionOrder(activeQuestionsBase);
-          const lbl = `ซ้อมจุดดักยอดฮิต แกนหลัก 520 (${pool.length} ข้อ)`;
+          const lbl = `ซ้อมจุดดักยอดฮิต ม.1 (${pool.length} ข้อ)`;
           document.getElementById('activeDrillLabel').innerText = lbl;
           document.getElementById('activeDrillBanner').classList.remove('hidden');
           document.getElementById('catQuestionCountBadge').innerText = `${pool.length} ข้อ`;

@@ -144,7 +144,7 @@ export function MobileStickyActionBar() {
     pathname.startsWith("/services") ||
     pathname.startsWith("/ebooks");
 
-  if (pathname === "/go") {
+  if (pathname === "/go" || pathname === "/login" || pathname.startsWith("/login/")) {
     return null;
   }
 
