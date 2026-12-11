@@ -1165,13 +1165,19 @@
             <!-- Generated Dynamically -->
           </div>
 
-          <!-- Subtle Paper Footer Note + Bookmark Action -->
+          <!-- Subtle Paper Footer Note + Tutor Sheet & Bookmark Actions -->
           <div class="mt-3 pt-2 border-t border-dashed border-[#CBD5E1] flex items-center justify-between gap-2 text-xs text-[#64748B]">
             <span class="font-exam leading-snug">✎ แตะฝนคำตอบที่ถูกต้องที่สุด</span>
-            <button type="button" id="bookmarkBtn" onclick="toggleCurrentBookmark()" class="touch-btn min-h-[44px] inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#E2E8F0] bg-[#FAF8F5] hover:bg-[#FEF9EF] text-[#475569] font-semibold flex-shrink-0">
-              <span id="bookmarkIcon" aria-hidden="true">🔖</span>
-              <span id="bookmarkLabel">คั่นหน้า</span>
-            </button>
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+              <button type="button" id="tutorSheetPreBtn" onclick="openTutorSheetForCurrentQuestion()" class="hidden touch-btn min-h-[44px] inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] hover:bg-[#E0F2FE] text-[#0369A1] font-bold flex-shrink-0">
+                <span aria-hidden="true">📖</span>
+                <span>ติวข้อนี้</span>
+              </button>
+              <button type="button" id="bookmarkBtn" onclick="toggleCurrentBookmark()" class="touch-btn min-h-[44px] inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#E2E8F0] bg-[#FAF8F5] hover:bg-[#FEF9EF] text-[#475569] font-semibold flex-shrink-0">
+                <span id="bookmarkIcon" aria-hidden="true">🔖</span>
+                <span id="bookmarkLabel">คั่นหน้า</span>
+              </button>
+            </div>
           </div>
         </div>
       </article>
@@ -1247,6 +1253,14 @@
               <span>แก่นความรู้ / คีย์เวิร์ดสำคัญ</span>
             </div>
             <p id="keyConceptText" class="text-xs sm:text-sm text-[#1E293B] leading-relaxed font-medium"></p>
+          </div>
+
+          <!-- Tutor Sheet CTA (Phase 1: Math 8 Sheets — Highlighted after answering) -->
+          <div id="feedbackTutorSheetWrap" class="hidden my-3">
+            <button type="button" id="feedbackTutorSheetBtn" onclick="openTutorSheetForCurrentQuestion()" class="touch-btn w-full min-h-[46px] bg-gradient-to-r from-[#0369A1] to-[#0284C7] hover:from-[#075985] hover:to-[#0369A1] text-white font-extrabold text-xs sm:text-sm py-2.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2">
+              <span aria-hidden="true">📖</span>
+              <span id="feedbackTutorSheetLabel">เปิดชีตติวข้อนี้ + แผนภาพสรุปจุดหลอก</span>
+            </button>
           </div>
 
           <!-- Curriculum Reference (Dimension 4) -->
@@ -1541,6 +1555,25 @@
             <span aria-hidden="true">🔖</span>
             <span id="btnDrillBookmarkLabel">ทบทวนข้อที่คั่นหน้าไว้ (0 ข้อ)</span>
           </button>
+        </div>
+
+        <!-- Tutor Sheets Recommended for Weakness (Phase 1: Math 8 Sheets) -->
+        <div id="weaknessTutorSheetsCard" class="bg-[#F0F9FF]/70 border border-[#BAE6FD] rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-[#0369A1] flex items-center gap-1.5">
+                <span aria-hidden="true">📖</span>
+                <span>ชีตสรุป "ติวข้อนี้" แนะนำตรงจุดอ่อน</span>
+              </div>
+              <p id="weaknessTutorQuotaNote" class="text-[11px] text-[#475569] mt-0.5">เฟส 1 เปิดครบคณิตศาสตร์ 8 บท (60 ข้อ) พร้อมแผนภาพ SVG</p>
+            </div>
+            <button type="button" id="btnToggleAllTutorSheets" onclick="toggleShowAllWeaknessSheets()" class="touch-btn text-[11px] font-extrabold text-[#0369A1] bg-white hover:bg-[#E0F2FE] border border-[#BAE6FD] px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">
+              ดูครบ 8 บท
+            </button>
+          </div>
+          <div id="weaknessTutorSheetsList" class="grid grid-cols-1 gap-2">
+            <div class="text-xs text-[#64748B] py-2 text-center">กำลังโหลดชีตติวแนะนำ...</div>
+          </div>
         </div>
 
         <!-- Guest Cloud Sync CTA (Hidden automatically once signed in with LINE or Google) -->
@@ -3313,6 +3346,35 @@
     </div>
   </div>
 
+  <!-- TUTOR SHEET BOTTOM SHEET MODAL ("📖 ติวข้อนี้" Phase 1) -->
+  <div id="tutorSheetModal" role="dialog" aria-modal="true" aria-labelledby="tutorSheetModalTitle" onclick="if(event.target===this) closeTutorSheetModal()" class="hidden fixed inset-0 z-[82] bg-[#0F172A]/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#FAF8F5] w-full max-w-2xl max-h-[92dvh] rounded-t-3xl sm:rounded-3xl border border-[#CBD5E1] shadow-2xl flex flex-col overflow-hidden">
+      <!-- Sticky Sheet Header -->
+      <div class="bg-gradient-to-r from-[#0369A1] to-[#0284C7] text-white px-4 sm:px-5 py-3.5 flex items-start justify-between gap-3 flex-shrink-0">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span id="tutorSheetTierBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#F59E0B] text-[#0F172A]">📖 ติวข้อนี้</span>
+            <span id="tutorSheetMetaBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white/15 text-white">คณิตศาสตร์</span>
+          </div>
+          <h3 id="tutorSheetModalTitle" class="font-extrabold text-base sm:text-lg leading-snug text-white truncate">กำลังโหลดชีตติว...</h3>
+          <p id="tutorSheetModalSub" class="text-xs text-[#E0F2FE] mt-0.5 truncate"></p>
+        </div>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button type="button" id="tutorSheetPrintBtn" onclick="printCurrentTutorSheet()" class="hidden touch-btn min-h-[38px] px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-bold inline-flex items-center gap-1 whitespace-nowrap">
+            <span aria-hidden="true">🖨️</span>
+            <span>พิมพ์ / PDF</span>
+          </button>
+          <button type="button" onclick="closeTutorSheetModal()" aria-label="ปิดหน้าต่างชีตติว" class="touch-btn w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center">✕</button>
+        </div>
+      </div>
+
+      <!-- Scrollable Sheet Content -->
+      <div id="tutorSheetModalBody" class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1 text-[#0F172A]">
+        <div class="py-10 text-center text-sm text-[#475569]">กำลังเปิดชีตติวและแผนภาพ...</div>
+      </div>
+    </div>
+  </div>
+
   <!-- LOAD SCRIPTS (Questions served securely via /api/m1pro/questions — NEVER exposed in public/) -->
   <script src="leaderboard.js"></script>
 
@@ -4642,6 +4704,7 @@
       updateDynamicWatermarks();
       if (typeof renderRankAndRadarUI === 'function') renderRankAndRadarUI();
       if (typeof syncHomeLobbyUI === 'function') syncHomeLobbyUI();
+      if (typeof renderWeaknessTutorSheets === 'function') renderWeaknessTutorSheets();
     }
 
     let hasPromptedOnboardingThisSession = false;
@@ -4919,6 +4982,7 @@
       document.getElementById('qSubtopic').innerText = q.subtopic;
       document.getElementById('questionText').innerText = q.question;
       updateBookmarkButton(q.id);
+      if (typeof updateTutorSheetButtonsForQuestion === 'function') updateTutorSheetButtonsForQuestion(q, false, false);
 
       const trapWarning = document.getElementById('qTrapWarning');
       if (q.isTrap) {
@@ -5203,6 +5267,7 @@
         }
       }
       legal.innerText = q.legalRef || '';
+      if (typeof updateTutorSheetButtonsForQuestion === 'function') updateTutorSheetButtonsForQuestion(q, true, isCorrect);
 
       box.classList.remove('hidden');
       const desktopPh = document.getElementById('desktopFeedbackPlaceholder');
@@ -8405,6 +8470,7 @@
       }
       if (typeof renderRankAndRadarUI === 'function') renderRankAndRadarUI();
       if (typeof syncHomeLobbyUI === 'function') syncHomeLobbyUI();
+      if (typeof renderWeaknessTutorSheets === 'function') renderWeaknessTutorSheets();
     }
 
     // ==================== GAME-1: M1PRO RANK TIERS & PURE SVG RADAR CHART ====================
@@ -12233,6 +12299,410 @@
         }
       } catch {}
     }, 600);
+
+    // ==================== TUTOR SHEET PHASE 1 ENGINE ("📖 ติวข้อนี้" — Math 8 Sheets) ====================
+    let currentTutorSheetPayload = null;
+    let tutorSheetCatalogCache = null;
+    let showAllWeaknessTutorSheets = false;
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function hasTutorSheetForQuestion(q) {
+      if (!q) return false;
+      const idNum = Number(q.id);
+      return Number.isFinite(idNum) && idNum >= 1 && idNum <= 60;
+    }
+
+    function updateTutorSheetButtonsForQuestion(q, isAnswered, isCorrect) {
+      const preBtn = document.getElementById('tutorSheetPreBtn');
+      const fbWrap = document.getElementById('feedbackTutorSheetWrap');
+      const fbBtn = document.getElementById('feedbackTutorSheetBtn');
+      const fbLabel = document.getElementById('feedbackTutorSheetLabel');
+      const available = hasTutorSheetForQuestion(q);
+
+      if (preBtn) {
+        if (available) preBtn.classList.remove('hidden');
+        else preBtn.classList.add('hidden');
+      }
+      if (fbWrap) {
+        if (available && isAnswered) {
+          fbWrap.classList.remove('hidden');
+          if (fbLabel) {
+            fbLabel.innerText = isCorrect
+              ? '📖 เปิดชีตติวบทนี้ + แผนภาพทวนสูตร'
+              : '📖 งงข้อนี้? เปิดชีตติว + แผนภาพชี้จุดหลอก';
+          }
+          if (fbBtn) {
+            fbBtn.className = isCorrect
+              ? 'touch-btn w-full min-h-[46px] bg-gradient-to-r from-[#0369A1] to-[#0284C7] hover:from-[#075985] hover:to-[#0369A1] text-white font-extrabold text-xs sm:text-sm py-2.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2'
+              : 'touch-btn w-full min-h-[48px] bg-gradient-to-r from-[#D97706] to-[#F59E0B] hover:from-[#B45309] hover:to-[#D97706] text-[#0F172A] font-extrabold text-xs sm:text-sm py-2.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2';
+          }
+        } else {
+          fbWrap.classList.add('hidden');
+        }
+      }
+    }
+
+    function openTutorSheetForCurrentQuestion() {
+      const q = activeQuestions && activeQuestions[currentQuestionIndex];
+      if (!q || !hasTutorSheetForQuestion(q)) {
+        showToast('ชีตติววิชานี้กำลังทยอยจัดทำครับ (เฟส 1 เปิดครบคณิตศาสตร์ 8 บทแล้ว)');
+        return;
+      }
+      openTutorSheet({ qId: q.id, answered: Boolean(answeredCurrent) });
+    }
+
+    async function openTutorSheet(opts) {
+      const modal = document.getElementById('tutorSheetModal');
+      const bodyEl = document.getElementById('tutorSheetModalBody');
+      const titleEl = document.getElementById('tutorSheetModalTitle');
+      const subEl = document.getElementById('tutorSheetModalSub');
+      const tierBadge = document.getElementById('tutorSheetTierBadge');
+      const printBtn = document.getElementById('tutorSheetPrintBtn');
+      if (!modal || !bodyEl) return;
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (titleEl) titleEl.innerText = 'กำลังโหลดชีตติว...';
+      if (subEl) subEl.innerText = '';
+      if (printBtn) printBtn.classList.add('hidden');
+      bodyEl.innerHTML = '<div class="py-12 text-center text-sm text-[#475569] font-medium">📖 พี่เหมียวกำลังกางชีตติวและแผนภาพให้ครับ...</div>';
+
+      try {
+        const params = new URLSearchParams();
+        if (opts && opts.qId) params.set('qId', String(opts.qId));
+        if (opts && opts.sheetId) params.set('sheetId', String(opts.sheetId));
+        if (opts && opts.subject) params.set('subject', String(opts.subject));
+        if (opts && opts.answered) params.set('answered', '1');
+
+        const res = await fetch(`/api/m1pro/tutor-sheet?${params.toString()}`, { credentials: 'include' });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok || !data.sheet) {
+          bodyEl.innerHTML = `<div class="py-10 text-center space-y-2"><div class="text-3xl">📚</div><div class="font-bold text-sm text-[#0F172A]">${escapeHtml((data && data.message) || 'ยังไม่พบชีตติวสำหรับข้อนี้')}</div></div>`;
+          return;
+        }
+
+        currentTutorSheetPayload = data;
+        if (tierBadge) {
+          if (data.tier === 'pro') {
+            tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E]';
+            tierBadge.innerText = '👑 PRO ไม่อั้น + PDF';
+          } else if (data.tier === 'free') {
+            tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#E0F2FE] text-[#075985]';
+            tierBadge.innerText = `🆓 ฟรี เหลือ ${data.remaining}/${data.dailyLimit} ใบวันนี้`;
+          } else {
+            tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-white text-[#0F172A]';
+            tierBadge.innerText = '👀 ตัวอย่าง (Guest)';
+          }
+        }
+        renderTutorSheetBody(data, opts && opts.qId ? Number(opts.qId) : null);
+        // Refresh catalog quota note if weakness tab is visible
+        tutorSheetCatalogCache = null;
+        if (typeof renderWeaknessTutorSheets === 'function') renderWeaknessTutorSheets();
+      } catch (err) {
+        bodyEl.innerHTML = '<div class="py-10 text-center text-sm text-rose-700 font-semibold">ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาลองใหม่อีกครั้งครับ</div>';
+      }
+    }
+
+    function closeTutorSheetModal() {
+      const modal = document.getElementById('tutorSheetModal');
+      if (modal) modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderTutorSheetBody(data, qId) {
+      const sheet = data.sheet;
+      const sec = sheet.sections || {};
+      const titleEl = document.getElementById('tutorSheetModalTitle');
+      const subEl = document.getElementById('tutorSheetModalSub');
+      const metaEl = document.getElementById('tutorSheetMetaBadge');
+      const printBtn = document.getElementById('tutorSheetPrintBtn');
+      const bodyEl = document.getElementById('tutorSheetModalBody');
+      if (!bodyEl) return;
+
+      if (titleEl) titleEl.innerText = sheet.title || sheet.subject;
+      if (subEl) subEl.innerText = sheet.subtitle || '';
+      if (metaEl) metaEl.innerText = `${sheet.badge || sheet.category} • ~${sheet.estimatedMinutes || 4} นาที`;
+      if (printBtn) {
+        if (data.canPrintPdf && !data.locked) printBtn.classList.remove('hidden');
+        else printBtn.classList.add('hidden');
+      }
+
+      const focus = data.questionFocus || null;
+      const hiClass = (key) => (focus && focus.section === key)
+        ? 'ring-2 ring-[#0369A1] bg-[#F0F9FF]/70'
+        : 'bg-white';
+
+      const parts = [];
+
+      // 0. Question-specific Focus Box (ONLY shown after answering & unlocked)
+      if (focus && !data.locked) {
+        parts.push(`
+          <div class="rounded-2xl p-3.5 bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7] border-2 border-[#F59E0B] shadow-2xs">
+            <div class="text-xs font-extrabold text-[#92400E] flex items-center gap-1.5">
+              <span>🎯</span>
+              <span>จุดเชื่อมเฉพาะข้อ ${qId ? '#' + qId : ''} — ${escapeHtml(focus.focusLabel)}</span>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-[#0F172A] mt-1 leading-relaxed">${escapeHtml(focus.microTip)}</p>
+          </div>
+        `);
+      }
+
+      // 1. Core Concept (always visible)
+      if (sec.coreConcept) {
+        parts.push(`
+          <section id="ts-sec-coreConcept" class="rounded-2xl border border-[#E2E8F0] p-4 space-y-2 ${hiClass('coreConcept')}">
+            <h4 class="font-extrabold text-sm sm:text-base text-[#0369A1]">${escapeHtml(sec.coreConcept.heading)}</h4>
+            <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">${escapeHtml(sec.coreConcept.summary)}</p>
+            <ul class="space-y-1.5 pl-4 list-disc text-xs sm:text-sm text-[#1E293B]">
+              ${(sec.coreConcept.points || []).map((p) => `<li>${escapeHtml(p)}</li>`).join('')}
+            </ul>
+          </section>
+        `);
+      }
+
+      // 2. Formulas (always visible)
+      if (sec.formulas && Array.isArray(sec.formulas.items)) {
+        parts.push(`
+          <section id="ts-sec-formulas" class="rounded-2xl border border-[#E2E8F0] p-4 space-y-2.5 ${hiClass('formulas')}">
+            <h4 class="font-extrabold text-sm sm:text-base text-[#0369A1]">${escapeHtml(sec.formulas.heading)}</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${sec.formulas.items.map((f) => `
+                <div class="rounded-xl bg-[#FAF8F5] border border-[#E2E8F0] p-3">
+                  <div class="text-[11px] font-extrabold text-[#0369A1]">${escapeHtml(f.label)}</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-[#0F172A] my-1 leading-snug">${escapeHtml(f.formula)}</div>
+                  <div class="text-[11px] text-[#475569] leading-snug">${escapeHtml(f.note)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `);
+      }
+
+      // 3-6. Full sections OR Lock Gate
+      if (data.locked) {
+        const isGuest = data.tier === 'guest';
+        parts.push(`
+          <div class="relative rounded-2xl border-2 border-dashed border-[#CBD5E1] bg-white p-5 text-center space-y-3 overflow-hidden">
+            <div class="select-none pointer-events-none blur-[5px] opacity-40 space-y-2 text-left text-xs">
+              <div class="h-24 rounded-xl bg-[#E0F2FE]"></div>
+              <div class="h-12 rounded-xl bg-[#FEF3C7]"></div>
+            </div>
+            <div class="relative z-10 -mt-20 bg-[#0F172A]/95 text-white rounded-2xl p-4 sm:p-5 space-y-2.5 shadow-xl">
+              <div class="text-base font-extrabold text-[#FDE047]">
+                ${isGuest ? '🔒 ล็อกอินฟรีเพื่อเปิดดูแผนภาพ SVG + ตัวอย่าง + จุดหลอก!' : '🔒 ใช้โควตาชีตติวฟรีครบ 3/3 ใบวันนี้แล้ว'}
+              </div>
+              <p class="text-xs text-[#E2E8F0] leading-relaxed">
+                ${isGuest
+                  ? 'สมาชิกฟรีเปิดอ่านชีตติวฉบับเต็มพร้อมแผนภาพ SVG ได้ฟรีวันละ 3 บท (หรือสมัคร PRO อ่านไม่อั้น + พิมพ์ PDF ทุกบท)'
+                  : 'พรุ่งนี้รีเซ็ตฟรีอีก 3 ใบ หรืออัปเกรด PRO เริ่มต้น 99฿/30 วัน เพื่อเปิดชีตติวไม่อั้น + กดพิมพ์ PDF เก็บไว้อ่านได้เลย!'}
+              </p>
+              <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                ${isGuest ? `
+                  <a href="/api/auth/line/start?next=/M1Pro" class="touch-btn min-h-[42px] px-4 py-2 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-[#052E16] font-extrabold text-xs inline-flex items-center gap-1">ล็อกอิน LINE ฟรี</a>
+                  <a href="/login?next=/M1Pro" class="touch-btn min-h-[42px] px-4 py-2 rounded-xl bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-bold text-xs inline-flex items-center gap-1">🔐 Google / อีเมล</a>
+                ` : `
+                  <button type="button" onclick="closeTutorSheetModal(); openProModal(199);" class="touch-btn min-h-[44px] px-5 py-2 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5">👑 อัปเกรด PRO ปลดล็อกชีตไม่อั้น + PDF</button>
+                `}
+              </div>
+            </div>
+          </div>
+        `);
+      } else {
+        // 3. SVG Diagram
+        if (sec.svgDiagram && sec.svgDiagram.svg) {
+          parts.push(`
+            <section id="ts-sec-svgDiagram" class="rounded-2xl border border-[#E2E8F0] p-4 space-y-2 ${hiClass('svgDiagram')}">
+              <h4 class="font-extrabold text-sm sm:text-base text-[#0369A1]">${escapeHtml(sec.svgDiagram.heading)}</h4>
+              <div class="w-full overflow-x-auto">${sec.svgDiagram.svg}</div>
+              <p class="text-[11.5px] text-[#475569] text-center">${escapeHtml(sec.svgDiagram.caption || '')}</p>
+            </section>
+          `);
+        }
+
+        // 4. Worked Example
+        if (sec.workedExample) {
+          parts.push(`
+            <section id="ts-sec-workedExample" class="rounded-2xl border border-[#E2E8F0] p-4 space-y-2.5 ${hiClass('workedExample')}">
+              <h4 class="font-extrabold text-sm sm:text-base text-[#0369A1]">${escapeHtml(sec.workedExample.heading)}</h4>
+              <div class="rounded-xl bg-[#FAF8F5] border border-[#CBD5E1] p-3.5 space-y-2">
+                <p class="text-xs sm:text-sm font-bold text-[#0F172A] leading-relaxed">${escapeHtml(sec.workedExample.scenario)}</p>
+                <ol class="space-y-1.5 pl-4 list-decimal text-xs sm:text-sm text-[#1E293B]">
+                  ${(sec.workedExample.steps || []).map((st) => `<li>${escapeHtml(st)}</li>`).join('')}
+                </ol>
+                <div><span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">คำตอบ: ${escapeHtml(sec.workedExample.answer)}</span></div>
+              </div>
+            </section>
+          `);
+        }
+
+        // 5. Common Traps
+        if (sec.commonTraps && Array.isArray(sec.commonTraps.traps)) {
+          parts.push(`
+            <section id="ts-sec-commonTraps" class="rounded-2xl border border-[#E2E8F0] p-4 space-y-2.5 ${hiClass('commonTraps')}">
+              <h4 class="font-extrabold text-sm sm:text-base text-rose-700">${escapeHtml(sec.commonTraps.heading)}</h4>
+              <div class="space-y-2">
+                ${sec.commonTraps.traps.map((t) => `
+                  <div class="rounded-xl bg-rose-50/70 border-l-4 border-rose-500 p-3 space-y-1">
+                    <div class="text-xs font-extrabold text-rose-800">❌ พลาดบ่อย: ${escapeHtml(t.mistake)}</div>
+                    <div class="text-xs text-[#1E293B]">✅ วิธีแก้: ${escapeHtml(t.fix)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          `);
+        }
+
+        // 6. Quick Checklist
+        if (sec.quickChecklist && Array.isArray(sec.quickChecklist.items)) {
+          parts.push(`
+            <section id="ts-sec-quickChecklist" class="rounded-2xl border border-[#E2E8F0] p-4 space-y-2 ${hiClass('quickChecklist')}">
+              <h4 class="font-extrabold text-sm sm:text-base text-[#0369A1]">${escapeHtml(sec.quickChecklist.heading)}</h4>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-[#1E293B]">
+                ${sec.quickChecklist.items.map((it) => `<li class="flex items-start gap-2"><span>☑️</span><span>${escapeHtml(it)}</span></li>`).join('')}
+              </ul>
+            </section>
+          `);
+        }
+
+        // Subtle PRO Print upsell for Free Members
+        if (data.tier === 'free') {
+          parts.push(`
+            <div class="rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+              <span class="text-[#78350F] font-semibold">🖨️ อยากพิมพ์ชีตนี้เป็น PDF A4 ไว้อ่านก่อนสอบ + เปิดไม่อั้น?</span>
+              <button type="button" onclick="closeTutorSheetModal(); openProModal(199);" class="touch-btn px-3.5 py-1.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold whitespace-nowrap">ดูแพ็ก PRO →</button>
+            </div>
+          `);
+        }
+      }
+
+      bodyEl.innerHTML = parts.join('');
+
+      // Smoothly scroll to highlighted section if after answering
+      if (focus && !data.locked && focus.section) {
+        const targetSec = document.getElementById(`ts-sec-${focus.section}`);
+        if (targetSec) {
+          setTimeout(() => {
+            targetSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 120);
+        }
+      }
+    }
+
+    function printCurrentTutorSheet() {
+      if (!currentTutorSheetPayload || !currentTutorSheetPayload.canPrintPdf || currentTutorSheetPayload.locked) {
+        showToast('ฟีเจอร์พิมพ์/PDF สงวนไว้สำหรับสมาชิก PRO ครับ 👑');
+        return;
+      }
+      const s = currentTutorSheetPayload.sheet;
+      const sec = s.sections;
+      const w = window.open('', '_blank', 'width=860,height=1000');
+      if (!w) {
+        showToast('กรุณาอนุญาตป๊อปอัปเพื่อเปิดหน้าพิมพ์ PDF ครับ');
+        return;
+      }
+      const html = `<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>${escapeHtml(s.title)} — M1Pro</title>
+        <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&display=swap" rel="stylesheet">
+        <style>
+          @page { size: A4; margin: 12mm; }
+          body { font-family: 'Prompt', sans-serif; color: #0F172A; margin: 0; font-size: 12.5px; line-height: 1.55; }
+          .hdr { border-bottom: 2.5px solid #0369A1; padding-bottom: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end; }
+          .hdr h1 { margin: 0; font-size: 18px; color: #0369A1; }
+          .hdr .brand { font-size: 11px; color: #64748B; font-weight: 700; }
+          h2 { font-size: 13.5px; color: #0369A1; margin: 12px 0 6px; }
+          .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+          .box { border: 1px solid #CBD5E1; border-radius: 8px; padding: 8px 10px; background: #FAF8F5; }
+          .trap { border-left: 3px solid #DC2626; background: #FEF2F2; padding: 6px 10px; border-radius: 6px; margin-bottom: 6px; }
+          .svg-wrap { margin: 6px 0; text-align: center; }
+          .ftr { margin-top: 14px; border-top: 1px dashed #CBD5E1; padding-top: 6px; font-size: 10.5px; color: #64748B; display: flex; justify-content: space-between; }
+        </style></head><body>
+        <div class="hdr"><div><h1>${escapeHtml(s.title)}</h1><div style="font-size:12px;color:#475569;">${escapeHtml(s.subtitle)}</div></div><div class="brand">M1Pro • aiaon.tech/M1Pro</div></div>
+        <h2>${escapeHtml(sec.coreConcept.heading)}</h2>
+        <p style="margin:0 0 6px;">${escapeHtml(sec.coreConcept.summary)}</p>
+        <ul style="margin:0;padding-left:18px;">${sec.coreConcept.points.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
+        <h2>${escapeHtml(sec.formulas.heading)}</h2>
+        <div class="grid">${sec.formulas.items.map((f) => `<div class="box"><div style="font-size:11px;font-weight:700;color:#0369A1;">${escapeHtml(f.label)}</div><div style="font-weight:800;margin:2px 0;">${escapeHtml(f.formula)}</div><div style="font-size:11px;color:#475569;">${escapeHtml(f.note)}</div></div>`).join('')}</div>
+        <h2>${escapeHtml(sec.svgDiagram.heading)}</h2>
+        <div class="svg-wrap">${sec.svgDiagram.svg}</div>
+        <h2>${escapeHtml(sec.workedExample.heading)}</h2>
+        <div class="box"><strong>${escapeHtml(sec.workedExample.scenario)}</strong><ol style="margin:4px 0;padding-left:18px;">${sec.workedExample.steps.map((st) => `<li>${escapeHtml(st)}</li>`).join('')}</ol><strong>คำตอบ: ${escapeHtml(sec.workedExample.answer)}</strong></div>
+        <h2>${escapeHtml(sec.commonTraps.heading)}</h2>
+        ${sec.commonTraps.traps.map((t) => `<div class="trap"><strong>❌ ${escapeHtml(t.mistake)}</strong><br/>✅ ${escapeHtml(t.fix)}</div>`).join('')}
+        <h2>${escapeHtml(sec.quickChecklist.heading)}</h2>
+        <ul style="margin:0;padding-left:18px;">${sec.quickChecklist.items.map((it) => `<li>☑️ ${escapeHtml(it)}</li>`).join('')}</ul>
+        <div class="ftr"><span>ชีตสรุปสิทธิ์สมาชิก M1Pro PRO (ห้ามจำหน่ายต่อ)</span><span>www.aiaon.tech/M1Pro</span></div>
+        <script>window.onload=function(){setTimeout(function(){window.print();},350);};<\/script>
+      </body></html>`;
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
+    }
+
+    function toggleShowAllWeaknessSheets() {
+      showAllWeaknessTutorSheets = !showAllWeaknessTutorSheets;
+      const btn = document.getElementById('btnToggleAllTutorSheets');
+      if (btn) btn.innerText = showAllWeaknessTutorSheets ? 'ย่อเหลือ 3 บท' : 'ดูครบ 8 บท';
+      renderWeaknessTutorSheets();
+    }
+
+    async function renderWeaknessTutorSheets() {
+      const listEl = document.getElementById('weaknessTutorSheetsList');
+      const noteEl = document.getElementById('weaknessTutorQuotaNote');
+      if (!listEl) return;
+
+      try {
+        if (!tutorSheetCatalogCache) {
+          const res = await fetch('/api/m1pro/tutor-sheet?catalog=1', { credentials: 'include' });
+          const data = await res.json().catch(() => null);
+          if (data && data.ok && Array.isArray(data.catalog)) {
+            tutorSheetCatalogCache = data;
+          }
+        }
+        const catData = tutorSheetCatalogCache;
+        if (!catData || !Array.isArray(catData.catalog)) return;
+
+        if (noteEl) {
+          if (catData.tier === 'pro') {
+            noteEl.innerText = '👑 สิทธิ์ PRO: เปิดอ่านได้ไม่อั้นทั้ง 8 บท + พิมพ์ PDF A4 ฟรี';
+          } else if (catData.tier === 'free') {
+            noteEl.innerText = `🆓 สมาชิกฟรี: เปิดอ่านฟรีวันละ ${catData.dailyLimit} บท (วันนี้เหลือ ${catData.remaining}/${catData.dailyLimit} บท)`;
+          } else {
+            noteEl.innerText = '👀 โหมดผู้เยี่ยมชมดูตัวอย่างได้ทันที (ล็อกอินฟรีรับ 3 บท/วัน)';
+          }
+        }
+
+        const wrongSet = new Set((myStats.wrongBank || []).map(Number).filter(Number.isFinite));
+        const scored = catData.catalog.map((item) => {
+          const hitCount = (item.questionIds || []).filter((id) => wrongSet.has(id)).length;
+          return { ...item, hitCount };
+        });
+        scored.sort((a, b) => b.hitCount - a.hitCount);
+        const toShow = showAllWeaknessTutorSheets ? scored : scored.slice(0, 3);
+
+        listEl.innerHTML = toShow.map((item) => `
+          <button type="button" onclick="openTutorSheet({ sheetId: '${item.id}', answered: false })" class="touch-btn w-full text-left bg-white hover:bg-[#E0F2FE]/60 border border-[#BAE6FD] rounded-xl p-3 flex items-center justify-between gap-2.5 transition">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full ${item.hitCount > 0 ? 'bg-rose-100 text-rose-700' : 'bg-[#E0F2FE] text-[#075985]'}">
+                  ${item.hitCount > 0 ? `🎯 พลาด ${item.hitCount} ข้อในบทนี้` : item.id}
+                </span>
+                <span class="text-[11px] text-[#64748B]">~${item.estimatedMinutes} นาที</span>
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold text-[#0F172A] truncate mt-0.5">${escapeHtml(item.subject)}</div>
+              <div class="text-[11px] text-[#475569] truncate">${escapeHtml(item.subtitle)}</div>
+            </div>
+            <span class="text-xs font-extrabold text-[#0369A1] flex-shrink-0 whitespace-nowrap">เปิดชีต →</span>
+          </button>
+        `).join('');
+      } catch {}
+    }
   </script>
 
 </body>
