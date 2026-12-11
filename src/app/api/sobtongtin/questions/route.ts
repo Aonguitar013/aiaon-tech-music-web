@@ -159,8 +159,12 @@ export async function GET(req: NextRequest) {
           pool = CORE_QUESTIONS.filter((q) => q.isTrap);
           break;
         case "boss_core":
-          pool = CORE_QUESTIONS.filter((q) => q.is_boss);
+        case "boss_raid": {
+          const bossPool = CORE_QUESTIONS.filter((q) => q.is_boss);
+          const fallbackPool = bossPool.length >= 10 ? bossPool : CORE_QUESTIONS.filter((q) => q.isTrap);
+          pool = shuffleCopy(fallbackPool).slice(0, 10);
           break;
+        }
         case "mock_mini":
           pool = buildDistributedMockPool(SOBTONGTIN_MOCK_MODES.mini.distribution);
           break;
@@ -170,15 +174,19 @@ export async function GET(req: NextRequest) {
           pool = buildDistributedMockPool(SOBTONGTIN_MOCK_MODES.full.distribution);
           break;
         case "mock_partA_law":
+        case "mock_local_law":
           pool = shuffleCopy(localLaw).slice(0, 30);
           break;
         case "mock_partA_analytical":
+        case "mock_general_ability":
           pool = shuffleCopy(generalAbility).slice(0, 30);
           break;
         case "mock_partA_thai":
+        case "mock_thai_lang":
           pool = shuffleCopy(thaiLang).slice(0, 20);
           break;
         case "mock_partA_english":
+        case "mock_english":
           pool = shuffleCopy(english).slice(0, 20);
           break;
         default:
