@@ -1,7 +1,19 @@
 import { NextResponse } from "next/server";
 import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/server";
-import { computeEffectiveStudyStreak } from "@/utils/m4pro/quotaCookie";
+import {
+  computeEffectiveStudyStreak,
+  isProActive,
+} from "@/utils/m4pro/quotaCookie";
+
+interface RawBattleStats {
+  rp?: number;
+  wins?: number;
+  losses?: number;
+  draws?: number;
+  winStreak?: number;
+  bestStreak?: number;
+}
 
 interface RawProfileRow {
   user_id: string;
@@ -9,7 +21,20 @@ interface RawProfileRow {
   major: string | null;
   area: string | null;
   is_pro: boolean | null;
-  stats_json: { answered?: number; correct?: number; streak?: number } | null;
+  stats_json: {
+    answered?: number;
+    correct?: number;
+    streak?: number;
+    battle?: RawBattleStats;
+  } | null;
+}
+
+function getBattleDivNumber(rp: number): number {
+  if (rp >= 700) return 1;
+  if (rp >= 450) return 2;
+  if (rp >= 250) return 3;
+  if (rp >= 100) return 4;
+  return 5;
 }
 
 const TRACK_AVATAR: Record<string, string> = {
@@ -56,6 +81,14 @@ export async function GET() {
           Math.min(answered, Number(row.stats_json?.correct) || 0)
         );
         const streak = computeEffectiveStudyStreak(row.stats_json).streak;
+        const b = row.stats_json?.battle;
+        const battleRp = Math.max(0, Math.floor(Number(b?.rp) || 0));
+        const battleWins = Math.max(0, Math.floor(Number(b?.wins) || 0));
+        const battleLosses = Math.max(0, Math.floor(Number(b?.losses) || 0));
+        const battleDraws = Math.max(0, Math.floor(Number(b?.draws) || 0));
+        const battleMatches = battleWins + battleLosses + battleDraws;
+        const battleWinStreak = Math.max(0, Math.floor(Number(b?.winStreak) || 0));
+        const battleDiv = getBattleDivNumber(battleRp);
         const scoreRate =
           answered > 0 ? Math.round((correct / answered) * 1000) / 10 : 0;
         const major = (row.major || "สายวิทย์-คณิต / Gifted / SMTE").trim();
@@ -71,7 +104,14 @@ export async function GET() {
           totalCorrect: correct,
           totalAnswered: answered,
           streak,
-          isVIP: Boolean(row.is_pro),
+          battleRp,
+          battleWins,
+          battleLosses,
+          battleDraws,
+          battleMatches,
+          battleWinStreak,
+          battleDiv,
+          isVIP: isProActive(row),
           isCurrentPlayer: Boolean(user && row.user_id === user.id),
           avatar: TRACK_AVATAR[major] || "🎓",
           badge:
@@ -82,14 +122,14 @@ export async function GET() {
                 : "เริ่มต้นซ้อมสอบเข้า ม.4",
         };
       })
-      .filter((entry) => entry.totalAnswered > 0)
+      .filter((entry) => entry.totalAnswered > 0 || entry.battleMatches > 0 || entry.battleRp > 0)
       .sort(
         (a, b) =>
           b.scoreRate - a.scoreRate ||
           b.totalCorrect - a.totalCorrect ||
-          b.totalAnswered - a.totalAnswered
+          b.battleRp - a.battleRp
       )
-      .slice(0, 50)
+      .slice(0, 100)
       .map((entry, idx) => ({
         ...entry,
         rank: idx + 1,
