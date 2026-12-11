@@ -320,7 +320,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .animate-pulse, .animate-bounce, .animate-ping, .scan-line, .pro-shimmer::after, .pulse-dot-amber {
+      .animate-pulse, .animate-bounce, .animate-ping, .scan-line, .pro-shimmer::after, .pulse-dot-amber, .division-card-shimmer::after {
         animation: none !important;
       }
     }
@@ -454,6 +454,121 @@
       transform: translateX(-130%) skewX(-20deg);
       animation: proSheen 3.6s ease-in-out infinite;
       pointer-events: none;
+    }
+
+    /* ==================== ⚔️ 5-TIER BATTLE DIVISION CARDS (Bronze → Grandmaster • WCAG AA) ==================== */
+    .division-rank-card {
+      position: relative;
+      overflow: hidden;
+      color: #FFFFFF;
+      border-width: 1.5px;
+      border-style: solid;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .division-rank-card[data-div="5"] {
+      background: linear-gradient(135deg, #431A09 0%, #7C2D12 52%, #B45309 100%);
+      border-color: rgba(251, 191, 36, 0.45);
+      box-shadow: 0 12px 26px rgba(124, 45, 18, 0.28), inset 0 1px 0 rgba(254, 215, 170, 0.25);
+    }
+    .division-rank-card[data-div="4"] {
+      background: linear-gradient(135deg, #1E293B 0%, #334155 50%, #64748B 100%);
+      border-color: rgba(203, 213, 225, 0.65);
+      box-shadow: 0 12px 26px rgba(30, 41, 59, 0.28), inset 0 1px 0 rgba(248, 250, 252, 0.3);
+    }
+    .division-rank-card[data-div="3"] {
+      background: linear-gradient(135deg, #713F12 0%, #B45309 48%, #D97706 100%);
+      border-color: rgba(253, 224, 71, 0.8);
+      box-shadow: 0 14px 30px rgba(180, 83, 9, 0.34), inset 0 1px 0 rgba(254, 240, 138, 0.45);
+    }
+    .division-rank-card[data-div="2"] {
+      background: linear-gradient(135deg, #0C4A6E 0%, #0369A1 48%, #0284C7 100%);
+      border-color: rgba(125, 211, 252, 0.85);
+      box-shadow: 0 14px 30px rgba(3, 105, 161, 0.34), inset 0 1px 0 rgba(224, 242, 254, 0.45);
+    }
+    .division-rank-card[data-div="1"] {
+      background: linear-gradient(135deg, #2E1065 0%, #5B21B6 48%, #7C3AED 88%, #9333EA 100%);
+      border-width: 2px;
+      border-color: #FBBF24;
+      box-shadow: 0 16px 34px rgba(91, 33, 182, 0.42), 0 0 0 1px rgba(251, 191, 36, 0.35), inset 0 1px 0 rgba(253, 230, 138, 0.48);
+    }
+    .division-card-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      pointer-events: none;
+    }
+    .division-rank-card[data-div="1"].division-card-shimmer::after {
+      background: linear-gradient(90deg, transparent, rgba(253, 230, 138, 0.38), transparent);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .division-card-shimmer::after {
+        animation: proSheen 4.2s ease-in-out infinite;
+      }
+    }
+    /* Division Lobby Pill (Home Hero) */
+    .division-lobby-pill {
+      border-width: 1px;
+      border-style: solid;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .division-lobby-pill[data-div="5"] {
+      background: linear-gradient(90deg, rgba(124, 45, 18, 0.88), rgba(180, 83, 9, 0.92));
+      border-color: rgba(253, 230, 138, 0.55);
+      color: #FFFBEB;
+    }
+    .division-lobby-pill[data-div="4"] {
+      background: linear-gradient(90deg, rgba(51, 65, 85, 0.9), rgba(100, 116, 139, 0.92));
+      border-color: rgba(226, 232, 240, 0.7);
+      color: #F8FAFC;
+    }
+    .division-lobby-pill[data-div="3"] {
+      background: linear-gradient(90deg, #B45309, #D97706);
+      border-color: #FEF08A;
+      color: #FFFBEB;
+    }
+    .division-lobby-pill[data-div="2"] {
+      background: linear-gradient(90deg, #0369A1, #0284C7);
+      border-color: #7DD3FC;
+      color: #F0F9FF;
+    }
+    .division-lobby-pill[data-div="1"] {
+      background: linear-gradient(90deg, #5B21B6, #7C3AED);
+      border-color: #FBBF24;
+      color: #FEF3C7;
+    }
+    /* Division Badge Pill (Quiz Entry Strip & Match Result Pill) */
+    .division-tier-badge {
+      border-width: 1px;
+      border-style: solid;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .division-tier-badge[data-div="5"] {
+      background: #9A3412;
+      border-color: #FDBA74;
+      color: #FFFBEB;
+    }
+    .division-tier-badge[data-div="4"] {
+      background: #E2E8F0;
+      border-color: #94A3B8;
+      color: #0F172A;
+    }
+    .division-tier-badge[data-div="3"] {
+      background: #FEF08A;
+      border-color: #F59E0B;
+      color: #713F12;
+    }
+    .division-tier-badge[data-div="2"] {
+      background: #BAE6FD;
+      border-color: #38BDF8;
+      color: #0C4A6E;
+    }
+    .division-tier-badge[data-div="1"] {
+      background: linear-gradient(90deg, #5B21B6, #7C3AED);
+      border-color: #FBBF24;
+      color: #FEF3C7;
     }
 
     /* Native <dialog> Top-Layer Animation & Scroll Containment (Modern Web Guidance) */
@@ -677,8 +792,8 @@
                 <p class="text-xs text-[#FDE68A] font-bold mt-0.5 font-num tabular-nums">
                   <span id="lobbyHeroXpText">0 XP</span> • <span id="lobbyReadinessText">เริ่มเก็บสถิติความพร้อม</span>
                 </p>
-                <button type="button" onclick="openBattleLobby()" class="touch-btn mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-white/15 hover:bg-white/25 border border-white/25 text-white px-2.5 py-0.5 rounded-full">
-                  <span aria-hidden="true">⚔️</span>
+                <button type="button" id="lobbyBattleDivPillBtn" data-div="5" onclick="openBattleLobby()" class="touch-btn division-lobby-pill mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-2xs">
+                  <span id="lobbyBattleDivIcon" aria-hidden="true">🥉</span>
                   <span id="lobbyBattleDivPill">Division 5 • 0 RP</span>
                 </button>
               </div>
@@ -846,18 +961,18 @@
       </div>
 
       <!-- ⚔️ 1v1 BATTLE ARENA ENTRY CARD (eFootball × Free Fire Mode) -->
-      <button type="button" id="battleArenaEntryBtn" onclick="openBattleLobby()" class="touch-btn w-full text-left rounded-2xl p-3 bg-gradient-to-r from-[#0369A1] via-[#075985] to-[#0F172A] text-white shadow-sm border border-[#38BDF8]/40 flex items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-lg flex-shrink-0" aria-hidden="true">⚔️</div>
+      <button type="button" id="battleArenaEntryBtn" data-div="5" onclick="openBattleLobby()" class="touch-btn division-rank-card w-full text-left rounded-2xl p-3 text-white shadow-sm flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0 relative z-10">
+          <div id="battleEntryDivIcon" class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-xl flex-shrink-0 shadow-inner" aria-hidden="true">🥉</div>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-extrabold text-xs sm:text-sm tracking-tight">ดวล 1v1 ไต่แรงก์ Division</span>
-              <span id="battleEntryDivBadge" class="text-[10px] font-extrabold bg-[#F59E0B] text-[#0F172A] px-2 py-0.5 rounded-full whitespace-nowrap">Div 5 • 0 RP</span>
+              <span id="battleEntryDivBadge" data-div="5" class="division-tier-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap">Div 5 • 0 RP</span>
             </div>
-            <div class="text-[11px] text-sky-100 truncate mt-0.5">แข่ง 5 ข้อ (15 วิ/ข้อ) ตอบไวได้แต้มเยอะ • <span id="battleEntryTicketsText">ตั๋วฟรี 3/3</span></div>
+            <div class="text-[11px] text-white/85 truncate mt-0.5">แข่ง 5 ข้อ (15 วิ/ข้อ) ตอบไวได้แต้มเยอะ • <span id="battleEntryTicketsText">ตั๋วฟรี 3/3</span></div>
           </div>
         </div>
-        <span class="text-xs font-extrabold bg-white text-[#075985] px-3 py-1.5 rounded-xl flex-shrink-0 whitespace-nowrap shadow-xs">เข้าดวล →</span>
+        <span class="relative z-10 text-xs font-extrabold bg-white text-[#0F172A] px-3 py-1.5 rounded-xl flex-shrink-0 whitespace-nowrap shadow-xs">เข้าดวล →</span>
       </button>
 
       <!-- COMPACT EXAM MODE & SUBJECT SELECTOR CARD (Above-the-Fold Optimized) -->
@@ -2124,32 +2239,44 @@
           </div>
         </div>
 
-        <!-- Division Rank Card -->
-        <div class="rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-[#0F172A] via-[#075985] to-[#0369A1] text-white shadow-lg relative overflow-hidden">
-          <div class="flex items-center justify-between gap-3 mb-3">
-            <div>
-              <div class="text-[11px] font-bold text-sky-200 uppercase tracking-wider">ระดับแรงก์ปัจจุบันของคุณ</div>
-              <div id="battleLobbyDivName" class="text-2xl font-extrabold tracking-tight mt-0.5">Division 5</div>
-              <div id="battleLobbyTierName" class="text-xs font-semibold text-[#FDE68A]">Bronze Challenger</div>
+        <!-- Division Rank Card (Dynamic 5-Tier Metallic Theme + Foil Shimmer for Div 3–1) -->
+        <div id="battleLobbyDivCard" data-div="5" class="division-rank-card rounded-3xl p-4 sm:p-5">
+          <div class="relative z-10 flex items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="battleLobbyDivEmblem" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center text-2xl sm:text-3xl flex-shrink-0 shadow-inner" aria-hidden="true">🥉</div>
+              <div class="min-w-0">
+                <div id="battleLobbyRankEyebrow" class="text-[11px] font-bold text-white/80 uppercase tracking-wider">ระดับแรงก์ปัจจุบันของคุณ</div>
+                <div id="battleLobbyDivName" class="text-2xl font-extrabold tracking-tight mt-0.5 leading-tight">Division 5</div>
+                <div id="battleLobbyTierName" class="text-xs font-bold text-[#FDE68A]">Bronze Challenger</div>
+              </div>
             </div>
-            <div class="text-right">
+            <div class="text-right flex-shrink-0">
               <div id="battleLobbyRpText" class="font-num tabular-nums text-2xl font-extrabold text-[#FBBF24]">0 RP</div>
-              <div id="battleLobbyRecord" class="text-[11px] text-sky-100 mt-0.5">ชนะ 0 • แพ้ 0 • ชนะรวด 0</div>
+              <div id="battleLobbyRecord" class="text-[11px] text-white/85 mt-0.5">ชนะ 0 • แพ้ 0 • ชนะรวด 0</div>
             </div>
           </div>
 
-          <div class="space-y-1">
-            <div class="flex justify-between text-[11px] text-sky-100 font-semibold">
+          <div class="relative z-10 space-y-1">
+            <div class="flex justify-between text-[11px] text-white/85 font-semibold">
               <span id="battleLobbyNextLabel">อีก 100 RP ขึ้น Division 4</span>
               <span id="battleLobbyPctLabel" class="font-num tabular-nums">0%</span>
             </div>
-            <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
-              <div id="battleLobbyProgressBar" class="h-full bg-gradient-to-r from-[#F59E0B] to-[#FDE68A] rounded-full transition-all duration-300" style="width: 0%"></div>
+            <div class="w-full h-2.5 bg-black/25 rounded-full overflow-hidden">
+              <div id="battleLobbyProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #F59E0B, #FDE68A);"></div>
             </div>
           </div>
 
-          <div class="mt-3.5 pt-3 border-t border-white/15 flex items-center justify-between text-xs">
-            <span class="font-bold text-sky-100">🎟️ ตั๋วลงแข่งวันนี้: <strong id="battleLobbyTickets" class="text-white font-num tabular-nums">3 / 3</strong></span>
+          <!-- 5-Tier Ladder Preview Strip -->
+          <div id="battleLobbyDivLadder" class="relative z-10 mt-3 grid grid-cols-5 gap-1 text-[10px] font-extrabold text-center" aria-label="ลำดับดิวิชั่น 5 ถึง 1">
+            <div data-step-div="5" class="rounded-lg py-1 px-1 bg-white/20 border border-white/40 text-white">🥉 D5</div>
+            <div data-step-div="4" class="rounded-lg py-1 px-1 bg-black/20 border border-white/10 text-white/55">🥈 D4</div>
+            <div data-step-div="3" class="rounded-lg py-1 px-1 bg-black/20 border border-white/10 text-white/55">🥇 D3</div>
+            <div data-step-div="2" class="rounded-lg py-1 px-1 bg-black/20 border border-white/10 text-white/55">💎 D2</div>
+            <div data-step-div="1" class="rounded-lg py-1 px-1 bg-black/20 border border-white/10 text-white/55">👑 D1</div>
+          </div>
+
+          <div class="relative z-10 mt-3 pt-3 border-t border-white/15 flex items-center justify-between text-xs">
+            <span class="font-bold text-white/90">🎟️ ตั๋วลงแข่งวันนี้: <strong id="battleLobbyTickets" class="text-white font-num tabular-nums">3 / 3</strong></span>
             <span class="font-bold text-[#FDE68A]">🛡️ โล่กันตก: <strong id="battleLobbyShields" class="text-white font-num tabular-nums">1</strong> ใบ</span>
           </div>
         </div>
@@ -2479,8 +2606,8 @@
           </div>
 
           <!-- RP & Division Delta Pill -->
-          <div id="battleRpResultPill" class="mt-3.5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0F172A] text-white text-xs font-extrabold">
-            +25 RP • Division 5
+          <div id="battleRpResultPill" data-div="5" class="division-tier-badge mt-3.5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-extrabold shadow-xs">
+            🥉 +25 RP • Division 5
           </div>
           <div id="battlePromotedBanner" class="hidden mt-2.5 rounded-xl bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E] px-3 py-2 text-xs font-extrabold">
             🎉 เลื่อนชั้นขึ้น Division ใหม่แล้ว! ยอดเยี่ยมมาก!
@@ -5314,6 +5441,10 @@
       if (typeof battleState !== 'undefined' && battleState && typeof getBattleDivInfo === 'function') {
         const divInfo = getBattleDivInfo(battleState.rp);
         setTxt('lobbyBattleDivPill', `${divInfo.name} • ${battleState.rp} RP`);
+        const lobbyDivBtn = document.getElementById('lobbyBattleDivPillBtn');
+        if (lobbyDivBtn) lobbyDivBtn.dataset.div = String(divInfo.div);
+        const lobbyDivIcon = document.getElementById('lobbyBattleDivIcon');
+        if (lobbyDivIcon) lobbyDivIcon.innerText = divInfo.icon || '⚔️';
         if (isUserPro) {
           setTxt('lobbyBattleTicketsText', '👑 PRO ดวลไม่อั้น');
         } else if (cloudUser) {
@@ -8774,11 +8905,86 @@
     // ==================== ⚔️ 1v1 BATTLE ARENA ENGINE (eFootball × Free Fire Mode) ====================
     const BATTLE_LOCAL_KEY = 'm1pro_battle_state_v1';
     const BATTLE_DIVISIONS = [
-      { div: 5, name: 'Division 5', tier: 'Bronze Challenger', minRp: 0, nextRp: 100 },
-      { div: 4, name: 'Division 4', tier: 'Silver Tactician', minRp: 100, nextRp: 250 },
-      { div: 3, name: 'Division 3', tier: 'Gold Striker', minRp: 250, nextRp: 450 },
-      { div: 2, name: 'Division 2', tier: 'Platinum Ace', minRp: 450, nextRp: 700 },
-      { div: 1, name: 'Division 1', tier: 'Grandmaster ม.1', minRp: 700, nextRp: null }
+      {
+        div: 5,
+        name: 'Division 5',
+        tier: 'Bronze Challenger',
+        icon: '🥉',
+        minRp: 0,
+        nextRp: 100,
+        shimmer: false,
+        tierTextColor: '#FDE68A',
+        rpTextColor: '#FBBF24',
+        barGradient: 'linear-gradient(90deg, #F59E0B, #FDE68A)',
+        shareGrad: ['#431A09', '#7C2D12', '#B45309'],
+        shareBorder: '#F59E0B',
+        shareAccent: '#FBBF24',
+        shareSub: '#FED7AA'
+      },
+      {
+        div: 4,
+        name: 'Division 4',
+        tier: 'Silver Tactician',
+        icon: '🥈',
+        minRp: 100,
+        nextRp: 250,
+        shimmer: false,
+        tierTextColor: '#E2E8F0',
+        rpTextColor: '#F8FAFC',
+        barGradient: 'linear-gradient(90deg, #94A3B8, #F1F5F9)',
+        shareGrad: ['#1E293B', '#334155', '#64748B'],
+        shareBorder: '#CBD5E1',
+        shareAccent: '#F8FAFC',
+        shareSub: '#E2E8F0'
+      },
+      {
+        div: 3,
+        name: 'Division 3',
+        tier: 'Gold Striker',
+        icon: '🥇',
+        minRp: 250,
+        nextRp: 450,
+        shimmer: true,
+        tierTextColor: '#FEF08A',
+        rpTextColor: '#FFFFFF',
+        barGradient: 'linear-gradient(90deg, #FDE047, #FFFFFF)',
+        shareGrad: ['#713F12', '#B45309', '#D97706'],
+        shareBorder: '#FDE047',
+        shareAccent: '#FEF08A',
+        shareSub: '#FEF3C7'
+      },
+      {
+        div: 2,
+        name: 'Division 2',
+        tier: 'Platinum Ace',
+        icon: '💎',
+        minRp: 450,
+        nextRp: 700,
+        shimmer: true,
+        tierTextColor: '#BAE6FD',
+        rpTextColor: '#F0F9FF',
+        barGradient: 'linear-gradient(90deg, #38BDF8, #E0F2FE)',
+        shareGrad: ['#0C4A6E', '#0369A1', '#0284C7'],
+        shareBorder: '#7DD3FC',
+        shareAccent: '#BAE6FD',
+        shareSub: '#E0F2FE'
+      },
+      {
+        div: 1,
+        name: 'Division 1',
+        tier: 'Grandmaster ม.1',
+        icon: '👑',
+        minRp: 700,
+        nextRp: null,
+        shimmer: true,
+        tierTextColor: '#FDE68A',
+        rpTextColor: '#FBBF24',
+        barGradient: 'linear-gradient(90deg, #F59E0B, #FDE68A, #FFFFFF)',
+        shareGrad: ['#2E1065', '#5B21B6', '#7C3AED'],
+        shareBorder: '#FBBF24',
+        shareAccent: '#FBBF24',
+        shareSub: '#EDE9FE'
+      }
     ];
 
     function getBattleDivInfo(rp) {
@@ -8787,6 +8993,53 @@
         if (safe >= BATTLE_DIVISIONS[i].minRp) return BATTLE_DIVISIONS[i];
       }
       return BATTLE_DIVISIONS[0];
+    }
+
+    function getBattleDivByNumber(divNum) {
+      const found = BATTLE_DIVISIONS.find(d => d.div === Number(divNum));
+      return found || BATTLE_DIVISIONS[0];
+    }
+
+    function applyDivisionCardTheme(divInfo) {
+      if (!divInfo) return;
+      const divStr = String(divInfo.div);
+      const lobbyCard = document.getElementById('battleLobbyDivCard');
+      if (lobbyCard) {
+        lobbyCard.dataset.div = divStr;
+        lobbyCard.classList.toggle('division-card-shimmer', Boolean(divInfo.shimmer));
+      }
+      const emblemEl = document.getElementById('battleLobbyDivEmblem');
+      if (emblemEl) emblemEl.innerText = divInfo.icon || '🥉';
+      const tierEl = document.getElementById('battleLobbyTierName');
+      if (tierEl) tierEl.style.color = divInfo.tierTextColor || '#FDE68A';
+      const rpEl = document.getElementById('battleLobbyRpText');
+      if (rpEl) rpEl.style.color = divInfo.rpTextColor || '#FBBF24';
+      const barEl = document.getElementById('battleLobbyProgressBar');
+      if (barEl && divInfo.barGradient) barEl.style.background = divInfo.barGradient;
+
+      const ladder = document.getElementById('battleLobbyDivLadder');
+      if (ladder) {
+        ladder.querySelectorAll('[data-step-div]').forEach(step => {
+          const stepDiv = Number(step.getAttribute('data-step-div'));
+          if (stepDiv === divInfo.div) {
+            step.className = 'rounded-lg py-1 px-1 bg-white text-[#0F172A] border border-white shadow-xs font-extrabold';
+          } else if (stepDiv > divInfo.div) {
+            step.className = 'rounded-lg py-1 px-1 bg-white/20 border border-white/35 text-white font-bold';
+          } else {
+            step.className = 'rounded-lg py-1 px-1 bg-black/20 border border-white/10 text-white/55 font-semibold';
+          }
+        });
+      }
+
+      const entryBtn = document.getElementById('battleArenaEntryBtn');
+      if (entryBtn) {
+        entryBtn.dataset.div = divStr;
+        entryBtn.classList.toggle('division-card-shimmer', Boolean(divInfo.shimmer));
+      }
+      const entryIcon = document.getElementById('battleEntryDivIcon');
+      if (entryIcon) entryIcon.innerText = divInfo.icon || '🥉';
+      const entryBadge = document.getElementById('battleEntryDivBadge');
+      if (entryBadge) entryBadge.dataset.div = divStr;
     }
 
     function loadLocalBattleState() {
@@ -8823,7 +9076,11 @@
     function updateBattleEntryBadge() {
       const divInfo = getBattleDivInfo(battleState.rp);
       const badgeEl = document.getElementById('battleEntryDivBadge');
-      if (badgeEl) badgeEl.innerText = `Div ${divInfo.div} • ${battleState.rp} RP`;
+      if (badgeEl) {
+        badgeEl.dataset.div = String(divInfo.div);
+        badgeEl.innerText = `${divInfo.icon} Div ${divInfo.div} • ${battleState.rp} RP`;
+      }
+      applyDivisionCardTheme(divInfo);
       const tEl = document.getElementById('battleEntryTicketsText');
       if (tEl) {
         if (isUserPro) {
@@ -8870,6 +9127,7 @@
 
     function renderBattleLobbyUI() {
       const divInfo = getBattleDivInfo(battleState.rp);
+      applyDivisionCardTheme(divInfo);
       const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.innerText = txt; };
       setTxt('battleLobbyDivName', divInfo.name);
       setTxt('battleLobbyTierName', divInfo.tier);
@@ -9800,11 +10058,15 @@
         renderBattleMatchReport(data.matchStats, myDisplayName, m.opp.name, totalQ);
 
         const sign = data.rpDelta > 0 ? `+${data.rpDelta}` : String(data.rpDelta);
-        document.getElementById('battleRpResultPill').innerText = `${sign} RP • ${nextDiv.name} (${battleState.rp} RP)`;
+        const rpPillEl = document.getElementById('battleRpResultPill');
+        if (rpPillEl) {
+          rpPillEl.dataset.div = String(nextDiv.div);
+          rpPillEl.innerText = `${nextDiv.icon} ${sign} RP • ${nextDiv.name} (${battleState.rp} RP)`;
+        }
         const promoEl = document.getElementById('battlePromotedBanner');
         if (promoEl) {
           promoEl.classList.toggle('hidden', !promoted);
-          if (promoted) promoEl.innerText = `🎉 เลื่อนชั้นขึ้น ${nextDiv.name} (${nextDiv.tier}) แล้ว!`;
+          if (promoted) promoEl.innerText = `🎉 เลื่อนชั้นขึ้น ${nextDiv.icon} ${nextDiv.name} (${nextDiv.tier}) แล้ว!`;
         }
 
         const shareCard = document.getElementById('battleShareChallengeCard');
@@ -9831,6 +10093,7 @@
           oppScore: data.opponentScore,
           oppCorrect: data.opponentCorrect,
           rpDelta: data.rpDelta,
+          divisionNum: nextDiv.div,
           divisionName: nextDiv.name,
           divisionTier: nextDiv.tier,
           totalRp: battleState.rp,
@@ -10512,23 +10775,33 @@
       ctx.fillStyle = '#FAF8F5';
       ctx.fillRect(0, 0, W, H);
 
-      // 2. Top Royal Sky Blue Esports Header Banner (M1Pro Brand Theme)
-      const hdrGrad = ctx.createLinearGradient(0, 0, W, 520);
-      hdrGrad.addColorStop(0, '#0F172A');
-      hdrGrad.addColorStop(0.55, '#075985');
-      hdrGrad.addColorStop(1, '#0369A1');
+      // Resolve 5-Tier Division Palette (Bronze 5 -> Grandmaster 1)
+      const divTheme = snap.divisionNum
+        ? getBattleDivByNumber(snap.divisionNum)
+        : getBattleDivInfo(snap.totalRp);
+      const gradStops = divTheme.shareGrad || ['#0F172A', '#075985', '#0369A1'];
+
+      // 2. Top Dynamic 5-Tier Division Header Banner
+      const hdrGrad = ctx.createLinearGradient(48, 56, W - 48, 516);
+      hdrGrad.addColorStop(0, gradStops[0]);
+      hdrGrad.addColorStop(0.55, gradStops[1]);
+      hdrGrad.addColorStop(1, gradStops[2]);
       ctx.fillStyle = hdrGrad;
       rr(ctx, 48, 56, W - 96, 460, 56);
       ctx.fill();
+      ctx.strokeStyle = divTheme.shareBorder || '#F59E0B';
+      ctx.lineWidth = divTheme.div === 1 ? 8 : 5;
+      rr(ctx, 48, 56, W - 96, 460, 56);
+      ctx.stroke();
 
-      // Gold Pill Badge
+      // Tier Pill Badge
       ctx.fillStyle = '#F59E0B';
-      rr(ctx, W / 2 - 260, 108, 520, 68, 34);
+      rr(ctx, W / 2 - 280, 108, 560, 68, 34);
       ctx.fill();
       ctx.textAlign = 'center';
       ctx.fillStyle = '#0F172A';
-      ctx.font = '800 32px Prompt, sans-serif';
-      ctx.fillText('⚔️ M1PRO 1v1 BATTLE LEAGUE', W / 2, 154);
+      ctx.font = '800 31px Prompt, sans-serif';
+      ctx.fillText(`${divTheme.icon} M1PRO 1v1 • ${divTheme.name.toUpperCase()}`, W / 2, 154);
 
       // Outcome Big Title
       const outcomeEmoji = snap.outcome === 'win' ? '🏆' : snap.outcome === 'draw' ? '🤝' : '💪';
@@ -10613,17 +10886,25 @@
       ctx.font = '700 30px Prompt, sans-serif';
       ctx.fillText(`Division ${snap.oppDiv || 5}`, 784, 1004);
 
-      // 4. Division & RP Result Banner
-      ctx.fillStyle = '#0F172A';
+      // 4. Division & RP Result Banner (Dynamic 5-Tier Metallic Gradient)
+      const divBannerGrad = ctx.createLinearGradient(88, 1170, W - 88, 1360);
+      divBannerGrad.addColorStop(0, gradStops[0]);
+      divBannerGrad.addColorStop(0.55, gradStops[1]);
+      divBannerGrad.addColorStop(1, gradStops[2]);
+      ctx.fillStyle = divBannerGrad;
       rr(ctx, 88, 1170, W - 176, 190, 40);
       ctx.fill();
+      ctx.strokeStyle = divTheme.shareBorder || '#FBBF24';
+      ctx.lineWidth = divTheme.div === 1 ? 6 : 4;
+      rr(ctx, 88, 1170, W - 176, 190, 40);
+      ctx.stroke();
 
       const rpSign = snap.rpDelta > 0 ? `+${snap.rpDelta}` : String(snap.rpDelta);
-      ctx.fillStyle = '#FBBF24';
-      ctx.font = '800 62px Prompt, sans-serif';
-      ctx.fillText(`${rpSign} RP  •  ${snap.divisionName}`, W / 2, 1256);
+      ctx.fillStyle = divTheme.shareAccent || '#FBBF24';
+      ctx.font = '800 60px Prompt, sans-serif';
+      ctx.fillText(`${divTheme.icon} ${rpSign} RP  •  ${snap.divisionName}`, W / 2, 1256);
 
-      ctx.fillStyle = '#E0F2FE';
+      ctx.fillStyle = divTheme.shareSub || '#E0F2FE';
       ctx.font = '700 34px Prompt, sans-serif';
       ctx.fillText(`${snap.divisionTier}  •  สะสม ${snap.totalRp} RP${snap.promoted ? '  🎉 PROMOTED!' : ''}`, W / 2, 1322);
 
@@ -11450,11 +11731,15 @@
       document.getElementById('battleResOppMeta').innerText = `ถูก ${room.opponent?.correct || 0}/${totalQ} ข้อ`;
 
       const rpSign = rpDelta > 0 ? `+${rpDelta} RP` : '+0 RP (กระชับมิตร)';
-      document.getElementById('battleRpResultPill').innerText = `${rpSign} • ${nextDiv.name} (${battleState.rp} RP)`;
+      const liveRpPill = document.getElementById('battleRpResultPill');
+      if (liveRpPill) {
+        liveRpPill.dataset.div = String(nextDiv.div);
+        liveRpPill.innerText = `${nextDiv.icon} ${rpSign} • ${nextDiv.name} (${battleState.rp} RP)`;
+      }
       const promoEl = document.getElementById('battlePromotedBanner');
       if (promoEl) {
         promoEl.classList.toggle('hidden', !promoted);
-        if (promoted) promoEl.innerText = `🎉 เลื่อนชั้นขึ้น ${nextDiv.name} (${nextDiv.tier}) แล้ว!`;
+        if (promoted) promoEl.innerText = `🎉 เลื่อนชั้นขึ้น ${nextDiv.icon} ${nextDiv.name} (${nextDiv.tier}) แล้ว!`;
       }
 
       renderBattleMatchReport(room.matchStats, myName, oppName, totalQ);
@@ -11487,6 +11772,7 @@
         oppScore,
         oppCorrect: room.opponent?.correct || 0,
         rpDelta,
+        divisionNum: nextDiv.div,
         divisionName: nextDiv.name,
         divisionTier: `Friend Match #${room.roomCode}`,
         totalRp: battleState.rp,
