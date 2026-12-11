@@ -152,6 +152,86 @@
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
     }
 
+    /* Official OMR 2B Objective Answer Sheet (Mock Exam — GorPorPro Warm Editorial × OCSC) */
+    .omr-paper {
+      background-color: #FFFEFB;
+      background-image: radial-gradient(rgba(30, 58, 138, 0.035) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    .omr-sheet-bubble {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: 1.5px solid #475569;
+      background: #FFFFFF;
+      color: #64748B;
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+    @media (max-width: 390px) {
+      .omr-sheet-bubble {
+        width: 21px;
+        height: 21px;
+        font-size: 10px;
+      }
+    }
+    .omr-sheet-bubble:hover {
+      border-color: #1E3A8A;
+      color: #1E3A8A;
+      transform: scale(1.08);
+    }
+    .omr-sheet-bubble.filled {
+      background: radial-gradient(circle at 35% 30%, #475569 0%, #1E293B 55%, #0F172A 100%);
+      border-color: #0F172A;
+      color: #F8FAFC;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25), 0 1px 2px rgba(15, 23, 42, 0.25);
+    }
+    .omr-sheet-bubble.grade-correct {
+      background: #059669;
+      border-color: #047857;
+      color: #FFFFFF;
+      cursor: default;
+    }
+    .omr-sheet-bubble.grade-wrong {
+      background: #E11D48;
+      border-color: #BE123C;
+      color: #FFFFFF;
+      cursor: default;
+    }
+    .omr-sheet-bubble.grade-key {
+      background: #D1FAE5;
+      border: 2px solid #059669;
+      color: #065F46;
+      cursor: default;
+    }
+    .omr-sheet-bubble.grade-empty {
+      cursor: default;
+      opacity: 0.65;
+    }
+    .omr-sheet-row {
+      transition: background-color 0.12s ease;
+    }
+    .omr-sheet-row.active-row {
+      background-color: #EFF6FF;
+      box-shadow: inset 3px 0 0 #1E3A8A;
+    }
+    .omr-sheet-row.missing-row {
+      background-color: #FFFBEB;
+      box-shadow: inset 3px 0 0 #F59E0B;
+    }
+    .omr-sheet-row.flagged-row {
+      background-color: #FEF3C7;
+      box-shadow: inset 3px 0 0 #D97706;
+    }
+
     /* Interactive Tactile Press */
     .touch-btn {
       transition: transform 0.1s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
@@ -1498,10 +1578,10 @@
 
   <!-- ==================== MOCK EXAM OVERLAY ==================== -->
   <div id="mockModal" role="dialog" aria-modal="true" aria-label="ห้องสอบจำลองเสมือนจริง" class="fixed inset-0 z-[60] bg-[#FAF8F5] hidden flex-col overflow-y-auto">
-    <div class="max-w-lg w-full mx-auto px-4 py-4 flex-1 flex flex-col">
+    <div class="max-w-lg lg:max-w-4xl w-full mx-auto px-3 sm:px-4 py-4 flex-1 flex flex-col">
 
       <!-- Setup screen: Official Digital Exam Cover Sheet -->
-      <div id="mockSetup" class="hidden space-y-4 pb-6">
+      <div id="mockSetup" class="hidden max-w-lg w-full mx-auto space-y-4 pb-6">
         <div class="flex justify-between items-center">
           <span id="mockSetupBadge" class="text-xs font-bold text-[#172554] bg-[#EFF6FF] border border-[#BFDBFE] px-3 py-1 rounded-full">
             ⏱️ ห้องสอบจำลองเสมือนจริง
@@ -1630,7 +1710,13 @@
             </div>
           </div>
           <div class="relative z-10">
-            <div id="mockQMeta" class="text-xs font-bold text-[#172554] pb-2 mb-3 border-b border-[#CBD5E1]"></div>
+            <div class="flex items-center justify-between gap-2 pb-2 mb-3 border-b border-[#CBD5E1]">
+              <div id="mockQMeta" class="text-xs font-bold text-[#172554] min-w-0 truncate"></div>
+              <button type="button" id="btnToggleMockFlag" onclick="toggleMockFlag()" class="touch-btn min-h-[32px] px-2.5 py-1 rounded-xl border border-[#CBD5E1] bg-white hover:bg-[#FEF9EF] text-[#475569] text-[11px] font-bold flex items-center gap-1 flex-shrink-0 whitespace-nowrap" aria-pressed="false">
+                <span aria-hidden="true">🚩</span>
+                <span id="btnToggleMockFlagText">ปักธงทบทวน</span>
+              </button>
+            </div>
             <div id="mockQText" class="font-exam text-[17px] font-bold text-[#0F172A] leading-[1.8] mb-4"></div>
             <div id="mockOptions" class="space-y-2"></div>
           </div>
@@ -1640,8 +1726,99 @@
           <button type="button" id="mockPrevBtn" onclick="mockGo(-1)" class="touch-btn min-h-[46px] bg-white border border-[#CBD5E1] text-[#0F172A] text-sm font-bold py-2.5 rounded-xl disabled:opacity-45 disabled:cursor-not-allowed">← ก่อนหน้า</button>
           <button type="button" id="mockNextBtn" onclick="mockGo(1)" class="touch-btn min-h-[46px] bg-[#1E3A8A] hover:bg-[#172554] text-white text-sm font-bold py-2.5 rounded-xl">ถัดไป →</button>
         </div>
-        <div class="text-xs font-semibold text-[#475569] mb-2">กระดาษคำตอบ (แตะหมายเลขเพื่อข้ามข้อ)</div>
-        <div id="mockPalette" class="flex flex-wrap gap-2 pb-6"></div>
+
+        <!-- OFFICIAL OMR 2B OBJECTIVE ANSWER SHEET (2-Way Real-Time Sync) -->
+        <section id="mockOmrSheetCard" class="omr-paper text-[#0F172A] rounded-3xl border-2 border-[#CBD5E1] shadow-sm overflow-hidden mb-6" aria-label="กระดาษคำตอบแบบปรนัย OMR 2B">
+          <div class="p-3.5 sm:p-4 border-b-2 border-[#1E293B] bg-white/95 space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+              <!-- Round GorPorPro OMR 2B Official Seal -->
+              <div class="flex items-center justify-between sm:justify-start gap-2.5 flex-shrink-0">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#0F172A] to-[#1E3A8A] border-2 border-[#D97706] text-white flex flex-col items-center justify-center shadow-xs flex-shrink-0">
+                    <span class="text-sm font-black leading-none tracking-tight">GP</span>
+                    <span class="text-[8px] font-bold tracking-widest text-[#FDE68A] mt-0.5">OMR 2B</span>
+                  </div>
+                  <div class="sm:hidden min-w-0">
+                    <div class="text-sm font-black text-[#0F172A] leading-tight">กระดาษคำตอบแบบปรนัย</div>
+                    <div id="mockOmrMobileProgress" class="text-[11px] font-bold text-[#1E3A8A] font-num tabular-nums mt-0.5">ฝนแล้ว 0 / 0 ข้อ</div>
+                  </div>
+                </div>
+                <button type="button" id="btnToggleMockOmrBody" onclick="toggleMockOmrCollapse()" class="sm:hidden touch-btn min-h-[34px] px-2.5 py-1 rounded-xl border border-[#CBD5E1] bg-[#FAF8F5] text-[#334155] text-[11px] font-bold whitespace-nowrap">
+                  ซ่อนกระดาษ ▲
+                </button>
+              </div>
+
+              <!-- Rounded Official Candidate Info Box -->
+              <div class="flex-1 min-w-0">
+                <div class="hidden sm:flex items-center justify-between gap-2 mb-1">
+                  <h4 class="text-sm font-black tracking-tight text-[#0F172A]">กระดาษคำตอบแบบปรนัย (OMR 2B)</h4>
+                  <span class="text-[11px] font-bold text-[#1E3A8A] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-0.5 rounded-full">
+                    แตะวงกลม ก ข ค ง เพื่อฝนดินสอ 2B • แตะเลขข้อเพื่อข้ามข้อ
+                  </span>
+                </div>
+                <div class="rounded-2xl border-2 border-[#1E293B] bg-white px-3 py-2 text-[11px] sm:text-xs space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+                    <div class="truncate">
+                      <span class="font-bold text-[#64748B]">ชื่อผู้เข้าสอบ:</span>
+                      <span id="mockOmrSignerName" class="font-extrabold text-[#0F172A] border-b border-dotted border-[#94A3B8] px-1.5">ผู้เตรียมสอบ ก.พ.</span>
+                    </div>
+                    <div class="truncate">
+                      <span class="font-bold text-[#64748B]">วุฒิ / รอบสอบ:</span>
+                      <span id="mockOmrTargetMajor" class="font-extrabold text-[#1E3A8A] border-b border-dotted border-[#94A3B8] px-1.5">ปริญญาตรี</span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+                    <div class="truncate">
+                      <span class="font-bold text-[#64748B]">ชุดข้อสอบ:</span>
+                      <span id="mockOmrSetLabel" class="font-bold text-[#334155]">ห้องสอบจำลอง GorPorPro</span>
+                    </div>
+                    <div id="mockOmrProgressText" class="font-extrabold font-num tabular-nums text-[#0F172A]">ฝนแล้ว 0 / 0 ข้อ</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress Bar + Answered / Unanswered / Flagged Quick Filters -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div class="flex items-center gap-2 flex-1 min-w-[140px]">
+                <div class="flex-1 h-2 bg-[#E2E8F0] rounded-full overflow-hidden">
+                  <div id="mockOmrProgressBar" class="h-full bg-[#1E3A8A] rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <span id="mockOmrPct" class="font-extrabold font-num tabular-nums text-[#1E3A8A]">0%</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" id="btnMockOmrFilterAll" onclick="setMockOmrFilterMode('all')" class="touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#0F172A] text-white">
+                  ทั้งหมด
+                </button>
+                <button type="button" id="btnMockOmrFilterMissing" onclick="setMockOmrFilterMode('missing')" class="touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#FEF9EF] text-[#92400E] border border-[#FDE68A]">
+                  ยังไม่ทำ (<span id="mockOmrMissingCount" class="font-num tabular-nums">0</span>)
+                </button>
+                <button type="button" id="btnMockOmrFilterFlagged" onclick="setMockOmrFilterMode('flagged')" class="touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#FFFBEB] text-[#B45309] border border-[#FCD34D]">
+                  🚩 ปักธง (<span id="mockOmrFlaggedCount" class="font-num tabular-nums">0</span>)
+                </button>
+                <button type="button" id="btnMockOmrJumpMissing" onclick="jumpToNextMissingMockQ()" class="touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#EFF6FF] text-[#1E3A8A] border border-[#BFDBFE]">
+                  ไปข้อว่างถัดไป →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- OMR Multi-Column Bubble Grid -->
+          <div id="mockOmrBody" class="p-2.5 sm:p-4">
+            <div id="mockPalette" class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3"></div>
+          </div>
+
+          <!-- Classic OMR Footer Timing Marks -->
+          <div class="px-3.5 py-2 bg-[#F8FAFC] border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] text-[#64748B] font-semibold">
+            <div class="flex items-center gap-1" aria-hidden="true">
+              <span class="inline-block w-3 h-1.5 bg-[#0F172A]"></span>
+              <span class="inline-block w-2 h-1.5 bg-[#0F172A]"></span>
+              <span class="inline-block w-3 h-1.5 bg-[#0F172A]"></span>
+              <span class="ml-1 font-num tracking-wider">GORPORPRO-OMR-FORM-2569</span>
+            </div>
+            <span>แตะวงเดิมซ้ำเพื่อลบคำตอบ • แตะเลขข้อเพื่อเปิดโจทย์ • 🚩 ปักธงทบทวน</span>
+          </div>
+        </section>
       </div>
 
       <!-- Result screen -->
@@ -1659,6 +1836,32 @@
           <div id="mockVerdict" class="text-sm font-bold mt-2"></div>
         </div>
         <div id="mockBreakdown" class="editorial-card rounded-3xl p-4 space-y-3 text-xs"></div>
+
+        <!-- Post-Submit Graded OMR 2B Sheet (Green = Correct, Red = Wrong, Green Ring = Answer Key) -->
+        <section id="mockResultOmrSection" class="omr-paper rounded-3xl border-2 border-[#CBD5E1] shadow-sm overflow-hidden">
+          <div class="p-3.5 sm:p-4 bg-white/95 border-b border-[#CBD5E1] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#0F172A] to-[#1E3A8A] border border-[#D97706] text-white text-[10px] font-black flex items-center justify-center flex-shrink-0">OMR</span>
+                <div>
+                  <h4 class="text-xs sm:text-sm font-extrabold text-[#0F172A] leading-tight">ใบตรวจกระดาษคำตอบแบบปรนัย (OMR 2B)</h4>
+                  <p class="text-[11px] text-[#64748B]">ตรวจสอบภาพรวมทุกข้อที่ฝนถูก/ผิด เทียบเฉลยจริงครบทุกข้อในใบเดียว</p>
+                </div>
+              </div>
+              <button type="button" id="btnToggleResultOmr" onclick="toggleResultOmrCollapse()" class="touch-btn min-h-[34px] px-3 py-1 rounded-xl border border-[#CBD5E1] bg-[#FAF8F5] hover:bg-[#F1F5F9] text-[#334155] text-xs font-bold">
+                ซ่อนใบตรวจ ▲
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold pt-1">
+              <span class="inline-flex items-center gap-1.5 text-emerald-700"><span class="omr-sheet-bubble grade-correct !w-4 !h-4 !text-[9px]">ก</span> ฝนถูก</span>
+              <span class="inline-flex items-center gap-1.5 text-rose-700"><span class="omr-sheet-bubble grade-wrong !w-4 !h-4 !text-[9px]">ข</span> ฝนผิด</span>
+              <span class="inline-flex items-center gap-1.5 text-emerald-800"><span class="omr-sheet-bubble grade-key !w-4 !h-4 !text-[9px]">ค</span> เฉลยที่ถูก</span>
+            </div>
+          </div>
+          <div id="mockResultOmrBody" class="p-2.5 sm:p-4">
+            <div id="mockResultOmrGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3"></div>
+          </div>
+        </section>
 
         <!-- Post-Trial Upgrade CTA Card (Shown only after Free Mini Mock — P2-1) -->
         <div id="mockTrialUpgradeBox" class="hidden editorial-card rounded-3xl p-4 bg-gradient-to-br from-[#FFFDF7] to-[#FEF9EF] border-2 border-[#D97706] space-y-2.5">
@@ -5094,14 +5297,40 @@
           mock.timerId = null;
         }
         const minutes = isTrial ? 3 : (pool.length >= 100 ? 180 : Math.max(1, Math.ceil(pool.length * 1.2)));
+        const scopeLabel = isTrial
+          ? `Mini Mock ทดลองฟรี 4 วิชา ก.พ. ภาค ก (${pool.length} ข้อ)`
+          : scope === 'law'
+            ? `เจาะลึกกฎหมาย ก.พ. 6 ฉบับ (${pool.length} ข้อ)`
+            : scope === 'english'
+              ? `เจาะลึกภาษาอังกฤษ ก.พ. (${pool.length} ข้อ)`
+              : `จำลองสอบ ก.พ. ภาค ก เต็มรูปแบบ (${pool.length} ข้อ)`;
         pool.forEach(item => {
           if (item) {
             item._mockChoiceOrder = buildChoiceOrder(item.options, shuffleChoicesEnabled);
           }
         });
-        mock = { qs: pool, answers: new Array(pool.length).fill(null), idx: 0, endAt: Date.now() + minutes * 60000, timerId: null, isTrial, majorKey, signerName: signedName, submitting: false };
+        mockOmrFilterMode = 'all';
+        mockOmrCollapsed = false;
+        mockResultOmrCollapsed = false;
+        mock = {
+          qs: pool,
+          answers: new Array(pool.length).fill(null),
+          flags: new Array(pool.length).fill(false),
+          idx: 0,
+          endAt: Date.now() + minutes * 60000,
+          timerId: null,
+          isTrial,
+          majorKey,
+          signerName: signedName,
+          scopeLabel,
+          submitting: false
+        };
         mock.timerId = setInterval(tickMock, 1000);
         document.getElementById('mockQTotal').innerText = pool.length;
+        const omrBody = document.getElementById('mockOmrBody');
+        const omrToggleBtn = document.getElementById('btnToggleMockOmrBody');
+        if (omrBody) omrBody.classList.remove('hidden');
+        if (omrToggleBtn) omrToggleBtn.innerText = 'ซ่อนกระดาษ ▲';
         updateDynamicWatermarks();
         showMockScreen('mockExam');
         tickMock();
@@ -5125,6 +5354,20 @@
       const q = mock.qs[mock.idx];
       document.getElementById('mockQNum').innerText = mock.idx + 1;
       document.getElementById('mockQMeta').innerText = `ข้อที่ ${mock.idx + 1} • ${q.category} — ${q.subject}`;
+      const flagBtn = document.getElementById('btnToggleMockFlag');
+      const flagBtnText = document.getElementById('btnToggleMockFlagText');
+      const isFlaggedCur = Boolean(mock.flags && mock.flags[mock.idx]);
+      if (flagBtn) {
+        flagBtn.setAttribute('aria-pressed', isFlaggedCur ? 'true' : 'false');
+        flagBtn.className = 'touch-btn min-h-[32px] px-2.5 py-1 rounded-xl border text-[11px] font-bold flex items-center gap-1 flex-shrink-0 whitespace-nowrap ' + (
+          isFlaggedCur
+            ? 'border-[#F59E0B] bg-[#FEF3C7] text-[#92400E]'
+            : 'border-[#CBD5E1] bg-white hover:bg-[#FEF9EF] text-[#475569]'
+        );
+      }
+      if (flagBtnText) {
+        flagBtnText.innerText = isFlaggedCur ? 'ปักธงไว้แล้ว' : 'ปักธงทบทวน';
+      }
       document.getElementById('mockQText').innerText = `${mock.idx + 1}. ${q.question}`;
       const box = document.getElementById('mockOptions');
       box.innerHTML = '';
@@ -5148,17 +5391,7 @@
         box.appendChild(b);
       });
 
-      const pal = document.getElementById('mockPalette');
-      pal.innerHTML = '';
-      mock.qs.forEach((_, i) => {
-        const p = document.createElement('button');
-        p.type = 'button';
-        const cur = i === mock.idx, ans = mock.answers[i] !== null;
-        p.className = 'touch-btn w-10 h-10 rounded-full text-xs font-bold font-num tabular-nums border-2 ' + (cur ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white' : ans ? 'border-[#0F172A] bg-[#0F172A] text-white' : 'border-[#CBD5E1] bg-white text-[#475569]');
-        p.innerText = i + 1;
-        p.onclick = () => { mock.idx = i; renderMock(); };
-        pal.appendChild(p);
-      });
+      renderMockOmrSheet();
 
       // Update Prev / Next -> Submit button dynamically
       const prevBtn = document.getElementById('mockPrevBtn');
@@ -5181,6 +5414,343 @@
         }
       }
     }
+
+    let mockOmrFilterMode = 'all'; // 'all' | 'missing' | 'flagged'
+    let mockOmrCollapsed = false;
+    let mockResultOmrCollapsed = false;
+    let lastGradedOmrState = null;
+
+    const OMR_CHOICE_META = [
+      { th: 'ก', en: 'A' },
+      { th: 'ข', en: 'B' },
+      { th: 'ค', en: 'C' },
+      { th: 'ง', en: 'D' }
+    ];
+
+    function getMockChoiceOrderSafe(q) {
+      if (q && Array.isArray(q._mockChoiceOrder) && q._mockChoiceOrder.length === (q.options || []).length) {
+        return q._mockChoiceOrder;
+      }
+      return (q && Array.isArray(q.options) ? q.options : [0, 1, 2, 3]).map((_, idx) => idx);
+    }
+
+    function getOmrColumnLayout(total) {
+      const isDesktop = window.innerWidth >= 1024;
+      if (total <= 10) return { cols: 1, gridClass: 'grid grid-cols-1 max-w-xs mx-auto gap-2.5' };
+      if (!isDesktop) return { cols: 2, gridClass: 'grid grid-cols-2 gap-2' };
+      if (total <= 30) return { cols: 2, gridClass: 'grid grid-cols-2 gap-3 max-w-xl mx-auto' };
+      if (total <= 60) return { cols: 3, gridClass: 'grid grid-cols-3 gap-3' };
+      return { cols: 4, gridClass: 'grid grid-cols-4 gap-3' };
+    }
+
+    function toggleMockFlag(targetIdx) {
+      if (!mock || !Array.isArray(mock.flags)) return;
+      const idx = typeof targetIdx === 'number' ? targetIdx : mock.idx;
+      if (idx < 0 || idx >= mock.flags.length) return;
+      mock.flags[idx] = !mock.flags[idx];
+      triggerHaptic('tap');
+      renderMock();
+    }
+
+    function setMockOmrFilterMode(mode) {
+      mockOmrFilterMode = mode === 'missing' || mode === 'flagged' ? mode : 'all';
+      renderMockOmrSheet();
+    }
+
+    function toggleMockOmrCollapse() {
+      mockOmrCollapsed = !mockOmrCollapsed;
+      const body = document.getElementById('mockOmrBody');
+      const btn = document.getElementById('btnToggleMockOmrBody');
+      if (body) body.classList.toggle('hidden', mockOmrCollapsed);
+      if (btn) btn.innerText = mockOmrCollapsed ? 'กางกระดาษ ▼' : 'ซ่อนกระดาษ ▲';
+    }
+
+    function toggleResultOmrCollapse() {
+      mockResultOmrCollapsed = !mockResultOmrCollapsed;
+      const body = document.getElementById('mockResultOmrBody');
+      const btn = document.getElementById('btnToggleResultOmr');
+      if (body) body.classList.toggle('hidden', mockResultOmrCollapsed);
+      if (btn) btn.innerText = mockResultOmrCollapsed ? 'กางใบตรวจ ▼' : 'ซ่อนใบตรวจ ▲';
+    }
+
+    function jumpToNextMissingMockQ() {
+      if (!mock || !mock.qs || mock.qs.length === 0) return;
+      const total = mock.qs.length;
+      for (let offset = 1; offset <= total; offset++) {
+        const idx = (mock.idx + offset) % total;
+        if (mock.answers[idx] === null) {
+          mock.idx = idx;
+          renderMock();
+          const modal = document.getElementById('mockModal');
+          if (modal) modal.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+      }
+      showToast('✓ ฝนคำตอบครบทุกข้อแล้ว พร้อมกดส่งข้อสอบได้เลยครับ', 'success');
+    }
+
+    function renderMockOmrSheet() {
+      if (!mock || !Array.isArray(mock.qs)) return;
+      const total = mock.qs.length;
+      const answeredCount = mock.answers.filter(a => a !== null).length;
+      const missingCount = total - answeredCount;
+      const flaggedCount = Array.isArray(mock.flags) ? mock.flags.filter(Boolean).length : 0;
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+      const signerEl = document.getElementById('mockOmrSignerName');
+      const majorEl = document.getElementById('mockOmrTargetMajor');
+      const setEl = document.getElementById('mockOmrSetLabel');
+      const progEl = document.getElementById('mockOmrProgressText');
+      const mobProgEl = document.getElementById('mockOmrMobileProgress');
+      const barEl = document.getElementById('mockOmrProgressBar');
+      const pctEl = document.getElementById('mockOmrPct');
+      const missEl = document.getElementById('mockOmrMissingCount');
+      const flagEl = document.getElementById('mockOmrFlaggedCount');
+      const btnAll = document.getElementById('btnMockOmrFilterAll');
+      const btnMiss = document.getElementById('btnMockOmrFilterMissing');
+      const btnFlag = document.getElementById('btnMockOmrFilterFlagged');
+
+      if (signerEl) signerEl.innerText = mock.signerName || candidateName.replace(' (คุณเอง)', '') || 'ผู้เตรียมสอบ ก.พ.';
+      if (majorEl) majorEl.innerText = `${candidateMajor || 'ปริญญาตรี'} • ${candidateArea || 'สอบ ก.พ. ภาค ก (e-Exam)'}`;
+      if (setEl) setEl.innerText = mock.scopeLabel || `ห้องสอบจำลอง GorPorPro (${total} ข้อ)`;
+      if (progEl) progEl.innerText = `ฝนแล้ว ${answeredCount} / ${total} ข้อ${flaggedCount > 0 ? ` • 🚩 ${flaggedCount}` : ''}`;
+      if (mobProgEl) mobProgEl.innerText = `ฝนแล้ว ${answeredCount} / ${total} ข้อ (${pct}%)`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (pctEl) pctEl.innerText = `${pct}%`;
+      if (missEl) missEl.innerText = String(missingCount);
+      if (flagEl) flagEl.innerText = String(flaggedCount);
+
+      if (btnAll) {
+        btnAll.className = mockOmrFilterMode === 'all'
+          ? 'touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#0F172A] text-white'
+          : 'touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#F1F5F9] text-[#334155]';
+      }
+      if (btnMiss) {
+        btnMiss.className = mockOmrFilterMode === 'missing'
+          ? 'touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#F59E0B] text-[#0F172A] border border-[#D97706]'
+          : 'touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#FEF9EF] text-[#92400E] border border-[#FDE68A]';
+      }
+      if (btnFlag) {
+        btnFlag.className = mockOmrFilterMode === 'flagged'
+          ? 'touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#D97706] text-white border border-[#B45309]'
+          : 'touch-btn min-h-[30px] px-2.5 py-1 rounded-lg font-bold bg-[#FFFBEB] text-[#B45309] border border-[#FCD34D]';
+      }
+
+      const pal = document.getElementById('mockPalette');
+      if (!pal) return;
+      const layout = getOmrColumnLayout(total);
+      pal.className = layout.gridClass;
+      pal.innerHTML = '';
+
+      const rowsPerCol = Math.ceil(total / layout.cols);
+      const frag = document.createDocumentFragment();
+
+      for (let c = 0; c < layout.cols; c++) {
+        const start = c * rowsPerCol;
+        const end = Math.min(total, start + rowsPerCol);
+        if (start >= total) break;
+
+        const colCard = document.createElement('div');
+        colCard.className = 'rounded-2xl border border-[#CBD5E1] bg-white overflow-hidden';
+
+        const header = document.createElement('div');
+        header.className = 'grid grid-cols-[32px_1fr] sm:grid-cols-[38px_1fr] items-center bg-[#F1F5F9] border-b border-[#CBD5E1] px-1 sm:px-1.5 py-1.5 text-center';
+        header.innerHTML = `
+          <div class="text-[10px] font-extrabold text-[#64748B]">ข้อ</div>
+          <div class="grid grid-cols-4 gap-0.5 sm:gap-1">
+            ${OMR_CHOICE_META.map(ch => `
+              <div class="leading-tight">
+                <div class="text-[11px] font-black text-[#0F172A]">${ch.th}</div>
+                <div class="text-[9px] font-bold text-[#64748B]">${ch.en}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        colCard.appendChild(header);
+
+        const rowsWrap = document.createElement('div');
+        rowsWrap.className = 'divide-y divide-[#F1F5F9]';
+
+        for (let qIdx = start; qIdx < end; qIdx++) {
+          const qObj = mock.qs[qIdx];
+          const order = getMockChoiceOrderSafe(qObj);
+          const pickedOrig = mock.answers[qIdx];
+          const isCurrent = qIdx === mock.idx;
+          const isMissing = pickedOrig === null;
+          const isFlagged = Boolean(mock.flags && mock.flags[qIdx]);
+
+          const row = document.createElement('div');
+          let rowHighlight = qIdx % 5 === 4 ? 'bg-[#F8FAFC]/80' : '';
+          if (isCurrent) {
+            rowHighlight = 'active-row';
+          } else if (mockOmrFilterMode === 'flagged' && isFlagged) {
+            rowHighlight = 'flagged-row';
+          } else if (mockOmrFilterMode === 'missing' && isMissing) {
+            rowHighlight = 'missing-row';
+          } else if (isFlagged) {
+            rowHighlight = 'bg-[#FFFBEB]/60';
+          }
+          row.className = 'omr-sheet-row grid grid-cols-[32px_1fr] sm:grid-cols-[38px_1fr] items-center px-1 sm:px-1.5 py-1 ' + rowHighlight;
+
+          const numBtn = document.createElement('button');
+          numBtn.type = 'button';
+          numBtn.className = 'text-right pr-1 sm:pr-1.5 text-[11px] sm:text-xs font-extrabold font-num tabular-nums cursor-pointer transition-colors whitespace-nowrap ' + (
+            isCurrent
+              ? 'text-[#1E3A8A]'
+              : isFlagged
+                ? 'text-[#B45309]'
+                : (mockOmrFilterMode === 'missing' && isMissing ? 'text-[#B45309]' : 'text-[#334155] hover:text-[#1E3A8A]')
+          );
+          numBtn.innerText = isFlagged ? `🚩${qIdx + 1}` : `${qIdx + 1}.`;
+          numBtn.title = isFlagged ? `ข้อที่ ${qIdx + 1} (ปักธงทบทวน) — แตะเพื่อเปิดโจทย์` : `ข้ามไปข้อที่ ${qIdx + 1}`;
+          numBtn.onclick = () => {
+            mock.idx = qIdx;
+            renderMock();
+            const modal = document.getElementById('mockModal');
+            if (modal) modal.scrollTo({ top: 0, behavior: 'smooth' });
+          };
+
+          const bubblesWrap = document.createElement('div');
+          bubblesWrap.className = 'grid grid-cols-4 gap-0.5 sm:gap-1 justify-items-center';
+
+          OMR_CHOICE_META.forEach((ch, displayIdx) => {
+            const origIdx = order[displayIdx];
+            const b = document.createElement('button');
+            b.type = 'button';
+            const isFilled = pickedOrig === origIdx;
+            b.className = 'omr-sheet-bubble' + (isFilled ? ' filled' : '');
+            b.innerText = ch.th;
+            b.setAttribute('aria-label', `ข้อ ${qIdx + 1} ตัวเลือก ${ch.th}`);
+            b.setAttribute('aria-pressed', isFilled ? 'true' : 'false');
+            b.onclick = () => {
+              if (mock.answers[qIdx] === origIdx) {
+                mock.answers[qIdx] = null;
+              } else {
+                mock.answers[qIdx] = origIdx;
+              }
+              mock.idx = qIdx;
+              triggerHaptic('tap');
+              renderMock();
+            };
+            bubblesWrap.appendChild(b);
+          });
+
+          row.append(numBtn, bubblesWrap);
+          rowsWrap.appendChild(row);
+        }
+
+        colCard.appendChild(rowsWrap);
+        frag.appendChild(colCard);
+      }
+      pal.appendChild(frag);
+    }
+
+    function renderGradedMockOmrSheet(qs, answersArr, wrongByQId) {
+      lastGradedOmrState = { qs, answersArr, wrongByQId };
+      const grid = document.getElementById('mockResultOmrGrid');
+      const body = document.getElementById('mockResultOmrBody');
+      const btn = document.getElementById('btnToggleResultOmr');
+      if (!grid || !Array.isArray(qs) || qs.length === 0) return;
+
+      if (body) body.classList.toggle('hidden', mockResultOmrCollapsed);
+      if (btn) btn.innerText = mockResultOmrCollapsed ? 'กางใบตรวจ ▼' : 'ซ่อนใบตรวจ ▲';
+
+      const total = qs.length;
+      const layout = getOmrColumnLayout(total);
+      grid.className = layout.gridClass;
+      grid.innerHTML = '';
+
+      const rowsPerCol = Math.ceil(total / layout.cols);
+      const frag = document.createDocumentFragment();
+
+      for (let c = 0; c < layout.cols; c++) {
+        const start = c * rowsPerCol;
+        const end = Math.min(total, start + rowsPerCol);
+        if (start >= total) break;
+
+        const colCard = document.createElement('div');
+        colCard.className = 'rounded-2xl border border-[#CBD5E1] bg-white overflow-hidden';
+
+        const header = document.createElement('div');
+        header.className = 'grid grid-cols-[28px_1fr] sm:grid-cols-[34px_1fr] items-center bg-[#F1F5F9] border-b border-[#CBD5E1] px-1 sm:px-1.5 py-1.5 text-center';
+        header.innerHTML = `
+          <div class="text-[10px] font-extrabold text-[#64748B]">ข้อ</div>
+          <div class="grid grid-cols-4 gap-0.5 sm:gap-1">
+            ${OMR_CHOICE_META.map(ch => `
+              <div class="leading-tight">
+                <div class="text-[11px] font-black text-[#0F172A]">${ch.th}</div>
+                <div class="text-[9px] font-bold text-[#64748B]">${ch.en}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        colCard.appendChild(header);
+
+        const rowsWrap = document.createElement('div');
+        rowsWrap.className = 'divide-y divide-[#F1F5F9]';
+
+        for (let qIdx = start; qIdx < end; qIdx++) {
+          const qObj = qs[qIdx];
+          const order = getMockChoiceOrderSafe(qObj);
+          const pickedOrig = answersArr[qIdx];
+          const wrongInfo = wrongByQId.get(qObj.id);
+          const keyOrig = wrongInfo ? wrongInfo.answerIndex : pickedOrig;
+          const isCorrectRow = !wrongInfo && pickedOrig !== null;
+
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-[28px_1fr] sm:grid-cols-[34px_1fr] items-center px-1 sm:px-1.5 py-1 ' + (
+            isCorrectRow ? 'bg-emerald-50/40' : 'bg-rose-50/35'
+          );
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'text-right pr-1 sm:pr-1.5 text-[11px] sm:text-xs font-extrabold font-num tabular-nums ' + (
+            isCorrectRow ? 'text-emerald-700' : 'text-rose-700'
+          );
+          numSpan.innerText = `${qIdx + 1}.`;
+
+          const bubblesWrap = document.createElement('div');
+          bubblesWrap.className = 'grid grid-cols-4 gap-0.5 sm:gap-1 justify-items-center';
+
+          OMR_CHOICE_META.forEach((ch, displayIdx) => {
+            const origIdx = order[displayIdx];
+            const b = document.createElement('span');
+            let cls = 'grade-empty';
+            if (pickedOrig === origIdx && origIdx === keyOrig) {
+              cls = 'grade-correct';
+            } else if (pickedOrig === origIdx && origIdx !== keyOrig) {
+              cls = 'grade-wrong';
+            } else if (origIdx === keyOrig) {
+              cls = 'grade-key';
+            }
+            b.className = `omr-sheet-bubble ${cls}`;
+            b.innerText = ch.th;
+            bubblesWrap.appendChild(b);
+          });
+
+          row.append(numSpan, bubblesWrap);
+          rowsWrap.appendChild(row);
+        }
+
+        colCard.appendChild(rowsWrap);
+        frag.appendChild(colCard);
+      }
+      grid.appendChild(frag);
+    }
+
+    let _omrResizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(_omrResizeTimer);
+      _omrResizeTimer = setTimeout(() => {
+        const mockExamEl = document.getElementById('mockExam');
+        if (mockExamEl && !mockExamEl.classList.contains('hidden') && mock) {
+          renderMockOmrSheet();
+        }
+        const mockResultEl = document.getElementById('mockResult');
+        if (mockResultEl && !mockResultEl.classList.contains('hidden') && lastGradedOmrState) {
+          renderGradedMockOmrSheet(lastGradedOmrState.qs, lastGradedOmrState.answersArr, lastGradedOmrState.wrongByQId);
+        }
+      }, 150);
+    });
 
     function mockGo(d) {
       const n = mock.idx + d;
@@ -5328,6 +5898,9 @@
         row.append(head, bar);
         bd.appendChild(row);
       });
+
+      const wrongByQId = new Map(wrong.map(w => [w.q.id, w]));
+      renderGradedMockOmrSheet(mock.qs, [...mock.answers], wrongByQId);
 
       const rv = document.getElementById('mockReview');
       rv.innerHTML = '';
