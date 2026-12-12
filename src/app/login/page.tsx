@@ -63,25 +63,32 @@ function LoginPageContent() {
   const [copiedUrl, setCopiedUrl] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem("krurank_last_auth_provider");
-      if (saved === "line" || saved === "google" || saved === "email") {
-        setLastProvider(saved);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const saved = window.localStorage.getItem("krurank_last_auth_provider");
+        if (saved === "line" || saved === "google" || saved === "email") {
+          setLastProvider(saved);
+        }
+      } catch {
+        // Ignore storage access errors in private browsing
       }
-    } catch {
-      // Ignore storage access errors in private browsing
-    }
 
-    try {
-      const ua = navigator.userAgent || "";
-      if (/\bLine\//i.test(ua)) {
-        setInAppBrowser("line");
-      } else if (/\b(FBAN|FBAV|FB_IAB|Instagram|Messenger)\b/i.test(ua)) {
-        setInAppBrowser("social");
+      try {
+        const ua = navigator.userAgent || "";
+        if (/\bLine\//i.test(ua)) {
+          setInAppBrowser("line");
+        } else if (/\b(FBAN|FBAV|FB_IAB|Instagram|Messenger)\b/i.test(ua)) {
+          setInAppBrowser("social");
+        }
+      } catch {
+        // Ignore UA access errors
       }
-    } catch {
-      // Ignore UA access errors
-    }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const openInExternalBrowser = () => {

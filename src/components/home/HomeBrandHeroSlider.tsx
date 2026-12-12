@@ -570,7 +570,19 @@ export function HomeBrandHeroSlider({
                       </Link>
                     </div>
 
-                    <div className="pt-0.5">
+                    <div className="pt-0.5 flex flex-wrap items-center gap-x-5 gap-y-2">
+                      <Link
+                        href="/arenas"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1D4ED8] hover:text-[#1E3A8A] underline underline-offset-4 transition-colors"
+                      >
+                        <Trophy className="w-4 h-4 shrink-0" />
+                        <span>
+                          {t(
+                            "🏛️ ดูศูนย์รวมสนามซ้อมสอบทั้ง 8 สนาม (4,440 ข้อ) ➔",
+                            "🏛️ Explore All 8 Exam Arenas (4,440 Qs) ➔"
+                          )}
+                        </span>
+                      </Link>
                       <Link
                         href="/music-store"
                         className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#C2410C] hover:text-[#9A3412] underline underline-offset-4 transition-colors"

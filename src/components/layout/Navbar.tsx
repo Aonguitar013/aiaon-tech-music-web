@@ -71,9 +71,16 @@ const ICON_MAP: Record<NavIconKey, React.ComponentType<{ className?: string }>> 
 };
 
 const STATIC_EXAM_ROUTES = new Set([
+  "/KruRank",
   "/krurank",
+  "/ICPro",
+  "/icpro",
+  "/OmsinPro",
+  "/omsinpro",
   "/GorPorPro",
   "/gorporpro",
+  "/SobTongtin",
+  "/sobtongtin",
   "/PolicePro",
   "/policepro",
   "/M1Pro",

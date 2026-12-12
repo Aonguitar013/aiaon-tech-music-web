@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   }[] = [
     { path: "", priority: 1.0, changeFrequency: "daily" },
+    { path: "/arenas", priority: 0.95, changeFrequency: "weekly" },
     { path: "/edu", priority: 1.0, changeFrequency: "daily" },
     { path: "/digital-vault", priority: 0.9, changeFrequency: "daily" },
     { path: "/playbook", priority: 0.95, changeFrequency: "weekly" },

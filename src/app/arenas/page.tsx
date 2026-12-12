@@ -1,0 +1,84 @@
+import type { Metadata } from "next";
+import { PillarThemeWrapper } from "@/components/layout/PillarThemeWrapper";
+import { ArenasHubClient } from "@/components/arenas/ArenasHubClient";
+import { EXAM_ARENAS_CATALOG } from "@/data/examArenasCatalog";
+
+export const metadata: Metadata = {
+  title:
+    "ศูนย์รวมสนามซ้อมสอบออนไลน์ 8 สนาม (4,440 ข้อสอบ 4 มิติ) — AiAon Exam Arena Hub",
+  description:
+    "ซ้อมสอบออนไลน์ให้เหมือนลงสนามจริงครบ 8 สนาม (KruRank ครูผู้ช่วย, ICPro ก.ล.ต., OmsinPro ออมสิน, GorPorPro ก.พ., SobTongtin ท้องถิ่น, PolicePro นายสิบตำรวจ, M1Pro ม.1, M4Pro ม.4) รวม 4,440 ข้อสอบเฉลย 4 มิติชี้จุดหลอก กระดาษ OMR 2B ดวล 1v1 และแก๊ง 8 แมวติวเตอร์ AI ทดลองฟรีทุกสนาม",
+  keywords: [
+    "สนามซ้อมสอบออนไลน์",
+    "AiAon Exam Arena",
+    "KruRank สอบครูผู้ช่วย",
+    "ICPro ก.ล.ต.",
+    "OmsinPro ธนาคารออมสิน",
+    "GorPorPro ก.พ. ภาค ก",
+    "SobTongtin สอบท้องถิ่น",
+    "PolicePro นายสิบตำรวจ",
+    "M1Pro สอบเข้า ม.1",
+    "M4Pro สอบเข้า ม.4",
+    "ข้อสอบเฉลย 4 มิติ",
+    "OMR 2B ออนไลน์",
+    "ครูอ้น AiAon Tech",
+  ],
+  alternates: {
+    canonical: "https://www.aiaon.tech/arenas",
+  },
+  openGraph: {
+    title:
+      "AiAon Exam Arena Universe — ศูนย์รวม 8 สนามซ้อมสอบออนไลน์ (4,440 ข้อสอบ 4 มิติ)",
+    description:
+      "จับจุดหลอกครบ 4 มิติ • ฝนกระดาษ OMR 2B • ดวลไต่แรงก์ 1v1 • แก๊ง 8 แมวติวเตอร์ AI 24 ชม. ทดลองซ้อมฟรีได้ทันทีทุกสนาม",
+    url: "https://www.aiaon.tech/arenas",
+    siteName: "AiAon Tech Ecosystem",
+    locale: "th_TH",
+    type: "website",
+    images: [
+      {
+        url: "/krurank/assets/og-krurank.png",
+        width: 1200,
+        height: 630,
+        alt: "AiAon Exam Arena Universe — 8 สนามซ้อมสอบออนไลน์ 4,440 ข้อสอบ 4 มิติ",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AiAon Exam Arena Hub — 8 สนามซ้อมสอบออนไลน์ (4,440 ข้อสอบ 4 มิติ)",
+    description:
+      "ซ้อมสอบให้เหมือนลงสนามจริง ครบทั้งครูผู้ช่วย ก.ล.ต. ออมสิน ก.พ. ท้องถิ่น ตำรวจ ม.1 ม.4 ทดลองฟรีทุกสนาม",
+    images: ["/krurank/assets/og-krurank.png"],
+  },
+};
+
+export default function ArenasHubPage() {
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "AiAon Exam Arena Universe — 8 สนามซ้อมสอบออนไลน์",
+    description:
+      "ศูนย์รวมสนามซ้อมสอบออนไลน์ทั้ง 8 สนามของ AiAon Tech รวม 4,440 ข้อสอบ 4 มิติชี้จุดหลอก พร้อมระบบ OMR 2B และดวล 1v1",
+    url: "https://www.aiaon.tech/arenas",
+    numberOfItems: EXAM_ARENAS_CATALOG.length,
+    itemListElement: EXAM_ARENAS_CATALOG.map((arena, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: `${arena.name} — ${arena.fullTitle}`,
+      description: arena.painPointHook,
+      url: `https://www.aiaon.tech${arena.slugPath}`,
+      image: `https://www.aiaon.tech${arena.ogImage}`,
+    })),
+  };
+
+  return (
+    <PillarThemeWrapper pillar="tech">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <ArenasHubClient />
+    </PillarThemeWrapper>
+  );
+}

@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   // KruRank & GorPorPro: serve standalone exam apps
   async rewrites() {
     return [
+      { source: '/KruRank', destination: '/krurank/index.html' },
       { source: '/krurank', destination: '/krurank/index.html' },
       { source: '/GorPorPro', destination: '/gorporpro/index.html' },
       { source: '/gorporpro', destination: '/gorporpro/index.html' },
@@ -48,6 +49,8 @@ const nextConfig: NextConfig = {
     ];
 
     return [
+      { source: '/KruRank', headers: securityHeaders },
+      { source: '/KruRank/:path*', headers: securityHeaders },
       { source: '/krurank', headers: securityHeaders },
       { source: '/krurank/:path*', headers: securityHeaders },
       { source: '/GorPorPro', headers: securityHeaders },
