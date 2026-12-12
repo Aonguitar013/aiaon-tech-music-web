@@ -522,7 +522,7 @@
     }
 
     /* Native <dialog> Top-Layer Animation & Scroll Containment (Modern Web Guidance) */
-    dialog.krurank-dialog {
+    dialog.m4pro-dialog {
       margin: auto;
       padding: 0;
       border: none;
@@ -537,10 +537,10 @@
       transition-timing-function: ease-out;
       transition-behavior: allow-discrete;
     }
-    dialog.krurank-dialog:modal {
+    dialog.m4pro-dialog:modal {
       overscroll-behavior: contain;
     }
-    dialog.krurank-dialog::backdrop {
+    dialog.m4pro-dialog::backdrop {
       background: rgba(15, 23, 42, 0.45);
       backdrop-filter: blur(5px);
       overflow: hidden;
@@ -551,29 +551,29 @@
       transition-timing-function: ease-out;
       transition-behavior: allow-discrete;
     }
-    dialog.krurank-dialog[open] {
+    dialog.m4pro-dialog[open] {
       opacity: 1;
     }
-    dialog.krurank-dialog[open]::backdrop {
+    dialog.m4pro-dialog[open]::backdrop {
       opacity: 1;
     }
     @starting-style {
-      dialog.krurank-dialog[open] {
+      dialog.m4pro-dialog[open] {
         opacity: 0;
       }
-      dialog.krurank-dialog[open]::backdrop {
+      dialog.m4pro-dialog[open]::backdrop {
         opacity: 0;
       }
     }
     @media (prefers-reduced-motion: no-preference) {
-      dialog.krurank-dialog {
+      dialog.m4pro-dialog {
         transform: translateY(10px) scale(0.96);
       }
-      dialog.krurank-dialog[open] {
+      dialog.m4pro-dialog[open] {
         transform: translateY(0) scale(1);
       }
       @starting-style {
-        dialog.krurank-dialog[open] {
+        dialog.m4pro-dialog[open] {
           transform: translateY(10px) scale(0.96);
         }
       }
@@ -632,8 +632,9 @@
               <span class="hidden sm:inline">👑 </span>PRO
             </span>
           </div>
-          <p class="text-[10px] sm:text-xs text-[#475569] leading-tight whitespace-nowrap">
+          <p class="text-[10px] sm:text-xs text-[#475569] leading-tight whitespace-nowrap flex items-center gap-1">
             <span class="sm:hidden">สอบเข้า ม.4</span><span class="hidden sm:inline">สนามซ้อมสอบเข้า ม.4</span>
+            <a href="https://www.aiaon.tech" target="_blank" rel="noopener noreferrer" class="text-[9px] sm:text-[10px] font-bold text-[#0F766E] hover:text-[#115E59] bg-[#CCFBF1] border border-[#99F6E4] px-1.5 py-0.5 rounded-md leading-none"><img src="/brand/aiaon-tech-mark.svg" alt="" width="14" height="9" class="inline-block h-[9px] sm:h-[10px] w-auto align-middle mr-1 -mt-0.5">by AiAon Tech</a>
           </p>
         </div>
       </div>
@@ -687,8 +688,8 @@
       <!-- ARENA CONTEXT BANNER -->
       <div class="flex items-center justify-between gap-2 bg-white/90 border border-[#99F6E4] rounded-2xl px-3 py-2 text-xs shadow-2xs">
         <div class="flex items-center gap-1.5 font-bold text-[#115E59] min-w-0 truncate">
-          <span aria-hidden="true">🎓</span>
-          <span class="truncate">ล็อบบี้สนามสอบ: <strong>สอบเข้า ม.4 (ม.3)</strong></span>
+          <span aria-hidden="true">🔬</span>
+          <span class="truncate">ห้องแล็บติวสอบเข้า ม.4 (Gifted / เตรียมฯ) • <strong>พี่แซลมอน ติวเตอร์ AI</strong></span>
         </div>
       </div>
 
@@ -887,6 +888,30 @@
           </button>
         </div>
       </div>
+
+      <!-- AIAON TECH STUDIO FOOTER & 6-ARENA ECOSYSTEM SWITCHER -->
+      <footer class="editorial-card rounded-3xl p-4 sm:p-5 bg-[#FFFDF7] border border-[#E2E8F0] space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <div class="space-y-1">
+            <img src="/brand/aiaon-tech-lockup-tagline.svg" alt="AiAon Tech — Intelligent Technology. More Human Life." width="160" height="36" loading="lazy" decoding="async" class="h-7 sm:h-8 w-auto">
+              <p class="text-[11px] text-[#475569]">พัฒนาโดยครูอ้น (AiAon Tech) • ครบ 6 สนามสอบในเครือ ดูแลจริงที่ LINE @deu6776s</p>
+            </div>
+          </div>
+          <a href="https://www.aiaon.tech" target="_blank" rel="noopener noreferrer" class="touch-btn inline-flex items-center gap-1 text-[11px] font-extrabold text-[#0F172A] bg-[#F8FAFC] hover:bg-[#CCFBF1] border border-[#CBD5E1] hover:border-[#0F766E] px-3 py-1.5 rounded-xl whitespace-nowrap transition-colors">
+            🌐 เว็บหลัก aiaon.tech →
+          </a>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-[#E2E8F0]">
+          <span class="text-[10px] font-bold text-[#64748B] mr-1">สนามสอบในเครือ:</span>
+          <span class="text-[11px] font-extrabold bg-[#0F766E] text-white px-2.5 py-1 rounded-full">🔬 M4Pro สอบเข้า ม.4 (กำลังฝึก)</span>
+          <a href="/M1Pro" class="text-[11px] font-bold bg-white hover:bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD] px-2.5 py-1 rounded-full transition-colors">🎒 M1Pro สอบเข้า ม.1</a>
+          <a href="/krurank" class="text-[11px] font-bold bg-white hover:bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] px-2.5 py-1 rounded-full transition-colors">🎓 KruRank ครูผู้ช่วย</a>
+          <a href="/GorPorPro" class="text-[11px] font-bold bg-white hover:bg-[#EFF6FF] text-[#1E3A8A] border border-[#BFDBFE] px-2.5 py-1 rounded-full transition-colors">👔 GorPorPro ก.พ.</a>
+          <a href="/SobTongtin" class="text-[11px] font-bold bg-white hover:bg-[#F5F3FF] text-[#5B21B6] border border-[#DDD6FE] px-2.5 py-1 rounded-full transition-colors">🏛️ SobTongtin ท้องถิ่น</a>
+          <a href="/PolicePro" class="text-[11px] font-bold bg-white hover:bg-[#FEF2F2] text-[#7F1D1D] border border-[#FECACA] px-2.5 py-1 rounded-full transition-colors">🛡️ PolicePro นสต.</a>
+        </div>
+      </footer>
 
     </section>
 
@@ -1121,10 +1146,10 @@
         <div id="desktopFeedbackPlaceholder" class="editorial-card rounded-3xl p-5 bg-[#FFFDF7] border border-dashed border-[#CBD5E1] space-y-3">
           <div class="flex items-center gap-3">
             <div class="w-12 h-12 rounded-2xl p-0.5 bg-[#CCFBF1] border border-[#99F6E4] flex-shrink-0">
-              <img src="assets/cat-tutor.webp?v=1" width="48" height="48" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover rounded-[14px] bg-white" onerror="this.src='assets/cat-tutor.png?v=1'">
+              <img src="assets/cat-tutor.webp?v=2" width="48" height="48" loading="lazy" decoding="async" alt="พี่แซลมอนติวเตอร์ AI" class="w-full h-full object-cover rounded-[14px] bg-white" onerror="this.src='assets/cat-tutor.png?v=2'">
             </div>
             <div>
-              <div class="font-extrabold text-sm text-[#0F172A]">พี่เหมียวติวเตอร์ AI • เฉลย 4 มิติ</div>
+              <div class="font-extrabold text-sm text-[#0F172A]">พี่แซลมอน ติวเตอร์ ม.4 • เฉลย 4 มิติ</div>
               <div class="text-xs text-[#475569]">เลือกคำตอบด้านซ้าย เฉลยจะแสดงทันทีตรงนี้ครับ</div>
             </div>
           </div>
@@ -1151,15 +1176,15 @@
           <div class="flex items-start gap-3 mb-3">
             <!-- Cat Tutor AI Avatar -->
             <div id="tutorAvatar" class="relative w-12 h-12 rounded-2xl p-0.5 bg-[#CCFBF1] border border-[#99F6E4] shadow-xs flex-shrink-0">
-              <img src="assets/cat-tutor.webp?v=1" width="48" height="48" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover rounded-[14px] bg-white" onerror="this.src='assets/cat-tutor.png?v=1'">
+              <img src="assets/cat-tutor.webp?v=2" width="48" height="48" loading="lazy" decoding="async" alt="พี่แซลมอนติวเตอร์ AI" class="w-full h-full object-cover rounded-[14px] bg-white" onerror="this.src='assets/cat-tutor.png?v=2'">
               <span id="tutorEmojiBadge" class="absolute -bottom-1 -right-1 text-sm" aria-hidden="true">🐱</span>
             </div>
 
             <div class="flex-1 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span class="font-extrabold text-sm text-[#0F172A] block">พี่เหมียวติวเตอร์ AI</span>
-                  <span class="text-xs text-[#475569] block">โค้ชเฉลย 4 มิติ • สนามซ้อมสอบเข้า ม.4</span>
+                  <span class="font-extrabold text-sm text-[#0F172A] block">พี่แซลมอน ติวเตอร์ AI ม.4</span>
+                  <span class="text-xs text-[#475569] block">โค้ชเฉลย 4 มิติ • M4Pro by AiAon Tech</span>
                 </div>
                 <span id="resultBadge" class="text-xs px-3 py-1 rounded-full font-bold flex-shrink-0"></span>
               </div>
@@ -1423,10 +1448,10 @@
         <!-- Dynamic Personalized Advice Box -->
         <div class="bg-[#FAF8F5] rounded-2xl p-3.5 border border-[#E2E8F0] flex items-start gap-3">
           <div class="w-10 h-10 rounded-xl p-0.5 bg-[#CCFBF1] border border-[#99F6E4] flex-shrink-0">
-            <img src="assets/cat-tutor.webp?v=1" width="40" height="40" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/cat-tutor.png?v=1'">
+            <img src="assets/cat-tutor.webp?v=2" width="40" height="40" loading="lazy" decoding="async" alt="พี่แซลมอนติวเตอร์ AI" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/cat-tutor.png?v=2'">
           </div>
           <div>
-            <span class="text-xs font-extrabold text-[#115E59]">คำแนะนำเฉพาะบุคคลจากพี่เหมียวติวเตอร์ AI</span>
+            <span class="text-xs font-extrabold text-[#115E59]">คำแนะนำเฉพาะบุคคลจากพี่แซลมอนติวเตอร์ AI</span>
             <p id="personalAdviceText" class="text-xs sm:text-sm text-[#1E293B] leading-relaxed mt-1">
               ลองซ้อมทำข้อสอบ 5 วิชาหลัก สัก 3–5 ข้อ ระบบจะเก็บข้อที่ผู้สอบตอบผิดและจัดชุดติวซ่อมเฉพาะบุคคลให้ทันทีครับ!
             </p>
@@ -1472,16 +1497,16 @@
         <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E2E8F0]">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-10 h-10 rounded-xl p-0.5 bg-[#CCFBF1] border border-[#99F6E4] flex-shrink-0">
-              <img src="assets/cat-tutor.webp?v=1" width="40" height="40" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/cat-tutor.png?v=1'">
+              <img src="assets/cat-tutor.webp?v=2" width="40" height="40" loading="lazy" decoding="async" alt="พี่แซลมอนติวเตอร์ AI" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/cat-tutor.png?v=2'">
             </div>
             <div class="min-w-0">
               <h2 class="font-bold text-sm text-[#0F172A] flex items-center gap-1.5">
-                <span class="truncate">พี่เหมียวติวเตอร์ AI</span>
+                <span class="truncate">พี่แซลมอน ติวเตอร์ AI ม.4</span>
                 <span class="text-xs bg-[#CCFBF1] text-[#115E59] border border-[#99F6E4] px-2 py-0.5 rounded-full font-bold flex-shrink-0">M4Pro</span>
               </h2>
               <p class="text-xs text-emerald-700 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-                <span>ออนไลน์ พร้อมช่วยติว 5 วิชาหลัก</span>
+                <span>ออนไลน์ พร้อมวิเคราะห์จุดหลอก 5 วิชาสายแข่ง</span>
               </p>
             </div>
           </div>
@@ -1491,17 +1516,17 @@
         <div id="chatHistory" class="flex-1 overflow-y-auto py-3.5 space-y-3 pr-1 text-sm">
           <div class="flex items-start gap-2.5">
             <div class="w-8 h-8 rounded-xl overflow-hidden flex-shrink-0 border border-[#99F6E4]">
-              <img src="assets/cat-tutor.webp?v=1" width="32" height="32" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover" onerror="this.src='assets/cat-tutor.png?v=1'">
+              <img src="assets/cat-tutor.webp?v=2" width="32" height="32" loading="lazy" decoding="async" alt="พี่แซลมอน ติวเตอร์ AI ม.4" class="w-full h-full object-cover" onerror="this.src='assets/cat-tutor.png?v=2'">
             </div>
             <div class="bg-[#FAF8F5] text-[#1E293B] p-3.5 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed border border-[#E2E8F0]">
-              สวัสดีครับ! พี่เหมียวติวเตอร์ AI พร้อมช่วยสรุปสูตรและจุดหลอกข้อสอบเข้า ม.4 ครบ 5 วิชาหลัก (คณิต • วิทย์ • อังกฤษ • ไทย • สังคม) ครับ
+              สวัสดีครับ! พี่แซลมอนพร้อมช่วยวิเคราะห์จุดหลอกและสูตรลัดข้อสอบเข้า ม.4 สาย Gifted / เตรียมฯ ครบ 5 วิชาหลัก ถามข้อที่ติดขัดมาได้เลยครับ
             </div>
           </div>
         </div>
 
         <!-- Chat Input Form -->
         <div class="pt-3 border-t border-[#E2E8F0] flex items-center gap-2">
-          <label for="chatInput" class="sr-only">พิมพ์คำถามถึงพี่เหมียวติวเตอร์ AI</label>
+          <label for="chatInput" class="sr-only">พิมพ์คำถามถึงพี่แซลมอนติวเตอร์ AI</label>
           <input type="text" id="chatInput" onkeydown="if(event.key==='Enter') sendChatMessage()" placeholder="พิมพ์ถามจุดสงสัยในข้อสอบ ม.4..." class="flex-1 min-h-[46px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#0F766E] rounded-xl px-3.5 py-2 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:outline-none">
           <button type="button" onclick="sendChatMessage()" class="touch-btn min-h-[46px] bg-[#0F766E] hover:bg-[#115E59] text-white font-bold px-5 rounded-xl text-sm flex items-center justify-center shadow-xs flex-shrink-0">
             ส่ง
@@ -1567,8 +1592,13 @@
         </div>
         <h3 id="proModalTitle" class="font-extrabold text-base sm:text-lg text-[#0F172A]">อัปเกรด M4Pro PRO</h3>
         <p id="proModalSubtitle" class="text-xs text-[#92400E] font-semibold mt-0.5">
-          โปรเปิดตัว 199 ฿: ซ้อมไม่อั้น 300 ข้อ + ห้องสอบจำลอง + ตรวจเกณฑ์ผ่าน 3 หมวด ม.4
+          โปรเปิดตัว 199 ฿: ซ้อมไม่อั้น 300 ข้อ + ห้องสอบจำลอง + วิเคราะห์จุดหลอกสาย Gifted/เตรียมฯ ครบ 5 วิชา
         </p>
+        <div class="mt-2 inline-flex items-center gap-1.5 flex-wrap justify-center text-[10px] sm:text-[11px] font-bold text-[#0F172A] bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1 rounded-full">
+          <span class="inline-flex items-center gap-1"><img src="/brand/aiaon-tech-mark.svg" alt="AiAon Tech" width="18" height="11" class="h-[11px] w-auto"> ค่ายสนามสอบ <strong>AiAon Tech</strong> (โดยครูอ้น)</span>
+          <span class="text-[#CBD5E1]">•</span>
+          <span>ตรวจสลิปอัตโนมัติใน 3 วิ • ดูแลจริงที่ LINE @deu6776s</span>
+        </div>
       </div>
 
       <!-- Responsive 2-Column Body on Desktop (md:grid-cols-2) -->
@@ -1815,7 +1845,7 @@
   </div>
 
   <!-- ==================== PRO WELCOME CELEBRATION & DIGITAL PRO PASS MODAL (Native <dialog> • 3 Luxury Tiers: Gold 365 / Silver 90 / Jade 30) ==================== -->
-  <dialog id="proWelcomeDialog" closedby="any" aria-labelledby="proWelcomeTitle" class="krurank-dialog">
+  <dialog id="proWelcomeDialog" closedby="any" aria-labelledby="proWelcomeTitle" class="m4pro-dialog">
     <div id="proWelcomeCardShell" class="editorial-card rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-[#E7C97A] bg-[#FFFDF7] relative max-h-[90dvh] overflow-y-auto space-y-4">
       <button type="button" id="proWelcomeCloseBtn" onclick="closeProWelcomeDialog()" aria-label="ปิดหน้าต่างบัตรสมาชิก PRO" class="touch-btn absolute top-3 right-3 w-11 h-11 rounded-full bg-[#FAF8F5] hover:bg-[#FEF3C7] border border-[#E7C97A] text-[#78350F] flex items-center justify-center text-base font-bold z-10">
         ✕
@@ -1916,14 +1946,14 @@
   <!-- ==================== ASK AI MORE MODAL ==================== -->
   <div id="askAiModal" role="dialog" aria-modal="true" aria-labelledby="askAiModalTitle" onclick="if(event.target===this) closeAskAiModal()" class="fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="editorial-card rounded-3xl max-w-md w-full p-5 shadow-2xl relative">
-      <button type="button" onclick="closeAskAiModal()" aria-label="ปิดหน้าต่างถามพี่เหมียวติวเตอร์ AI" class="touch-btn absolute top-3.5 right-3.5 w-11 h-11 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
+      <button type="button" onclick="closeAskAiModal()" aria-label="ปิดหน้าต่างถามพี่แซลมอนติวเตอร์ AI" class="touch-btn absolute top-3.5 right-3.5 w-11 h-11 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
 
       <div class="flex items-center gap-2.5 mb-3 pr-12">
         <div class="w-10 h-10 rounded-xl p-0.5 bg-[#CCFBF1] border border-[#99F6E4] flex-shrink-0">
-          <img src="assets/cat-tutor.webp?v=1" width="40" height="40" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/cat-tutor.png?v=1'">
+          <img src="assets/cat-tutor.webp?v=2" width="40" height="40" loading="lazy" decoding="async" alt="พี่แซลมอนติวเตอร์ AI" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/cat-tutor.png?v=2'">
         </div>
         <div class="min-w-0">
-          <h3 id="askAiModalTitle" class="font-extrabold text-base text-[#0F172A] leading-tight">ถามพี่เหมียวติวเตอร์ AI เฉพาะข้อนี้</h3>
+          <h3 id="askAiModalTitle" class="font-extrabold text-base text-[#0F172A] leading-tight">ถามพี่แซลมอนติวเตอร์ AI เฉพาะข้อนี้</h3>
           <span id="askAiQuotaPill" class="inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#CCFBF1] text-[#115E59] border border-[#99F6E4] font-num tabular-nums">
             🐱 เหลือ 3/3 ครั้งวันนี้
           </span>
@@ -1940,12 +1970,12 @@
 
       <button type="button" onclick="submitAskAi()" id="btnSubmitAi" class="touch-btn w-full min-h-[46px] bg-[#0F766E] hover:bg-[#115E59] text-white font-bold py-2.5 rounded-xl text-sm flex items-center justify-center gap-1.5 shadow-sm">
         <span aria-hidden="true">🚀</span>
-        <span>ส่งคำถามให้พี่เหมียวติวเตอร์ AI</span>
+        <span>ส่งคำถามให้พี่แซลมอนติวเตอร์ AI</span>
       </button>
 
       <div id="modalAiResponseBox" class="hidden mt-4 pt-3 border-t border-[#E2E8F0] text-sm">
         <div class="text-[#115E59] font-bold mb-1.5 flex items-center gap-1.5">
-          <span>🐱 คำตอบจากพี่เหมียวติวเตอร์ AI:</span>
+          <span>🐱 คำตอบจากพี่แซลมอนติวเตอร์ AI:</span>
         </div>
         <div id="modalAiResponseText" class="text-[#1E293B] leading-relaxed bg-[#FAF8F5] p-3.5 rounded-2xl border border-[#E2E8F0] max-h-48 overflow-y-auto whitespace-pre-line"></div>
       </div>
@@ -2555,12 +2585,12 @@
             </div>
             <div class="min-w-0 flex-1 space-y-1">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-extrabold text-[#B45309] bg-[#FEF3C7] px-2 py-0.5 rounded-full">😼 น้องเหมียวจอมกวน แอบมากระซิบ!</span>
+                <span class="text-[11px] font-extrabold text-[#B45309] bg-[#FEF3C7] px-2 py-0.5 rounded-full">😼 พี่แซลมอนจอมกวน แอบมากระซิบ!</span>
               </div>
               <div id="battleMascotQuip" class="text-xs font-extrabold text-[#0F172A] leading-snug"></div>
               <div id="battleMascotClue" class="text-[11px] font-semibold text-[#0F766E] bg-[#CCFBF1]/60 border border-[#99F6E4] rounded-xl px-2.5 py-1.5"></div>
               <button type="button" id="battleMascotUpsellBtn" onclick="closeBattleModal(); openProModal(199);" class="hidden touch-btn mt-1 w-full min-h-[36px] rounded-xl bg-[#F59E0B] text-[#0F172A] font-extrabold text-[11px] px-3 py-1">
-                👑 อัปเกรด PRO 199 ฿ — เรียกน้องเหมียวได้ 3 รอบ/แมตช์!
+                👑 อัปเกรด PRO 199 ฿ — เรียกพี่แซลมอนได้ 3 รอบ/แมตช์!
               </button>
             </div>
           </div>
@@ -3092,7 +3122,7 @@
       <!-- Warm Welcome Greeting -->
       <div id="profileKruAonGreeting" class="bg-[#FEF9EF] border border-[#FDE68A] rounded-2xl p-3 mb-3.5 flex items-start gap-2.5">
         <div class="w-10 h-10 rounded-xl p-0.5 bg-white border border-[#FDE68A] flex-shrink-0">
-          <img src="assets/cat-tutor.webp?v=1" width="40" height="40" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/cat-tutor.png?v=1'">
+          <img src="assets/cat-tutor.webp?v=2" width="40" height="40" loading="lazy" decoding="async" alt="พี่แซลมอนติวเตอร์ AI" class="w-full h-full object-cover rounded-[10px]" onerror="this.src='assets/cat-tutor.png?v=2'">
         </div>
         <div class="min-w-0 flex-1 text-xs leading-relaxed">
           <div class="font-extrabold text-[#92400E]">👋 สวัสดีครับ! ยินดีต้อนรับสู่ M4Pro</div>
@@ -3454,13 +3484,13 @@
 
     function saveLastAuthProvider(providerKey) {
       if (providerKey === 'line' || providerKey === 'google' || providerKey === 'email') {
-        try { localStorage.setItem('krurank_last_auth_provider', providerKey); } catch {}
+        try { localStorage.setItem('m4pro_last_auth_provider', providerKey); } catch {}
       }
     }
 
     function getLastAuthProvider() {
       try {
-        const v = localStorage.getItem('krurank_last_auth_provider');
+        const v = localStorage.getItem('m4pro_last_auth_provider');
         return (v === 'line' || v === 'google' || v === 'email') ? v : null;
       } catch {
         return null;
@@ -7003,7 +7033,7 @@
       typingDiv.className = 'flex items-start gap-2.5';
       typingDiv.innerHTML = `
         <div class="w-8 h-8 rounded-xl overflow-hidden flex-shrink-0 border border-[#99F6E4]">
-          <img src="assets/cat-tutor.webp?v=1" width="32" height="32" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover" onerror="this.src='assets/cat-tutor.png?v=1'">
+          <img src="assets/cat-tutor.webp?v=2" width="32" height="32" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover" onerror="this.src='assets/cat-tutor.png?v=2'">
         </div>
         <div class="bg-[#FAF8F5] text-[#115E59] text-xs font-semibold p-3 rounded-2xl rounded-tl-none border border-[#E2E8F0] flex items-center gap-2">
           <span class="inline-block w-2 h-2 rounded-full bg-[#0F766E] animate-ping"></span>
@@ -7047,7 +7077,7 @@
       tutorDiv.className = 'flex items-start gap-2.5';
       const avatarWrap = document.createElement('div');
       avatarWrap.className = 'w-8 h-8 rounded-xl overflow-hidden flex-shrink-0 border border-[#99F6E4]';
-      avatarWrap.innerHTML = '<img src="assets/cat-tutor.webp?v=1" width="32" height="32" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover" onerror="this.src=\'assets/cat-tutor.png?v=1\'">';
+      avatarWrap.innerHTML = '<img src="assets/cat-tutor.webp?v=2" width="32" height="32" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover" onerror="this.src=\'assets/cat-tutor.png?v=2\'">';
       const replyBubble = document.createElement('div');
       replyBubble.className = 'bg-[#FAF8F5] text-[#1E293B] p-3.5 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed border border-[#E2E8F0] whitespace-pre-line';
       replyBubble.innerText = tutorReply;
@@ -8193,7 +8223,7 @@
     function shareText() {
       const acc = myAccuracy();
       const accTxt = acc === null ? '' : `ผมทำความแม่นยำได้ ${acc}% `;
-      return `${accTxt}ใน M4Pro — สนามซ้อมสอบเข้า ม.4 โรงเรียนดัง & ห้องเรียนพิเศษ 🏆 ซ้อมสอบเข้า ม.4ฟรีวันละ 15 ข้อ มีเฉลยเจาะลึกชี้จุดหลอก ท้าผู้สอบมาแข่ง 👉 https://www.aiaon.tech/M4Pro #M4Pro #สอบเข้า ม.4 #สอบครู #AiAonTech`;
+      return `${accTxt}ใน M4Pro — สนามซ้อมสอบเข้า ม.4 โรงเรียนดัง & ห้องเรียนพิเศษ 🏆 ซ้อมสอบเข้า ม.4 ฟรีวันละ 15 ข้อ มีเฉลยเจาะลึกชี้จุดหลอก ท้าผู้สอบมาแข่ง 👉 https://www.aiaon.tech/M4Pro #M4Pro #สอบเข้าม4 #เตรียมสอบม4 #AiAonTech`;
     }
 
     function canvasToBlob() {
@@ -10879,7 +10909,7 @@
 
       ctx.fillStyle = '#64748B';
       ctx.font = '600 28px Prompt, sans-serif';
-      ctx.fillText('เล่นฟรีวันละ 3 ตา • แพ้ไม่กลัวมีน้องเหมียวช่วยใบ้ 50:50 😼', W / 2, 1794);
+      ctx.fillText('Powered by AiAon Tech • พี่แซลมอน ติวเตอร์ ม.4 สายแข่ง 🐾', W / 2, 1794);
     }
 
     // ==================== 🎮 LIVE 6-DIGIT FRIEND MATCH ROOM ====================

@@ -202,7 +202,7 @@ function LoginPageContent() {
                       ? "/m1pro/assets/icon.webp?v=4"
                       : isGorPorPro
                       ? "/gorporpro/assets/icon.webp?v=4"
-                      : "/krurank/assets/icon.png"
+                      : "/krurank/assets/icon.webp?v=3"
                   }
                   alt={isSobTongtin ? "โลโก้ SobTongtin" : isM4Pro ? "โลโก้ M4Pro" : isPolicePro ? "โลโก้ PolicePro" : isM1Pro ? "โลโก้ M1Pro" : isGorPorPro ? "โลโก้ GorPorPro" : "โลโก้ KruRank"}
                   className="w-8 h-8 rounded-lg object-cover bg-white border border-[#E2E8F0]"
@@ -266,6 +266,10 @@ function LoginPageContent() {
               <p className="text-[#475569] text-xs md:text-sm font-prompt leading-relaxed">
                 ซิงค์ประวัติการซ้อม ข้อที่พลาดบ่อย คั่นหน้า และสิทธิ์ PRO ไว้ใช้งานได้ทั้งมือถือและคอมฯ
               </p>
+              <div className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-prompt font-semibold text-[#0F172A] bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1 rounded-full">
+                <img src="/brand/aiaon-tech-mark.svg" alt="AiAon Tech" width={18} height={11} className="h-[11px] w-auto" />
+                <span>บัญชีเดียวปลอดภัยในเครือ <strong>AiAon Tech</strong> • ใช้ได้ครบ 6 สนามสอบ</span>
+              </div>
             </div>
           ) : (
             <div className="text-center mb-8">
