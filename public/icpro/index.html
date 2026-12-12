@@ -778,7 +778,7 @@
             <div class="flex items-center justify-between gap-2">
               <span class="inline-flex items-center gap-1 text-[11px] font-bold bg-white/15 px-2.5 py-1 rounded-full min-w-0 truncate">
                 <span aria-hidden="true">🏛️</span>
-                <span id="lobbyTargetLabel" class="truncate">สายงานทั่วไป / วิชาการ (IC License ก.ล.ต.)</span>
+                <span id="lobbyTargetLabel" class="truncate">พนักงานธนาคาร / Wealth RM (IC License ก.ล.ต.)</span>
               </span>
               <button type="button" onclick="openProfileModal()" class="touch-btn text-[11px] font-bold underline text-sky-100 hover:text-white flex-shrink-0 whitespace-nowrap">เปลี่ยนเป้า</button>
             </div>
@@ -2394,10 +2394,10 @@
           <div class="text-xs font-extrabold text-[#0F172A]">📚 เลือกวิชาที่จะลงดวล (5 ข้อ • ข้อละ 15 วินาที):</div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5" id="battleSubjectGrid">
             <button type="button" data-bsubj="all" onclick="selectBattleSubject('all')" class="touch-btn min-h-[40px] rounded-xl text-xs font-extrabold bg-[#166534] text-white border border-[#166534] col-span-2 sm:col-span-1">📚 รวม 4 วิชา</button>
-            <button type="button" data-bsubj="ethics_sec_regulation" onclick="selectBattleSubject('ethics_sec_regulation')" class="touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]">⚖️ กฎหมายฯ</button>
-            <button type="button" data-bsubj="financial_markets_econ_analysis" onclick="selectBattleSubject('financial_markets_econ_analysis')" class="touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]">🧮 คณิต-เหตุผล</button>
-            <button type="button" data-bsubj="portfolio_ic_case_study" onclick="selectBattleSubject('portfolio_ic_case_study')" class="touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]">📖 การจัดพอร์ต & เคสหน้างาน IC</button>
-            <button type="button" data-bsubj="equity_bond_mutual_fund" onclick="selectBattleSubject('equity_bond_mutual_fund')" class="touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]">🌐 อังกฤษ</button>
+            <button type="button" data-bsubj="ethics_sec_regulation" onclick="selectBattleSubject('ethics_sec_regulation')" class="touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]">⚖️ จรรยาบรรณ ก.ล.ต.</button>
+            <button type="button" data-bsubj="financial_markets_econ_analysis" onclick="selectBattleSubject('financial_markets_econ_analysis')" class="touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]">📊 ตลาดการเงิน & เศรษฐศาสตร์</button>
+            <button type="button" data-bsubj="equity_bond_mutual_fund" onclick="selectBattleSubject('equity_bond_mutual_fund')" class="touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]">📈 หุ้น-บอนด์-กองทุน</button>
+            <button type="button" data-bsubj="portfolio_ic_case_study" onclick="selectBattleSubject('portfolio_ic_case_study')" class="touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]">💼 จัดพอร์ต & เคส IC</button>
           </div>
         </div>
 
@@ -3189,7 +3189,7 @@
         <div class="min-w-0 flex-1 text-xs leading-relaxed">
           <div class="font-extrabold text-[#92400E]">👋 สวัสดีครับ! ยินดีต้อนรับสู่ ICPro</div>
           <p id="profileModalDesc" class="text-[#78350F] mt-0.5">
-            ตั้งชื่อในทำเนียบ เลือกประเภทตำแหน่ง (ทั่วไป / วิชาการ / ครู IC License ก.ล.ต.) แค่ครั้งเดียว (10 วินาที) เพื่อคำนวณเกณฑ์ผ่านเป้าหมายให้อัตโนมัติครับ!
+            ตั้งชื่อในทำเนียบ เลือกสายงานเป้าหมาย (ธนาคาร/Wealth • บล./บลจ. • ตัวแทน/FA • นักศึกษา) แค่ครั้งเดียว (10 วินาที) เพื่อคำนวณเกณฑ์ Dual-Cutoff ก.ล.ต. ให้อัตโนมัติครับ!
           </p>
         </div>
       </div>
@@ -4810,7 +4810,7 @@
         titleEl.innerHTML = '<span aria-hidden="true">🎉</span><span>ยินดีต้อนรับสู่ ICPro!</span>';
       }
       if (desc) {
-        desc.innerText = 'สนามซ้อมสอบ IC License (P1 ก.ล.ต.) โดยครูอ้น — ตั้งชื่อในทำเนียบ เลือกประเภทตำแหน่ง (ทั่วไป / วิชาการ / ครู IC License ก.ล.ต.) แค่ครั้งเดียว (10 วินาที) เพื่อคำนวณเกณฑ์ผ่านเป้าหมายให้อัตโนมัติครับ!';
+        desc.innerText = 'สนามซ้อมสอบ IC License (P1 ก.ล.ต.) โดยครูอ้น — ตั้งชื่อในทำเนียบ เลือกสายงานเป้าหมาย (ธนาคาร/Wealth • บล./บลจ. • ตัวแทน/FA • นักศึกษา) แค่ครั้งเดียว (10 วินาที) เพื่อคำนวณเกณฑ์ Dual-Cutoff ก.ล.ต. ให้อัตโนมัติครับ!';
       }
       openProfileModal();
     }
