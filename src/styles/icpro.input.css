@@ -1,0 +1,34 @@
+@import "tailwindcss" source(none);
+@source "../../public/icpro/index.html";
+@source "../../public/icpro/leaderboard.js";
+
+@theme {
+  --font-sans: 'Prompt', sans-serif;
+  --font-display: 'Prompt', sans-serif;
+  --font-exam: 'Sarabun', 'Prompt', sans-serif;
+  --font-num: 'Inter', 'Prompt', sans-serif;
+  /* Brand Bible V2.0 — Warm Editorial × Private Wealth Forest Green & Gold (ICPro) */
+  --color-paper: #FAF8F5;
+  --color-cream: #FFFDF7;
+  --color-ink: #0F172A;
+  --color-body: #1E293B;
+  --color-muted: #475569;
+  --color-royal: #166534;
+  --color-royalDark: #14532D;
+  --color-ic: #166534;
+  --color-icDark: #14532D;
+  --color-icSoft: #F0FDF4;
+  --color-icBorder: #BBF7D0;
+  --color-amberGold: #D97706;
+  --color-goldSoft: #FEF3C7;
+  --color-lineGreen: #06C755;
+  --color-lineInk: #052E16;
+}
+
+/* Ensure .hidden overrides .inline-flex/.inline-block/.inline when toggled via JS,
+   without breaking responsive utilities like sm:inline */
+.hidden.inline-flex,
+.hidden.inline-block,
+.hidden.inline {
+  display: none;
+}
