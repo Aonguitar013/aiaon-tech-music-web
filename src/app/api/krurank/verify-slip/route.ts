@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { getKruRankAdminWriter } from "@/utils/krurank/adminClient";
+import { getThaiDateKey } from "@/utils/krurank/quotaCookie";
 import {
   executeSlipVerification,
   pendingOrders,
@@ -200,8 +202,9 @@ export async function POST(req: NextRequest) {
 
     // 4. ONLY Approved Slips Unlock PRO, Add Credits, or Unlock Major Add-on on Server (Supabase krurank_profiles)
     if (verification.status === "approved") {
-      const today = new Date().toISOString().slice(0, 10);
-      const { data: existing } = await supabase
+      const today = getThaiDateKey();
+      const dbWriter = getKruRankAdminWriter(supabase);
+      const { data: existing } = await dbWriter
         .from("krurank_profiles")
         .select("is_pro, credits, display_name, stats_json")
         .eq("user_id", user.id)
@@ -226,7 +229,7 @@ export async function POST(req: NextRequest) {
       };
 
       if (existing) {
-        const { error: updateErr } = await supabase
+        const { error: updateErr } = await dbWriter
           .from("krurank_profiles")
           .update({
             is_pro: nextIsPro,
@@ -250,7 +253,7 @@ export async function POST(req: NextRequest) {
           );
         }
       } else {
-        const { error: insertErr } = await supabase
+        const { error: insertErr } = await dbWriter
           .from("krurank_profiles")
           .insert({
             user_id: user.id,

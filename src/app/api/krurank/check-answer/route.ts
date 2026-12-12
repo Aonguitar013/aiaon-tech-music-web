@@ -179,7 +179,7 @@ function checkAndTrackTrialMock(
 }
 
 interface SingleCheckBody {
-  mode?: "single";
+  mode?: "single" | "boss";
   questionId?: number;
   selectedIndex?: number;
   isReview?: boolean;

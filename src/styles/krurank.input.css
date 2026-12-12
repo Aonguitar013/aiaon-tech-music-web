@@ -24,3 +24,35 @@
 .hidden.inline {
   display: none;
 }
+
+@keyframes bossHitShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+  85% { transform: translateX(3px); }
+}
+
+.boss-hit-shake {
+  animation: bossHitShake 0.36s ease-in-out;
+}
+
+@keyframes bossCritPop {
+  0% { opacity: 0; transform: translateY(6px) scale(0.85); }
+  25% { opacity: 1; transform: translateY(-4px) scale(1.06); }
+  80% { opacity: 1; transform: translateY(-10px) scale(1); }
+  100% { opacity: 0; transform: translateY(-16px) scale(0.95); }
+}
+
+.boss-crit-pop {
+  animation: bossCritPop 0.9s ease-out forwards;
+}
+
+@keyframes pulseDotAmber {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.35); }
+}
+
+.pulse-dot-amber {
+  animation: pulseDotAmber 1.6s ease-in-out infinite;
+}

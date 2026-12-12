@@ -581,8 +581,228 @@
   <!-- MAIN CONTAINER (Mobile-First max-w-lg -> Desktop 2-Column SaaS max-w-5xl) -->
   <main id="mainContent" class="relative z-10 max-w-lg lg:max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 lg:pt-4">
 
+    <!-- ==================== TAB 0: 5-ZONE GAME LOBBY (หน้าแรกมาตรฐาน KruRank Adult Soul) ==================== -->
+    <section id="tab-home" class="block space-y-3.5">
+
+      <!-- ZONE 1: ARENA CONTEXT BANNER -->
+      <div class="flex items-center justify-between gap-2 flex-wrap bg-white/95 border border-[#BFDBFE] rounded-2xl px-3 py-2 text-xs shadow-2xs">
+        <div class="flex items-center gap-1.5 font-bold text-[#1E3A8A] min-w-0 truncate">
+          <span aria-hidden="true">🎓</span>
+          <span class="truncate">ล็อบบี้สนามสอบ: <strong>ครูผู้ช่วย สพฐ. (1,920 ข้อ • 14 เอก)</strong></span>
+        </div>
+        <div id="homeLobbyProStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-0.5 rounded-full whitespace-nowrap">
+          <span>👤 ผู้เยี่ยมชม</span><span>•</span><span>⚡ ฟรี 15/15 ข้อ</span>
+        </div>
+      </div>
+
+      <!-- ZONE 2: DAILY MISSION BAR -->
+      <div class="editorial-card rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <div class="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] flex items-center justify-center text-lg flex-shrink-0" aria-hidden="true">🎯</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs sm:text-sm font-extrabold text-[#0F172A] truncate">ภารกิจซ้อมวันนี้ • สะสม XP ไต่ยศว่าที่ครูผู้ช่วย</p>
+              <span id="homeDailyMissionText" class="text-xs font-extrabold text-[#2563EB] whitespace-nowrap flex-shrink-0 font-num tabular-nums">0/15 ข้อ</span>
+            </div>
+            <div class="w-full bg-[#E2E8F0] h-2 rounded-full mt-1.5 overflow-hidden">
+              <div id="homeDailyMissionBar" class="bg-gradient-to-r from-[#2563EB] to-[#F59E0B] h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+        <button type="button" onclick="openBossRaid()" class="touch-btn flex-shrink-0 min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] border border-[#F59E0B]/60 whitespace-nowrap">
+          ⚔️ ตีบอสรับ +100 XP →
+        </button>
+      </div>
+
+      <!-- DESKTOP 2-COLUMN: HERO RANK STAGE (5/12) + GAME MODES (7/12) -->
+      <div class="space-y-3.5 lg:grid lg:grid-cols-12 lg:gap-4 lg:space-y-0">
+
+        <!-- ZONE 3: HERO RANK & TARGET MAJOR/AREA STAGE -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-[#2563EB] via-[#1E3A8A] to-[#0F172A] text-white rounded-3xl p-4 sm:p-5 shadow-md relative overflow-hidden flex flex-col justify-between">
+          <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-[#F59E0B]/20 pointer-events-none" aria-hidden="true"></div>
+
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold bg-white/15 px-2.5 py-1 rounded-full min-w-0 truncate">
+                <span aria-hidden="true">🎯</span>
+                <span id="homeTargetLabel" class="truncate">เอกดนตรีสากล • สพม.สงขลา สตูล</span>
+              </span>
+              <button type="button" onclick="openProfileModal()" class="touch-btn text-[11px] font-bold underline text-sky-100 hover:text-white flex-shrink-0 whitespace-nowrap">เปลี่ยนเป้า</button>
+            </div>
+
+            <div class="mt-4 flex items-center gap-3.5">
+              <div id="homeHeroRankIcon" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-3xl sm:text-4xl flex-shrink-0 shadow-inner" aria-hidden="true">
+                🎓
+              </div>
+              <div class="min-w-0">
+                <p id="homeHeroTierStep" class="text-[11px] text-sky-100 font-semibold truncate">ยศปัจจุบัน • ระดับ 1 / 5</p>
+                <h2 id="homeHeroRankName" class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight mt-0.5 truncate">ว่าที่ครูผู้ช่วย</h2>
+                <p class="text-xs text-[#FDE68A] font-bold mt-0.5 font-num tabular-nums">
+                  <span id="homeHeroXpText">0 XP</span> • <span id="homeReadinessText">เริ่มเก็บสถิติความพร้อม</span>
+                </p>
+                <button type="button" id="homeBattleDivPillBtn" data-div="5" onclick="switchTab('lobby')" class="touch-btn mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-white/15 hover:bg-white/25 text-white border border-white/25 px-2.5 py-0.5 rounded-full shadow-2xs transition-colors">
+                  <span id="homeBattleDivIcon" aria-hidden="true">🥉</span>
+                  <span id="homeBattleDivPill">Division 5 • 0 RP</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- XP Progress Bar -->
+            <div class="mt-4 bg-black/20 rounded-2xl p-3">
+              <div class="flex items-center justify-between text-[11px] font-bold gap-2">
+                <span id="homeHeroNextLabel" class="text-sky-50 truncate">อีก 120 XP ขึ้น ครูผู้ช่วยไฟแรง</span>
+                <span id="homeHeroPctLabel" class="text-[#FDE68A] font-num tabular-nums flex-shrink-0">4%</span>
+              </div>
+              <div class="w-full bg-white/20 h-2 rounded-full mt-1.5 overflow-hidden">
+                <div id="homeHeroXpBar" class="bg-[#F59E0B] h-full rounded-full transition-all duration-500" style="width: 4%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Smart Retry Footer -->
+          <div class="relative z-10 mt-4 pt-3 border-t border-white/15 flex items-center justify-between gap-2">
+            <div class="text-xs min-w-0 truncate">
+              <span class="text-sky-100">คลังจุดอ่อน:</span>
+              <strong id="homeSmartRetryText" class="text-white">พร้อมวิเคราะห์จุดอ่อน</strong>
+            </div>
+            <button type="button" onclick="switchTab('weakness')" class="touch-btn flex-shrink-0 bg-white hover:bg-[#FEF3C7] text-[#1E3A8A] text-xs font-extrabold px-3 py-1.5 rounded-xl whitespace-nowrap transition-colors">
+              กราฟ &amp; จุดอ่อน →
+            </button>
+          </div>
+        </div>
+
+        <!-- ZONE 4: GAME MODES SELECTOR -->
+        <div class="lg:col-span-7 flex flex-col gap-3">
+
+          <!-- PRIMARY CTA: 1vs1 DUEL ARENA + 6-DIGIT FRIEND MATCH -->
+          <div class="editorial-card border-2 border-[#F59E0B] rounded-3xl p-4 sm:p-5 relative overflow-hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2.5 py-0.5 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-[#F59E0B] pulse-dot-amber" aria-hidden="true"></span>
+                    LIVE ARENA • โหมดยอดฮิต
+                  </span>
+                  <span id="homeBattleTicketsText" class="text-[11px] font-extrabold text-[#1D4ED8]">ตั๋วฟรี 3/3</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug">⚔️ ดวล 1vs1 ไต่แรงก์ Division ครูผู้ช่วย</h2>
+                <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">แข่งตอบไว 5 ข้อ (15 วิ/ข้อ) สะสมแต้ม RP ไต่ Div 5→1 + ตัวช่วย 50:50 + ดวลสดรหัส 6 หลักกับเพื่อนได้ทันที!</p>
+              </div>
+              <button type="button" onclick="switchTab('lobby')" class="touch-btn flex-shrink-0 min-h-[48px] bg-gradient-to-b from-[#F59E0B] to-[#D97706] hover:brightness-105 text-[#0F172A] font-extrabold text-sm sm:text-base px-5 py-3 rounded-2xl shadow-md inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <span aria-hidden="true">⚡</span>
+                <span>กดดวลเลย!</span>
+              </button>
+            </div>
+            <div class="mt-3 pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] font-semibold text-[#475569]">อยากดวลสดกับเพื่อนติวสอบครูด้วยกัน?</span>
+              <button type="button" onclick="openKruLiveRoomQuick()" class="touch-btn min-h-[36px] inline-flex items-center gap-1.5 bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] font-extrabold text-xs px-3 py-1 rounded-xl whitespace-nowrap">
+                <span aria-hidden="true">🎮</span>
+                <span>ตั้งค่า &amp; สร้างห้อง 6 หลัก</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SECONDARY MODES GRID (2x2: BOSS RAID + QUIZ + MOCK OMR 2B + TRAPS) -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="openBossRaid()" class="touch-btn text-left editorial-card border-[#FDE68A] hover:border-[#F59E0B] bg-gradient-to-br from-white to-[#FEF9EF] rounded-2xl p-3.5 transition-all">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] text-lg sm:text-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">👹</span>
+                <span id="homeBossWinsBadge" class="text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 rounded-full truncate">10 ข้อ • +100 XP</span>
+              </div>
+              <h3 class="font-extrabold text-[#0F172A] text-xs sm:text-sm mt-2">ตีบอสจุดหลอก ครูผู้ช่วย</h3>
+              <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">หัวใจ 3 ดวง ปราบบอสรับเหรียญตรา</p>
+            </button>
+
+            <button type="button" onclick="switchTab('quiz')" class="touch-btn text-left editorial-card hover:border-[#2563EB] rounded-2xl p-3.5 transition-all">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EFF6FF] text-[#2563EB] text-lg sm:text-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">📚</span>
+                <span class="text-[10px] font-extrabold bg-[#EFF6FF] text-[#1D4ED8] px-2 py-0.5 rounded-full">1,920 ข้อ</span>
+              </div>
+              <h3 class="font-extrabold text-[#0F172A] text-xs sm:text-sm mt-2">ตะลุยโจทย์ 4 มิติ</h3>
+              <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">ภาค ก + ภาค ข + 14 วิชาเอก</p>
+            </button>
+
+            <button type="button" onclick="openMockSetup()" class="touch-btn text-left editorial-card hover:border-[#2563EB] rounded-2xl p-3.5 transition-all">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] text-lg sm:text-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">⏱️</span>
+                <span class="text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 rounded-full">OMR 2B</span>
+              </div>
+              <h3 class="font-extrabold text-[#0F172A] text-xs sm:text-sm mt-2">จำลองสนามสอบ</h3>
+              <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">Mock Exam จับเวลา (ลองฟรี 5 ข้อ)</p>
+            </button>
+
+            <button type="button" onclick="startWeaknessDrill('traps')" class="touch-btn text-left editorial-card hover:border-[#2563EB] rounded-2xl p-3.5 transition-all">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FFF1F2] text-[#BE123C] text-lg sm:text-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">🎯</span>
+                <span class="text-[10px] font-extrabold bg-[#FFE4E6] text-[#9F1239] px-2 py-0.5 rounded-full">444 ข้อ</span>
+              </div>
+              <h3 class="font-extrabold text-[#0F172A] text-xs sm:text-sm mt-2">ข้อสอบดักหลอก</h3>
+              <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">รวมข้อสอบครูที่พลาดบ่อย &gt;80%</p>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZONE 5: QUICK LAUNCH STRIP (ภาค ก 4 วิชา + ภาค ข + 14 วิชาเอก) -->
+      <div class="editorial-card rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#0F172A]">📊 เลือกซ้อมด่วน ภาค ก + ภาค ข + 14 วิชาเอก</h2>
+            <p class="text-[11px] sm:text-xs text-[#475569]">แตะวิชาที่ต้องการเพื่อเข้าทำข้อสอบจริงพร้อมเฉลย 4 มิติและสูตรจำทันที (ครบ 1,920 ข้อ)</p>
+          </div>
+          <button type="button" onclick="switchTab('quiz')" class="touch-btn hidden sm:inline-flex text-xs font-extrabold text-[#2563EB] hover:underline whitespace-nowrap">เปิดหน้าฝึกเต็ม →</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          <button type="button" onclick="launchLobbySubject('partA', 'partA_law')" class="touch-btn p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB] text-left transition-all">
+            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
+              <span>⚖️ กฎหมายฯ</span><span class="text-[#2563EB] text-[11px]">120</span>
+            </div>
+            <div class="text-[11px] text-[#475569] mt-1 truncate">วินัยครู/พ.ร.บ. →</div>
+          </button>
+
+          <button type="button" onclick="launchLobbySubject('partA', 'partA_analytical')" class="touch-btn p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB] text-left transition-all">
+            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
+              <span>🧮 คิดวิเคราะห์</span><span class="text-[#2563EB] text-[11px]">100</span>
+            </div>
+            <div class="text-[11px] text-[#475569] mt-1 truncate">อนุกรม/ตรรกะ →</div>
+          </button>
+
+          <button type="button" onclick="launchLobbySubject('partA', 'partA_thai')" class="touch-btn p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB] text-left transition-all">
+            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
+              <span>📖 ภาษาไทย</span><span class="text-[#2563EB] text-[11px]">100</span>
+            </div>
+            <div class="text-[11px] text-[#475569] mt-1 truncate">จับใจความ/หลักภาษา →</div>
+          </button>
+
+          <button type="button" onclick="launchLobbySubject('partA', 'partA_english')" class="touch-btn p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB] text-left transition-all">
+            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
+              <span>🇬🇧 อังกฤษ</span><span class="text-[#2563EB] text-[11px]">100</span>
+            </div>
+            <div class="text-[11px] text-[#475569] mt-1 truncate">Grammar/Reading →</div>
+          </button>
+
+          <button type="button" onclick="launchLobbySubject('partB', 'partB_all')" class="touch-btn p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#2563EB] text-left transition-all">
+            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
+              <span>📗 ภาค ข ครู</span><span class="text-[#2563EB] text-[11px]">100</span>
+            </div>
+            <div class="text-[11px] text-[#475569] mt-1 truncate">วิชาการศึกษา →</div>
+          </button>
+
+          <button type="button" onclick="launchLobbySubject('major', null)" class="touch-btn p-3 rounded-2xl bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] hover:border-[#F59E0B] text-left transition-all">
+            <div class="flex items-center justify-between text-xs font-extrabold text-[#78350F]">
+              <span>🎓 14 วิชาเอก</span><span class="text-[#92400E] text-[11px]">1,400</span>
+            </div>
+            <div class="text-[11px] text-[#92400E] mt-1 truncate">ลองฟรี 5 ข้อ/เอก →</div>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
     <!-- ==================== TAB 1: PRACTICE ARENA (ทำข้อสอบ) ==================== -->
-    <section id="tab-quiz" class="block">
+    <section id="tab-quiz" class="hidden">
       <div class="space-y-2.5 lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start lg:space-y-0">
 
       <!-- LEFT COLUMN (Desktop 7/12): Mode Selector, Alerts & Digital Exam Sheet -->
@@ -1467,26 +1687,31 @@
   </div>
 
   <!-- ==================== BOTTOM STICKY NAVIGATION ==================== -->
-  <nav aria-label="เมนูหลัก" class="fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] px-1.5 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
-    <div class="max-w-lg mx-auto grid grid-cols-4 gap-1">
-      <button type="button" onclick="switchTab('quiz')" id="navBtn-quiz" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8] font-bold transition-colors px-1">
+  <nav aria-label="เมนูหลัก" class="fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] px-1 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
+    <div class="max-w-lg mx-auto grid grid-cols-5 gap-0.5 sm:gap-1">
+      <button type="button" onclick="switchTab('home')" id="navBtn-home" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8] font-bold transition-colors px-0.5 sm:px-1">
+        <span class="text-lg leading-none" aria-hidden="true">🏠</span>
+        <span class="text-[10px] sm:text-xs mt-1 whitespace-nowrap">ล็อบบี้</span>
+      </button>
+
+      <button type="button" onclick="switchTab('quiz')" id="navBtn-quiz" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-0.5 sm:px-1">
         <span class="text-lg leading-none" aria-hidden="true">📝</span>
-        <span class="text-[11px] sm:text-xs mt-1 whitespace-nowrap">ฝึกข้อสอบ</span>
+        <span class="text-[10px] sm:text-xs mt-1 whitespace-nowrap">ฝึกข้อสอบ</span>
       </button>
 
-      <button type="button" onclick="switchTab('lobby')" id="navBtn-lobby" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-1">
+      <button type="button" onclick="switchTab('lobby')" id="navBtn-lobby" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-0.5 sm:px-1">
         <span class="text-lg leading-none" aria-hidden="true">⚔️</span>
-        <span class="text-[11px] sm:text-xs mt-1 whitespace-nowrap">ประลอง 1v1</span>
+        <span class="text-[10px] sm:text-xs mt-1 whitespace-nowrap">ดวล 1v1</span>
       </button>
 
-      <button type="button" onclick="switchTab('leaderboard')" id="navBtn-leaderboard" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-1">
+      <button type="button" onclick="switchTab('leaderboard')" id="navBtn-leaderboard" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-0.5 sm:px-1">
         <span class="text-lg leading-none" aria-hidden="true">🏆</span>
-        <span class="text-[11px] sm:text-xs mt-1 whitespace-nowrap">ทำเนียบ</span>
+        <span class="text-[10px] sm:text-xs mt-1 whitespace-nowrap">ทำเนียบ</span>
       </button>
 
-      <button type="button" onclick="switchTab('weakness')" id="navBtn-weakness" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-1">
+      <button type="button" onclick="switchTab('weakness')" id="navBtn-weakness" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-0.5 sm:px-1">
         <span class="text-lg leading-none" aria-hidden="true">🎯</span>
-        <span class="text-[11px] sm:text-xs mt-1 whitespace-nowrap">จุดอ่อน</span>
+        <span class="text-[10px] sm:text-xs mt-1 whitespace-nowrap">จุดอ่อน</span>
       </button>
     </div>
   </nav>
@@ -2075,7 +2300,7 @@
 
       <!-- Exam screen: Official Exam Paper + 2B Pencil OMR Bubbles -->
       <div id="mockExam" class="hidden flex-1 flex flex-col">
-        <div class="flex items-center justify-between gap-2 mb-3 sticky top-0 bg-[#FAF8F5]/95 backdrop-blur-md py-2 z-10 border-b border-[#E2E8F0]">
+        <div class="flex items-center justify-between gap-2 mb-3 sticky top-0 bg-[#FAF8F5] py-2.5 px-1 -mx-1 z-30 border-b border-[#E2E8F0] shadow-xs">
           <div class="flex items-center gap-2 min-w-0">
             <button type="button" onclick="closeMock(true)" aria-label="ย้อนกลับออกจากห้องสอบ" class="touch-btn min-h-[40px] text-xs bg-white hover:bg-[#F1F5F9] border border-[#CBD5E1] text-[#334155] font-bold px-2.5 rounded-xl flex items-center gap-1 flex-shrink-0">
               <span aria-hidden="true">←</span>
@@ -2301,7 +2526,7 @@
       <!-- Screen B: Live Battle Arena -->
       <div id="kruBattleArena" class="hidden flex-1 flex flex-col space-y-3 pb-6">
         <!-- Top Scoreboard -->
-        <div class="editorial-card rounded-2xl p-3 flex items-center justify-between gap-2 sticky top-0 z-10 bg-white/95 backdrop-blur-md">
+        <div class="editorial-card rounded-2xl p-3 flex items-center justify-between gap-2 sticky top-0 z-30 bg-white shadow-xs">
           <div class="flex items-center gap-2 min-w-0 flex-1">
             <button type="button" onclick="exitKruBattle(true)" aria-label="ออกจากสนามประลอง" class="touch-btn w-9 h-9 rounded-xl bg-[#FAF8F5] border border-[#CBD5E1] text-[#334155] font-bold flex items-center justify-center flex-shrink-0">✕</button>
             <div class="min-w-0">
@@ -2574,6 +2799,116 @@
           <a href="/login?next=/krurank" class="touch-btn w-full min-h-[38px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-1.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
             <span>เข้าสู่ระบบ (LINE / Google)</span>
           </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOSS RAID MODAL (โหมดตีบอสจุดหลอกครูผู้ช่วย 10 ข้อ) ==================== -->
+  <div id="bossRaidModal" role="dialog" aria-modal="true" aria-labelledby="bossRaidTitle" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="editorial-card rounded-3xl max-w-lg w-full p-4 sm:p-5 shadow-2xl my-auto max-h-[94vh] overflow-y-auto bg-[#FAF8F5] border-2 border-[#2563EB]/25">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E2E8F0]">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-9 h-9 rounded-xl bg-rose-100 border border-rose-200 flex items-center justify-center text-lg flex-shrink-0" aria-hidden="true">⚔️</span>
+          <div class="min-w-0">
+            <h3 id="bossRaidTitle" class="font-extrabold text-sm sm:text-base text-[#0F172A] truncate">ตีบอสจุดหลอก ครูผู้ช่วย สพฐ.</h3>
+            <p class="text-[11px] font-semibold text-[#475569] truncate">ตอบถูก 10 ข้อปราบบอส • พลาดได้ไม่เกิน 3 ครั้ง</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeBossRaid()" aria-label="ปิดโหมดตีบอส" class="touch-btn w-10 h-10 rounded-full bg-white border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold flex-shrink-0">✕</button>
+      </div>
+
+      <!-- Boss Status HUD (HP Bar + 3 Hearts) -->
+      <div id="bossHudBox" class="mt-3 bg-white border border-[#E2E8F0] rounded-2xl p-3.5 space-y-2.5 relative overflow-hidden">
+        <div id="bossCritPopup" class="hidden absolute left-1/2 -translate-x-1/2 top-1.5 text-[11px] font-extrabold text-amber-700 bg-amber-50 border border-amber-300 px-2.5 py-0.5 rounded-full pointer-events-none z-10 shadow-xs">-10% CRIT!</div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="bossAvatarIcon" class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-2xl flex-shrink-0" aria-hidden="true">👹</span>
+            <div class="min-w-0">
+              <div class="font-extrabold text-xs sm:text-sm text-[#0F172A] truncate">บอสจุดหลอก ภาค ก + ภาค ข</div>
+              <div id="bossStepCounter" class="text-[11px] font-bold text-[#2563EB]">ข้อที่ 1 / 10</div>
+            </div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <div class="text-[10px] font-bold text-[#64748B]">พลังชีวิตผู้สอบ</div>
+            <div id="bossPlayerHearts" class="text-base leading-none tracking-wider mt-0.5" aria-label="หัวใจผู้สอบ">❤️❤️❤️</div>
+          </div>
+        </div>
+
+        <!-- Boss HP Bar -->
+        <div>
+          <div class="flex items-center justify-between text-[11px] font-extrabold mb-1">
+            <span class="text-rose-700">🩸 พลังชีวิตบอส (Boss HP)</span>
+            <span id="bossHpText" class="font-num tabular-nums text-rose-700">100%</span>
+          </div>
+          <div class="w-full h-3.5 bg-rose-100 rounded-full overflow-hidden border border-rose-200">
+            <div id="bossHpBar" class="h-full rounded-full transition-all duration-500" style="width:100%;background:linear-gradient(90deg,#E11D48,#F59E0B)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="bossLoadingState" class="hidden py-10 text-center text-sm font-bold text-[#475569]">
+        กำลังเรียกบอสจุดหลอกครูผู้ช่วย 10 ข้อสุดโหด...
+      </div>
+
+      <!-- Daily Limit Gate (Free 1 Round/Day -> PRO 199) -->
+      <div id="bossLimitGateState" class="hidden mt-3 bg-white border-2 border-[#F59E0B] rounded-2xl p-5 text-center space-y-3">
+        <div class="text-4xl" aria-hidden="true">🛡️</div>
+        <h4 class="font-extrabold text-base text-[#0F172A]">สิทธิ์ท้าสู้บอสฟรีวันนี้ครบ 1 รอบแล้ว!</h4>
+        <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+          สมาชิกฟรีท้าสู้บอสได้วันละ 1 รอบ — อัปเกรด <strong>KruRank PRO (199 ฿ โปรเปิดตัว)</strong> เพื่อท้าตีบอสจุดหลอกได้<strong>ไม่จำกัดรอบ</strong> + ซ้อมไม่อั้น ภาค ก+ข + ห้องสอบจำลอง OMR 2B ครับ!
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closeBossRaid(); openProModal();" class="touch-btn min-h-[46px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-sm py-2.5 px-4 rounded-xl shadow-sm">
+            👑 อัปเกรด PRO 199 ฿
+          </button>
+          <button type="button" onclick="closeBossRaid()" class="touch-btn min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] text-[#475569] font-bold text-sm py-2.5 px-4 rounded-xl">
+            ไว้มาสู้ใหม่พรุ่งนี้
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Boss Battle Question Panel -->
+      <div id="bossQuestionPanel" class="hidden mt-3 space-y-3">
+        <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span id="bossQCategoryPill" class="text-[11px] font-extrabold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] px-2.5 py-0.5 rounded-full">ภาค ก (กฎหมาย)</span>
+            <span id="bossQTrapPill" class="text-[11px] font-extrabold bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-0.5 rounded-full">⚠️ จุดหลอกระดับบอส</span>
+          </div>
+          <p id="bossQStem" class="font-exam text-[15px] sm:text-base font-bold text-[#0F172A] leading-relaxed"></p>
+          <div id="bossQOptions" class="space-y-2"></div>
+        </div>
+
+        <!-- Boss Feedback & 4D Explanation -->
+        <div id="bossFeedbackBox" class="hidden bg-white border border-[#CBD5E1] rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm">
+          <div id="bossFeedbackHeader" class="font-extrabold"></div>
+          <p id="bossFeedbackCorrect" class="text-[#1E293B] leading-relaxed"></p>
+          <div id="bossFeedbackTrap" class="bg-rose-50 border border-rose-200 text-rose-900 rounded-xl p-2.5 text-xs leading-relaxed"></div>
+          <div id="bossFeedbackTrick" class="bg-[#FEF9EF] border border-[#FDE68A] text-[#78350F] rounded-xl p-2.5 text-xs leading-relaxed"></div>
+          <button type="button" id="bossNextBtn" onclick="nextBossQuestion()" class="touch-btn w-full min-h-[46px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold text-sm py-2.5 rounded-xl shadow-sm mt-1">
+            โจมตีข้อถัดไป →
+          </button>
+        </div>
+      </div>
+
+      <!-- Victory / Defeat Result Panel -->
+      <div id="bossResultPanel" class="hidden mt-3 bg-white border-2 border-[#2563EB]/30 rounded-2xl p-5 text-center space-y-3">
+        <div id="bossResultEmoji" class="text-5xl" aria-hidden="true">🏆</div>
+        <h4 id="bossResultTitle" class="font-extrabold text-lg text-[#0F172A]">ปราบบอสจุดหลอกสำเร็จ!</h4>
+        <p id="bossResultSubtitle" class="text-xs sm:text-sm text-[#475569] leading-relaxed"></p>
+        <div id="bossUnlockedBadgeBox" class="hidden inline-flex items-center gap-2 bg-[#FEF3C7] border-2 border-[#F59E0B] text-[#78350F] font-extrabold text-sm px-4 py-2 rounded-full">
+          <span>⚔️</span>
+          <span>ปลดล็อกเหรียญตรา: ผู้พิชิตบอสครูผู้ช่วย</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+          <button type="button" id="bossRetryBtn" onclick="startBossRaidRound()" class="touch-btn min-h-[46px] bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E] font-extrabold text-sm py-2.5 px-4 rounded-xl">
+            🔄 ท้าสู้บอสอีกครั้ง
+          </button>
+          <button type="button" onclick="closeBossRaid()" class="touch-btn min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] text-[#475569] font-bold text-sm py-2.5 px-4 rounded-xl">
+            กลับล็อบบี้สนามสอบ
+          </button>
         </div>
       </div>
     </div>
@@ -4686,19 +5021,22 @@
 
     // --- TAB SWITCHING ---
     function switchTab(tabId) {
-      ['quiz', 'lobby', 'leaderboard', 'weakness'].forEach(t => {
+      ['home', 'quiz', 'lobby', 'leaderboard', 'weakness'].forEach(t => {
         const el = document.getElementById(`tab-${t}`);
         const btn = document.getElementById(`navBtn-${t}`);
         if (!el || !btn) return;
         if (t === tabId) {
           el.classList.remove('hidden');
-          btn.className = 'touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8] font-bold transition-colors px-1';
+          btn.className = 'touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8] font-bold transition-colors px-0.5 sm:px-1';
         } else {
           el.classList.add('hidden');
-          btn.className = 'touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-1';
+          btn.className = 'touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-0.5 sm:px-1';
         }
       });
-      if (tabId === 'lobby') {
+      if (tabId === 'home') {
+        hideStickyNextBar();
+        if (typeof updateHomeLobbyUI === 'function') updateHomeLobbyUI();
+      } else if (tabId === 'lobby') {
         hideStickyNextBar();
         loadKruBattleState();
       } else if (tabId === 'leaderboard') {
@@ -4750,6 +5088,7 @@
         if (lowBanner) lowBanner.classList.add('hidden');
         if (promoStrip) promoStrip.classList.add('hidden');
         if (stickyNextBtnText) stickyNextBtnText.innerText = 'ข้อถัดไป';
+        if (typeof updateHomeLobbyUI === 'function') updateHomeLobbyUI();
         return;
       }
 
@@ -7248,6 +7587,24 @@
         quizCategoryAbortController = null;
       }
       try {
+        if (mode === 'traps') {
+          const pool = await fetchQuestionsFromApi({ category: 'traps_core' });
+          if (reqId !== quizCategoryRequestSeq) return;
+          activeDrillMode = 'wrong';
+          activeQuestionsBase = pool.slice();
+          activeQuestions = applyQuestionOrder(activeQuestionsBase);
+          const lbl = `ซ้อมจุดดักยอดฮิต แกนหลัก 520 (${pool.length} ข้อ)`;
+          document.getElementById('activeDrillLabel').innerText = lbl;
+          document.getElementById('activeDrillBanner').classList.remove('hidden');
+          document.getElementById('catQuestionCountBadge').innerText = `${pool.length} ข้อ`;
+          syncDrillDropdown(`🎯 ${lbl}`);
+          switchTab('quiz');
+          currentQuestionIndex = 0;
+          loadQuestion(0);
+          showToast(`🎯 เปิดคลังข้อสอบดักหลอกครูผู้ช่วย (${pool.length} ข้อ) พร้อมเฉลย 4 มิติแล้วครับ!`, 'info');
+          return;
+        }
+
         if (mode === 'bookmark') {
           if (!bookmarkBank || bookmarkBank.length === 0) {
             showToast('🔖 ยังไม่มีข้อที่คั่นหน้าไว้ กดปุ่ม "คั่นหน้า" ใต้ข้อสอบที่อยากจำก่อนนะครับ', 'warning');
@@ -8647,8 +9004,445 @@
       }
     }
 
+    // ==================== 5-ZONE GAME LOBBY + BOSS RAID ENGINE (KruRank Adult Soul) ====================
+    const KRURANK_HERO_RANKS = [
+      { minXp: 0, name: 'ว่าที่ครูผู้ช่วย', icon: '🎓' },
+      { minXp: 120, name: 'ครูผู้ช่วยไฟแรง', icon: '📘' },
+      { minXp: 350, name: 'ครู คศ.1 มือโปร', icon: '⭐' },
+      { minXp: 750, name: 'ครูชำนาญการ', icon: '🏅' },
+      { minXp: 1400, name: 'ครูเชี่ยวชาญอันดับ 1', icon: '👑' }
+    ];
+
+    function getKruThaiDateStr() {
+      try {
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Bangkok',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).format(new Date());
+      } catch {
+        return new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10);
+      }
+    }
+
+    function updateHomeLobbyUI() {
+      const answered = Math.max(0, Number(myStats?.answered) || 0);
+      const correct = Math.max(0, Number(myStats?.correct) || 0);
+      const bossWins = Math.max(0, Number(myStats?.boss_wins) || 0);
+      const xp = correct * 15 + Math.max(0, answered - correct) * 5 + bossWins * 100;
+
+      // Zone 1: Status Badge
+      const statusBadge = document.getElementById('homeLobbyProStatusBadge');
+      if (statusBadge) {
+        const left = typeof userQuota?.remaining === 'number' ? userQuota.remaining : 15;
+        if (isUserPro) {
+          statusBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#78350F] bg-[#FEF3C7] border border-[#F59E0B] px-2.5 py-0.5 rounded-full whitespace-nowrap';
+          statusBadge.innerHTML = '<span>👑 VERIFIED PRO</span><span>•</span><span>♾️ ซ้อมไม่อั้น</span>';
+        } else if (cloudUser) {
+          statusBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-0.5 rounded-full whitespace-nowrap';
+          statusBadge.innerHTML = `<span>✓ สมาชิก</span><span>•</span><span>⚡ ฟรี ${left}/15 ข้อ</span>`;
+        } else {
+          statusBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-0.5 rounded-full whitespace-nowrap';
+          statusBadge.innerHTML = `<span>👤 ผู้เยี่ยมชม</span><span>•</span><span>⚡ ฟรี ${left}/15 ข้อ</span>`;
+        }
+      }
+
+      // Zone 2: Daily Mission Bar
+      const doneToday = Array.isArray(answeredTodayIds) ? answeredTodayIds.length : 0;
+      const missionTarget = 15;
+      const missionPct = Math.min(100, Math.round((doneToday / missionTarget) * 100));
+      const missionTxt = document.getElementById('homeDailyMissionText');
+      const missionBar = document.getElementById('homeDailyMissionBar');
+      if (missionTxt) missionTxt.innerText = `${Math.min(doneToday, missionTarget)}/${missionTarget} ข้อ`;
+      if (missionBar) missionBar.style.width = `${missionPct}%`;
+
+      // Zone 3: Hero Rank & Target Major/Area
+      const targetEl = document.getElementById('homeTargetLabel');
+      if (targetEl) {
+        const prof = (typeof userProfile !== 'undefined' && userProfile) ? userProfile : {};
+        const majorTxt = prof.major || 'เอกดนตรีสากล';
+        const areaTxt = prof.area || 'สพม.สงขลา สตูล';
+        targetEl.innerText = `${majorTxt} • ${areaTxt}`;
+      }
+
+      let tierIdx = 0;
+      for (let i = KRURANK_HERO_RANKS.length - 1; i >= 0; i--) {
+        if (xp >= KRURANK_HERO_RANKS[i].minXp) { tierIdx = i; break; }
+      }
+      const curRank = KRURANK_HERO_RANKS[tierIdx];
+      const nextRank = KRURANK_HERO_RANKS[tierIdx + 1] || null;
+      const pct = nextRank
+        ? Math.max(4, Math.min(100, Math.round(((xp - curRank.minXp) / Math.max(1, nextRank.minXp - curRank.minXp)) * 100)))
+        : 100;
+
+      const iconEl = document.getElementById('homeHeroRankIcon');
+      const stepEl = document.getElementById('homeHeroTierStep');
+      const nameEl = document.getElementById('homeHeroRankName');
+      const xpEl = document.getElementById('homeHeroXpText');
+      const readyEl = document.getElementById('homeReadinessText');
+      const nextEl = document.getElementById('homeHeroNextLabel');
+      const pctEl = document.getElementById('homeHeroPctLabel');
+      const barEl = document.getElementById('homeHeroXpBar');
+      if (iconEl) iconEl.innerText = curRank.icon;
+      if (stepEl) stepEl.innerText = `ยศปัจจุบัน • ระดับ ${tierIdx + 1} / ${KRURANK_HERO_RANKS.length}`;
+      if (nameEl) nameEl.innerText = curRank.name;
+      if (xpEl) xpEl.innerText = `${xp.toLocaleString()} XP`;
+      if (readyEl) {
+        readyEl.innerText = answered > 0
+          ? `แม่นยำ ${Math.round((correct / answered) * 100)}% (${answered} ข้อ)`
+          : 'เริ่มเก็บสถิติความพร้อม';
+      }
+      if (nextEl) {
+        nextEl.innerText = nextRank
+          ? `อีก ${Math.max(0, nextRank.minXp - xp).toLocaleString()} XP ขึ้น ${nextRank.name}`
+          : 'คุณอยู่ระดับสูงสุดของสนาม KruRank แล้ว!';
+      }
+      if (pctEl) pctEl.innerText = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      // Zone 3: 1v1 Division Pill & Zone 4: Battle Tickets
+      const divIcons = { 5: '🥉', 4: '🥈', 3: '🥇', 2: '💎', 1: '👑' };
+      const b = (typeof kruBattleProfile !== 'undefined' && kruBattleProfile) ? kruBattleProfile : null;
+      const divNum = Number(b?.division?.div) || 5;
+      const rpVal = Number(b?.rp) || 0;
+      const divIconEl = document.getElementById('homeBattleDivIcon');
+      const divPillEl = document.getElementById('homeBattleDivPill');
+      const tixEl = document.getElementById('homeBattleTicketsText');
+      if (divIconEl) divIconEl.innerText = divIcons[divNum] || '🥉';
+      if (divPillEl) divPillEl.innerText = `Division ${divNum} • ${rpVal.toLocaleString()} RP`;
+      if (tixEl) {
+        if (isUserPro) tixEl.innerText = '♾️ PRO ดวลไม่อั้น';
+        else if (b && typeof b.ticketsLeft === 'number') tixEl.innerText = `ตั๋วฟรี ${b.ticketsLeft}/${b.ticketsMax || 3}`;
+        else tixEl.innerText = 'ตั๋วฟรี 3/3';
+      }
+
+      // Zone 3: Smart Retry Weakness count
+      const weakCount = Object.keys(wrongBank || {}).length;
+      const smartEl = document.getElementById('homeSmartRetryText');
+      if (smartEl) {
+        smartEl.innerText = weakCount > 0 ? `มี ${weakCount} ข้อที่ควรทวนด่วน` : 'พร้อมวิเคราะห์จุดอ่อน';
+      }
+
+      // Zone 4: Boss Wins badge
+      const bossBadge = document.getElementById('homeBossWinsBadge');
+      if (bossBadge) {
+        bossBadge.innerText = bossWins > 0 ? `ชนะบอสแล้ว ${bossWins} รอบ` : '10 ข้อ • +100 XP';
+      }
+    }
+
+    function launchLobbySubject(part, category) {
+      switchTab('quiz');
+      if (typeof switchExamPart === 'function') {
+        switchExamPart(part);
+      }
+      if (category && typeof setQuizCategory === 'function') {
+        const selId = part === 'partB' ? 'partBSelect' : 'categorySelect';
+        const sel = document.getElementById(selId);
+        if (sel) sel.value = category;
+        setQuizCategory(category);
+      }
+    }
+
+    function openKruLiveRoomQuick() {
+      switchTab('lobby');
+      setTimeout(() => {
+        const el = document.getElementById('kruLiveRoomCard') || document.getElementById('kruJoinRoomInput');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 160);
+    }
+
+    // --- BOSS RAID ENGINE (โหมดตีบอสจุดหลอกครูผู้ช่วย 10 ข้อ) ---
+    let bossRaidState = {
+      questions: [],
+      index: 0,
+      bossHp: 100,
+      hearts: 3,
+      hits: 0,
+      locked: false
+    };
+
+    function canPlayBossRaidToday() {
+      if (isUserPro) return true;
+      const today = getKruThaiDateStr();
+      const usedToday = myStats.boss_last_date === today ? (Number(myStats.boss_daily_count) || 0) : 0;
+      return usedToday < 1;
+    }
+
+    function recordBossRaidAttempt() {
+      const today = getKruThaiDateStr();
+      if (myStats.boss_last_date !== today) {
+        myStats.boss_last_date = today;
+        myStats.boss_daily_count = 1;
+      } else {
+        myStats.boss_daily_count = (Number(myStats.boss_daily_count) || 0) + 1;
+      }
+      saveStats();
+      updateHomeLobbyUI();
+      scheduleCloudSync();
+    }
+
+    function openBossRaid() {
+      const modal = document.getElementById('bossRaidModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      startBossRaidRound();
+    }
+
+    function closeBossRaid() {
+      const modal = document.getElementById('bossRaidModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      updateHomeLobbyUI();
+    }
+
+    async function startBossRaidRound() {
+      const hud = document.getElementById('bossHudBox');
+      const loadEl = document.getElementById('bossLoadingState');
+      const gateEl = document.getElementById('bossLimitGateState');
+      const qPanel = document.getElementById('bossQuestionPanel');
+      const resPanel = document.getElementById('bossResultPanel');
+
+      [loadEl, gateEl, qPanel, resPanel].forEach(el => el && el.classList.add('hidden'));
+
+      if (!canPlayBossRaidToday()) {
+        if (hud) hud.classList.add('hidden');
+        if (gateEl) gateEl.classList.remove('hidden');
+        return;
+      }
+
+      if (hud) hud.classList.remove('hidden');
+      if (loadEl) {
+        loadEl.innerText = 'กำลังเรียกบอสจุดหลอกครูผู้ช่วย 10 ข้อสุดโหด...';
+        loadEl.classList.remove('hidden');
+      }
+
+      try {
+        const res = await fetch('/api/krurank/questions?category=boss_raid', { cache: 'no-store' });
+        const data = await res.json();
+        if (!res.ok || !data || !Array.isArray(data.questions) || data.questions.length === 0) {
+          throw new Error('ไม่พบชุดข้อสอบบอส');
+        }
+        recordBossRaidAttempt();
+        bossRaidState = {
+          questions: data.questions.slice(0, 10),
+          index: 0,
+          bossHp: 100,
+          hearts: 3,
+          hits: 0,
+          locked: false
+        };
+        if (loadEl) loadEl.classList.add('hidden');
+        if (qPanel) qPanel.classList.remove('hidden');
+        updateBossHud();
+        renderBossQuestion();
+      } catch (err) {
+        if (loadEl) loadEl.innerText = 'ไม่สามารถเรียกบอสได้ชั่วคราว กรุณาลองใหม่อีกครั้งครับ';
+      }
+    }
+
+    function updateBossHud() {
+      const hpBar = document.getElementById('bossHpBar');
+      const hpTxt = document.getElementById('bossHpText');
+      const heartsEl = document.getElementById('bossPlayerHearts');
+      const stepEl = document.getElementById('bossStepCounter');
+      const total = bossRaidState.questions.length || 10;
+      if (hpBar) hpBar.style.width = Math.max(0, bossRaidState.bossHp) + '%';
+      if (hpTxt) hpTxt.innerText = Math.max(0, bossRaidState.bossHp) + '%';
+      if (heartsEl) {
+        const full = Math.max(0, bossRaidState.hearts);
+        const lost = Math.max(0, 3 - full);
+        heartsEl.innerText = '❤️'.repeat(full) + '🖤'.repeat(lost);
+      }
+      if (stepEl) stepEl.innerText = `ข้อที่ ${Math.min(bossRaidState.index + 1, total)} / ${total}`;
+    }
+
+    function triggerBossHitAnimation() {
+      const hud = document.getElementById('bossHudBox');
+      const crit = document.getElementById('bossCritPopup');
+      if (hud) {
+        hud.classList.remove('boss-hit-shake');
+        void hud.offsetWidth;
+        hud.classList.add('boss-hit-shake');
+      }
+      if (crit) {
+        crit.classList.remove('hidden', 'boss-crit-pop');
+        void crit.offsetWidth;
+        crit.classList.add('boss-crit-pop');
+      }
+    }
+
+    function renderBossQuestion() {
+      const q = bossRaidState.questions[bossRaidState.index];
+      if (!q) return finishBossRaid(bossRaidState.bossHp <= 0);
+      bossRaidState.locked = false;
+
+      const catPill = document.getElementById('bossQCategoryPill');
+      const trapPill = document.getElementById('bossQTrapPill');
+      const stemEl = document.getElementById('bossQStem');
+      const optsEl = document.getElementById('bossQOptions');
+      const fbBox = document.getElementById('bossFeedbackBox');
+
+      if (catPill) catPill.innerText = q.category || 'ครูผู้ช่วย สพฐ.';
+      if (trapPill) trapPill.innerText = `⚠️ จุดหลอกระดับบอส (${q.trapRate || '80%'} พลาด)`;
+      if (stemEl) stemEl.innerText = q.question;
+      if (fbBox) fbBox.classList.add('hidden');
+
+      if (optsEl) {
+        optsEl.innerHTML = '';
+        (q.options || []).forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'touch-btn w-full text-left min-h-[46px] bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#CBD5E1] hover:border-[#2563EB] text-[#0F172A] font-medium text-sm px-3.5 py-2.5 rounded-xl transition-all';
+          btn.innerText = opt;
+          btn.onclick = () => submitBossAnswer(idx, btn);
+          optsEl.appendChild(btn);
+        });
+      }
+      updateBossHud();
+    }
+
+    async function submitBossAnswer(selectedIndex, clickedBtn) {
+      if (bossRaidState.locked) return;
+      bossRaidState.locked = true;
+      const q = bossRaidState.questions[bossRaidState.index];
+      if (!q) return;
+
+      const optsEl = document.getElementById('bossQOptions');
+      const btns = optsEl ? Array.from(optsEl.querySelectorAll('button')) : [];
+      btns.forEach(b => { b.disabled = true; });
+      if (clickedBtn) clickedBtn.classList.add('ring-2', 'ring-[#2563EB]');
+
+      try {
+        const res = await fetch('/api/krurank/check-answer', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'boss', questionId: q.id, selectedIndex })
+        });
+        const data = await res.json();
+        if (res.status === 403 && data?.code === 'QUOTA_EXCEEDED') {
+          showToast('สิทธิ์ซ้อมฟรีวันนี้ครบแล้วครับ อัปเกรด PRO เพื่อลุยบอสไม่อั้น!', 'warning');
+          closeBossRaid();
+          openProModal();
+          return;
+        }
+        if (!res.ok || !data.ok) throw new Error(data.error || 'ตรวจคำตอบไม่สำเร็จ');
+
+        const isCorrect = Boolean(data.isCorrect);
+        const correctIdx = Number(data.answerIndex);
+
+        btns.forEach((b, i) => {
+          if (i === correctIdx) {
+            b.className = 'touch-btn w-full text-left min-h-[46px] bg-emerald-50 border-2 border-emerald-500 text-emerald-900 font-bold text-sm px-3.5 py-2.5 rounded-xl';
+          } else if (i === selectedIndex && !isCorrect) {
+            b.className = 'touch-btn w-full text-left min-h-[46px] bg-rose-50 border-2 border-rose-500 text-rose-900 font-bold text-sm px-3.5 py-2.5 rounded-xl';
+          }
+        });
+
+        myStats.answered = (Number(myStats.answered) || 0) + 1;
+        if (isCorrect) {
+          myStats.correct = (Number(myStats.correct) || 0) + 1;
+          bossRaidState.hits += 1;
+          bossRaidState.bossHp = Math.max(0, bossRaidState.bossHp - 10);
+          triggerBossHitAnimation();
+        } else {
+          bossRaidState.hearts = Math.max(0, bossRaidState.hearts - 1);
+          wrongBank[q.id] = (wrongBank[q.id] || 0) + 1;
+        }
+        saveStats();
+        savePersonalBanks();
+        updateBossHud();
+        updateHomeLobbyUI();
+
+        const fbBox = document.getElementById('bossFeedbackBox');
+        const fbHead = document.getElementById('bossFeedbackHeader');
+        const fbCor = document.getElementById('bossFeedbackCorrect');
+        const fbTrap = document.getElementById('bossFeedbackTrap');
+        const fbTrick = document.getElementById('bossFeedbackTrick');
+        const nextBtn = document.getElementById('bossNextBtn');
+        const exp = data.aiExplanation || {};
+
+        if (fbHead) {
+          fbHead.className = isCorrect ? 'font-extrabold text-emerald-700' : 'font-extrabold text-rose-700';
+          fbHead.innerText = isCorrect
+            ? '⚔️ โจมตีติดคริติคอล! บอสเสียเลือด -10% HP'
+            : `💥 โดนกับดักบอส! เสียหัวใจ 1 ดวง (เหลือ ${bossRaidState.hearts} ดวง)`;
+        }
+        if (fbCor) {
+          const coreTxt = exp.correct || exp.keyConcept || 'ตรวจสอบเฉลยและหลักกฎหมายให้แม่นยำครับ';
+          const refTxt = data.legalRef ? ` (📌 ${data.legalRef})` : '';
+          fbCor.innerText = coreTxt + refTxt;
+        }
+        if (fbTrap) {
+          const trapTxt = exp.trapCaught || exp.trapWarning || '';
+          fbTrap.classList.toggle('hidden', !trapTxt);
+          fbTrap.innerText = trapTxt ? `⚠️ จุดหลอก: ${trapTxt}` : '';
+        }
+        if (fbTrick) {
+          const trickTxt = exp.tutorTrick || exp.keyConcept || '';
+          fbTrick.classList.toggle('hidden', !trickTxt);
+          fbTrick.innerText = trickTxt ? `💡 สูตรจำด่วน: ${trickTxt}` : '';
+        }
+        if (nextBtn) {
+          const isEnd = bossRaidState.hearts <= 0 || bossRaidState.bossHp <= 0 || bossRaidState.index + 1 >= bossRaidState.questions.length;
+          nextBtn.innerText = isEnd ? 'ดูผลสรุปการตีบอส →' : 'โจมตีข้อถัดไป →';
+        }
+        if (fbBox) fbBox.classList.remove('hidden');
+      } catch (err) {
+        bossRaidState.locked = false;
+        btns.forEach(b => { b.disabled = false; });
+        showToast('ตรวจคำตอบไม่สำเร็จ กรุณาลองกดอีกครั้งครับ', 'error');
+      }
+    }
+
+    function nextBossQuestion() {
+      if (bossRaidState.hearts <= 0) return finishBossRaid(false);
+      if (bossRaidState.bossHp <= 0 || bossRaidState.index + 1 >= bossRaidState.questions.length) {
+        return finishBossRaid(bossRaidState.hits >= 7);
+      }
+      bossRaidState.index += 1;
+      renderBossQuestion();
+    }
+
+    function finishBossRaid(isVictory) {
+      const qPanel = document.getElementById('bossQuestionPanel');
+      const resPanel = document.getElementById('bossResultPanel');
+      const emojiEl = document.getElementById('bossResultEmoji');
+      const titleEl = document.getElementById('bossResultTitle');
+      const subEl = document.getElementById('bossResultSubtitle');
+      const badgeEl = document.getElementById('bossUnlockedBadgeBox');
+
+      if (qPanel) qPanel.classList.add('hidden');
+      if (resPanel) resPanel.classList.remove('hidden');
+
+      const total = bossRaidState.questions.length || 10;
+      if (isVictory) {
+        myStats.boss_wins = (Number(myStats.boss_wins) || 0) + 1;
+        saveStats();
+        scheduleCloudSync();
+        if (emojiEl) emojiEl.innerText = '🏆';
+        if (titleEl) titleEl.innerText = 'ปราบบอสจุดหลอกครูผู้ช่วยสำเร็จ!';
+        if (subEl) subEl.innerText = `คุณครูตอบถูก ${bossRaidState.hits}/${total} ข้อ รับโบนัส +100 XP พร้อมปลดล็อกเหรียญตราผู้พิชิตบอส!`;
+        if (badgeEl) badgeEl.classList.remove('hidden');
+        if (typeof confetti === 'function') {
+          try { confetti({ particleCount: 70, spread: 65, origin: { y: 0.65 } }); } catch {}
+        }
+      } else {
+        if (emojiEl) emojiEl.innerText = '💥';
+        if (titleEl) titleEl.innerText = 'ยังไม่ผ่านด่านบอส — ลองทบทวนจุดหลอกแล้วกลับมาแก้มือ!';
+        if (subEl) subEl.innerText = `รอบนี้ตอบถูก ${bossRaidState.hits}/${total} ข้อ ระบบเก็บข้อที่พลาดเข้า "คลังจุดอ่อน" ให้เรียบร้อยแล้วครับ`;
+        if (badgeEl) badgeEl.classList.add('hidden');
+      }
+      updateHomeLobbyUI();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       initKruBattleDeepLinks();
+      updateHomeLobbyUI();
+      loadKruBattleState().then(() => updateHomeLobbyUI());
     });
   </script>
 
