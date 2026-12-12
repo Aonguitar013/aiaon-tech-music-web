@@ -950,7 +950,7 @@
         <div class="flex items-start gap-2 text-[#78350F] leading-relaxed">
           <span class="text-base leading-none flex-shrink-0" aria-hidden="true">⏳</span>
           <span>
-            เหลือสิทธิ์ซ้อมฟรีวันนี้อีก <strong id="quotaLowRemainingCount" class="text-[#92400E] font-num tabular-nums">3</strong> ข้อสุดท้าย — อัปเกรด <strong>KruRank PRO (199 ฿)</strong> เพื่อซ้อมไม่อั้น + ห้องสอบจำลองครับ
+            เหลือสิทธิ์ซ้อมฟรีวันนี้อีก <strong id="quotaLowRemainingCount" class="text-[#92400E] font-num tabular-nums">3</strong> ข้อสุดท้าย — อัปเกรด <strong>KruRank PRO (เริ่ม 149 ฿)</strong> เพื่อซ้อมไม่อั้น + ห้องสอบจำลองครับ
           </span>
         </div>
         <button type="button" onclick="openProModal()" class="touch-btn min-h-[44px] bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] border border-[#F59E0B]/40 font-bold px-3.5 py-2 rounded-xl flex-shrink-0 whitespace-nowrap">
@@ -970,8 +970,8 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="openProModal(199)" class="touch-btn w-full min-h-[44px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold px-3 py-2 rounded-xl text-xs shadow-xs whitespace-nowrap">
-            👑 อัปเกรด KruRank PRO (199 ฿) — ซ้อมไม่อั้น
+          <button type="button" onclick="openProModal()" class="touch-btn w-full min-h-[44px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold px-3 py-2 rounded-xl text-xs shadow-xs whitespace-nowrap">
+            👑 อัปเกรด KruRank PRO (เริ่ม 149 ฿) — ซ้อมไม่อั้น
           </button>
         </div>
         <a href="https://t.me/krurank_free" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 min-h-[44px] w-full rounded-xl bg-white/90 hover:bg-[#F0F9FF] border border-[#BAE6FD] text-[#0369A1] font-bold text-[11px] sm:text-xs px-3 py-2 transition-colors">
@@ -1172,7 +1172,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1 min-w-0">
             <span class="inline-flex items-center gap-1 text-xs font-extrabold bg-[#F59E0B] text-[#0F172A] px-2.5 py-0.5 rounded-full">
-              👑 โปรเปิดตัว 199 ฿ (จากปกติ 399 ฿)
+              👑 KruRank PRO เริ่ม 149 ฿ (30/90/365 วัน)
             </span>
             <h3 class="text-sm font-extrabold text-[#0F172A]">
               KruRank PRO: ซ้อมไม่อั้น + ห้องสอบจำลองจับเวลา
@@ -1182,8 +1182,8 @@
             </p>
           </div>
           <div class="flex sm:flex-col gap-2 flex-shrink-0">
-            <button type="button" onclick="openProModal(199)" class="touch-btn flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold whitespace-nowrap">
-              ปลดล็อก 199 ฿
+            <button type="button" onclick="openProModal()" class="touch-btn flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold whitespace-nowrap">
+              ปลดล็อก PRO
             </button>
             <a href="/refund" class="touch-btn flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-[#EFF6FF] border border-[#E2E8F0] text-[#1D4ED8] text-xs font-bold inline-flex items-center justify-center whitespace-nowrap">
               เงื่อนไข / คืนเงิน
@@ -1758,7 +1758,7 @@
         </div>
         <h3 id="proModalTitle" class="font-extrabold text-base sm:text-lg text-[#0F172A]">อัปเกรด KruRank PRO</h3>
         <p id="proModalSubtitle" class="text-xs text-[#92400E] font-semibold mt-0.5">
-          โปรเปิดตัว 199 ฿: ซ้อมไม่อั้น + ห้องสอบจำลอง + ชีต 10 จุดหลอก PDF
+          เลือกแพ็กเกจรายวัน (30 / 90 / 365 วัน) ซ้อมไม่อั้น + ห้องสอบจำลอง OMR 2B + ชีต 10 จุดหลอก PDF
         </p>
         <div class="mt-2 inline-flex items-center gap-1.5 flex-wrap justify-center text-[10px] sm:text-[11px] font-bold text-[#0F172A] bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1 rounded-full">
           <span class="inline-flex items-center gap-1"><img src="/brand/aiaon-tech-mark.svg" alt="AiAon Tech" width="18" height="11" class="h-[11px] w-auto"> ค่ายสนามสอบ <strong>AiAon Tech</strong> (โดยครูอ้น)</span>
@@ -1772,36 +1772,48 @@
 
         <!-- LEFT COLUMN: Plan Selection + Benefits + Album Delivery + LINE OA -->
         <div class="space-y-2.5">
-          <!-- PRO Plan Highlight Card (Single Clean Focus: Launch Price 199 THB vs Regular 399 + Major 199) -->
-          <div id="proPlanSelectorGrid" class="text-center">
-            <div id="plan-199" class="border-2 border-[#F59E0B] bg-[#FEF9EF] p-3.5 rounded-2xl shadow-sm relative text-center space-y-1.5">
-              <span class="absolute -top-2.5 right-3 bg-[#DC2626] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-xs">
-                🔥 ราคาเปิดตัวเท่านั้น
+          <!-- PRO 3-Tier Plan Selector Grid (149 / 299 / 499 THB) -->
+          <div id="proPlanSelectorGrid" class="grid grid-cols-3 gap-2 text-center">
+            <button type="button" id="plan-pro_149" onclick="selectPlan('pro_149')" class="touch-btn border-2 border-[#E2E8F0] bg-white hover:border-[#F59E0B]/60 p-2.5 rounded-2xl text-center transition-all flex flex-col items-center justify-between">
+              <span class="text-[10px] font-bold text-[#64748B]">ลองซ้อมโค้งสุดท้าย</span>
+              <div class="my-1">
+                <div class="text-lg font-extrabold text-[#0F172A] font-num tabular-nums leading-none">149 ฿</div>
+                <div class="text-[11px] font-bold text-[#0F766E] mt-1">30 วัน</div>
+              </div>
+              <span class="text-[10px] text-[#64748B] font-num">เฉลี่ย 4.9 ฿/วัน</span>
+            </button>
+            <button type="button" id="plan-pro_299" onclick="selectPlan('pro_299')" class="touch-btn border-2 border-[#F59E0B] bg-[#FEF9EF] p-2.5 rounded-2xl shadow-sm relative text-center transition-all flex flex-col items-center justify-between">
+              <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-[#DC2626] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-xs whitespace-nowrap">
+                🔥 คุ้มสุด แนะนำ
               </span>
-              <div class="text-xs text-[#92400E] font-bold">👑 KruRank PRO ไม่อั้น (ภาค ก + ภาค ข 520 ข้อ)</div>
-              <div class="flex items-baseline justify-center gap-2">
-                <span class="text-2xl font-extrabold text-[#0F172A] font-num tabular-nums">199 ฿</span>
-                <span class="text-sm text-[#64748B] line-through font-num font-bold">399 ฿</span>
-                <span class="text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-200 px-2 py-0.5 rounded-full">ลด 50%</span>
+              <span class="text-[10px] font-bold text-[#92400E] mt-1">ฟิตเต็มรอบสอบ</span>
+              <div class="my-1">
+                <div class="text-lg font-extrabold text-[#0F172A] font-num tabular-nums leading-none">299 ฿</div>
+                <div class="text-[11px] font-bold text-[#92400E] mt-1">90 วัน</div>
               </div>
-              <div class="text-xs text-emerald-700 font-bold">ซ้อมไม่อั้นตลอดฤดูกาลสอบ + ห้องสอบจำลอง + ชีต 10 จุดหลอก PDF</div>
-              <div class="mt-1.5 rounded-xl bg-rose-50 border border-rose-200 px-2.5 py-1.5 text-[11px] font-extrabold text-rose-800 leading-snug">
-                ⏰ ราคานี้เฉพาะช่วงเปิดตัว — หลังจากนี้ปรับเป็น <span class="underline">PRO 399 ฿ + วิชาเอก 199 ฿</span>
+              <span class="text-[10px] text-[#92400E] font-bold font-num">เฉลี่ย 3.3 ฿/วัน</span>
+            </button>
+            <button type="button" id="plan-pro_499" onclick="selectPlan('pro_499')" class="touch-btn border-2 border-[#E2E8F0] bg-white hover:border-[#F59E0B]/60 p-2.5 rounded-2xl text-center transition-all flex flex-col items-center justify-between">
+              <span class="text-[10px] font-bold text-[#64748B]">ซ้อมยาวตลอดปี</span>
+              <div class="my-1">
+                <div class="text-lg font-extrabold text-[#0F172A] font-num tabular-nums leading-none">499 ฿</div>
+                <div class="text-[11px] font-bold text-[#1D4ED8] mt-1">365 วัน</div>
               </div>
-            </div>
+              <span class="text-[10px] text-emerald-700 font-bold font-num">เฉลี่ย 1.3 ฿/วัน</span>
+            </button>
           </div>
 
-          <!-- Optional 1-Slip Bundle Order Bump (PRO 199 + 1 Major Add-on 99 = 298 THB vs Regular 598 THB) -->
+          <!-- Optional 1-Slip Bundle Order Bump (PRO + 1 Major Add-on +99 THB in 1 slip) -->
           <div id="proMajorBumpBox" class="rounded-2xl p-3 bg-white border-2 border-dashed border-[#CBD5E1] transition-all space-y-2">
             <label for="proMajorBumpCheckbox" class="flex items-start gap-2.5 cursor-pointer select-none">
               <input type="checkbox" id="proMajorBumpCheckbox" onchange="toggleProMajorBump()" class="mt-0.5 w-5 h-5 rounded border-[#CBD5E1] text-[#2563EB] accent-[#2563EB] flex-shrink-0 cursor-pointer">
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-xs font-extrabold text-[#0F172A]">🎓 เพิ่มวิชาเอกของคุณ (+99 ฿ <span class="text-[#64748B] line-through font-num font-semibold">199 ฿</span>) จบในสลิปเดียว</span>
-                  <span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded-full whitespace-nowrap">ประหยัด 300 ฿</span>
+                  <span class="text-xs font-extrabold text-[#0F172A]">🎓 เพิ่มวิชาเอกของคุณ (+99 ฿ <span class="text-[#64748B] line-through font-num font-semibold">149 ฿</span>) จบในสลิปเดียว</span>
+                  <span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded-full whitespace-nowrap">ประหยัด 50 ฿</span>
                 </div>
                 <p id="proMajorBumpDesc" class="text-[11px] text-[#475569] mt-0.5 leading-snug">
-                  โอนครั้งเดียว <strong class="text-[#0F172A] font-num">298 ฿</strong> <span class="text-[#64748B] line-through font-num">(ปกติ 598 ฿)</span> — ปลดล็อก PRO + คลังวิชาเอก (100 ข้อ) ทันที
+                  โอนครั้งเดียว <strong class="text-[#0F172A] font-num">398 ฿</strong> — ปลดล็อก PRO 90 วัน + คลังวิชาเอก (100 ข้อ) ทันที
                 </p>
               </div>
             </label>
@@ -1812,17 +1824,17 @@
             </div>
           </div>
 
-          <!-- Dynamic Perks List (Updates when switching 199 THB vs 298 THB vs Major Add-on) -->
+          <!-- Dynamic Perks List -->
           <div id="proModalPerks" class="bg-[#FAF8F5] rounded-2xl p-3.5 border border-[#E2E8F0] text-xs space-y-2 text-[#1E293B]">
             <!-- Rendered dynamically by renderPlanDetails() -->
           </div>
 
-          <!-- Clear Pricing Clarification Box (Launch Price vs Regular 399 + Major 199) -->
+          <!-- Clear Pricing Clarification Box -->
           <div class="bg-white rounded-2xl p-3 border border-[#E2E8F0] text-[11px] text-[#475569] space-y-1">
-            <div class="font-extrabold text-[#0F172A] text-xs mb-1">📋 ราคาเปิดตัว (หลังเปิดตัวปรับเป็น PRO 399 ฿ + เอก 199 ฿)</div>
-            <div class="flex justify-between gap-2"><span>• <strong>PRO เปิดตัว 199 ฿</strong> <span class="line-through text-[#94A3B8]">399 ฿</span> (ก+ข ไม่อั้น + สอบจำลอง + PDF)</span><span class="font-semibold text-[#92400E] flex-shrink-0">ฤดูกาล 69–70</span></div>
-            <div class="flex justify-between gap-2"><span>• <strong>วิชาเอก Add-on:</strong> 100 ข้อ/เอก <span class="line-through text-[#94A3B8]">199 ฿</span></span><span class="font-semibold text-emerald-700 flex-shrink-0">149 ฿ (PRO 99 ฿)</span></div>
-            <div class="flex justify-between gap-2"><span>• <strong>PRO + 1 วิชาเอก:</strong> จบในสลิปเดียว <span class="line-through text-[#94A3B8]">598 ฿</span></span><span class="font-semibold text-[#1D4ED8] flex-shrink-0">298 ฿ (ประหยัด 300 ฿)</span></div>
+            <div class="font-extrabold text-[#0F172A] text-xs mb-1">📋 สรุปแพ็กเกจ KruRank (คลังรวม 1,920 ข้อ)</div>
+            <div class="flex justify-between gap-2"><span>• <strong>PRO ภาค ก+ข ไม่อั้น + OMR 2B + PDF:</strong></span><span class="font-semibold text-[#92400E] flex-shrink-0 font-num">149 / 299 / 499 ฿</span></div>
+            <div class="flex justify-between gap-2"><span>• <strong>วิชาเอก Add-on:</strong> 100 ข้อ/เอก (ปลดล็อกถาวร)</span><span class="font-semibold text-emerald-700 flex-shrink-0 font-num">149 ฿ (PRO 99 ฿)</span></div>
+            <div class="flex justify-between gap-2"><span>• <strong>ทบวันอัตโนมัติ:</strong> ซื้อเพิ่มระบบทบวันต่อจากวันหมดอายุเดิมให้ทันที</span><span class="font-semibold text-[#1D4ED8] flex-shrink-0">Zero-Loss</span></div>
           </div>
 
           <!-- Bonus PDF Delivery Instructions (Visible for 199 THB PRO — P0-3) -->
@@ -2139,7 +2151,7 @@
 
       <div class="text-center pr-8 pl-8 mb-3.5">
         <span class="inline-flex items-center gap-1 text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] px-2.5 py-0.5 rounded-full mb-1.5">
-          👑 สิทธิ์เฉพาะแพ็ก PRO 199 ฿
+          👑 สิทธิ์เฉพาะสมาชิก KruRank PRO
         </span>
         <h3 id="mockPreviewTitle" class="font-extrabold text-lg text-[#0F172A] leading-snug">
           ⏱️ ห้องสอบจำลองเสมือนจริง (จับเวลา)
@@ -2200,7 +2212,7 @@
       </div>
 
       <p class="text-[11px] text-center text-[#78350F] bg-[#FEF9EF] border border-[#FDE68A] rounded-xl px-3 py-2 mb-3 leading-relaxed">
-        ปลดล็อกได้ด้วย <strong>แพ็ก KruRank PRO 199 ฿</strong> (ทำข้อสอบไม่อั้น + ห้องสอบจำลองจับเวลา + แถมฟรีชีต 10 จุดหลอก PDF)
+        ปลดล็อกได้ด้วย <strong>แพ็ก KruRank PRO (เริ่ม 149 ฿)</strong> (ทำข้อสอบไม่อั้น + ห้องสอบจำลองจับเวลา + แถมฟรีชีต 10 จุดหลอก PDF)
       </p>
 
       <div class="space-y-2">
@@ -2210,7 +2222,7 @@
         </button>
         <button type="button" onclick="proceedToProFromMockPreview()" class="touch-btn w-full min-h-[46px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-sm py-2.5 px-4 rounded-xl shadow-xs flex items-center justify-center gap-2">
           <span aria-hidden="true">👑</span>
-          <span>ปลดล็อกด้วยแพ็ก PRO 199 ฿</span>
+          <span>ปลดล็อกด้วยแพ็ก PRO (เริ่ม 149 ฿)</span>
         </button>
         <button type="button" onclick="closeMockPreviewModal()" class="touch-btn w-full min-h-[40px] bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] font-semibold text-xs py-2 px-4 rounded-xl">
           ไว้ก่อน กลับไปซ้อมโหมดปกติ
@@ -2513,12 +2525,12 @@
             <div>
               <div class="font-extrabold text-sm text-[#0F172A]">ทดลอง Mini Mock 5 ข้อครบแล้ว — พร้อมลุยสนามใหญ่หรือยังครับ?</div>
               <p class="text-xs text-[#78350F] mt-0.5 leading-relaxed">
-                อัปเกรด <strong>แพ็ก KruRank PRO 199 ฿</strong> เพื่อปลดล็อกห้องสอบจำลองเต็มรูปแบบ (ครบแกนหลัก 520 ข้อ: ภาค ก ครบ 4 วิชา + ภาค ข วิชาการศึกษา) + ทำข้อสอบไม่อั้น + แถมฟรีชีต 10 จุดหลอก (PDF)
+                อัปเกรด <strong>แพ็ก KruRank PRO (เริ่ม 149 ฿)</strong> เพื่อปลดล็อกห้องสอบจำลองเต็มรูปแบบ (ครบแกนหลัก 520 ข้อ: ภาค ก ครบ 4 วิชา + ภาค ข วิชาการศึกษา) + ทำข้อสอบไม่อั้น + แถมฟรีชีต 10 จุดหลอก (PDF)
               </p>
             </div>
           </div>
-          <button type="button" onclick="closeMock(false); openProModal(199);" class="touch-btn w-full min-h-[46px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-sm py-2.5 px-4 rounded-xl shadow-xs flex items-center justify-center gap-1.5">
-            <span>👑 ปลดล็อกห้องสอบเต็มรูปแบบ (PRO 199 ฿)</span>
+          <button type="button" onclick="closeMock(false); openProModal();" class="touch-btn w-full min-h-[46px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-sm py-2.5 px-4 rounded-xl shadow-xs flex items-center justify-center gap-1.5">
+            <span>👑 ปลดล็อกห้องสอบเต็มรูปแบบ (PRO เริ่ม 149 ฿)</span>
           </button>
         </div>
 
@@ -2890,11 +2902,11 @@
         <div class="text-4xl" aria-hidden="true">🛡️</div>
         <h4 class="font-extrabold text-base text-[#0F172A]">สิทธิ์ท้าสู้บอสฟรีวันนี้ครบ 1 รอบแล้ว!</h4>
         <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-          สมาชิกฟรีท้าสู้บอสได้วันละ 1 รอบ — อัปเกรด <strong>KruRank PRO (199 ฿ โปรเปิดตัว)</strong> เพื่อท้าตีบอสจุดหลอกได้<strong>ไม่จำกัดรอบ</strong> + ซ้อมไม่อั้น ภาค ก+ข + ห้องสอบจำลอง OMR 2B ครับ!
+          สมาชิกฟรีท้าสู้บอสได้วันละ 1 รอบ — อัปเกรด <strong>KruRank PRO (เริ่ม 149 ฿)</strong> เพื่อท้าตีบอสจุดหลอกได้<strong>ไม่จำกัดรอบ</strong> + ซ้อมไม่อั้น ภาค ก+ข + ห้องสอบจำลอง OMR 2B ครับ!
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
           <button type="button" onclick="closeBossRaid(); openProModal();" class="touch-btn min-h-[46px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-sm py-2.5 px-4 rounded-xl shadow-sm">
-            👑 อัปเกรด PRO 199 ฿
+            👑 อัปเกรด PRO เริ่ม 149 ฿
           </button>
           <button type="button" onclick="closeBossRaid()" class="touch-btn min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] text-[#475569] font-bold text-sm py-2.5 px-4 rounded-xl">
             ไว้มาสู้ใหม่พรุ่งนี้
@@ -3069,7 +3081,13 @@
     let userCredits = 0; // Server-authoritative only (never trust tampered localStorage for guests)
     let userStreak = 5;
     let isUserPro = false;
-    let selectedAmount = 199;
+    const KRURANK_PRO_PLANS = {
+      pro_149: { id: 'pro_149', amount: 149, days: 30, label: 'PRO 30 วัน' },
+      pro_299: { id: 'pro_299', amount: 299, days: 90, label: 'PRO 90 วัน (คุ้มสุด)' },
+      pro_499: { id: 'pro_499', amount: 499, days: 365, label: 'PRO 365 วัน' },
+    };
+    let selectedProPlanKey = 'pro_299';
+    let selectedAmount = 299;
     let currentLeaderboardFilter = 'all';
     let currentLeaderboardMode = 'battle';
     let answeredCurrent = false;
@@ -5219,6 +5237,27 @@
       }
     }
 
+    function getActiveBaseProPlan() {
+      return KRURANK_PRO_PLANS[selectedProPlanKey] || KRURANK_PRO_PLANS.pro_299;
+    }
+
+    function updateProPlanCardsVisual() {
+      Object.keys(KRURANK_PRO_PLANS).forEach((k) => {
+        const el = document.getElementById('plan-' + k);
+        if (!el) return;
+        const isSel = k === selectedProPlanKey;
+        el.className = isSel
+          ? 'touch-btn border-2 border-[#F59E0B] bg-[#FEF9EF] p-2.5 rounded-2xl shadow-sm relative text-center transition-all flex flex-col items-center justify-between'
+          : 'touch-btn border-2 border-[#E2E8F0] bg-white hover:border-[#F59E0B]/60 p-2.5 rounded-2xl relative text-center transition-all flex flex-col items-center justify-between';
+      });
+      const basePlan = getActiveBaseProPlan();
+      const bumpDesc = document.getElementById('proMajorBumpDesc');
+      if (bumpDesc) {
+        const bundleAmt = basePlan.amount + 99;
+        bumpDesc.innerHTML = `โอนครั้งเดียว <strong class="text-[#0F172A] font-num">${bundleAmt} ฿</strong> — ปลดล็อก ${basePlan.label} + คลังวิชาเอก (100 ข้อ) ทันที`;
+      }
+    }
+
     function toggleProMajorBump() {
       const chk = document.getElementById('proMajorBumpCheckbox');
       const sel = document.getElementById('proMajorBumpSelect');
@@ -5226,7 +5265,8 @@
       if (sel && sel.value) proMajorBumpKey = sel.value;
       updateProMajorBumpVisual();
       if (!activeMajorPurchaseKey && selectedAmount !== 59) {
-        const nextAmount = proMajorBumpChecked ? 298 : 199;
+        const basePlan = getActiveBaseProPlan();
+        const nextAmount = proMajorBumpChecked ? basePlan.amount + 99 : basePlan.amount;
         selectedAmount = nextAmount;
         document.getElementById('payAmountText').innerText = nextAmount.toFixed(2);
         renderPlanDetails(nextAmount);
@@ -5244,14 +5284,16 @@
       }
       updateProMajorBumpVisual();
       if (!activeMajorPurchaseKey && selectedAmount !== 59 && proMajorBumpChecked) {
-        selectedAmount = 298;
-        document.getElementById('payAmountText').innerText = (298).toFixed(2);
-        renderPlanDetails(298);
-        generateQrCode(298);
+        const basePlan = getActiveBaseProPlan();
+        const nextAmount = basePlan.amount + 99;
+        selectedAmount = nextAmount;
+        document.getElementById('payAmountText').innerText = nextAmount.toFixed(2);
+        renderPlanDetails(nextAmount);
+        generateQrCode(nextAmount);
       }
     }
 
-    function openProModal() {
+    function openProModal(preferredPlan) {
       activeMajorPurchaseKey = null;
       proMajorBumpChecked = false;
       const profileKey = MAJOR_TO_SELECT_KEY[candidateMajor];
@@ -5260,10 +5302,13 @@
       }
       const grid = document.getElementById('proPlanSelectorGrid');
       if (grid) grid.classList.remove('hidden');
-      selectedAmount = 199;
+      const nextPlanKey = (typeof preferredPlan === 'string' && KRURANK_PRO_PLANS[preferredPlan])
+        ? preferredPlan
+        : (preferredPlan === 149 ? 'pro_149' : preferredPlan === 499 ? 'pro_499' : 'pro_299');
+      selectedProPlanKey = nextPlanKey;
       document.getElementById('proModal').classList.remove('hidden');
       document.getElementById('proModal').classList.add('flex');
-      selectPlan(199);
+      selectPlan(nextPlanKey);
       updateProModalAuthGate();
     }
 
@@ -5372,37 +5417,38 @@
         if (lineText) lineText.innerText = 'สั่งเติมเครดิต 59 ฿ ทาง LINE OA (@deu6776s)';
         if (step3Text) step3Text.innerText = 'ชั้นที่ 5: เติมเครดิต +100 ข้อ & แจ้งเตือนครูอ้น...';
       } else {
-        const isBundle = amount === 298 && proMajorBumpChecked && proMajorBumpKey;
+        const basePlan = getActiveBaseProPlan();
+        const isBundle = proMajorBumpChecked && proMajorBumpKey && amount === basePlan.amount + 99;
         const bundleLabel = isBundle ? (MAJOR_ADDON_LABELS[proMajorBumpKey] || 'วิชาเอกที่เลือก') : '';
         if (iconEl) {
-          iconEl.innerText = isBundle ? '👑' : '👑';
+          iconEl.innerText = '👑';
           iconEl.className = 'w-12 h-12 mx-auto rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center text-2xl mb-2';
         }
-        if (titleEl) titleEl.innerText = isBundle ? 'KruRank PRO + วิชาเอก (จบในสลิปเดียว)' : 'อัปเกรด KruRank PRO';
+        if (titleEl) titleEl.innerText = isBundle ? `KruRank ${basePlan.label} + วิชาเอก` : `อัปเกรด KruRank ${basePlan.label}`;
         if (subtitleEl) {
           subtitleEl.innerText = isBundle
-            ? `ราคาเปิดตัว 298 ฿ (หลังเปิดตัว 598 ฿): PRO ไม่อั้น + ${bundleLabel} (100 ข้อ)`
-            : 'ราคาเปิดตัว 199 ฿ (หลังเปิดตัว 399 ฿ + วิชาเอก 199 ฿)';
+            ? `โอนครั้งเดียว ${amount} ฿: PRO ${basePlan.days} วัน + ${bundleLabel} (100 ข้อ ปลดล็อกถาวร)`
+            : `${basePlan.amount} ฿ (${basePlan.days} วัน): ซ้อมไม่อั้น ภาค ก+ข + ห้องสอบจำลอง OMR 2B + ชีต 10 จุดหลอก PDF`;
           subtitleEl.className = isBundle
             ? 'text-xs text-[#1D4ED8] font-bold mt-0.5'
-            : 'text-xs text-rose-700 font-bold mt-0.5';
+            : 'text-xs text-[#92400E] font-bold mt-0.5';
         }
         if (perksEl) {
           const bundlePerkHtml = isBundle
             ? `<div class="flex items-start gap-2 bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl p-2 text-[#1E3A8A]">
                 <span class="text-[#2563EB] font-extrabold">🎓</span>
-                <span><strong>ปลดล็อกพร้อมกันทันที:</strong> คลังข้อสอบ <strong>${bundleLabel} (100 ข้อ)</strong> + ห้องสอบจำลองเฉพาะวิชาเอก (ประหยัด 300 ฿ จากราคาเต็ม 598 ฿)</span>
+                <span><strong>ปลดล็อกพร้อมกันทันที:</strong> คลังข้อสอบ <strong>${bundleLabel} (100 ข้อ)</strong> + ห้องสอบจำลองเฉพาะวิชาเอก (ประหยัด 50 ฿ จากปกติ 149 ฿)</span>
               </div>`
             : '';
           perksEl.innerHTML = `
             ${bundlePerkHtml}
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อกทำข้อสอบแกนหลัก <strong>ไม่อั้น</strong> (ภาค ก ครบ 4 วิชา 420 ข้อ + ภาค ข วิชาการศึกษา 100 ข้อ รวม 520 ข้อ) ตลอดฤดูกาลสอบ 2569–2570</span>
+              <span>ปลดล็อกทำข้อสอบแกนหลัก <strong>ไม่อั้น ${basePlan.days} วัน</strong> (ภาค ก ครบ 4 วิชา 420 ข้อ + ภาค ข วิชาการศึกษา 100 ข้อ รวม 520 ข้อ)</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
-              <span>ปลดล็อก <strong>ห้องสอบจำลองเสมือนจริง (จับเวลา)</strong> พร้อมสรุปคะแนนแยกหมวด</span>
+              <span>ปลดล็อก <strong>ห้องสอบจำลองเสมือนจริง OMR 2B</strong> + ดวล 1v1 ไม่อั้น + ถามพี่เหมียว AI ได้ถึง 80 ครั้ง/วัน</span>
             </div>
             <div class="flex items-start gap-2">
               <span class="text-emerald-700 font-extrabold">✓</span>
@@ -5418,14 +5464,14 @@
         if (lineBtn) {
           lineBtn.href = 'https://line.me/R/oaMessage/%40deu6776s/?' + encodeURIComponent(
             isBundle
-              ? `สวัสดีครับครูอ้น สนใจสมัคร KruRank PRO + ${bundleLabel} (298 บาท) ครับ 🙏`
-              : 'สวัสดีครับครูอ้น สนใจสมัคร KruRank PRO โปรเปิดตัว 199 บาทครับ 🙏'
+              ? `สวัสดีครับครูอ้น สนใจสมัคร KruRank ${basePlan.label} + ${bundleLabel} (${amount} บาท) ครับ 🙏`
+              : `สวัสดีครับครูอ้น สนใจสมัคร KruRank ${basePlan.label} (${basePlan.amount} บาท) ครับ 🙏`
           );
         }
-        if (lineText) lineText.innerText = isBundle ? 'สั่งซื้อแพ็ก PRO + วิชาเอก 298 ฿ ทาง LINE OA (@deu6776s)' : 'สั่งซื้อแพ็ก PRO 199 ฿ ทาง LINE OA (@deu6776s)';
+        if (lineText) lineText.innerText = isBundle ? `สั่งซื้อแพ็ก PRO + วิชาเอก ${amount} ฿ ทาง LINE OA (@deu6776s)` : `สั่งซื้อแพ็ก ${basePlan.label} (${basePlan.amount} ฿) ทาง LINE OA (@deu6776s)`;
         if (step3Text) step3Text.innerText = isBundle
-          ? `ชั้นที่ 5: บันทึกสิทธิ์ PRO + ปลดล็อก${bundleLabel}ลงบัญชี Supabase ทันที`
-          : 'ชั้นที่ 5: บันทึกสิทธิ์ PRO & แจ้งเตือนครูอ้น...';
+          ? `ชั้นที่ 5: บันทึกสิทธิ์ PRO (${basePlan.days} วัน) + ปลดล็อก${bundleLabel}ลงบัญชี Supabase ทันที`
+          : `ชั้นที่ 5: บันทึกสิทธิ์ PRO (${basePlan.days} วัน) & แจ้งเตือนครูอ้น...`;
       }
 
       if (currentSlipDataUrl && cloudUser) {
@@ -5508,8 +5554,13 @@
       document.getElementById('slipFileInput').click();
     }
 
-    function selectPlan() {
-      selectedAmount = proMajorBumpChecked ? 298 : 199;
+    function selectPlan(planKey) {
+      if (typeof planKey === 'string' && KRURANK_PRO_PLANS[planKey]) {
+        selectedProPlanKey = planKey;
+      }
+      const basePlan = getActiveBaseProPlan();
+      selectedAmount = proMajorBumpChecked ? basePlan.amount + 99 : basePlan.amount;
+      updateProPlanCardsVisual();
       syncProMajorBumpOptions();
       document.getElementById('payAmountText').innerText = selectedAmount.toFixed(2);
       renderPlanDetails(selectedAmount);
@@ -5520,7 +5571,7 @@
     const qrPreloadCache = {};
 
     function preloadQrCodes() {
-      [199, 298].forEach(amt => {
+      [149, 299, 499, 398].forEach(amt => {
         const img = new Image();
         img.src = `https://promptpay.io/${PROMPTPAY_NUMBER}/${amt}.png`;
         qrPreloadCache[amt] = img;
@@ -5758,12 +5809,14 @@
       try {
         const formData = new FormData();
         formData.append('slip', currentSlipFile);
-        const isProBundleSubmit = !activeMajorPurchaseKey && selectedAmount === 298 && proMajorBumpChecked && proMajorBumpKey;
+        const basePlan = getActiveBaseProPlan();
+        const isProBundleSubmit = !activeMajorPurchaseKey && selectedAmount === basePlan.amount + 99 && proMajorBumpChecked && proMajorBumpKey;
+        const bundleTierNum = basePlan.amount;
         const submitPlanKey = activeMajorPurchaseKey
           ? `major_${activeMajorPurchaseKey}`
           : isProBundleSubmit
-          ? `pro_bundle_${proMajorBumpKey}`
-          : (selectedAmount === 59 ? 'credits_59' : 'pro_199');
+          ? `pro_bundle_${bundleTierNum}_${proMajorBumpKey}`
+          : (selectedAmount === 59 ? 'credits_59' : basePlan.id);
         formData.append('plan', submitPlanKey);
 
         const res = await fetch('/api/krurank/verify-slip', {
@@ -6423,7 +6476,7 @@
 
     function openMockPreviewModal() {
       const m = document.getElementById('mockPreviewModal');
-      if (!m) { openProModal(199); return; }
+      if (!m) { openProModal(); return; }
       m.classList.remove('hidden');
       m.classList.add('flex');
     }
@@ -6437,7 +6490,7 @@
 
     function proceedToProFromMockPreview() {
       closeMockPreviewModal();
-      openProModal(199);
+      openProModal();
     }
 
     function openFreeMiniMockSetup() {
@@ -7934,7 +7987,7 @@
           }
           if (data?.code === 'BATTLE_TICKETS_EXHAUSTED') {
             showToast(data.error, 'warning');
-            openProModal(199);
+            openProModal();
             return;
           }
           showToast(data?.error || 'เริ่มการประลองไม่สำเร็จ กรุณาลองใหม่', 'warning');

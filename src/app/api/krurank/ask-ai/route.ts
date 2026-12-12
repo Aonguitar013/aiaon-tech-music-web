@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
-import { getTodayDateStr } from "@/utils/krurank/quotaCookie";
+import { getTodayDateStr, isProActive } from "@/utils/krurank/quotaCookie";
 
 export const runtime = "nodejs";
 
@@ -124,10 +124,10 @@ export async function POST(req: NextRequest) {
 
     const { data: profile } = await supabase
       .from("krurank_profiles")
-      .select("is_pro")
+      .select("is_pro, stats_json")
       .eq("user_id", user.id)
-      .maybeSingle<{ is_pro: boolean }>();
-    const isPro = Boolean(profile?.is_pro);
+      .maybeSingle<{ is_pro: boolean; stats_json?: unknown }>();
+    const isPro = isProActive(profile);
 
     const rl = checkAiRateLimit(user.id, isPro);
     if (!rl.allowed) {

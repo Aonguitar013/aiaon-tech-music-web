@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { getKruRankAdminWriter } from "@/utils/krurank/adminClient";
-import { getThaiDateKey } from "@/utils/krurank/quotaCookie";
+import {
+  computeStackedProExpiry,
+  getProDaysLeft,
+  getThaiDateKey,
+  isProActive,
+} from "@/utils/krurank/quotaCookie";
 import {
   executeSlipVerification,
   pendingOrders,
@@ -13,21 +18,38 @@ import {
 } from "@/data/krurank/majors";
 
 const PLAN_CONFIG = {
-  credits_59: {
-    amount: 59,
-    title: "KruRank เติมเครดิตซ้อมเพิ่ม +100 ข้อ",
-    creditsBonus: 100,
-    unlockPro: false,
-  },
-  pro_199: {
-    amount: 199,
-    title: "KruRank PRO ปลดล็อกไม่อั้น + ห้องสอบจำลองจับเวลา",
+  pro_149: {
+    amount: 149,
+    days: 30,
+    title: "KruRank PRO 30 วัน (ภาค ก + ภาค ข 520 ข้อ + ห้องสอบจำลอง OMR 2B + ชีต 10 จุดหลอก PDF)",
     creditsBonus: 0,
     unlockPro: true,
+  },
+  pro_299: {
+    amount: 299,
+    days: 90,
+    title: "KruRank PRO 90 วัน — แพ็กเกจแนะนำ คุ้มสุด! (ภาค ก + ภาค ข 520 ข้อ + ห้องสอบจำลอง OMR 2B + ชีต 10 จุดหลอก PDF)",
+    creditsBonus: 0,
+    unlockPro: true,
+  },
+  pro_499: {
+    amount: 499,
+    days: 365,
+    title: "KruRank PRO 365 วัน (ซ้อมยาวตลอดปีสอบครูผู้ช่วย + ห้องสอบจำลอง OMR 2B + ชีต 10 จุดหลอก PDF)",
+    creditsBonus: 0,
+    unlockPro: true,
+  },
+  credits_59: {
+    amount: 59,
+    days: 0,
+    title: "KruRank เติมเครดิตซ้อมเพิ่ม +100 ข้อ (Legacy)",
+    creditsBonus: 100,
+    unlockPro: false,
   },
 } as const;
 
 type PlanKey = keyof typeof PLAN_CONFIG;
+type ProPlanKey = "pro_149" | "pro_299" | "pro_499";
 
 const MAX_SLIP_BYTES = 6 * 1024 * 1024; // 6 MB
 
@@ -69,11 +91,18 @@ export async function POST(req: NextRequest) {
 
     const rawPlan = String(formData.get("plan") || "").trim();
     const isMajorPlan = rawPlan.startsWith("major_");
-    const isProBundlePlan = rawPlan.startsWith("pro_bundle_");
+    const proBundleMatch = /^pro_bundle_(?:(149|299|499)_)?(.+)$/.exec(rawPlan);
+    const isProBundlePlan = Boolean(proBundleMatch);
+    const bundleTierKey: ProPlanKey =
+      proBundleMatch?.[1] === "149"
+        ? "pro_149"
+        : proBundleMatch?.[1] === "499"
+        ? "pro_499"
+        : "pro_299";
     const majorSpec = isMajorPlan
       ? getMajorSpecByKey(rawPlan.replace(/^major_/, ""))
-      : isProBundlePlan
-      ? getMajorSpecByKey(rawPlan.replace(/^pro_bundle_/, ""))
+      : proBundleMatch
+      ? getMajorSpecByKey(proBundleMatch[2])
       : undefined;
 
     if (!isMajorPlan && !isProBundlePlan && !(rawPlan in PLAN_CONFIG)) {
@@ -82,7 +111,7 @@ export async function POST(req: NextRequest) {
           success: false,
           verified: false,
           status: "invalid_plan",
-          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือก 59 ฿, 199 ฿, 298 ฿ หรือแพ็กวิชาเอกใหม่อีกครั้งครับ",
+          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือก 149 ฿ (30 วัน), 299 ฿ (90 วัน), 499 ฿ (365 วัน) หรือแพ็กวิชาเอกใหม่อีกครั้งครับ",
         },
         { status: 400 }
       );
@@ -111,11 +140,13 @@ export async function POST(req: NextRequest) {
         stats_json?: Record<string, unknown> | null;
       }>();
 
-    const userIsCurrentlyPro = Boolean(preExisting?.is_pro);
+    const userIsCurrentlyPro = isProActive(preExisting);
+    const baseBundlePlan = PLAN_CONFIG[bundleTierKey];
     const plan = isProBundlePlan && majorSpec
       ? {
-          amount: PLAN_CONFIG.pro_199.amount + majorSpec.pricePro,
-          title: `KruRank PRO + ${majorSpec.label}`,
+          amount: baseBundlePlan.amount + majorSpec.pricePro,
+          days: baseBundlePlan.days,
+          title: `KruRank PRO ${baseBundlePlan.days} วัน + ${majorSpec.label}`,
           creditsBonus: 0,
           unlockPro: true,
           unlockMajorKey: majorSpec.key as MajorAddonKey,
@@ -123,6 +154,7 @@ export async function POST(req: NextRequest) {
       : majorSpec
       ? {
           amount: userIsCurrentlyPro ? majorSpec.pricePro : majorSpec.priceRegular,
+          days: 0,
           title: `KruRank Add-on ${majorSpec.label}`,
           creditsBonus: 0,
           unlockPro: false,
@@ -221,12 +253,24 @@ export async function POST(req: NextRequest) {
       const nextUnlockedMajors: MajorAddonKey[] = plan.unlockMajorKey
         ? Array.from(new Set([...existingMajors, plan.unlockMajorKey]))
         : existingMajors;
-      const nextStatsJson = {
+      const nextProExpiresAt =
+        plan.unlockPro && plan.days > 0
+          ? computeStackedProExpiry(existing, plan.days)
+          : undefined;
+      const nextStatsJson: Record<string, unknown> = {
         ...(existing?.stats_json && typeof existing.stats_json === "object"
           ? existing.stats_json
           : { answered: 0, correct: 0, streak: 1 }),
         unlocked_majors: nextUnlockedMajors,
+        ...(nextProExpiresAt
+          ? {
+              proExpiresAt: nextProExpiresAt,
+              lastProPlan: planKey,
+            }
+          : {}),
       };
+      const updatedProfileLike = { is_pro: nextIsPro, stats_json: nextStatsJson };
+      const proDaysLeft = getProDaysLeft(updatedProfileLike);
 
       if (existing) {
         const { error: updateErr } = await dbWriter
@@ -287,17 +331,19 @@ export async function POST(req: NextRequest) {
         status: "approved",
         plan: planKey,
         is_pro: nextIsPro,
+        pro_expires_at: nextProExpiresAt ?? null,
+        pro_days_left: proDaysLeft,
         credits: nextCredits,
         unlocked_majors: nextUnlockedMajors,
         transRef: verification.transRef || "",
         bankName: verification.bankName || "",
         actualSlipAmount: verification.actualSlipAmount || plan.amount,
         message: isProBundlePlan && majorSpec
-          ? `👑🎓 ขอบคุณที่สมัคร KruRank PRO + ${majorSpec.label} นะครับ! ครูอ้นเปิดสิทธิ์ซ้อมไม่อั้น ภาค ก+ข + วิชาเอก + ห้องสอบจำลอง + ชีต 10 จุดหลอก PDF ให้ครบแล้ว ขอให้สอบได้บรรจุสมความตั้งใจนะคุณครู!`
+          ? `👑🎓 ขอบคุณที่สมัคร KruRank PRO (${plan.days} วัน) + ${majorSpec.label} นะครับ! เปิดสิทธิ์ซ้อมไม่อั้น ภาค ก+ข + วิชาเอก + ห้องสอบจำลอง OMR 2B + ชีต 10 จุดหลอก PDF ให้ครบแล้ว (คงเหลือ ${proDaysLeft ?? plan.days} วัน) ขอให้สอบได้บรรจุสมความตั้งใจนะคุณครู!`
           : majorSpec
           ? `🎓 ขอบคุณที่ปลดล็อก${majorSpec.label}นะครับ! ซ้อมข้อสอบวิชาเอก + ห้องสอบจำลองวิชาเอกได้ไม่อั้นแล้ว ขอให้สอบได้บรรจุสมความตั้งใจนะคุณครู!`
           : plan.unlockPro
-          ? "👑 ขอบคุณที่สมัคร KruRank PRO นะครับ! ครูอ้นเปิดสิทธิ์ซ้อมไม่อั้น + ห้องสอบจำลอง + ชีต 10 จุดหลอก PDF ให้แล้ว ขอให้สอบได้บรรจุสมความตั้งใจนะคุณครู!"
+          ? `👑 ขอบคุณที่สมัคร KruRank PRO (${plan.days} วัน) นะครับ! เปิดสิทธิ์ซ้อมไม่อั้น ภาค ก+ข + ห้องสอบจำลอง OMR 2B + ชีต 10 จุดหลอก PDF ให้แล้ว (คงเหลือ ${proDaysLeft ?? plan.days} วัน) ขอให้สอบได้บรรจุสมความตั้งใจนะคุณครู!`
           : "⚡ ขอบคุณที่เติมเครดิต +100 ข้อครับ! ครูอ้นขอเป็นกำลังใจให้ ขอให้สอบได้บรรจุนะคุณครู!",
       });
     }

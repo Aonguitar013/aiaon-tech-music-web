@@ -122,7 +122,7 @@ export function getDivisionByRp(rp: number): ICProDivision {
 }
 
 export interface ICProPlan {
-  id: "pro_149" | "pro_299" | "pro_499";
+  id: "pro_199" | "pro_399" | "pro_699";
   label: string;
   priceThb: number;
   days: number;
@@ -131,9 +131,9 @@ export interface ICProPlan {
 }
 
 export const ICPRO_PRO_PLANS: readonly ICProPlan[] = [
-  { id: "pro_149", label: "PRO 30 วัน", priceThb: 149, days: 30, cardTier: "jade" },
-  { id: "pro_299", label: "PRO 90 วัน", priceThb: 299, days: 90, cardTier: "silver", highlight: true },
-  { id: "pro_499", label: "PRO 365 วัน", priceThb: 499, days: 365, cardTier: "gold" },
+  { id: "pro_199", label: "PRO 30 วัน", priceThb: 199, days: 30, cardTier: "jade" },
+  { id: "pro_399", label: "PRO 90 วัน", priceThb: 399, days: 90, cardTier: "silver", highlight: true },
+  { id: "pro_699", label: "PRO 365 วัน", priceThb: 699, days: 365, cardTier: "gold" },
 ] as const;
 
 export function getProPlanById(planId: string): ICProPlan | undefined {

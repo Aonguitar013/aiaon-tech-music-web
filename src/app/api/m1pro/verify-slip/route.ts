@@ -20,15 +20,15 @@ const PLAN_CONFIG = {
     creditsBonus: 0,
     unlockPro: true,
   },
-  pro_199: {
-    amount: 199,
+  pro_249: {
+    amount: 249,
     addDays: 90,
     title: "M1Pro PRO 90 วัน — แพ็กเกจแนะนำ คุ้มสุด! (ปลดล็อกไม่อั้น + ห้องสอบจำลอง OMR 2B + เฉลย 4 มิติ)",
     creditsBonus: 0,
     unlockPro: true,
   },
-  pro_399: {
-    amount: 399,
+  pro_499: {
+    amount: 499,
     addDays: 365,
     title: "M1Pro PRO 365 วัน (ซ้อมยาวตลอดปีสอบเข้า ม.1 + ห้องสอบจำลอง OMR 2B + เฉลย 4 มิติ)",
     creditsBonus: 0,
@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
           success: false,
           verified: false,
           status: "invalid_plan",
-          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือกแพ็กเกจ 99 ฿, 199 ฿ หรือ 399 ฿ ใหม่อีกครั้งครับ",
+          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือกแพ็กเกจ 99 ฿, 249 ฿ หรือ 499 ฿ ใหม่อีกครั้งครับ",
         },
         { status: 400 }
       );
