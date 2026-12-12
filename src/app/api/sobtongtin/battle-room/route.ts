@@ -96,7 +96,7 @@ function getPoolBySubject(subject: string): SobTongtinQuestion[] {
   switch (subject) {
     case "local_law":
     case "partA_law":
-      return CORE_QUESTIONS.filter((q) => q.category === "ภาค ก (กฎหมาย)");
+      return CORE_QUESTIONS.filter((q) => q.category === "ภาค ก (กฎหมายท้องถิ่น)");
     case "general_ability":
     case "partA_analytical":
       return CORE_QUESTIONS.filter((q) => q.category === "ภาค ก (ความสามารถทั่วไป)");

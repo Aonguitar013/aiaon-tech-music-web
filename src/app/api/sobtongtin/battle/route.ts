@@ -178,7 +178,6 @@ interface MatchTokenPayload {
 function getSigningKey(): Buffer {
   const seed =
     process.env.SOBTONGTIN_QUOTA_SECRET ||
-    process.env.KRURANK_QUOTA_SECRET ||
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
     "sobtongtin-battle-dev";
@@ -275,12 +274,12 @@ function signChallengeCode(payload: ChallengePayload): string {
     .update(`duel:${b64}`)
     .digest("base64url")
     .slice(0, 16);
-  return `GPD-${b64}.${sig}`;
+  return `STD-${b64}.${sig}`;
 }
 
 function verifyChallengeCode(raw: string): ChallengePayload | null {
   const trimmed = String(raw || "").trim();
-  const clean = trimmed.startsWith("GPD-") ? trimmed.slice(4) : trimmed;
+  const clean = trimmed.startsWith("STD-") || trimmed.startsWith("GPD-") ? trimmed.slice(4) : trimmed;
   if (!clean || !clean.includes(".")) return null;
   const idx = clean.lastIndexOf(".");
   const b64 = clean.slice(0, idx);
@@ -332,32 +331,32 @@ function computeSpeedPoints(isCorrect: boolean, elapsedMs: number, extraTimeMs =
   return 500 + Math.round(500 * speedRatio);
 }
 
-// 5-Tier Adult Civil-Service Exam Opponents (สำนักงาน ท้องถิ่น ภาค ก (อปท.))
+// 5-Tier Adult Civil-Service Exam Opponents (สนามสอบท้องถิ่น กสถ. ภาค ก)
 const GHOST_OPPONENTS_BY_DIV: Record<number, Array<{ name: string; avatar: string }>> = {
   5: [
-    { name: "ผู้เข้าสอบ ท้องถิ่น e-Exam", avatar: "📘" },
-    { name: "บัณฑิตเตรียมสอบภาค ก", avatar: "🎓" },
-    { name: "สายซ้อม ท้องถิ่น รอบ Paper", avatar: "📝" },
-    { name: "ผู้เตรียมสอบรอบแรก", avatar: "🎯" },
+    { name: "ผู้เตรียมสอบท้องถิ่น ภาค ก", avatar: "📘" },
+    { name: "สายทั่วไป (ปวช./ปวส.) อปท.", avatar: "🎓" },
+    { name: "สายซ้อมท้องถิ่น รอบแรก", avatar: "📝" },
+    { name: "นักวิเคราะห์ฝึกหัด อปท.", avatar: "🎯" },
   ],
   4: [
-    { name: "สายแข็งคิดวิเคราะห์", avatar: "📐" },
-    { name: "สายแม่นภาษาไทย", avatar: "📖" },
-    { name: "สายคล่องภาษาอังกฤษ", avatar: "🌐" },
+    { name: "สายแข็งความสามารถทั่วไป", avatar: "📐" },
+    { name: "สายแม่นภาษาไทย กสถ.", avatar: "📖" },
+    { name: "สายคล่องภาษาอังกฤษ อปท.", avatar: "🌐" },
   ],
   3: [
-    { name: "ตัวเต็งผ่านภาค ก รอบเดียว", avatar: "⭐" },
-    { name: "สายแม่นกฎหมาย 6 ฉบับ", avatar: "⚖️" },
+    { name: "ตัวเต็งผ่านภาค ก ท้องถิ่น", avatar: "⭐" },
+    { name: "สายแม่นกฎหมายท้องถิ่น 11 ฉบับ", avatar: "⚖️" },
     { name: "นักวิเคราะห์นโยบายและแผน", avatar: "🏅" },
   ],
   2: [
-    { name: "ท็อปคะแนน ท้องถิ่น ป.ตรี", avatar: "💎" },
-    { name: "สายแข็ง ท้องถิ่น ป.โท", avatar: "🏛️" },
-    { name: "ตัวเต็งผ่าน 3 หมวดรวด", avatar: "🎖️" },
+    { name: "ท็อปคะแนนสายวิชาการ อปท.", avatar: "💎" },
+    { name: "ตัวเต็งครูผู้ช่วย อปท.", avatar: "🏛️" },
+    { name: "ตัวเต็งผ่านรวม ≥60% ครบ 4 วิชา", avatar: "🎖️" },
   ],
   1: [
     { name: "อันดับ 1 ทำเนียบ ท้องถิ่น", avatar: "👑" },
-    { name: "ครูอ้น AI (โค้ชติวสอบ ท้องถิ่น)", avatar: "🏆" },
+    { name: "ครูอ้น AI (โค้ชติวสอบท้องถิ่น)", avatar: "🏆" },
     { name: "แชมป์ทำเนียบ SobTongtin", avatar: "🌟" },
   ],
 };
@@ -452,7 +451,7 @@ function getPoolBySubject(subject: string): readonly SobTongtinQuestion[] {
   switch (subject) {
     case "local_law":
     case "partA_law":
-      return CORE_QUESTIONS.filter((q) => q.category === "ภาค ก (กฎหมาย)");
+      return CORE_QUESTIONS.filter((q) => q.category === "ภาค ก (กฎหมายท้องถิ่น)");
     case "general_ability":
     case "partA_analytical":
       return CORE_QUESTIONS.filter((q) => q.category === "ภาค ก (ความสามารถทั่วไป)");
@@ -565,7 +564,7 @@ export async function POST(req: NextRequest) {
     }
 
     // =====================================================
-    // ACTION 0: PREVIEW FRIEND CHALLENGE CODE (?duel=GPD-...)
+    // ACTION 0: PREVIEW FRIEND CHALLENGE CODE (?duel=STD-...)
     // =====================================================
     if (action === "preview_challenge") {
       const ch = verifyChallengeCode(String(body.challengeCode || ""));

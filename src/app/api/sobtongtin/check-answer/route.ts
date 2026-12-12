@@ -484,7 +484,7 @@ export async function POST(req: NextRequest) {
       }
 
       // Guest trial mock guard (cookie + IP)
-      let guestCookieState = !user ? readGuestQuotaCookie(req) : null;
+      const guestCookieState = !user ? readGuestQuotaCookie(req) : null;
       let nextTrialIds: number[] = [];
       if (!user && guestCookieState) {
         const trialCheck = checkAndTrackTrialMock(

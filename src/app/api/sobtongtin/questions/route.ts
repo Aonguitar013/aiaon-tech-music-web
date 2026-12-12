@@ -160,9 +160,16 @@ export async function GET(req: NextRequest) {
           break;
         case "boss_core":
         case "boss_raid": {
-          const bossPool = CORE_QUESTIONS.filter((q) => q.is_boss);
-          const fallbackPool = bossPool.length >= 10 ? bossPool : CORE_QUESTIONS.filter((q) => q.isTrap);
-          pool = shuffleCopy(fallbackPool).slice(0, 10);
+          const bossPool = shuffleCopy(CORE_QUESTIONS.filter((q) => q.is_boss));
+          if (bossPool.length >= 10) {
+            pool = bossPool.slice(0, 10);
+          } else {
+            const bossIds = new Set(bossPool.map((q) => q.id));
+            const extraTraps = shuffleCopy(
+              CORE_QUESTIONS.filter((q) => q.isTrap && !bossIds.has(q.id))
+            );
+            pool = [...bossPool, ...extraTraps].slice(0, 10);
+          }
           break;
         }
         case "mock_mini":

@@ -572,7 +572,7 @@
     }
 
     /* Native <dialog> Top-Layer Animation & Scroll Containment (Modern Web Guidance) */
-    dialog.krurank-dialog {
+    dialog.sobtongtin-dialog {
       margin: auto;
       padding: 0;
       border: none;
@@ -587,10 +587,10 @@
       transition-timing-function: ease-out;
       transition-behavior: allow-discrete;
     }
-    dialog.krurank-dialog:modal {
+    dialog.sobtongtin-dialog:modal {
       overscroll-behavior: contain;
     }
-    dialog.krurank-dialog::backdrop {
+    dialog.sobtongtin-dialog::backdrop {
       background: rgba(15, 23, 42, 0.45);
       backdrop-filter: blur(5px);
       overflow: hidden;
@@ -601,29 +601,29 @@
       transition-timing-function: ease-out;
       transition-behavior: allow-discrete;
     }
-    dialog.krurank-dialog[open] {
+    dialog.sobtongtin-dialog[open] {
       opacity: 1;
     }
-    dialog.krurank-dialog[open]::backdrop {
+    dialog.sobtongtin-dialog[open]::backdrop {
       opacity: 1;
     }
     @starting-style {
-      dialog.krurank-dialog[open] {
+      dialog.sobtongtin-dialog[open] {
         opacity: 0;
       }
-      dialog.krurank-dialog[open]::backdrop {
+      dialog.sobtongtin-dialog[open]::backdrop {
         opacity: 0;
       }
     }
     @media (prefers-reduced-motion: no-preference) {
-      dialog.krurank-dialog {
+      dialog.sobtongtin-dialog {
         transform: translateY(10px) scale(0.96);
       }
-      dialog.krurank-dialog[open] {
+      dialog.sobtongtin-dialog[open] {
         transform: translateY(0) scale(1);
       }
       @starting-style {
-        dialog.krurank-dialog[open] {
+        dialog.sobtongtin-dialog[open] {
           transform: translateY(10px) scale(0.96);
         }
       }
@@ -1193,7 +1193,7 @@
             <div class="bg-[#FAF8F5] border border-[#E2E8F0] rounded-xl p-2.5"><strong class="text-[#0F172A] block">🎯 ชี้จุดดักหลอก</strong>รู้ทันตัวลวงที่คนพลาดบ่อย</div>
             <div class="bg-[#FEF9EF] border border-[#FDE68A] rounded-xl p-2.5"><strong class="text-[#92400E] block">💡 สูตรจำด่วน</strong>คีย์เวิร์ดสั้นๆ เข้าห้องสอบ</div>
             <div class="bg-[#F5F3FF]/70 border border-[#DDD6FE] rounded-xl p-2.5"><strong class="text-[#4C1D95] block">🔑 แก่นความรู้</strong>สรุปสูตรและหลักการเข้าใจง่าย</div>
-            <div class="bg-[#FAF8F5] border border-[#E2E8F0] rounded-xl p-2.5"><strong class="text-[#0F172A] block">📌 แหล่งอ้างอิง</strong>อ้างอิงหลักสูตร สสวท. / ภาค ก (อปท.)</div>
+            <div class="bg-[#FAF8F5] border border-[#E2E8F0] rounded-xl p-2.5"><strong class="text-[#0F172A] block">📌 แหล่งอ้างอิง</strong>อ้างอิง พ.ร.บ. / หลักสูตร กสถ. ภาค ก (อปท.)</div>
           </div>
         </div>
       </div>
@@ -1563,8 +1563,8 @@
           </button>
         </div>
 
-        <!-- Tutor Sheets Recommended for Weakness (Phase 1: Math 8 Sheets) -->
-        <div id="weaknessTutorSheetsCard" class="bg-[#F0F9FF]/70 border border-[#DDD6FE] rounded-2xl p-3.5 space-y-2.5">
+        <!-- Tutor Sheets Recommended for Weakness (Hidden when tutor-sheet API is disabled) -->
+        <div id="weaknessTutorSheetsCard" class="hidden bg-[#F0F9FF]/70 border border-[#DDD6FE] rounded-2xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-xs sm:text-sm font-extrabold text-[#5B21B6] flex items-center gap-1.5">
@@ -1703,7 +1703,7 @@
         </div>
         <h3 id="proModalTitle" class="font-extrabold text-base sm:text-lg text-[#0F172A]">อัปเกรด SobTongtin PRO</h3>
         <p id="proModalSubtitle" class="text-xs text-[#92400E] font-semibold mt-0.5">
-          โปรเปิดตัว 199 ฿: ซ้อมไม่อั้น 400 ข้อ + ห้องสอบจำลอง + ตรวจเกณฑ์ผ่าน 3 หมวด ท้องถิ่น
+          โปรเปิดตัว 199 ฿: ซ้อมไม่อั้น 400 ข้อ + ห้องสอบจำลอง + ตรวจเกณฑ์ผ่านรวม ≥60% ครบ 4 วิชา ท้องถิ่น
         </p>
       </div>
 
@@ -1952,7 +1952,7 @@
   </div>
 
   <!-- ==================== PRO WELCOME CELEBRATION & DIGITAL PRO PASS MODAL (Native <dialog> • 3 Luxury Tiers: Gold 365 / Silver 90 / Jade 30) ==================== -->
-  <dialog id="proWelcomeDialog" closedby="any" aria-labelledby="proWelcomeTitle" class="krurank-dialog">
+  <dialog id="proWelcomeDialog" closedby="any" aria-labelledby="proWelcomeTitle" class="sobtongtin-dialog">
     <div id="proWelcomeCardShell" class="editorial-card rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-[#E7C97A] bg-[#FFFDF7] relative max-h-[90dvh] overflow-y-auto space-y-4">
       <button type="button" id="proWelcomeCloseBtn" onclick="closeProWelcomeDialog()" aria-label="ปิดหน้าต่างบัตรสมาชิก PRO" class="touch-btn absolute top-3 right-3 w-11 h-11 rounded-full bg-[#FAF8F5] hover:bg-[#FEF3C7] border border-[#E7C97A] text-[#78350F] flex items-center justify-center text-base font-bold z-10">
         ✕
@@ -3665,13 +3665,13 @@
 
     function saveLastAuthProvider(providerKey) {
       if (providerKey === 'line' || providerKey === 'google' || providerKey === 'email') {
-        try { localStorage.setItem('krurank_last_auth_provider', providerKey); } catch {}
+        try { localStorage.setItem('sobtongtin_last_auth_provider', providerKey); } catch {}
       }
     }
 
     function getLastAuthProvider() {
       try {
-        const v = localStorage.getItem('krurank_last_auth_provider');
+        const v = localStorage.getItem('sobtongtin_last_auth_provider');
         return (v === 'line' || v === 'google' || v === 'email') ? v : null;
       } catch {
         return null;
