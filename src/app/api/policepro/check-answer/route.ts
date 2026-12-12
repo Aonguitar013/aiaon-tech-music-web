@@ -1,21 +1,34 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { getPoliceProAdminWriter } from "@/utils/policepro/adminClient";
 import {
   getQuestionById,
-  isCoreQuestion,
   type PoliceAiExplanation,
 } from "@/data/policepro/questions";
+import { evaluatePoliceProPass } from "@/data/policepro/tracks";
 import {
+  FREE_DAILY_SINGLE_LIMIT,
   GUEST_DAILY_SINGLE_LIMIT,
   GUEST_DAILY_TRIAL_MOCK_LIMIT,
+  NO_STORE_HEADERS,
+  applyDailyStudyStreak,
+  applyStudyCorrectForTimeBoost,
   extractServerAnsweredToday,
-  getTodayDateStr,
+  getThaiDateKey,
+  isProActive,
   readGuestQuotaCookie,
   writeGuestQuotaCookie,
+  type StudyTimeBoostReward,
 } from "@/utils/policepro/quotaCookie";
 
 export const runtime = "nodejs";
 
+const RESPONSE_HEADERS = {
+  ...NO_STORE_HEADERS,
+  "X-Content-Type-Options": "nosniff",
+} as const;
+
+// --- Layer 1: In-Memory Rate Limiter ---
 const SINGLE_WINDOW_MS = 60_000;
 const SINGLE_MAX_PER_MIN = 25;
 const MOCK_WINDOW_MS = 5 * 60_000;
@@ -70,7 +83,6 @@ function checkRateLimit(
     const firstKey = store.keys().next().value;
     if (firstKey) store.delete(firstKey);
   }
-
   return { allowed: true, retryAfterSec: 0 };
 }
 
@@ -96,12 +108,7 @@ function checkAndTrackGuestSingle(
   cookieSingleIds: number[],
   questionId: number,
   today: string
-): {
-  allowed: boolean;
-  isReview: boolean;
-  remaining: number;
-  nextSingleIds: number[];
-} {
+) {
   const bucket = getOrCreateDailyBucket(guestDailyMap, ip, today);
   const merged = new Set<number>(cookieSingleIds);
   for (const id of bucket.questionIds) merged.add(id);
@@ -128,7 +135,6 @@ function checkAndTrackGuestSingle(
   merged.add(questionId);
   bucket.questionIds.add(questionId);
   const nextSingleIds = Array.from(merged);
-
   return {
     allowed: true,
     isReview: false,
@@ -148,495 +154,473 @@ function checkAndTrackTrialMock(
   const merged = new Set<number>(cookieTrialIds);
   for (const id of bucket.questionIds) merged.add(id);
 
-  let newCount = 0;
-  for (const id of questionIds) {
-    if (!merged.has(id)) newCount++;
-  }
+  const tentative = new Set<number>(merged);
+  for (const id of questionIds) tentative.add(id);
 
-  if (merged.size + newCount > dailyLimit) {
+  if (tentative.size > dailyLimit) {
     return { allowed: false, nextTrialIds: Array.from(merged) };
   }
 
-  for (const id of questionIds) {
-    merged.add(id);
-    bucket.questionIds.add(id);
-  }
-  return { allowed: true, nextTrialIds: Array.from(merged) };
+  for (const id of questionIds) bucket.questionIds.add(id);
+  return { allowed: true, nextTrialIds: Array.from(tentative) };
 }
 
-interface SingleCheckBody {
-  mode?: "single" | "boss";
-  questionId?: number;
-  selectedIndex?: number;
-  isReview?: boolean;
-}
-
-interface MockAnswerItem {
-  questionId: number;
-  selectedIndex: number | null;
-}
-
-interface MockCheckBody {
-  mode: "mock";
-  isTrial?: boolean;
-  answers?: MockAnswerItem[];
-}
-
-type CheckAnswerRequest = SingleCheckBody | MockCheckBody;
-
-interface ProfileEntitlement {
+interface ProfileQuotaRow {
   is_pro: boolean;
   credits: number;
   daily_quota_date: string | null;
   daily_quota_left: number;
-  stats_json?: unknown;
+  stats_json: Record<string, unknown> | null;
 }
 
-async function getUserEntitlement() {
-  try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser();
-
-    if (authError || !user) {
-      return {
-        supabase,
-        user: null,
-        profile: null as ProfileEntitlement | null,
-      };
-    }
-
-    const { data: profile } = await supabase
-      .from("policepro_profiles")
-      .select("is_pro, credits, daily_quota_date, daily_quota_left, stats_json")
-      .eq("user_id", user.id)
-      .maybeSingle<ProfileEntitlement>();
-
-    return {
-      supabase,
-      user,
-      profile: profile || null,
-    };
-  } catch {
-    return {
-      supabase: null,
-      user: null,
-      profile: null as ProfileEntitlement | null,
-    };
-  }
+interface MockAnswerSubmission {
+  questionId: number;
+  selectedIndex: number | null;
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const body = (await req.json().catch(() => null)) as CheckAnswerRequest | null;
+    const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
     if (!body || typeof body !== "object") {
       return NextResponse.json(
         { ok: false, error: "ข้อมูลคำขอไม่ถูกต้อง" },
-        { status: 400 }
+        { status: 400, headers: RESPONSE_HEADERS }
       );
     }
 
-    const today = getTodayDateStr();
+    const mode = String(body.mode || "single").trim();
+    const today = getThaiDateKey();
     const ip = getClientIp(req);
-    const { supabase, user, profile } = await getUserEntitlement();
-    const rateKey = user ? `u:${user.id}` : `ip:${ip}`;
-    const isPro = Boolean(profile?.is_pro);
 
-    if (body.mode === "mock") {
-      const rl = checkRateLimit(
-        mockRateMap,
-        rateKey,
-        MOCK_WINDOW_MS,
-        MOCK_MAX_PER_WINDOW
-      );
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+
+    const rateKey = user ? `u:${user.id}` : `ip:${ip}`;
+
+    // =========================================================================
+    // MODE 1: SINGLE / BOSS QUESTION CHECK
+    // =========================================================================
+    if (mode === "single" || mode === "boss") {
+      const rl = checkRateLimit(singleRateMap, rateKey, SINGLE_WINDOW_MS, SINGLE_MAX_PER_MIN);
       if (!rl.allowed) {
         return NextResponse.json(
           {
             ok: false,
             code: "RATE_LIMITED",
-            error: `ส่งข้อสอบถี่เกินไป กรุณารอสักครู่ (${rl.retryAfterSec} วินาที) ครับ`,
+            error: `ส่งคำตอบเร็วเกินไป กรุณารอ ${rl.retryAfterSec} วินาทีแล้วลองใหม่ครับ`,
           },
-          { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+          {
+            status: 429,
+            headers: {
+              ...RESPONSE_HEADERS,
+              "Retry-After": String(rl.retryAfterSec),
+            },
+          }
         );
       }
 
-      const isTrial = Boolean(body.isTrial);
-      const rawAnswers = Array.isArray(body.answers) ? body.answers : [];
-
-      if (rawAnswers.length === 0) {
+      const questionId = Number(body.questionId);
+      const selectedIndex = Number(body.selectedIndex);
+      if (
+        !Number.isInteger(questionId) ||
+        questionId <= 0 ||
+        !Number.isInteger(selectedIndex) ||
+        selectedIndex < 0 ||
+        selectedIndex > 3
+      ) {
         return NextResponse.json(
-          { ok: false, error: "ไม่พบรายการคำตอบสำหรับตรวจข้อสอบจำลอง" },
-          { status: 400 }
+          { ok: false, error: "ระบุรหัสข้อสอบหรือตัวเลือกไม่ถูกต้อง" },
+          { status: 400, headers: RESPONSE_HEADERS }
         );
       }
 
-      if (isTrial) {
-        if (rawAnswers.length > 5) {
+      const q = getQuestionById(questionId);
+      if (!q) {
+        return NextResponse.json(
+          { ok: false, error: "ไม่พบข้อสอบรหัสนี้ในคลัง" },
+          { status: 404, headers: RESPONSE_HEADERS }
+        );
+      }
+
+      const isCorrect = q.answerIndex === selectedIndex;
+
+      // --- Guest flow (Signed HttpOnly Cookie + IP Daily Guard: 5 Qs/day) ---
+      if (!user) {
+        const cookieState = readGuestQuotaCookie(req);
+        const guestCheck = checkAndTrackGuestSingle(
+          ip,
+          cookieState.singleIds,
+          questionId,
+          today
+        );
+
+        if (!guestCheck.allowed) {
           return NextResponse.json(
-            { ok: false, error: "โหมดทดลอง Mini Mock รองรับสูงสุด 5 ข้อครับ" },
-            { status: 400 }
+            {
+              ok: false,
+              code: "GUEST_QUOTA_EXCEEDED",
+              quotaLeft: 0,
+              quotaMax: GUEST_DAILY_SINGLE_LIMIT,
+              error: `ทดลองทำฟรีครบ ${GUEST_DAILY_SINGLE_LIMIT} ข้อ/วันแล้ว — เข้าสู่ระบบด้วย LINE หรือ Google ฟรี เพื่อรับเพิ่มเป็น ${FREE_DAILY_SINGLE_LIMIT} ข้อ/วัน + Mini Mock 1 ชุดครับ`,
+            },
+            { status: 403, headers: RESPONSE_HEADERS }
           );
         }
-      } else if (!isPro) {
-        return NextResponse.json(
+
+        const res = NextResponse.json(
           {
-            ok: false,
-            code: "PRO_REQUIRED",
-            error: "ห้องสอบจำลองเต็มรูปแบบสงวนสิทธิ์สำหรับสมาชิก PolicePro PRO ครับ",
+            ok: true,
+            mode,
+            questionId: q.id,
+            isCorrect,
+            correctIndex: q.answerIndex,
+            legalRef: q.legalRef,
+            aiExplanation: q.aiExplanation,
+            isBoss: Boolean(q.is_boss),
+            quotaLeft: guestCheck.remaining,
+            quotaMax: GUEST_DAILY_SINGLE_LIMIT,
+            isReview: guestCheck.isReview,
           },
-          { status: 403 }
+          { status: 200, headers: RESPONSE_HEADERS }
         );
+
+        writeGuestQuotaCookie(
+          res,
+          {
+            ...cookieState,
+            date: today,
+            singleIds: guestCheck.nextSingleIds,
+          },
+          req
+        );
+        return res;
       }
 
-      const seen = new Set<number>();
-      const validItems: Array<{
-        questionId: number;
-        selectedIndex: number | null;
-      }> = [];
-      for (const item of rawAnswers.slice(0, 350)) {
-        const qId = Number(item?.questionId);
-        if (!Number.isInteger(qId) || seen.has(qId)) continue;
-        seen.add(qId);
-        const sel =
-          item?.selectedIndex === null || item?.selectedIndex === undefined
-            ? null
-            : Number(item.selectedIndex);
-        validItems.push({
-          questionId: qId,
-          selectedIndex:
-            sel !== null && Number.isInteger(sel) && sel >= 0 && sel <= 3
-              ? sel
-              : null,
+      // --- Authenticated Member / PRO flow (Supabase + Admin Writer) ---
+      const dbWriter = getPoliceProAdminWriter(supabase);
+      const { data: profile } = await dbWriter
+        .from("policepro_profiles")
+        .select("is_pro, credits, daily_quota_date, daily_quota_left, stats_json")
+        .eq("user_id", user.id)
+        .maybeSingle<ProfileQuotaRow>();
+
+      const activePro = isProActive(profile);
+      const answeredToday = extractServerAnsweredToday(profile?.stats_json, today);
+      const isReview = answeredToday.includes(questionId);
+      let nextCredits = profile?.credits ?? 0;
+      let nextAnsweredToday = answeredToday;
+      let usedCredit = false;
+
+      if (!activePro && !isReview) {
+        if (answeredToday.length < FREE_DAILY_SINGLE_LIMIT) {
+          nextAnsweredToday = [...answeredToday, questionId];
+        } else if (nextCredits > 0) {
+          nextCredits -= 1;
+          usedCredit = true;
+          nextAnsweredToday = [...answeredToday, questionId];
+        } else {
+          return NextResponse.json(
+            {
+              ok: false,
+              code: "QUOTA_EXCEEDED",
+              quotaLeft: 0,
+              quotaMax: FREE_DAILY_SINGLE_LIMIT,
+              credits: 0,
+              error: `ใช้สิทธิ์ซ้อมฟรีครบ ${FREE_DAILY_SINGLE_LIMIT} ข้อของวันนี้แล้ว อัปเกรด PolicePro PRO เพื่อซ้อมไม่อั้น 300 ข้อ + Full Mock 150 ข้อครับ`,
+            },
+            { status: 403, headers: RESPONSE_HEADERS }
+          );
+        }
+      } else if (activePro && !isReview) {
+        nextAnsweredToday = [...answeredToday, questionId];
+      }
+
+      const nextQuotaLeft = activePro
+        ? FREE_DAILY_SINGLE_LIMIT
+        : Math.max(0, FREE_DAILY_SINGLE_LIMIT - nextAnsweredToday.length);
+
+      // Apply Study Streak (UTC+7) + Study-to-Earn Hourglass (+10s) + Boss Badge
+      const baseStats: Record<string, unknown> =
+        profile?.stats_json && typeof profile.stats_json === "object"
+          ? { ...profile.stats_json }
+          : { answered: 0, correct: 0, streak: 0, boss_badges: [], boss_wins: 0 };
+
+      const streakResult = applyDailyStudyStreak(baseStats, today);
+      let updatedStats: Record<string, unknown> = {
+        ...streakResult.nextStats,
+        answered_today: { date: today, ids: nextAnsweredToday },
+      };
+
+      let timeBoostReward: StudyTimeBoostReward | null = null;
+      if (isCorrect && !isReview) {
+        const boostRes = applyStudyCorrectForTimeBoost(updatedStats, activePro);
+        updatedStats = boostRes.nextStats;
+        timeBoostReward = boostRes.reward;
+      }
+
+      if (q.is_boss && isCorrect) {
+        const prevBadges = Array.isArray(updatedStats.boss_badges)
+          ? (updatedStats.boss_badges as number[]).filter((n) => Number.isInteger(n))
+          : [];
+        if (!prevBadges.includes(q.id)) {
+          updatedStats.boss_badges = [...prevBadges, q.id];
+        }
+      }
+
+      if (profile) {
+        await dbWriter
+          .from("policepro_profiles")
+          .update({
+            credits: nextCredits,
+            daily_quota_date: today,
+            daily_quota_left: nextQuotaLeft,
+            stats_json: updatedStats,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("user_id", user.id);
+      } else {
+        await dbWriter.from("policepro_profiles").insert({
+          user_id: user.id,
+          daily_quota_date: today,
+          daily_quota_left: nextQuotaLeft,
+          credits: nextCredits,
+          stats_json: updatedStats,
+          updated_at: new Date().toISOString(),
         });
       }
 
-      let guestCookieForTrial: ReturnType<typeof readGuestQuotaCookie> | null = null;
-      let nextGuestTrialIds: number[] | null = null;
-      if (isTrial && !isPro) {
-        const requestedCoreIds = validItems
-          .map((item) => getQuestionById(item.questionId))
-          .filter((q): q is NonNullable<typeof q> => Boolean(q && isCoreQuestion(q)))
-          .map((q) => q.id);
-        guestCookieForTrial = user ? null : readGuestQuotaCookie(req);
-        const trialLimit = user ? 15 : GUEST_DAILY_TRIAL_MOCK_LIMIT;
+      return NextResponse.json(
+        {
+          ok: true,
+          mode,
+          questionId: q.id,
+          isCorrect,
+          correctIndex: q.answerIndex,
+          legalRef: q.legalRef,
+          aiExplanation: q.aiExplanation,
+          isBoss: Boolean(q.is_boss),
+          isPro: activePro,
+          quotaLeft: nextQuotaLeft,
+          quotaMax: FREE_DAILY_SINGLE_LIMIT,
+          credits: nextCredits,
+          usedCredit,
+          isReview,
+          streakInfo: {
+            streak: streakResult.streak,
+            studiedToday: streakResult.studiedToday,
+            reward: streakResult.reward,
+          },
+          timeBoostReward,
+        },
+        { status: 200, headers: RESPONSE_HEADERS }
+      );
+    }
+
+    // =========================================================================
+    // MODE 2: MOCK EXAM GRADING (Mini Mock 20 Qs / Full Mock 150 Qs)
+    // =========================================================================
+    if (mode === "mock") {
+      const rl = checkRateLimit(mockRateMap, rateKey, MOCK_WINDOW_MS, MOCK_MAX_PER_WINDOW);
+      if (!rl.allowed) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "RATE_LIMITED",
+            error: `ส่งข้อสอบจำลองถี่เกินไป กรุณารอ ${rl.retryAfterSec} วินาทีครับ`,
+          },
+          {
+            status: 429,
+            headers: {
+              ...RESPONSE_HEADERS,
+              "Retry-After": String(rl.retryAfterSec),
+            },
+          }
+        );
+      }
+
+      const mockType = String(body.mockType || "mini").trim(); // "mini" | "full"
+      const rawAnswers = Array.isArray(body.answers)
+        ? (body.answers as MockAnswerSubmission[])
+        : [];
+      if (rawAnswers.length === 0 || rawAnswers.length > 160) {
+        return NextResponse.json(
+          { ok: false, error: "จำนวนข้อสอบที่ส่งตรวจไม่ถูกต้อง" },
+          { status: 400, headers: RESPONSE_HEADERS }
+        );
+      }
+
+      const questionIds = rawAnswers
+        .map((a) => Number(a?.questionId))
+        .filter((id) => Number.isInteger(id) && id > 0);
+
+      if (mockType === "full") {
+        if (!user) {
+          return NextResponse.json(
+            {
+              ok: false,
+              code: "PRO_REQUIRED",
+              error: "Full Mock 150 ข้อสำหรับสมาชิก PolicePro PRO เท่านั้นครับ",
+            },
+            { status: 403, headers: RESPONSE_HEADERS }
+          );
+        }
+        const { data: profile } = await supabase
+          .from("policepro_profiles")
+          .select("is_pro, stats_json")
+          .eq("user_id", user.id)
+          .maybeSingle<{ is_pro: boolean; stats_json?: unknown }>();
+        if (!isProActive(profile)) {
+          return NextResponse.json(
+            {
+              ok: false,
+              code: "PRO_REQUIRED",
+              error: "กรุณาอัปเกรด PolicePro PRO เพื่อตรวจข้อสอบ Full Mock 150 ข้อครับ",
+            },
+            { status: 403, headers: RESPONSE_HEADERS }
+          );
+        }
+      }
+
+      // Guest trial mock guard (cookie + IP)
+      const guestCookieState = !user ? readGuestQuotaCookie(req) : null;
+      let nextTrialIds: number[] = [];
+      if (!user && guestCookieState) {
         const trialCheck = checkAndTrackTrialMock(
-          rateKey,
-          guestCookieForTrial ? guestCookieForTrial.trialMockIds : [],
-          requestedCoreIds,
+          ip,
+          guestCookieState.trialMockIds,
+          questionIds,
           today,
-          trialLimit
+          GUEST_DAILY_TRIAL_MOCK_LIMIT
         );
         if (!trialCheck.allowed) {
           return NextResponse.json(
             {
               ok: false,
-              code: "QUOTA_EXCEEDED",
+              code: "TRIAL_MOCK_USED",
               error:
-                "สิทธิ์ทดลอง Mini Mock ฟรีวันนี้ครบแล้ว กรุณาอัปเกรด PolicePro PRO เพื่อเข้าห้องสอบจำลองไม่อั้นครับ",
+                "คุณใช้สิทธิ์ทดลอง Mini Mock ของวันนี้ครบแล้ว เข้าสู่ระบบฟรีหรืออัปเกรด PRO เพื่อซ้อมต่อได้ทันทีครับ",
             },
-            { status: 403 }
+            { status: 403, headers: RESPONSE_HEADERS }
           );
         }
-        nextGuestTrialIds = trialCheck.nextTrialIds;
+        nextTrialIds = trialCheck.nextTrialIds;
       }
 
-      let correct = 0;
-      let unanswered = 0;
-      const byCat: Record<string, { ok: number; n: number }> = {};
-      const wrong: Array<{
+      let correctCount = 0;
+      const byCategory: Record<string, { correct: number; total: number; percent: number }> = {};
+      const results: Array<{
         questionId: number;
-        picked: number | null;
-        answerIndex: number;
+        category: string;
+        selectedIndex: number | null;
+        correctIndex: number;
+        isCorrect: boolean;
         legalRef: string;
         aiExplanation: PoliceAiExplanation;
       }> = [];
 
-      for (const item of validItems) {
-        const q = getQuestionById(item.questionId);
-        if (!q || !isCoreQuestion(q)) continue;
+      for (const item of rawAnswers) {
+        const qid = Number(item?.questionId);
+        const sel =
+          item?.selectedIndex === null || item?.selectedIndex === undefined
+            ? null
+            : Number(item.selectedIndex);
+        const q = getQuestionById(qid);
+        if (!q) continue;
 
-        if (item.selectedIndex === null) unanswered++;
-        const isCorrect = item.selectedIndex === q.answerIndex;
-        if (isCorrect) {
-          correct++;
-        } else {
-          wrong.push({
-            questionId: q.id,
-            picked: item.selectedIndex,
-            answerIndex: q.answerIndex,
-            legalRef: q.legalRef,
-            aiExplanation: q.aiExplanation,
-          });
+        const ok = sel !== null && Number.isInteger(sel) && sel === q.answerIndex;
+        if (ok) correctCount += 1;
+
+        if (!byCategory[q.category]) {
+          byCategory[q.category] = { correct: 0, total: 0, percent: 0 };
         }
+        byCategory[q.category].total += 1;
+        if (ok) byCategory[q.category].correct += 1;
 
-        if (!byCat[q.category]) byCat[q.category] = { ok: 0, n: 0 };
-        byCat[q.category].n += 1;
-        if (isCorrect) byCat[q.category].ok += 1;
+        results.push({
+          questionId: q.id,
+          category: q.category,
+          selectedIndex: sel,
+          correctIndex: q.answerIndex,
+          isCorrect: ok,
+          legalRef: q.legalRef,
+          aiExplanation: q.aiExplanation,
+        });
       }
 
-      const total = Object.values(byCat).reduce((sum, s) => sum + s.n, 0);
-      const pct = total > 0 ? Math.round((correct / total) * 1000) / 10 : 0;
+      for (const catKey of Object.keys(byCategory)) {
+        const entry = byCategory[catKey];
+        entry.percent =
+          entry.total > 0 ? Math.round((entry.correct / entry.total) * 1000) / 10 : 0;
+      }
 
-      const mockRes = NextResponse.json(
+      const evaluation = evaluatePoliceProPass(correctCount, results.length);
+
+      // Persist trialMockUsed + Study Streak for authenticated member
+      if (user) {
+        const dbWriter = getPoliceProAdminWriter(supabase);
+        const { data: profile } = await dbWriter
+          .from("policepro_profiles")
+          .select("is_pro, stats_json")
+          .eq("user_id", user.id)
+          .maybeSingle<{ is_pro: boolean; stats_json?: Record<string, unknown> | null }>();
+
+        const streakResult = applyDailyStudyStreak(profile?.stats_json, today);
+        const nextStats: Record<string, unknown> = {
+          ...streakResult.nextStats,
+        };
+        if (mockType === "mini" && !isProActive(profile)) {
+          nextStats.trialMockUsed = true;
+          nextStats.trialMockUsedAt = new Date().toISOString();
+        }
+        await dbWriter
+          .from("policepro_profiles")
+          .update({
+            stats_json: nextStats,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("user_id", user.id);
+      }
+
+      const res = NextResponse.json(
         {
           ok: true,
           mode: "mock",
-          total,
-          correct,
-          unanswered,
-          pct,
-          byCat,
-          wrong,
+          mockType,
+          total: results.length,
+          correctCount,
+          ...evaluation,
+          byCategory,
+          results,
         },
-        {
-          status: 200,
-          headers: {
-            "Cache-Control": "no-store, no-cache, must-revalidate",
-            "X-Content-Type-Options": "nosniff",
-          },
-        }
+        { status: 200, headers: RESPONSE_HEADERS }
       );
 
-      if (!user && guestCookieForTrial && nextGuestTrialIds) {
+      if (!user && guestCookieState) {
         writeGuestQuotaCookie(
-          mockRes,
+          res,
           {
+            ...guestCookieState,
             date: today,
-            singleIds: guestCookieForTrial.singleIds,
-            trialMockIds: nextGuestTrialIds,
+            trialMockIds: nextTrialIds,
           },
           req
         );
       }
 
-      return mockRes;
+      return res;
     }
 
-    const rl = checkRateLimit(
-      singleRateMap,
-      rateKey,
-      SINGLE_WINDOW_MS,
-      SINGLE_MAX_PER_MIN
+    return NextResponse.json(
+      { ok: false, error: `ไม่รองรับโหมด '${mode}'` },
+      { status: 400, headers: RESPONSE_HEADERS }
     );
-    if (!rl.allowed) {
-      return NextResponse.json(
-        {
-          ok: false,
-          code: "RATE_LIMITED",
-          error: `ระบบตรวจจับการส่งคำตอบถี่เกินปกติ กรุณารอ ${rl.retryAfterSec} วินาทีแล้วลองใหม่ครับ`,
-        },
-        { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
-      );
-    }
-
-    const questionId = Number(body.questionId);
-    const selectedIndex = Number(body.selectedIndex);
-
-    if (
-      !Number.isInteger(questionId) ||
-      !Number.isInteger(selectedIndex) ||
-      selectedIndex < 0 ||
-      selectedIndex > 3
-    ) {
-      return NextResponse.json(
-        { ok: false, error: "รหัสข้อสอบหรือตัวเลือกไม่ถูกต้อง" },
-        { status: 400 }
-      );
-    }
-
-    const q = getQuestionById(questionId);
-    if (!q || !isCoreQuestion(q)) {
-      return NextResponse.json(
-        { ok: false, error: "ไม่พบข้อสอบที่ระบุในระบบ" },
-        { status: 404 }
-      );
-    }
-
-    let guestCookieToSet: {
-      date: string;
-      singleIds: number[];
-      trialMockIds: number[];
-    } | null = null;
-    let quotaInfo = {
-      left: 15,
-      credits: Math.max(0, Math.floor(profile?.credits ?? 0)),
-      isPro,
-      isGuest: !user,
-      isReview: false,
-    };
-
-    const isBossMode = body.mode === "boss";
-
-    if (!isPro && !isBossMode) {
-      if (user) {
-        const answeredTodayIds = extractServerAnsweredToday(
-          profile?.stats_json,
-          today
-        );
-        const isServerReview = answeredTodayIds.includes(questionId);
-        const currentQuotaLeft =
-          profile && profile.daily_quota_date === today
-            ? Math.max(0, Math.min(15, Math.floor(profile.daily_quota_left)))
-            : 15;
-        const currentCredits = Math.max(0, Math.floor(profile?.credits ?? 0));
-
-        if (!isServerReview && currentQuotaLeft <= 0 && currentCredits <= 0) {
-          return NextResponse.json(
-            {
-              ok: false,
-              code: "QUOTA_EXCEEDED",
-              error:
-                "ใช้สิทธิ์ซ้อมฟรี 15 ข้อวันนี้ครบแล้ว เติมเครดิต 59 ฿ หรืออัปเกรด PolicePro PRO 199 ฿ เพื่อซ้อมต่อไม่อั้นครับ",
-            },
-            { status: 403 }
-          );
-        }
-
-        let nextQuotaLeft = currentQuotaLeft;
-        let nextCredits = currentCredits;
-        if (!isServerReview) {
-          if (currentQuotaLeft > 0) {
-            nextQuotaLeft = currentQuotaLeft - 1;
-          } else {
-            nextQuotaLeft = 0;
-            nextCredits = Math.max(0, currentCredits - 1);
-          }
-
-          if (supabase) {
-            const existingStats =
-              profile?.stats_json && typeof profile.stats_json === "object"
-                ? (profile.stats_json as Record<string, unknown>)
-                : {};
-            const nextAnsweredIds = [...answeredTodayIds, questionId].slice(-600);
-            const updatedStats = {
-              ...existingStats,
-              answered_today: { date: today, ids: nextAnsweredIds },
-            };
-
-            if (profile) {
-              const { error: updErr } = await supabase
-                .from("policepro_profiles")
-                .update({
-                  daily_quota_date: today,
-                  daily_quota_left: nextQuotaLeft,
-                  credits: nextCredits,
-                  stats_json: updatedStats,
-                  updated_at: new Date().toISOString(),
-                })
-                .eq("user_id", user.id);
-              if (updErr) {
-                console.error("[PolicePro Check-Answer] Quota update failed:", updErr.message);
-              }
-            } else {
-              const { error: upsertErr } = await supabase
-                .from("policepro_profiles")
-                .upsert(
-                  {
-                    user_id: user.id,
-                    display_name:
-                      (user.user_metadata?.full_name as string | undefined) ||
-                      (user.user_metadata?.name as string | undefined) ||
-                      "ว่าที่นายสิบตำรวจ",
-                    daily_quota_date: today,
-                    daily_quota_left: nextQuotaLeft,
-                    credits: nextCredits,
-                    stats_json: updatedStats,
-                    updated_at: new Date().toISOString(),
-                  },
-                  { onConflict: "user_id" }
-                );
-              if (upsertErr) {
-                console.error("[PolicePro Check-Answer] Profile quota upsert failed:", upsertErr.message);
-              }
-            }
-          }
-        }
-
-        quotaInfo = {
-          left: nextQuotaLeft,
-          credits: nextCredits,
-          isPro: false,
-          isGuest: false,
-          isReview: isServerReview,
-        };
-      } else {
-        const guestCookie = readGuestQuotaCookie(req);
-        const guestCheck = checkAndTrackGuestSingle(
-          ip,
-          guestCookie.singleIds,
-          questionId,
-          today
-        );
-        if (!guestCheck.allowed) {
-          const deniedRes = NextResponse.json(
-            {
-              ok: false,
-              code: "QUOTA_EXCEEDED",
-              error:
-                "สิทธิ์ทดลองซ้อมฟรี 15 ข้อวันนี้ครบแล้ว กรุณาเข้าสู่ระบบ LINE หรือ Google หรืออัปเกรด PolicePro PRO 199 ฿ เพื่อซ้อมต่อไม่อั้นครับ",
-            },
-            { status: 403 }
-          );
-          writeGuestQuotaCookie(
-            deniedRes,
-            {
-              date: today,
-              singleIds: guestCheck.nextSingleIds,
-              trialMockIds: guestCookie.trialMockIds,
-            },
-            req
-          );
-          return deniedRes;
-        }
-
-        guestCookieToSet = {
-          date: today,
-          singleIds: guestCheck.nextSingleIds,
-          trialMockIds: guestCookie.trialMockIds,
-        };
-        quotaInfo = {
-          left: guestCheck.remaining,
-          credits: 0,
-          isPro: false,
-          isGuest: true,
-          isReview: guestCheck.isReview,
-        };
-      }
-    }
-
-    const isCorrect = selectedIndex === q.answerIndex;
-
-    const singleRes = NextResponse.json(
-      {
-        ok: true,
-        questionId: q.id,
-        isCorrect,
-        answerIndex: q.answerIndex,
-        legalRef: q.legalRef,
-        aiExplanation: q.aiExplanation,
-        quota: quotaInfo,
-      },
-      {
-        status: 200,
-        headers: {
-          "Cache-Control": "no-store, no-cache, must-revalidate",
-          "X-Content-Type-Options": "nosniff",
-        },
-      }
-    );
-
-    if (guestCookieToSet) {
-      writeGuestQuotaCookie(singleRes, guestCookieToSet, req);
-    }
-
-    return singleRes;
   } catch (err) {
     console.error("[PolicePro Check-Answer API] Error:", err);
     return NextResponse.json(
-      { ok: false, error: "เกิดข้อผิดพลาดในการตรวจคำตอบ" },
-      { status: 500 }
+      { ok: false, error: "เกิดข้อผิดพลาดระหว่างตรวจคำตอบ กรุณาลองใหม่อีกครั้ง" },
+      { status: 500, headers: RESPONSE_HEADERS }
     );
   }
 }

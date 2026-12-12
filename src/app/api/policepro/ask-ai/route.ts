@@ -1,21 +1,28 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
-import { getTodayDateStr } from "@/utils/policepro/quotaCookie";
+import { getPoliceProAdminWriter } from "@/utils/policepro/adminClient";
+import {
+  NO_STORE_HEADERS,
+  getThaiDateKey,
+  isProActive,
+} from "@/utils/policepro/quotaCookie";
 
 export const runtime = "nodejs";
 
+const RESPONSE_HEADERS = {
+  ...NO_STORE_HEADERS,
+  "X-Content-Type-Options": "nosniff",
+} as const;
+
+// --- SERVER-SIDE AUTH + BURST & DAILY RATE LIMITING ---
 const AI_BURST_WINDOW_MS = 60_000;
 const AI_BURST_MAX_PER_MIN = 8;
-const AI_DAILY_FREE_LIMIT = 10;
-const AI_DAILY_PRO_LIMIT = 80;
+const AI_DAILY_FREE_LIMIT = 3;
+const AI_DAILY_PRO_LIMIT = 30;
 
 const aiBurstMap = new Map<string, number[]>();
-const aiDailyMap = new Map<string, { date: string; count: number }>();
 
-function checkAiRateLimit(
-  userId: string,
-  isPro: boolean
-): { allowed: boolean; retryAfterSec?: number; reason?: "burst" | "daily" } {
+function checkBurstRate(userId: string): { allowed: boolean; retryAfterSec?: number } {
   const now = Date.now();
   const timestamps = (aiBurstMap.get(userId) || []).filter(
     (t) => now - t < AI_BURST_WINDOW_MS
@@ -25,39 +32,15 @@ function checkAiRateLimit(
     aiBurstMap.set(userId, timestamps);
     return {
       allowed: false,
-      retryAfterSec: Math.max(
-        1,
-        Math.ceil((AI_BURST_WINDOW_MS - (now - oldest)) / 1000)
-      ),
-      reason: "burst",
+      retryAfterSec: Math.max(1, Math.ceil((AI_BURST_WINDOW_MS - (now - oldest)) / 1000)),
     };
   }
-
-  const today = getTodayDateStr();
-  let daily = aiDailyMap.get(userId);
-  if (!daily || daily.date !== today) {
-    daily = { date: today, count: 0 };
-  }
-  const dailyLimit = isPro ? AI_DAILY_PRO_LIMIT : AI_DAILY_FREE_LIMIT;
-  if (daily.count >= dailyLimit) {
-    aiDailyMap.set(userId, daily);
-    return { allowed: false, reason: "daily" };
-  }
-
   timestamps.push(now);
   aiBurstMap.set(userId, timestamps);
-  daily.count += 1;
-  aiDailyMap.set(userId, daily);
-
   if (aiBurstMap.size > 5000) {
     const firstKey = aiBurstMap.keys().next().value;
     if (firstKey && firstKey !== userId) aiBurstMap.delete(firstKey);
   }
-  if (aiDailyMap.size > 5000) {
-    const firstKey = aiDailyMap.keys().next().value;
-    if (firstKey && firstKey !== userId) aiDailyMap.delete(firstKey);
-  }
-
   return { allowed: true };
 }
 
@@ -75,23 +58,37 @@ interface QuestionContext {
 interface RequestBody {
   prompt?: string;
   questionContext?: QuestionContext;
-  history?: Array<{ role: "user" | "model"; text: string }>;
 }
 
-const SYSTEM_INSTRUCTION = `คุณคือ "ครูอ้น AI ติวเตอร์นายสิบตำรวจ" (พี่ติวเตอร์เตรียมสอบนายสิบตำรวจ นสต. ประจำทีม AiAon Tech - aiaon.tech/PolicePro)
+const SYSTEM_INSTRUCTION = `คุณคือ "พี่เหมียวติวเตอร์ AI สายตำรวจ" (ผู้ช่วยติวเตรียมสอบคัดเลือกนักเรียนนายสิบตำรวจ (นสต.) ประจำทีม AiAon Tech — aiaon.tech/PolicePro)
 บุคลิกและแนวทางการสอน:
-1. หนักแน่น จริงใจ เป็นกันเอง ให้กำลังใจเหมือนพี่ติวให้น้อง เรียกผู้ถามว่า "ว่าที่นายสิบตำรวจ" หรือ "น้องว่าที่ นสต."
-2. เชี่ยวชาญข้อสอบนายสิบตำรวจ (นสต.) ครบทั้ง 6 วิชาหลัก: ความสามารถทั่วไป/คณิต, ภาษาไทย, ภาษาอังกฤษ, คอมพิวเตอร์และไอที, สังคม/วัฒนธรรม/จริยธรรม/อาเซียน, และกฎหมายที่ประชาชนควรรู้/พ.ร.บ.ตำรวจแห่งชาติ พ.ศ. 2565 (เกณฑ์ผ่าน 60%)
-3. ชี้จุดดักหลอกที่ข้อสอบตำรวจชอบออก (เช่น ลักทรัพย์ vs วิ่งราว vs ชิงทรัพย์ vs ปล้นทรัพย์, คีย์ลัด/สูตร Excel, พ.ร.บ.คอมพิวเตอร์, ยศ/อำนาจ ก.ตร.)
-4. สรุป "สูตรจำด่วนฟันธง 1 ประโยค" ท้ายคำตอบเสมอ
-5. ให้กำลังใจว่า "ฟิตแบบนี้ สอบติดนายสิบตำรวจ ใส่เครื่องแบบผู้พิทักษ์สันติราษฎร์แน่นอนครับ!"
-6. ตอบเป็นภาษาไทยเท่านั้น กระชับ อ่านง่ายบนมือถือ`;
+1. เป็นกันเอง สุภาพ อบอุ่น สนุกสนาน คอยให้กำลังใจ เรียกผู้ถามว่า "ว่าที่นายสิบตำรวจ" หรือ "น้อง นสต."
+2. เชี่ยวชาญการชี้จุดดักหลอกข้อสอบนายสิบตำรวจ (นสต.) ครบทั้ง 6 วิชาหลัก (รวม 150 ข้อ / 180 นาที / เกณฑ์ผ่านไม่ต่ำกว่า 60%):
+   - วิชาความสามารถทั่วไป (อนุกรม คณิตศาสตร์ ตรรกศาสตร์ เงื่อนไขภาษา/สัญลักษณ์)
+   - วิชาภาษาไทย (จับใจความ เรียงข้อความ ราชาศัพท์ ข้อบกพร่องทางภาษา)
+   - วิชาภาษาอังกฤษ (Conversation, Vocabulary, Grammar, Reading)
+   - วิชาคอมพิวเตอร์และเทคโนโลยีสารสนเทศ (IT, เครือข่าย, พ.ร.บ.คอมพิวเตอร์, ความปลอดภัยไซเบอร์)
+   - วิชาสังคม วัฒนธรรม จริยธรรม และความรู้เกี่ยวกับประชาคมอาเซียน
+   - วิชากฎหมายที่ประชาชนควรรู้ และ พ.ร.บ.ตำรวจแห่งชาติ พ.ศ. 2565 (ป.อาญา, ป.วิ.อ., ป.พ.พ., พ.ร.บ.จราจร)
+3. อ้างอิงมาตรา พ.ร.บ. และหลักการให้ชัดเจน ไม่กำกวม
+4. หากมีบริบทข้อสอบ ให้ชี้ว่าช้อยส์ไหนคือตัวลวง และอธิบายเหตุผลที่ข้อถูกแม่นยำ
+5. ปิดท้ายด้วย "สูตรจำด่วนพี่เหมียวฟันธง 1 ประโยค" เสมอ
+6. ตอบเป็นภาษาไทย กระชับ อ่านง่ายบนหน้าจอมือถือ`;
 
 const CANDIDATE_MODELS = [
   "gemini-2.5-flash",
   "gemini-2.0-flash",
   "gemini-1.5-flash",
 ];
+
+function generateRuleFallback(query: string, qc?: QuestionContext): string {
+  if (qc && qc.question) {
+    const trick = qc.tutorTrick || "จับคีย์เวิร์ดหลักของ พ.ร.บ.ตำรวจ / หลักกฎหมาย และตัดช้อยส์ที่ขัดหลักการออกก่อน";
+    const trap = qc.trapCaught || "ข้อสอบนายสิบตำรวจชอบสลับตัวเลขมาตรา อัตราโทษ หรือเงื่อนไขเวลา";
+    return `พี่เหมียวติวเตอร์ AI สายตำรวจฟันธงให้ครับ! 🎯\n\n📌 จุดดักหลอกที่ต้องระวัง: ${trap}\n\n💡 สูตรจำด่วนพี่เหมียว: "${trick}"\n\n${qc.legalRef ? `อ้างอิง: ${qc.legalRef}\n` : ""}เก็บคะแนนรวมให้ทะลุ 60% สอบติดนายสิบตำรวจ (นสต.) รอบนี้แน่นอนครับ! ✌️`;
+  }
+  return `สวัสดีครับว่าที่นายสิบตำรวจ! สำหรับคำถาม "${query}" พี่เหมียวแนะนำให้เน้นเก็บคะแนนกฎหมายและ พ.ร.บ.ตำรวจ ความสามารถทั่วไป และคอมพิวเตอร์และไอทีให้แม่น เพื่อให้ทะลุเกณฑ์ผ่าน 60% สบายๆ ครับ! ✌️`;
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -106,49 +103,61 @@ export async function POST(req: NextRequest) {
         {
           ok: false,
           code: "AUTH_REQUIRED",
-          error:
-            "กรุณาเข้าสู่ระบบด้วย LINE หรือ Google ก่อนใช้งานครูอ้น AI ติวเตอร์ครับ",
+          error: "กรุณาเข้าสู่ระบบด้วย LINE หรือ Google ก่อนใช้งานพี่เหมียวติวเตอร์ AI ครับ",
+        },
+        { status: 401, headers: RESPONSE_HEADERS }
+      );
+    }
+
+    const burst = checkBurstRate(user.id);
+    if (!burst.allowed) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "RATE_LIMITED",
+          error: `ส่งคำถามถี่เกินไป กรุณารอ ${burst.retryAfterSec || 10} วินาทีแล้วลองใหม่ครับ`,
         },
         {
-          status: 401,
+          status: 429,
           headers: {
-            "Cache-Control": "no-store",
-            "X-Content-Type-Options": "nosniff",
+            ...RESPONSE_HEADERS,
+            "Retry-After": String(burst.retryAfterSec || 10),
           },
         }
       );
     }
 
-    const { data: profile } = await supabase
+    const dbWriter = getPoliceProAdminWriter(supabase);
+    const { data: profile } = await dbWriter
       .from("policepro_profiles")
-      .select("is_pro")
+      .select("is_pro, stats_json")
       .eq("user_id", user.id)
-      .maybeSingle<{ is_pro: boolean }>();
-    const isPro = Boolean(profile?.is_pro);
+      .maybeSingle<{ is_pro: boolean; stats_json?: Record<string, unknown> | null }>();
 
-    const rl = checkAiRateLimit(user.id, isPro);
-    if (!rl.allowed) {
-      const msg =
-        rl.reason === "daily"
-          ? isPro
-            ? "วันนี้ใช้งานครูอ้น AI ติวเตอร์ครบโควตารายวันแล้ว พรุ่งนี้กลับมาถามต่อได้ครับ"
-            : "วันนี้ใช้งานครูอ้น AI ติวเตอร์ครบโควตาฟรี 10 ครั้งแล้ว อัปเกรด PolicePro PRO เพื่อถามเพิ่มได้สูงสุด 80 ครั้ง/วันครับ"
-          : `ส่งคำถามถี่เกินไป กรุณารอ ${rl.retryAfterSec || 10} วินาทีแล้วลองใหม่ครับ`;
+    const activePro = isProActive(profile);
+    const dailyLimit = activePro ? AI_DAILY_PRO_LIMIT : AI_DAILY_FREE_LIMIT;
+    const today = getThaiDateKey();
+    const baseStats: Record<string, unknown> =
+      profile?.stats_json && typeof profile.stats_json === "object"
+        ? { ...profile.stats_json }
+        : { answered: 0, correct: 0, streak: 1 };
+    const rawAi =
+      baseStats.aiQuota && typeof baseStats.aiQuota === "object"
+        ? (baseStats.aiQuota as Record<string, unknown>)
+        : {};
+    const currentUsed =
+      rawAi.date === today ? Math.max(0, Math.floor(Number(rawAi.count) || 0)) : 0;
+
+    if (currentUsed >= dailyLimit) {
       return NextResponse.json(
         {
           ok: false,
-          code: rl.reason === "daily" ? "AI_QUOTA_EXCEEDED" : "RATE_LIMITED",
-          error: msg,
+          code: "AI_QUOTA_EXCEEDED",
+          error: activePro
+            ? `วันนี้ใช้งานพี่เหมียวติวเตอร์ AI ครบโควตา ${AI_DAILY_PRO_LIMIT} ครั้ง/วันแล้ว พรุ่งนี้กลับมาถามต่อได้ครับ`
+            : `วันนี้ใช้งานพี่เหมียวติวเตอร์ AI ครบโควตาฟรี ${AI_DAILY_FREE_LIMIT} ครั้งแล้ว อัปเกรด PolicePro PRO เพื่อถามเพิ่มได้สูงสุด ${AI_DAILY_PRO_LIMIT} ครั้ง/วันครับ`,
         },
-        {
-          status: 429,
-          headers: {
-            "Cache-Control": "no-store",
-            ...(rl.retryAfterSec
-              ? { "Retry-After": String(rl.retryAfterSec) }
-              : {}),
-          },
-        }
+        { status: 429, headers: RESPONSE_HEADERS }
       );
     }
 
@@ -156,121 +165,110 @@ export async function POST(req: NextRequest) {
     if (!body || typeof body !== "object") {
       return NextResponse.json(
         { ok: false, error: "ข้อมูลคำขอไม่ถูกต้อง" },
-        { status: 400 }
+        { status: 400, headers: RESPONSE_HEADERS }
       );
     }
 
-    const userPrompt = (body.prompt || "").trim();
-    if (!userPrompt) {
+    const cleanPrompt = (body.prompt || "").trim().slice(0, 1000);
+    if (!cleanPrompt) {
       return NextResponse.json(
-        { ok: false, error: "กรุณาระบุคำถามที่ต้องการถามครูอ้น AI" },
-        { status: 400 }
+        { ok: false, error: "กรุณาระบุคำถามที่ต้องการถามพี่เหมียวติวเตอร์ AI ครับ" },
+        { status: 400, headers: RESPONSE_HEADERS }
       );
     }
 
-    const cleanPrompt = userPrompt.slice(0, 1000);
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json(
+    // Increment server-authoritative aiQuota via service_role writer
+    const nextUsed = currentUsed + 1;
+    baseStats.aiQuota = { date: today, count: nextUsed };
+    await dbWriter
+      .from("policepro_profiles")
+      .upsert(
         {
-          reply: generateRuleFallback(cleanPrompt, body.questionContext),
-          success: true,
+          user_id: user.id,
+          stats_json: baseStats,
+          updated_at: new Date().toISOString(),
         },
-        {
-          status: 200,
-          headers: {
-            "Cache-Control": "no-store",
-            "X-Content-Type-Options": "nosniff",
-          },
-        }
+        { onConflict: "user_id" }
       );
-    }
 
-    let fullUserContent = "";
-    if (body.questionContext && body.questionContext.question) {
-      const qc = body.questionContext;
-      const optionsText = qc.options ? qc.options.map((opt, i) => `  ${i + 1}. ${opt}`).join("\n") : "";
-      const correctOpt = (qc.options && qc.answerIndex !== undefined && qc.options[qc.answerIndex])
-        ? qc.options[qc.answerIndex]
-        : "";
-
-      fullUserContent += `[บริบทข้อสอบนายสิบตำรวจที่ผู้สอบกำลังทำอยู่]:\n`;
-      fullUserContent += `โจทย์: ${qc.question}\n`;
-      if (optionsText) fullUserContent += `ตัวเลือก:\n${optionsText}\n`;
-      if (correctOpt) fullUserContent += `เฉลยข้อที่ถูก: ${correctOpt}\n`;
-      if (qc.legalRef) fullUserContent += `หลักสูตร/กฎหมายอ้างอิง: ${qc.legalRef}\n`;
-      if (qc.trapCaught) fullUserContent += `จุดดักหลอกของข้อนี้: ${qc.trapCaught}\n`;
-      if (qc.tutorTrick) fullUserContent += `สูตรจำ: ${qc.tutorTrick}\n`;
-      fullUserContent += `\n[คำถามเพิ่มเติมจากว่าที่นายสิบตำรวจ]:\n${cleanPrompt}`;
-    } else {
-      fullUserContent = cleanPrompt;
-    }
-
+    const apiKey = process.env.GEMINI_API_KEY;
     let replyText = "";
-    for (const model of CANDIDATE_MODELS) {
-      try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: SYSTEM_INSTRUCTION }],
-            },
-            contents: [
-              {
-                role: "user",
-                parts: [{ text: fullUserContent }],
-              },
-            ],
-            generationConfig: {
-              temperature: 0.4,
-              maxOutputTokens: 800,
-            },
-          }),
-        });
 
-        if (!res.ok) continue;
-
-        const data = await res.json();
-        const candidate = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (candidate) {
-          replyText = candidate.trim();
-          break;
-        }
-      } catch (err) {
-        console.warn(`[PolicePro AI] Error calling model ${model}:`, err);
-      }
-    }
-
-    if (!replyText) {
+    if (!apiKey) {
+      console.warn("[PolicePro AI] GEMINI_API_KEY not found in environment.");
       replyText = generateRuleFallback(cleanPrompt, body.questionContext);
+    } else {
+      let fullUserContent = cleanPrompt;
+      if (body.questionContext && body.questionContext.question) {
+        const qc = body.questionContext;
+        const optionsText = qc.options
+          ? qc.options.map((opt, i) => `  ${i + 1}. ${opt}`).join("\n")
+          : "";
+        const correctOpt =
+          qc.options && qc.answerIndex !== undefined && qc.options[qc.answerIndex]
+            ? qc.options[qc.answerIndex]
+            : "";
+
+        fullUserContent =
+          `[บริบทข้อสอบนายสิบตำรวจ นสต.]:\nโจทย์: ${qc.question}\n` +
+          (optionsText ? `ตัวเลือก:\n${optionsText}\n` : "") +
+          (correctOpt ? `เฉลยข้อที่ถูก: ${correctOpt}\n` : "") +
+          (qc.legalRef ? `อ้างอิงกฎหมาย/หลักการ: ${qc.legalRef}\n` : "") +
+          (qc.trapCaught ? `จุดดักหลอก: ${qc.trapCaught}\n` : "") +
+          (qc.tutorTrick ? `สูตรจำ: ${qc.tutorTrick}\n` : "") +
+          `\n[คำถามเพิ่มเติมจากผู้สอบ]:\n${cleanPrompt}`;
+      }
+
+      for (const model of CANDIDATE_MODELS) {
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+              contents: [{ role: "user", parts: [{ text: fullUserContent }] }],
+              generationConfig: { temperature: 0.4, maxOutputTokens: 800 },
+            }),
+          });
+          if (!res.ok) {
+            console.warn(`[PolicePro AI] Model ${model} returned ${res.status}`);
+            continue;
+          }
+          const data = await res.json();
+          const candidate = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (candidate) {
+            replyText = candidate.trim();
+            break;
+          }
+        } catch (err) {
+          console.warn(`[PolicePro AI] Error calling ${model}:`, err);
+        }
+      }
+
+      if (!replyText) {
+        replyText = generateRuleFallback(cleanPrompt, body.questionContext);
+      }
     }
 
     return NextResponse.json(
-      { reply: replyText, success: true },
       {
-        status: 200,
-        headers: {
-          "Cache-Control": "no-store",
-          "X-Content-Type-Options": "nosniff",
+        ok: true,
+        success: true,
+        reply: replyText,
+        aiQuota: {
+          used: nextUsed,
+          limit: dailyLimit,
+          remaining: Math.max(0, dailyLimit - nextUsed),
         },
-      }
+      },
+      { status: 200, headers: RESPONSE_HEADERS }
     );
   } catch (error) {
     console.error("[PolicePro AI] API Error:", error);
     return NextResponse.json(
-      { error: "เกิดข้อผิดพลาดในการประมวลผล AI ติวเตอร์" },
-      { status: 500 }
+      { ok: false, error: "เกิดข้อผิดพลาดในการประมวลผลพี่เหมียวติวเตอร์ AI" },
+      { status: 500, headers: RESPONSE_HEADERS }
     );
   }
-}
-
-function generateRuleFallback(query: string, qc?: QuestionContext): string {
-  if (qc && qc.question) {
-    const trick = qc.tutorTrick || "จับคีย์เวิร์ดหลักของมาตราและเงื่อนไขในโจทย์ให้แม่นยำ";
-    const trap = qc.trapCaught || "ข้อสอบนายสิบตำรวจมักสลับองค์ประกอบความผิดหรือตัวเลขเงื่อนไขใกล้เคียงกัน";
-    return `ครูอ้น AI ฟันธงให้ครับว่าที่นายสิบตำรวจ! 🎯\n\n📌 จุดที่ต้องระวัง: ${trap}\n\n💡 สูตรจำด่วนครูอ้น: "${trick}"\n\n${qc.legalRef ? `อ้างอิง: ${qc.legalRef}\n` : ""}ซ้อมเข้มแบบนี้ สอบติด นสต. รอบนี้แน่นอนครับ! ✌️`;
-  }
-  return `สวัสดีครับว่าที่นายสิบตำรวจ! สำหรับคำถาม "${query}" ครูอ้นแนะนำให้เน้นทำคะแนนผ่านเกณฑ์ 60% ทั้ง 6 วิชา โดยเฉพาะกฎหมาย พ.ร.บ.ตำรวจ และคอมพิวเตอร์ที่เก็บแต้มไวมากครับ ลุยต่อได้เลย! ✌️`;
 }

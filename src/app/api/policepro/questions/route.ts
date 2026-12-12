@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@/utils/supabase/server";
 import {
   CORE_QUESTIONS,
   getCoreCategoryCounts,
@@ -7,8 +8,15 @@ import {
   stripAnswer,
   type PoliceQuestion,
 } from "@/data/policepro/questions";
+import { POLICEPRO_MOCK_MODES } from "@/data/policepro/tracks";
+import { isProActive, NO_STORE_HEADERS } from "@/utils/policepro/quotaCookie";
 
 export const runtime = "nodejs";
+
+const RESPONSE_HEADERS = {
+  ...NO_STORE_HEADERS,
+  "X-Content-Type-Options": "nosniff",
+} as const;
 
 function shuffleCopy<T>(items: readonly T[]): T[] {
   const arr = [...items];
@@ -17,6 +25,17 @@ function shuffleCopy<T>(items: readonly T[]): T[] {
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
+}
+
+function buildDistributedMockPool(
+  distribution: Readonly<Record<string, number>>
+): PoliceQuestion[] {
+  const picked: PoliceQuestion[] = [];
+  for (const [catName, count] of Object.entries(distribution)) {
+    const bucket = CORE_QUESTIONS.filter((q) => q.category === catName);
+    picked.push(...shuffleCopy(bucket).slice(0, count));
+  }
+  return shuffleCopy(picked);
 }
 
 export async function GET(req: NextRequest) {
@@ -30,14 +49,62 @@ export async function GET(req: NextRequest) {
 
     if (countsOnly) {
       return NextResponse.json(
-        { ok: true, counts, majorsCatalog: [] },
-        { status: 200, headers: { "Cache-Control": "no-store" } }
+        { ok: true, counts },
+        { status: 200, headers: RESPONSE_HEADERS }
       );
+    }
+
+    // PRO Entitlement Gate for Full Mock (150 Qs / 180 min) & Single-Subject Mocks
+    if (
+      category === "mock_full" ||
+      category === "mock_core" ||
+      category === "mock_ability" ||
+      category === "mock_thai" ||
+      category === "mock_english" ||
+      category === "mock_it" ||
+      category === "mock_social" ||
+      category === "mock_law"
+    ) {
+      const supabase = await createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+
+      if (!user) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "PRO_REQUIRED",
+            error:
+              "ห้องสอบจำลอง Full Mock 150 ข้อ (OMR 2B) สำหรับสมาชิก PolicePro PRO เท่านั้น — สมัครสมาชิกเพื่อทดลอง Mini Mock ฟรีได้ก่อนครับ",
+          },
+          { status: 403, headers: RESPONSE_HEADERS }
+        );
+      }
+
+      const { data: profile } = await supabase
+        .from("policepro_profiles")
+        .select("is_pro, stats_json")
+        .eq("user_id", user.id)
+        .maybeSingle<{ is_pro: boolean; stats_json?: unknown }>();
+
+      if (!isProActive(profile)) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "PRO_REQUIRED",
+            error:
+              "อัปเกรด PolicePro PRO เพื่อปลดล็อกห้องสอบจำลอง Full Mock 150 ข้อ / 180 นาที เสมือนสนามสอบนายสิบตำรวจ (นสต.) จริงครับ",
+          },
+          { status: 403, headers: RESPONSE_HEADERS }
+        );
+      }
     }
 
     let pool: PoliceQuestion[] = [];
 
     if (idsParam) {
+      // Specific IDs lookup (Personal Wrong Bank & Bookmarks drills)
       const uniqueIds = Array.from(
         new Set(
           idsParam
@@ -87,36 +154,44 @@ export async function GET(req: NextRequest) {
         case "traps_core":
           pool = CORE_QUESTIONS.filter((q) => q.isTrap);
           break;
-        case "boss_raid":
-          pool = shuffleCopy(CORE_QUESTIONS.filter((q) => q.is_boss)).slice(0, 10);
+        case "boss_core":
+        case "boss_raid": {
+          const bossPool = shuffleCopy(CORE_QUESTIONS.filter((q) => q.is_boss));
+          if (bossPool.length >= 10) {
+            pool = bossPool.slice(0, 10);
+          } else {
+            const bossIds = new Set(bossPool.map((q) => q.id));
+            const extraTraps = shuffleCopy(
+              CORE_QUESTIONS.filter((q) => q.isTrap && !bossIds.has(q.id))
+            );
+            pool = [...bossPool, ...extraTraps].slice(0, 10);
+          }
           break;
+        }
         case "mock_mini":
-          // Free Mini Mock: 5 balanced random questions across key NST subjects
-          pool = shuffleCopy([
-            ...shuffleCopy(abilityPool).slice(0, 1),
-            ...shuffleCopy(thaiPool).slice(0, 1),
-            ...shuffleCopy(engPool).slice(0, 1),
-            ...shuffleCopy(itPool).slice(0, 1),
-            ...shuffleCopy(lawPool).slice(0, 1),
-          ]);
+          pool = buildDistributedMockPool(POLICEPRO_MOCK_MODES.mini.distribution);
           break;
         case "mock_full":
         case "mock_core":
-          // Standard Police NST Mock: 150 questions (25 per subject x 6 subjects)
-          pool = shuffleCopy([
-            ...shuffleCopy(abilityPool).slice(0, 25),
-            ...shuffleCopy(thaiPool).slice(0, 25),
-            ...shuffleCopy(engPool).slice(0, 25),
-            ...shuffleCopy(itPool).slice(0, 25),
-            ...shuffleCopy(socPool).slice(0, 25),
-            ...shuffleCopy(lawPool).slice(0, 25),
-          ]);
+          pool = buildDistributedMockPool(POLICEPRO_MOCK_MODES.full.distribution);
           break;
-        case "mock_law":
-          pool = shuffleCopy(lawPool).slice(0, 30);
+        case "mock_ability":
+          pool = shuffleCopy(abilityPool).slice(0, 30);
+          break;
+        case "mock_thai":
+          pool = shuffleCopy(thaiPool).slice(0, 30);
+          break;
+        case "mock_english":
+          pool = shuffleCopy(engPool).slice(0, 30);
           break;
         case "mock_it":
           pool = shuffleCopy(itPool).slice(0, 30);
+          break;
+        case "mock_social":
+          pool = shuffleCopy(socPool).slice(0, 30);
+          break;
+        case "mock_law":
+          pool = shuffleCopy(lawPool).slice(0, 30);
           break;
         default:
           pool = [...CORE_QUESTIONS];
@@ -124,6 +199,7 @@ export async function GET(req: NextRequest) {
       }
     }
 
+    // SECURITY: Strip answerIndex, legalRef, and aiExplanation before sending to browser
     const questions = pool.map(stripAnswer);
 
     return NextResponse.json(
@@ -132,23 +208,15 @@ export async function GET(req: NextRequest) {
         category,
         total: questions.length,
         counts,
-        majorsCatalog: [],
-        majorMeta: null,
         questions,
       },
-      {
-        status: 200,
-        headers: {
-          "Cache-Control": "no-store, no-cache, must-revalidate",
-          "X-Content-Type-Options": "nosniff",
-        },
-      }
+      { status: 200, headers: RESPONSE_HEADERS }
     );
   } catch (err) {
     console.error("[PolicePro Questions API] Error:", err);
     return NextResponse.json(
       { ok: false, error: "ไม่สามารถโหลดคลังข้อสอบนายสิบตำรวจได้ในขณะนี้" },
-      { status: 500 }
+      { status: 500, headers: RESPONSE_HEADERS }
     );
   }
 }

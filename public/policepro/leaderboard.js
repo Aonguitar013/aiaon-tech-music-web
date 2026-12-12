@@ -1,16 +1,25 @@
-// ทำเนียบว่าที่นายสิบตำรวจแบบสด (Live Leaderboard State — ดึงข้อมูลจริงจาก /api/policepro/leaderboard)
+// ทำเนียบผู้เตรียมสอบ PolicePro แบบสด (Live Leaderboard State — ดึงข้อมูลจริงจาก /api/policepro/leaderboard)
 // ไม่มีรายชื่อจำลอง (Zero Fake Bots): เริ่มต้นเฉพาะแถวของผู้ใช้งานปัจจุบัน แล้วเติมรายชื่อผู้สอบจริงจาก Supabase
+// Dual-Tab V2: ทุกแถวมีทั้งสถิติความแม่นยำ (scoreRate/totalCorrect/streak) และแรงก์ดวล 1v1 (battleRp/Div 5→1)
 const MOCK_LEADERBOARD = [
   {
     rank: 1,
     name: "ว่าที่นายสิบตำรวจ (คุณเอง)",
     major: "สายปราบปราม",
-    area: "สอบนายสิบตำรวจ (นสต.)",
+    area: "บช.น. (นครบาล)",
     scoreRate: 0,
     totalCorrect: 0,
     totalAnswered: 0,
-    streak: 1,
-    badge: "เริ่มต้นซ้อมสอบ นสต.",
+    streak: 0,
+    battleRp: 0,
+    battleWins: 0,
+    battleLosses: 0,
+    battleDraws: 0,
+    battleMatches: 0,
+    battleWinStreak: 0,
+    battleBestStreak: 0,
+    battleDiv: 5,
+    badge: "เริ่มต้นไต่อันดับสนาม นสต.",
     isVIP: false,
     isCurrentPlayer: true,
     avatar: "🛡️"

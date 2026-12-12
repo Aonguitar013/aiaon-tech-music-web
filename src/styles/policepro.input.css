@@ -15,11 +15,17 @@
   --color-muted: #475569;
   --color-royal: #7F1D1D;
   --color-royalDark: #450A0A;
+  --color-maroon: #7F1D1D;
+  --color-maroonDark: #450A0A;
+  --color-maroonSoft: #FEF2F2;
   --color-amberGold: #D97706;
+  --color-goldSoft: #FEF3C7;
   --color-lineGreen: #06C755;
   --color-lineInk: #052E16;
 }
 
+/* Ensure .hidden overrides .inline-flex/.inline-block/.inline when toggled via JS,
+   without breaking responsive utilities like sm:inline */
 .hidden.inline-flex,
 .hidden.inline-block,
 .hidden.inline {

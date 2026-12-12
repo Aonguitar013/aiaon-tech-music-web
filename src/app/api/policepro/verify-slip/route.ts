@@ -1,31 +1,32 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { getPoliceProAdminWriter } from "@/utils/policepro/adminClient";
 import {
   executeSlipVerification,
   pendingOrders,
 } from "@/services/slip-verification";
+import { getProPlanById } from "@/data/policepro/tracks";
+import {
+  FREE_DAILY_SINGLE_LIMIT,
+  NO_STORE_HEADERS,
+  computeStackedProExpiry,
+  getProCardTier,
+  getProDaysLeft,
+  getThaiDateKey,
+} from "@/utils/policepro/quotaCookie";
 
-const PLAN_CONFIG = {
-  credits_59: {
-    amount: 59,
-    title: "PolicePro เติมเครดิตซ้อมเพิ่ม +100 ข้อ",
-    creditsBonus: 100,
-    unlockPro: false,
-  },
-  pro_199: {
-    amount: 199,
-    title: "PolicePro PRO ปลดล็อกไม่อั้น 6 วิชาหลัก นสต. + ห้องสอบจำลองจับเวลา",
-    creditsBonus: 0,
-    unlockPro: true,
-  },
+export const runtime = "nodejs";
+
+const RESPONSE_HEADERS = {
+  ...NO_STORE_HEADERS,
+  "X-Content-Type-Options": "nosniff",
 } as const;
 
-type PlanKey = keyof typeof PLAN_CONFIG;
-
-const MAX_SLIP_BYTES = 6 * 1024 * 1024;
+const MAX_SLIP_BYTES = 6 * 1024 * 1024; // 6 MB
 
 export async function POST(req: NextRequest) {
   try {
+    // 1. Strict Authentication Check (Zero-Trust: PRO must bind to a real LINE/Google user)
     const supabase = await createClient();
     const {
       data: { user },
@@ -39,12 +40,13 @@ export async function POST(req: NextRequest) {
           verified: false,
           status: "unauthenticated",
           error:
-            "กรุณาเข้าสู่ระบบ LINE หรือ Google ก่อนอัปโหลดสลิป เพื่อให้สิทธิ์ผูกกับบัญชีของคุณถาวรครับ",
+            "กรุณาเข้าสู่ระบบ LINE หรือ Google ก่อนอัปโหลดสลิป เพื่อให้สิทธิ์ PRO ผูกกับบัญชีของคุณถาวรครับ",
         },
-        { status: 401 }
+        { status: 401, headers: RESPONSE_HEADERS }
       );
     }
 
+    // 2. Parse FormData & Validate Plan + Image Binary
     const formData = await req.formData().catch(() => null);
     if (!formData) {
       return NextResponse.json(
@@ -54,24 +56,24 @@ export async function POST(req: NextRequest) {
           status: "invalid_request",
           error: "รูปแบบข้อมูลไม่ถูกต้อง กรุณาอัปโหลดรูปภาพสลิปใหม่อีกครั้งครับ",
         },
-        { status: 400 }
+        { status: 400, headers: RESPONSE_HEADERS }
       );
     }
 
     const rawPlan = String(formData.get("plan") || "").trim();
-    if (!(rawPlan in PLAN_CONFIG)) {
+    const plan = getProPlanById(rawPlan);
+    if (!plan) {
       return NextResponse.json(
         {
           success: false,
           verified: false,
           status: "invalid_plan",
-          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือกแพ็กเกจ 59 ฿ หรือ 199 ฿ ใหม่อีกครั้งครับ",
+          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือกแพ็กเกจ 99 ฿, 199 ฿ หรือ 399 ฿ ใหม่อีกครั้งครับ",
         },
-        { status: 400 }
+        { status: 400, headers: RESPONSE_HEADERS }
       );
     }
 
-    const plan = PLAN_CONFIG[rawPlan as PlanKey];
     const slipEntry = formData.get("slip");
     if (!slipEntry || !(slipEntry instanceof Blob)) {
       return NextResponse.json(
@@ -81,7 +83,7 @@ export async function POST(req: NextRequest) {
           status: "missing_slip",
           error: "กรุณาเลือกรูปภาพสลิปโอนเงินก่อนกดตรวจสอบครับ",
         },
-        { status: 400 }
+        { status: 400, headers: RESPONSE_HEADERS }
       );
     }
 
@@ -94,7 +96,7 @@ export async function POST(req: NextRequest) {
           status: "invalid_file_type",
           error: "รองรับเฉพาะไฟล์รูปภาพสลิป (JPG, PNG, WebP) เท่านั้นครับ",
         },
-        { status: 400 }
+        { status: 400, headers: RESPONSE_HEADERS }
       );
     }
 
@@ -106,21 +108,24 @@ export async function POST(req: NextRequest) {
           status: "invalid_file_size",
           error: "ขนาดไฟล์รูปภาพต้องไม่เกิน 6 MB ครับ",
         },
-        { status: 400 }
+        { status: 400, headers: RESPONSE_HEADERS }
       );
     }
 
     const imageBuffer = await slipEntry.arrayBuffer();
+
+    // 3. Register Pending Order & Execute Shared SlipOK Bank-Verified + used_slip_refs Atomic Lock
     const verifyUserId = `policepro_${user.id}`;
     const customerName =
       (user.user_metadata?.full_name as string | undefined) ||
+      (user.user_metadata?.name as string | undefined) ||
       user.email ||
       `PolicePro-${user.id.slice(0, 8)}`;
 
     pendingOrders.set(verifyUserId, {
       userId: verifyUserId,
-      itemTitle: plan.title,
-      baseAmount: plan.amount,
+      itemTitle: `PolicePro ${plan.label} (${plan.days} วัน — สนามซ้อมสอบนายสิบตำรวจ นสต.)`,
+      baseAmount: plan.priceThb,
       vipAmount: 0,
       isVipSelected: false,
       orderedAt: new Date().toISOString(),
@@ -136,9 +141,12 @@ export async function POST(req: NextRequest) {
       channel: "Website Checkout",
     });
 
+    // 4. ONLY Approved Slips Unlock & Stack PRO Days via service_role (RLS Trigger Compliant)
     if (verification.status === "approved") {
-      const today = new Date().toISOString().slice(0, 10);
-      const { data: existing } = await supabase
+      const today = getThaiDateKey();
+      const dbWriter = getPoliceProAdminWriter(supabase);
+
+      const { data: existing } = await dbWriter
         .from("policepro_profiles")
         .select("is_pro, credits, display_name, stats_json")
         .eq("user_id", user.id)
@@ -149,26 +157,32 @@ export async function POST(req: NextRequest) {
           stats_json?: Record<string, unknown> | null;
         }>();
 
-      const nextIsPro = plan.unlockPro ? true : Boolean(existing?.is_pro);
-      const nextCredits = (existing?.credits ?? 0) + plan.creditsBonus;
-      const nextStatsJson =
-        existing?.stats_json && typeof existing.stats_json === "object"
+      const nextProExpiresAt = computeStackedProExpiry(existing, plan.days);
+      const nextStatsJson: Record<string, unknown> = {
+        ...(existing?.stats_json && typeof existing.stats_json === "object"
           ? existing.stats_json
-          : { answered: 0, correct: 0, streak: 1 };
+          : { answered: 0, correct: 0, streak: 1, boss_badges: [], boss_wins: 0 }),
+        proExpiresAt: nextProExpiresAt,
+        lastProPlan: plan.id,
+        lastProPaidAt: new Date().toISOString(),
+      };
+
+      const updatedProfileLike = { is_pro: true, stats_json: nextStatsJson };
+      const proDaysLeft = getProDaysLeft(updatedProfileLike);
+      const proCardTier = getProCardTier(updatedProfileLike);
 
       if (existing) {
-        const { error: updateErr } = await supabase
+        const { error: updateErr } = await dbWriter
           .from("policepro_profiles")
           .update({
-            is_pro: nextIsPro,
-            credits: nextCredits,
+            is_pro: true,
             stats_json: nextStatsJson,
             updated_at: new Date().toISOString(),
           })
           .eq("user_id", user.id);
 
         if (updateErr) {
-          console.error("[PolicePro Verify-Slip] Supabase update error:", updateErr.message);
+          console.error("[PolicePro Verify-Slip] update error:", updateErr.message);
           return NextResponse.json(
             {
               success: false,
@@ -177,25 +191,25 @@ export async function POST(req: NextRequest) {
               error:
                 "ตรวจสลิปผ่านแล้วแต่บันทึกสิทธิ์เข้าฐานข้อมูลขัดข้อง กรุณาส่งสลิปที่ LINE @deu6776s เพื่อปลดล็อกให้ทันทีครับ",
             },
-            { status: 500 }
+            { status: 500, headers: RESPONSE_HEADERS }
           );
         }
       } else {
-        const { error: insertErr } = await supabase
+        const { error: insertErr } = await dbWriter
           .from("policepro_profiles")
           .insert({
             user_id: user.id,
             display_name: customerName.slice(0, 80),
-            is_pro: nextIsPro,
-            credits: nextCredits,
+            is_pro: true,
+            credits: 0,
             daily_quota_date: today,
-            daily_quota_left: 15,
+            daily_quota_left: FREE_DAILY_SINGLE_LIMIT,
             stats_json: nextStatsJson,
             updated_at: new Date().toISOString(),
           });
 
         if (insertErr) {
-          console.error("[PolicePro Verify-Slip] Supabase insert error:", insertErr.message);
+          console.error("[PolicePro Verify-Slip] insert error:", insertErr.message);
           return NextResponse.json(
             {
               success: false,
@@ -204,28 +218,31 @@ export async function POST(req: NextRequest) {
               error:
                 "ตรวจสลิปผ่านแล้วแต่บันทึกสิทธิ์เข้าฐานข้อมูลขัดข้อง กรุณาส่งสลิปที่ LINE @deu6776s เพื่อปลดล็อกให้ทันทีครับ",
             },
-            { status: 500 }
+            { status: 500, headers: RESPONSE_HEADERS }
           );
         }
       }
 
-      return NextResponse.json({
-        success: true,
-        verified: true,
-        status: "approved",
-        plan: rawPlan,
-        is_pro: nextIsPro,
-        credits: nextCredits,
-        unlocked_majors: [],
-        transRef: verification.transRef || "",
-        bankName: verification.bankName || "",
-        actualSlipAmount: verification.actualSlipAmount || plan.amount,
-        message: plan.unlockPro
-          ? "👑 ขอบคุณที่สมัคร PolicePro PRO นะครับ! ครูอ้นเปิดสิทธิ์ซ้อมไม่อั้นครบ 6 วิชา นสต. + ห้องสอบจำลองจับเวลาจริงให้แล้ว ขอให้สอบติดนายสิบตำรวจรอบนี้เลยนะครับ!"
-          : "⚡ ขอบคุณที่เติมเครดิต +100 ข้อครับ! ขอให้ว่าที่นายสิบตำรวจฟิตเต็มร้อยและสอบติดรอบนี้เลยนะครับ!",
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          verified: true,
+          status: "approved",
+          plan: plan.id,
+          is_pro: true,
+          pro_expires_at: nextProExpiresAt,
+          pro_days_left: proDaysLeft,
+          pro_card_tier: proCardTier,
+          transRef: verification.transRef || "",
+          bankName: verification.bankName || "",
+          actualSlipAmount: verification.actualSlipAmount || plan.priceThb,
+          message: `👑 ขอบคุณที่สมัคร PolicePro ${plan.label} ครับ! เปิดสิทธิ์ซ้อมไม่อั้น 300 ข้อ + Full Mock 150 ข้อ OMR 2B + ดวล 1v1 ไม่อั้นให้แล้ว (คงเหลือ ${proDaysLeft ?? plan.days} วัน) ขอให้สอบติดนายสิบตำรวจ (นสต.) รอบนี้แน่นอนครับ!`,
+        },
+        { status: 200, headers: RESPONSE_HEADERS }
+      );
     }
 
+    // 5. Manual Review -> Fail-Closed (NEVER unlock automatically)
     if (verification.status === "manual_review") {
       return NextResponse.json(
         {
@@ -234,15 +251,13 @@ export async function POST(req: NextRequest) {
           status: "manual_review",
           error:
             verification.replyText ||
-            "ระบบไม่สามารถยืนยันสลิปอัตโนมัติได้ ส่งเรื่องให้ครูอ้นตรวจสอบแล้ว หรือทัก LINE @deu6776s พร้อมสลิปเพื่อปลดล็อกได้ทันทีครับ",
-          message:
-            verification.replyText ||
-            "ระบบส่งเรื่องให้ครูอ้นตรวจสอบแล้ว หรือทัก LINE @deu6776s พร้อมสลิปเพื่อปลดล็อกได้ทันทีครับ",
+            "ระบบไม่สามารถยืนยันสลิปอัตโนมัติได้ ส่งเรื่องให้ทีมงานตรวจสอบแล้ว หรือทัก LINE @deu6776s พร้อมสลิปเพื่อปลดล็อกได้ทันทีครับ",
         },
-        { status: 200 }
+        { status: 200, headers: RESPONSE_HEADERS }
       );
     }
 
+    // 6. Fail-Closed Rejection
     return NextResponse.json(
       {
         success: false,
@@ -250,24 +265,20 @@ export async function POST(req: NextRequest) {
         status: verification.status || "rejected",
         error:
           verification.replyText ||
-          "สลิปไม่ผ่านการตรวจสอบ 5 ชั้น (ไม่พบสลิปโอนเงินจริง ยอดเงินไม่ตรง หรือสลิปซ้ำ) กรุณาตรวจสอบอีกครั้งครับ",
-        message:
-          verification.replyText ||
-          "สลิปไม่ผ่านการตรวจสอบ 5 ชั้น กรุณาตรวจสอบอีกครั้งครับ",
+          "สลิปไม่ผ่านการตรวจสอบ (ยอดเงินไม่ตรง สลิปซ้ำ หรือไม่ใช่สลิปโอนเงินจริง) กรุณาตรวจสอบอีกครั้งครับ",
       },
-      { status: 400 }
+      { status: 400, headers: RESPONSE_HEADERS }
     );
   } catch (err) {
-    console.error("[PolicePro Verify-Slip Route Error]:", err);
+    console.error("[PolicePro Verify-Slip] Unexpected error:", err);
     return NextResponse.json(
       {
         success: false,
         verified: false,
         status: "error",
-        error:
-          "เกิดข้อผิดพลาดระหว่างตรวจสลิป กรุณาลองใหม่หรือส่งสลิปที่ LINE @deu6776s ครับ",
+        error: "เกิดข้อผิดพลาดระหว่างตรวจสลิป กรุณาลองใหม่หรือส่งสลิปที่ LINE @deu6776s ครับ",
       },
-      { status: 500 }
+      { status: 500, headers: RESPONSE_HEADERS }
     );
   }
 }

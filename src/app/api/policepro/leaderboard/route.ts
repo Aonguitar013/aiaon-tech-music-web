@@ -1,6 +1,29 @@
+import crypto from "node:crypto";
 import { NextResponse } from "next/server";
-import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/server";
+import { getPoliceProServiceClient } from "@/utils/policepro/adminClient";
+import { getDivisionByRp } from "@/data/policepro/tracks";
+import {
+  NO_STORE_HEADERS,
+  computeEffectiveStudyStreak,
+  isProActive,
+} from "@/utils/policepro/quotaCookie";
+
+export const runtime = "nodejs";
+
+const RESPONSE_HEADERS = {
+  ...NO_STORE_HEADERS,
+  "X-Content-Type-Options": "nosniff",
+} as const;
+
+interface RawBattleStats {
+  rp?: number;
+  wins?: number;
+  losses?: number;
+  draws?: number;
+  winStreak?: number;
+  bestStreak?: number;
+}
 
 interface RawProfileRow {
   user_id: string;
@@ -8,62 +31,80 @@ interface RawProfileRow {
   major: string | null;
   area: string | null;
   is_pro: boolean | null;
-  stats_json: { answered?: number; correct?: number; streak?: number } | null;
+  stats_json: {
+    answered?: number;
+    correct?: number;
+    streak?: number;
+    lastStreakDate?: string;
+    proExpiresAt?: string;
+    battle?: RawBattleStats;
+  } | null;
 }
 
-const BRANCH_AVATAR: Record<string, string> = {
-  สายปราบปราม: "🛡️",
-  สายอำนวยการ: "💻",
-  สายพิสูจน์หลักฐาน: "🔬",
-  "ตชด.": "🦅",
+function toSafeInt(value: unknown): number {
+  return Math.max(0, Math.floor(Number(value) || 0));
+}
+
+function toOpaquePublicKey(userId: string): string {
+  return crypto.createHash("sha256").update(`pp-lb:${userId}`).digest("hex").slice(0, 12);
+}
+
+const TRACK_AVATAR: Record<string, string> = {
+  "สายปราบปราม": "🛡️",
+  "สายอำนวยการ": "📋",
+  "สายพิสูจน์หลักฐาน": "🔬",
+  "ตชด.": "🎖️",
 };
 
 export async function GET() {
   try {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
+    // Identify current user (optional, solely to flag isCurrentPlayer on client)
     const userClient = await createClient();
     const {
       data: { user },
     } = await userClient.auth.getUser().catch(() => ({ data: { user: null } }));
 
-    const queryClient =
-      supabaseUrl && serviceRoleKey
-        ? createSupabaseAdmin(supabaseUrl, serviceRoleKey, {
-            auth: { persistSession: false, autoRefreshToken: false },
-          })
-        : userClient;
+    // Service Role read across users with STRICT PDPA-safe public projection (0 PII)
+    const queryClient = getPoliceProServiceClient() || userClient;
 
     const { data, error } = await queryClient
       .from("policepro_profiles")
       .select("user_id, display_name, major, area, is_pro, stats_json")
-      .limit(200);
+      .limit(300);
 
     if (error || !Array.isArray(data)) {
       console.error("[PolicePro Leaderboard] Query error:", error?.message);
       return NextResponse.json(
         { status: "ok", source: "supabase", total: 0, data: [] },
-        { status: 200 }
+        { status: 200, headers: RESPONSE_HEADERS }
       );
     }
 
-    const entries = (data as RawProfileRow[])
+    const allEntries = (data as RawProfileRow[])
       .map((row) => {
-        const answered = Math.max(0, Number(row.stats_json?.answered) || 0);
-        const correct = Math.max(
-          0,
-          Math.min(answered, Number(row.stats_json?.correct) || 0)
-        );
-        const streak = Math.max(1, Number(row.stats_json?.streak) || 1);
+        const answered = toSafeInt(row.stats_json?.answered);
+        const correct = Math.min(answered, toSafeInt(row.stats_json?.correct));
+        const streak = computeEffectiveStudyStreak(row.stats_json).streak;
         const scoreRate =
           answered > 0 ? Math.round((correct / answered) * 1000) / 10 : 0;
+
+        const b = row.stats_json?.battle;
+        const battleRp = toSafeInt(b?.rp);
+        const battleWins = toSafeInt(b?.wins);
+        const battleLosses = toSafeInt(b?.losses);
+        const battleDraws = toSafeInt(b?.draws);
+        const battleMatches = battleWins + battleLosses + battleDraws;
+        const battleWinStreak = toSafeInt(b?.winStreak);
+        const battleBestStreak = toSafeInt(b?.bestStreak);
+        const divInfo = getDivisionByRp(battleRp);
+
         const major = (row.major || "สายปราบปราม").trim();
-        const area = (row.area || "สอบนายสิบตำรวจ (นสต.)").trim();
+        const area = (row.area || "บช.น. (นครบาล)").trim();
         const displayName = (row.display_name || "ว่าที่นายสิบตำรวจ").trim().slice(0, 60);
 
+        // PDPA-SAFE: NEVER expose user_id, email, credits, or raw is_pro
         return {
-          id: row.user_id,
+          publicId: toOpaquePublicKey(row.user_id),
           name: displayName,
           major,
           area,
@@ -71,29 +112,63 @@ export async function GET() {
           totalCorrect: correct,
           totalAnswered: answered,
           streak,
-          isVIP: Boolean(row.is_pro),
+          battleRp,
+          battleWins,
+          battleLosses,
+          battleDraws,
+          battleMatches,
+          battleWinStreak,
+          battleBestStreak,
+          battleDiv: divInfo.div,
+          battleTitle: divInfo.title,
+          isVIP: isProActive(row),
           isCurrentPlayer: Boolean(user && row.user_id === user.id),
-          avatar: BRANCH_AVATAR[major] || "🛡️",
+          avatar: TRACK_AVATAR[major] || "🛡️",
           badge:
-            scoreRate >= 85 && answered >= 10
-              ? "ตัวเต็ง นสต. ติดดาวทอง"
+            scoreRate >= 80 && answered >= 10
+              ? "ว่าที่นายสิบตำรวจ ระดับมือปราบ"
               : answered >= 5
-                ? "กำลังไต่อันดับสนามสอบตำรวจ"
-                : "เริ่มต้นซ้อมสอบ นสต.",
+              ? "กำลังไต่อันดับสนาม นสต."
+              : "เริ่มต้นซ้อมสอบ นสต.",
         };
       })
-      .filter((entry) => entry.totalAnswered > 0)
+      .filter(
+        (entry) =>
+          entry.totalAnswered > 0 || entry.battleMatches > 0 || entry.battleRp > 0
+      );
+
+    // Dual-Tab: Top 100 Accuracy + Top 100 Battle RP
+    const accuracyTop = [...allEntries]
+      .filter((e) => e.totalAnswered > 0)
       .sort(
         (a, b) =>
           b.scoreRate - a.scoreRate ||
           b.totalCorrect - a.totalCorrect ||
-          b.totalAnswered - a.totalAnswered
+          b.battleRp - a.battleRp
       )
-      .slice(0, 50)
-      .map((entry, idx) => ({
-        ...entry,
-        rank: idx + 1,
-      }));
+      .slice(0, 100);
+
+    const battleTop = [...allEntries]
+      .filter((e) => e.battleMatches > 0 || e.battleRp > 0)
+      .sort(
+        (a, b) =>
+          b.battleRp - a.battleRp ||
+          b.battleWins - a.battleWins ||
+          b.battleWinStreak - a.battleWinStreak ||
+          b.scoreRate - a.scoreRate
+      )
+      .slice(0, 100);
+
+    const accuracyRank = new Map(accuracyTop.map((e, i) => [e.publicId, i + 1]));
+    const battleRank = new Map(battleTop.map((e, i) => [e.publicId, i + 1]));
+    const merged = new Map<string, (typeof allEntries)[number]>();
+    [...accuracyTop, ...battleTop].forEach((e) => merged.set(e.publicId, e));
+
+    const entries = Array.from(merged.values()).map((entry) => ({
+      ...entry,
+      rank: accuracyRank.get(entry.publicId) ?? null,
+      battleRank: battleRank.get(entry.publicId) ?? null,
+    }));
 
     return NextResponse.json(
       {
@@ -102,16 +177,13 @@ export async function GET() {
         total: entries.length,
         data: entries,
       },
-      {
-        status: 200,
-        headers: { "Cache-Control": "no-store" },
-      }
+      { status: 200, headers: RESPONSE_HEADERS }
     );
   } catch (err) {
     console.error("[PolicePro Leaderboard] Unexpected error:", err);
     return NextResponse.json(
       { status: "ok", source: "supabase", total: 0, data: [] },
-      { status: 200 }
+      { status: 200, headers: RESPONSE_HEADERS }
     );
   }
 }

@@ -1,11 +1,27 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { getPoliceProAdminWriter } from "@/utils/policepro/adminClient";
 import {
+  FREE_DAILY_SINGLE_LIMIT,
   GUEST_DAILY_SINGLE_LIMIT,
+  GUEST_LIVE_ROOM_MAX_MATCHES,
+  NO_STORE_HEADERS,
+  computeEffectiveStudyStreak,
   extractServerAnsweredToday,
-  getTodayDateStr,
+  getProCardTier,
+  getProDaysLeft,
+  getProExpiresAt,
+  getThaiDateKey,
+  isProActive,
   readGuestQuotaCookie,
 } from "@/utils/policepro/quotaCookie";
+
+export const runtime = "nodejs";
+
+const RESPONSE_HEADERS = {
+  ...NO_STORE_HEADERS,
+  "X-Content-Type-Options": "nosniff",
+} as const;
 
 interface PoliceProProfileRow {
   user_id: string;
@@ -16,21 +32,29 @@ interface PoliceProProfileRow {
   credits: number;
   daily_quota_date: string | null;
   daily_quota_left: number;
-  stats_json: {
-    answered?: number;
-    correct?: number;
-    streak?: number;
-    profile_completed?: boolean;
-    boss_badges?: string[];
-    boss_wins?: number;
-    boss_last_date?: string;
-    boss_daily_count?: number;
-  };
+  stats_json: Record<string, unknown>;
   wrong_bank_json: Record<string, number>;
   bookmarks_json: Array<string | number>;
   subject_stats_json: Record<string, { ok: number; n: number }>;
   updated_at: string;
 }
+
+const PROTECTED_STATS_KEYS = [
+  "proExpiresAt",
+  "lastProPlan",
+  "lastProPaidAt",
+  "aiQuota",
+  "tutorSheetQuota",
+  "trialMockUsed",
+  "trialMockUsedAt",
+  "battle",
+  "streak",
+  "lastStreakDate",
+  "streakMilestones",
+  "boss_badges",
+  "boss_wins",
+  "unlocked_tracks",
+] as const;
 
 export async function GET(request: NextRequest) {
   try {
@@ -46,20 +70,23 @@ export async function GET(request: NextRequest) {
         0,
         GUEST_DAILY_SINGLE_LIMIT - guestCookie.singleIds.length
       );
+      const guestLiveRoomLeft = Math.max(
+        0,
+        GUEST_LIVE_ROOM_MAX_MATCHES - (guestCookie.liveRoomMatches || 0)
+      );
       return NextResponse.json(
         {
           authenticated: false,
           guestQuotaLeft,
+          guestQuotaMax: GUEST_DAILY_SINGLE_LIMIT,
+          guestLiveRoomLeft,
           guestAnsweredTodayIds: guestCookie.singleIds.map(String),
         },
-        {
-          status: 200,
-          headers: { "Cache-Control": "no-store" },
-        }
+        { status: 200, headers: RESPONSE_HEADERS }
       );
     }
 
-    const googleName =
+    const displayNameFallback =
       (user.user_metadata?.full_name as string | undefined) ||
       (user.user_metadata?.name as string | undefined) ||
       user.email?.split("@")[0] ||
@@ -84,7 +111,7 @@ export async function GET(request: NextRequest) {
     const userPayload = {
       id: user.id,
       email: user.email,
-      name: googleName,
+      name: displayNameFallback,
       avatarUrl,
       provider: authProvider,
     };
@@ -96,7 +123,7 @@ export async function GET(request: NextRequest) {
       .maybeSingle<PoliceProProfileRow>();
 
     if (fetchError) {
-      console.error("PolicePro GET sync error:", fetchError.message);
+      console.error("[PolicePro GET sync] error:", fetchError.message);
       return NextResponse.json(
         {
           authenticated: true,
@@ -104,50 +131,110 @@ export async function GET(request: NextRequest) {
           user: userPayload,
           profile: null,
         },
-        { status: 200 }
+        { status: 200, headers: RESPONSE_HEADERS }
       );
     }
 
+    const today = getThaiDateKey();
+
     if (existing) {
-      return NextResponse.json({
-        authenticated: true,
-        syncReady: true,
-        user: userPayload,
-        profile: existing,
-      });
+      const activePro = isProActive(existing);
+      const proExpiresAt = getProExpiresAt(existing.stats_json);
+      const proDaysLeft = getProDaysLeft(existing);
+      const proCardTier = getProCardTier(existing);
+      const statsObj =
+        existing.stats_json && typeof existing.stats_json === "object"
+          ? existing.stats_json
+          : {};
+      const rawAi =
+        statsObj.aiQuota && typeof statsObj.aiQuota === "object"
+          ? (statsObj.aiQuota as Record<string, unknown>)
+          : {};
+      const aiUsed =
+        rawAi.date === today ? Math.max(0, Math.floor(Number(rawAi.count) || 0)) : 0;
+      const aiLimit = activePro ? 30 : 3;
+      const streakInfo = computeEffectiveStudyStreak(existing.stats_json, today);
+      const answeredToday = extractServerAnsweredToday(existing.stats_json, today);
+      const computedQuotaLeft = activePro
+        ? FREE_DAILY_SINGLE_LIMIT
+        : Math.max(0, FREE_DAILY_SINGLE_LIMIT - answeredToday.length);
+
+      return NextResponse.json(
+        {
+          authenticated: true,
+          syncReady: true,
+          user: userPayload,
+          profile: {
+            ...existing,
+            is_pro: activePro,
+            daily_quota_date: today,
+            daily_quota_left: computedQuotaLeft,
+            pro_expires_at: proExpiresAt,
+            pro_days_left: proDaysLeft,
+            pro_card_tier: proCardTier,
+            trial_mock_used: Boolean(statsObj.trialMockUsed),
+            ai_quota: {
+              used: aiUsed,
+              limit: aiLimit,
+              remaining: Math.max(0, aiLimit - aiUsed),
+            },
+            streak_info: streakInfo,
+          },
+        },
+        { status: 200, headers: RESPONSE_HEADERS }
+      );
     }
 
-    const today = new Date().toISOString().slice(0, 10);
-    const { data: created, error: insertError } = await supabase
+    // Create initial profile row on first PolicePro visit after login (via service_role writer)
+    const dbWriter = getPoliceProAdminWriter(supabase);
+    const { data: created, error: insertError } = await dbWriter
       .from("policepro_profiles")
       .insert({
         user_id: user.id,
-        display_name: googleName,
+        display_name: displayNameFallback.slice(0, 80),
         daily_quota_date: today,
-        daily_quota_left: 15,
+        daily_quota_left: FREE_DAILY_SINGLE_LIMIT,
       })
       .select("*")
       .single<PoliceProProfileRow>();
 
     if (insertError) {
-      console.error("PolicePro profile insert error:", insertError.message);
-      return NextResponse.json({
-        authenticated: true,
-        syncReady: false,
-        user: userPayload,
-        profile: null,
-      });
+      console.error("[PolicePro GET sync] insert error:", insertError.message);
+      return NextResponse.json(
+        {
+          authenticated: true,
+          syncReady: false,
+          user: userPayload,
+          profile: null,
+        },
+        { status: 200, headers: RESPONSE_HEADERS }
+      );
     }
 
-    return NextResponse.json({
-      authenticated: true,
-      syncReady: true,
-      user: userPayload,
-      profile: created,
-    });
+    return NextResponse.json(
+      {
+        authenticated: true,
+        syncReady: true,
+        user: userPayload,
+        profile: {
+          ...created,
+          is_pro: false,
+          pro_expires_at: null,
+          pro_days_left: null,
+          pro_card_tier: null,
+          trial_mock_used: false,
+          ai_quota: { used: 0, limit: 3, remaining: 3 },
+          streak_info: computeEffectiveStudyStreak(created.stats_json, today),
+        },
+      },
+      { status: 200, headers: RESPONSE_HEADERS }
+    );
   } catch (err) {
-    console.error("PolicePro GET sync unexpected error:", err);
-    return NextResponse.json({ authenticated: false }, { status: 200 });
+    console.error("[PolicePro GET sync] unexpected error:", err);
+    return NextResponse.json(
+      { authenticated: false },
+      { status: 200, headers: RESPONSE_HEADERS }
+    );
   }
 }
 
@@ -160,18 +247,24 @@ export async function POST(request: Request) {
     } = await supabase.auth.getUser();
 
     if (authError || !user) {
-      return NextResponse.json({ error: "Unauthenticated" }, { status: 401 });
+      return NextResponse.json(
+        { error: "Unauthenticated" },
+        { status: 401, headers: RESPONSE_HEADERS }
+      );
     }
 
-    const body = (await request.json().catch(() => null)) as Record<
-      string,
-      unknown
-    > | null;
+    const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
     if (!body) {
-      return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Invalid JSON" },
+        { status: 400, headers: RESPONSE_HEADERS }
+      );
     }
 
-    const { data: current } = await supabase
+    const dbWriter = getPoliceProAdminWriter(supabase);
+
+    // Read existing row to lock ALL server-owned privileges & protected stats_json keys
+    const { data: current } = await dbWriter
       .from("policepro_profiles")
       .select("is_pro, credits, daily_quota_date, daily_quota_left, stats_json")
       .eq("user_id", user.id)
@@ -183,27 +276,36 @@ export async function POST(request: Request) {
         stats_json?: unknown;
       }>();
 
-    const today = getTodayDateStr();
-    const serverAnsweredToday = extractServerAnsweredToday(
-      current?.stats_json,
-      today
-    );
+    const today = getThaiDateKey();
+    const serverAnsweredToday = extractServerAnsweredToday(current?.stats_json, today);
+    const existingStats =
+      current?.stats_json && typeof current.stats_json === "object"
+        ? (current.stats_json as Record<string, unknown>)
+        : {};
     const incomingStats =
       body.stats_json && typeof body.stats_json === "object"
         ? (body.stats_json as Record<string, unknown>)
-        : { answered: 0, correct: 0, streak: 1 };
-    const safeStatsJson = {
-      ...incomingStats,
+        : { answered: 0, correct: 0 };
+
+    const safeStatsJson: Record<string, unknown> = {
+      answered: Math.max(0, Math.floor(Number(incomingStats.answered) || 0)),
+      correct: Math.max(0, Math.floor(Number(incomingStats.correct) || 0)),
       answered_today: { date: today, ids: serverAnsweredToday },
     };
 
+    for (const protectedKey of PROTECTED_STATS_KEYS) {
+      if (existingStats[protectedKey] !== undefined) {
+        safeStatsJson[protectedKey] = existingStats[protectedKey];
+      }
+    }
+
     const serverQuotaLeft =
       current && current.daily_quota_date === today
-        ? Math.max(0, Math.min(15, Math.floor(current.daily_quota_left)))
-        : 15;
+        ? Math.max(0, Math.min(FREE_DAILY_SINGLE_LIMIT, Math.floor(current.daily_quota_left)))
+        : FREE_DAILY_SINGLE_LIMIT;
     const requestedQuotaLeft =
       typeof body.daily_quota_left === "number"
-        ? Math.max(0, Math.min(15, Math.floor(body.daily_quota_left)))
+        ? Math.max(0, Math.min(FREE_DAILY_SINGLE_LIMIT, Math.floor(body.daily_quota_left)))
         : serverQuotaLeft;
     const safeQuotaLeft = Math.min(serverQuotaLeft, requestedQuotaLeft);
 
@@ -222,12 +324,12 @@ export async function POST(request: Request) {
           : "ว่าที่นายสิบตำรวจ",
       major:
         typeof body.major === "string" && body.major.trim()
-          ? body.major.trim().slice(0, 60)
+          ? body.major.trim().slice(0, 80)
           : "สายปราบปราม",
       area:
         typeof body.area === "string" && body.area.trim()
           ? body.area.trim().slice(0, 80)
-          : "สอบนายสิบตำรวจ (นสต.)",
+          : "บช.น. (นครบาล)",
       is_pro: current?.is_pro ?? false,
       credits: safeCredits,
       daily_quota_date: today,
@@ -247,23 +349,29 @@ export async function POST(request: Request) {
       updated_at: new Date().toISOString(),
     };
 
-    const { data: saved, error: upsertError } = await supabase
+    const { data: saved, error: upsertError } = await dbWriter
       .from("policepro_profiles")
       .upsert(payload, { onConflict: "user_id" })
       .select("*")
       .single<PoliceProProfileRow>();
 
     if (upsertError) {
-      console.error("PolicePro POST sync error:", upsertError.message);
+      console.error("[PolicePro POST sync] error:", upsertError.message);
       return NextResponse.json(
         { error: "Sync failed", detail: upsertError.message },
-        { status: 500 }
+        { status: 500, headers: RESPONSE_HEADERS }
       );
     }
 
-    return NextResponse.json({ ok: true, profile: saved });
+    return NextResponse.json(
+      { ok: true, profile: saved },
+      { status: 200, headers: RESPONSE_HEADERS }
+    );
   } catch (err) {
-    console.error("PolicePro POST sync unexpected error:", err);
-    return NextResponse.json({ error: "Server error" }, { status: 500 });
+    console.error("[PolicePro POST sync] unexpected error:", err);
+    return NextResponse.json(
+      { error: "Server error" },
+      { status: 500, headers: RESPONSE_HEADERS }
+    );
   }
 }
