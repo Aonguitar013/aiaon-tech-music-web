@@ -275,6 +275,7 @@ export async function POST(req: NextRequest) {
             mode,
             questionId: q.id,
             isCorrect,
+            answerIndex: q.answerIndex,
             correctIndex: q.answerIndex,
             legalRef: q.legalRef,
             aiExplanation: q.aiExplanation,
@@ -282,6 +283,13 @@ export async function POST(req: NextRequest) {
             quotaLeft: guestCheck.remaining,
             quotaMax: GUEST_DAILY_SINGLE_LIMIT,
             isReview: guestCheck.isReview,
+            quota: {
+              left: guestCheck.remaining,
+              max: GUEST_DAILY_SINGLE_LIMIT,
+              credits: 0,
+              isPro: false,
+              isReview: guestCheck.isReview,
+            },
           },
           { status: 200, headers: RESPONSE_HEADERS }
         );
@@ -397,6 +405,7 @@ export async function POST(req: NextRequest) {
           mode,
           questionId: q.id,
           isCorrect,
+          answerIndex: q.answerIndex,
           correctIndex: q.answerIndex,
           legalRef: q.legalRef,
           aiExplanation: q.aiExplanation,
@@ -407,12 +416,28 @@ export async function POST(req: NextRequest) {
           credits: nextCredits,
           usedCredit,
           isReview,
+          quota: {
+            left: nextQuotaLeft,
+            max: FREE_DAILY_SINGLE_LIMIT,
+            credits: nextCredits,
+            isPro: activePro,
+            isReview,
+          },
           streakInfo: {
             streak: streakResult.streak,
             studiedToday: streakResult.studiedToday,
             reward: streakResult.reward,
           },
+          streakUpdate: {
+            streak: streakResult.streak,
+            changed: streakResult.changed,
+            studiedToday: streakResult.studiedToday,
+            milestonesClaimed: streakResult.milestonesClaimed,
+            nextMilestone: streakResult.nextMilestone,
+            reward: streakResult.reward,
+          },
           timeBoostReward,
+          studyReward: timeBoostReward,
         },
         { status: 200, headers: RESPONSE_HEADERS }
       );
@@ -509,11 +534,23 @@ export async function POST(req: NextRequest) {
       }
 
       let correctCount = 0;
+      let unansweredCount = 0;
       const byCategory: Record<string, { correct: number; total: number; percent: number }> = {};
+      const byCat: Record<string, { ok: number; n: number }> = {};
+      const wrong: Array<{
+        questionId: number;
+        category: string;
+        selectedIndex: number | null;
+        answerIndex: number;
+        correctIndex: number;
+        legalRef: string;
+        aiExplanation: PoliceAiExplanation;
+      }> = [];
       const results: Array<{
         questionId: number;
         category: string;
         selectedIndex: number | null;
+        answerIndex: number;
         correctIndex: number;
         isCorrect: boolean;
         legalRef: string;
@@ -529,6 +566,7 @@ export async function POST(req: NextRequest) {
         const q = getQuestionById(qid);
         if (!q) continue;
 
+        if (sel === null || !Number.isInteger(sel)) unansweredCount += 1;
         const ok = sel !== null && Number.isInteger(sel) && sel === q.answerIndex;
         if (ok) correctCount += 1;
 
@@ -538,10 +576,29 @@ export async function POST(req: NextRequest) {
         byCategory[q.category].total += 1;
         if (ok) byCategory[q.category].correct += 1;
 
+        if (!byCat[q.category]) {
+          byCat[q.category] = { ok: 0, n: 0 };
+        }
+        byCat[q.category].n += 1;
+        if (ok) byCat[q.category].ok += 1;
+
+        if (!ok) {
+          wrong.push({
+            questionId: q.id,
+            category: q.category,
+            selectedIndex: sel,
+            answerIndex: q.answerIndex,
+            correctIndex: q.answerIndex,
+            legalRef: q.legalRef,
+            aiExplanation: q.aiExplanation,
+          });
+        }
+
         results.push({
           questionId: q.id,
           category: q.category,
           selectedIndex: sel,
+          answerIndex: q.answerIndex,
           correctIndex: q.answerIndex,
           isCorrect: ok,
           legalRef: q.legalRef,
@@ -558,6 +615,7 @@ export async function POST(req: NextRequest) {
       const evaluation = evaluatePoliceProPass(correctCount, results.length);
 
       // Persist trialMockUsed + Study Streak for authenticated member
+      let markedTrialMockUsed = false;
       if (user) {
         const dbWriter = getPoliceProAdminWriter(supabase);
         const { data: profile } = await dbWriter
@@ -573,6 +631,7 @@ export async function POST(req: NextRequest) {
         if (mockType === "mini" && !isProActive(profile)) {
           nextStats.trialMockUsed = true;
           nextStats.trialMockUsedAt = new Date().toISOString();
+          markedTrialMockUsed = true;
         }
         await dbWriter
           .from("policepro_profiles")
@@ -589,9 +648,15 @@ export async function POST(req: NextRequest) {
           mode: "mock",
           mockType,
           total: results.length,
+          correct: correctCount,
           correctCount,
+          unanswered: unansweredCount,
+          pct: evaluation.percent,
+          trialMockUsed: markedTrialMockUsed,
           ...evaluation,
+          byCat,
           byCategory,
+          wrong,
           results,
         },
         { status: 200, headers: RESPONSE_HEADERS }
