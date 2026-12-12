@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
       { source: '/m4pro', destination: '/m4pro/index.html' },
       { source: '/SobTongtin', destination: '/sobtongtin/index.html' },
       { source: '/sobtongtin', destination: '/sobtongtin/index.html' },
+      { source: '/OmsinPro', destination: '/omsinpro/index.html' },
+      { source: '/omsinpro', destination: '/omsinpro/index.html' },
     ];
   },
 
@@ -66,6 +68,10 @@ const nextConfig: NextConfig = {
       { source: '/SobTongtin/:path*', headers: securityHeaders },
       { source: '/sobtongtin', headers: securityHeaders },
       { source: '/sobtongtin/:path*', headers: securityHeaders },
+      { source: '/OmsinPro', headers: securityHeaders },
+      { source: '/OmsinPro/:path*', headers: securityHeaders },
+      { source: '/omsinpro', headers: securityHeaders },
+      { source: '/omsinpro/:path*', headers: securityHeaders },
     ];
   },
 
