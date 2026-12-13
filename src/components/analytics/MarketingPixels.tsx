@@ -1,17 +1,50 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
+
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+    ttq?: { page?: () => void };
+    gtag?: (...args: unknown[]) => void;
+  }
+}
 
 /**
  * MarketingPixels Component
  * Dynamically loads Meta Pixel, TikTok Pixel, and Google Analytics 4
  * safely via Next.js <Script /> only when corresponding environment variables are present.
+ * Tracks client-side App Router route changes (e.g. /go -> /arenas, /edu, /digital-vault)
+ * so URL-path Custom Audience segmentation works accurately.
  * Zero console errors or network calls when IDs are undefined.
  */
 export function MarketingPixels() {
   const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   const tiktokPixelId = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+
+  const pathname = usePathname();
+  const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (typeof window === "undefined") return;
+
+    if (metaPixelId && typeof window.fbq === "function") {
+      window.fbq("track", "PageView");
+    }
+    if (tiktokPixelId && typeof window.ttq?.page === "function") {
+      window.ttq.page();
+    }
+    if (gaId && typeof window.gtag === "function") {
+      window.gtag("config", gaId, { page_path: pathname });
+    }
+  }, [pathname, metaPixelId, tiktokPixelId, gaId]);
 
   return (
     <>
