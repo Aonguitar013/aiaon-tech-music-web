@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 /**
- * Shared Zero-Dependency Sliding-Window Rate Limiter for AiAon Exam Arenas (9 Arenas)
+ * Shared Zero-Dependency Sliding-Window Rate Limiter for AiAon Exam Arenas (10 Arenas)
  * Anti-Scraping Guard for `/api/<slug>/questions` and `/api/<slug>/check-answer`
  *
  * Design Goals:
@@ -21,7 +21,8 @@ export type ArenaSlug =
   | "sobtongtin"
   | "omsinpro"
   | "icpro"
-  | "directorpro";
+  | "directorpro"
+  | "tgatpro";
 
 export type ArenaRateEndpoint = "questions" | "check-answer" | "check-answer-mock";
 

@@ -578,8 +578,8 @@ export function HomeBrandHeroSlider({
                         <Trophy className="w-4 h-4 shrink-0" />
                         <span>
                           {t(
-                            "🏛️ ดูศูนย์รวมสนามซ้อมสอบทั้ง 9 สนาม (4,840 ข้อ) ➔",
-                            "🏛️ Explore All 9 Exam Arenas (4,840 Qs) ➔"
+                            "🏛️ ดูศูนย์รวมสนามซ้อมสอบทั้ง 10 สนาม (5,240 ข้อ) ➔",
+                            "🏛️ Explore All 10 Exam Arenas (5,240 Qs) ➔"
                           )}
                         </span>
                       </Link>

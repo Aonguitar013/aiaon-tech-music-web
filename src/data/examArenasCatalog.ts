@@ -39,13 +39,46 @@ export interface ArenaCategoryTab {
 }
 
 export const EXAM_ARENA_STATS = {
-  totalArenas: 9,
-  totalQuestions: 4840,
+  totalArenas: 10,
+  totalQuestions: 5240,
   freeDailyQuota: 15,
   slipVerifySeconds: 3,
 } as const;
 
 export const EXAM_ARENAS_CATALOG: ExamArenaItem[] = [
+  {
+    id: "tgatpro",
+    name: "TGATPro",
+    fullTitle: "สนามซ้อมสอบ TGAT 1-2-3 เข้ามหาวิทยาลัย (TCAS)",
+    slugPath: "/TGATPro",
+    category: "student",
+    categoryLabel: "TCAS มหาวิทยาลัย",
+    questionCount: 400,
+    questionBreakdown: "TGAT1 140 • TGAT2 140 • TGAT3 120",
+    passCriteria: "Full Mock 100 ข้อ / 90 นาที • คิดคะแนนเต็ม 100 แยก 3 พาร์ทเทียบเป้าคณะ",
+    mascotName: "พี่ส้มจี๊ด",
+    mascotRole: "รุ่นพี่ปี 1 สายติว TCAS TGAT 1-2-3",
+    mascotImage: "/tgatpro/assets/cat-tutor.webp",
+    ogImage: "/tgatpro/assets/og-tgatpro.png",
+    accentHex: "#C2410C",
+    secondaryHex: "#D97706",
+    softBgHex: "#FFF7ED",
+    softBorderHex: "#FED7AA",
+    statusBadge: "🍊 ใหม่ล่าสุด! TCAS DEK69-71",
+    painPointHook:
+      "ทำข้อสอบ TGAT ไม่ทันเวลา 90 นาที หรือสับสนช้อยส์ 1.0 คะแนนเต็มใน TGAT3 — ซ้อมจับเวลาจริงพร้อมเฉลยชี้จุดตัดคะแนนครบ 3 พาร์ท",
+    killerFeatures: [
+      "ครบ 3 พาร์ท 400 ข้อ (TGAT1 อังกฤษ 140 / TGAT2 เหตุผล 140 / TGAT3 สมรรถนะ 120)",
+      "TGAT3 เฉลยตัวเลือก 1.0 คะแนนเต็ม พร้อมชี้จุดตัดคะแนนอีก 3 ช้อยส์ทุกข้อ",
+      "Full Mock 100 ข้อ / 90 นาที คิดคะแนนเต็ม 100 แยก 3 พาร์ทเทียบเป้าคณะเป้าหมาย",
+    ],
+    pricing: {
+      days30: 129,
+      days90: 299,
+      days365: 499,
+      note: "ราคานักเรียน DEK69-71 • ทบวันอัตโนมัติ",
+    },
+  },
   {
     id: "krurank",
     name: "KruRank",
@@ -366,7 +399,7 @@ export const ARENA_CATEGORY_TABS: ArenaCategoryTab[] = [
   {
     id: "student",
     emoji: "🎒",
-    label: "สอบเข้า ม.1 / ม.4",
+    label: "TCAS / สอบเข้า ม.1-ม.4",
     count: EXAM_ARENAS_CATALOG.filter((a) => a.category === "student").length,
   },
 ];

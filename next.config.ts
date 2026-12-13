@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
       { source: '/icpro', destination: '/icpro/index.html' },
       { source: '/DirectorPro', destination: '/directorpro/index.html' },
       { source: '/directorpro', destination: '/directorpro/index.html' },
+      { source: '/TGATPro', destination: '/tgatpro/index.html' },
+      { source: '/tgatpro', destination: '/tgatpro/index.html' },
     ];
   },
 
@@ -87,6 +89,10 @@ const nextConfig: NextConfig = {
       { source: '/DirectorPro/:path*', headers: securityHeaders },
       { source: '/directorpro', headers: securityHeaders },
       { source: '/directorpro/:path*', headers: securityHeaders },
+      { source: '/TGATPro', headers: securityHeaders },
+      { source: '/TGATPro/:path*', headers: securityHeaders },
+      { source: '/tgatpro', headers: securityHeaders },
+      { source: '/tgatpro/:path*', headers: securityHeaders },
     ];
   },
 

@@ -5,12 +5,14 @@ import { EXAM_ARENAS_CATALOG } from "@/data/examArenasCatalog";
 
 export const metadata: Metadata = {
   title:
-    "ศูนย์รวมสนามซ้อมสอบออนไลน์ 9 สนาม (4,840 ข้อสอบ 4 มิติ) — AiAon Exam Arena Hub",
+    "ศูนย์รวมสนามซ้อมสอบออนไลน์ 10 สนาม (5,240 ข้อสอบ 4 มิติ) — AiAon Exam Arena Hub",
   description:
-    "ซ้อมสอบออนไลน์ให้เหมือนลงสนามจริงครบ 9 สนาม (KruRank ครูผู้ช่วย, DirectorPro ผู้บริหาร สพฐ., ICPro ก.ล.ต., OmsinPro ออมสิน, GorPorPro ก.พ., SobTongtin ท้องถิ่น, PolicePro นายสิบตำรวจ, M1Pro ม.1, M4Pro ม.4) รวม 4,840 ข้อสอบเฉลย 4 มิติชี้จุดหลอก กระดาษ OMR 2B ดวล 1v1 และแก๊ง 9 แมวติวเตอร์ AI ทดลองฟรีทุกสนาม",
+    "ซ้อมสอบออนไลน์ให้เหมือนลงสนามจริงครบ 10 สนาม (TGATPro TCAS, KruRank ครูผู้ช่วย, DirectorPro ผู้บริหาร สพฐ., ICPro ก.ล.ต., OmsinPro ออมสิน, GorPorPro ก.พ., SobTongtin ท้องถิ่น, PolicePro นายสิบตำรวจ, M1Pro ม.1, M4Pro ม.4) รวม 5,240 ข้อสอบเฉลย 4 มิติชี้จุดหลอก กระดาษ OMR 2B ดวล 1v1 และแก๊ง 10 แมวติวเตอร์ AI ทดลองฟรีทุกสนาม",
   keywords: [
     "สนามซ้อมสอบออนไลน์",
     "AiAon Exam Arena",
+    "TGATPro สอบ TGAT TCAS",
+    "ข้อสอบ TGAT 1 2 3",
     "KruRank สอบครูผู้ช่วย",
     "DirectorPro สอบผู้บริหารสถานศึกษา",
     "สอบ รอง ผอ. ผอ. สพฐ.",
@@ -30,9 +32,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "AiAon Exam Arena Universe — ศูนย์รวม 9 สนามซ้อมสอบออนไลน์ (4,840 ข้อสอบ 4 มิติ)",
+      "AiAon Exam Arena Universe — ศูนย์รวม 10 สนามซ้อมสอบออนไลน์ (5,240 ข้อสอบ 4 มิติ)",
     description:
-      "จับจุดหลอกครบ 4 มิติ • ฝนกระดาษ OMR 2B • ดวลไต่แรงก์ 1v1 • แก๊ง 9 แมวติวเตอร์ AI 24 ชม. ทดลองซ้อมฟรีได้ทันทีทุกสนาม",
+      "จับจุดหลอกครบ 4 มิติ • ฝนกระดาษ OMR 2B • ดวลไต่แรงก์ 1v1 • แก๊ง 10 แมวติวเตอร์ AI 24 ชม. ทดลองซ้อมฟรีได้ทันทีทุกสนาม",
     url: "https://www.aiaon.tech/arenas",
     siteName: "AiAon Tech Ecosystem",
     locale: "th_TH",
@@ -42,15 +44,15 @@ export const metadata: Metadata = {
         url: "/krurank/assets/og-krurank.png",
         width: 1200,
         height: 630,
-        alt: "AiAon Exam Arena Universe — 9 สนามซ้อมสอบออนไลน์ 4,840 ข้อสอบ 4 มิติ",
+        alt: "AiAon Exam Arena Universe — 10 สนามซ้อมสอบออนไลน์ 5,240 ข้อสอบ 4 มิติ",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AiAon Exam Arena Hub — 9 สนามซ้อมสอบออนไลน์ (4,840 ข้อสอบ 4 มิติ)",
+    title: "AiAon Exam Arena Hub — 10 สนามซ้อมสอบออนไลน์ (5,240 ข้อสอบ 4 มิติ)",
     description:
-      "ซ้อมสอบให้เหมือนลงสนามจริง ครบทั้งครูผู้ช่วย ผู้บริหาร สพฐ. ก.ล.ต. ออมสิน ก.พ. ท้องถิ่น ตำรวจ ม.1 ม.4 ทดลองฟรีทุกสนาม",
+      "ซ้อมสอบให้เหมือนลงสนามจริง ครบทั้ง TGAT TCAS ครูผู้ช่วย ผู้บริหาร สพฐ. ก.ล.ต. ออมสิน ก.พ. ท้องถิ่น ตำรวจ ม.1 ม.4 ทดลองฟรีทุกสนาม",
     images: ["/krurank/assets/og-krurank.png"],
   },
 };
@@ -59,9 +61,9 @@ export default function ArenasHubPage() {
   const itemListJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "AiAon Exam Arena Universe — 9 สนามซ้อมสอบออนไลน์",
+    name: "AiAon Exam Arena Universe — 10 สนามซ้อมสอบออนไลน์",
     description:
-      "ศูนย์รวมสนามซ้อมสอบออนไลน์ทั้ง 9 สนามของ AiAon Tech รวม 4,840 ข้อสอบ 4 มิติชี้จุดหลอก พร้อมระบบ OMR 2B และดวล 1v1",
+      "ศูนย์รวมสนามซ้อมสอบออนไลน์ทั้ง 10 สนามของ AiAon Tech รวม 5,240 ข้อสอบ 4 มิติชี้จุดหลอก พร้อมระบบ OMR 2B และดวล 1v1",
     url: "https://www.aiaon.tech/arenas",
     numberOfItems: EXAM_ARENAS_CATALOG.length,
     itemListElement: EXAM_ARENAS_CATALOG.map((arena, index) => ({

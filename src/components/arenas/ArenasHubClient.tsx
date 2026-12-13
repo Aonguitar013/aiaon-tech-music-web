@@ -85,7 +85,7 @@ export function ArenasHubClient() {
                   className="w-5 h-5 shrink-0 object-contain"
                 />
                 <span className="text-xs font-bold tracking-wide text-[#0F172A] truncate">
-                  AIAON EXAM ARENA UNIVERSE • 9 สนามสอบ • 4,840 ข้อสอบ 4 มิติ
+                  AIAON EXAM ARENA UNIVERSE • 10 สนามสอบ • 5,240 ข้อสอบ 4 มิติ
                 </span>
               </div>
 
@@ -101,9 +101,9 @@ export function ArenasHubClient() {
 
               {/* Subheadline */}
               <p className="text-base text-[#475569] leading-relaxed max-w-xl">
-                เลิกเสียเวลาอ่านเฉลยแบบท่องจำ รวม 9 สนามซ้อมสอบออนไลน์ที่ออกแบบโดยครูตัวจริง มี{" "}
+                เลิกเสียเวลาอ่านเฉลยแบบท่องจำ รวม 10 สนามซ้อมสอบออนไลน์ที่ออกแบบโดยครูตัวจริง มี{" "}
                 <strong className="text-[#0F172A] font-semibold">
-                  แก๊ง 9 แมวติวเตอร์ AI
+                  แก๊ง 10 แมวติวเตอร์ AI
                 </strong>{" "}
                 คอยอธิบาย 24 ชม. ทดลองซ้อมฟรีได้ทันทีทุกสนาม{" "}
                 <strong className="text-[#0F172A] font-semibold">
@@ -118,7 +118,7 @@ export function ArenasHubClient() {
                   onClick={() => scrollToSection("arena-finder")}
                   className="min-h-[48px] px-6 py-3 rounded-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(15,23,42,0.14)] transition-colors cursor-pointer"
                 >
-                  <span>เลือกสนามสอบของคุณ (9 สนาม)</span>
+                  <span>เลือกสนามสอบของคุณ (10 สนาม)</span>
                   <ArrowDown className="w-4 h-4" />
                 </button>
                 <button
@@ -268,12 +268,12 @@ export function ArenasHubClient() {
           <div className="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {[
               {
-                value: "4,840+",
+                value: "5,240+",
                 label: "ข้อสอบ 4 มิติชี้จุดหลอก",
                 sub: "อัปเดตตรงแนวสนามจริงทุกข้อ",
               },
               {
-                value: "9 สนาม",
+                value: "10 สนาม",
                 label: "ครอบคลุมสอบเข้า–บรรจุ–ก.ล.ต.",
                 sub: "1 บัญชีใช้ได้ครบทั้งจักรวาล",
               },
@@ -317,7 +317,7 @@ export function ArenasHubClient() {
               เลือกสนามสอบที่ใช่สำหรับคุณ
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] font-prompt">
-              ศูนย์รวม 9 สนามซ้อมสอบออนไลน์ AiAon Tech
+              ศูนย์รวม 10 สนามซ้อมสอบออนไลน์ AiAon Tech
             </h2>
             <p className="text-sm sm:text-base text-[#475569]">
               เลือกหมวดหมู่ที่กำลังเตรียมสอบด้านล่าง ทุกสนามเปิดให้ทดลองซ้อมฟรี 15 ข้อ/วัน พร้อมใบฝน OMR 2B และเฉลย 4 มิติทันที
@@ -549,7 +549,7 @@ export function ArenasHubClient() {
               6 พลังลับที่ทำให้ซ้อมที่นี่ โหดกว่าอ่านหนังสือ 10 เท่า
             </h2>
             <p className="text-sm sm:text-base text-[#475569]">
-              ทุกสนามทั้ง 9 สนามขับเคลื่อนด้วย Engine เดียวกันมาตรฐานระดับโปรดักชัน — ไม่ใช่แค่เว็บกดช้อยส์ธรรมดา
+              ทุกสนามทั้ง 10 สนามขับเคลื่อนด้วย Engine เดียวกันมาตรฐานระดับโปรดักชัน — ไม่ใช่แค่เว็บกดช้อยส์ธรรมดา
             </p>
           </div>
 
@@ -643,7 +643,7 @@ export function ArenasHubClient() {
                   <Cat className="w-5 h-5" />
                 </div>
                 <h3 className="text-lg font-bold text-[#0F172A]">
-                  🐱 แก๊ง 9 แมวติวเตอร์ AI ถามตอบ 24 ชม.
+                  🐱 แก๊ง 10 แมวติวเตอร์ AI ถามตอบ 24 ชม.
                 </h3>
                 <p className="text-sm text-[#475569] leading-relaxed">
                   งงข้อไหนกดถามพี่เหมียวได้ทันที อธิบายซ้ำแบบใจเย็น เข้าใจง่าย ไม่มีวันเหนื่อย เหมือนมีติวเตอร์ส่วนตัวนั่งข้างโต๊ะ
@@ -699,7 +699,7 @@ export function ArenasHubClient() {
                   🛡️ 1 บัญชี ซิงค์ข้ามเครื่อง + ตรวจสลิปออโต้ 3 วิ
                 </h3>
                 <p className="text-sm text-[#475569] leading-relaxed">
-                  ล็อกอิน LINE หรือ Google ครั้งเดียวใช้ได้ครบทั้ง 9 สนาม ระบบตรวจสลิป PromptPay 5 ชั้นเปิดสิทธิ์ PRO อัตโนมัติ 24 ชม. พร้อมทบวัน (Stacking) ไม่มีวันหาย
+                  ล็อกอิน LINE หรือ Google ครั้งเดียวใช้ได้ครบทั้ง 10 สนาม ระบบตรวจสลิป PromptPay 5 ชั้นเปิดสิทธิ์ PRO อัตโนมัติ 24 ชม. พร้อมทบวัน (Stacking) ไม่มีวันหาย
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
@@ -821,7 +821,7 @@ export function ArenasHubClient() {
                   {[
                     "ซ้อมจริง OMR 2B จับเวลา + ตรวจเกณฑ์ผ่านจริงทุกสนาม",
                     "เฉลย 4 มิติชี้จุดหลอก + แหล่งอ้างอิง + ทริคจำ 3 วิ",
-                    "แก๊ง 9 แมวติวเตอร์ AI ถามตอบได้ 24 ชม.",
+                    "แก๊ง 10 แมวติวเตอร์ AI ถามตอบได้ 24 ชม.",
                     "ดวล 1v1 ไต่แรงก์ 5 ดิวิชั่น + เรดาร์เจาะจุดอ่อน",
                     "ทดลองซ้อมฟรี 15 ข้อ/วัน ทุกสนาม ไม่ต้องผูกบัตร!",
                   ].map((item) => (
@@ -846,7 +846,7 @@ export function ArenasHubClient() {
       </section>
 
       {/* =================================================================
-          ZONE 5: SHOWCASE แก๊ง 9 แมวติวเตอร์ AI บ้านครูอ้น
+          ZONE 5: SHOWCASE แก๊ง 10 แมวติวเตอร์ AI บ้านครูอ้น
       ================================================================= */}
       <section className="py-14 sm:py-20 bg-[#FAF8F5] border-y border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -855,7 +855,7 @@ export function ArenasHubClient() {
               🐾 WARM AUTHENTICITY • MADE BY TEACHER AON
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] font-prompt">
-              รู้จัก &ldquo;แก๊ง 9 แมวติวเตอร์ AI บ้านครูอ้น&rdquo;
+              รู้จัก &ldquo;แก๊ง 10 แมวติวเตอร์ AI บ้านครูอ้น&rdquo;
             </h2>
             <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               สร้างจากแมวจริงบ้านครูอ้น เพื่อให้การอ่านหนังสือสอบไม่เหงาและไม่เครียดอีกต่อไป — แต่ละตัวมีคาแรกเตอร์และเชี่ยวชาญสนามสอบของตัวเองโดยเฉพาะ
@@ -921,7 +921,7 @@ export function ArenasHubClient() {
               {
                 step: "01",
                 title: "เลือกสนามสอบที่ตรงเป้า",
-                desc: "เลือกสนามที่คุณกำลังเตรียมตัวจาก 9 สนามด้านบน กดเข้าเว็บได้ทันทีไม่ต้องลงแอปเพิ่ม",
+                desc: "เลือกสนามที่คุณกำลังเตรียมตัวจาก 10 สนามด้านบน กดเข้าเว็บได้ทันทีไม่ต้องลงแอปเพิ่ม",
                 accent: "#2563EB",
               },
               {
@@ -1027,7 +1027,7 @@ export function ArenasHubClient() {
                 ทุกคะแนนที่เพิ่มขึ้นวันนี้ คืออนาคตที่คุณเลือกได้ — เริ่มซ้อมข้อแรกฟรีตอนนี้เลย
               </h2>
               <p className="text-sm sm:text-base text-[#475569]">
-                ทดลองซ้อมฟรีครบทั้ง 9 สนาม ไม่ต้องผูกบัตรเครดิต มีข้อสงสัยหรืออยากให้ครูอ้นแนะนำสนามที่เหมาะกับคุณ ทักมาคุยกันได้ตลอดครับ
+                ทดลองซ้อมฟรีครบทั้ง 10 สนาม ไม่ต้องผูกบัตรเครดิต มีข้อสงสัยหรืออยากให้ครูอ้นแนะนำสนามที่เหมาะกับคุณ ทักมาคุยกันได้ตลอดครับ
               </p>
             </div>
 

@@ -1,13 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FileText, ArrowLeft, ExternalLink, ShieldCheck, BookOpen, Cpu, Music, Sparkles } from "lucide-react";
+import {
+  FileText,
+  ArrowLeft,
+  ExternalLink,
+  ShieldCheck,
+  BookOpen,
+  Cpu,
+  Music,
+  Sparkles,
+  Scale,
+  GraduationCap,
+  ShieldAlert,
+  AlertTriangle,
+  UserCheck,
+  Copyright,
+} from "lucide-react";
 import { getLineOrderUrl } from "@/lib/line";
 import { PillarThemeWrapper } from "@/components/layout/PillarThemeWrapper";
 
 export const metadata: Metadata = {
   title: "เงื่อนไขการใช้งาน (Terms of Use) | AiAon",
   description:
-    "เงื่อนไขและข้อตกลงการใช้งานระบบและสินค้าดิจิทัลครบทั้ง 4 เสาหลักภายใต้แบรนด์ AiAon (AiAon Tech, Edu-Verse, Audio และ Studio)",
+    "เงื่อนไขและข้อตกลงการใช้งานระบบ สินค้าดิจิทัล 4 เสาหลัก และสนามซ้อมสอบออนไลน์ทั้ง 9 สนามในเครือ AiAon Tech พร้อมนโยบายทรัพย์สินทางปัญญา",
 };
 
 export default function TermsPage() {
@@ -56,7 +71,7 @@ export default function TermsPage() {
               </a>
             </p>
             <p className="text-[#64748B] text-xs mt-2">
-              อัปเดตล่าสุด: 27 พฤศจิกายน 2026 (ครอบคลุมสินค้าดิจิทัลและบริการครบทั้ง 4 เสาหลัก)
+              อัปเดตล่าสุด: 13 ธันวาคม 2026 (ครอบคลุมสินค้าดิจิทัล 4 เสาหลัก และสนามซ้อมสอบออนไลน์ทั้ง 9 สนามในเครือ AiAon Tech)
             </p>
           </div>
 
@@ -92,9 +107,9 @@ export default function TermsPage() {
                       </td>
                     </tr>
                     <tr>
-                      <td className="py-3 font-semibold text-[#1D4ED8]">สินค้า / บริการ (4 เสาหลัก)</td>
+                      <td className="py-3 font-semibold text-[#1D4ED8]">สินค้า / บริการ (4 เสาหลัก &amp; 9 สนามสอบ)</td>
                       <td className="py-3 text-[#475569]">
-                        (1) ระบบ Google Apps Script, Google Sheets Templates, Web Apps และบริการ AI Caretaker • (2) สื่อการเรียนรู้ AiAon Edu-Verse (ใบงาน PDF, นิทานภาพ, สมุดระบายสี, แฟลชการ์ด, E-Book และเว็บแอป Hybrid QR) • (3) เพลงช่วยจำและคลังเสียง Royalty-Free BGM • (4) บริการออกแบบสติกเกอร์ LINE 3D, LINE Emoji และ LINE Theme
+                        (1) ระบบ Google Apps Script, Google Sheets Templates, Web Apps, บริการ AI Caretaker และสนามซ้อมสอบออนไลน์ทั้ง 9 สนามในเครือ AiAon Tech (KruRank, GorPorPro, SobTongtin, PolicePro, M1Pro, M4Pro, OmsinPro, ICPro, DirectorPro) • (2) สื่อการเรียนรู้ AiAon Edu-Verse (ใบงาน PDF, นิทานภาพ, สมุดระบายสี, แฟลชการ์ด, E-Book และเว็บแอป Hybrid QR) • (3) เพลงช่วยจำและคลังเสียง Royalty-Free BGM • (4) บริการออกแบบสติกเกอร์ LINE 3D, LINE Emoji และ LINE Theme
                       </td>
                     </tr>
                     <tr>
@@ -166,6 +181,108 @@ export default function TermsPage() {
                     <li>ออกแบบคาแรกเตอร์ต้นแบบให้ตรวจสอบและยืนยันก่อนผลิตครบชุด (16–24 รูป)</li>
                     <li>ส่งตรวจและวางจำหน่ายผ่าน LINE Creators Market ตามหลักเกณฑ์และระยะเวลาพิจารณาของ LY Corporation</li>
                   </ul>
+                </div>
+              </div>
+            </section>
+
+            {/* Section 2.1: Online Exam Arenas (9 Arenas) & IP Shield */}
+            <section
+              id="exam-arenas"
+              className="scroll-mt-24 bg-[#FFFDF7] p-6 md:p-8 rounded-3xl border border-[#BFDBFE] shadow-xs space-y-5"
+            >
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
+                  <GraduationCap className="w-3.5 h-3.5" />
+                  Exam Arena Legal &amp; IP Shield • ครอบคลุม 9 สนามสอบ
+                </div>
+                <h2 className="text-xl font-bold text-[#0F172A] flex items-center gap-2.5">
+                  <span className="flex items-center justify-center w-8 h-7 rounded-lg bg-[#2563EB] text-white text-xs font-bold shrink-0">
+                    2.1
+                  </span>
+                  เงื่อนไขการใช้งานสนามซ้อมสอบออนไลน์ (9 สนาม) และทรัพย์สินทางปัญญา
+                </h2>
+                <p className="text-xs md:text-sm text-[#475569]">
+                  บังคับใช้กับสนามซ้อมสอบออนไลน์ทุกสนามภายใต้เครือ <strong className="text-[#0F172A]">AiAon Tech</strong> ได้แก่{" "}
+                  <strong className="text-[#0F172A]">
+                    KruRank (ครูผู้ช่วย), GorPorPro (ก.พ.), SobTongtin (ท้องถิ่น), PolicePro (นสต.), M1Pro (สอบเข้า ม.1),
+                    M4Pro (สอบเข้า ม.4), OmsinPro (ธนาคารออมสิน), ICPro (IC License ก.ล.ต.) และ DirectorPro (ผู้บริหารสถานศึกษา)
+                  </strong>
+                </p>
+              </div>
+
+              <div className="space-y-3.5">
+                {/* 1. Independent Platform & Nominative Fair Use */}
+                <div className="p-4 md:p-5 rounded-2xl bg-white border border-[#E2E8F0] space-y-1.5">
+                  <h3 className="font-bold text-[#0F172A] text-sm md:text-base flex items-center gap-2">
+                    <Scale className="w-4 h-4 text-[#2563EB] shrink-0" />
+                    <span>1) แพลตฟอร์มซ้อมสอบอิสระและการอ้างอิงชื่อเพื่อการศึกษา (Independent Platform &amp; Nominative Fair Use)</span>
+                  </h3>
+                  <p className="text-xs md:text-sm text-[#475569] leading-relaxed">
+                    AiAon Tech เป็น<strong className="text-[#0F172A]">แพลตฟอร์มซ้อมสอบอิสระ</strong>{" "}
+                    แนวข้อสอบทั้งหมดในระบบเป็น<strong className="text-[#0F172A]">ข้อสอบจำลอง (Mock Exam)</strong>{" "}
+                    ที่จัดทำและเรียบเรียงขึ้นเพื่อการศึกษาและฝึกทักษะเท่านั้น{" "}
+                    <strong className="text-[#0F172A]">ไม่ใช่ข้อสอบจริง ไม่ใช่ข้อสอบรั่ว</strong>{" "}
+                    และ<strong className="text-[#0F172A]">ไม่มีส่วนเกี่ยวข้อง ไม่ได้เป็นตัวแทน หรือได้รับการรับรองจากหน่วยงานจัดสอบใดๆ</strong>{" "}
+                    อาทิ สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน (สพฐ.), สำนักงาน ก.พ., สำนักงานคณะกรรมการกำกับหลักทรัพย์และตลาดหลักทรัพย์ (ก.ล.ต.),
+                    สำนักงานตำรวจแห่งชาติ, คณะกรรมการกลางการสอบแข่งขันพนักงานส่วนท้องถิ่น (กสถ.), ธนาคารออมสิน หรือโรงเรียนต่างๆ
+                    การระบุชื่อสนามสอบหรือหน่วยงานมีวัตถุประสงค์เพียงเพื่อชี้แจงขอบเขตเนื้อหาการฝึกซ้อมเท่านั้น
+                  </p>
+                </div>
+
+                {/* 2. Intellectual Property & Compilation Rights */}
+                <div className="p-4 md:p-5 rounded-2xl bg-white border border-[#E2E8F0] space-y-1.5">
+                  <h3 className="font-bold text-[#0F172A] text-sm md:text-base flex items-center gap-2">
+                    <Copyright className="w-4 h-4 text-[#7C3AED] shrink-0" />
+                    <span>2) ลิขสิทธิ์และสิทธิ์ในงานรวบรวมเรียบเรียง (Intellectual Property &amp; Compilation Rights)</span>
+                  </h3>
+                  <p className="text-xs md:text-sm text-[#475569] leading-relaxed">
+                    ผู้ให้บริการขอสงวนสิทธิ์และทรัพย์สินทางปัญญาแต่เพียงผู้เดียวใน{" "}
+                    <strong className="text-[#0F172A]">
+                      ซอร์สโค้ดและโครงสร้างเว็บแอปพลิเคชัน, ระบบเฉลยวิเคราะห์ 4 มิติชี้จุดหลอก, งานรวบรวมคัดสรรและเรียบเรียงคลังข้อสอบจำลอง
+                      (Compilation Rights), ชีตสรุป PDF และตัวละครมาสคอต &quot;แก๊ง 9 แมวติวเตอร์&quot; ประจำทุกสนามสอบ
+                    </strong>{" "}
+                    โดยได้รับความคุ้มครองตาม พ.ร.บ.ลิขสิทธิ์ พ.ศ. 2537 และที่แก้ไขเพิ่มเติม
+                  </p>
+                </div>
+
+                {/* 3. Anti-Scraping & Anti-Resell Clause */}
+                <div className="p-4 md:p-5 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-1.5">
+                  <h3 className="font-bold text-rose-900 text-sm md:text-base flex items-center gap-2">
+                    <ShieldAlert className="w-4 h-4 text-rose-600 shrink-0" />
+                    <span>3) ข้อห้ามการดูดข้อมูล การคัดลอก และการจำหน่ายต่อ (Anti-Scraping &amp; Anti-Resell Clause)</span>
+                  </h3>
+                  <p className="text-xs md:text-sm text-rose-950/90 leading-relaxed">
+                    <strong className="text-rose-950">ห้ามใช้บอท (Bot), สคริปต์ Scraping, เครื่องมืออัตโนมัติ</strong> ดูดข้อมูลข้อสอบหรือเฉลยออกจากระบบ
+                    และ<strong className="text-rose-950">ห้ามคัดลอก แคปหน้าจอ รวบรวมแจกจ่ายต่อ หรือนำไปจำหน่ายต่อเชิงพาณิชย์</strong> ไม่ว่าทั้งหมดหรือบางส่วน
+                    หากตรวจพบการละเมิด ผู้ให้บริการมีสิทธิ์<strong className="text-rose-950">ระงับบัญชี PRO ทันทีโดยไม่คืนเงิน</strong>{" "}
+                    และสงวนสิทธิ์ดำเนินคดีตามสัญญา, พ.ร.บ.ลิขสิทธิ์ฯ และ พ.ร.บ.ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ฯ
+                  </p>
+                </div>
+
+                {/* 4. Accuracy Disclaimer */}
+                <div className="p-4 md:p-5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+                  <h3 className="font-bold text-amber-950 text-sm md:text-base flex items-center gap-2">
+                    <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span>4) ข้อจำกัดความถูกต้องของเนื้อหาและระเบียบสอบ (Accuracy Disclaimer)</span>
+                  </h3>
+                  <p className="text-xs md:text-sm text-amber-950/90 leading-relaxed">
+                    กฎหมาย ระเบียบ หลักสูตร และเกณฑ์การสอบของแต่ละหน่วยงานอาจมีการแก้ไขเปลี่ยนแปลงได้ตลอดเวลา
+                    แม้ผู้ให้บริการจะตรวจสอบและอัปเดตคลังข้อสอบอย่างต่อเนื่อง แต่<strong className="text-amber-950">ผู้เข้าสอบควรตรวจสอบประกาศรับสมัคร ระเบียบการ และกฎหมายฉบับล่าสุดจากหน่วยงานจัดสอบอย่างเป็นทางการเสมอ</strong>
+                  </p>
+                </div>
+
+                {/* 5. Single-User PRO License */}
+                <div className="p-4 md:p-5 rounded-2xl bg-[#F8FAFC] border border-[#BFDBFE] space-y-1.5">
+                  <h3 className="font-bold text-[#0F172A] text-sm md:text-base flex items-center gap-2">
+                    <UserCheck className="w-4 h-4 text-[#1D4ED8] shrink-0" />
+                    <span>5) สิทธิ์การใช้งาน PRO ส่วนบุคคล (Single-User PRO License)</span>
+                  </h3>
+                  <p className="text-xs md:text-sm text-[#475569] leading-relaxed">
+                    สิทธิ์การใช้งานระดับ <strong className="text-[#0F172A]">PRO</strong> เป็น<strong className="text-[#0F172A]">สิทธิ์ส่วนบุคคล (1 บัญชีต่อผู้ใช้งาน 1 ท่าน)</strong>{" "}
+                    <strong className="text-[#0F172A]">ห้ามแชร์บัญชีให้ผู้อื่นใช้งานร่วมกัน</strong>{" "}
+                    และ<strong className="text-[#0F172A]">ห้ามนำไปใช้เชิงพาณิชย์ในสถาบันติว คอร์สติว หรือกลุ่มติวเพื่อแสวงหากำไร</strong>โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร
+                    (หากโรงเรียนหรือสถาบันต้องการสิทธิ์ใช้งานแบบองค์กร โปรดติดต่อผ่าน LINE OA <code className="text-[#1D4ED8] font-semibold">@deu6776s</code>)
+                  </p>
                 </div>
               </div>
             </section>
@@ -274,8 +391,9 @@ export default function TermsPage() {
               <section className="bg-white p-6 rounded-3xl border border-[#E2E8F0] shadow-xs">
                 <h2 className="text-base font-bold text-[#0F172A] mb-2">6. ทรัพย์สินทางปัญญา</h2>
                 <p className="text-xs md:text-sm text-[#475569]">
-                  โค้ดต้นฉบับ การออกแบบ โลโก้ AiAon คาแรกเตอร์ชุด &quot;แก๊ง 6 แมว AiAon Edu-Verse&quot; เนื้อหานิทาน
-                  และผลงานเพลงเป็นลิขสิทธิ์ของนายจิรวัฒน์ เดชเส้ง (AiAon) ผู้ซื้อได้รับสิทธิ์การใช้งานตามประเภท License เท่านั้น
+                  โค้ดต้นฉบับ การออกแบบ โลโก้ AiAon คาแรกเตอร์ชุด &quot;แก๊ง 6 แมว AiAon Edu-Verse&quot; และ &quot;แก๊ง 9 แมวติวเตอร์&quot; ประจำสนามซ้อมสอบ
+                  ระบบเฉลย 4 มิติ งานรวบรวมเรียบเรียงคลังข้อสอบ ชีตสรุป PDF เนื้อหานิทาน และผลงานเพลงเป็นลิขสิทธิ์ของนายจิรวัฒน์ เดชเส้ง (AiAon)
+                  ผู้ซื้อได้รับสิทธิ์การใช้งานตามประเภท License เท่านั้น
                 </p>
               </section>
 
@@ -290,7 +408,8 @@ export default function TermsPage() {
               <section className="bg-white p-6 rounded-3xl border border-[#E2E8F0] shadow-xs">
                 <h2 className="text-base font-bold text-[#0F172A] mb-2">8. กฎหมายที่ใช้บังคับ</h2>
                 <p className="text-xs md:text-sm text-[#475569]">
-                  เงื่อนไขและข้อตกลงการใช้งานนี้อยู่ภายใต้บังคับและการตีความตามกฎหมายแห่งราชอาณาจักรไทย รวมถึง พ.ร.บ.ลิขสิทธิ์ และ พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA)
+                  เงื่อนไขและข้อตกลงการใช้งานนี้อยู่ภายใต้บังคับและการตีความตามกฎหมายแห่งราชอาณาจักรไทย รวมถึง พ.ร.บ.ลิขสิทธิ์,
+                  พ.ร.บ.ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ฯ และ พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA)
                 </p>
               </section>
             </div>

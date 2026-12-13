@@ -34,7 +34,9 @@ function LoginPageContent() {
     safeNext.startsWith("/ICPro") || safeNext.startsWith("/icpro");
   const isDirectorPro =
     safeNext.startsWith("/DirectorPro") || safeNext.startsWith("/directorpro");
-  const isExamApp = isKruRank || isGorPorPro || isM1Pro || isPolicePro || isM4Pro || isSobTongtin || isOmsinPro || isICPro || isDirectorPro;
+  const isTGATPro =
+    safeNext.startsWith("/TGATPro") || safeNext.startsWith("/tgatpro");
+  const isExamApp = isKruRank || isGorPorPro || isM1Pro || isPolicePro || isM4Pro || isSobTongtin || isOmsinPro || isICPro || isDirectorPro || isTGATPro;
 
   const [isLogin, setIsLogin] = useState(true);
   const urlError = searchParams.get("error");
@@ -190,7 +192,9 @@ function LoginPageContent() {
             <div className="text-center mb-6">
               <div
                 className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl mb-4 border ${
-                  isDirectorPro
+                  isTGATPro
+                    ? "bg-[#FFF7ED] border-[#FED7AA]"
+                    : isDirectorPro
                     ? "bg-[#EEF2FF] border-[#C7D2FE]"
                     : isICPro
                     ? "bg-[#F0FDF4] border-[#BBF7D0]"
@@ -211,7 +215,9 @@ function LoginPageContent() {
               >
                 <img
                   src={
-                    isDirectorPro
+                    isTGATPro
+                      ? "/tgatpro/assets/icon.webp?v=1"
+                      : isDirectorPro
                       ? "/directorpro/assets/icon.webp?v=1"
                       : isICPro
                       ? "/icpro/assets/icon.webp?v=1"
@@ -229,12 +235,16 @@ function LoginPageContent() {
                       ? "/gorporpro/assets/icon.webp?v=4"
                       : "/krurank/assets/icon.webp?v=3"
                   }
-                  alt={isDirectorPro ? "โลโก้ DirectorPro" : isICPro ? "โลโก้ ICPro" : isOmsinPro ? "โลโก้ OmsinPro" : isSobTongtin ? "โลโก้ SobTongtin" : isM4Pro ? "โลโก้ M4Pro" : isPolicePro ? "โลโก้ PolicePro" : isM1Pro ? "โลโก้ M1Pro" : isGorPorPro ? "โลโก้ GorPorPro" : "โลโก้ KruRank"}
+                  alt={isTGATPro ? "โลโก้ TGATPro" : isDirectorPro ? "โลโก้ DirectorPro" : isICPro ? "โลโก้ ICPro" : isOmsinPro ? "โลโก้ OmsinPro" : isSobTongtin ? "โลโก้ SobTongtin" : isM4Pro ? "โลโก้ M4Pro" : isPolicePro ? "โลโก้ PolicePro" : isM1Pro ? "โลโก้ M1Pro" : isGorPorPro ? "โลโก้ GorPorPro" : "โลโก้ KruRank"}
                   className="w-8 h-8 rounded-lg object-cover bg-white border border-[#E2E8F0]"
                 />
                 <div className="text-left">
                   <div className="font-prompt font-extrabold text-base leading-tight text-[#0F172A]">
-                    {isDirectorPro ? (
+                    {isTGATPro ? (
+                      <>
+                        TGAT<span className="text-[#C2410C]">Pro</span>
+                      </>
+                    ) : isDirectorPro ? (
                       <>
                         Director<span className="text-[#312E81]">Pro</span>
                       </>
@@ -273,7 +283,9 @@ function LoginPageContent() {
                     )}
                   </div>
                   <div className="font-prompt text-[11px] text-[#475569] leading-tight">
-                    {isDirectorPro
+                    {isTGATPro
+                      ? "สนามซ้อมสอบ TGAT 1-2-3 เข้ามหาวิทยาลัย (TCAS) • โดยครูอ้น AiAon Tech"
+                      : isDirectorPro
                       ? "สนามซ้อมสอบผู้บริหารสถานศึกษา (รอง ผอ./ผอ. สพฐ.) • โดยครูอ้น AiAon Tech"
                       : isICPro
                       ? "สนามซ้อมสอบ IC License (P1 ก.ล.ต.) • โดยครูอ้น AiAon Tech"
@@ -294,7 +306,9 @@ function LoginPageContent() {
                 </div>
               </div>
               <h1 className="font-prompt text-xl md:text-2xl font-extrabold text-[#0F172A] mb-2 leading-snug">
-                {isDirectorPro
+                {isTGATPro
+                  ? "TGATPro — สนามซ้อมสอบ TGAT 1-2-3 เข้ามหาวิทยาลัย (TCAS)"
+                  : isDirectorPro
                   ? "DirectorPro — สนามซ้อมสอบผู้บริหารสถานศึกษา (สพฐ.)"
                   : isICPro
                   ? "ICPro — สนามซ้อมสอบ IC License (P1 ก.ล.ต.)"
@@ -609,11 +623,11 @@ function LoginPageContent() {
           {isExamApp && (
             <div className="mt-5 pt-4 border-t border-[#E2E8F0] text-center">
               <a
-                href={isDirectorPro ? "/DirectorPro" : isICPro ? "/ICPro" : isOmsinPro ? "/OmsinPro" : isSobTongtin ? "/SobTongtin" : isM4Pro ? "/M4Pro" : isPolicePro ? "/PolicePro" : isM1Pro ? "/M1Pro" : isGorPorPro ? "/GorPorPro" : "/krurank"}
+                href={isTGATPro ? "/TGATPro" : isDirectorPro ? "/DirectorPro" : isICPro ? "/ICPro" : isOmsinPro ? "/OmsinPro" : isSobTongtin ? "/SobTongtin" : isM4Pro ? "/M4Pro" : isPolicePro ? "/PolicePro" : isM1Pro ? "/M1Pro" : isGorPorPro ? "/GorPorPro" : "/krurank"}
                 className="inline-flex items-center gap-1.5 text-xs font-prompt font-semibold text-[#475569] hover:text-[#1D4ED8] transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>{isDirectorPro ? "กลับหน้าซ้อมสอบ DirectorPro" : isICPro ? "กลับหน้าซ้อมสอบ ICPro" : isOmsinPro ? "กลับหน้าซ้อมสอบ OmsinPro" : isSobTongtin ? "กลับหน้าซ้อมสอบ SobTongtin" : isM4Pro ? "กลับหน้าซ้อมสอบ M4Pro" : isPolicePro ? "กลับหน้าซ้อมสอบ PolicePro" : isM1Pro ? "กลับหน้าซ้อมสอบ M1Pro" : isGorPorPro ? "กลับหน้าซ้อมสอบ GorPorPro" : "กลับหน้าซ้อมสอบ KruRank"}</span>
+                <span>{isTGATPro ? "กลับหน้าซ้อมสอบ TGATPro" : isDirectorPro ? "กลับหน้าซ้อมสอบ DirectorPro" : isICPro ? "กลับหน้าซ้อมสอบ ICPro" : isOmsinPro ? "กลับหน้าซ้อมสอบ OmsinPro" : isSobTongtin ? "กลับหน้าซ้อมสอบ SobTongtin" : isM4Pro ? "กลับหน้าซ้อมสอบ M4Pro" : isPolicePro ? "กลับหน้าซ้อมสอบ PolicePro" : isM1Pro ? "กลับหน้าซ้อมสอบ M1Pro" : isGorPorPro ? "กลับหน้าซ้อมสอบ GorPorPro" : "กลับหน้าซ้อมสอบ KruRank"}</span>
               </a>
             </div>
           )}
