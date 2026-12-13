@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
       { source: '/omsinpro', destination: '/omsinpro/index.html' },
       { source: '/ICPro', destination: '/icpro/index.html' },
       { source: '/icpro', destination: '/icpro/index.html' },
+      { source: '/DirectorPro', destination: '/directorpro/index.html' },
+      { source: '/directorpro', destination: '/directorpro/index.html' },
     ];
   },
 
@@ -81,6 +83,10 @@ const nextConfig: NextConfig = {
       { source: '/ICPro/:path*', headers: securityHeaders },
       { source: '/icpro', headers: securityHeaders },
       { source: '/icpro/:path*', headers: securityHeaders },
+      { source: '/DirectorPro', headers: securityHeaders },
+      { source: '/DirectorPro/:path*', headers: securityHeaders },
+      { source: '/directorpro', headers: securityHeaders },
+      { source: '/directorpro/:path*', headers: securityHeaders },
     ];
   },
 
