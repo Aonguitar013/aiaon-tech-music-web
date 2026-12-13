@@ -39,8 +39,8 @@ export interface ArenaCategoryTab {
 }
 
 export const EXAM_ARENA_STATS = {
-  totalArenas: 8,
-  totalQuestions: 4440,
+  totalArenas: 9,
+  totalQuestions: 4840,
   freeDailyQuota: 15,
   slipVerifySeconds: 3,
 } as const;
@@ -77,6 +77,39 @@ export const EXAM_ARENAS_CATALOG: ExamArenaItem[] = [
       days90: 299,
       days365: 499,
       note: "Add-on วิชาเอก 149฿ • PRO เหลือ 99฿",
+    },
+  },
+  {
+    id: "directorpro",
+    name: "DirectorPro",
+    fullTitle: "สนามซ้อมสอบผู้บริหารสถานศึกษา (รอง ผอ. / ผอ. สพฐ. ก.ค.ศ.)",
+    slugPath: "/DirectorPro",
+    category: "civil",
+    categoryLabel: "ผู้บริหาร สพฐ.",
+    questionCount: 400,
+    questionBreakdown: "4 หมวด ก.ค.ศ. สพฐ. (120/120/80/80)",
+    passCriteria: "Full Mock 100 ข้อ / 120 นาที • เกณฑ์ผ่านรวม ≥60%",
+    mascotName: "ท่าน ผอ.วิเชียร",
+    mascotRole: "สายแม่น พ.ร.บ. วินัย & บริหารงาน 4 ฝ่าย",
+    mascotImage: "/directorpro/assets/cat-tutor.webp",
+    ogImage: "/directorpro/assets/og-directorpro.png",
+    accentHex: "#312E81",
+    secondaryHex: "#D97706",
+    softBgHex: "#EEF2FF",
+    softBorderHex: "#C7D2FE",
+    statusBadge: "🏛️ มาใหม่! Adaptive iPad",
+    painPointHook:
+      "ข้อสอบ รอง ผอ./ผอ. สพฐ. ออกทั้ง พ.ร.บ.จัดซื้อจัดจ้าง วินัย ก.ค.ศ. และเคสตัดสินใจหน้างาน — ซ้อมให้คมทุกมาตราและทุกสถานการณ์",
+    killerFeatures: [
+      "ครบ 4 หมวด ก.ค.ศ. (กฎหมาย 120 / บริหาร 4 ฝ่าย 120 / ผู้นำ-สพฐ. 80 / เคส ผอ. 80)",
+      "รองรับ Adaptive iPad Layout กาง 2 คอลัมน์อ่านโจทย์สบายตาทั้ง iPad & มือถือ",
+      "Full Mock 100 ข้อ / 120 นาที OMR 2B + ตรวจเกณฑ์ผ่าน สพฐ. ≥60%",
+    ],
+    pricing: {
+      days30: 149,
+      days90: 299,
+      days365: 499,
+      note: "คุ้มค่าระดับผู้บริหาร • ทบวันอัตโนมัติ",
     },
   },
   {
