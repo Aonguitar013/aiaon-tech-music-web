@@ -591,13 +591,18 @@
           <span aria-hidden="true">🎓</span>
           <span class="truncate">ล็อบบี้สนามสอบ: <strong>ครูผู้ช่วย สพฐ. (1,920 ข้อ • 14 เอก)</strong></span>
         </div>
-        <div id="homeLobbyProStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-0.5 rounded-full whitespace-nowrap">
-          <span>👤 ผู้เยี่ยมชม</span><span>•</span><span>⚡ ฟรี 15/15 ข้อ</span>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <div id="homeLobbyProStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-0.5 rounded-full whitespace-nowrap">
+            <span>👤 ผู้เยี่ยมชม</span><span>•</span><span>⚡ ฟรี 15/15 ข้อ</span>
+          </div>
+          <button type="button" id="lobbySpotlightTourBtn" onclick="startKruRankTour('new', true)" class="touch-btn inline-flex items-center gap-1 text-[11px] font-extrabold text-[#92400E] bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] px-2.5 py-0.5 rounded-full whitespace-nowrap transition-colors" title="เปิดทัวร์ไฟฉายแนะนำเมนูสำคัญ">
+            <span aria-hidden="true">🔦</span><span>แนะนำเมนู</span>
+          </button>
         </div>
       </div>
 
       <!-- ZONE 2: DAILY MISSION BAR -->
-      <div class="editorial-card rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div id="tourTargetMission" class="editorial-card rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5 min-w-0 flex-1">
           <div class="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] flex items-center justify-center text-lg flex-shrink-0" aria-hidden="true">🎯</div>
           <div class="min-w-0 flex-1">
@@ -677,7 +682,7 @@
         <div class="lg:col-span-7 flex flex-col gap-3">
 
           <!-- PRIMARY CTA: 1vs1 DUEL ARENA + 6-DIGIT FRIEND MATCH -->
-          <div class="editorial-card border-2 border-[#F59E0B] rounded-3xl p-4 sm:p-5 relative overflow-hidden">
+          <div id="tourTargetBattle" class="editorial-card border-2 border-[#F59E0B] rounded-3xl p-4 sm:p-5 relative overflow-hidden">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
               <div class="space-y-1.5 min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
@@ -715,7 +720,7 @@
               <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">หัวใจ 3 ดวง ปราบบอสรับเหรียญตรา</p>
             </button>
 
-            <button type="button" onclick="switchTab('quiz')" class="touch-btn text-left editorial-card hover:border-[#2563EB] rounded-2xl p-3.5 transition-all">
+            <button type="button" id="tourTargetQuiz" onclick="switchTab('quiz')" class="touch-btn text-left editorial-card hover:border-[#2563EB] rounded-2xl p-3.5 transition-all">
               <div class="flex items-center justify-between gap-1">
                 <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EFF6FF] text-[#2563EB] text-lg sm:text-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">📚</span>
                 <span class="text-[10px] font-extrabold bg-[#EFF6FF] text-[#1D4ED8] px-2 py-0.5 rounded-full">1,920 ข้อ</span>
@@ -724,7 +729,7 @@
               <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">ภาค ก + ภาค ข + 14 วิชาเอก</p>
             </button>
 
-            <button type="button" onclick="openMockSetup()" class="touch-btn text-left editorial-card hover:border-[#2563EB] rounded-2xl p-3.5 transition-all">
+            <button type="button" id="tourTargetMock" onclick="openMockSetup()" class="touch-btn text-left editorial-card hover:border-[#2563EB] rounded-2xl p-3.5 transition-all">
               <div class="flex items-center justify-between gap-1">
                 <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] text-lg sm:text-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">⏱️</span>
                 <span class="text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 rounded-full">OMR 2B</span>
@@ -4316,6 +4321,7 @@
       closeProfileModal();
       scheduleCloudSync();
       showToast(`👋 บันทึกข้อมูลเรียบร้อยครับ ${candidateName} — ครูอ้นขอให้สอบได้บรรจุสมความตั้งใจนะครับ!`, 'success');
+      setTimeout(() => { if (typeof startKruRankTour === 'function') startKruRankTour('new', false); }, 550);
     }
 
     // --- SHUFFLE QUESTIONS & CHOICES MODE (Persistent in localStorage + Smart Position-Ref Guard) ---
@@ -6072,6 +6078,9 @@
         } else {
           dialog.removeAttribute('open');
         }
+      }
+      if (typeof isUserPro !== 'undefined' && isUserPro) {
+        setTimeout(() => { if (typeof startKruRankTour === 'function') startKruRankTour('pro', false); }, 350);
       }
     }
 
@@ -9530,7 +9539,79 @@
       updateHomeLobbyUI();
       loadKruBattleState().then(() => updateHomeLobbyUI());
     });
+  
+    function initKruRankSpotlightTour() {
+      if (!window.AiAonSpotlightTour) return;
+      window.AiAonSpotlightTour.init({
+        slug: 'krurank',
+        accentHex: '#2563EB',
+        accentDarkHex: '#1D4ED8',
+        mascotName: 'แม่ใหญ่ AI',
+        mascotAvatar: 'assets/cat-tutor.webp?v=2',
+        ensureLobby: function () {
+          if (typeof switchTab === 'function') switchTab('home');
+        },
+        newUserSteps: [
+          {
+            selector: '#tourTargetMission',
+            title: '🎯 ภารกิจซ้อมวันนี้ & ตีบอสจุดหลอก',
+            description: 'ซ้อมวันละนิดสะสม XP และสตรีคไฟลุกต่อเนื่องทุกวัน พร้อมปุ่มตีบอสข้อสอบจุดหลอกครูผู้ช่วย สพฐ. รับโบนัส +100 XP ครับ!'
+          },
+          {
+            selector: '#tourTargetBattle',
+            title: '⚔️ จับคู่ดวล 1vs1 & สร้างห้องสด 6 หลัก',
+            description: 'โหมดยอดฮิต! จับคู่ดวลตอบไว 5 ข้อ (15 วิ/ข้อ) ไต่แรงก์จาก Division 5 สู่ว่าที่ครูผู้ช่วย หรือสร้างห้องรหัส 6 หลักดวลสดกับเพื่อนได้ทันทีครับ'
+          },
+          {
+            selector: '#tourTargetMock',
+            title: '⏱️ ห้องสอบจำลอง OMR 2B เสมือนจริง',
+            description: 'ฝึกฝนกระดาษคำตอบ OMR 2B จับเวลาจริงเสมือนสนามสอบครูผู้ช่วย สพฐ. ครบทั้งภาค ก และภาค ข ล็อกอินฟรีทดลองซ้อมได้ทันทีครับ'
+          },
+          {
+            selector: '#tourTargetQuiz',
+            title: '📚 ตะลุยโจทย์ 1,920 ข้อ + 14 วิชาเอก',
+            description: 'เจาะลึกครบทั้งภาค ก, ภาค ข และ 14 วิชาเอก สพฐ. พร้อมเฉลยชี้จุดหลอก 4 มิติและกราฟวิเคราะห์จุดอ่อนรายหมวดครับ'
+          }
+        ],
+        proSteps: [
+          {
+            selector: '#tourTargetMock',
+            title: '👑 ปลดล็อก Full Mock ครบชุด & 14 วิชาเอก',
+            description: 'สิทธิ์ PRO เปิดห้องสอบ Full Mock เต็มรูปแบบ + Subject Mock แยกวิชาเอกให้ครบแล้วครับ ซ้อมให้ชินมือเหมือนสนามสอบจริงได้เลย!'
+          },
+          {
+            selector: '#tourTargetBattle',
+            title: '🛡️ ดวล 1v1 ไม่อั้น + โล่กันแต้มตก 3 ใบ/สัปดาห์',
+            description: 'ไม่ต้องรอตั๋ววันละ 3 แมตช์อีกต่อไป ลงดวลไต่แรงก์สู่ Division 1 ได้ไม่อั้นพร้อมโล่ Rank Shield 3 ใบทุกสัปดาห์ครับ'
+          },
+          {
+            selector: '#navBtn-weakness',
+            title: '📊 กราฟจุดอ่อน & ถามแม่ใหญ่ AI 30 ครั้ง/วัน',
+            description: 'เช็กกราฟวิเคราะห์จุดอ่อนรายวิชา และกดถามแม่ใหญ่ ติวเตอร์ AI เจาะลึกข้อสงสัยได้สูงสุด 30 ครั้ง/วันครับ!'
+          }
+        ]
+      });
+    }
+
+    function startKruRankTour(mode, force) {
+      initKruRankSpotlightTour();
+      if (window.AiAonSpotlightTour) {
+        window.AiAonSpotlightTour.start(mode || 'new', { force: Boolean(force) });
+      }
+    }
+
+    window.addEventListener('load', function () {
+      initKruRankSpotlightTour();
+      setTimeout(function () {
+        const profileOpen = !document.getElementById('profileModal')?.classList.contains('hidden');
+        const loggedIn = typeof cloudUser !== 'undefined' && Boolean(cloudUser);
+        if (loggedIn && !profileOpen && window.AiAonSpotlightTour && !window.AiAonSpotlightTour.hasSeen('new')) {
+          startKruRankTour('new', false);
+        }
+      }, 1400);
+    });
   </script>
+  <script src="/brand/arena-spotlight-tour.js?v=1"></script>
 
 </body>
 </html>

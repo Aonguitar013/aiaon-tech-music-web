@@ -742,13 +742,18 @@
           <span aria-hidden="true">🏛️</span>
           <span class="truncate">สนามซ้อมท้องถิ่น อปท. (กฎหมาย 11 ฉบับ) • <strong>พี่ชาบู ติวเตอร์ AI</strong></span>
         </div>
-        <div id="lobbyProStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#4C1D95] bg-[#F5F3FF]/80 border border-[#DDD6FE] px-2.5 py-0.5 rounded-full whitespace-nowrap">
-          <span>👤 ผู้เยี่ยมชม</span><span>•</span><span>📝 ลองฟรี 5/5 ข้อ</span>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <div id="lobbyProStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#4C1D95] bg-[#F5F3FF]/80 border border-[#DDD6FE] px-2.5 py-0.5 rounded-full whitespace-nowrap">
+            <span>👤 ผู้เยี่ยมชม</span><span>•</span><span>📝 ลองฟรี 5/5 ข้อ</span>
+          </div>
+          <button type="button" id="lobbySpotlightTourBtn" onclick="startSobTongtinTour('new', true)" class="touch-btn inline-flex items-center gap-1 text-[11px] font-extrabold text-[#92400E] bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] px-2.5 py-0.5 rounded-full whitespace-nowrap transition-colors" title="เปิดทัวร์ไฟฉายแนะนำเมนูสำคัญ">
+            <span aria-hidden="true">🔦</span><span>แนะนำเมนู</span>
+          </button>
         </div>
       </div>
 
       <!-- ZONE 2: DAILY MISSION BAR -->
-      <div class="editorial-card rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div id="tourTargetMission" class="editorial-card rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5 min-w-0 flex-1">
           <div class="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] flex items-center justify-center text-lg flex-shrink-0" aria-hidden="true">🎯</div>
           <div class="min-w-0 flex-1">
@@ -828,7 +833,7 @@
         <div class="lg:col-span-7 flex flex-col gap-3">
 
           <!-- PRIMARY CTA: 1vs1 DUEL ARENA + 6-DIGIT FRIEND MATCH -->
-          <div class="editorial-card border-2 border-[#F59E0B] rounded-3xl p-4 sm:p-5 relative overflow-hidden">
+          <div id="tourTargetBattle" class="editorial-card border-2 border-[#F59E0B] rounded-3xl p-4 sm:p-5 relative overflow-hidden">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
               <div class="space-y-1.5 min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
@@ -866,7 +871,7 @@
               <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">หัวใจ 3 ดวง ปราบบอสรับเหรียญตรา</p>
             </button>
 
-            <button type="button" onclick="switchTab('quiz')" class="touch-btn text-left editorial-card hover:border-[#5B21B6] rounded-2xl p-3.5 transition-all">
+            <button type="button" id="tourTargetQuiz" onclick="switchTab('quiz')" class="touch-btn text-left editorial-card hover:border-[#5B21B6] rounded-2xl p-3.5 transition-all">
               <div class="flex items-center justify-between gap-1">
                 <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F5F3FF] text-[#5B21B6] text-lg sm:text-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">📚</span>
                 <span class="text-[10px] font-extrabold bg-[#F5F3FF] text-[#4C1D95] px-2 py-0.5 rounded-full">400 ข้อ</span>
@@ -875,7 +880,7 @@
               <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">ฝึกทีละข้อ เฉลย 4 มิติชี้จุดหลอก</p>
             </button>
 
-            <button type="button" onclick="openMockSetup()" class="touch-btn text-left editorial-card hover:border-[#5B21B6] rounded-2xl p-3.5 transition-all">
+            <button type="button" id="tourTargetMock" onclick="openMockSetup()" class="touch-btn text-left editorial-card hover:border-[#5B21B6] rounded-2xl p-3.5 transition-all">
               <div class="flex items-center justify-between gap-1">
                 <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] text-lg sm:text-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">⏱️</span>
                 <span class="text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 rounded-full">OMR 2B</span>
@@ -4895,6 +4900,7 @@
       closeProfileModal();
       scheduleCloudSync();
       showToast(`👋 บันทึกข้อมูลเรียบร้อยครับ ${candidateName} (${candidateMajor}) — ครูอ้นขอให้คว้าใบผ่าน สอบท้องถิ่น ภาค ก รอบนี้เลยนะครับ!`, 'success');
+      setTimeout(() => { if (typeof startSobTongtinTour === 'function') startSobTongtinTour('new', false); }, 550);
     }
 
     // --- SHUFFLE QUESTIONS & CHOICES MODE (Persistent in localStorage + Smart Position-Ref Guard) ---
@@ -6950,6 +6956,9 @@
         } else {
           dialog.removeAttribute('open');
         }
+      }
+      if (typeof isUserPro !== 'undefined' && isUserPro) {
+        setTimeout(() => { if (typeof startSobTongtinTour === 'function') startSobTongtinTour('pro', false); }, 350);
       }
     }
 
@@ -12864,7 +12873,79 @@
         `).join('');
       } catch {}
     }
+  
+    function initSobTongtinSpotlightTour() {
+      if (!window.AiAonSpotlightTour) return;
+      window.AiAonSpotlightTour.init({
+        slug: 'sobtongtin',
+        accentHex: '#5B21B6',
+        accentDarkHex: '#4C1D95',
+        mascotName: 'พี่ชาบู AI',
+        mascotAvatar: 'assets/cat-tutor.webp?v=2',
+        ensureLobby: function () {
+          if (typeof switchTab === 'function') switchTab('lobby');
+        },
+        newUserSteps: [
+          {
+            selector: '#tourTargetMission',
+            title: '🎯 ภารกิจซ้อมวันนี้ & ตีบอสจุดหลอก',
+            description: 'ซ้อมวันละนิดสะสม XP และสตรีคไฟลุกต่อเนื่องทุกวัน พร้อมปุ่มตีบอสข้อสอบจุดหลอกกฎหมาย อปท. รับโบนัส +100 XP ครับ!'
+          },
+          {
+            selector: '#tourTargetBattle',
+            title: '⚔️ จับคู่ดวล 1vs1 & สร้างห้องสด 6 หลัก',
+            description: 'โหมดยอดฮิต! จับคู่ดวลตอบไว 5 ข้อ (15 วิ/ข้อ) ไต่แรงก์จาก Division 5 สู่ว่าที่ข้าราชการท้องถิ่น หรือสร้างห้องรหัส 6 หลักดวลสดกับเพื่อนได้ทันทีครับ'
+          },
+          {
+            selector: '#tourTargetMock',
+            title: '⏱️ ห้องสอบจำลอง OMR 2B เสมือนจริง',
+            description: 'ฝึกฝนกระดาษคำตอบ OMR 2B จับเวลาจริงพร้อมตรวจเกณฑ์ผ่านท้องถิ่น กสถ. ≥ 60% ครบ 10 เขต ล็อกอินฟรีทดลอง Mini Mock 20 ข้อได้ทันทีครับ'
+          },
+          {
+            selector: '#tourTargetQuiz',
+            title: '📚 ตะลุยโจทย์ 400 ข้อ กฎหมาย อปท. 11 ฉบับ',
+            description: 'เจาะลึกครบทุกหมวดท้องถิ่น ภาค ก (กฎหมาย อปท. 11 ฉบับ • ไทย • คณิต • อังกฤษ) พร้อมเฉลยชี้จุดหลอก 4 มิติและกราฟวิเคราะห์จุดอ่อนครับ'
+          }
+        ],
+        proSteps: [
+          {
+            selector: '#tourTargetMock',
+            title: '👑 ปลดล็อก Full Mock 100 ข้อ & Subject Mock',
+            description: 'สิทธิ์ PRO เปิดห้องสอบ Full Mock 100 ข้อเต็มรูปแบบ + Subject Mock แยกหมวดให้แล้วครับ ซ้อมให้ผ่านเกณฑ์ กสถ. ≥ 60% แบบมั่นใจได้เลย!'
+          },
+          {
+            selector: '#tourTargetBattle',
+            title: '🛡️ ดวล 1v1 ไม่อั้น + โล่กันแต้มตก 3 ใบ/สัปดาห์',
+            description: 'ไม่ต้องรอตั๋ววันละ 3 แมตช์อีกต่อไป ลงดวลไต่แรงก์สู่ Division 1 ได้ไม่อั้นพร้อมโล่ Rank Shield 3 ใบทุกสัปดาห์ครับ'
+          },
+          {
+            selector: '#navBtn-weakness',
+            title: '📊 กราฟจุดอ่อน & ถามพี่ชาบู AI 30 ครั้ง/วัน',
+            description: 'เช็กกราฟวิเคราะห์จุดอ่อนกฎหมาย อปท. และกดถามพี่ชาบู ติวเตอร์ AI เจาะลึกข้อสงสัยได้สูงสุด 30 ครั้ง/วันครับ!'
+          }
+        ]
+      });
+    }
+
+    function startSobTongtinTour(mode, force) {
+      initSobTongtinSpotlightTour();
+      if (window.AiAonSpotlightTour) {
+        window.AiAonSpotlightTour.start(mode || 'new', { force: Boolean(force) });
+      }
+    }
+
+    window.addEventListener('load', function () {
+      initSobTongtinSpotlightTour();
+      setTimeout(function () {
+        const profileOpen = !document.getElementById('profileModal')?.classList.contains('hidden');
+        const loggedIn = typeof cloudUser !== 'undefined' && Boolean(cloudUser);
+        if (loggedIn && !profileOpen && window.AiAonSpotlightTour && !window.AiAonSpotlightTour.hasSeen('new')) {
+          startSobTongtinTour('new', false);
+        }
+      }, 1400);
+    });
   </script>
+  <script src="/brand/arena-spotlight-tour.js?v=1"></script>
 
 </body>
 </html>
