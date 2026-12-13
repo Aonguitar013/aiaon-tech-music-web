@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import {
+  checkArenaAnswerRateLimit,
+  createRateLimitResponse,
+  getArenaClientIp,
+} from "@/utils/arenaRateLimit";
 import { getKruRankAdminWriter } from "@/utils/krurank/adminClient";
 import {
   getQuestionById,
@@ -28,65 +33,14 @@ import {
 
 export const runtime = "nodejs";
 
-// --- IN-MEMORY RATE LIMITER & DAILY GUARD (Layered with Signed HttpOnly Cookie + Supabase) ---
-const SINGLE_WINDOW_MS = 60_000; // 1 minute
-const SINGLE_MAX_PER_MIN = 25; // Max 25 single answer checks / minute / key
-const MOCK_WINDOW_MS = 5 * 60_000; // 5 minutes
-const MOCK_MAX_PER_WINDOW = 6; // Max 6 mock exam submissions / 5 min
-
-interface RateBucket {
-  timestamps: number[];
-}
-
+// --- DAILY GUARD (Layered with Shared Sliding-Window Rate Limiter + Signed HttpOnly Cookie + Supabase) ---
 interface DailyIdBucket {
   date: string;
   questionIds: Set<number>;
 }
 
-const singleRateMap = new Map<string, RateBucket>();
-const mockRateMap = new Map<string, RateBucket>();
 const guestDailyMap = new Map<string, DailyIdBucket>();
 const trialMockDailyMap = new Map<string, DailyIdBucket>();
-
-function getClientIp(req: NextRequest): string {
-  const fwd = req.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim();
-  const realIp = req.headers.get("x-real-ip");
-  if (realIp) return realIp.trim();
-  return "unknown-ip";
-}
-
-function checkRateLimit(
-  store: Map<string, RateBucket>,
-  key: string,
-  windowMs: number,
-  maxRequests: number
-): { allowed: boolean; retryAfterSec: number } {
-  const now = Date.now();
-  const bucket = store.get(key) || { timestamps: [] };
-  bucket.timestamps = bucket.timestamps.filter((t) => now - t < windowMs);
-
-  if (bucket.timestamps.length >= maxRequests) {
-    const oldest = bucket.timestamps[0];
-    const retryAfterSec = Math.max(
-      1,
-      Math.ceil((windowMs - (now - oldest)) / 1000)
-    );
-    store.set(key, bucket);
-    return { allowed: false, retryAfterSec };
-  }
-
-  bucket.timestamps.push(now);
-  store.set(key, bucket);
-
-  // Prevent unbounded map growth
-  if (store.size > 5000) {
-    const firstKey = store.keys().next().value;
-    if (firstKey) store.delete(firstKey);
-  }
-
-  return { allowed: true, retryAfterSec: 0 };
-}
 
 function getOrCreateDailyBucket(
   store: Map<string, DailyIdBucket>,
@@ -257,7 +211,7 @@ export async function POST(req: NextRequest) {
     }
 
     const today = getThaiDateKey();
-    const ip = getClientIp(req);
+    const ip = getArenaClientIp(req);
     const { supabase, user, profile, unlockedMajors } = await getUserEntitlement();
     const rateKey = user ? `u:${user.id}` : `ip:${ip}`;
     const isPro = isProActive(profile);
@@ -266,21 +220,12 @@ export async function POST(req: NextRequest) {
     // MODE A: BATCH MOCK EXAM GRADING (Mini Mock / Full PRO)
     // =====================================================
     if (body.mode === "mock") {
-      const rl = checkRateLimit(
-        mockRateMap,
-        rateKey,
-        MOCK_WINDOW_MS,
-        MOCK_MAX_PER_WINDOW
-      );
+      const rl = checkArenaAnswerRateLimit(req, "krurank", {
+        userId: user?.id,
+        mode: "mock",
+      });
       if (!rl.allowed) {
-        return NextResponse.json(
-          {
-            ok: false,
-            code: "RATE_LIMITED",
-            error: `ส่งข้อสอบถี่เกินไป กรุณารอสักครู่ (${rl.retryAfterSec} วินาที) ครับ`,
-          },
-          { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
-        );
+        return createRateLimitResponse(rl, "check-answer-mock");
       }
 
       const isTrial = Boolean(body.isTrial);
@@ -465,21 +410,12 @@ export async function POST(req: NextRequest) {
     // =====================================================
     // MODE B: SINGLE QUESTION ANSWER CHECK
     // =====================================================
-    const rl = checkRateLimit(
-      singleRateMap,
-      rateKey,
-      SINGLE_WINDOW_MS,
-      SINGLE_MAX_PER_MIN
-    );
+    const rl = checkArenaAnswerRateLimit(req, "krurank", {
+      userId: user?.id,
+      mode: "single",
+    });
     if (!rl.allowed) {
-      return NextResponse.json(
-        {
-          ok: false,
-          code: "RATE_LIMITED",
-          error: `ระบบตรวจจับการส่งคำตอบถี่เกินปกติ กรุณารอ ${rl.retryAfterSec} วินาทีแล้วลองใหม่ครับ`,
-        },
-        { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
-      );
+      return createRateLimitResponse(rl, "check-answer");
     }
 
     const questionId = Number(body.questionId);

@@ -10,6 +10,11 @@ import {
 } from "@/data/policepro/questions";
 import { POLICEPRO_MOCK_MODES } from "@/data/policepro/tracks";
 import { isProActive, NO_STORE_HEADERS } from "@/utils/policepro/quotaCookie";
+import {
+  buildRateLimitHeaders,
+  checkArenaQuestionsRateLimit,
+  createRateLimitResponse,
+} from "@/utils/arenaRateLimit";
 
 export const runtime = "nodejs";
 
@@ -40,6 +45,11 @@ function buildDistributedMockPool(
 
 export async function GET(req: NextRequest) {
   try {
+    const rl = checkArenaQuestionsRateLimit(req, "policepro");
+    if (!rl.allowed) {
+      return createRateLimitResponse(rl, "questions", RESPONSE_HEADERS);
+    }
+
     const { searchParams } = new URL(req.url);
     const category = (searchParams.get("category") || "all_subjects").trim();
     const idsParam = (searchParams.get("ids") || "").trim();
@@ -50,7 +60,7 @@ export async function GET(req: NextRequest) {
     if (countsOnly) {
       return NextResponse.json(
         { ok: true, counts },
-        { status: 200, headers: RESPONSE_HEADERS }
+        { status: 200, headers: { ...RESPONSE_HEADERS, ...buildRateLimitHeaders(rl) } }
       );
     }
 
@@ -210,7 +220,7 @@ export async function GET(req: NextRequest) {
         counts,
         questions,
       },
-      { status: 200, headers: RESPONSE_HEADERS }
+      { status: 200, headers: { ...RESPONSE_HEADERS, ...buildRateLimitHeaders(rl) } }
     );
   } catch (err) {
     console.error("[PolicePro Questions API] Error:", err);

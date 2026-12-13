@@ -10,6 +10,11 @@ import {
 } from "@/data/directorpro/questions";
 import { DIRECTORPRO_MOCK_MODES } from "@/data/directorpro/tracks";
 import { isProActive, NO_STORE_HEADERS } from "@/utils/directorpro/quotaCookie";
+import {
+  buildRateLimitHeaders,
+  checkArenaQuestionsRateLimit,
+  createRateLimitResponse,
+} from "@/utils/arenaRateLimit";
 
 export const runtime = "nodejs";
 
@@ -40,6 +45,11 @@ function buildDistributedMockPool(
 
 export async function GET(req: NextRequest) {
   try {
+    const rl = checkArenaQuestionsRateLimit(req, "directorpro");
+    if (!rl.allowed) {
+      return createRateLimitResponse(rl, "questions", RESPONSE_HEADERS);
+    }
+
     const { searchParams } = new URL(req.url);
     const category = (searchParams.get("category") || "core_all").trim();
     const idsParam = (searchParams.get("ids") || "").trim();
@@ -50,7 +60,7 @@ export async function GET(req: NextRequest) {
     if (countsOnly) {
       return NextResponse.json(
         { ok: true, counts },
-        { status: 200, headers: RESPONSE_HEADERS }
+        { status: 200, headers: { ...RESPONSE_HEADERS, ...buildRateLimitHeaders(rl) } }
       );
     }
 
@@ -202,7 +212,7 @@ export async function GET(req: NextRequest) {
         counts,
         questions,
       },
-      { status: 200, headers: RESPONSE_HEADERS }
+      { status: 200, headers: { ...RESPONSE_HEADERS, ...buildRateLimitHeaders(rl) } }
     );
   } catch (err) {
     console.error("[DirectorPro Questions API] Error:", err);

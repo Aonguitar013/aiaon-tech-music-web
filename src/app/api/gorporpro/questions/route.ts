@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
+  buildRateLimitHeaders,
+  checkArenaQuestionsRateLimit,
+  createRateLimitResponse,
+} from "@/utils/arenaRateLimit";
+import {
   CORE_QUESTIONS,
   getCoreCategoryCounts,
   getPartAGroup,
@@ -23,6 +28,11 @@ function shuffleCopy<T>(items: readonly T[]): T[] {
 
 export async function GET(req: NextRequest) {
   try {
+    const rl = checkArenaQuestionsRateLimit(req, "gorporpro");
+    if (!rl.allowed) {
+      return createRateLimitResponse(rl, "questions");
+    }
+
     const { searchParams } = new URL(req.url);
     const category = (searchParams.get("category") || "partA_all").trim();
     const idsParam = (searchParams.get("ids") || "").trim();
@@ -33,7 +43,14 @@ export async function GET(req: NextRequest) {
     if (countsOnly) {
       return NextResponse.json(
         { ok: true, counts, majorsCatalog: [] },
-        { status: 200, headers: { "Cache-Control": "no-store" } }
+        {
+          status: 200,
+          headers: {
+            "Cache-Control": "no-store, no-cache, must-revalidate",
+            "X-Content-Type-Options": "nosniff",
+            ...buildRateLimitHeaders(rl),
+          },
+        }
       );
     }
 
@@ -99,6 +116,9 @@ export async function GET(req: NextRequest) {
         case "traps_core":
           pool = CORE_QUESTIONS.filter((q) => q.isTrap);
           break;
+        case "boss_raid":
+          pool = shuffleCopy(CORE_QUESTIONS.filter((q) => q.isTrap)).slice(0, 15);
+          break;
         case "mock_mini":
           // Free Mini Mock: 4 balanced random questions covering all 4 OCSC Part A subjects (1 each)
           pool = shuffleCopy([
@@ -110,6 +130,7 @@ export async function GET(req: NextRequest) {
           break;
         case "mock_partA":
         case "mock_core":
+        case "mock_full":
           // Standard OCSC Part A Mock: 100 questions (25 Analytical + 25 Thai = 50, 25 English, 25 OCSC 6 Laws)
           pool = shuffleCopy([
             ...shuffleCopy(partAAnalytical).slice(0, 25),
@@ -154,6 +175,7 @@ export async function GET(req: NextRequest) {
         headers: {
           "Cache-Control": "no-store, no-cache, must-revalidate",
           "X-Content-Type-Options": "nosniff",
+          ...buildRateLimitHeaders(rl),
         },
       }
     );
@@ -161,7 +183,7 @@ export async function GET(req: NextRequest) {
     console.error("[GorPorPro Questions API] Error:", err);
     return NextResponse.json(
       { ok: false, error: "ไม่สามารถโหลดคลังข้อสอบ ก.พ. ได้ในขณะนี้" },
-      { status: 500 }
+      { status: 500, headers: { "Cache-Control": "no-store" } }
     );
   }
 }

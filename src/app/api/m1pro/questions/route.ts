@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { isProActive } from "@/utils/m1pro/quotaCookie";
 import {
+  buildRateLimitHeaders,
+  checkArenaQuestionsRateLimit,
+  createRateLimitResponse,
+} from "@/utils/arenaRateLimit";
+import {
   CORE_QUESTIONS,
   getCoreCategoryCounts,
   getQuestionById,
@@ -34,6 +39,11 @@ function shuffleCopy<T>(items: readonly T[]): T[] {
 
 export async function GET(req: NextRequest) {
   try {
+    const rl = checkArenaQuestionsRateLimit(req, "m1pro");
+    if (!rl.allowed) {
+      return createRateLimitResponse(rl, "questions");
+    }
+
     const { searchParams } = new URL(req.url);
     const category = (searchParams.get("category") || "all_subjects").trim();
     const idsParam = (searchParams.get("ids") || "").trim();
@@ -44,7 +54,14 @@ export async function GET(req: NextRequest) {
     if (countsOnly) {
       return NextResponse.json(
         { ok: true, counts, majorsCatalog: [] },
-        { status: 200, headers: { "Cache-Control": "no-store" } }
+        {
+          status: 200,
+          headers: {
+            "Cache-Control": "no-store, no-cache, must-revalidate",
+            "X-Content-Type-Options": "nosniff",
+            ...buildRateLimitHeaders(rl),
+          },
+        }
       );
     }
 
@@ -219,6 +236,7 @@ export async function GET(req: NextRequest) {
         headers: {
           "Cache-Control": "no-store, no-cache, must-revalidate",
           "X-Content-Type-Options": "nosniff",
+          ...buildRateLimitHeaders(rl),
         },
       }
     );
@@ -226,7 +244,7 @@ export async function GET(req: NextRequest) {
     console.error("[M1Pro Questions API] Error:", err);
     return NextResponse.json(
       { ok: false, error: "ไม่สามารถโหลดคลังข้อสอบเข้า ม.1 ได้ในขณะนี้" },
-      { status: 500 }
+      { status: 500, headers: { "Cache-Control": "no-store" } }
     );
   }
 }

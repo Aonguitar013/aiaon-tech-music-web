@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import {
+  checkArenaAnswerRateLimit,
+  createRateLimitResponse,
+  getArenaClientIp,
+} from "@/utils/arenaRateLimit";
 import { getICProAdminWriter } from "@/utils/icpro/adminClient";
 import {
   ICPRO_ETHICS_CATEGORY,
@@ -29,63 +34,14 @@ const RESPONSE_HEADERS = {
   "X-Content-Type-Options": "nosniff",
 } as const;
 
-// --- Layer 1: In-Memory Rate Limiter ---
-const SINGLE_WINDOW_MS = 60_000;
-const SINGLE_MAX_PER_MIN = 25;
-const MOCK_WINDOW_MS = 5 * 60_000;
-const MOCK_MAX_PER_WINDOW = 6;
-
-interface RateBucket {
-  timestamps: number[];
-}
-
+// --- Daily Quota Buckets (Layered with Shared Sliding-Window Rate Limiter) ---
 interface DailyIdBucket {
   date: string;
   questionIds: Set<number>;
 }
 
-const singleRateMap = new Map<string, RateBucket>();
-const mockRateMap = new Map<string, RateBucket>();
 const guestDailyMap = new Map<string, DailyIdBucket>();
 const trialMockDailyMap = new Map<string, DailyIdBucket>();
-
-function getClientIp(req: NextRequest): string {
-  const fwd = req.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim();
-  const realIp = req.headers.get("x-real-ip");
-  if (realIp) return realIp.trim();
-  return "unknown-ip";
-}
-
-function checkRateLimit(
-  store: Map<string, RateBucket>,
-  key: string,
-  windowMs: number,
-  maxRequests: number
-): { allowed: boolean; retryAfterSec: number } {
-  const now = Date.now();
-  const bucket = store.get(key) || { timestamps: [] };
-  bucket.timestamps = bucket.timestamps.filter((t) => now - t < windowMs);
-
-  if (bucket.timestamps.length >= maxRequests) {
-    const oldest = bucket.timestamps[0];
-    const retryAfterSec = Math.max(
-      1,
-      Math.ceil((windowMs - (now - oldest)) / 1000)
-    );
-    store.set(key, bucket);
-    return { allowed: false, retryAfterSec };
-  }
-
-  bucket.timestamps.push(now);
-  store.set(key, bucket);
-
-  if (store.size > 5000) {
-    const firstKey = store.keys().next().value;
-    if (firstKey) store.delete(firstKey);
-  }
-  return { allowed: true, retryAfterSec: 0 };
-}
 
 function getOrCreateDailyBucket(
   store: Map<string, DailyIdBucket>,
@@ -191,35 +147,23 @@ export async function POST(req: NextRequest) {
 
     const mode = String(body.mode || "single").trim();
     const today = getThaiDateKey();
-    const ip = getClientIp(req);
+    const ip = getArenaClientIp(req);
 
     const supabase = await createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
 
-    const rateKey = user ? `u:${user.id}` : `ip:${ip}`;
-
     // =========================================================================
     // MODE 1: SINGLE / BOSS QUESTION CHECK
     // =========================================================================
     if (mode === "single" || mode === "boss") {
-      const rl = checkRateLimit(singleRateMap, rateKey, SINGLE_WINDOW_MS, SINGLE_MAX_PER_MIN);
+      const rl = checkArenaAnswerRateLimit(req, "icpro", {
+        userId: user?.id,
+        mode: "single",
+      });
       if (!rl.allowed) {
-        return NextResponse.json(
-          {
-            ok: false,
-            code: "RATE_LIMITED",
-            error: `ส่งคำตอบเร็วเกินไป กรุณารอ ${rl.retryAfterSec} วินาทีแล้วลองใหม่ครับ`,
-          },
-          {
-            status: 429,
-            headers: {
-              ...RESPONSE_HEADERS,
-              "Retry-After": String(rl.retryAfterSec),
-            },
-          }
-        );
+        return createRateLimitResponse(rl, "check-answer", RESPONSE_HEADERS);
       }
 
       const questionId = Number(body.questionId);
@@ -450,22 +394,12 @@ export async function POST(req: NextRequest) {
     // MODE 2: MOCK EXAM GRADING (Mini Mock 20 Qs / Full Mock 100 Qs — Dual-Cutoff ก.ล.ต.)
     // =========================================================================
     if (mode === "mock") {
-      const rl = checkRateLimit(mockRateMap, rateKey, MOCK_WINDOW_MS, MOCK_MAX_PER_WINDOW);
+      const rl = checkArenaAnswerRateLimit(req, "icpro", {
+        userId: user?.id,
+        mode: "mock",
+      });
       if (!rl.allowed) {
-        return NextResponse.json(
-          {
-            ok: false,
-            code: "RATE_LIMITED",
-            error: `ส่งข้อสอบจำลองถี่เกินไป กรุณารอ ${rl.retryAfterSec} วินาทีครับ`,
-          },
-          {
-            status: 429,
-            headers: {
-              ...RESPONSE_HEADERS,
-              "Retry-After": String(rl.retryAfterSec),
-            },
-          }
-        );
+        return createRateLimitResponse(rl, "check-answer-mock", RESPONSE_HEADERS);
       }
 
       const mockType = String(body.mockType || "mini").trim(); // "mini" | "full"

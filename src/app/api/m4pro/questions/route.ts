@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { isProActive } from "@/utils/m4pro/quotaCookie";
 import {
+  buildRateLimitHeaders,
+  checkArenaQuestionsRateLimit,
+  createRateLimitResponse,
+} from "@/utils/arenaRateLimit";
+import {
   CORE_QUESTIONS,
   getCoreCategoryCounts,
   getQuestionById,
@@ -34,6 +39,11 @@ function shuffleCopy<T>(items: readonly T[]): T[] {
 
 export async function GET(req: NextRequest) {
   try {
+    const rl = checkArenaQuestionsRateLimit(req, "m4pro");
+    if (!rl.allowed) {
+      return createRateLimitResponse(rl, "questions");
+    }
+
     const { searchParams } = new URL(req.url);
     const category = (searchParams.get("category") || "all_subjects").trim();
     const idsParam = (searchParams.get("ids") || "").trim();
@@ -44,7 +54,14 @@ export async function GET(req: NextRequest) {
     if (countsOnly) {
       return NextResponse.json(
         { ok: true, counts, majorsCatalog: [] },
-        { status: 200, headers: { "Cache-Control": "no-store" } }
+        {
+          status: 200,
+          headers: {
+            "Cache-Control": "no-store, no-cache, must-revalidate",
+            "X-Content-Type-Options": "nosniff",
+            ...buildRateLimitHeaders(rl),
+          },
+        }
       );
     }
 
@@ -151,7 +168,7 @@ export async function GET(req: NextRequest) {
           pool = CORE_QUESTIONS.filter((q) => q.isTrap);
           break;
         case "mock_mini":
-          // Free Mini Mock: 5 balanced random questions (1 per subject across all 5 M.1 subjects)
+          // Free Mini Mock: 5 balanced random questions (1 per subject across all 5 M.4 subjects)
           pool = shuffleCopy([
             ...shuffleCopy(mathPool).slice(0, 1),
             ...shuffleCopy(sciPool).slice(0, 1),
@@ -162,7 +179,7 @@ export async function GET(req: NextRequest) {
           break;
         case "mock_full":
         case "mock_core":
-          // Standard M.1 Entrance Mock: 100 questions (20 per subject x 5 subjects)
+          // Standard M.4 Entrance Mock: 100 questions (20 per subject x 5 subjects)
           pool = shuffleCopy([
             ...shuffleCopy(mathPool).slice(0, 20),
             ...shuffleCopy(sciPool).slice(0, 20),
@@ -216,6 +233,7 @@ export async function GET(req: NextRequest) {
         headers: {
           "Cache-Control": "no-store, no-cache, must-revalidate",
           "X-Content-Type-Options": "nosniff",
+          ...buildRateLimitHeaders(rl),
         },
       }
     );
@@ -223,7 +241,7 @@ export async function GET(req: NextRequest) {
     console.error("[M4Pro Questions API] Error:", err);
     return NextResponse.json(
       { ok: false, error: "ไม่สามารถโหลดคลังข้อสอบเข้า ม.4 ได้ในขณะนี้" },
-      { status: 500 }
+      { status: 500, headers: { "Cache-Control": "no-store" } }
     );
   }
 }

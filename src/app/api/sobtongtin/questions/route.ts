@@ -10,6 +10,11 @@ import {
 } from "@/data/sobtongtin/questions";
 import { SOBTONGTIN_MOCK_MODES } from "@/data/sobtongtin/tracks";
 import { isProActive, NO_STORE_HEADERS } from "@/utils/sobtongtin/quotaCookie";
+import {
+  buildRateLimitHeaders,
+  checkArenaQuestionsRateLimit,
+  createRateLimitResponse,
+} from "@/utils/arenaRateLimit";
 
 export const runtime = "nodejs";
 
@@ -40,6 +45,11 @@ function buildDistributedMockPool(
 
 export async function GET(req: NextRequest) {
   try {
+    const rl = checkArenaQuestionsRateLimit(req, "sobtongtin");
+    if (!rl.allowed) {
+      return createRateLimitResponse(rl, "questions", RESPONSE_HEADERS);
+    }
+
     const { searchParams } = new URL(req.url);
     const category = (searchParams.get("category") || "partA_all").trim();
     const idsParam = (searchParams.get("ids") || "").trim();
@@ -50,7 +60,7 @@ export async function GET(req: NextRequest) {
     if (countsOnly) {
       return NextResponse.json(
         { ok: true, counts },
-        { status: 200, headers: RESPONSE_HEADERS }
+        { status: 200, headers: { ...RESPONSE_HEADERS, ...buildRateLimitHeaders(rl) } }
       );
     }
 
@@ -213,7 +223,7 @@ export async function GET(req: NextRequest) {
         counts,
         questions,
       },
-      { status: 200, headers: RESPONSE_HEADERS }
+      { status: 200, headers: { ...RESPONSE_HEADERS, ...buildRateLimitHeaders(rl) } }
     );
   } catch (err) {
     console.error("[SobTongtin Questions API] Error:", err);
