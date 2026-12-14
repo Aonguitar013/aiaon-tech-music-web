@@ -1038,6 +1038,15 @@
           </select>
         </div>
 
+        <!-- Optional Contextual E-Book Banner (Decoupled — NOT bundled with PRO Pass) -->
+        <a id="ebookContextBanner" href="/arenas/tgatpro/book" class="touch-btn w-full min-h-[42px] bg-[#FFFDF9] hover:bg-[#FFF7ED] border border-[#FDBA74]/80 rounded-xl px-3 py-2 flex items-center justify-between gap-2 transition-all group">
+          <span class="flex items-center gap-1.5 min-w-0">
+            <span aria-hidden="true" class="text-sm leading-none flex-shrink-0">📖</span>
+            <span id="ebookContextText" class="text-[11px] sm:text-xs font-bold text-[#9A3412] truncate">ชอบจดบน iPad? เปิดอ่านคัมภีร์ดักหลอก TGAT (ฟรี 24 ข้อ)</span>
+          </span>
+          <span class="text-[11px] font-extrabold text-[#C2410C] bg-[#FFF7ED] border border-[#FDBA74] px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0 group-hover:bg-[#C2410C] group-hover:text-white transition-colors">อ่านฟรี →</span>
+        </a>
+
         <!-- Compact Summary + Mock Exam Action Row -->
         <div class="flex items-center gap-2">
           <span id="catQuestionCountBadge" class="min-h-[44px] inline-flex items-center justify-center text-xs font-bold text-[#9A3412] bg-[#FFF7ED] border border-[#FED7AA] px-2.5 rounded-xl flex-shrink-0 font-num tabular-nums whitespace-nowrap">
@@ -4342,6 +4351,25 @@
       return data.questions;
     }
 
+    function updateEbookContextBanner(category) {
+      const linkEl = document.getElementById('ebookContextBanner');
+      const textEl = document.getElementById('ebookContextText');
+      if (!linkEl || !textEl) return;
+      if (category === 'tgat1_english') {
+        linkEl.setAttribute('href', '/arenas/tgatpro/book?part=tgat1');
+        textEl.textContent = 'กำลังซ้อม TGAT1 อังกฤษ? อ่านคัมภีร์จุดดักหลอก + ชีต GoodNotes (ฟรี 24 ข้อ)';
+      } else if (category === 'tgat2_critical_logical') {
+        linkEl.setAttribute('href', '/arenas/tgatpro/book?part=tgat2');
+        textEl.textContent = 'กำลังซ้อม TGAT2 เหตุผล? อ่านคัมภีร์จุดดักหลอก + สูตรลัดพี่ส้มจี๊ด (ฟรี 24 ข้อ)';
+      } else if (category === 'tgat3_future_workforce') {
+        linkEl.setAttribute('href', '/arenas/tgatpro/book?part=tgat3');
+        textEl.textContent = 'กำลังซ้อม TGAT3 สมรรถนะ? อ่านคัมภีร์เฉลย 1.0 เต็ม + ชีต iPad (ฟรี 24 ข้อ)';
+      } else {
+        linkEl.setAttribute('href', '/arenas/tgatpro/book');
+        textEl.textContent = 'ชอบจดบน iPad? เปิดอ่านคัมภีร์ดักหลอก TGAT (ฟรี 24 ข้อ)';
+      }
+    }
+
     // --- QUIZ CATEGORY FILTER (Server-Side API • สอบ TGAT 1-2-3 (TCAS) 300) ---
     async function setQuizCategory(category) {
       if (category === '__drill__') return;
@@ -4355,6 +4383,7 @@
       activeCategory = category;
       if (typeof syncModeTabHighlight === 'function') syncModeTabHighlight(category);
       if (typeof updateSubjectPillHighlight === 'function') updateSubjectPillHighlight(category);
+      if (typeof updateEbookContextBanner === 'function') updateEbookContextBanner(category);
       activeDrillMode = null;
       const drillOpt = document.getElementById('opt-cat-drill');
       if (drillOpt) drillOpt.hidden = true;

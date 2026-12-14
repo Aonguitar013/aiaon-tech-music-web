@@ -13,7 +13,23 @@ import {
   getProCardTier,
   getProDaysLeft,
   getThaiDateKey,
+  isProActive,
 } from "@/utils/tgatpro/quotaCookie";
+
+const EBOOK_PLANS: Record<string, { id: string; label: string; priceThb: number; requiresPro: boolean }> = {
+  ebook_149: {
+    id: "ebook_149",
+    label: "E-Book คัมภีร์ดักหลอก TGAT 1-2-3 (400 ข้อ ตลอดชีพ)",
+    priceThb: 149,
+    requiresPro: false,
+  },
+  ebook_99: {
+    id: "ebook_99",
+    label: "E-Book คัมภีร์ดักหลอก TGAT 1-2-3 (ราคาพิเศษสมาชิก PRO ตลอดชีพ)",
+    priceThb: 99,
+    requiresPro: true,
+  },
+};
 
 export const runtime = "nodejs";
 
@@ -61,17 +77,39 @@ export async function POST(req: NextRequest) {
     }
 
     const rawPlan = String(formData.get("plan") || "").trim();
-    const plan = getProPlanById(rawPlan);
-    if (!plan) {
+    const ebookPlan = EBOOK_PLANS[rawPlan] || null;
+    const plan = ebookPlan ? null : getProPlanById(rawPlan);
+    if (!plan && !ebookPlan) {
       return NextResponse.json(
         {
           success: false,
           verified: false,
           status: "invalid_plan",
-          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือกแพ็กเกจ 129 ฿, 299 ฿ หรือ 499 ฿ ใหม่อีกครั้งครับ",
+          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือกแพ็กเกจใหม่อีกครั้งครับ",
         },
         { status: 400, headers: RESPONSE_HEADERS }
       );
+    }
+
+    // Zero-Trust: If requesting PRO-discounted E-Book (99 THB), verify active PRO server-side first
+    if (ebookPlan?.requiresPro) {
+      const dbCheck = getTGATProAdminWriter(supabase);
+      const { data: checkProfile } = await dbCheck
+        .from("tgatpro_profiles")
+        .select("is_pro, stats_json")
+        .eq("user_id", user.id)
+        .maybeSingle<{ is_pro: boolean; stats_json?: Record<string, unknown> | null }>();
+      if (!isProActive(checkProfile)) {
+        return NextResponse.json(
+          {
+            success: false,
+            verified: false,
+            status: "pro_required_for_discount",
+            error: "ราคาพิเศษ 99 ฿ สำหรับสมาชิก TGATPro PRO ที่ยังมีวันใช้งานอยู่ครับ บัญชีทั่วไปใช้แพ็กเกจ 149 ฿ ครับ",
+          },
+          { status: 400, headers: RESPONSE_HEADERS }
+        );
+      }
     }
 
     const slipEntry = formData.get("slip");
@@ -124,8 +162,10 @@ export async function POST(req: NextRequest) {
 
     pendingOrders.set(verifyUserId, {
       userId: verifyUserId,
-      itemTitle: `TGATPro ${plan.label} (${plan.days} วัน — สนามซ้อมสอบ TGAT 1-2-3 เข้ามหาวิทยาลัย TCAS)`,
-      baseAmount: plan.priceThb,
+      itemTitle: ebookPlan
+        ? `TGATPro ${ebookPlan.label}`
+        : `TGATPro ${plan!.label} (${plan!.days} วัน — สนามซ้อมสอบ TGAT 1-2-3 เข้ามหาวิทยาลัย TCAS)`,
+      baseAmount: ebookPlan ? ebookPlan.priceThb : plan!.priceThb,
       vipAmount: 0,
       isVipSelected: false,
       orderedAt: new Date().toISOString(),
@@ -157,13 +197,91 @@ export async function POST(req: NextRequest) {
           stats_json?: Record<string, unknown> | null;
         }>();
 
-      const nextProExpiresAt = computeStackedProExpiry(existing, plan.days);
+      // Standalone E-Book Unlock Path (Decoupled from PRO Pass)
+      if (ebookPlan) {
+        const nextStatsJson: Record<string, unknown> = {
+          ...(existing?.stats_json && typeof existing.stats_json === "object"
+            ? existing.stats_json
+            : { answered: 0, correct: 0, streak: 1 }),
+          unlocked_ebook: true,
+          ebookPlan: ebookPlan.id,
+          ebookPaidAt: new Date().toISOString(),
+        };
+
+        if (existing) {
+          const { error: updateErr } = await dbWriter
+            .from("tgatpro_profiles")
+            .update({
+              stats_json: nextStatsJson,
+              updated_at: new Date().toISOString(),
+            })
+            .eq("user_id", user.id);
+
+          if (updateErr) {
+            console.error("[TGATPro Verify-Slip E-Book] update error:", updateErr.message);
+            return NextResponse.json(
+              {
+                success: false,
+                verified: false,
+                status: "manual_review",
+                error:
+                  "ตรวจสลิปผ่านแล้วแต่บันทึกสิทธิ์ E-Book ขัดข้อง กรุณาส่งสลิปที่ LINE @deu6776s เพื่อปลดล็อกให้ทันทีครับ",
+              },
+              { status: 500, headers: RESPONSE_HEADERS }
+            );
+          }
+        } else {
+          const { error: insertErr } = await dbWriter
+            .from("tgatpro_profiles")
+            .insert({
+              user_id: user.id,
+              display_name: customerName.slice(0, 80),
+              is_pro: false,
+              credits: 0,
+              daily_quota_date: today,
+              daily_quota_left: FREE_DAILY_SINGLE_LIMIT,
+              stats_json: nextStatsJson,
+              updated_at: new Date().toISOString(),
+            });
+
+          if (insertErr) {
+            console.error("[TGATPro Verify-Slip E-Book] insert error:", insertErr.message);
+            return NextResponse.json(
+              {
+                success: false,
+                verified: false,
+                status: "manual_review",
+                error:
+                  "ตรวจสลิปผ่านแล้วแต่บันทึกสิทธิ์ E-Book ขัดข้อง กรุณาส่งสลิปที่ LINE @deu6776s เพื่อปลดล็อกให้ทันทีครับ",
+              },
+              { status: 500, headers: RESPONSE_HEADERS }
+            );
+          }
+        }
+
+        return NextResponse.json(
+          {
+            success: true,
+            verified: true,
+            status: "approved",
+            plan: ebookPlan.id,
+            unlocked_ebook: true,
+            transRef: verification.transRef || "",
+            bankName: verification.bankName || "",
+            actualSlipAmount: verification.actualSlipAmount || ebookPlan.priceThb,
+            message: `📚 ปลดล็อก E-Book คัมภีร์ดักหลอก TGAT 1-2-3 ครบ 400 ข้อตลอดชีพเรียบร้อยแล้วครับ! อ่านบนเว็บ + พิมพ์/เซฟลง GoodNotes ได้ทันทีเลยครับ 🍊`,
+          },
+          { status: 200, headers: RESPONSE_HEADERS }
+        );
+      }
+
+      const nextProExpiresAt = computeStackedProExpiry(existing, plan!.days);
       const nextStatsJson: Record<string, unknown> = {
         ...(existing?.stats_json && typeof existing.stats_json === "object"
           ? existing.stats_json
           : { answered: 0, correct: 0, streak: 1 }),
         proExpiresAt: nextProExpiresAt,
-        lastProPlan: plan.id,
+        lastProPlan: plan!.id,
         lastProPaidAt: new Date().toISOString(),
       };
 
@@ -228,15 +346,15 @@ export async function POST(req: NextRequest) {
           success: true,
           verified: true,
           status: "approved",
-          plan: plan.id,
+          plan: plan!.id,
           is_pro: true,
           pro_expires_at: nextProExpiresAt,
           pro_days_left: proDaysLeft,
           pro_card_tier: proCardTier,
           transRef: verification.transRef || "",
           bankName: verification.bankName || "",
-          actualSlipAmount: verification.actualSlipAmount || plan.priceThb,
-          message: `🍊 ขอบคุณที่สมัคร TGATPro ${plan.label} ครับ! เปิดสิทธิ์ซ้อมไม่อั้น 400 ข้อ + Full Mock 100 ข้อ / 90 นาที (คิดคะแนนเต็ม 100 แยก 3 พาร์ท) + ดวล 1v1 ไม่อั้นให้แล้ว (คงเหลือ ${proDaysLeft ?? plan.days} วัน) ขอให้สอบติดคณะในฝัน TCAS รอบเดียวเลยครับ!`,
+          actualSlipAmount: verification.actualSlipAmount || plan!.priceThb,
+          message: `🍊 ขอบคุณที่สมัคร TGATPro ${plan!.label} ครับ! เปิดสิทธิ์ซ้อมไม่อั้น 400 ข้อ + Full Mock 100 ข้อ / 90 นาที (คิดคะแนนเต็ม 100 แยก 3 พาร์ท) + ดวล 1v1 ไม่อั้นให้แล้ว (คงเหลือ ${proDaysLeft ?? plan!.days} วัน) ขอให้สอบติดคณะในฝัน TCAS รอบเดียวเลยครับ!`,
         },
         { status: 200, headers: RESPONSE_HEADERS }
       );
