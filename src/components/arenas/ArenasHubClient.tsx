@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -8,6 +8,7 @@ import {
   ArrowRight,
   ArrowUp,
   BookOpen,
+  CalendarClock,
   Cat,
   Check,
   CheckCircle2,
@@ -30,7 +31,12 @@ import {
   type ArenaCategoryId,
   type ExamArenaItem,
 } from "@/data/examArenasCatalog";
+import {
+  ARENA_EXAM_SCHEDULES,
+  computeBangkokCountdown,
+} from "@/data/examCountdownCalendar";
 import { ArenaQuickPreviewModal } from "./ArenaQuickPreviewModal";
+import { ExamCountdownBoard } from "./ExamCountdownBoard";
 
 const LINE_OA_URL = "https://line.me/R/ti/p/@deu6776s";
 
@@ -39,6 +45,11 @@ export function ArenasHubClient() {
   const [activeCategory, setActiveCategory] = useState<ArenaCategoryId>("all");
   const [previewArena, setPreviewArena] = useState<ExamArenaItem | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const filteredArenas = useMemo(() => {
     if (activeCategory === "all") return EXAM_ARENAS_CATALOG;
@@ -123,11 +134,11 @@ export function ArenasHubClient() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => scrollToSection("engine-features")}
-                  className="min-h-[48px] px-6 py-3 rounded-2xl bg-white hover:bg-[#F8FAFC] text-[#0F172A] border border-[#CBD5E1] text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  onClick={() => scrollToSection("exam-countdown")}
+                  className="min-h-[48px] px-6 py-3 rounded-2xl bg-white hover:bg-[#FFF7ED] text-[#0F172A] border border-[#FED7AA] text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  <span>ทำไมโหดกว่าอ่านหนังสือ?</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <CalendarClock className="w-4 h-4 text-[#C2410C]" />
+                  <span>นับถอยหลังวันสอบ 10 สนาม</span>
                 </button>
               </div>
             </motion.div>
@@ -306,7 +317,12 @@ export function ArenasHubClient() {
       </section>
 
       {/* =================================================================
-          ZONE 2: INTERACTIVE ARENA FINDER & 8-ARENA SHOWCASE GRID
+          ZONE 1.5: LIVE EXAM COUNTDOWN BOARD (10 ARENAS)
+      ================================================================= */}
+      <ExamCountdownBoard />
+
+      {/* =================================================================
+          ZONE 2: INTERACTIVE ARENA FINDER & 10-ARENA SHOWCASE GRID
       ================================================================= */}
       <section id="arena-finder" className="py-14 sm:py-20 bg-[#F8FAFC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -439,13 +455,36 @@ export function ArenasHubClient() {
                     </div>
 
                     {/* Full Title + Mobile Question Breakdown */}
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       <p className="text-sm font-semibold text-[#0F172A]">
                         {arena.fullTitle}
                       </p>
                       <p className="text-xs font-semibold sm:hidden tabular-nums" style={{ color: arena.accentHex }}>
                         คลังข้อสอบ {arena.questionCount.toLocaleString("th-TH")} ข้อ ({arena.questionBreakdown})
                       </p>
+                      {(() => {
+                        const sched = ARENA_EXAM_SCHEDULES[arena.id];
+                        if (!sched) return null;
+                        const cd = mounted
+                          ? computeBangkokCountdown(sched.targetDate, sched.targetTime)
+                          : null;
+                        return (
+                          <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] text-xs font-semibold text-[#9A3412]">
+                              <CalendarClock className="w-3.5 h-3.5 shrink-0 text-[#C2410C]" />
+                              <span>{sched.examDateThai}</span>
+                            </span>
+                            {cd && !cd.isPast && (
+                              <span
+                                className="inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-bold tabular-nums text-white"
+                                style={{ backgroundColor: arena.accentHex }}
+                              >
+                                อีก {cd.days} วัน
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })()}
                     </div>
 
                     {/* 3. Pain-Point Hook */}

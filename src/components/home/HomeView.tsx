@@ -30,6 +30,7 @@ import {
   HomeBrandHeroSlider,
   type HomePillarId,
 } from "@/components/home/HomeBrandHeroSlider";
+import { HomeExamCountdownStrip } from "@/components/arenas/HomeExamCountdownStrip";
 import { HOME_FLAGSHIP_PICKS } from "@/data/homeFlagshipData";
 
 const SSOT_BY_ID = Object.fromEntries(
@@ -543,6 +544,11 @@ export function HomeView() {
           BLOCK 1.5: INFINITE FLAGSHIP SHOWCASE (ALWAYS SHOWS ALL 4 PILLARS)
       ================================================================= */}
       <LiveShowcaseMarquee />
+
+      {/* =================================================================
+          BLOCK 1.6: LIVE EXAM COUNTDOWN STRIP (TOP 3 NEAREST + 10-ARENA HUB)
+      ================================================================= */}
+      <HomeExamCountdownStrip variant="desktop" />
 
       {/* =================================================================
           BLOCK 1.75: KRURANK 1,920-QUESTION COMPACT FLAGSHIP SPOTLIGHT

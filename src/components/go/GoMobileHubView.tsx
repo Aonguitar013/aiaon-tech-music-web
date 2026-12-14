@@ -41,6 +41,7 @@ import {
   type FlagshipCategoryId,
 } from "@/data/homeFlagshipData";
 import { KidsMusicSpotifyPlayer } from "@/components/edu/KidsMusicSpotifyPlayer";
+import { HomeExamCountdownStrip } from "@/components/arenas/HomeExamCountdownStrip";
 
 interface GoMobileHubViewProps {
   embeddedOnHome?: boolean;
@@ -476,6 +477,11 @@ export function GoMobileHubView({
             </div>
           )}
         </div>
+
+        {/* ============================================================
+            BLOCK 1.5. LIVE EXAM COUNTDOWN STRIP (TOP 3 NEAREST ARENAS)
+        ============================================================ */}
+        <HomeExamCountdownStrip variant="mobile" />
 
         {/* ============================================================
             BLOCK 2. VISUAL BENTO 4 WORLDS (WITH REAL WORK THUMBNAILS)
