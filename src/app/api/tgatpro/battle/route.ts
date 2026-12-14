@@ -46,11 +46,11 @@ export interface DivisionInfo {
 }
 
 const DIVISIONS: DivisionInfo[] = [
-  { div: 5, name: "Division 5", tier: "เฟรชชี่สายติว TCAS (Bronze)", minRp: 0, nextRp: 120, color: "#B45309" },
-  { div: 4, name: "Division 4", tier: "สายสปีด TGAT1-2-3 (Silver)", minRp: 120, nextRp: 260, color: "#475569" },
-  { div: 3, name: "Division 3", tier: "ตัวเต็งรอบ Admission (Gold)", minRp: 260, nextRp: 450, color: "#D97706" },
-  { div: 2, name: "Division 2", tier: "ท็อปคณะในฝัน TCAS (Platinum)", minRp: 450, nextRp: 700, color: "#C2410C" },
-  { div: 1, name: "Division 1", tier: "แชมป์ TGAT ระดับประเทศ (Grandmaster)", minRp: 700, nextRp: null, color: "#9A3412" },
+  { div: 5, name: "Division 5", tier: "น้องใหม่ TCAS (Bronze)", minRp: 0, nextRp: 120, color: "#B45309" },
+  { div: 4, name: "Division 4", tier: "สายปั่น TGAT (Silver)", minRp: 120, nextRp: 260, color: "#475569" },
+  { div: 3, name: "Division 3", tier: "ตัวตึง 70+ (Gold)", minRp: 260, nextRp: 450, color: "#D97706" },
+  { div: 2, name: "Division 2", tier: "ว่าที่นิสิตตัวท็อป (Diamond)", minRp: 450, nextRp: 700, color: "#C2410C" },
+  { div: 1, name: "Division 1", tier: "Grandmaster TGAT 90+", minRp: 700, nextRp: null, color: "#9A3412" },
 ];
 
 function getDivisionForRp(rp: number): DivisionInfo {
@@ -351,33 +351,32 @@ function computeSpeedPoints(isCorrect: boolean, elapsedMs: number, extraTimeMs =
   return 500 + Math.round(500 * speedRatio);
 }
 
-// 5-Tier TCAS / TGAT 1-2-3 Exam Opponents
+// 5-Tier TCAS / TGAT 1-2-3 AI Stage Bosses & Challengers
 const GHOST_OPPONENTS_BY_DIV: Record<number, Array<{ name: string; avatar: string }>> = {
   5: [
+    { name: "เด็กสายชิลเพิ่งเริ่มอ่าน", avatar: "😴" },
     { name: "DEK70 สายฟิตเริ่มซ้อม", avatar: "🍊" },
     { name: "น้องม.5 เล็งบัญชี-บริหาร", avatar: "📚" },
-    { name: "สายติว TGAT1 อังกฤษ", avatar: "📝" },
-    { name: "เฟรชชี่ TCAS มือใหม่", avatar: "🎯" },
   ],
   4: [
+    { name: "สาย Eng เป๊ะ TGAT1", avatar: "🌐" },
     { name: "DEK69 แม่นอนุกรม TGAT2", avatar: "🔢" },
-    { name: "สายเป๊ะ TGAT3 1.0 เต็ม", avatar: "💡" },
     { name: "ตัวแทนห้องคิง เตรียมวิศวะ", avatar: "⚙️" },
   ],
   3: [
-    { name: "ตัวเต็งนิเทศ-อักษร รอบ 3", avatar: "⭐" },
+    { name: "เทพพับกล่อง TGAT2", avatar: "🧊" },
     { name: "DEK69 สายสปีด 50 วิ/ข้อ", avatar: "⚡" },
     { name: "ท็อปสายศิลป์ อังกฤษ 90+", avatar: "🏅" },
   ],
   2: [
+    { name: "ตัวตึงช้อยส์ 1.0 TGAT3", avatar: "💼" },
     { name: "ว่าที่นิสิตแพทย์ กสพท.", avatar: "🩺" },
     { name: "ท็อปคะแนน TGAT รวม 85+", avatar: "💎" },
-    { name: "ตัวเต็งบัญชี จุฬา-ธรรมศาสตร์", avatar: "🎓" },
   ],
   1: [
+    { name: "พี่ส้มจี๊ด ท็อปประเทศ TCAS", avatar: "🍊" },
     { name: "อันดับ 1 ทำเนียบ TGATPro", avatar: "👑" },
-    { name: "พี่ส้มจี๊ด AI (รุ่นพี่ปี 1)", avatar: "🍊" },
-    { name: "แชมป์ TGAT ระดับประเทศ", avatar: "🌟" },
+    { name: "แชมป์ TGAT 90+ ระดับประเทศ", avatar: "🌟" },
   ],
 };
 
@@ -430,11 +429,11 @@ function buildGhostOpponent(playerDiv: number, qs: TGATProQuestion[]) {
   const pick = roster[Math.floor(Math.random() * roster.length)];
 
   const aiProfileByDiv: Record<number, { acc: number; minMs: number; maxMs: number }> = {
-    5: { acc: 0.55, minMs: 4500, maxMs: 12500 },
-    4: { acc: 0.64, minMs: 3900, maxMs: 11000 },
-    3: { acc: 0.73, minMs: 3200, maxMs: 9400 },
-    2: { acc: 0.82, minMs: 2400, maxMs: 7600 },
-    1: { acc: 0.90, minMs: 1800, maxMs: 6000 },
+    5: { acc: 0.55, minMs: 4500, maxMs: 13000 },
+    4: { acc: 0.65, minMs: 3800, maxMs: 10000 },
+    3: { acc: 0.75, minMs: 3000, maxMs: 8500 },
+    2: { acc: 0.85, minMs: 2200, maxMs: 6500 },
+    1: { acc: 0.92, minMs: 1800, maxMs: 5500 },
   };
   const aiCfg = aiProfileByDiv[oppDiv] ?? aiProfileByDiv[5];
 

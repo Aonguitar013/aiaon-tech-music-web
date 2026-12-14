@@ -833,32 +833,49 @@
         <!-- ZONE 4: GAME MODES SELECTOR -->
         <div class="lg:col-span-7 flex flex-col gap-3">
 
-          <!-- PRIMARY CTA: 1vs1 DUEL ARENA + 6-DIGIT FRIEND MATCH -->
-          <div id="tourTargetBattle" class="editorial-card border-2 border-[#F59E0B] rounded-3xl p-4 sm:p-5 relative overflow-hidden">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+          <!-- PRIMARY DUAL CTA: 1vs1 AI RANKED + 1vs1 FRIEND LIVE ROOM (Equal Prominence Golden Template) -->
+          <div id="tourTargetBattle" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+            <!-- CARD 1: 1vs1 VS AI (RANKED DIVISION) -->
+            <div class="editorial-card border-2 border-[#F59E0B] bg-gradient-to-br from-white via-[#FFFDF7] to-[#FEF9EF] rounded-3xl p-4 sm:p-5 relative overflow-hidden flex flex-col justify-between gap-3.5">
               <div class="space-y-1.5 min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2.5 py-0.5 rounded-full">
+                <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2.5 py-0.5 rounded-full whitespace-nowrap">
                     <span class="w-2 h-2 rounded-full bg-[#F59E0B] pulse-dot-amber" aria-hidden="true"></span>
-                    LIVE ARENA • โหมดยอดฮิต
+                    LIVE ARENA • ไต่แรงก์
                   </span>
-                  <span id="lobbyBattleTicketsText" class="text-[11px] font-extrabold text-[#C2410C]">ตั๋วฟรี 3/3</span>
+                  <span id="lobbyBattleTicketsText" class="text-[11px] font-extrabold text-[#C2410C] whitespace-nowrap">ตั๋วฟรี 3/3</span>
                 </div>
-                <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug">⚔️ ดวล 1vs1 ไต่แรงก์ Division TGAT 1-2-3 TCAS</h2>
-                <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">แข่งตอบไว 5 ข้อ (15 วิ/ข้อ) มีคอมโบ ×5 + พี่ส้มจี๊ดคำใบ้ 50:50 + ดวลสดรหัส 6 หลักกับเพื่อนได้ทันที!</p>
+                <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A] leading-snug pt-0.5">⚔️ ดวล 1vs1 กับ AI</h2>
+                <p class="text-xs font-extrabold text-[#B45309]">ไต่แรงก์ Division TGAT 1-2-3</p>
+                <p class="text-xs text-[#475569] leading-relaxed">แข่งตอบไว 5 ข้อ (15 วิ/ข้อ) คอมโบ ×5 + คำใบ้ 50:50 เก็บ RP ไต่จาก Div 5 สู่ Grandmaster!</p>
               </div>
-              <button type="button" onclick="openBattleLobby()" class="touch-btn flex-shrink-0 min-h-[48px] bg-gradient-to-b from-[#F59E0B] to-[#D97706] hover:brightness-105 text-[#0F172A] font-extrabold text-sm sm:text-base px-5 py-3 rounded-2xl shadow-md inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <button type="button" onclick="openBattleLobby('ai')" class="touch-btn w-full min-h-[46px] bg-gradient-to-b from-[#F59E0B] to-[#D97706] hover:brightness-105 text-[#0F172A] font-extrabold text-sm px-4 py-2.5 rounded-2xl shadow-md inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                 <span aria-hidden="true">⚡</span>
-                <span>กดดวลเลย!</span>
+                <span>กดดวลกับ AI เลย!</span>
               </button>
             </div>
-            <div class="mt-3 pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-[11px] font-semibold text-[#475569]">อยากดวลสดกับเพื่อนห้องเดียวกัน?</span>
-              <button type="button" onclick="openBattleLobby(); setTimeout(() => { const el=document.getElementById('liveRoomSetupCard'); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); }, 140);" class="touch-btn min-h-[36px] inline-flex items-center gap-1.5 bg-[#FFF7ED] hover:bg-[#FED7AA] text-[#9A3412] font-extrabold text-xs px-3 py-1 rounded-xl whitespace-nowrap">
-                <span aria-hidden="true">🎮</span>
-                <span>ตั้งค่า &amp; สร้างห้อง 6 หลัก</span>
+
+            <!-- CARD 2: 1vs1 VS FRIEND (6-DIGIT LIVE ROOM & CUSTOM MATCH SETTINGS) -->
+            <div class="editorial-card border-2 border-[#C2410C] bg-gradient-to-br from-white via-[#FFFDF9] to-[#FFF7ED] rounded-3xl p-4 sm:p-5 relative overflow-hidden flex flex-col justify-between gap-3.5">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-[#FFF7ED] text-[#9A3412] border border-[#FDBA74] px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                    <span aria-hidden="true">🎮</span>
+                    FRIEND ROOM • ห้องสด
+                  </span>
+                  <span class="text-[11px] font-extrabold text-emerald-700 whitespace-nowrap">เล่นฟรีไม่อั้น</span>
+                </div>
+                <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A] leading-snug pt-0.5">🎮 ดวล 1vs1 กับเพื่อน</h2>
+                <p class="text-xs font-extrabold text-[#C2410C]">สร้างห้องสด 6 หลัก • ตั้งค่าแมตช์เอง</p>
+                <p class="text-xs text-[#475569] leading-relaxed">เลือกวิชา จำนวนข้อ (5/10/15) และเวลาต่อข้อ ส่งรหัส 6 หลักชวนเพื่อนมาดวลสดพร้อมกัน!</p>
+              </div>
+              <button type="button" onclick="openBattleLobby('friend')" class="touch-btn w-full min-h-[46px] bg-gradient-to-b from-[#C2410C] to-[#9A3412] hover:brightness-105 text-white font-extrabold text-sm px-4 py-2.5 rounded-2xl shadow-md inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <span aria-hidden="true">🔑</span>
+                <span>ตั้งค่า &amp; ดวลกับเพื่อน</span>
               </button>
             </div>
+
           </div>
 
           <!-- SECONDARY MODES GRID (2x2: BOSS RAID + QUIZ + MOCK + TRAPS) -->
@@ -984,20 +1001,33 @@
         </div>
       </div>
 
-      <!-- ⚔️ 1v1 BATTLE ARENA ENTRY CARD (eFootball × Free Fire Mode) -->
-      <button type="button" id="battleArenaEntryBtn" data-div="5" onclick="openBattleLobby()" class="touch-btn division-rank-card w-full text-left rounded-2xl p-3 text-white shadow-sm flex items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2.5 min-w-0 relative z-10">
-          <div id="battleEntryDivIcon" class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-xl flex-shrink-0 shadow-inner" aria-hidden="true">🥉</div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="font-extrabold text-xs sm:text-sm tracking-tight">ดวล 1v1 ไต่แรงก์ Division</span>
-              <span id="battleEntryDivBadge" data-div="5" class="division-tier-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap">Div 5 • 0 RP</span>
+      <!-- ⚔️ 1vs1 BATTLE ARENA ENTRY STRIP (AI Ranked + Friend Live Room) -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+        <button type="button" id="battleArenaEntryBtn" data-div="5" onclick="openBattleLobby('ai')" class="sm:col-span-8 touch-btn division-rank-card w-full text-left rounded-2xl p-3 text-white shadow-sm flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0 relative z-10">
+            <div id="battleEntryDivIcon" class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-xl flex-shrink-0 shadow-inner" aria-hidden="true">🥉</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-extrabold text-xs sm:text-sm tracking-tight">⚔️ ดวล 1vs1 กับ AI ไต่แรงก์ Division</span>
+                <span id="battleEntryDivBadge" data-div="5" class="division-tier-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap">Div 5 • 0 RP</span>
+              </div>
+              <div class="text-[11px] text-white/85 truncate mt-0.5">แข่ง 5 ข้อ (15 วิ/ข้อ) ตอบไวได้แต้มเยอะ • <span id="battleEntryTicketsText">ตั๋วฟรี 3/3</span></div>
             </div>
-            <div class="text-[11px] text-white/85 truncate mt-0.5">แข่ง 5 ข้อ (15 วิ/ข้อ) ตอบไวได้แต้มเยอะ • <span id="battleEntryTicketsText">ตั๋วฟรี 3/3</span></div>
           </div>
-        </div>
-        <span class="relative z-10 text-xs font-extrabold bg-white text-[#0F172A] px-3 py-1.5 rounded-xl flex-shrink-0 whitespace-nowrap shadow-xs">เข้าดวล →</span>
-      </button>
+          <span class="relative z-10 text-xs font-extrabold bg-white text-[#0F172A] px-3 py-1.5 rounded-xl flex-shrink-0 whitespace-nowrap shadow-xs">ดวล AI →</span>
+        </button>
+
+        <button type="button" id="battleFriendEntryBtn" onclick="openBattleLobby('friend')" class="sm:col-span-4 touch-btn editorial-card border-2 border-[#C2410C]/70 hover:border-[#C2410C] bg-gradient-to-br from-white to-[#FFF7ED] w-full text-left rounded-2xl p-3 shadow-sm flex sm:flex-col items-center sm:items-start justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-[#FFF7ED] border border-[#FDBA74] text-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">🎮</span>
+            <div class="min-w-0">
+              <div class="font-extrabold text-xs text-[#0F172A] leading-tight">ดวล 1vs1 กับเพื่อน</div>
+              <div class="text-[10px] font-bold text-[#9A3412] truncate">ห้องสด 6 หลัก • ฟรี</div>
+            </div>
+          </div>
+          <span class="text-[11px] font-extrabold bg-[#C2410C] text-white px-2.5 py-1 rounded-xl whitespace-nowrap flex-shrink-0 sm:w-full sm:text-center">สร้าง/เข้าห้อง →</span>
+        </button>
+      </div>
 
       <!-- COMPACT EXAM MODE & SUBJECT SELECTOR CARD (Above-the-Fold Optimized) -->
       <div class="editorial-card rounded-2xl p-2.5 space-y-2">
@@ -1717,26 +1747,31 @@
   </div>
 
   <!-- ==================== BOTTOM STICKY NAVIGATION ==================== -->
-  <nav id="mainBottomNav" aria-label="เมนูหลัก" class="fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] px-2 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
-    <div class="max-w-lg md:max-w-2xl lg:max-w-3xl mx-auto grid grid-cols-4 gap-1">
-      <button type="button" onclick="switchTab('lobby')" id="navBtn-lobby" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl bg-[#FFF7ED] text-[#9A3412] font-bold transition-colors">
+  <nav id="mainBottomNav" aria-label="เมนูหลัก" class="fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] px-1.5 sm:px-2 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
+    <div class="max-w-lg md:max-w-2xl lg:max-w-3xl mx-auto grid grid-cols-5 gap-1">
+      <button type="button" onclick="switchTab('lobby')" id="navBtn-lobby" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl bg-[#FFF7ED] text-[#9A3412] font-bold transition-colors px-0.5">
         <span class="text-lg leading-none" aria-hidden="true">🏠</span>
-        <span class="text-[11px] sm:text-xs mt-1">ล็อบบี้</span>
+        <span class="text-[10px] sm:text-xs mt-1 whitespace-nowrap">ล็อบบี้</span>
       </button>
 
-      <button type="button" onclick="switchTab('quiz')" id="navBtn-quiz" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors">
+      <button type="button" onclick="switchTab('quiz')" id="navBtn-quiz" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-0.5">
         <span class="text-lg leading-none" aria-hidden="true">📝</span>
-        <span class="text-[11px] sm:text-xs mt-1">ฝึกโจทย์</span>
+        <span class="text-[10px] sm:text-xs mt-1 whitespace-nowrap">ฝึกโจทย์</span>
       </button>
 
-      <button type="button" onclick="switchTab('leaderboard')" id="navBtn-leaderboard" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors">
+      <button type="button" onclick="switchTab('leaderboard')" id="navBtn-leaderboard" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-0.5">
         <span class="text-lg leading-none" aria-hidden="true">🏆</span>
-        <span class="text-[11px] sm:text-xs mt-1">ทำเนียบ</span>
+        <span class="text-[10px] sm:text-xs mt-1 whitespace-nowrap">ทำเนียบ</span>
       </button>
 
-      <button type="button" onclick="switchTab('weakness')" id="navBtn-weakness" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors">
+      <button type="button" onclick="switchTab('weakness')" id="navBtn-weakness" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-0.5">
         <span class="text-lg leading-none" aria-hidden="true">🎯</span>
-        <span class="text-[11px] sm:text-xs mt-1">จุดอ่อน</span>
+        <span class="text-[10px] sm:text-xs mt-1 whitespace-nowrap">วิเคราะห์</span>
+      </button>
+
+      <button type="button" onclick="openProfileModal()" id="navBtn-profile" class="touch-btn min-h-[52px] flex flex-col items-center justify-center rounded-xl text-[#475569] hover:text-[#0F172A] font-medium transition-colors px-0.5">
+        <span class="text-lg leading-none" aria-hidden="true">👤</span>
+        <span class="text-[10px] sm:text-xs mt-1 whitespace-nowrap">โปรไฟล์</span>
       </button>
     </div>
   </nav>
@@ -2340,6 +2375,18 @@
           </div>
         </div>
 
+        <!-- MODE SWITCHER: 1vs1 AI RANKED vs 1vs1 FRIEND LIVE ROOM -->
+        <div class="grid grid-cols-2 gap-1.5 bg-white p-1.5 rounded-2xl border border-[#E2E8F0] shadow-2xs" role="tablist" aria-label="เลือกโหมดดวล 1vs1">
+          <button type="button" role="tab" aria-selected="true" id="battleLobbyModeBtnAi" onclick="setBattleLobbyMode('ai')" class="touch-btn min-h-[46px] rounded-xl px-2.5 py-2 text-xs sm:text-sm font-extrabold bg-[#F59E0B] text-[#0F172A] shadow-xs flex items-center justify-center gap-1.5 transition-all">
+            <span aria-hidden="true">⚔️</span>
+            <span class="truncate">ดวล 1vs1 กับ AI</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" id="battleLobbyModeBtnFriend" onclick="setBattleLobbyMode('friend')" class="touch-btn min-h-[46px] rounded-xl px-2.5 py-2 text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] hover:bg-[#FAF8F5] flex items-center justify-center gap-1.5 transition-all">
+            <span aria-hidden="true">🎮</span>
+            <span class="truncate">ดวล 1vs1 กับเพื่อน</span>
+          </button>
+        </div>
+
         <!-- Division Rank Card (Dynamic 5-Tier Metallic Theme + Foil Shimmer for Div 3–1) -->
         <div id="battleLobbyDivCard" data-div="5" class="division-rank-card rounded-3xl p-4 sm:p-5">
           <div class="relative z-10 flex items-center justify-between gap-3 mb-3">
@@ -2348,7 +2395,7 @@
               <div class="min-w-0">
                 <div id="battleLobbyRankEyebrow" class="text-[11px] font-bold text-white/80 uppercase tracking-wider">ระดับแรงก์ปัจจุบันของคุณ</div>
                 <div id="battleLobbyDivName" class="text-2xl font-extrabold tracking-tight mt-0.5 leading-tight">Division 5</div>
-                <div id="battleLobbyTierName" class="text-xs font-bold text-[#FDE68A]">Bronze Challenger</div>
+                <div id="battleLobbyTierName" class="text-xs font-bold text-[#FDE68A]">น้องใหม่ TCAS (Bronze)</div>
               </div>
             </div>
             <div class="text-right flex-shrink-0">
@@ -2421,7 +2468,7 @@
 
         <!-- Subject Selector for 1v1 -->
         <div id="battleSubjectSelectorCard" class="editorial-card rounded-2xl p-3.5 space-y-2">
-          <div class="text-xs font-extrabold text-[#0F172A]">📚 เลือกวิชาที่จะลงดวล (5 ข้อ • ข้อละ 15 วินาที):</div>
+          <div id="battleSubjectSelectorTitle" class="text-xs font-extrabold text-[#0F172A]">📚 เลือกวิชาที่จะลงดวลกับ AI (5 ข้อ • ข้อละ 15 วินาที):</div>
           <div class="grid grid-cols-2 gap-1.5" id="battleSubjectGrid">
             <button type="button" data-bsubj="all" onclick="selectBattleSubject('all')" class="touch-btn min-h-[40px] rounded-xl text-xs font-extrabold bg-[#C2410C] text-white border border-[#C2410C]">📚 รวม 3 พาร์ท TGAT</button>
             <button type="button" data-bsubj="tgat1_english" onclick="selectBattleSubject('tgat1_english')" class="touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]">🌐 TGAT1 อังกฤษ</button>
@@ -2452,8 +2499,8 @@
         </div>
 
         <!-- Rules Mini Card -->
-        <div class="rounded-2xl bg-[#FFFDF7] border border-[#FDE68A] p-3 text-xs text-[#78350F] space-y-1">
-          <div class="font-extrabold text-[#92400E]">⚡ กติกาดวลความเร็ว 1v1 (Arena V2):</div>
+        <div id="battleAiRulesCard" class="rounded-2xl bg-[#FFFDF7] border border-[#FDE68A] p-3 text-xs text-[#78350F] space-y-1">
+          <div class="font-extrabold text-[#92400E]">⚡ กติกาดวลความเร็ว 1vs1 กับ AI (Arena V2):</div>
           <div>• ตอบไวได้สูงสุด <strong>1,000 แต้ม/ข้อ</strong> + คอมโบ ×5 • <strong>ข้อที่ 5 ข้อตัดสินท้ายเกม คะแนน ×2!</strong></div>
           <div>• ยิ่งดิวิชั่นสูง ยิ่งเจอโจทย์ดักหลอก &amp; AI โหดขึ้น — ล้ม AI ดิวิชั่นสูงกว่าได้ <strong>⚡ Giant Killer +5 RP!</strong></div>
           <div>• ชนะ <strong>+25 RP</strong> (ชนะรวด 3 ตา <strong>+30 RP</strong>) • เสมอ <strong>+8 RP</strong> • แพ้ <strong>-10 RP</strong></div>
@@ -2462,15 +2509,15 @@
         <!-- Primary Matchmaking CTA -->
         <button type="button" id="btnStartBattleMatch" onclick="startBattleMatch()" class="touch-btn w-full min-h-[56px] rounded-2xl bg-[#C2410C] hover:bg-[#9A3412] text-white font-extrabold text-base shadow-md flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3 py-2">
           <span id="btnStartBattleIcon">⚔️</span>
-          <span id="btnStartBattleText">จับคู่ดวล 1v1 ทันที!</span>
+          <span id="btnStartBattleText">จับคู่ดวล 1vs1 กับ AI ทันที!</span>
           <span id="btnStartBattleGuestBadge" class="hidden text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2.5 py-0.5 rounded-full border border-[#FDE68A] whitespace-nowrap">🔒 ล็อกอินฟรีเพื่อไต่แรงก์</span>
         </button>
 
         <!-- 🎮 LIVE 6-DIGIT FRIEND MATCH ROOM (eFootball Mobile Style + Match Settings!) -->
-        <div id="liveRoomSetupCard" class="rounded-2xl p-3.5 bg-gradient-to-br from-[#F0F9FF] to-[#FFF7ED]/80 border-2 border-[#C2410C]/40 space-y-2.5">
+        <div id="liveRoomSetupCard" class="hidden rounded-2xl p-3.5 sm:p-4 bg-gradient-to-br from-[#FFFDF9] to-[#FFF7ED] border-2 border-[#C2410C]/50 space-y-3 shadow-sm">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-[#9A3412]">🎮 ดวลสดกับเพื่อนพร้อมกัน (รหัส 6 หลัก)</span>
-            <span class="text-[10px] font-extrabold bg-[#C2410C] text-white px-2 py-0.5 rounded-full">ห้องดวลสด</span>
+            <span class="text-xs sm:text-sm font-extrabold text-[#9A3412]">🎮 ดวลสด 1vs1 กับเพื่อน (รหัส 6 หลัก)</span>
+            <span class="text-[10px] font-extrabold bg-[#C2410C] text-white px-2.5 py-0.5 rounded-full">ห้องดวลสด</span>
           </div>
 
           <!-- ⚙️ eFootball-Style Match Settings Panel -->
@@ -2533,7 +2580,7 @@
         </div>
 
         <!-- 🤝 PASTE FRIEND CHALLENGE CODE BOX -->
-        <div class="editorial-card rounded-2xl p-3.5 space-y-2">
+        <div id="battlePasteChallengeCard" class="hidden editorial-card rounded-2xl p-3.5 space-y-2">
           <div class="text-xs font-extrabold text-[#0F172A]">🤝 มีรหัสหรือลิงก์ท้าดวลจากเพื่อน? วางที่นี่ได้เลย:</div>
           <div class="flex items-center gap-2">
             <input id="battleChallengeCodeInput" type="text" placeholder="วางรหัส STTD-... หรือข้อความจาก LINE" class="flex-1 min-w-0 min-h-[42px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#C2410C] rounded-xl px-3 text-xs text-[#0F172A] font-medium outline-none" />
@@ -2606,9 +2653,9 @@
       <!-- SCREEN 3: LIVE 1v1 SPEED DUEL -->
       <div id="battleArena" class="hidden flex-1 flex flex-col space-y-3">
         <!-- Live Scoreboard Header -->
-        <div class="editorial-card rounded-2xl p-3 space-y-2">
+        <div class="editorial-card rounded-2xl p-3 space-y-2 relative">
           <div class="grid grid-cols-3 items-center gap-2 text-center">
-            <div class="text-left">
+            <div id="battleMyScoreBox" class="text-left rounded-xl px-1.5 py-0.5 transition-all">
               <div class="text-[11px] font-bold text-[#C2410C] truncate" id="battleLivePlayerName">คุณ</div>
               <div id="battleLivePlayerScore" class="font-num tabular-nums text-xl font-extrabold text-[#0F172A]">0</div>
             </div>
@@ -2616,10 +2663,37 @@
               <span class="text-[11px] font-extrabold bg-[#0F172A] text-white px-2.5 py-0.5 rounded-full font-num tabular-nums">ข้อ <span id="battleQIndex">1</span>/<span id="battleQTotal">5</span></span>
               <span id="battleTimerSec" class="font-num tabular-nums text-lg font-extrabold text-[#C2410C] mt-0.5">15.0s</span>
             </div>
-            <div class="text-right">
+            <div id="battleOppScoreBox" class="text-right rounded-xl px-1.5 py-0.5 transition-all">
               <div class="text-[11px] font-bold text-rose-700 truncate" id="battleLiveOppName">คู่แข่ง</div>
               <div id="battleLiveOppScore" class="font-num tabular-nums text-xl font-extrabold text-[#0F172A]">0</div>
             </div>
+          </div>
+
+          <!-- ❤️ DUEL HP BARS (Player vs Opponent + Critical Hit Pop-up) -->
+          <div class="grid grid-cols-2 gap-2.5 items-center pt-0.5">
+            <div class="space-y-0.5">
+              <div class="flex items-center justify-between text-[10px] font-extrabold text-emerald-700">
+                <span>❤️ HP คุณ</span>
+                <span id="battleMyHpText" class="font-num tabular-nums">100%</span>
+              </div>
+              <div class="w-full h-2 bg-[#E2E8F0] rounded-full overflow-hidden">
+                <div id="battleMyHpBar" class="h-full bg-gradient-to-r from-[#10B981] to-[#34D399] rounded-full transition-all duration-300" style="width: 100%"></div>
+              </div>
+            </div>
+            <div class="space-y-0.5">
+              <div class="flex items-center justify-between text-[10px] font-extrabold text-rose-700">
+                <span id="battleOppHpText" class="font-num tabular-nums">100%</span>
+                <span>HP คู่แข่ง 🛡️</span>
+              </div>
+              <div class="w-full h-2 bg-[#E2E8F0] rounded-full overflow-hidden flex justify-end">
+                <div id="battleOppHpBar" class="h-full bg-gradient-to-r from-rose-500 to-rose-600 rounded-full transition-all duration-300" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 💥 FLOATING CRITICAL HIT TOAST -->
+          <div id="battleCritToast" class="hidden pointer-events-none rounded-xl px-3 py-1 text-center text-xs font-extrabold bg-gradient-to-r from-[#FEF3C7] via-[#FDE68A] to-[#FEF3C7] text-[#9A3412] border border-[#F59E0B] shadow-sm">
+            💥 CRITICAL HIT!
           </div>
 
           <!-- Smooth Timer Bar -->
@@ -9262,10 +9336,10 @@
       {
         div: 5,
         name: 'Division 5',
-        tier: 'Bronze Challenger',
+        tier: 'น้องใหม่ TCAS (Bronze)',
         icon: '🥉',
         minRp: 0,
-        nextRp: 100,
+        nextRp: 120,
         shimmer: false,
         tierTextColor: '#FDE68A',
         rpTextColor: '#FBBF24',
@@ -9278,10 +9352,10 @@
       {
         div: 4,
         name: 'Division 4',
-        tier: 'Silver Tactician',
+        tier: 'สายปั่น TGAT (Silver)',
         icon: '🥈',
-        minRp: 100,
-        nextRp: 250,
+        minRp: 120,
+        nextRp: 260,
         shimmer: false,
         tierTextColor: '#E2E8F0',
         rpTextColor: '#F8FAFC',
@@ -9294,9 +9368,9 @@
       {
         div: 3,
         name: 'Division 3',
-        tier: 'Gold Striker',
+        tier: 'ตัวตึง 70+ (Gold)',
         icon: '🥇',
-        minRp: 250,
+        minRp: 260,
         nextRp: 450,
         shimmer: true,
         tierTextColor: '#FEF08A',
@@ -9310,7 +9384,7 @@
       {
         div: 2,
         name: 'Division 2',
-        tier: 'Platinum Ace',
+        tier: 'ว่าที่นิสิตตัวท็อป (Diamond)',
         icon: '💎',
         minRp: 450,
         nextRp: 700,
@@ -9326,7 +9400,7 @@
       {
         div: 1,
         name: 'Division 1',
-        tier: 'Grandmaster TGAT 1-2-3 TCAS',
+        tier: 'Grandmaster TGAT 90+',
         icon: '👑',
         minRp: 700,
         nextRp: null,
@@ -9534,8 +9608,8 @@
       }
       if (outBox && startBtn) {
         const exhausted = Boolean(cloudUser) && !isUserPro && ticketsLeft <= 0;
-        outBox.classList.toggle('hidden', !exhausted);
-        startBtn.classList.toggle('hidden', exhausted);
+        outBox.classList.toggle('hidden', currentBattleLobbyMode === 'friend' || !exhausted);
+        startBtn.classList.toggle('hidden', currentBattleLobbyMode === 'friend' ? !activeFriendChallenge : exhausted);
       }
 
       if (battleState.shields <= 0) battleUseShield = false;
@@ -9544,7 +9618,61 @@
       if (typeof syncHomeLobbyUI === 'function') syncHomeLobbyUI();
     }
 
-    function openBattleLobby() {
+    let currentBattleLobbyMode = 'ai';
+
+    function setBattleLobbyMode(mode) {
+      currentBattleLobbyMode = mode === 'friend' ? 'friend' : 'ai';
+      const isFriend = currentBattleLobbyMode === 'friend';
+
+      const aiBtn = document.getElementById('battleLobbyModeBtnAi');
+      const friendBtn = document.getElementById('battleLobbyModeBtnFriend');
+      if (aiBtn) {
+        aiBtn.setAttribute('aria-selected', isFriend ? 'false' : 'true');
+        aiBtn.className = isFriend
+          ? 'touch-btn min-h-[46px] rounded-xl px-2.5 py-2 text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] hover:bg-[#FAF8F5] flex items-center justify-center gap-1.5 transition-all'
+          : 'touch-btn min-h-[46px] rounded-xl px-2.5 py-2 text-xs sm:text-sm font-extrabold bg-[#F59E0B] text-[#0F172A] shadow-xs flex items-center justify-center gap-1.5 transition-all';
+      }
+      if (friendBtn) {
+        friendBtn.setAttribute('aria-selected', isFriend ? 'true' : 'false');
+        friendBtn.className = isFriend
+          ? 'touch-btn min-h-[46px] rounded-xl px-2.5 py-2 text-xs sm:text-sm font-extrabold bg-[#C2410C] text-white shadow-xs flex items-center justify-center gap-1.5 transition-all'
+          : 'touch-btn min-h-[46px] rounded-xl px-2.5 py-2 text-xs sm:text-sm font-bold text-[#475569] hover:text-[#0F172A] hover:bg-[#FAF8F5] flex items-center justify-center gap-1.5 transition-all';
+      }
+
+      const aiOnlyIds = ['battleLobbyDivCard', 'battleItemBagCard', 'battleShieldToggleBtn', 'battleDailyQuestsCard', 'battleAiRulesCard'];
+      aiOnlyIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', isFriend);
+      });
+
+      const friendOnlyIds = ['liveRoomSetupCard', 'battlePasteChallengeCard'];
+      friendOnlyIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', !isFriend);
+      });
+
+      const ticketsLeft = isUserPro ? 999 : Math.max(0, BATTLE_FREE_DAILY_TICKETS - (battleState.ticketsUsed || 0));
+      const exhausted = Boolean(cloudUser) && !isUserPro && ticketsLeft <= 0;
+      const outBox = document.getElementById('battleOutOfTicketsBox');
+      if (outBox) outBox.classList.toggle('hidden', isFriend || !exhausted);
+
+      const startBtn = document.getElementById('btnStartBattleMatch');
+      if (startBtn) {
+        startBtn.classList.toggle('hidden', isFriend ? !activeFriendChallenge : exhausted);
+      }
+
+      const subjTitle = document.getElementById('battleSubjectSelectorTitle');
+      if (subjTitle) {
+        subjTitle.innerText = isFriend
+          ? '📚 เลือกวิชาที่จะใช้ดวลกับเพื่อน (ใช้ร่วมกับการตั้งค่าแมตช์ด้านล่าง):'
+          : '📚 เลือกวิชาที่จะลงดวลกับ AI (5 ข้อ • ข้อละ 15 วินาที):';
+      }
+
+      const modal = document.getElementById('battleModal');
+      if (modal) modal.scrollTop = 0;
+    }
+
+    function openBattleLobby(mode) {
       if (typeof closeProfileModal === 'function') closeProfileModal();
       clearBattleTimers();
       const modal = document.getElementById('battleModal');
@@ -9555,6 +9683,7 @@
       document.body.classList.add('battle-modal-open');
       renderBattleLobbyUI();
       showBattleScreen('battleLobby');
+      setBattleLobbyMode(mode === 'friend' ? 'friend' : 'ai');
       refreshBattleProfile();
     }
 
@@ -9878,6 +10007,74 @@
       battleMatch.timerId = setInterval(tick, 100);
     }
 
+    function updateBattleHpUI() {
+      if (!battleMatch) return;
+      const myHp = Math.max(0, Math.min(100, Math.round(battleMatch.myHp ?? 100)));
+      const oppHp = Math.max(0, Math.min(100, Math.round(battleMatch.oppHp ?? 100)));
+      const myBar = document.getElementById('battleMyHpBar');
+      const myTxt = document.getElementById('battleMyHpText');
+      const oppBar = document.getElementById('battleOppHpBar');
+      const oppTxt = document.getElementById('battleOppHpText');
+      if (myBar) myBar.style.width = `${myHp}%`;
+      if (myTxt) myTxt.innerText = `${myHp}%`;
+      if (oppBar) oppBar.style.width = `${oppHp}%`;
+      if (oppTxt) oppTxt.innerText = `${oppHp}%`;
+    }
+
+    function triggerBattleShake(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.classList.remove('boss-hit-shake');
+      void el.offsetWidth;
+      el.classList.add('boss-hit-shake');
+    }
+
+    function showBattleCritToast(message) {
+      const el = document.getElementById('battleCritToast');
+      if (!el) return;
+      el.innerText = message;
+      el.classList.remove('hidden', 'boss-crit-pop');
+      void el.offsetWidth;
+      el.classList.add('boss-crit-pop');
+      if (battleMatch) {
+        if (battleMatch.critTimerId) clearTimeout(battleMatch.critTimerId);
+        battleMatch.critTimerId = setTimeout(() => {
+          el.classList.add('hidden');
+          el.classList.remove('boss-crit-pop');
+        }, 950);
+      }
+    }
+
+    function applyBattleHpExchange(isCorrect, oppScored, q, elapsedMs, combo) {
+      if (!battleMatch) return;
+      const totalQ = (battleMatch.qs || []).length || 5;
+      const baseDmg = Math.max(10, Math.round(100 / totalQ));
+      if (typeof battleMatch.myHp !== 'number') battleMatch.myHp = 100;
+      if (typeof battleMatch.oppHp !== 'number') battleMatch.oppHp = 100;
+
+      if (isCorrect) {
+        const isTgat3 = String(q?.category || '').includes('TGAT3');
+        const isFast = typeof elapsedMs === 'number' && elapsedMs > 0 && elapsedMs <= 5000;
+        const isCrit = isTgat3 || combo >= 3 || isFast;
+        const dmg = isCrit ? Math.round(baseDmg * 1.4) : baseDmg;
+        battleMatch.oppHp = Math.max(0, battleMatch.oppHp - dmg);
+        triggerBattleShake('battleOppScoreBox');
+        if (isCrit) {
+          const label = isTgat3
+            ? `💥 TGAT3 1.0 FULL CRITICAL! โจมตีคู่แข่ง -${dmg} HP`
+            : combo >= 3
+              ? `🔥 COMBO ×${combo} CRITICAL! โจมตีคู่แข่ง -${dmg} HP`
+              : `⚡ SPEED CRITICAL (${(elapsedMs / 1000).toFixed(1)}วิ)! -${dmg} HP`;
+          showBattleCritToast(label);
+        }
+      } else {
+        const incomingDmg = oppScored ? Math.round(baseDmg * 1.2) : baseDmg;
+        battleMatch.myHp = Math.max(0, battleMatch.myHp - incomingDmg);
+        triggerBattleShake('battleMyScoreBox');
+      }
+      updateBattleHpUI();
+    }
+
     function renderBattleQuestion() {
       if (!battleMatch) return;
       clearBattleTimers();
@@ -9886,6 +10083,14 @@
         if (!battleMatch.liveRoomCode) finishBattleMatch();
         return;
       }
+
+      if (battleMatch.idx === 0 && typeof battleMatch.myHp !== 'number') {
+        battleMatch.myHp = 100;
+        battleMatch.oppHp = 100;
+      }
+      updateBattleHpUI();
+      const critEl = document.getElementById('battleCritToast');
+      if (critEl) critEl.classList.add('hidden');
 
       battleMatch.locked = false;
       battleMatch.advanceScheduled = false;
@@ -10098,6 +10303,7 @@
         }
 
         const oppPts = (data.opponent && data.opponent.points) || 0;
+        applyBattleHpExchange(Boolean(data.isCorrect), oppPts > 0, q, elapsedMs, battleMatch.combo || 0);
         const banner = document.getElementById('battleRoundBanner');
         const bTxt = document.getElementById('battleRoundBannerText');
         if (banner && bTxt) {
@@ -10304,6 +10510,119 @@
       if (typeof switchTab === 'function') switchTab('quiz');
       if (typeof setQuizCategory === 'function') setQuizCategory(targetSubj);
       showToast('📚 เปิดชุดฝึกซ่อมวิชาจุดอ่อนพร้อมเฉลย 4 มิติให้แล้วครับ!', 'info');
+    }
+
+    function renderBattleWrongReviewCards(wrongList, totalQ, matchRef) {
+      const rev = document.getElementById('battleWrongReview');
+      if (!rev) return;
+      rev.innerHTML = '';
+
+      const list = Array.isArray(wrongList) ? wrongList : [];
+      if (list.length === 0) {
+        rev.innerHTML = `<div class="editorial-card rounded-2xl p-4 text-xs text-emerald-700 font-bold">🎉 สุดยอด! ตอบถูกครบ ${totalQ}/${totalQ} ข้อ ไม่มีข้อพลาดเลย!</div>`;
+        return;
+      }
+
+      // Auto-save missed questions into Weakness Bank (once per match)
+      if (matchRef && !matchRef.wrongBankSynced) {
+        matchRef.wrongBankSynced = true;
+        let savedCount = 0;
+        list.forEach(item => {
+          if (item && item.q && item.q.id) {
+            wrongBank[item.q.id] = (wrongBank[item.q.id] || 0) + 1;
+            savedCount++;
+          }
+        });
+        if (savedCount > 0) {
+          if (typeof savePersonalBanks === 'function') savePersonalBanks();
+          if (typeof renderWeaknessDashboard === 'function') renderWeaknessDashboard();
+          if (typeof scheduleCloudSync === 'function') scheduleCloudSync();
+        }
+      }
+
+      const header = document.createElement('div');
+      header.className = 'rounded-2xl bg-[#FFF7ED] border border-[#FDBA74] px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap text-xs';
+      header.innerHTML = `
+        <span class="font-extrabold text-[#9A3412]">📌 เฉลย 4 มิติข้อที่พลาด (${list.length} ข้อ) • บันทึกเข้าคลังจุดอ่อนอัตโนมัติแล้ว</span>
+        <button type="button" onclick="closeBattleModal(); switchTab('weakness');" class="touch-btn text-[11px] font-extrabold bg-white hover:bg-[#FEF3C7] text-[#C2410C] border border-[#FDBA74] px-2.5 py-1 rounded-xl whitespace-nowrap">ดูแท็บวิเคราะห์ →</button>
+      `;
+      rev.appendChild(header);
+
+      const letters = ['ก', 'ข', 'ค', 'ง'];
+      list.forEach(({ q, picked, answerIndex, legalRef, aiExplanation }, idx) => {
+        const box = document.createElement('div');
+        box.className = 'editorial-card rounded-2xl p-3.5 text-xs space-y-2 border border-[#E2E8F0]';
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'flex items-center justify-between gap-2 flex-wrap';
+        const catPill = document.createElement('span');
+        catPill.className = 'text-[10px] font-extrabold bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA] px-2 py-0.5 rounded-full';
+        catPill.innerText = q.category || 'TGAT 1-2-3';
+        const numPill = document.createElement('span');
+        numPill.className = 'text-[10px] font-bold text-[#64748B]';
+        numPill.innerText = `ข้อพลาดที่ ${idx + 1}/${list.length}`;
+        metaRow.append(catPill, numPill);
+
+        const qt = document.createElement('div');
+        qt.className = 'font-exam font-bold text-[#0F172A] text-sm leading-relaxed';
+        qt.innerText = q.question || '';
+
+        const ansBox = document.createElement('div');
+        ansBox.className = 'space-y-1 bg-[#FAF8F5] rounded-xl p-2.5 border border-[#E2E8F0]';
+        const ok = document.createElement('div');
+        ok.className = 'text-emerald-700 font-bold';
+        ok.innerText = `✓ เฉลย (${letters[answerIndex] || ''}): ` + ((q.options && q.options[answerIndex]) || '');
+        const pk = document.createElement('div');
+        pk.className = 'text-rose-700 font-semibold';
+        pk.innerText = picked === null || picked === undefined
+          ? '✕ คุณตอบ: หมดเวลา'
+          : `✕ คุณตอบ (${letters[picked] || ''}): ` + ((q.options && q.options[picked]) || '');
+        ansBox.append(ok, pk);
+
+        const detailPanel = document.createElement('div');
+        detailPanel.className = 'hidden space-y-2 pt-1';
+
+        const isTgat3 = String(q.category || '').includes('TGAT3');
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'touch-btn w-full min-h-[38px] rounded-xl bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#F59E0B]/60 text-[#92400E] font-extrabold text-xs px-3 py-1.5 flex items-center justify-between gap-2';
+        const openLabel = isTgat3
+          ? '📖 ดูเฉลย 4 มิติ (ชี้จุดตัด 1.0 vs 0.25 ทันที)'
+          : '📖 ดูเฉลย 4 มิติ (ชี้จุดหลอก + ทริกพี่ส้มจี๊ด)';
+        toggleBtn.innerHTML = `<span>${openLabel}</span><span class="text-[11px]">เปิดดู ▾</span>`;
+        toggleBtn.onclick = () => {
+          const isHidden = detailPanel.classList.toggle('hidden');
+          toggleBtn.innerHTML = isHidden
+            ? `<span>${openLabel}</span><span class="text-[11px]">เปิดดู ▾</span>`
+            : `<span>📖 ซ่อนเฉลย 4 มิติ</span><span class="text-[11px]">พับเก็บ ▴</span>`;
+        };
+
+        const addDim = (titleText, bodyText, boxCls, titleCls) => {
+          if (!bodyText) return;
+          const d = document.createElement('div');
+          d.className = `rounded-xl p-2.5 leading-relaxed ${boxCls}`;
+          const t = document.createElement('div');
+          t.className = `font-extrabold text-[11px] mb-0.5 ${titleCls}`;
+          t.innerText = titleText;
+          const b = document.createElement('div');
+          b.className = 'text-xs text-[#1E293B]';
+          b.innerText = bodyText;
+          d.append(t, b);
+          detailPanel.appendChild(d);
+        };
+
+        addDim('✅ 1. เหตุผลที่คำตอบนี้ถูก (Core Concept)', aiExplanation?.correct || '', 'bg-emerald-50/70 border border-emerald-200', 'text-emerald-800');
+        addDim('⚠️ 2. จุดดักหลอก / เหตุผลที่ช้อยส์อื่นพลาด', aiExplanation?.trap || aiExplanation?.wrong || '', 'bg-rose-50/70 border border-rose-200', 'text-rose-800');
+        addDim('💡 3. ทริกจำไวจากพี่ส้มจี๊ด', aiExplanation?.tutorTrick || '', 'bg-[#FEF9EF] border border-[#FDE68A]', 'text-[#92400E]');
+        addDim('📌 4. หลักเกณฑ์ / จุดเน้นออกสอบบ่อย', legalRef || aiExplanation?.reference || '', 'bg-[#F8FAFC] border border-[#CBD5E1]', 'text-[#334155]');
+
+        if (!detailPanel.childElementCount) {
+          addDim('💡 สรุปแนวคิด', 'ทบทวนโจทย์ข้อนี้ซ้ำในแท็บวิเคราะห์จุดอ่อนเพื่อเก็บคะแนนเต็มในห้องสอบจริงครับ', 'bg-[#FEF9EF] border border-[#FDE68A]', 'text-[#92400E]');
+        }
+
+        box.append(metaRow, qt, ansBox, toggleBtn, detailPanel);
+        rev.appendChild(box);
+      });
     }
 
     async function finishBattleMatch() {
@@ -10527,22 +10846,7 @@
           }
         }
 
-        const rev = document.getElementById('battleWrongReview');
-        rev.innerHTML = '';
-        if (m.wrongList.length === 0) {
-          rev.innerHTML = `<div class="editorial-card rounded-2xl p-4 text-xs text-emerald-700 font-bold">🎉 สุดยอด! ตอบถูกครบ ${totalQ}/${totalQ} ข้อ ไม่มีข้อพลาดเลย!</div>`;
-        } else {
-          m.wrongList.forEach(({ q, picked, answerIndex, aiExplanation }) => {
-            const box = document.createElement('div');
-            box.className = 'editorial-card rounded-2xl p-3.5 text-xs space-y-1.5';
-            const qt = document.createElement('div'); qt.className = 'font-bold text-[#0F172A] text-sm'; qt.innerText = q.question;
-            const ok = document.createElement('div'); ok.className = 'text-emerald-700 font-bold'; ok.innerText = '✓ เฉลย: ' + (q.options[answerIndex] || '');
-            const pk = document.createElement('div'); pk.className = 'text-rose-700'; pk.innerText = picked === null ? '✕ หมดเวลา' : '✕ คุณตอบ: ' + (q.options[picked] || '');
-            const tr = document.createElement('div'); tr.className = 'bg-[#FEF9EF] border border-[#FDE68A] text-[#78350F] p-2 rounded-xl'; tr.innerText = '💡 ' + (aiExplanation?.tutorTrick || aiExplanation?.correct || '');
-            box.append(qt, ok, pk, tr);
-            rev.appendChild(box);
-          });
-        }
+        renderBattleWrongReviewCards(m.wrongList, totalQ, m);
 
         ensureBattleModalVisibleAtTop();
         showBattleScreen('battleResult');
@@ -11094,11 +11398,15 @@
         if (subjCard) subjCard.classList.add('opacity-50', 'pointer-events-none');
         if (startIcon) startIcon.innerText = '🤝';
         if (startText) startText.innerText = `รับคำท้าดวลกับ ${activeFriendChallenge.name}!`;
+        const startBtn = document.getElementById('btnStartBattleMatch');
+        if (startBtn) startBtn.classList.remove('hidden');
       } else {
         banner.classList.add('hidden');
         if (subjCard) subjCard.classList.remove('opacity-50', 'pointer-events-none');
         if (startIcon) startIcon.innerText = '⚔️';
-        if (startText) startText.innerText = 'จับคู่ดวล 1v1 ทันที!';
+        if (startText) startText.innerText = 'จับคู่ดวล 1vs1 กับ AI ทันที!';
+        const startBtn = document.getElementById('btnStartBattleMatch');
+        if (startBtn && currentBattleLobbyMode === 'friend') startBtn.classList.add('hidden');
       }
     }
 
@@ -12228,6 +12536,8 @@
         });
       }
 
+      applyBattleHpExchange(Boolean(data.isCorrect), (r.oppCurrentPoints ?? 0) > 0, q, data.elapsedMs ?? elapsedMs, battleMatch.combo || 0);
+
       const banner = document.getElementById('battleRoundBanner');
       const bTxt = document.getElementById('battleRoundBannerText');
       if (banner && bTxt) {
@@ -12406,24 +12716,7 @@
 
       battleLastWeakSubject = detectWeakSubjectFromWrongList(m.wrongList) || battleSelectedSubject;
 
-      const rev = document.getElementById('battleWrongReview');
-      if (rev) {
-        rev.innerHTML = '';
-        if (!m.wrongList || m.wrongList.length === 0) {
-          rev.innerHTML = `<div class="editorial-card rounded-2xl p-4 text-xs text-emerald-700 font-bold">🎉 สุดยอด! ตอบถูกครบ ${totalQ}/${totalQ} ข้อ ไม่มีข้อพลาดเลย!</div>`;
-        } else {
-          m.wrongList.forEach(({ q, picked, answerIndex, aiExplanation }) => {
-            const box = document.createElement('div');
-            box.className = 'editorial-card rounded-2xl p-3.5 text-xs space-y-1.5';
-            const qt = document.createElement('div'); qt.className = 'font-bold text-[#0F172A] text-sm'; qt.innerText = q.question;
-            const ok = document.createElement('div'); ok.className = 'text-emerald-700 font-bold'; ok.innerText = '✓ เฉลย: ' + (q.options[answerIndex] || '');
-            const pk = document.createElement('div'); pk.className = 'text-rose-700'; pk.innerText = picked === null ? '✕ หมดเวลา' : '✕ คุณตอบ: ' + (q.options[picked] || '');
-            const tr = document.createElement('div'); tr.className = 'bg-[#FEF9EF] border border-[#FDE68A] text-[#78350F] p-2 rounded-xl'; tr.innerText = '💡 ' + (aiExplanation?.tutorTrick || aiExplanation?.correct || '');
-            box.append(qt, ok, pk, tr);
-            rev.appendChild(box);
-          });
-        }
-      }
+      renderBattleWrongReviewCards(m.wrongList, totalQ, m);
 
       ensureBattleModalVisibleAtTop();
       showBattleScreen('battleResult');
@@ -12504,14 +12797,14 @@
         const roomParam = params.get('room');
         const duelParam = params.get('duel');
         if (roomParam && /^\d{6}$/.test(roomParam.trim())) {
-          openBattleLobby();
+          openBattleLobby('friend');
           joinLiveBattleRoom(roomParam.trim());
         } else if (duelParam) {
           loadFriendChallengePreview(duelParam, true);
         } else {
           const savedRoom = readLiveRoomSession();
           if (savedRoom && savedRoom.roomCode && savedRoom.playerId) {
-            openBattleLobby();
+            openBattleLobby('friend');
             joinLiveBattleRoom(savedRoom.roomCode, savedRoom.playerId);
           }
         }
