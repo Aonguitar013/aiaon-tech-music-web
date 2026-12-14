@@ -7792,7 +7792,10 @@
     function renderGpArenaQuestion() {
       const st = gpArenaState;
       if (!st || !st.questions || !st.questions[st.idx]) return;
-      stopGpBattleTimers();
+      if (gpArenaTimerId) {
+        clearInterval(gpArenaTimerId);
+        gpArenaTimerId = null;
+      }
 
       const q = st.questions[st.idx];
       const total = st.questions.length;
@@ -7802,6 +7805,7 @@
       st.qExtraMs = 0;
       st.qBoostReceipt = null;
       st.qLocked = false;
+      st.advancingFromQ = null;
 
       document.getElementById('gpArenaMeName').innerText = st.myName;
       document.getElementById('gpArenaMeScore').innerText = String(st.myScore);
@@ -8458,6 +8462,7 @@
         qStartedAt: 0,
         qExtraMs: 0,
         qLocked: false,
+        advancingFromQ: null,
         finished: false,
         myName: room.me?.name || candidateName.replace(' (คุณเอง)', '') || 'ผู้เตรียมสอบ ก.พ.',
         myDiv: room.me?.div || 5
@@ -8485,9 +8490,45 @@
       }, 1500);
     }
 
+    function unlockGpLiveQuestionOnRetry(qIdxAtSubmit) {
+      const st = gpArenaState;
+      if (!st || st.mode !== 'live' || st.finished || st.idx !== qIdxAtSubmit) return;
+      st.qLocked = false;
+      document.querySelectorAll('#gpArenaOptions button').forEach(b => {
+        if (!b.classList.contains('line-through')) b.disabled = false;
+      });
+      if (!gpArenaTimerId) {
+        gpArenaTimerId = setInterval(() => {
+          if (!gpArenaState || gpArenaState.qLocked) return;
+          const limit = gpArenaState.timeLimitMs + gpArenaState.qExtraMs;
+          const elapsed = Date.now() - gpArenaState.qStartedAt;
+          const remain = Math.max(0, limit - elapsed);
+          const pct = Math.max(0, Math.min(100, (remain / limit) * 100));
+          const tText = document.getElementById('gpArenaTimerText');
+          const tBar = document.getElementById('gpArenaTimerBar');
+          if (tText) tText.innerText = (remain / 1000).toFixed(1) + 's';
+          if (tBar) tBar.style.width = `${pct}%`;
+          if (remain <= 0) submitGpArenaAnswer(null);
+        }, 100);
+      }
+    }
+
+    function scheduleGpLiveAdvance(fromQ, delayMs) {
+      const st = gpArenaState;
+      if (!st || st.mode !== 'live' || st.finished) return;
+      if (st.advancingFromQ === fromQ) return;
+      st.advancingFromQ = fromQ;
+      setTimeout(() => {
+        if (!gpArenaState || gpArenaState.mode !== 'live' || gpArenaState.finished) return;
+        if (gpArenaState.idx !== fromQ) return;
+        advanceGpLiveRoom(fromQ);
+      }, delayMs);
+    }
+
     async function submitGpLiveRoomAnswer(selectedIndex) {
       const st = gpArenaState;
       if (!st || st.mode !== 'live') return;
+      const qIdxAtSubmit = st.idx;
       try {
         const res = await fetch('/api/gorporpro/battle-room', {
           method: 'POST',
@@ -8497,13 +8538,14 @@
             action: 'answer',
             roomCode: st.roomCode,
             playerId: getGpBattlePlayerId(),
-            qIndex: st.idx,
+            qIndex: qIdxAtSubmit,
             selectedIndex
           })
         });
         const data = await res.json().catch(() => null);
         if (!res.ok || !data || !data.ok) {
-          showToast(data?.error || 'ส่งคำตอบไม่สำเร็จ', 'warning');
+          showToast(data?.error || 'ส่งคำตอบไม่สำเร็จ กรุณากดตอบอีกครั้งครับ', 'warning');
+          unlockGpLiveQuestionOnRetry(qIdxAtSubmit);
           return;
         }
         st.myScore = data.room?.me?.score ?? st.myScore;
@@ -8512,11 +8554,15 @@
         document.getElementById('gpArenaMeScore').innerText = String(st.myScore);
         document.getElementById('gpArenaOppScore').innerText = String(st.oppScore);
         paintGpArenaAnswerFeedback(selectedIndex, data);
-        if (data.room?.bothAnsweredCurrent) {
-          setTimeout(() => advanceGpLiveRoom(st.idx), 2000);
+        if (data.room?.status === 'finished') {
+          syncGpLiveRoomSnapshot(data.room);
+        } else if (data.room?.bothAnsweredCurrent) {
+          scheduleGpLiveAdvance(qIdxAtSubmit, 2000);
         }
       } catch (err) {
         console.error('Live room answer error:', err);
+        showToast('⚠️ สัญญาณเน็ตสะดุด กรุณากดตอบอีกครั้งครับ', 'warning');
+        unlockGpLiveQuestionOnRetry(qIdxAtSubmit);
       }
     }
 
@@ -8537,10 +8583,15 @@
         });
         const data = await res.json().catch(() => null);
         if (res.ok && data?.ok && data.room) {
+          if (data.room.currentQ === fromQ && data.room.status === 'playing') {
+            st.advancingFromQ = null;
+          }
           syncGpLiveRoomSnapshot(data.room);
+        } else {
+          st.advancingFromQ = null;
         }
       } catch {
-        // poll will recover
+        st.advancingFromQ = null;
       }
     }
 
@@ -8607,11 +8658,34 @@
         return;
       }
 
+      if (room.status === 'playing' && !gpLivePollId) {
+        startGpLiveArenaPoll();
+      }
+
       if (room.status === 'playing' && room.currentQ > st.idx) {
         st.idx = room.currentQ;
+        st.advancingFromQ = null;
         renderGpArenaQuestion();
-      } else if (room.status === 'playing' && room.bothAnsweredCurrent && st.qLocked) {
-        advanceGpLiveRoom(st.idx);
+      } else if (room.status === 'playing' && room.bothAnsweredCurrent) {
+        if (!st.qLocked && room.myCurrentAnswer && room.currentReview) {
+          st.qLocked = true;
+          if (gpArenaTimerId) {
+            clearInterval(gpArenaTimerId);
+            gpArenaTimerId = null;
+          }
+          document.querySelectorAll('#gpArenaOptions button').forEach(b => { b.disabled = true; });
+          paintGpArenaAnswerFeedback(room.myCurrentAnswer.picked, {
+            isCorrect: room.myCurrentAnswer.correct,
+            playerPoints: room.myCurrentAnswer.points,
+            comboBonus: room.myCurrentAnswer.comboBonus,
+            answerIndex: room.currentReview.answerIndex,
+            legalRef: room.currentReview.legalRef,
+            aiExplanation: room.currentReview.aiExplanation
+          });
+        }
+        if (st.qLocked) {
+          scheduleGpLiveAdvance(st.idx, 2000);
+        }
       }
     }
 
