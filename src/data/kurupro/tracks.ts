@@ -51,11 +51,11 @@ export type KuruProArea = (typeof KURUPRO_AREAS)[number];
 
 export const KURUPRO_PASS_CRITERIA = {
   minTotalPercent: 60,
-  totalQuestions: 50,
-  durationMinutes: 60,
+  totalQuestions: 100,
+  durationMinutes: 180,
   perSubjectCutoff: false,
   summary:
-    "เกณฑ์ผ่านคุรุสภา ≥ 60% (วิชาครู 1 วิชา 5 มาตรฐาน ปรนัย 5 ตัวเลือก ก–จ • อายุผลสอบ 3 ปี)",
+    "เกณฑ์ผ่านคุรุสภา ≥ 60% (Full Mock 100 ข้อ / 180 นาที • วิชาครู 1 วิชา 5 มาตรฐาน ปรนัย 5 ตัวเลือก ก–จ • อายุผลสอบ 3 ปี)",
 } as const;
 
 export const KURUPRO_MOCK_MODES = {
@@ -75,16 +75,16 @@ export const KURUPRO_MOCK_MODES = {
   },
   full: {
     id: "full",
-    label: "Full Mock วิชาครูคุรุสภา 5 มาตรฐาน (50 ข้อ / 60 นาที)",
-    totalQuestions: 50,
-    durationMinutes: 60,
+    label: "Full Mock เสมือนสนามสอบคุรุสภาจริง (100 ข้อ / 180 นาที)",
+    totalQuestions: 100,
+    durationMinutes: 180,
     requiresPro: true,
     distribution: {
-      "M1 บริบทโลกและจรรยาบรรณ": 7,
-      "M2 จิตวิทยาและการให้คำปรึกษา": 12,
-      "M3 หลักสูตร ศาสตร์การสอน และดิจิทัล": 14,
-      "M4 วัดประเมินผลและวิจัยในชั้นเรียน": 12,
-      "M5 ประกันคุณภาพการศึกษา (QA)": 5,
+      "M1 บริบทโลกและจรรยาบรรณ": 14,
+      "M2 จิตวิทยาและการให้คำปรึกษา": 25,
+      "M3 หลักสูตร ศาสตร์การสอน และดิจิทัล": 27,
+      "M4 วัดประเมินผลและวิจัยในชั้นเรียน": 25,
+      "M5 ประกันคุณภาพการศึกษา (QA)": 9,
     },
   },
 } as const;
