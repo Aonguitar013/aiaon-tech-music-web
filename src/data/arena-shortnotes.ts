@@ -1,4 +1,4 @@
-export type ShortNoteArenaSlug = "gorporpro" | "kurupro" | "policepro" | "sobtongtin" | "tgatpro";
+export type ShortNoteArenaSlug = "gorporpro" | "krurank" | "kurupro" | "policepro" | "sobtongtin" | "tgatpro";
 
 export interface ArenaShortNoteConfig {
   slug: ShortNoteArenaSlug;
@@ -72,6 +72,50 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
       "หน้า 8 — พ.ร.บ. มาตรฐานทางจริยธรรม พ.ศ. 2562 (7 ประการ • พีระมิด 3 ชั้น • ก.ม.จ. 3 ปี)",
       "หน้า 9 — ป.อาญา ความผิดต่อตำแหน่งหน้าที่ราชการ (ตารางเทียบ ม.147–166 • โทษประหาร/จำคุก)",
       "หน้า 10 — โพย 5 นาทีสุดท้าย (15 จุดหลอกห้ามกาผิด!) + QR ซ้อมข้อสอบจริง 420 ข้อ",
+    ],
+  },
+  krurank: {
+    slug: "krurank",
+    shortnoteId: "krurank_vol1",
+    arenaName: "KruRank",
+    arenaUrl: "/krurank",
+    profileTable: "krurank_profiles",
+    title: "ชีตสรุปลายมือ กฎหมายการศึกษา & ครูผู้ช่วย ภาค ก (Vol.1 • 10 หน้า)",
+    shortTitle: "ชีตสรุปลายมือ กฎหมายครูผู้ช่วย 10 หน้า",
+    subtitle:
+      "สรุปเข้มครบทุก พ.ร.บ. ครูผู้ช่วย (การศึกษา 42 • ระเบียบครู 47/62 • ว.PA ว9/64 • คุรุสภา P-B-A • คุ้มครองเด็ก • สารบรรณ 64 • กฎหมายกลาง) อิงคลัง 120 ข้อจริง",
+    badge: "ฉบับสมุดสันห่วงลายมือ • 10 หน้า A4",
+    mascotName: "แม่ใหญ่",
+    mascotImage: "/krurank/assets/cat-tutor.webp",
+    accentColor: "#1D4ED8",
+    accentDark: "#1E3A8A",
+    accentSoftBg: "#EFF6FF",
+    accentBorder: "#93C5FD",
+    pagesCount: 10,
+    standardPriceThb: 49,
+    proPriceThb: 39,
+    promptPayNumber: PROMPTPAY_NUMBER,
+    pdfFileName: "KruRank_Vol1_EduLaw_ShortNote_V1_10Pages.pdf",
+    downloadDisplayName: "AiAon_KruRank_EduLaw_ShortNote_Vol1_10Pages.pdf",
+    previewImages: [
+      "/shortnotes/krurank/page_01.webp",
+      "/shortnotes/krurank/page_02.webp",
+    ],
+    highlights: [
+      "แยกขาดจุดหลอกที่คนตอบผิดเกิน 80%: รธน.60 ม.54 (12 ปี = 3+9) ≠ เรียนฟรี 15 ปี | ขาดราชการ >15 วัน = วินัยร้ายแรง",
+      "อัปเดต ว.PA (ว9/2564) & ใบอนุญาต P-B-A (2-5-7 ปี) + คลิปสอน ≤60 นาที Long Take ห้ามตัดต่อ!",
+      "ครบทั้งวินัยครู 5 สถาน (ปลดได้เงิน / ไล่ 0 บาท), ชิงลาออก ม.100/1 (สอบ 1 ปี สั่ง 3 ปี) และงานสารบรรณ 2564",
+      "ไฟล์ PDF สมุดสันห่วงคมชัดพร้อมโซน My Note Dot-Grid จดบน iPad / GoodNotes หรือปริ้นต์อ่านหน้าห้องสอบได้ทันที",
+    ],
+    lockedPageTitles: [
+      "หน้า 3 — แผนที่ภาพใหญ่ 6 กองกำลังกฎหมายครูผู้ช่วย + Top 6 จุดหลอกอันดับ 1",
+      "หน้า 4 — พ.ร.บ. การศึกษาแห่งชาติ 42 • ภาคบังคับ 45 • บริหาร ศธ. 46",
+      "หน้า 5 — พ.ร.บ. ระเบียบข้าราชการครูฯ 2547/2562 (ตำแหน่ง • วินัย 5 สถาน • ม.100/1)",
+      "หน้า 6 — หลักเกณฑ์ ว.PA (ว9/2564) & คุรุสภา (ใบอนุญาต P-B-A • จรรยาบรรณ 9 ข้อ)",
+      "หน้า 7 — พ.ร.บ. คุ้มครองเด็ก 46 • คนพิการ 51 (IEP) • ลงโทษนักเรียน 48",
+      "หน้า 8 — งานสารบรรณ 26/64 (ครุฑ 3/1.5 ซม.) • อำนวยความสะดวก 58 • ข้อมูลฯ 40",
+      "หน้า 9 — กฎหมายราชการกลาง 5 ฉบับที่ออกคู่ครูผู้ช่วย (แผ่นดิน-บ้านเมือง-วิปกครอง-ละเมิด)",
+      "หน้า 10 — โพย 5 นาทีสุดท้าย (15 จุดหลอกห้ามกาผิด!) + QR ซ้อมข้อสอบจริง 1,920 ข้อ",
     ],
   },
   kurupro: {
