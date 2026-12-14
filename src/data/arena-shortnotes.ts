@@ -1,0 +1,240 @@
+export type ShortNoteArenaSlug = "kurupro" | "policepro" | "sobtongtin" | "tgatpro";
+
+export interface ArenaShortNoteConfig {
+  slug: ShortNoteArenaSlug;
+  shortnoteId: string;
+  arenaName: string;
+  arenaUrl: string;
+  profileTable: string;
+  title: string;
+  shortTitle: string;
+  subtitle: string;
+  badge: string;
+  mascotName: string;
+  mascotImage: string;
+  accentColor: string;
+  accentDark: string;
+  accentSoftBg: string;
+  accentBorder: string;
+  pagesCount: number;
+  standardPriceThb: number;
+  proPriceThb: number;
+  promptPayNumber: string;
+  pdfFileName: string;
+  downloadDisplayName: string;
+  previewImages: [string, string];
+  highlights: string[];
+  lockedPageTitles: string[];
+}
+
+export const PROMPTPAY_NUMBER = "0987262942";
+
+export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> = {
+  kurupro: {
+    slug: "kurupro",
+    shortnoteId: "kurupro_vol1",
+    arenaName: "KuruPro",
+    arenaUrl: "/KuruPro",
+    profileTable: "kurupro_profiles",
+    title: "ชีตสรุปลายมือ ใบประกอบวิชาชีพครู (Vol.1 • 10 หน้า)",
+    shortTitle: "ชีตสรุปลายมือ ใบประกอบครู 10 หน้า",
+    subtitle:
+      "สรุปเข้ม พ.ร.บ.สภาครูฯ + จรรยาบรรณ 9 ข้อ + จิตวิทยาครู + กฎหมายการศึกษาออกบ่อย ฉบับสมุดสันห่วงลายมือ GoodNotes",
+    badge: "ฉบับสมุดสันห่วงลายมือ • 10 หน้า A4",
+    mascotName: "พี่ครูแมว",
+    mascotImage: "/kurupro/assets/cat-tutor.webp",
+    accentColor: "#0284C7",
+    accentDark: "#0369A1",
+    accentSoftBg: "#F0F9FF",
+    accentBorder: "#BAE6FD",
+    pagesCount: 10,
+    standardPriceThb: 49,
+    proPriceThb: 39,
+    promptPayNumber: PROMPTPAY_NUMBER,
+    pdfFileName: "KuruPro_Vol1_TeacherLicense_ShortNote_V1_10Pages.pdf",
+    downloadDisplayName: "AiAon_KuruPro_ShortNote_Vol1_10Pages.pdf",
+    previewImages: [
+      "/shortnotes/kurupro/page_01.webp",
+      "/shortnotes/kurupro/page_02.webp",
+    ],
+    highlights: [
+      "ลายมือสมุดสันห่วง 10 หน้าเต็ม พิมพ์คมชัด 0 สระลอย จดต่อบน iPad / GoodNotes ได้ทันที",
+      "แยกจุดดักหลอกคุรุสภาที่คนตกม้าตายบ่อยสุด พร้อมตารางเทียบตัวเลข-วาระ-บทลงโทษ",
+      "ไฮไลต์สี 4 โทนอ่านทวนก่อนเข้าห้องสอบได้จบภายใน 20 นาที",
+      "ซื้อครั้งเดียวผูกบัญชีตลอดชีพ ดาวน์โหลดไฟล์ PDF เก็บไว้เปิดดูได้ทุกเครื่อง",
+    ],
+    lockedPageTitles: [
+      "หน้า 3 — โครงสร้างใบอนุญาต P-License / B-License / A-License & เงื่อนไขต่ออายุ",
+      "หน้า 4 — จรรยาบรรณของวิชาชีพ 5 ด้าน 9 ข้อ + ข้อสอบกรณีศึกษาออกบ่อย",
+      "หน้า 5 — มาตรฐานวิชาชีพครู (ความรู้-ประสบการณ์-การปฏิบัติงาน) ชี้จุดหลอก",
+      "หน้า 6 — พ.ร.บ.การศึกษาแห่งชาติ & สิทธิเด็กที่ครูต้องรู้",
+      "หน้า 7 — จิตวิทยาพัฒนาการและการเรียนรู้ (Piaget / Vygotsky / Bloom)",
+      "หน้า 8 — หลักสูตรและการจัดการเรียนรู้เชิงรุก (Active Learning & PLC)",
+      "หน้า 9 — การวัดและประเมินผลการศึกษา (IOC / ความเที่ยงตรง / ค่าความยาก)",
+      "หน้า 10 — สรุปสูตรจำพี่แมว 1 หน้าก่อนเข้าห้องสอบ (Exam-Day Cheat Sheet)",
+    ],
+  },
+  policepro: {
+    slug: "policepro",
+    shortnoteId: "policepro_vol1",
+    arenaName: "PolicePro",
+    arenaUrl: "/PolicePro",
+    profileTable: "policepro_profiles",
+    title: "ชีตสรุปลายมือ กฎหมายนายสิบตำรวจ (Vol.1 • 10 หน้า)",
+    shortTitle: "ชีตสรุปลายมือ กฎหมายตำรวจ 10 หน้า",
+    subtitle:
+      "สรุปเข้ม ป.อาญา + ป.วิ.อาญา + พ.ร.บ.ตำรวจ 2565 + กฎหมายสายปราบปราม/อำนวยการ ฉบับสมุดสันห่วงลายมือ GoodNotes",
+    badge: "ฉบับสมุดสันห่วงลายมือ • 10 หน้า A4",
+    mascotName: "พี่จ่าแมว",
+    mascotImage: "/policepro/assets/cat-tutor.webp",
+    accentColor: "#B91C1C",
+    accentDark: "#991B1B",
+    accentSoftBg: "#FEF2F2",
+    accentBorder: "#FECACA",
+    pagesCount: 10,
+    standardPriceThb: 49,
+    proPriceThb: 39,
+    promptPayNumber: PROMPTPAY_NUMBER,
+    pdfFileName: "PolicePro_Vol1_Law_ShortNote_V2_10Pages.pdf",
+    downloadDisplayName: "AiAon_PolicePro_Law_ShortNote_Vol1_10Pages.pdf",
+    previewImages: [
+      "/shortnotes/policepro/page_01.webp",
+      "/shortnotes/policepro/page_02.webp",
+    ],
+    highlights: [
+      "รวมกฎหมายออกสอบบ่อยที่สุดของสายปราบปราม & อำนวยการ จบครบใน 10 หน้าลายมือ",
+      "ตารางเทียบอายุความ-อำนาจจับกุม-ค้นโดยไม่มีหมาย-ควบคุมตัว 48 ชม. แบบไม่สับสน",
+      "ชี้จุดดักหลอกคำว่า 'ต้อง' vs 'อาจ' และข้อยกเว้นมาตราสำคัญที่ข้อสอบชอบสลับ",
+      "ไฟล์ PDF คมกริบ เปิดอ่านบนมือถือ/iPad GoodNotes หรือปริ้นต์พกอ่านหน้าห้องสอบได้ทันที",
+    ],
+    lockedPageTitles: [
+      "หน้า 3 — กฎหมายอาญาภาคทั่วไป: เจตนา-ประมาท-ป้องกัน-จำเป็น-พยายามกระทำผิด",
+      "หน้า 4 — ตัวการ ผู้ใช้ ผู้สนับสนุน & อายุความฟ้องคดีอาญาที่ออกทุกปี",
+      "หน้า 5 — ป.วิ.อาญา: อำนาจจับกุม-หมายจับ-จับโดยไม่มีหมาย (ม.78) + เวลาควบคุมตัว",
+      "หน้า 6 — การค้นในที่รโหฐาน & ที่สาธารณะ (ข้อยกเว้นค้นไม่มีหมาย)",
+      "หน้า 7 — พ.ร.บ.ตำรวจแห่งชาติ พ.ศ. 2565: โครงสร้าง ก.ตร. / วินัย / ยศตำรวจ",
+      "หน้า 8 — พ.ร.บ.จราจรทางบก & กฎหมายยาเสพติดฉบับใหม่ที่ปรับเกณฑ์ล่าสุด",
+      "หน้า 9 — ความผิดต่อทรัพย์ (ลัก-วิ่ง-ชิง-ปล้น-กรรโชก-รีดเอาทรัพย์) ตารางเทียบจบในหน้าเดียว",
+      "หน้า 10 — สูตรจำกฎหมายตำรวจ 1 หน้าสุดท้ายก่อนเข้าห้องสอบ",
+    ],
+  },
+  sobtongtin: {
+    slug: "sobtongtin",
+    shortnoteId: "sobtongtin_vol1",
+    arenaName: "SobTongtin",
+    arenaUrl: "/SobTongtin",
+    profileTable: "sobtongtin_profiles",
+    title: "ชีตสรุปลายมือ กฎหมายจัดตั้ง 4 อปท. สอบท้องถิ่น (Vol.1 • 10 หน้า)",
+    shortTitle: "ชีตสรุปลายมือ 4 อปท. ท้องถิ่น 10 หน้า",
+    subtitle:
+      "ตารางเทียบ อบจ. / เทศบาล / อบต. / เมืองพัทยา ครบทุกจุดหลอกตัวเลข-วาระ-จำนวนสมาชิก-อำนาจกำกับดูแล ฉบับลายมือ",
+    badge: "ฉบับสมุดสันห่วงลายมือ • 10 หน้า A4",
+    mascotName: "พี่ปลัดแมว",
+    mascotImage: "/sobtongtin/assets/cat-tutor.webp",
+    accentColor: "#0F766E",
+    accentDark: "#115E59",
+    accentSoftBg: "#F0FDFA",
+    accentBorder: "#99F6E4",
+    pagesCount: 10,
+    standardPriceThb: 49,
+    proPriceThb: 39,
+    promptPayNumber: PROMPTPAY_NUMBER,
+    pdfFileName: "SobTongtin_Vol1_4OPT_ShortNote_V2_10Pages.pdf",
+    downloadDisplayName: "AiAon_SobTongtin_4OPT_ShortNote_Vol1_10Pages.pdf",
+    previewImages: [
+      "/shortnotes/sobtongtin/page_01.webp",
+      "/shortnotes/sobtongtin/page_02.webp",
+    ],
+    highlights: [
+      "ตารางเทียบ 4 อปท. (อบจ. / เทศบาล / อบต. / เมืองพัทยา) วางคู่กันเห็นจุดต่างทันที",
+      "เจาะจุดหลอกตัวเลขที่คนจำสลับบ่อยที่สุด: จำนวนรองนายก, สมัยประชุม, ผู้กำกับดูแล, การลงมติ",
+      "อัปเดตตัวบทล่าสุดครบถ้วน ลายมือสมุดสันห่วงอ่านสบายตา พร้อมไฮไลต์ 4 สี",
+      "ซื้อครั้งเดียวผูกบัญชีตลอดชีพ โหลดไฟล์ PDF ไปจดเพิ่มใน GoodNotes หรือปริ้นต์อ่านได้ทันที",
+    ],
+    lockedPageTitles: [
+      "หน้า 3 — พ.ร.บ.องค์การบริหารส่วนจังหวัด (อบจ.): จำนวน ส.อบจ. ตามเกณฑ์ประชากร & รองนายก",
+      "หน้า 4 — พ.ร.บ.เทศบาล: เทียบเทศบาลตำบล / เมือง / นคร ครบทุกตัวเลขสำคัญ",
+      "หน้า 5 — พ.ร.บ.สภาตำบลและ อบต.: โครงสร้างสภา อบต. / นายก อบต. / การยุบสภา",
+      "หน้า 6 — พ.ร.บ.ระเบียบบริหารราชการเมืองพัทยา: จุดต่างเฉพาะตัวที่ข้อสอบชอบเอามาหลอก",
+      "หน้า 7 — ตารางทองเทียบ 'ผู้กำกับดูแล & อำนาจสั่งยุบสภา' ของทั้ง 4 อปท.",
+      "หน้า 8 — การประชุมสภา สมัยประชุมสามัญ-วิสามัญ องค์ประชุม และการตราข้อบัญญัติ",
+      "หน้า 9 — กฎหมายกระจายอำนาจ & รายได้-งบประมาณ อปท. ที่ออกบ่อย",
+      "หน้า 10 — ตารางสรุปรวม 4 อปท. 1 หน้าสุดท้ายก่อนเข้าห้องสอบ",
+    ],
+  },
+  tgatpro: {
+    slug: "tgatpro",
+    shortnoteId: "tgatpro_vol1",
+    arenaName: "TGATPro",
+    arenaUrl: "/TGATPro",
+    profileTable: "tgatpro_profiles",
+    title: "ชีตสรุปลายมือ TGAT 1-2-3 จักรวาลพี่แมว (9 หน้า)",
+    shortTitle: "ชีตสรุปลายมือ TGAT 1-2-3 (9 หน้า)",
+    subtitle:
+      "รวมสูตรลัด + คำหลอก TGAT1 อังกฤษ / TGAT2 เหตุผล-อนุกรม-พับกล่อง / TGAT3 สมรรถนะ ฉบับสมุดสันห่วง GoodNotes",
+    badge: "ฉบับสมุดสันห่วงลายมือ • 9 หน้า A4",
+    mascotName: "พี่ส้มจี๊ด",
+    mascotImage: "/tgatpro/assets/cat-tutor.webp",
+    accentColor: "#C2410C",
+    accentDark: "#9A3412",
+    accentSoftBg: "#FFF7ED",
+    accentBorder: "#FED7AA",
+    pagesCount: 9,
+    standardPriceThb: 49,
+    proPriceThb: 39,
+    promptPayNumber: PROMPTPAY_NUMBER,
+    pdfFileName: "TGATPro_Handwritten_ShortNote_V2_CatUniverse.pdf",
+    downloadDisplayName: "AiAon_TGATPro_Handwritten_ShortNote_9Pages.pdf",
+    previewImages: [
+      "/shortnotes/tgatpro/page_01.webp",
+      "/shortnotes/tgatpro/page_02.webp",
+    ],
+    highlights: [
+      "สรุปครบทั้ง TGAT1 (อังกฤษ), TGAT2 (เหตุผล/ตัวเลข/มิติสัมพันธ์) และ TGAT3 (สมรรถนะ) ใน 9 หน้า",
+      "สไตล์สมุดสันห่วงลายมือ + พี่ส้มจี๊ดชี้จุดดักหลอก เหมาะกับสายจด iPad / GoodNotes ที่สุด",
+      "แยกทริกตัดช้อยส์ไวใน 15 วินาที สำหรับข้อสอบที่เวลาทำน้อยมากอย่าง TGAT",
+      "ซื้อครั้งเดียวผูกบัญชีตลอดชีพ โหลดไฟล์ PDF คมชัดระดับเวกเตอร์ไปจดต่อได้ทันที",
+    ],
+    lockedPageTitles: [
+      "หน้า 3 — TGAT1 Conversation & Idioms ออกบ่อย + กับดัก Would you mind...?",
+      "หน้า 4 — TGAT1 Reading & Vocab in Context: สูตรจับ Main Idea ไม่ต้องแปลทุกคำ",
+      "หน้า 5 — TGAT2 ความสามารถทางภาษา & การเชื่อมโยงความหมาย",
+      "หน้า 6 — TGAT2 อนุกรมตัวเลข & ร้อยละ/กำไร-ขาดทุน สูตรลัดคิดไว",
+      "หน้า 7 — TGAT2 ตรรกศาสตร์ & มิติสัมพันธ์ (พับกล่อง/หมุนภาพ 3 มิติ)",
+      "หน้า 8 — TGAT3 หลักตอบให้ได้คะแนนเต็ม 1.0 (Value Creation / EQ / Civic)",
+      "หน้า 9 — Exam-Day Cheat Sheet: โพยทวน 10 นาทีก่อนเข้าห้องสอบ TCAS",
+    ],
+  },
+};
+
+export function getShortNoteConfig(slug: string | null | undefined): ArenaShortNoteConfig | null {
+  if (!slug) return null;
+  const key = slug.trim().toLowerCase() as ShortNoteArenaSlug;
+  return ARENA_SHORTNOTES[key] || null;
+}
+
+export function isShortNoteUnlockedInStats(
+  stats: Record<string, unknown> | null | undefined,
+  shortnoteId: string
+): boolean {
+  if (!stats || typeof stats !== "object") return false;
+  if (stats.unlocked_shortnote === true) return true;
+  const map = stats.unlocked_shortnotes;
+  if (map && typeof map === "object" && !Array.isArray(map)) {
+    const entry = (map as Record<string, unknown>)[shortnoteId];
+    if (entry === true || (entry && typeof entry === "object")) return true;
+  }
+  return false;
+}
+
+export function isProfileProActive(profile?: {
+  is_pro?: boolean;
+  stats_json?: Record<string, unknown> | null;
+} | null): boolean {
+  if (!profile?.is_pro) return false;
+  const exp = profile.stats_json?.proExpiresAt;
+  if (typeof exp !== "string" || !exp) return true;
+  const ms = Date.parse(exp);
+  if (Number.isNaN(ms)) return true;
+  return ms > Date.now();
+}

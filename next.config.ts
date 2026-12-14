@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   // Allow requests from local network IP (e.g. phone on same Wi-Fi)
   allowedDevOrigins: ['192.168.1.161'],
 
+  // Bundle private handwritten shortnote PDFs exclusively into the authenticated download API route
+  outputFileTracingIncludes: {
+    '/api/arenas/shortnote/download': ['./src/private_assets/shortnotes/*.pdf'],
+  },
+
   // KruRank & GorPorPro: serve standalone exam apps
   async rewrites() {
     return [
