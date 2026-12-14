@@ -137,6 +137,52 @@ export async function addArenaCredits(
   return { success: true, credits: nextCredits }
 }
 
+export async function toggleArenaEbook(
+  arenaSlug: AdminArenaSlug,
+  targetUserId: string,
+  nextUnlocked: boolean
+) {
+  const arena = getAdminArenaBySlug(arenaSlug)
+  if (!arena || !targetUserId) return { error: 'Invalid arena or userId' }
+
+  const auth = await verifyAdminAndGetClient()
+  if ('error' in auth) return { error: auth.error }
+
+  const { data: existing, error: fetchErr } = await auth.db
+    .from(arena.table)
+    .select('stats_json')
+    .eq('user_id', targetUserId)
+    .maybeSingle<{ stats_json?: Record<string, unknown> | null }>()
+
+  if (fetchErr || !existing) {
+    return { error: fetchErr?.message || 'ไม่พบโปรไฟล์ผู้ใช้งานในสนามนี้' }
+  }
+
+  const baseStats: Record<string, unknown> =
+    existing.stats_json && typeof existing.stats_json === 'object'
+      ? { ...existing.stats_json }
+      : { answered: 0, correct: 0, streak: 1 }
+
+  baseStats.unlocked_ebook = Boolean(nextUnlocked)
+  if (nextUnlocked) {
+    baseStats.ebookPlan = 'admin_grant'
+    baseStats.ebookPaidAt = new Date().toISOString()
+  }
+
+  const { error } = await auth.db
+    .from(arena.table)
+    .update({
+      stats_json: baseStats,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('user_id', targetUserId)
+
+  if (error) return { error: error.message }
+
+  revalidatePath('/dashboard/admin')
+  return { success: true, unlocked_ebook: Boolean(nextUnlocked) }
+}
+
 export async function toggleKruRankPro(targetUserId: string, nextIsPro: boolean) {
   if (!targetUserId) return { error: 'Missing userId' }
   const auth = await verifyAdminAndGetClient()

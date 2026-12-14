@@ -17,6 +17,7 @@ import {
 import {
   setArenaProAccess,
   addArenaCredits,
+  toggleArenaEbook,
   toggleKruRankMajor,
   type ArenaProMode,
 } from "@/app/dashboard/admin/actions";
@@ -55,6 +56,7 @@ export interface UnifiedArenaProfile {
   correct: number;
   streak: number;
   unlocked_majors: string[];
+  unlocked_ebook?: boolean;
   updated_at: string;
   provider: "line" | "google" | "email";
   email?: string;
@@ -225,6 +227,34 @@ export function UnifiedArenaAdminPanel({
       showNotice(
         "ok",
         `[${arenaName}] เติมเครดิต +${delta} ข้อให้ ${p.display_name} (คงเหลือ ${nextCredits} ข้อ)`
+      );
+    });
+  };
+
+  const handleToggleEbook = (p: UnifiedArenaProfile) => {
+    const key = rowKey(p);
+    const nextUnlocked = !p.unlocked_ebook;
+    const arenaName = arenaMetaMap.get(p.arena_slug)?.name || p.arena_slug;
+    setBusyKey(key);
+    startTransition(async () => {
+      const res = await toggleArenaEbook(p.arena_slug, p.user_id, nextUnlocked);
+      setBusyKey(null);
+      if ("error" in res && res.error) {
+        showNotice("err", `อัปเดตสิทธิ์ E-Book ไม่สำเร็จ: ${res.error}`);
+        return;
+      }
+      setProfiles((prev) =>
+        prev.map((item) =>
+          item.arena_slug === p.arena_slug && item.user_id === p.user_id
+            ? { ...item, unlocked_ebook: nextUnlocked }
+            : item
+        )
+      );
+      showNotice(
+        "ok",
+        nextUnlocked
+          ? `[${arenaName}] 📚 ปลดล็อก Living E-Book ให้ ${p.display_name} เรียบร้อย`
+          : `[${arenaName}] ปิดสิทธิ์ E-Book ของ ${p.display_name} แล้ว`
       );
     });
   };
@@ -609,6 +639,11 @@ export function UnifiedArenaAdminPanel({
                             ฟรี
                           </span>
                         )}
+                        {p.unlocked_ebook && (
+                          <span className="text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">
+                            📚 E-Book
+                          </span>
+                        )}
                         <span
                           className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
                             p.provider === "line"
@@ -669,7 +704,7 @@ export function UnifiedArenaAdminPanel({
                       onClick={() => handleSetPro(p, "30d")}
                       className="min-h-[36px] rounded-xl text-xs font-extrabold px-3 py-1.5 bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] transition-colors cursor-pointer disabled:opacity-50"
                     >
-                      {isBusy ? "..." : "+30 วัน (149฿)"}
+                      {isBusy ? "..." : "+30 วัน"}
                     </button>
                     <button
                       type="button"
@@ -677,7 +712,7 @@ export function UnifiedArenaAdminPanel({
                       onClick={() => handleSetPro(p, "90d")}
                       className="min-h-[36px] rounded-xl text-xs font-extrabold px-3 py-1.5 bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] shadow-2xs transition-colors cursor-pointer disabled:opacity-50"
                     >
-                      {isBusy ? "..." : "⭐ +90 วัน (299฿)"}
+                      {isBusy ? "..." : "⭐ +90 วัน"}
                     </button>
                     <button
                       type="button"
@@ -685,7 +720,7 @@ export function UnifiedArenaAdminPanel({
                       onClick={() => handleSetPro(p, "365d")}
                       className="min-h-[36px] rounded-xl text-xs font-extrabold px-3 py-1.5 bg-[#0F172A] hover:bg-[#1E293B] text-white transition-colors cursor-pointer disabled:opacity-50"
                     >
-                      {isBusy ? "..." : "+365 วัน (499฿)"}
+                      {isBusy ? "..." : "+365 วัน"}
                     </button>
                     <button
                       type="button"
@@ -695,6 +730,24 @@ export function UnifiedArenaAdminPanel({
                     >
                       {isBusy ? "..." : "👑 PRO ถาวร"}
                     </button>
+                    {p.arena_slug === "tgatpro" && (
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => handleToggleEbook(p)}
+                        className={`min-h-[36px] rounded-xl text-xs font-extrabold px-3 py-1.5 transition-colors cursor-pointer disabled:opacity-50 ${
+                          p.unlocked_ebook
+                            ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs"
+                            : "bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-300"
+                        }`}
+                      >
+                        {isBusy
+                          ? "..."
+                          : p.unlocked_ebook
+                          ? "✓ E-Book เปิดแล้ว"
+                          : "📚 เปิด E-Book"}
+                      </button>
+                    )}
                     <button
                       type="button"
                       disabled={isBusy}

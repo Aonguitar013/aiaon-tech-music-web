@@ -219,6 +219,7 @@ export default async function AdminPage({
           unlocked_majors: Array.isArray(statsJson.unlocked_majors)
             ? (statsJson.unlocked_majors as string[])
             : [],
+          unlocked_ebook: Boolean(statsJson.unlocked_ebook),
           updated_at: typeof row.updated_at === "string" ? row.updated_at : "",
           provider: authInfo?.provider || "email",
           email: authInfo?.email,
