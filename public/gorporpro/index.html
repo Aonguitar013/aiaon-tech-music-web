@@ -856,6 +856,15 @@
           </select>
         </div>
 
+        <!-- Optional Contextual Handwritten ShortNote Banner (Decoupled — NOT bundled with PRO Pass) -->
+        <a id="shortnoteContextBanner" href="/arenas/gorporpro/shortnote" class="touch-btn w-full min-h-[44px] bg-[#FFFDF9] hover:bg-[#EEF2FF] border border-[#93C5FD]/90 rounded-xl px-3 py-2 flex items-center justify-between gap-2 transition-all group">
+          <span class="flex items-center gap-1.5 min-w-0">
+            <span aria-hidden="true" class="text-sm leading-none flex-shrink-0">📝</span>
+            <span id="shortnoteContextText" class="text-[11px] sm:text-xs font-bold text-[#1E3A8A] truncate">ชีตสรุปลายมือ กฎหมาย ก.พ. 6 ฉบับ 10 หน้า (GoodNotes • ดูฟรี 2 หน้า)</span>
+          </span>
+          <span class="text-[11px] font-extrabold text-[#1E3A8A] bg-[#EEF2FF] border border-[#93C5FD] px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0 group-hover:bg-[#1E3A8A] group-hover:text-white transition-colors">ดูฟรี →</span>
+        </a>
+
         <!-- Compact Summary + Mock Exam Action Row -->
         <div class="flex items-center gap-2">
           <span id="catQuestionCountBadge" class="min-h-[44px] inline-flex items-center justify-center text-xs font-bold text-[#172554] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 rounded-xl flex-shrink-0 font-num tabular-nums whitespace-nowrap">
@@ -1083,6 +1092,12 @@
             <span id="aiLegalRefLabel" class="text-[#172554] font-bold flex-shrink-0">📌 แหล่งอ้างอิง:</span>
             <span id="legalRefText" class="text-[#334155] leading-relaxed"></span>
           </div>
+
+          <!-- Optional Handwritten ShortNote Contextual Trigger -->
+          <a href="/arenas/gorporpro/shortnote" class="mt-2.5 touch-btn w-full min-h-[40px] bg-[#EEF2FF] hover:bg-[#DBEAFE] border border-[#93C5FD] rounded-xl px-3 py-2 flex items-center justify-between gap-2 transition-colors">
+            <span class="text-[11px] sm:text-xs font-bold text-[#1E3A8A] truncate">📝 อยากทวนกฎหมาย ก.พ. ครบ 6 ฉบับ? เปิดชีตสรุปลายมือ 10 หน้า</span>
+            <span class="text-[11px] font-extrabold text-[#1E3A8A] whitespace-nowrap flex-shrink-0">ดูฟรี 2 หน้า →</span>
+          </a>
           </div>
         </div>
       </div>

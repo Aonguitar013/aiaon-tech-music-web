@@ -1,4 +1,4 @@
-export type ShortNoteArenaSlug = "kurupro" | "policepro" | "sobtongtin" | "tgatpro";
+export type ShortNoteArenaSlug = "gorporpro" | "kurupro" | "policepro" | "sobtongtin" | "tgatpro";
 
 export interface ArenaShortNoteConfig {
   slug: ShortNoteArenaSlug;
@@ -30,6 +30,50 @@ export interface ArenaShortNoteConfig {
 export const PROMPTPAY_NUMBER = "0987262942";
 
 export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> = {
+  gorporpro: {
+    slug: "gorporpro",
+    shortnoteId: "gorporpro_vol1",
+    arenaName: "GorPorPro",
+    arenaUrl: "/GorPorPro",
+    profileTable: "gorporpro_profiles",
+    title: "ชีตสรุปลายมือ กฎหมาย ก.พ. ภาค ก ครบ 6 ฉบับ (Vol.1 • 10 หน้า)",
+    shortTitle: "ชีตสรุปลายมือ กฎหมาย ก.พ. 6 ฉบับ (10 หน้า)",
+    subtitle:
+      "สรุปเข้มครบ 6 ฉบับหลัก (บริหารแผ่นดิน 34 • บ้านเมืองที่ดี 46/62 • วิปกครอง 39/62 • ละเมิด 39 • จริยธรรม 62 • อาญา ม.147–166) อิงคลัง 120 ข้อจริง",
+    badge: "ฉบับสมุดสันห่วงลายมือ • 10 หน้า A4",
+    mascotName: "น้องดำ",
+    mascotImage: "/gorporpro/assets/cat-tutor.webp",
+    accentColor: "#1E3A8A",
+    accentDark: "#172554",
+    accentSoftBg: "#EEF2FF",
+    accentBorder: "#93C5FD",
+    pagesCount: 10,
+    standardPriceThb: 49,
+    proPriceThb: 39,
+    promptPayNumber: PROMPTPAY_NUMBER,
+    pdfFileName: "GorPorPro_Vol1_Law_ShortNote_V1_10Pages.pdf",
+    downloadDisplayName: "AiAon_GorPorPro_Law_ShortNote_Vol1_10Pages.pdf",
+    previewImages: [
+      "/shortnotes/gorporpro/page_01.webp",
+      "/shortnotes/gorporpro/page_02.webp",
+    ],
+    highlights: [
+      "อัปเดตฉบับแก้ไขปี 2562 ครบ 100%: แผนปฏิบัติราชการ 5 ปี, แพลตฟอร์มกลาง สพร. (DGA), ยึดอายัดปกครอง 10 ปี",
+      "แยกขาดตัวเลขเดดไลน์ชวนจำสลับ: อุทธรณ์ 15 วัน vs ลืมแจ้ง 1 ปี / ไล่เบี้ย ม.9 (1 ปี) vs ม.10 (2 ปี) / ก.พ.ร. 4 ปี vs ก.ม.จ. 3 ปี",
+      "ตารางเทียบ ป.อาญา เจ้าพนักงาน ม.147–166 ครบทุกมาตรา (คู่แฝดประหาร 148+149 • 157 ประมาทไม่ผิด • 161 vs 162)",
+      "ไฟล์ PDF สมุดสันห่วงคมชัดพร้อมโซน My Note Dot-Grid จดบน iPad / GoodNotes หรือปริ้นต์อ่านหน้าห้องสอบได้ทันที",
+    ],
+    lockedPageTitles: [
+      "หน้า 3 — แผนที่ภาพใหญ่ 6 กฎหมาย ก.พ. + Top 6 ตัวเลขเดดไลน์หลอกอันดับ 1",
+      "หน้า 4 — พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534 (ตั้ง-ยุบ-รักษาแทน-ปฏิบัติแทน)",
+      "หน้า 5 — พ.ร.ฎ. บ้านเมืองที่ดี พ.ศ. 2546 & แก้ไข 2562 (7 เป้าหมาย • แผน 5 ปี • 15 วัน)",
+      "หน้า 6 — พ.ร.บ. วิปกครอง 2539/2562 (อุทธรณ์ 15-30-30 • เพิกถอน 90 วัน • ยึด 10 ปี)",
+      "หน้า 7 — พ.ร.บ. ละเมิดเจ้าหน้าที่ 2539 (ใน vs นอกหน้าที่ • ห้ามลูกหนี้ร่วม • อายุความ 1/2/10 ปี)",
+      "หน้า 8 — พ.ร.บ. มาตรฐานทางจริยธรรม พ.ศ. 2562 (7 ประการ • พีระมิด 3 ชั้น • ก.ม.จ. 3 ปี)",
+      "หน้า 9 — ป.อาญา ความผิดต่อตำแหน่งหน้าที่ราชการ (ตารางเทียบ ม.147–166 • โทษประหาร/จำคุก)",
+      "หน้า 10 — โพย 5 นาทีสุดท้าย (15 จุดหลอกห้ามกาผิด!) + QR ซ้อมข้อสอบจริง 420 ข้อ",
+    ],
+  },
   kurupro: {
     slug: "kurupro",
     shortnoteId: "kurupro_vol1",
