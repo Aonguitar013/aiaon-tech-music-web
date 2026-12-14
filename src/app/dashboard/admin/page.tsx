@@ -2,11 +2,18 @@ import { createClient } from "@/utils/supabase/server";
 import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { type KruRankMajorVoteStat } from "@/components/dashboard/KruRankAdminPanel";
 import {
-  KruRankAdminPanel,
-  type KruRankAdminProfile,
-  type KruRankMajorVoteStat,
-} from "@/components/dashboard/KruRankAdminPanel";
+  UnifiedArenaAdminPanel,
+  type ArenaLoadSummary,
+  type UnifiedArenaProfile,
+} from "@/components/dashboard/UnifiedArenaAdminPanel";
+import { ADMIN_ARENAS } from "@/data/adminArenas";
+import {
+  getProDaysLeft,
+  getProExpiresAt,
+  isProActive,
+} from "@/utils/krurank/quotaCookie";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -89,7 +96,7 @@ export default async function AdminPage({
     );
   }
 
-  // ── KRURANK ADMIN DATA (Service Role bypasses RLS after strict Admin RBAC) ──
+  // ── UNIFIED 10-ARENA ADMIN DATA (Service Role bypasses RLS after strict Admin RBAC) ──
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const adminDb =
@@ -99,19 +106,32 @@ export default async function AdminPage({
         })
       : supabase;
 
-  const [kruProfilesRes, kruVotesRes, authUsersRes] = await Promise.all([
-    adminDb
-      .from("krurank_profiles")
-      .select(
-        "user_id, display_name, major, area, is_pro, credits, stats_json, updated_at"
-      )
-      .order("updated_at", { ascending: false })
-      .limit(300),
+  const [arenaResults, kruVotesRes, authUsersRes] = await Promise.all([
+    Promise.all(
+      ADMIN_ARENAS.map(async (arena) => {
+        try {
+          const res = await adminDb
+            .from(arena.table)
+            .select("*")
+            .order("updated_at", { ascending: false })
+            .limit(300);
+          return {
+            slug: arena.slug,
+            rows: Array.isArray(res.data)
+              ? (res.data as Record<string, unknown>[])
+              : [],
+            tableReady: !res.error,
+          };
+        } catch {
+          return { slug: arena.slug, rows: [] as Record<string, unknown>[], tableReady: false };
+        }
+      })
+    ),
     adminDb.from("krurank_major_votes").select("major_key"),
     supabaseUrl && serviceRoleKey
       ? createSupabaseAdmin(supabaseUrl, serviceRoleKey, {
           auth: { persistSession: false, autoRefreshToken: false },
-        }).auth.admin.listUsers({ perPage: 300 })
+        }).auth.admin.listUsers({ perPage: 1000 })
       : Promise.resolve({ data: { users: [] }, error: null }),
   ]);
 
@@ -140,42 +160,72 @@ export default async function AdminPage({
     authUserMap.set(u.id, { email, provider });
   }
 
-  const kruRankProfiles: KruRankAdminProfile[] = (kruProfilesRes.data ?? []).map(
-    (row: {
-      user_id: string;
-      display_name?: string | null;
-      major?: string | null;
-      area?: string | null;
-      is_pro?: boolean | null;
-      credits?: number | null;
-      stats_json?: {
-        answered?: number;
-        correct?: number;
-        streak?: number;
-        unlocked_majors?: string[];
-      } | null;
-      updated_at?: string | null;
-    }) => {
-      const authInfo = authUserMap.get(row.user_id);
-      return {
-        user_id: row.user_id,
-        display_name: row.display_name || "คุณครู",
-        major: row.major || "เอกดนตรีสากล",
-        area: row.area || "สพม.สงขลา สตูล",
-        is_pro: Boolean(row.is_pro),
-        credits: Number(row.credits) || 0,
-        answered: Number(row.stats_json?.answered) || 0,
-        correct: Number(row.stats_json?.correct) || 0,
-        streak: Number(row.stats_json?.streak) || 1,
-        unlocked_majors: Array.isArray(row.stats_json?.unlocked_majors)
-          ? row.stats_json.unlocked_majors
-          : [],
-        updated_at: row.updated_at || "",
-        provider: authInfo?.provider || "email",
-        email: authInfo?.email,
-      };
+  const arenaSummaries: ArenaLoadSummary[] = arenaResults.map((r) => ({
+    slug: r.slug,
+    tableReady: r.tableReady,
+  }));
+
+  const pickStr = (row: Record<string, unknown>, keys: string[]): string => {
+    for (const k of keys) {
+      const val = row[k];
+      if (typeof val === "string" && val.trim()) return val.trim();
     }
-  );
+    return "";
+  };
+
+  const unifiedArenaProfiles: UnifiedArenaProfile[] = arenaResults
+    .flatMap((arenaRes) =>
+      arenaRes.rows.map((row) => {
+        const userId = String(row.user_id || "");
+        const authInfo = authUserMap.get(userId);
+        const statsJson =
+          row.stats_json && typeof row.stats_json === "object"
+            ? (row.stats_json as Record<string, unknown>)
+            : {};
+        const rawIsPro = Boolean(row.is_pro);
+        const activePro = isProActive({ is_pro: rawIsPro, stats_json: statsJson });
+        const proExpiresAt = getProExpiresAt(statsJson);
+        const proDaysLeft = getProDaysLeft({ is_pro: rawIsPro, stats_json: statsJson });
+        const isExpired = rawIsPro && !activePro;
+
+        return {
+          arena_slug: arenaRes.slug,
+          user_id: userId,
+          display_name: pickStr(row, ["display_name", "name"]) || "ผู้เข้าสอบ",
+          subtitle_primary: pickStr(row, [
+            "major",
+            "target_level",
+            "exam_level",
+            "level",
+            "target_school",
+            "track",
+            "position",
+          ]),
+          subtitle_secondary: pickStr(row, [
+            "area",
+            "province",
+            "school",
+            "agency",
+            "organization",
+          ]),
+          is_pro: activePro,
+          is_pro_expired: isExpired,
+          pro_expires_at: proExpiresAt,
+          pro_days_left: proDaysLeft,
+          credits: Number(row.credits) || 0,
+          answered: Number(statsJson.answered) || 0,
+          correct: Number(statsJson.correct) || 0,
+          streak: Number(statsJson.streak) || 1,
+          unlocked_majors: Array.isArray(statsJson.unlocked_majors)
+            ? (statsJson.unlocked_majors as string[])
+            : [],
+          updated_at: typeof row.updated_at === "string" ? row.updated_at : "",
+          provider: authInfo?.provider || "email",
+          email: authInfo?.email,
+        } satisfies UnifiedArenaProfile;
+      })
+    )
+    .sort((a, b) => (b.updated_at || "").localeCompare(a.updated_at || ""));
 
   const voteCountsMap: Record<string, number> = {};
   for (const v of kruVotesRes.data ?? []) {
@@ -353,7 +403,7 @@ export default async function AdminPage({
               : "text-[#475569] hover:text-[#0F172A] hover:bg-white"
           }`}
         >
-          <span>🎯 KruRank Admin</span>
+          <span>🏟️ ปลดล็อก 10 สนาม</span>
           <span
             className={`text-[11px] px-2 py-0.5 rounded-full tabular-nums ${
               activeTab === "krurank"
@@ -361,7 +411,7 @@ export default async function AdminPage({
                 : "bg-[#EFF6FF] text-[#1D4ED8]"
             }`}
           >
-            {kruRankProfiles.length}
+            {unifiedArenaProfiles.length}
           </span>
         </Link>
         <Link
@@ -382,10 +432,11 @@ export default async function AdminPage({
       </div>
 
       {activeTab === "krurank" ? (
-        <KruRankAdminPanel
-          initialProfiles={kruRankProfiles}
-          majorVotes={kruRankMajorVotes}
-          totalVotes={kruRankTotalVotes}
+        <UnifiedArenaAdminPanel
+          initialProfiles={unifiedArenaProfiles}
+          arenaSummaries={arenaSummaries}
+          kruMajorVotes={kruRankMajorVotes}
+          kruTotalVotes={kruRankTotalVotes}
         />
       ) : (
       <>
