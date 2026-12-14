@@ -16,7 +16,8 @@
     "build:omsinpro-css": "node scripts/build-omsinpro-css.mjs",
     "build:icpro-css": "node scripts/build-icpro-css.mjs",
     "build:directorpro-css": "node scripts/build-directorpro-css.mjs",
-    "build:tgatpro-css": "node scripts/build-tgatpro-css.mjs"
+    "build:tgatpro-css": "node scripts/build-tgatpro-css.mjs",
+    "build:kurupro-css": "node scripts/build-kurupro-css.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.0",

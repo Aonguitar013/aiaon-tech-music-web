@@ -374,6 +374,38 @@ export const EXAM_ARENAS_CATALOG: ExamArenaItem[] = [
       days365: 499,
     },
   },
+  {
+    id: "kurupro",
+    name: "KuruPro",
+    fullTitle: "สนามซ้อมสอบใบอนุญาตประกอบวิชาชีพครู (คุรุสภา)",
+    slugPath: "/KuruPro",
+    category: "civil",
+    categoryLabel: "วิชาชีพครู",
+    questionCount: 50,
+    questionBreakdown: "5 มาตรฐาน 5 ตัวเลือก ก–จ",
+    passCriteria: "เกณฑ์ผ่านคุรุสภา ≥ 60% • คว้า B-License (อายุผลสอบ 3 ปี)",
+    mascotName: "น้องบัณฑิต",
+    mascotRole: "สายวิชาครู 5 มาตรฐาน คุรุสภา",
+    mascotImage: "/kurupro/assets/cat-tutor.webp",
+    ogImage: "/kurupro/assets/og-kurupro.png",
+    accentHex: "#1D4ED8",
+    secondaryHex: "#D97706",
+    softBgHex: "#EFF6FF",
+    softBorderHex: "#BFDBFE",
+    statusBadge: "🎓 ใหม่! Zero-Defect 5 ตัวเลือก",
+    painPointHook:
+      "ข้อสอบวิชาครูคุรุสภาเป็นโจทย์สถานการณ์ 5 ตัวเลือกที่ดูดีทุกข้อ — ฝึกวิเคราะห์ 5 มาตรฐานและสูตรอัตนัย C-A-S-E ให้ผ่าน 60% รอบเดียว",
+    killerFeatures: [
+      "ตรงเกณฑ์ล่าสุดคุรุสภา: วิชาครู 1 วิชา 5 มาตรฐาน 5 ตัวเลือก ก–จ",
+      "ผ่านด่าน Zero-Defect Blind-Solve Test 100% ทุกข้อ + เฉลย 4 มิติ",
+      "ต้นน้ำคว้า B-License (อายุ 5 ปี) เตรียมพร้อมส่งต่อสู่สนามครูผู้ช่วย KruRank",
+    ],
+    pricing: {
+      days30: 129,
+      days90: 299,
+      days365: 499,
+    },
+  },
 ];
 
 export const ARENA_CATEGORY_TABS: ArenaCategoryTab[] = [

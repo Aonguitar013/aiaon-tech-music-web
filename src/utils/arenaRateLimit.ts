@@ -22,7 +22,8 @@ export type ArenaSlug =
   | "omsinpro"
   | "icpro"
   | "directorpro"
-  | "tgatpro";
+  | "tgatpro"
+  | "kurupro";
 
 export type ArenaRateEndpoint = "questions" | "check-answer" | "check-answer-mock";
 
