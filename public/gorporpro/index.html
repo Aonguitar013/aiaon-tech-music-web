@@ -1635,13 +1635,13 @@
 
     </section>
 
-    <!-- AIAON TECH STUDIO FOOTER & 10-ARENA ECOSYSTEM SWITCHER -->
+    <!-- AIAON TECH STUDIO FOOTER & 11-ARENA ECOSYSTEM SWITCHER -->
     <footer class="editorial-card rounded-3xl p-4 sm:p-5 bg-[#FFFDF7] border border-[#E2E8F0] space-y-3 mt-4">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div class="flex items-center gap-2">
           <div class="space-y-1">
             <img src="/brand/aiaon-tech-lockup-tagline.svg" alt="AiAon Tech — Intelligent Technology. More Human Life." width="160" height="36" loading="lazy" decoding="async" class="h-7 sm:h-8 w-auto">
-            <p class="text-[11px] text-[#475569]">พัฒนาโดยครูอ้น (AiAon Tech) • ครบ 10 สนามสอบในเครือ ดูแลจริงที่ LINE @deu6776s</p>
+            <p class="text-[11px] text-[#475569]">พัฒนาโดยครูอ้น (AiAon Tech) • ครบ 11 สนามสอบในเครือ ดูแลจริงที่ LINE @deu6776s</p>
           </div>
         </div>
         <a href="https://www.aiaon.tech" target="_blank" rel="noopener noreferrer" class="touch-btn inline-flex items-center gap-1 text-[11px] font-extrabold text-[#0F172A] bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#CBD5E1] hover:border-[#1E3A8A] px-3 py-1.5 rounded-xl whitespace-nowrap transition-colors">
@@ -1660,6 +1660,7 @@
           <a href="/ICPro" class="text-[11px] font-bold bg-white hover:bg-[#F0FDF4] text-[#166534] border border-[#BBF7D0] px-2.5 py-1 rounded-full transition-colors">📈 ICPro (IC License)</a>
           <a href="/DirectorPro" class="text-[11px] font-bold bg-white hover:bg-[#EEF2FF] text-[#312E81] border border-[#C7D2FE] px-2.5 py-1 rounded-full transition-colors">🏛️ DirectorPro ผู้บริหาร</a>
           <a href="/TGATPro" class="text-[11px] font-bold bg-white hover:bg-[#FFF7ED] text-[#C2410C] border border-[#FED7AA] px-2.5 py-1 rounded-full transition-colors">🍊 TGATPro TCAS</a>
+          <a href="/KuruPro" class="text-[11px] font-bold bg-white hover:bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] px-2.5 py-1 rounded-full transition-colors">🎓 KuruPro คุรุสภา</a>
         </div>
       <div class="pt-2.5 border-t border-[#E2E8F0] text-[11px] leading-relaxed text-[#64748B]">
         ⚖️ แพลตฟอร์มซ้อมสอบอิสระโดย AiAon Tech • แนวข้อสอบจำลองเพื่อการศึกษา ไม่ใช่ข้อสอบจริงและไม่เกี่ยวข้องกับหน่วยงานจัดสอบ • สงวนลิขสิทธิ์คลังข้อสอบและเฉลย 4 มิติ (<a href="/terms#exam-arenas" target="_blank" rel="noopener noreferrer" class="text-[#334155] font-bold underline underline-offset-2 hover:text-[#0F172A]">เงื่อนไขการใช้งาน</a>)
@@ -7792,10 +7793,7 @@
     function renderGpArenaQuestion() {
       const st = gpArenaState;
       if (!st || !st.questions || !st.questions[st.idx]) return;
-      if (gpArenaTimerId) {
-        clearInterval(gpArenaTimerId);
-        gpArenaTimerId = null;
-      }
+      stopGpBattleTimers();
 
       const q = st.questions[st.idx];
       const total = st.questions.length;
@@ -7805,7 +7803,6 @@
       st.qExtraMs = 0;
       st.qBoostReceipt = null;
       st.qLocked = false;
-      st.advancingFromQ = null;
 
       document.getElementById('gpArenaMeName').innerText = st.myName;
       document.getElementById('gpArenaMeScore').innerText = String(st.myScore);
@@ -8462,7 +8459,6 @@
         qStartedAt: 0,
         qExtraMs: 0,
         qLocked: false,
-        advancingFromQ: null,
         finished: false,
         myName: room.me?.name || candidateName.replace(' (คุณเอง)', '') || 'ผู้เตรียมสอบ ก.พ.',
         myDiv: room.me?.div || 5
@@ -8490,45 +8486,9 @@
       }, 1500);
     }
 
-    function unlockGpLiveQuestionOnRetry(qIdxAtSubmit) {
-      const st = gpArenaState;
-      if (!st || st.mode !== 'live' || st.finished || st.idx !== qIdxAtSubmit) return;
-      st.qLocked = false;
-      document.querySelectorAll('#gpArenaOptions button').forEach(b => {
-        if (!b.classList.contains('line-through')) b.disabled = false;
-      });
-      if (!gpArenaTimerId) {
-        gpArenaTimerId = setInterval(() => {
-          if (!gpArenaState || gpArenaState.qLocked) return;
-          const limit = gpArenaState.timeLimitMs + gpArenaState.qExtraMs;
-          const elapsed = Date.now() - gpArenaState.qStartedAt;
-          const remain = Math.max(0, limit - elapsed);
-          const pct = Math.max(0, Math.min(100, (remain / limit) * 100));
-          const tText = document.getElementById('gpArenaTimerText');
-          const tBar = document.getElementById('gpArenaTimerBar');
-          if (tText) tText.innerText = (remain / 1000).toFixed(1) + 's';
-          if (tBar) tBar.style.width = `${pct}%`;
-          if (remain <= 0) submitGpArenaAnswer(null);
-        }, 100);
-      }
-    }
-
-    function scheduleGpLiveAdvance(fromQ, delayMs) {
-      const st = gpArenaState;
-      if (!st || st.mode !== 'live' || st.finished) return;
-      if (st.advancingFromQ === fromQ) return;
-      st.advancingFromQ = fromQ;
-      setTimeout(() => {
-        if (!gpArenaState || gpArenaState.mode !== 'live' || gpArenaState.finished) return;
-        if (gpArenaState.idx !== fromQ) return;
-        advanceGpLiveRoom(fromQ);
-      }, delayMs);
-    }
-
     async function submitGpLiveRoomAnswer(selectedIndex) {
       const st = gpArenaState;
       if (!st || st.mode !== 'live') return;
-      const qIdxAtSubmit = st.idx;
       try {
         const res = await fetch('/api/gorporpro/battle-room', {
           method: 'POST',
@@ -8538,14 +8498,13 @@
             action: 'answer',
             roomCode: st.roomCode,
             playerId: getGpBattlePlayerId(),
-            qIndex: qIdxAtSubmit,
+            qIndex: st.idx,
             selectedIndex
           })
         });
         const data = await res.json().catch(() => null);
         if (!res.ok || !data || !data.ok) {
-          showToast(data?.error || 'ส่งคำตอบไม่สำเร็จ กรุณากดตอบอีกครั้งครับ', 'warning');
-          unlockGpLiveQuestionOnRetry(qIdxAtSubmit);
+          showToast(data?.error || 'ส่งคำตอบไม่สำเร็จ', 'warning');
           return;
         }
         st.myScore = data.room?.me?.score ?? st.myScore;
@@ -8554,15 +8513,11 @@
         document.getElementById('gpArenaMeScore').innerText = String(st.myScore);
         document.getElementById('gpArenaOppScore').innerText = String(st.oppScore);
         paintGpArenaAnswerFeedback(selectedIndex, data);
-        if (data.room?.status === 'finished') {
-          syncGpLiveRoomSnapshot(data.room);
-        } else if (data.room?.bothAnsweredCurrent) {
-          scheduleGpLiveAdvance(qIdxAtSubmit, 2000);
+        if (data.room?.bothAnsweredCurrent) {
+          setTimeout(() => advanceGpLiveRoom(st.idx), 2000);
         }
       } catch (err) {
         console.error('Live room answer error:', err);
-        showToast('⚠️ สัญญาณเน็ตสะดุด กรุณากดตอบอีกครั้งครับ', 'warning');
-        unlockGpLiveQuestionOnRetry(qIdxAtSubmit);
       }
     }
 
@@ -8583,15 +8538,10 @@
         });
         const data = await res.json().catch(() => null);
         if (res.ok && data?.ok && data.room) {
-          if (data.room.currentQ === fromQ && data.room.status === 'playing') {
-            st.advancingFromQ = null;
-          }
           syncGpLiveRoomSnapshot(data.room);
-        } else {
-          st.advancingFromQ = null;
         }
       } catch {
-        st.advancingFromQ = null;
+        // poll will recover
       }
     }
 
@@ -8658,34 +8608,11 @@
         return;
       }
 
-      if (room.status === 'playing' && !gpLivePollId) {
-        startGpLiveArenaPoll();
-      }
-
       if (room.status === 'playing' && room.currentQ > st.idx) {
         st.idx = room.currentQ;
-        st.advancingFromQ = null;
         renderGpArenaQuestion();
-      } else if (room.status === 'playing' && room.bothAnsweredCurrent) {
-        if (!st.qLocked && room.myCurrentAnswer && room.currentReview) {
-          st.qLocked = true;
-          if (gpArenaTimerId) {
-            clearInterval(gpArenaTimerId);
-            gpArenaTimerId = null;
-          }
-          document.querySelectorAll('#gpArenaOptions button').forEach(b => { b.disabled = true; });
-          paintGpArenaAnswerFeedback(room.myCurrentAnswer.picked, {
-            isCorrect: room.myCurrentAnswer.correct,
-            playerPoints: room.myCurrentAnswer.points,
-            comboBonus: room.myCurrentAnswer.comboBonus,
-            answerIndex: room.currentReview.answerIndex,
-            legalRef: room.currentReview.legalRef,
-            aiExplanation: room.currentReview.aiExplanation
-          });
-        }
-        if (st.qLocked) {
-          scheduleGpLiveAdvance(st.idx, 2000);
-        }
+      } else if (room.status === 'playing' && room.bothAnsweredCurrent && st.qLocked) {
+        advanceGpLiveRoom(st.idx);
       }
     }
 
