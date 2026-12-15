@@ -8156,9 +8156,9 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.id = `kruArenaOpt-${i}`;
-        b.className = 'touch-btn w-full min-h-[52px] text-left font-exam text-[16px] py-3 px-3.5 rounded-2xl flex items-start gap-3 border border-[#E2E8F0] bg-[#FAF8F5]/80 hover:bg-[#EFF6FF] hover:border-[#2563EB] text-[#0F172A] font-medium transition-all';
+        b.className = 'touch-btn group w-full min-h-[52px] text-left font-exam text-[16px] py-3 px-3.5 rounded-2xl flex items-start gap-3 border border-[#E2E8F0] bg-[#FAF8F5]/80 hover:bg-[#EFF6FF] hover:border-[#2563EB] text-[#0F172A] font-medium transition-all duration-150';
         b.innerHTML = `
-          <span class="omr-bubble mt-0.5 bg-white text-[#1E293B]">${letters[i] || ''}</span>
+          <span id="kruArenaOptBubble-${i}" data-letter="${letters[i] || ''}" class="omr-bubble mt-0.5 bg-white text-[#1E293B] group-hover:border-[#2563EB] group-hover:text-[#1D4ED8]">${letters[i] || ''}</span>
           <span class="leading-[1.65] flex-1"></span>
         `;
         b.children[1].innerText = String(optText || '').replace(/^[ก-ง]\.\s*/, '');
@@ -8308,6 +8308,51 @@
       }
     }
 
+    function paintKruArenaPendingSelection(selectedIndex) {
+      if (selectedIndex === null || selectedIndex === undefined) return;
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById(`kruArenaOpt-${i}`);
+        const bubble = document.getElementById(`kruArenaOptBubble-${i}`);
+        if (!b) continue;
+        b.querySelectorAll('.kru-arena-choice-pill').forEach(el => el.remove());
+        if (i === selectedIndex) {
+          b.className = 'touch-btn w-full min-h-[52px] text-left font-exam text-[16px] py-3 px-3.5 rounded-2xl flex items-start gap-3 border-2 border-[#2563EB] bg-[#DBEAFE] text-[#1E3A8A] font-bold shadow-xs transition-all duration-100';
+          if (bubble) {
+            bubble.innerText = '…';
+            bubble.className = 'omr-bubble mt-0.5 bg-[#2563EB] border-[#2563EB] text-white animate-pulse';
+          }
+          const pill = document.createElement('span');
+          pill.className = 'kru-arena-choice-pill flex-shrink-0 self-center text-[11px] font-sans font-extrabold px-2 py-0.5 rounded-full bg-[#2563EB] text-white';
+          pill.innerText = 'เลือกแล้ว';
+          b.appendChild(pill);
+        } else {
+          const isEliminated = b.classList.contains('line-through');
+          if (!isEliminated) {
+            b.classList.add('opacity-55');
+          }
+        }
+      }
+      if (typeof triggerHaptic === 'function') triggerHaptic('tap');
+    }
+
+    function resetKruArenaPendingSelection() {
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById(`kruArenaOpt-${i}`);
+        const bubble = document.getElementById(`kruArenaOptBubble-${i}`);
+        if (!b) continue;
+        b.querySelectorAll('.kru-arena-choice-pill').forEach(el => el.remove());
+        const isEliminated = b.classList.contains('line-through');
+        if (!isEliminated) {
+          b.disabled = false;
+          b.className = 'touch-btn group w-full min-h-[52px] text-left font-exam text-[16px] py-3 px-3.5 rounded-2xl flex items-start gap-3 border border-[#E2E8F0] bg-[#FAF8F5]/80 hover:bg-[#EFF6FF] hover:border-[#2563EB] text-[#0F172A] font-medium transition-all duration-150';
+        }
+        if (bubble) {
+          bubble.innerText = bubble.dataset.letter || '';
+          bubble.className = 'omr-bubble mt-0.5 bg-white text-[#1E293B] group-hover:border-[#2563EB] group-hover:text-[#1D4ED8]';
+        }
+      }
+    }
+
     async function submitKruArenaAnswer(selectedIndex) {
       const st = kruArenaState;
       if (!st || st.qLocked) return;
@@ -8319,6 +8364,7 @@
 
       const elapsedMs = Math.max(400, Date.now() - st.qStartedAt);
       const q = st.questions[st.idx];
+      paintKruArenaPendingSelection(selectedIndex);
       document.querySelectorAll('#kruArenaOptions button').forEach(b => { b.disabled = true; });
 
       if (st.mode === 'live') {
@@ -8343,6 +8389,10 @@
         });
         const data = await res.json().catch(() => null);
         if (!res.ok || !data || !data.ok) {
+          if (selectedIndex !== null) {
+            st.qLocked = false;
+            resetKruArenaPendingSelection();
+          }
           showToast(data?.error || 'ตรวจคำตอบไม่สำเร็จ', 'warning');
           return;
         }
@@ -8376,6 +8426,10 @@
         }, 2200);
       } catch (err) {
         console.error('Submit battle answer error:', err);
+        if (selectedIndex !== null) {
+          st.qLocked = false;
+          resetKruArenaPendingSelection();
+        }
         showToast('⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ', 'warning');
       }
     }
@@ -8384,11 +8438,37 @@
       const ansIdx = data.answerIndex;
       for (let i = 0; i < 4; i++) {
         const b = document.getElementById(`kruArenaOpt-${i}`);
+        const bubble = document.getElementById(`kruArenaOptBubble-${i}`);
         if (!b) continue;
+        b.querySelectorAll('.kru-arena-choice-pill').forEach(el => el.remove());
+        const isEliminated = b.classList.contains('line-through');
+
         if (i === ansIdx) {
-          b.className = 'touch-btn w-full min-h-[52px] text-left font-exam text-[16px] py-3 px-3.5 rounded-2xl flex items-start gap-3 border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-bold';
+          b.className = 'touch-btn w-full min-h-[52px] text-left font-exam text-[16px] py-3 px-3.5 rounded-2xl flex items-start gap-3 border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-bold shadow-xs';
+          if (bubble) {
+            bubble.innerText = '✓';
+            bubble.className = 'omr-bubble mt-0.5 bg-emerald-700 border-emerald-700 text-white';
+          }
+          const pill = document.createElement('span');
+          pill.className = 'kru-arena-choice-pill flex-shrink-0 self-center text-[11px] font-sans font-extrabold px-2 py-0.5 rounded-full bg-emerald-700 text-white';
+          pill.innerText = i === selectedIndex ? '✓ คุณตอบถูก' : 'เฉลย';
+          b.appendChild(pill);
         } else if (i === selectedIndex) {
           b.className = 'touch-btn w-full min-h-[52px] text-left font-exam text-[16px] py-3 px-3.5 rounded-2xl flex items-start gap-3 border-2 border-rose-500 bg-rose-50 text-rose-950 font-bold';
+          if (bubble) {
+            bubble.innerText = '✕';
+            bubble.className = 'omr-bubble mt-0.5 bg-rose-600 border-rose-600 text-white';
+          }
+          const pill = document.createElement('span');
+          pill.className = 'kru-arena-choice-pill flex-shrink-0 self-center text-[11px] font-sans font-extrabold px-2 py-0.5 rounded-full bg-rose-600 text-white';
+          pill.innerText = 'คุณเลือก';
+          b.appendChild(pill);
+        } else {
+          b.className = 'touch-btn w-full min-h-[52px] text-left font-exam text-[16px] py-3 px-3.5 rounded-2xl flex items-start gap-3 border border-[#E2E8F0] bg-white text-[#64748B] font-medium ' + (isEliminated ? 'opacity-35 line-through cursor-not-allowed' : 'opacity-50');
+          if (bubble) {
+            bubble.innerText = bubble.dataset.letter || '';
+            bubble.className = 'omr-bubble mt-0.5 bg-white text-[#64748B] border-[#CBD5E1]';
+          }
         }
       }
       const fb = document.getElementById('kruArenaRoundFeedback');
@@ -8809,6 +8889,10 @@
         });
         const data = await res.json().catch(() => null);
         if (!res.ok || !data || !data.ok) {
+          if (selectedIndex !== null) {
+            st.qLocked = false;
+            resetKruArenaPendingSelection();
+          }
           showToast(data?.error || 'ส่งคำตอบไม่สำเร็จ', 'warning');
           return;
         }
@@ -8823,6 +8907,11 @@
         }
       } catch (err) {
         console.error('Live room answer error:', err);
+        if (selectedIndex !== null) {
+          st.qLocked = false;
+          resetKruArenaPendingSelection();
+        }
+        showToast('⚠️ ส่งคำตอบไม่สำเร็จ กรุณาลองใหม่', 'warning');
       }
     }
 

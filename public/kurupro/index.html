@@ -9924,8 +9924,11 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.id = `battleOpt-${i}`;
-        b.className = 'touch-btn w-full min-h-[48px] text-left bg-[#FAF8F5] hover:bg-[#EFF6FF]/60 border-2 border-[#E2E8F0] hover:border-[#1D4ED8] rounded-2xl px-3.5 py-2.5 text-sm font-exam font-semibold text-[#0F172A] transition-all';
-        b.innerText = opt;
+        b.className = 'touch-btn w-full min-h-[48px] text-left bg-[#FAF8F5] hover:bg-[#EFF6FF]/60 border-2 border-[#E2E8F0] hover:border-[#1D4ED8] rounded-2xl px-3.5 py-2.5 text-sm font-exam font-semibold text-[#0F172A] transition-all flex items-center justify-between gap-2.5';
+        const txtSpan = document.createElement('span');
+        txtSpan.className = 'flex-1 leading-snug';
+        txtSpan.innerText = opt;
+        b.appendChild(txtSpan);
         b.onclick = () => submitBattleAnswer(i);
         optWrap.appendChild(b);
       });
@@ -10005,6 +10008,49 @@
       startBattleQuestionTimer(Date.now());
     }
 
+    function paintBattlePendingSelection(selectedIndex) {
+      if (selectedIndex === null || selectedIndex === undefined) return;
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById(`battleOpt-${i}`);
+        if (!b) continue;
+        b.querySelectorAll('.battle-choice-pill').forEach(el => el.remove());
+        if (i === selectedIndex) {
+          b.className = 'touch-btn w-full min-h-[48px] text-left bg-[#DBEAFE] border-2 border-[#1D4ED8] rounded-2xl px-3.5 py-2.5 text-sm font-exam font-bold text-[#1D4ED8] shadow-xs transition-all duration-100 flex items-center justify-between gap-2.5';
+          const pill = document.createElement('span');
+          pill.className = 'battle-choice-pill flex-shrink-0 text-[11px] font-sans font-extrabold px-2 py-0.5 rounded-full bg-[#1D4ED8] text-white animate-pulse';
+          pill.innerText = 'เลือกแล้ว';
+          b.appendChild(pill);
+        } else if (!b.classList.contains('line-through')) {
+          b.classList.add('opacity-55');
+        }
+      }
+      if (typeof triggerHaptic === 'function') triggerHaptic('tap');
+    }
+
+    function paintBattleAnswerFeedback(selectedIndex, answerIndex) {
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById(`battleOpt-${i}`);
+        if (!b) continue;
+        b.disabled = true;
+        b.querySelectorAll('.battle-choice-pill').forEach(el => el.remove());
+        const isEliminated = b.classList.contains('line-through');
+        if (i === answerIndex) {
+          b.className = 'w-full min-h-[48px] text-left bg-emerald-50 border-2 border-emerald-500 text-emerald-900 rounded-2xl px-3.5 py-2.5 text-sm font-exam font-bold shadow-xs flex items-center justify-between gap-2.5';
+          const pill = document.createElement('span');
+          pill.className = 'battle-choice-pill flex-shrink-0 text-[11px] font-sans font-extrabold px-2 py-0.5 rounded-full bg-emerald-700 text-white';
+          pill.innerText = i === selectedIndex ? '✓ คุณตอบถูก' : 'เฉลย';
+          b.appendChild(pill);
+        } else if (i === selectedIndex) {
+          b.className = 'w-full min-h-[48px] text-left bg-rose-50 border-2 border-rose-500 text-rose-800 rounded-2xl px-3.5 py-2.5 text-sm font-exam font-bold flex items-center justify-between gap-2.5';
+          const pill = document.createElement('span');
+          pill.className = 'battle-choice-pill flex-shrink-0 text-[11px] font-sans font-extrabold px-2 py-0.5 rounded-full bg-rose-600 text-white';
+          pill.innerText = '✕ คุณเลือก';
+          b.appendChild(pill);
+        } else {
+          b.className = 'w-full min-h-[48px] text-left bg-white border border-[#E2E8F0] text-[#64748B] rounded-2xl px-3.5 py-2.5 text-sm font-exam font-medium flex items-center justify-between gap-2.5 ' + (isEliminated ? 'opacity-35 line-through cursor-not-allowed' : 'opacity-50');
+        }
+      }
+    }
     async function submitBattleAnswer(selectedIndex) {
       if (!battleMatch || battleMatch.locked || battleMatch.preRevealWaiting) return;
       battleMatch.locked = true;
@@ -10016,6 +10062,7 @@
         const b = document.getElementById(`battleOpt-${i}`);
         if (b) b.disabled = true;
       }
+      paintBattlePendingSelection(selectedIndex);
 
       const q = battleMatch.qs[battleMatch.idx];
       const nowRef = battleMatch.liveRoomCode ? getBattleServerNow() : Date.now();
@@ -10055,16 +10102,7 @@
         document.getElementById('battleLivePlayerScore').innerText = String(battleMatch.playerScore);
         document.getElementById('battleLiveOppScore').innerText = String(battleMatch.oppScore);
 
-        for (let i = 0; i < 4; i++) {
-          const b = document.getElementById(`battleOpt-${i}`);
-          if (!b) continue;
-          b.disabled = true;
-          if (i === data.answerIndex) {
-            b.className = 'w-full min-h-[48px] text-left bg-emerald-50 border-2 border-emerald-500 text-emerald-900 rounded-2xl px-3.5 py-2.5 text-sm font-exam font-bold';
-          } else if (i === selectedIndex) {
-            b.className = 'w-full min-h-[48px] text-left bg-rose-50 border-2 border-rose-500 text-rose-800 rounded-2xl px-3.5 py-2.5 text-sm font-exam font-semibold';
-          }
-        }
+        paintBattleAnswerFeedback(selectedIndex, data.answerIndex);
 
         if (data.isCorrect) {
           battleMatch.combo = Number(data.comboStreak) || (battleMatch.combo + 1);
@@ -12186,16 +12224,7 @@
       document.getElementById('battleLivePlayerScore').innerText = String(battleMatch.playerScore);
       document.getElementById('battleLiveOppScore').innerText = String(battleMatch.oppScore);
 
-      for (let i = 0; i < 4; i++) {
-        const b = document.getElementById(`battleOpt-${i}`);
-        if (!b) continue;
-        b.disabled = true;
-        if (i === data.answerIndex) {
-          b.className = 'w-full min-h-[48px] text-left bg-emerald-50 border-2 border-emerald-500 text-emerald-900 rounded-2xl px-3.5 py-2.5 text-sm font-exam font-bold';
-        } else if (i === selectedIndex) {
-          b.className = 'w-full min-h-[48px] text-left bg-rose-50 border-2 border-rose-500 text-rose-800 rounded-2xl px-3.5 py-2.5 text-sm font-exam font-semibold';
-        }
-      }
+      paintBattleAnswerFeedback(selectedIndex, data.answerIndex);
 
       if (data.isCorrect) {
         battleMatch.combo = Number(data.comboStreak) || (battleMatch.combo + 1);
