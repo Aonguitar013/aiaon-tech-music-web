@@ -112,6 +112,16 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
       "/shortnotes/krurank/page_01.webp",
       "/shortnotes/krurank/page_02.webp",
     ],
+    lockedPreviewImages: [
+      "/shortnotes/krurank/page_03_blur.webp",
+      "/shortnotes/krurank/page_04_blur.webp",
+      "/shortnotes/krurank/page_05_blur.webp",
+      "/shortnotes/krurank/page_06_blur.webp",
+      "/shortnotes/krurank/page_07_blur.webp",
+      "/shortnotes/krurank/page_08_blur.webp",
+      "/shortnotes/krurank/page_09_blur.webp",
+      "/shortnotes/krurank/page_10_blur.webp",
+    ],
     highlights: [
       "แยกขาดจุดหลอกที่คนตอบผิดเกิน 80%: รธน.60 ม.54 (12 ปี = 3+9) ≠ เรียนฟรี 15 ปี | ขาดราชการ >15 วัน = วินัยร้ายแรง",
       "อัปเดต ว.PA (ว9/2564) & ใบอนุญาต P-B-A (2-5-7 ปี) + คลิปสอน ≤60 นาที Long Take ห้ามตัดต่อ!",

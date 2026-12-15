@@ -18,6 +18,27 @@ import {
 } from "@/data/krurank/majors";
 
 const PLAN_CONFIG = {
+  pro_99: {
+    amount: 99,
+    days: 30,
+    title: "KruRank PRO 30 วัน (โปรโมชันพิเศษ • ภาค ก + ภาค ข + ห้องสอบจำลอง OMR 2B)",
+    creditsBonus: 0,
+    unlockPro: true,
+  },
+  pro_199: {
+    amount: 199,
+    days: 90,
+    title: "KruRank PRO 90 วัน (โปรโมชันพิเศษ • ซ้อมไม่อั้น ภาค ก + ภาค ข + ห้องสอบจำลอง OMR 2B)",
+    creditsBonus: 0,
+    unlockPro: true,
+  },
+  pro_399: {
+    amount: 399,
+    days: 365,
+    title: "KruRank PRO 365 วัน (โปรโมชันพิเศษ • ซ้อมยาวตลอดปีสอบครูผู้ช่วย)",
+    creditsBonus: 0,
+    unlockPro: true,
+  },
   pro_149: {
     amount: 149,
     days: 30,
@@ -49,7 +70,7 @@ const PLAN_CONFIG = {
 } as const;
 
 type PlanKey = keyof typeof PLAN_CONFIG;
-type ProPlanKey = "pro_149" | "pro_299" | "pro_499";
+type ProPlanKey = "pro_99" | "pro_199" | "pro_399" | "pro_149" | "pro_299" | "pro_499";
 
 const MAX_SLIP_BYTES = 6 * 1024 * 1024; // 6 MB
 
