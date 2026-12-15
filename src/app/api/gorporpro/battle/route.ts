@@ -22,7 +22,7 @@ export const runtime = "nodejs";
 
 const FREE_DAILY_TICKETS = 3;
 const BATTLE_QUESTION_COUNT = 5;
-const QUESTION_TIME_LIMIT_MS = 15_000;
+const QUESTION_TIME_LIMIT_MS = 30_000;
 const TIME_BOOST_EXTRA_MS = 10_000;
 const TIME_BOOST_MAX_PER_MATCH = 2;
 const FAIR_PLAY_HINTS_MAX = 1;
@@ -411,11 +411,11 @@ function buildGhostOpponent(playerDiv: number, qs: KruQuestion[]) {
   const pick = roster[Math.floor(Math.random() * roster.length)];
 
   const aiProfileByDiv: Record<number, { acc: number; minMs: number; maxMs: number }> = {
-    5: { acc: 0.55, minMs: 4500, maxMs: 12500 },
-    4: { acc: 0.64, minMs: 3900, maxMs: 11000 },
-    3: { acc: 0.73, minMs: 3200, maxMs: 9400 },
-    2: { acc: 0.82, minMs: 2400, maxMs: 7600 },
-    1: { acc: 0.90, minMs: 1800, maxMs: 6000 },
+    5: { acc: 0.55, minMs: 8500, maxMs: 24000 },
+    4: { acc: 0.64, minMs: 7000, maxMs: 20500 },
+    3: { acc: 0.73, minMs: 5800, maxMs: 17500 },
+    2: { acc: 0.82, minMs: 4600, maxMs: 14500 },
+    1: { acc: 0.90, minMs: 3600, maxMs: 11500 },
   };
   const aiCfg = aiProfileByDiv[oppDiv] ?? aiProfileByDiv[5];
 
@@ -629,7 +629,7 @@ export async function POST(req: NextRequest) {
               ok: true,
               isGuestTrial: true,
               serverNow: Date.now(),
-              autoAdvanceMs: 2500,
+              autoAdvanceMs: 6000,
               matchToken,
               timeLimitMs: QUESTION_TIME_LIMIT_MS,
               timeBoostExtraMs: TIME_BOOST_EXTRA_MS,
@@ -771,7 +771,7 @@ export async function POST(req: NextRequest) {
         {
           ok: true,
           serverNow: Date.now(),
-          autoAdvanceMs: 2500,
+          autoAdvanceMs: 6000,
           matchToken,
           timeLimitMs: QUESTION_TIME_LIMIT_MS,
           timeBoostExtraMs: TIME_BOOST_EXTRA_MS,

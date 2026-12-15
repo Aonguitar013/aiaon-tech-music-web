@@ -978,7 +978,7 @@
                 <div>
                   <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A] leading-snug">ดวล 1vs1 กับ AI</h2>
                   <p class="text-xs font-extrabold text-[#92400E] mt-0.5">ไต่แรงก์ Division ก.พ. ภาค ก</p>
-                  <p class="text-xs font-medium text-[#78350F]/90 leading-relaxed mt-1">แข่งตอบไว 5 ข้อ (15 วิ/ข้อ) คอมโบ ×5 + คำใบ้ 50:50 เก็บ RP ไต่จาก Div 5 สู่ Grandmaster!</p>
+                  <p class="text-xs font-medium text-[#78350F]/90 leading-relaxed mt-1">แข่งตอบไว 5 ข้อ (30 วิ/ข้อ) คอมโบ ×5 + คำใบ้ 50:50 เก็บ RP ไต่จาก Div 5 สู่ Grandmaster!</p>
                 </div>
               </div>
               <button type="button" onclick="openGpBattleLobby('ai')" class="relative z-10 touch-btn game-cta-gold w-full min-h-[46px] text-[#0F172A] font-extrabold text-sm px-4 py-2.5 rounded-2xl inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
@@ -1151,7 +1151,7 @@
                 <span class="font-extrabold text-xs sm:text-sm tracking-tight">⚔️ ดวล 1vs1 กับ AI ไต่แรงก์ Division</span>
                 <span id="gpQuizBattleDivBadge" data-div="5" class="division-tier-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap">Div 5 • 0 RP</span>
               </div>
-              <div class="text-[11px] text-white/85 truncate mt-0.5">5 ข้อ × 15 วิ • <span id="gpQuizBattleTicketsText">ตั๋วฟรี 3/3</span></div>
+              <div class="text-[11px] text-white/85 truncate mt-0.5">5 ข้อ × 30 วิ • <span id="gpQuizBattleTicketsText">ตั๋วฟรี 3/3</span></div>
             </div>
           </div>
           <span class="relative z-10 text-xs font-extrabold bg-white text-[#0F172A] px-3 py-1.5 rounded-xl flex-shrink-0 whitespace-nowrap shadow-xs">ดวล AI →</span>
@@ -1924,7 +1924,7 @@
 
       <!-- Shared Subject Selector (Always visible at top for both AI & Friend modes) -->
       <div id="gpBattleSubjectCard" class="editorial-card rounded-2xl p-3.5 sm:p-4 space-y-2">
-        <label for="gpBattleSubjectSelect" id="gpBattleSubjectTitle" class="block text-xs font-extrabold text-[#0F172A]">📚 เลือกวิชาที่จะลงดวลกับ AI (5 ข้อ • ข้อละ 15 วินาที):</label>
+        <label for="gpBattleSubjectSelect" id="gpBattleSubjectTitle" class="block text-xs font-extrabold text-[#0F172A]">📚 เลือกวิชาที่จะลงดวลกับ AI (5 ข้อ • ข้อละ 30 วินาที):</label>
         <select id="gpBattleSubjectSelect" class="w-full h-[44px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] focus:border-[#1E3A8A] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-[#0F172A] leading-normal cursor-pointer">
           <option value="all">🏆 รวม 4 วิชา ก.พ. ภาค ก (420 ข้อ)</option>
           <option value="partA_law">⚖️ กฎหมาย ก.พ. 6 ฉบับ (120 ข้อ)</option>
@@ -1939,7 +1939,7 @@
         <div class="flex items-start justify-between gap-2">
           <div>
             <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#1E3A8A] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-0.5 rounded-full">
-              ⚔️ 5 ข้อ × 15 วิ • ข้อ 5 คะแนน ×2
+              ⚔️ 5 ข้อ × 30 วิ • ข้อ 5 คะแนน ×2
             </span>
             <h3 class="font-extrabold text-base text-[#0F172A] mt-1.5">ประลอง 1vs1 กับ AI ไต่แรงก์ Division</h3>
             <p class="text-xs text-[#475569] mt-0.5">จับคู่บอส AI ประจำด่าน ก.พ. ภาค ก • ล้มดิวิชั่นสูงกว่าได้โบนัส Giant Killer +5 RP</p>
@@ -1997,9 +1997,9 @@
             <div>
               <label for="gpLiveTimeLimit" class="block text-[11px] font-bold text-[#475569] mb-1">เวลาต่อข้อ</label>
               <select id="gpLiveTimeLimit" class="w-full h-[40px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] focus:border-[#1E3A8A] rounded-xl px-2.5 py-2 text-xs font-bold text-[#0F172A] leading-normal cursor-pointer">
-                <option value="15">15 วินาที (มาตรฐาน)</option>
-                <option value="10">10 วินาที (สปีด)</option>
-                <option value="25">25 วินาที (วิเคราะห์)</option>
+                <option value="30" selected>30 วินาที (มาตรฐาน ก.พ.)</option>
+                <option value="20">20 วินาที (สปีด)</option>
+                <option value="45">45 วินาที (วิเคราะห์ลึก)</option>
               </select>
             </div>
           </div>
@@ -2947,7 +2947,7 @@
 
             <div class="text-center flex-shrink-0 px-2">
               <div id="gpArenaQProgress" class="text-[11px] font-extrabold text-[#0F172A] font-num tabular-nums">ข้อ 1 / 5</div>
-              <div id="gpArenaTimerText" class="font-num tabular-nums font-black text-base text-[#92400E] leading-tight">15.0s</div>
+              <div id="gpArenaTimerText" class="font-num tabular-nums font-black text-base text-[#92400E] leading-tight">30.0s</div>
             </div>
 
             <div id="gpArenaOppScoreBox" class="text-right min-w-0 flex-1 rounded-xl px-1 py-0.5 transition-all">
@@ -3036,9 +3036,14 @@
           </button>
         </div>
 
-        <!-- Instant Round Feedback -->
-        <div id="gpArenaRoundFeedback" class="hidden editorial-card rounded-2xl p-3.5 text-xs space-y-1.5 border-l-4 border-[#1E3A8A]">
-          <div id="gpArenaRoundHeadline" class="font-extrabold text-sm text-[#0F172A]"></div>
+        <!-- Instant Round Feedback (6s readable window + 1-Click Next button) -->
+        <div id="gpArenaRoundFeedback" class="hidden editorial-card rounded-2xl p-3.5 text-xs space-y-2 border-l-4 border-[#1E3A8A]">
+          <div class="flex items-start justify-between gap-2">
+            <div id="gpArenaRoundHeadline" class="font-extrabold text-sm text-[#0F172A] leading-snug"></div>
+            <button type="button" id="btnGpArenaNextQ" onclick="advanceGpRankedBattleNow()" class="hidden touch-btn game-cta-navy min-h-[36px] px-3 py-1 rounded-xl text-white font-extrabold text-[11px] whitespace-nowrap flex-shrink-0">
+              ข้อถัดไป →
+            </button>
+          </div>
           <div id="gpArenaRoundTrick" class="text-[#1E293B] leading-relaxed"></div>
           <div id="gpArenaRoundRef" class="text-[#475569] font-semibold"></div>
         </div>
@@ -8107,7 +8112,7 @@
       if (subjTitle) {
         subjTitle.innerText = isFriend
           ? '📚 เลือกวิชาที่จะใช้ดวลกับเพื่อน (ใช้ร่วมกับการตั้งค่าแมตช์ด้านล่าง):'
-          : '📚 เลือกวิชาที่จะลงดวลกับ AI (5 ข้อ • ข้อละ 15 วินาที):';
+          : '📚 เลือกวิชาที่จะลงดวลกับ AI (5 ข้อ • ข้อละ 30 วินาที):';
       }
     }
 
@@ -8330,6 +8335,29 @@
         clearInterval(gpLivePollId);
         gpLivePollId = null;
       }
+      if (gpArenaState && gpArenaState.nextTimeoutId) {
+        clearTimeout(gpArenaState.nextTimeoutId);
+        gpArenaState.nextTimeoutId = null;
+      }
+      if (gpArenaState && gpArenaState.nextCountdownId) {
+        clearInterval(gpArenaState.nextCountdownId);
+        gpArenaState.nextCountdownId = null;
+      }
+    }
+
+    function advanceGpRankedBattleNow() {
+      const st = gpArenaState;
+      if (!st || st.mode !== 'ranked' || st.finished) return;
+      if (st.nextTimeoutId) { clearTimeout(st.nextTimeoutId); st.nextTimeoutId = null; }
+      if (st.nextCountdownId) { clearInterval(st.nextCountdownId); st.nextCountdownId = null; }
+      const nextBtn = document.getElementById('btnGpArenaNextQ');
+      if (nextBtn) nextBtn.classList.add('hidden');
+      if (st.idx + 1 < st.questions.length) {
+        st.idx += 1;
+        renderGpArenaQuestion();
+      } else {
+        finishGpRankedBattle();
+      }
     }
 
     function exitGpBattle(confirmFirst) {
@@ -8392,7 +8420,7 @@
           matchToken: data.matchToken,
           questions: data.questions || [],
           opponent: data.opponent,
-          timeLimitMs: data.timeLimitMs || 15000,
+          timeLimitMs: data.timeLimitMs || 30000,
           timeBoostExtraMs: data.timeBoostExtraMs || 10000,
           timeBoostsBag: data.timeBoostsBag || 0,
           timeBoostsUsedThisMatch: 0,
@@ -8827,15 +8855,28 @@
         applyGpBattleHpExchange(Boolean(data.isCorrect), Boolean(data.opponent?.correct), q, elapsedMs, st.combo || 0);
         paintGpArenaAnswerFeedback(selectedIndex, data);
 
-        setTimeout(() => {
-          if (!gpArenaState || gpArenaState.mode !== 'ranked') return;
-          if (gpArenaState.idx + 1 < gpArenaState.questions.length) {
-            gpArenaState.idx += 1;
-            renderGpArenaQuestion();
-          } else {
-            finishGpRankedBattle();
-          }
-        }, 2200);
+        const reviewWaitSec = 6;
+        const nextBtn = document.getElementById('btnGpArenaNextQ');
+        const isLastQ = st.idx + 1 >= st.questions.length;
+        if (nextBtn) {
+          let remainSec = reviewWaitSec;
+          nextBtn.classList.remove('hidden');
+          nextBtn.innerText = isLastQ ? `ดูผลสรุป (${remainSec} วิ) →` : `ข้อถัดไป (${remainSec} วิ) →`;
+          if (st.nextCountdownId) clearInterval(st.nextCountdownId);
+          st.nextCountdownId = setInterval(() => {
+            remainSec -= 1;
+            if (remainSec <= 0) {
+              clearInterval(st.nextCountdownId);
+              st.nextCountdownId = null;
+              return;
+            }
+            nextBtn.innerText = isLastQ ? `ดูผลสรุป (${remainSec} วิ) →` : `ข้อถัดไป (${remainSec} วิ) →`;
+          }, 1000);
+        }
+        if (st.nextTimeoutId) clearTimeout(st.nextTimeoutId);
+        st.nextTimeoutId = setTimeout(() => {
+          advanceGpRankedBattleNow();
+        }, reviewWaitSec * 1000);
       } catch (err) {
         console.error('Submit battle answer error:', err);
         showToast('⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ', 'warning');
@@ -9183,7 +9224,7 @@
       try {
         const subject = document.getElementById('gpBattleSubjectSelect')?.value || 'all';
         const questionCount = Number(document.getElementById('gpLiveQCount')?.value || 5);
-        const timeLimitSec = Number(document.getElementById('gpLiveTimeLimit')?.value || 15);
+        const timeLimitSec = Number(document.getElementById('gpLiveTimeLimit')?.value || 30);
         const difficulty = document.getElementById('gpLiveDifficulty')?.value || 'normal';
         const allowHint = Boolean(document.getElementById('gpLiveAllowHint')?.checked);
         const myName = candidateName.replace(' (คุณเอง)', '') || 'เจ้าห้องสอบ';
@@ -9396,8 +9437,12 @@
         const liveQ = (st.questions || [])[st.idx];
         applyGpBattleHpExchange(Boolean(data.isCorrect), st.oppScore > prevOppScore, liveQ, data.elapsedMs ?? liveElapsedMs, st.combo || 0);
         paintGpArenaAnswerFeedback(selectedIndex, data);
-        if (data.room?.bothAnsweredCurrent) {
-          setTimeout(() => advanceGpLiveRoom(st.idx), 2000);
+        const nextBtnLive = document.getElementById('btnGpArenaNextQ');
+        if (nextBtnLive) nextBtnLive.classList.add('hidden');
+        if (data.room?.bothAnsweredCurrent && st.liveAdvanceScheduledForQ !== st.idx) {
+          st.liveAdvanceScheduledForQ = st.idx;
+          const targetQ = st.idx;
+          setTimeout(() => advanceGpLiveRoom(targetQ), 5000);
         }
       } catch (err) {
         console.error('Live room answer error:', err);
@@ -9494,8 +9539,10 @@
       if (room.status === 'playing' && room.currentQ > st.idx) {
         st.idx = room.currentQ;
         renderGpArenaQuestion();
-      } else if (room.status === 'playing' && room.bothAnsweredCurrent && st.qLocked) {
-        advanceGpLiveRoom(st.idx);
+      } else if (room.status === 'playing' && room.bothAnsweredCurrent && st.qLocked && st.liveAdvanceScheduledForQ !== st.idx) {
+        st.liveAdvanceScheduledForQ = st.idx;
+        const targetQ = st.idx;
+        setTimeout(() => advanceGpLiveRoom(targetQ), 5000);
       }
     }
 
