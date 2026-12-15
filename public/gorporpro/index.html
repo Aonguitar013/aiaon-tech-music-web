@@ -847,9 +847,10 @@
           <span class="relative z-10 tracking-tight">PRO</span>
         </button>
 
-        <button type="button" id="headerProPassBtn" onclick="openProWelcomeDialog(false)" class="hidden touch-btn min-h-[44px] bg-gradient-to-r from-[#FFFDF7] to-[#FEF3C7] hover:from-[#FEF9EB] hover:to-[#FDE68A] border border-[#D4AF37] text-[#78350F] font-extrabold text-xs px-2.5 rounded-xl shadow-xs inline-flex items-center gap-1 flex-shrink-0" aria-label="ดูบัตรสมาชิก GorPorPro PRO Pass">
+        <button type="button" id="headerProPassBtn" onclick="openProWelcomeDialog(false)" class="hidden touch-btn min-h-[44px] bg-gradient-to-r from-[#FFFDF7] to-[#FEF3C7] hover:from-[#FEF9EB] hover:to-[#FDE68A] border border-[#D4AF37] text-[#78350F] font-extrabold text-xs px-2 sm:px-2.5 rounded-xl shadow-xs inline-flex items-center gap-1 flex-shrink-0" aria-label="ดูบัตรสมาชิก GorPorPro PRO Pass">
           <span aria-hidden="true">🪪</span>
-          <span class="hidden sm:inline">PRO Pass</span>
+          <span id="headerProPassLabel" class="hidden sm:inline">PRO Pass</span>
+          <span id="headerProDaysPill" class="hidden text-[10px] font-extrabold bg-[#0F172A] text-[#FDE68A] px-1.5 py-0.5 rounded-md font-num tabular-nums whitespace-nowrap"></span>
         </button>
       </div>
     </div>
@@ -2435,6 +2436,13 @@
           <div id="proPassMemberMeta" class="text-xs text-[#78350F] font-medium mt-0.5 truncate">
             ปริญญาตรี • สอบ ก.พ. ภาค ก (e-Exam)
           </div>
+          <div id="proPassExpiryBox" class="mt-2.5 rounded-xl bg-white/90 border border-[#D4AF37]/60 px-3 py-2 flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span aria-hidden="true">⏳</span>
+              <span id="proPassExpiryPrimary" class="font-extrabold text-[#0F172A] truncate">♾️ สิทธิ์ตลอดชีพ</span>
+            </div>
+            <span id="proPassExpiryDate" class="text-[11px] font-bold text-[#78350F] whitespace-nowrap flex-shrink-0">ไม่มีวันหมดอายุ</span>
+          </div>
         </div>
 
         <div class="grid grid-cols-3 gap-1.5 text-center relative z-10 text-[11px]">
@@ -3532,6 +3540,8 @@
 
     // --- LINE / GOOGLE AUTH + SUPABASE CLOUD SYNC (/api/gorporpro/sync) ---
     let cloudUser = null;
+    let proDaysLeft = null;
+    let proExpiresAt = null;
     let cloudSyncTimer = null;
     let isProfileCompleted = localStorage.getItem('gorporpro_profile_onboarded') === 'true';
     let unlockedMajors = [];
@@ -3667,6 +3677,8 @@
         const data = await res.json();
         if (!data || !data.authenticated) {
           isUserPro = false;
+          proDaysLeft = null;
+          proExpiresAt = null;
           userCredits = 0;
           unlockedMajors = [];
           localStorage.removeItem('gorporpro_pro');
@@ -3717,6 +3729,8 @@
             candidateName = cloudUser.name;
             localStorage.setItem('gorporpro_user_name', candidateName);
           }
+          proDaysLeft = typeof p.pro_days_left === 'number' ? p.pro_days_left : null;
+          proExpiresAt = typeof p.pro_expires_at === 'string' && p.pro_expires_at ? p.pro_expires_at : null;
           if (p.is_pro) activateProState();
           userCredits = Math.max(0, Math.floor(typeof p.credits === 'number' ? p.credits : 0));
           saveCredits();
@@ -3746,12 +3760,16 @@
           localStorage.setItem('gorporpro_user_area', candidateArea);
         }
 
+        proDaysLeft = typeof p.pro_days_left === 'number' ? p.pro_days_left : null;
+        proExpiresAt = typeof p.pro_expires_at === 'string' && p.pro_expires_at ? p.pro_expires_at : null;
         if (p.is_pro) {
           isUserPro = true;
           localStorage.setItem('gorporpro_pro', 'true');
           applyProThemeUI(true);
         } else {
           isUserPro = false;
+          proDaysLeft = null;
+          proExpiresAt = null;
           localStorage.removeItem('gorporpro_pro');
           applyProThemeUI(false);
         }
@@ -6220,12 +6238,66 @@
       }
     }
 
+    function formatThaiShortDate(isoStr) {
+      if (!isoStr) return '';
+      try {
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return '';
+        return d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Bangkok' });
+      } catch {
+        return '';
+      }
+    }
+
     function updateProPassCardDetails() {
       const nameEl = document.getElementById('proPassMemberName');
       const metaEl = document.getElementById('proPassMemberMeta');
       const cleanName = (candidateName || 'ผู้สอบ').replace(' (คุณเอง)', '').trim() || 'ผู้สอบ';
       if (nameEl) nameEl.innerText = cleanName;
       if (metaEl) metaEl.innerText = `${candidateMajor || 'ปริญญาตรี'} • ${candidateArea || 'สอบ ก.พ. ภาค ก (e-Exam)'}`;
+
+      // 1. Header PRO Pass Days Pill
+      const daysPill = document.getElementById('headerProDaysPill');
+      if (daysPill) {
+        if (isUserPro && typeof proDaysLeft === 'number') {
+          daysPill.classList.remove('hidden');
+          daysPill.innerText = `เหลือ ${proDaysLeft} วัน`;
+          daysPill.className = proDaysLeft <= 7
+            ? 'text-[10px] font-extrabold bg-rose-700 text-white px-1.5 py-0.5 rounded-md font-num tabular-nums whitespace-nowrap'
+            : 'text-[10px] font-extrabold bg-[#0F172A] text-[#FDE68A] px-1.5 py-0.5 rounded-md font-num tabular-nums whitespace-nowrap';
+        } else if (isUserPro) {
+          daysPill.classList.remove('hidden');
+          daysPill.innerText = 'ตลอดชีพ';
+          daysPill.className = 'text-[10px] font-extrabold bg-[#0F172A] text-[#FDE68A] px-1.5 py-0.5 rounded-md whitespace-nowrap';
+        } else {
+          daysPill.classList.add('hidden');
+        }
+      }
+
+      // 2. Digital PRO Pass Card Expiry Strip
+      const expPrimary = document.getElementById('proPassExpiryPrimary');
+      const expDate = document.getElementById('proPassExpiryDate');
+      const expBox = document.getElementById('proPassExpiryBox');
+      if (expPrimary && expDate) {
+        if (typeof proDaysLeft === 'number') {
+          expPrimary.innerText = `เหลืออีก ${proDaysLeft} วัน`;
+          const dateTxt = formatThaiShortDate(proExpiresAt);
+          expDate.innerText = dateTxt ? `หมดอายุ ${dateTxt}` : 'นับถอยหลังอัตโนมัติ';
+          if (expBox) {
+            expBox.className = proDaysLeft <= 7
+              ? 'mt-2.5 rounded-xl bg-rose-50 border border-rose-300 px-3 py-2 flex items-center justify-between gap-2 text-xs'
+              : 'mt-2.5 rounded-xl bg-white/90 border border-[#D4AF37]/60 px-3 py-2 flex items-center justify-between gap-2 text-xs';
+          }
+        } else {
+          expPrimary.innerText = '♾️ สิทธิ์ตลอดชีพ';
+          expDate.innerText = 'ไม่มีวันหมดอายุ';
+          if (expBox) {
+            expBox.className = 'mt-2.5 rounded-xl bg-white/90 border border-[#D4AF37]/60 px-3 py-2 flex items-center justify-between gap-2 text-xs';
+          }
+        }
+      }
+
+      if (typeof renderHomeLobbyUI === 'function') renderHomeLobbyUI();
     }
 
     function applyProThemeUI(isPro) {
@@ -9891,7 +9963,12 @@
       if (proBadge) {
         const leftQuota = typeof userQuota === 'number' ? userQuota : 15;
         if (isUserPro) {
-          proBadge.innerHTML = '<span>👑 สมาชิก PRO</span><span>•</span><span>♾️ ซ้อมไม่อั้น 420 ข้อ</span>';
+          if (typeof proDaysLeft === 'number') {
+            const warnCls = proDaysLeft <= 7 ? 'text-rose-700' : 'text-[#92400E]';
+            proBadge.innerHTML = `<span>👑 สมาชิก PRO</span><span>•</span><span class="${warnCls}">⏳ เหลือ ${proDaysLeft} วัน</span>`;
+          } else {
+            proBadge.innerHTML = '<span>👑 สมาชิก PRO</span><span>•</span><span>♾️ ตลอดชีพ 420 ข้อ</span>';
+          }
         } else if (cloudUser) {
           proBadge.innerHTML = `<span>✓ สมาชิกฟรี</span><span>•</span><span>⚡ เหลือ ${leftQuota}/15 ข้อ</span>`;
         } else {
