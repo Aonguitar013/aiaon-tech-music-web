@@ -53,6 +53,11 @@ const PROTECTED_STATS_KEYS = [
   "streakMilestones",
   "boss_badges",
   "unlocked_tracks",
+  "unlocked_ebook",
+  "ebookPlan",
+  "ebookPaidAt",
+  "unlocked_shortnote",
+  "unlocked_shortnotes",
 ] as const;
 
 export async function GET(request: NextRequest) {

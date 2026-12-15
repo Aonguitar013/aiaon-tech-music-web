@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. Parse FormData & Validate Plan (129 / 299 / 499 THB) + Image Binary
+    // 2. Parse FormData & Validate Plan (99 / 199 / 399 THB + legacy aliases) + Image Binary
     const formData = await req.formData().catch(() => null);
     if (!formData) {
       return NextResponse.json(
@@ -85,7 +85,7 @@ export async function POST(req: NextRequest) {
           success: false,
           verified: false,
           status: "invalid_plan",
-          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือกแพ็กเกจใหม่อีกครั้งครับ",
+          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือก 99 ฿ (30 วัน), 199 ฿ (90 วัน) หรือ 399 ฿ (365 วัน) ใหม่อีกครั้งครับ",
         },
         { status: 400, headers: RESPONSE_HEADERS }
       );

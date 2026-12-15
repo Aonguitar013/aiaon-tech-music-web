@@ -1,5 +1,5 @@
 // Data-Driven Configuration for TGATPro (TGAT 1-2-3 TCAS University Admission Exam Arena)
-// Single Source of Truth for Target Faculties, TCAS Cohorts (DEK69/70/71), Score Targets, Mock Specs (100 Qs / 90 min), Divisions, and PRO Plans (129 / 299 / 499 THB).
+// Single Source of Truth for Target Faculties, TCAS Cohorts (DEK69/70/71), Score Targets, Mock Specs (100 Qs / 90 min), Divisions, and PRO Plans (99 / 199 / 399 THB).
 
 export interface TGATProTrack {
   id: string;
@@ -131,7 +131,7 @@ export function getDivisionByRp(rp: number): TGATProDivision {
 }
 
 export interface TGATProPlan {
-  id: "pro_129" | "pro_299" | "pro_499";
+  id: "pro_99" | "pro_199" | "pro_399" | "pro_129" | "pro_299" | "pro_499";
   label: string;
   priceThb: number;
   days: number;
@@ -140,13 +140,22 @@ export interface TGATProPlan {
 }
 
 export const TGATPRO_PRO_PLANS: readonly TGATProPlan[] = [
+  { id: "pro_99", label: "PRO 30 วัน", priceThb: 99, days: 30, cardTier: "jade" },
+  { id: "pro_199", label: "PRO 90 วัน", priceThb: 199, days: 90, cardTier: "silver", highlight: true },
+  { id: "pro_399", label: "PRO 365 วัน", priceThb: 399, days: 365, cardTier: "gold" },
+] as const;
+
+const LEGACY_PRO_PLANS: readonly TGATProPlan[] = [
   { id: "pro_129", label: "PRO 30 วัน", priceThb: 129, days: 30, cardTier: "jade" },
-  { id: "pro_299", label: "PRO 90 วัน", priceThb: 299, days: 90, cardTier: "silver", highlight: true },
+  { id: "pro_299", label: "PRO 90 วัน", priceThb: 299, days: 90, cardTier: "silver" },
   { id: "pro_499", label: "PRO 365 วัน", priceThb: 499, days: 365, cardTier: "gold" },
 ] as const;
 
 export function getProPlanById(planId: string): TGATProPlan | undefined {
-  return TGATPRO_PRO_PLANS.find((p) => p.id === planId);
+  return (
+    TGATPRO_PRO_PLANS.find((p) => p.id === planId) ||
+    LEGACY_PRO_PLANS.find((p) => p.id === planId)
+  );
 }
 
 export function getTargetScoreForMajor(majorLabel?: string | null): {
