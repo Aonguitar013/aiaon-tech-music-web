@@ -210,6 +210,16 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
       "/shortnotes/policepro/page_01.webp",
       "/shortnotes/policepro/page_02.webp",
     ],
+    lockedPreviewImages: [
+      "/shortnotes/policepro/page_03_blur.webp",
+      "/shortnotes/policepro/page_04_blur.webp",
+      "/shortnotes/policepro/page_05_blur.webp",
+      "/shortnotes/policepro/page_06_blur.webp",
+      "/shortnotes/policepro/page_07_blur.webp",
+      "/shortnotes/policepro/page_08_blur.webp",
+      "/shortnotes/policepro/page_09_blur.webp",
+      "/shortnotes/policepro/page_10_blur.webp",
+    ],
     highlights: [
       "รวมกฎหมายออกสอบบ่อยที่สุดของสายปราบปราม & อำนวยการ จบครบใน 10 หน้าลายมือ",
       "ตารางเทียบอายุความ-อำนาจจับกุม-ค้นโดยไม่มีหมาย-ควบคุมตัว 48 ชม. แบบไม่สับสน",
