@@ -116,7 +116,7 @@ export function getDivisionByRp(rp: number): KuruProDivision {
 }
 
 export interface KuruProPlan {
-  id: "pro_129" | "pro_299" | "pro_499";
+  id: "pro_99" | "pro_199" | "pro_399";
   label: string;
   priceThb: number;
   days: number;
@@ -125,13 +125,20 @@ export interface KuruProPlan {
 }
 
 export const KURUPRO_PRO_PLANS: readonly KuruProPlan[] = [
-  { id: "pro_129", label: "PRO 30 วัน", priceThb: 129, days: 30, cardTier: "jade" },
-  { id: "pro_299", label: "PRO 90 วัน", priceThb: 299, days: 90, cardTier: "silver", highlight: true },
-  { id: "pro_499", label: "PRO 365 วัน", priceThb: 499, days: 365, cardTier: "gold" },
+  { id: "pro_99", label: "PRO 30 วัน", priceThb: 99, days: 30, cardTier: "jade" },
+  { id: "pro_199", label: "PRO 90 วัน", priceThb: 199, days: 90, cardTier: "silver", highlight: true },
+  { id: "pro_399", label: "PRO 365 วัน", priceThb: 399, days: 365, cardTier: "gold" },
 ] as const;
 
+const LEGACY_PLAN_ALIAS: Record<string, KuruProPlan["id"]> = {
+  pro_129: "pro_99",
+  pro_299: "pro_199",
+  pro_499: "pro_399",
+};
+
 export function getProPlanById(planId: string): KuruProPlan | undefined {
-  return KURUPRO_PRO_PLANS.find((p) => p.id === planId);
+  const normalized = LEGACY_PLAN_ALIAS[planId] || planId;
+  return KURUPRO_PRO_PLANS.find((p) => p.id === normalized);
 }
 
 export function getTargetScoreForMajor(majorLabel?: string | null): {

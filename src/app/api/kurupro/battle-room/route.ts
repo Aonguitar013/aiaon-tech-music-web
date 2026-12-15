@@ -24,17 +24,17 @@ const RESPONSE_HEADERS = {
 const FAIR_PLAY_MAX_HINTS = 1;
 
 const DEFAULT_QUESTION_COUNT = 5;
-const DEFAULT_TIME_LIMIT_SEC = 15;
+const DEFAULT_TIME_LIMIT_SEC = 30;
 const REVEAL_BUFFER_MS = 2000;
 const INITIAL_VS_SPLASH_MS = 1500;
-const AUTO_ADVANCE_REVIEW_MS = 2500;
+const AUTO_ADVANCE_REVIEW_MS = 6000;
 const ANSWER_NETWORK_GRACE_MS = 2000;
 const ROUND_TIMEOUT_GRACE_MS = 2500;
 const MAX_CAS_RETRIES = 4;
 
 interface RoomMatchSettings {
   questionCount: 5 | 10 | 15;
-  timeLimitSec: 10 | 15 | 25;
+  timeLimitSec: 20 | 30 | 45;
   difficulty: "normal" | "traps";
   allowHint: boolean;
 }
@@ -91,17 +91,28 @@ interface BattleRoomRow {
 
 function getPoolBySubject(subject: string): KuruProQuestion[] {
   switch (subject) {
+    case "m1_ethics":
     case "tgat1_english":
       return CORE_QUESTIONS.filter(
         (q) => q.category === "M1 บริบทโลกและจรรยาบรรณ"
       );
+    case "m2_psychology":
     case "tgat2_critical_logical":
       return CORE_QUESTIONS.filter(
         (q) => q.category === "M2 จิตวิทยาและการให้คำปรึกษา"
       );
+    case "m3_curriculum":
     case "tgat3_future_workforce":
       return CORE_QUESTIONS.filter(
         (q) => q.category === "M3 หลักสูตร ศาสตร์การสอน และดิจิทัล"
+      );
+    case "m4_assessment":
+      return CORE_QUESTIONS.filter(
+        (q) => q.category === "M4 วัดประเมินผลและวิจัยในชั้นเรียน"
+      );
+    case "m5_qa":
+      return CORE_QUESTIONS.filter(
+        (q) => q.category === "M5 ประกันคุณภาพการศึกษา (QA)"
       );
     default:
       return [...CORE_QUESTIONS];
@@ -113,7 +124,7 @@ function normalizeMatchSettings(raw: unknown): RoomMatchSettings {
   const qNum = Number(obj.questionCount);
   const questionCount: 5 | 10 | 15 = qNum === 10 ? 10 : qNum === 15 ? 15 : DEFAULT_QUESTION_COUNT;
   const tNum = Number(obj.timeLimitSec);
-  const timeLimitSec: 10 | 15 | 25 = tNum === 10 ? 10 : tNum === 25 ? 25 : DEFAULT_TIME_LIMIT_SEC;
+  const timeLimitSec: 20 | 30 | 45 = tNum === 20 ? 20 : tNum === 45 ? 45 : DEFAULT_TIME_LIMIT_SEC;
   const difficulty: "normal" | "traps" = obj.difficulty === "traps" ? "traps" : "normal";
   const allowHint = obj.allowHint === false ? false : true;
   return { questionCount, timeLimitSec, difficulty, allowHint };
@@ -210,9 +221,12 @@ function pickDeterministicEliminated(
   matchSeq: number,
   qIndex: number,
   role: "host" | "guest",
-  answerIndex: number
+  answerIndex: number,
+  optionCount = 5
 ): number[] {
-  const wrongIndices = [0, 1, 2, 3].filter((idx) => idx !== answerIndex);
+  const wrongIndices = Array.from({ length: Math.max(2, optionCount) }, (_, idx) => idx).filter(
+    (idx) => idx !== answerIndex
+  );
   let hash = 0;
   const seed = `${roomCode}:${matchSeq}:${qIndex}:${role}`;
   for (let i = 0; i < seed.length; i++) {
@@ -466,7 +480,7 @@ function buildClientSnapshot(room: BattleRoomRow, playerId: string) {
           score: oppRole === "host" ? room.host_score : room.guest_score,
           correct: oppCorrect,
           rematch: oppRole === "host" ? room.host_rematch : room.guest_rematch,
-          avatar: oppRole === "host" ? "👑" : "🍊",
+          avatar: oppRole === "host" ? "👑" : "🎓",
         }
       : null,
     matchStats: {
@@ -611,7 +625,7 @@ export async function POST(req: NextRequest) {
             ok: false,
             code: "AUTH_REQUIRED",
             error:
-              "สิทธิ์ทดลองดวลสดรหัส 6 หลักสำหรับผู้เยี่ยมชมครบ 1 แมตช์แล้ว กรุณาเข้าสู่ระบบฟรี (LINE / Google) เพื่อดวลสดกับเพื่อนร่วมสนามสอบ TCAS ไม่อั้นครับ",
+              "สิทธิ์ทดลองดวลสดรหัส 6 หลักสำหรับผู้เยี่ยมชมครบ 1 แมตช์แล้ว กรุณาเข้าสู่ระบบฟรี (LINE / Google) เพื่อดวลสดกับเพื่อนร่วมสนามสอบวิชาครูไม่อั้นครับ",
           },
           { status: 401, headers: RESPONSE_HEADERS }
         );
@@ -740,7 +754,7 @@ export async function POST(req: NextRequest) {
             ok: false,
             code: "AUTH_REQUIRED",
             error:
-              "สิทธิ์ทดลองดวลสดรหัส 6 หลักสำหรับผู้เยี่ยมชมครบ 1 แมตช์แล้ว กรุณาเข้าสู่ระบบฟรี (LINE / Google) เพื่อดวลสดกับเพื่อนร่วมสนามสอบ TCAS ไม่อั้นครับ",
+              "สิทธิ์ทดลองดวลสดรหัส 6 หลักสำหรับผู้เยี่ยมชมครบ 1 แมตช์แล้ว กรุณาเข้าสู่ระบบฟรี (LINE / Google) เพื่อดวลสดกับเพื่อนร่วมสนามสอบวิชาครูไม่อั้นครับ",
           },
           { status: 401, headers: RESPONSE_HEADERS }
         );
@@ -883,18 +897,19 @@ export async function POST(req: NextRequest) {
         room.match_seq || 1,
         qIndex,
         role,
-        q.answerIndex
+        q.answerIndex,
+        Array.isArray(q.options) && q.options.length > 0 ? q.options.length : 5
       );
       const quips = [
-        "น้องบัณฑิตตัดช้อยส์หลอกออก 2 ข้อให้แล้วน้อง! เหลือ 2 ตัวเลือกสำคัญ จับคีย์เวิร์ดให้แม่นแล้วกดเลย!",
+        "น้องบัณฑิตตัดช้อยส์หลอกออกให้เหลือ 2 ตัวเลือกสำคัญแล้วครับ จับคีย์เวิร์ดให้แม่นแล้วกดเลย!",
         "ใช้ตัวช่วย 50:50 แล้วครับ เทียบหลักการของ 2 ตัวเลือกที่เหลือให้ชัดก่อนหมดเวลานะ!",
-        "คัดกรองช้อยส์หลอกให้แล้ว 2 ข้อครับ โฟกัสประเด็นหลักในโจทย์ TGAT แล้วชิงคะแนนเลย!",
+        "คัดกรองช้อยส์หลอกให้แล้วครับ โฟกัสหลักวิชาครู 5 มาตรฐานแล้วชิงคะแนนเลย!",
       ];
       const quip = quips[(qIndex + (room.match_seq || 1)) % quips.length];
       const rawRef = (q.legalRef || "").trim();
       const clueText = rawRef
         ? `แนวข้อสอบจุดโฟกัส: ${rawRef.slice(0, 96)}`
-        : `โฟกัสคีย์เวิร์ดหลักของพาร์ท ${q.category || "วิชาครู 5 มาตรฐาน"} แล้วเทียบ 2 ตัวเลือกที่เหลือครับ`;
+        : `โฟกัสคีย์เวิร์ดหลักของมาตรฐาน ${q.category || "วิชาครู 5 มาตรฐาน"} แล้วเทียบ 2 ตัวเลือกที่เหลือครับ`;
 
       return NextResponse.json(
         { ok: true, serverNow: Date.now(), eliminatedIndices, quip, clueText },

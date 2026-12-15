@@ -28,7 +28,8 @@ const RESPONSE_HEADERS = {
 
 const FREE_DAILY_TICKETS = 3;
 const BATTLE_QUESTION_COUNT = 5;
-const QUESTION_TIME_LIMIT_MS = 15_000;
+const QUESTION_TIME_LIMIT_MS = 30_000;
+const AUTO_ADVANCE_REVIEW_MS = 6_000;
 const TIME_BOOST_EXTRA_MS = 10_000;
 const TIME_BOOST_MAX_PER_MATCH = 2;
 const FAIR_PLAY_HINTS_MAX = 1;
@@ -46,11 +47,11 @@ export interface DivisionInfo {
 }
 
 const DIVISIONS: DivisionInfo[] = [
-  { div: 5, name: "Division 5", tier: "เฟรชชี่สายติว TCAS (Bronze)", minRp: 0, nextRp: 120, color: "#B45309" },
-  { div: 4, name: "Division 4", tier: "สายสปีด TGAT1-2-3 (Silver)", minRp: 120, nextRp: 260, color: "#475569" },
-  { div: 3, name: "Division 3", tier: "ตัวเต็งรอบ Admission (Gold)", minRp: 260, nextRp: 450, color: "#D97706" },
-  { div: 2, name: "Division 2", tier: "ท็อปคณะในฝัน TCAS (Platinum)", minRp: 450, nextRp: 700, color: "#C2410C" },
-  { div: 1, name: "Division 1", tier: "แชมป์ TGAT ระดับประเทศ (Grandmaster)", minRp: 700, nextRp: null, color: "#9A3412" },
+  { div: 5, name: "Division 5", tier: "นิสิตฝึกประสบการณ์ (Bronze)", minRp: 0, nextRp: 120, color: "#B45309" },
+  { div: 4, name: "Division 4", tier: "ว่าที่ครู P-License (Silver)", minRp: 120, nextRp: 260, color: "#475569" },
+  { div: 3, name: "Division 3", tier: "ตัวเต็ง B-License 60%+ (Gold)", minRp: 260, nextRp: 450, color: "#D97706" },
+  { div: 2, name: "Division 2", tier: "ครูนวัตกร 5 มาตรฐาน (Platinum)", minRp: 450, nextRp: 700, color: "#1D4ED8" },
+  { div: 1, name: "Division 1", tier: "ยอดครูวิชาชีพคุรุสภา (Grandmaster)", minRp: 700, nextRp: null, color: "#1E3A8A" },
 ];
 
 function getDivisionForRp(rp: number): DivisionInfo {
@@ -294,12 +295,16 @@ function signChallengeCode(payload: ChallengePayload): string {
     .update(`duel:${b64}`)
     .digest("base64url")
     .slice(0, 16);
-  return `TGAT-${b64}.${sig}`;
+  return `KURU-${b64}.${sig}`;
 }
 
 function verifyChallengeCode(raw: string): ChallengePayload | null {
   const trimmed = String(raw || "").trim();
-  const clean = trimmed.startsWith("TGAT-") ? trimmed.slice(5) : trimmed;
+  const clean = trimmed.startsWith("KURU-")
+    ? trimmed.slice(5)
+    : trimmed.startsWith("TGAT-")
+    ? trimmed.slice(5)
+    : trimmed;
   if (!clean || !clean.includes(".")) return null;
   const idx = clean.lastIndexOf(".");
   const b64 = clean.slice(0, idx);
@@ -351,33 +356,33 @@ function computeSpeedPoints(isCorrect: boolean, elapsedMs: number, extraTimeMs =
   return 500 + Math.round(500 * speedRatio);
 }
 
-// 5-Tier TCAS / วิชาครู 5 มาตรฐาน Exam Opponents
+// 5-Tier Khurusapha Teacher License Exam Opponents (วิชาครู 5 มาตรฐาน)
 const GHOST_OPPONENTS_BY_DIV: Record<number, Array<{ name: string; avatar: string }>> = {
   5: [
-    { name: "DEK70 สายฟิตเริ่มซ้อม", avatar: "🍊" },
-    { name: "น้องม.5 เล็งบัญชี-บริหาร", avatar: "📚" },
-    { name: "สายติว TGAT1 อังกฤษ", avatar: "📝" },
-    { name: "เฟรชชี่ TCAS มือใหม่", avatar: "🎯" },
+    { name: "นิสิตครุศาสตร์ ปี 4 สายฟิต", avatar: "🎓" },
+    { name: "ผู้เรียน ป.บัณฑิต รอบแรก", avatar: "📘" },
+    { name: "สายซ้อมวิชาครู 5 มาตรฐาน", avatar: "📝" },
+    { name: "ครูอัตราจ้างเตรียม B-License", avatar: "🎯" },
   ],
   4: [
-    { name: "DEK69 แม่นอนุกรม TGAT2", avatar: "🔢" },
-    { name: "สายเป๊ะ TGAT3 1.0 เต็ม", avatar: "💡" },
-    { name: "ตัวแทนห้องคิง เตรียมวิศวะ", avatar: "⚙️" },
+    { name: "สายแม่นจรรยาบรรณ 9 ข้อ", avatar: "⚖️" },
+    { name: "สายเป๊ะจิตวิทยา & พัฒนาการ", avatar: "🧠" },
+    { name: "ว่าที่ครู P-License สายไว", avatar: "⚡" },
   ],
   3: [
-    { name: "ตัวเต็งนิเทศ-อักษร รอบ 3", avatar: "⭐" },
-    { name: "DEK69 สายสปีด 50 วิ/ข้อ", avatar: "⚡" },
-    { name: "ท็อปสายศิลป์ อังกฤษ 90+", avatar: "🏅" },
+    { name: "ตัวเต็งผ่าน B-License 60%+", avatar: "⭐" },
+    { name: "สายแม่นหลักสูตร & Active Learning", avatar: "📖" },
+    { name: "สายแข็งวัดผล & วิจัยในชั้นเรียน", avatar: "🏅" },
   ],
   2: [
-    { name: "ว่าที่นิสิตแพทย์ กสพท.", avatar: "🩺" },
-    { name: "ท็อปคะแนน TGAT รวม 85+", avatar: "💎" },
-    { name: "ตัวเต็งบัญชี จุฬา-ธรรมศาสตร์", avatar: "🎓" },
+    { name: "ครูนวัตกร 5 มาตรฐาน", avatar: "💎" },
+    { name: "ท็อปคะแนนวิชาครูคุรุสภา", avatar: "🏛️" },
+    { name: "ตัวเต็งประกันคุณภาพ QA", avatar: "🎖️" },
   ],
   1: [
     { name: "อันดับ 1 ทำเนียบ KuruPro", avatar: "👑" },
-    { name: "น้องบัณฑิต AI (รุ่นพี่ปี 1)", avatar: "🍊" },
-    { name: "แชมป์ TGAT ระดับประเทศ", avatar: "🌟" },
+    { name: "น้องบัณฑิต AI (ติวเตอร์คุรุสภา)", avatar: "🎓" },
+    { name: "แชมป์ใบประกอบวิชาชีพครู", avatar: "🌟" },
   ],
 };
 
@@ -430,11 +435,11 @@ function buildGhostOpponent(playerDiv: number, qs: KuruProQuestion[]) {
   const pick = roster[Math.floor(Math.random() * roster.length)];
 
   const aiProfileByDiv: Record<number, { acc: number; minMs: number; maxMs: number }> = {
-    5: { acc: 0.55, minMs: 4500, maxMs: 12500 },
-    4: { acc: 0.64, minMs: 3900, maxMs: 11000 },
-    3: { acc: 0.73, minMs: 3200, maxMs: 9400 },
-    2: { acc: 0.82, minMs: 2400, maxMs: 7600 },
-    1: { acc: 0.90, minMs: 1800, maxMs: 6000 },
+    5: { acc: 0.55, minMs: 8500, maxMs: 22500 },
+    4: { acc: 0.64, minMs: 7200, maxMs: 19500 },
+    3: { acc: 0.73, minMs: 5800, maxMs: 16500 },
+    2: { acc: 0.82, minMs: 4500, maxMs: 13500 },
+    1: { acc: 0.90, minMs: 3200, maxMs: 10500 },
   };
   const aiCfg = aiProfileByDiv[oppDiv] ?? aiProfileByDiv[5];
 
@@ -443,7 +448,10 @@ function buildGhostOpponent(playerDiv: number, qs: KuruProQuestion[]) {
     const correct = Math.random() < aiCfg.acc;
     let picked = q.answerIndex;
     if (!correct) {
-      const wrongChoices = [0, 1, 2, 3].filter((i) => i !== q.answerIndex);
+      const optCount = Array.isArray(q.options) && q.options.length > 0 ? q.options.length : 5;
+      const wrongChoices = Array.from({ length: optCount }, (_, i) => i).filter(
+        (i) => i !== q.answerIndex
+      );
       picked = wrongChoices[Math.floor(Math.random() * wrongChoices.length)];
     }
     const elapsedMs = Math.floor(aiCfg.minMs + Math.random() * (aiCfg.maxMs - aiCfg.minMs));
@@ -469,17 +477,28 @@ function buildGhostOpponent(playerDiv: number, qs: KuruProQuestion[]) {
 
 function getPoolBySubject(subject: string): readonly KuruProQuestion[] {
   switch (subject) {
+    case "m1_ethics":
     case "tgat1_english":
       return CORE_QUESTIONS.filter(
         (q) => q.category === "M1 บริบทโลกและจรรยาบรรณ"
       );
+    case "m2_psychology":
     case "tgat2_critical_logical":
       return CORE_QUESTIONS.filter(
         (q) => q.category === "M2 จิตวิทยาและการให้คำปรึกษา"
       );
+    case "m3_curriculum":
     case "tgat3_future_workforce":
       return CORE_QUESTIONS.filter(
         (q) => q.category === "M3 หลักสูตร ศาสตร์การสอน และดิจิทัล"
+      );
+    case "m4_assessment":
+      return CORE_QUESTIONS.filter(
+        (q) => q.category === "M4 วัดประเมินผลและวิจัยในชั้นเรียน"
+      );
+    case "m5_qa":
+      return CORE_QUESTIONS.filter(
+        (q) => q.category === "M5 ประกันคุณภาพการศึกษา (QA)"
       );
     default:
       return CORE_QUESTIONS;
@@ -611,14 +630,14 @@ export async function POST(req: NextRequest) {
         );
       }
       const cats = Array.from(new Set(qs.map((q) => q.category)));
-      const subjectLabel = cats.length === 1 ? cats[0] : "รวม 3 พาร์ท วิชาครู 5 มาตรฐาน (TCAS)";
+      const subjectLabel = cats.length === 1 ? cats[0] : "รวม 5 มาตรฐานวิชาครู คุรุสภา";
       const correctCount = ch.p.filter((pts) => pts > 0).length;
 
       return NextResponse.json(
         {
           ok: true,
           challenger: {
-            name: ch.n || "น้องเตรียมสอบ TCAS",
+            name: ch.n || "ผู้เตรียมสอบวิชาครู",
             div: ch.d || 5,
             score: ch.s || 0,
             correctCount,
@@ -686,19 +705,20 @@ export async function POST(req: NextRequest) {
         }
         const friendSteps: OpponentStep[] = selected.map((q, i) => {
           const pts = Math.max(0, Math.min(2400, Number(ch.p[i]) || 0));
-          const elapsedMs = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Number(ch.t[i]) || 6000));
+          const elapsedMs = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Number(ch.t[i]) || 9000));
           const correct = pts > 0;
+          const optCount = Array.isArray(q.options) && q.options.length > 0 ? q.options.length : 5;
           return {
             qId: q.id,
             correct,
-            picked: correct ? q.answerIndex : (q.answerIndex + 1) % 4,
+            picked: correct ? q.answerIndex : (q.answerIndex + 1) % optCount,
             elapsedMs,
             points: pts,
           };
         });
         const friendDiv = Math.max(1, Math.min(5, Number(ch.d) || 5));
         opponentInfo = {
-          name: ch.n || "เพื่อนร่วมสนามสอบ TCAS",
+          name: ch.n || "เพื่อนร่วมสนามสอบวิชาครู",
           avatar: "🤝",
           div: friendDiv,
           tier: getDivisionForRp(DIVISIONS.find((d) => d.div === friendDiv)?.minRp ?? 0).tier,
@@ -750,7 +770,7 @@ export async function POST(req: NextRequest) {
             {
               user_id: user.id,
               display_name:
-                (user.user_metadata?.full_name as string | undefined) || "น้องเตรียมสอบ TCAS",
+                (user.user_metadata?.full_name as string | undefined) || "ผู้เตรียมสอบวิชาครู",
               stats_json: nextStats,
               updated_at: new Date().toISOString(),
             },
@@ -763,7 +783,7 @@ export async function POST(req: NextRequest) {
         {
           ok: true,
           serverNow: Date.now(),
-          autoAdvanceMs: 2500,
+          autoAdvanceMs: AUTO_ADVANCE_REVIEW_MS,
           matchToken,
           timeLimitMs: QUESTION_TIME_LIMIT_MS,
           timeBoostExtraMs: TIME_BOOST_EXTRA_MS,
@@ -814,7 +834,10 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      const wrongIndices = [0, 1, 2, 3].filter((idx) => idx !== q.answerIndex);
+      const optCount = Array.isArray(q.options) && q.options.length > 0 ? q.options.length : 5;
+      const wrongIndices = Array.from({ length: optCount }, (_, idx) => idx).filter(
+        (idx) => idx !== q.answerIndex
+      );
       const hintSeed = crypto
         .createHmac("sha256", getSigningKey())
         .update(`hint:${token.mid || token.createdAt}:${q.id}`)
@@ -825,17 +848,17 @@ export async function POST(req: NextRequest) {
         .sort((a, b) => a - b);
 
       const quips = [
-        "น้องบัณฑิตตัดช้อยส์หลอกออกให้ 2 ข้อแล้วน้อง! เหลือ 2 ตัวเลือกสำคัญ จับคีย์เวิร์ดให้แม่นแล้วกดเลย!",
-        "ข้อนี้ช้อยส์หลอกเนียนมาก พี่ตัดตัวลวงออก 2 ตัวให้แล้วครับ เทียบความต่างของ 2 ข้อที่เหลือแล้วลุยเลย!",
-        "ใช้ตัวช่วย 50:50 เรียบร้อย! ดูบริบทในโจทย์ TGAT ให้ชัดก่อนหมดเวลานะน้อง!",
-        "น้องบัณฑิตคัดตัวลวงออกให้ 2 ข้อแล้วครับ เลือกช้อยส์ที่ตรงประเด็นและได้คะแนนเต็มที่สุดเลย!",
+        "น้องบัณฑิตตัดช้อยส์หลอกออกให้เหลือ 2 ตัวเลือกสำคัญแล้วครับ จับคีย์เวิร์ดให้แม่นแล้วกดเลย!",
+        "ข้อนี้ช้อยส์หลอกคุรุสภาเนียนมาก น้องบัณฑิตตัดตัวลวงออกให้แล้วครับ เทียบ 2 ข้อที่เหลือแล้วลุยเลย!",
+        "ใช้ตัวช่วย 50:50 เรียบร้อย! ดูหลักวิชาชีพครู 5 มาตรฐานให้ชัดก่อนหมดเวลานะครับ!",
+        "น้องบัณฑิตคัดตัวลวงออกให้เหลือ 2 ข้อแล้วครับ เลือกช้อยส์ที่ตรงหลักจรรยาบรรณและศาสตร์การสอนที่สุดเลย!",
       ];
       const quip = quips[hintSeed[1] % quips.length];
 
       const rawRef = (q.legalRef || "").trim();
       const clueText = rawRef
         ? `แนวข้อสอบจุดโฟกัส: ${rawRef.slice(0, 96)}`
-        : `โฟกัสคีย์เวิร์ดหลักของพาร์ท ${q.category || "วิชาครู 5 มาตรฐาน"} แล้วเทียบ 2 ตัวเลือกที่เหลือครับ`;
+        : `โฟกัสคีย์เวิร์ดหลักของมาตรฐาน ${q.category || "วิชาครู 5 มาตรฐาน"} แล้วเทียบ 2 ตัวเลือกที่เหลือครับ`;
 
       return NextResponse.json(
         {
@@ -967,23 +990,32 @@ export async function POST(req: NextRequest) {
       const correctPct = isHard ? 43 + (seed[0] % 15) : 56 + (seed[0] % 17);
       const remaining = 100 - correctPct;
 
-      const wrongIndices = [0, 1, 2, 3].filter((i) => i !== q.answerIndex);
+      const optCount = Array.isArray(q.options) && q.options.length > 0 ? q.options.length : 5;
+      const wrongIndices = Array.from({ length: optCount }, (_, i) => i).filter(
+        (i) => i !== q.answerIndex
+      );
       const distractorPos = seed[1] % wrongIndices.length;
       const decoyIdx = wrongIndices[distractorPos];
       const others = wrongIndices.filter((i) => i !== decoyIdx);
 
       const decoyShare = isHard
-        ? Math.min(remaining - 6, Math.max(18, Math.round(remaining * (0.52 + (seed[2] % 16) / 100))))
-        : Math.min(remaining - 6, Math.max(10, Math.round(remaining * (0.42 + (seed[2] % 16) / 100))));
-      const tail = Math.max(2, remaining - decoyShare);
-      const otherA = Math.max(1, Math.round(tail * (0.4 + (seed[3] % 25) / 100)));
-      const otherB = Math.max(1, tail - otherA);
+        ? Math.min(remaining - others.length * 2, Math.max(16, Math.round(remaining * (0.48 + (seed[2] % 14) / 100))))
+        : Math.min(remaining - others.length * 2, Math.max(10, Math.round(remaining * (0.40 + (seed[2] % 14) / 100))));
+      let tail = Math.max(others.length, remaining - decoyShare);
 
-      const percentages = [0, 0, 0, 0];
+      const percentages = new Array<number>(optCount).fill(0);
       percentages[q.answerIndex] = correctPct;
       percentages[decoyIdx] = decoyShare;
-      percentages[others[0]] = otherA;
-      percentages[others[1]] = otherB;
+      for (let oi = 0; oi < others.length; oi++) {
+        if (oi === others.length - 1) {
+          percentages[others[oi]] = Math.max(1, tail);
+        } else {
+          const slice = Math.max(1, Math.round(tail * (0.3 + ((seed[3 + oi] || 11) % 25) / 100)));
+          const safeSlice = Math.min(slice, Math.max(1, tail - (others.length - 1 - oi)));
+          percentages[others[oi]] = safeSlice;
+          tail = Math.max(1, tail - safeSlice);
+        }
+      }
       const sum = percentages.reduce((a, b) => a + b, 0);
       if (sum !== 100) {
         percentages[q.answerIndex] += 100 - sum;
@@ -991,8 +1023,8 @@ export async function POST(req: NextRequest) {
 
       const sampleSize = 220 + (seed[4] % 380);
       const note = isHard
-        ? `ผลโหวตเพื่อน DEK69-71 จำนวน ${sampleSize} คน (ข้อนี้ช้อยส์หลอกใกล้เคียง เช็กให้ชัวร์ก่อนกดนะ!)`
-        : `ผลโหวตเพื่อนร่วมสอบ TCAS ในระบบ KuruPro จำนวน ${sampleSize} คน`;
+        ? `ผลโหวตผู้เตรียมสอบใบประกอบวิชาชีพครู จำนวน ${sampleSize} คน (ข้อนี้ช้อยส์หลอกใกล้เคียง เช็กให้ชัวร์ก่อนกดครับ!)`
+        : `ผลโหวตผู้เตรียมสอบวิชาครู 5 มาตรฐาน ในระบบ KuruPro จำนวน ${sampleSize} คน`;
 
       return NextResponse.json(
         {
@@ -1334,14 +1366,14 @@ export async function POST(req: NextRequest) {
       const rawPlayerName = String(
         body.playerName ||
           (user?.user_metadata?.full_name as string | undefined) ||
-          "น้องเตรียมสอบ TCAS"
+          "ผู้เตรียมสอบวิชาครู"
       )
         .replace(" (คุณเอง)", "")
         .trim()
         .slice(0, 18);
 
       const challengeCode = signChallengeCode({
-        n: rawPlayerName || "น้องเตรียมสอบ TCAS",
+        n: rawPlayerName || "ผู้เตรียมสอบวิชาครู",
         d: nextDiv.div,
         q: token.qIds,
         t: playerTimes,

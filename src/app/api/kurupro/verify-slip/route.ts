@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. Parse FormData & Validate Plan (129 / 299 / 499 THB) + Image Binary
+    // 2. Parse FormData & Validate Plan (99 / 199 / 399 THB) + Image Binary
     const formData = await req.formData().catch(() => null);
     if (!formData) {
       return NextResponse.json(
@@ -85,7 +85,7 @@ export async function POST(req: NextRequest) {
           success: false,
           verified: false,
           status: "invalid_plan",
-          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือกแพ็กเกจใหม่อีกครั้งครับ",
+          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือกแพ็กเกจ 99 ฿, 199 ฿ หรือ 399 ฿ ใหม่อีกครั้งครับ",
         },
         { status: 400, headers: RESPONSE_HEADERS }
       );
@@ -164,7 +164,7 @@ export async function POST(req: NextRequest) {
       userId: verifyUserId,
       itemTitle: ebookPlan
         ? `KuruPro ${ebookPlan.label}`
-        : `KuruPro ${plan!.label} (${plan!.days} วัน — สนามซ้อมสอบ วิชาครู 5 มาตรฐาน เข้ามหาวิทยาลัย TCAS)`,
+        : `KuruPro ${plan!.label} (${plan!.days} วัน — สนามซ้อมสอบใบประกอบวิชาชีพครู คุรุสภา วิชาครู 5 มาตรฐาน)`,
       baseAmount: ebookPlan ? ebookPlan.priceThb : plan!.priceThb,
       vipAmount: 0,
       isVipSelected: false,
@@ -269,7 +269,7 @@ export async function POST(req: NextRequest) {
             transRef: verification.transRef || "",
             bankName: verification.bankName || "",
             actualSlipAmount: verification.actualSlipAmount || ebookPlan.priceThb,
-            message: `📚 ปลดล็อก E-Book คัมภีร์ดักหลอก วิชาครู 5 มาตรฐาน ครบ 400 ข้อตลอดชีพเรียบร้อยแล้วครับ! อ่านบนเว็บ + พิมพ์/เซฟลง GoodNotes ได้ทันทีเลยครับ 🍊`,
+            message: `📚 ปลดล็อก E-Book คัมภีร์ดักหลอก วิชาครู 5 มาตรฐาน คุรุสภา ครบตลอดชีพเรียบร้อยแล้วครับ! อ่านบนเว็บ + พิมพ์/เซฟลง GoodNotes ได้ทันทีเลยครับ 🎓`,
           },
           { status: 200, headers: RESPONSE_HEADERS }
         );
@@ -349,12 +349,15 @@ export async function POST(req: NextRequest) {
           plan: plan!.id,
           is_pro: true,
           pro_expires_at: nextProExpiresAt,
+          proExpiresAt: nextProExpiresAt,
           pro_days_left: proDaysLeft,
+          proDaysLeft: proDaysLeft,
           pro_card_tier: proCardTier,
+          cardTier: proCardTier,
           transRef: verification.transRef || "",
           bankName: verification.bankName || "",
           actualSlipAmount: verification.actualSlipAmount || plan!.priceThb,
-          message: `🍊 ขอบคุณที่สมัคร KuruPro ${plan!.label} ครับ! เปิดสิทธิ์ซ้อมไม่อั้น 400 ข้อ + Full Mock 100 ข้อ / 90 นาที (คิดคะแนนเต็ม 100 แยก 3 พาร์ท) + ดวล 1v1 ไม่อั้นให้แล้ว (คงเหลือ ${proDaysLeft ?? plan!.days} วัน) ขอให้สอบติดคณะในฝัน TCAS รอบเดียวเลยครับ!`,
+          message: `🎓 ขอบคุณที่สมัคร KuruPro ${plan!.label} ครับ! เปิดสิทธิ์ซ้อมไม่อั้น 300 ข้อ 5 มาตรฐาน (5 ตัวเลือก ก–จ) + Full Mock 100 ข้อ / 180 นาที + ดวล 1v1 ไม่อั้นให้แล้ว (คงเหลือ ${proDaysLeft ?? plan!.days} วัน) ขอให้สอบผ่านคว้าใบประกอบวิชาชีพครู B-License รอบเดียวเลยครับ!`,
         },
         { status: 200, headers: RESPONSE_HEADERS }
       );

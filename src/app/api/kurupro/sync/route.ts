@@ -89,7 +89,7 @@ export async function GET(request: NextRequest) {
       (user.user_metadata?.full_name as string | undefined) ||
       (user.user_metadata?.name as string | undefined) ||
       user.email?.split("@")[0] ||
-      "น้องเตรียมสอบ TCAS";
+      "ผู้เตรียมสอบวิชาครู";
     const avatarUrl =
       (user.user_metadata?.avatar_url as string | undefined) ||
       (user.user_metadata?.picture as string | undefined) ||

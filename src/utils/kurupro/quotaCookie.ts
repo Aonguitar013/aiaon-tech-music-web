@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import type { NextRequest, NextResponse } from "next/server";
 
 export const GUEST_QUOTA_COOKIE_NAME = "kurupro_gq";
-export const GUEST_DAILY_SINGLE_LIMIT = 5;
+export const GUEST_DAILY_SINGLE_LIMIT = 3;
 export const FREE_DAILY_SINGLE_LIMIT = 15;
 export const GUEST_DAILY_TRIAL_MOCK_LIMIT = 20;
 export const GUEST_LIVE_ROOM_MAX_MATCHES = 1;
