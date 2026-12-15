@@ -27,7 +27,7 @@ import {
   DEMO_OMR_EXAM,
   THAI_CHOICE_LABELS,
   type ChoiceKey,
-  type OmrQuestion,
+  type PublicOmrQuestion,
 } from "@/data/omrDemoExam";
 
 type ExamPhase = "lobby" | "active" | "submitted";
@@ -44,8 +44,6 @@ interface PreparedQuestion {
   topic: string;
   prompt: string;
   choices: ShuffledChoice[];
-  correctKey: ChoiceKey;
-  explanation: string;
 }
 
 interface FocusIncident {
@@ -71,7 +69,7 @@ interface SavedOmrSession {
   endAt: number;
 }
 
-const STORAGE_KEY = `aiaon_omr_session_${DEMO_OMR_EXAM.roomCode}`;
+const STORAGE_KEY = "aiaon_omr_session_sh23102";
 
 const CHOICE_KEYS: ChoiceKey[] = ["A", "B", "C", "D"];
 
@@ -85,7 +83,7 @@ function shuffleArray<T>(items: T[]): T[] {
 }
 
 function prepareQuestions(
-  rawQuestions: OmrQuestion[],
+  rawQuestions: PublicOmrQuestion[],
   shuffleQuestions: boolean,
   shuffleChoices: boolean
 ): PreparedQuestion[] {
@@ -93,18 +91,11 @@ function prepareQuestions(
 
   return orderedQuestions.map((q, idx) => {
     const orderedChoices = shuffleChoices ? shuffleArray(q.choices) : [...q.choices];
-    let correctKey: ChoiceKey = "A";
-    const mappedChoices: ShuffledChoice[] = orderedChoices.map((ch, cIdx) => {
-      const key = CHOICE_KEYS[cIdx];
-      if (ch.id === q.correctChoiceId) {
-        correctKey = key;
-      }
-      return {
-        key,
-        id: ch.id,
-        text: ch.text,
-      };
-    });
+    const mappedChoices: ShuffledChoice[] = orderedChoices.map((ch, cIdx) => ({
+      key: CHOICE_KEYS[cIdx],
+      id: ch.id,
+      text: ch.text,
+    }));
 
     return {
       index: idx,
@@ -112,8 +103,6 @@ function prepareQuestions(
       topic: q.topic,
       prompt: q.prompt,
       choices: mappedChoices,
-      correctKey,
-      explanation: q.explanation,
     };
   });
 }
@@ -182,19 +171,20 @@ function playPencilShadeSound(audioCtxRef: React.MutableRefObject<AudioContext |
 
 export function OmrExamRoomClient() {
   // --- Lobby / Student Profile State ---
-  const [roomCode, setRoomCode] = useState(DEMO_OMR_EXAM.roomCode);
+  const [roomCode, setRoomCode] = useState("");
   const [classroom, setClassroom] = useState("ม.3/1");
   const [studentNumber, setStudentNumber] = useState("");
   const [studentId, setStudentId] = useState("");
   const [studentName, setStudentName] = useState("");
   const [acceptedRules, setAcceptedRules] = useState(true);
   const [formError, setFormError] = useState("");
+  const [isVerifyingAccess, setIsVerifyingAccess] = useState(false);
+  const [isUnlocking, setIsUnlocking] = useState(false);
 
   // --- Exam Security Settings (Managed by Teacher Console / Exam Config) ---
   const enableShuffle = true;
   const enableFocusGuard = true;
   const enablePencilSound = true;
-  const showAnswersAfterSubmit = DEMO_OMR_EXAM.showAnswersAfterSubmit;
 
   // --- Active Exam State ---
   const [phase, setPhase] = useState<ExamPhase>("lobby");
@@ -253,7 +243,7 @@ export function OmrExamRoomClient() {
           setSavedSession(saved);
           // If the session was already locked (3/3 strikes), enforce lock immediately
           if (saved.isLocked) {
-            setRoomCode(saved.roomCode || DEMO_OMR_EXAM.roomCode);
+            setRoomCode(saved.roomCode || "");
             setClassroom(saved.classroom || "ม.3/1");
             setStudentNumber(saved.studentNumber || "");
             setStudentId(saved.studentId || "");
@@ -286,7 +276,7 @@ export function OmrExamRoomClient() {
       setSavedSession(null);
       return;
     }
-    setRoomCode(savedSession.roomCode || DEMO_OMR_EXAM.roomCode);
+    setRoomCode(savedSession.roomCode || "");
     setClassroom(savedSession.classroom || "ม.3/1");
     setStudentNumber(savedSession.studentNumber || "");
     setStudentId(savedSession.studentId || "");
@@ -366,7 +356,7 @@ export function OmrExamRoomClient() {
     }
   }, [phase]);
 
-  const totalQuestions = questions.length || DEMO_OMR_EXAM.questions.length;
+  const totalQuestions = questions.length || DEMO_OMR_EXAM.questionCount;
   const answeredCount = Object.keys(answers).length;
   const flaggedCount = Object.values(flagged).filter(Boolean).length;
   const currentQuestion = questions[currentIdx];
@@ -611,12 +601,12 @@ export function OmrExamRoomClient() {
     };
   }, [phase, enableFocusGuard, recordFocusLoss]);
 
-  // --- Start Exam ---
-  const handleStartExam = (e: React.FormEvent) => {
+  // --- Start Exam (Zero-Trust Server Passcode Verification) ---
+  const handleStartExam = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanedCode = roomCode.trim().toUpperCase();
     if (!cleanedCode) {
-      setFormError("กรุณากรอกรหัสห้องสอบ");
+      setFormError("กรุณากรอกรหัสเข้าห้องสอบที่ครูแจ้งหน้าห้อง");
       return;
     }
     if (!studentNumber.trim()) {
@@ -636,33 +626,63 @@ export function OmrExamRoomClient() {
       return;
     }
 
-    // Dismiss mobile keyboard cleanly before entering exam screen
+    // Dismiss mobile keyboard cleanly before verifying & entering exam screen
     if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
 
     setFormError("");
-    const prepared = prepareQuestions(DEMO_OMR_EXAM.questions, enableShuffle, enableShuffle);
-    setQuestions(prepared);
-    setCurrentIdx(0);
-    setAnswers({});
-    setFlagged({});
-    setIncidents([]);
-    setLatestWarning(null);
-    setIsLocked(false);
-    setTeacherPinInput("");
-    setPinError("");
-    const now = Date.now();
-    const durationSec = DEMO_OMR_EXAM.durationMinutes * 60;
-    setSecondsLeft(durationSec);
-    setStartedAt(now);
-    setEndAt(now + durationSec * 1000);
-    setSubmittedAt(null);
-    setRestoredFromSave(false);
-    leaveTimestampRef.current = null;
-    lastIncidentAtRef.current = 0;
-    setPhase("active");
-    void requestFullscreenSafe();
+    setIsVerifyingAccess(true);
+
+    try {
+      const res = await fetch("/api/exam/access", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          roomCode: cleanedCode,
+          classroom,
+          studentNumber: studentNumber.trim(),
+          studentId: studentId.trim(),
+          studentName: studentName.trim(),
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        questions?: PublicOmrQuestion[];
+        error?: string;
+      };
+
+      if (!res.ok || !data.ok || !Array.isArray(data.questions) || data.questions.length === 0) {
+        setFormError(data.error || "รหัสเข้าห้องสอบไม่ถูกต้อง กรุณารอรหัสจากครูผู้สอนหน้าห้อง");
+        return;
+      }
+
+      const prepared = prepareQuestions(data.questions, enableShuffle, enableShuffle);
+      setQuestions(prepared);
+      setCurrentIdx(0);
+      setAnswers({});
+      setFlagged({});
+      setIncidents([]);
+      setLatestWarning(null);
+      setIsLocked(false);
+      setTeacherPinInput("");
+      setPinError("");
+      const now = Date.now();
+      const durationSec = DEMO_OMR_EXAM.durationMinutes * 60;
+      setSecondsLeft(durationSec);
+      setStartedAt(now);
+      setEndAt(now + durationSec * 1000);
+      setSubmittedAt(null);
+      setRestoredFromSave(false);
+      leaveTimestampRef.current = null;
+      lastIncidentAtRef.current = 0;
+      setPhase("active");
+      void requestFullscreenSafe();
+    } catch {
+      setFormError("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์เพื่อตรวจรหัสได้ กรุณาลองใหม่อีกครั้ง");
+    } finally {
+      setIsVerifyingAccess(false);
+    }
   };
 
   // --- Shade OMR Bubble ---
@@ -687,34 +707,45 @@ export function OmrExamRoomClient() {
     }));
   };
 
-  // --- Unlock by Teacher PIN ---
-  const handleTeacherUnlock = (e: React.FormEvent) => {
+  // --- Unlock by Teacher PIN (Verified Server-Side) ---
+  const handleTeacherUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (teacherPinInput.trim() === DEMO_OMR_EXAM.teacherUnlockPin) {
-      setIsLocked(false);
-      setTeacherPinInput("");
-      setPinError("");
-      leaveTimestampRef.current = null;
-      lastIncidentAtRef.current = Date.now();
-    } else {
-      setPinError("รหัสครูผู้คุมสอบไม่ถูกต้อง กรุณาติดต่อครูผู้คุมสอบ");
+    if (!teacherPinInput.trim()) {
+      setPinError("กรุณากรอกรหัสครูผู้คุมสอบ");
+      return;
+    }
+    setIsUnlocking(true);
+    setPinError("");
+    try {
+      const res = await fetch("/api/exam/unlock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin: teacherPinInput.trim() }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (res.ok && data.ok) {
+        setIsLocked(false);
+        setTeacherPinInput("");
+        setPinError("");
+        leaveTimestampRef.current = null;
+        lastIncidentAtRef.current = Date.now();
+      } else {
+        setPinError(data.error || "รหัสครูผู้คุมสอบไม่ถูกต้อง กรุณาติดต่อครูผู้คุมสอบ");
+      }
+    } catch {
+      setPinError("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาลองใหม่");
+    } finally {
+      setIsUnlocking(false);
     }
   };
 
-  // --- Score Calculation ---
+  // --- Elapsed Time Summary (Score is graded strictly server-side) ---
   const scoreSummary = useMemo(() => {
-    let correct = 0;
-    questions.forEach((q) => {
-      if (answers[q.index] === q.correctKey) {
-        correct += 1;
-      }
-    });
     const elapsedSec =
       startedAt && submittedAt ? Math.max(1, Math.round((submittedAt - startedAt) / 1000)) : 0;
     return {
-      correct,
-      total: questions.length,
-      percent: questions.length ? Math.round((correct / questions.length) * 100) : 0,
+      answered: Object.keys(answers).length,
+      total: questions.length || DEMO_OMR_EXAM.questionCount,
       elapsedSec,
     };
   }, [questions, answers, startedAt, submittedAt]);
@@ -970,7 +1001,7 @@ export function OmrExamRoomClient() {
                 <div className="rounded-2xl bg-[#F6F9FE] border border-[#DCEBFC] p-3 text-center">
                   <p className="text-[11px] font-semibold text-slate-500">จำนวนข้อสอบ</p>
                   <p className="text-lg sm:text-xl font-bold text-[#0074E0] mt-0.5">
-                    {DEMO_OMR_EXAM.questions.length} ข้อ
+                    {DEMO_OMR_EXAM.questionCount} ข้อ
                   </p>
                   <p className="text-[10px] text-slate-500">ปรนัย 4 ตัวเลือก</p>
                 </div>
@@ -1075,7 +1106,7 @@ export function OmrExamRoomClient() {
                       type="text"
                       value={roomCode}
                       onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
-                      placeholder="MUS302"
+                      placeholder="รหัสจากครู"
                       maxLength={12}
                       className="w-full h-11 px-3 rounded-xl border border-[#DCEBFC] bg-[#F6F9FE] text-[#0C448D] text-base font-bold tracking-wider uppercase focus:bg-white focus:border-[#0074E0] focus:outline-none"
                     />
@@ -1175,10 +1206,15 @@ export function OmrExamRoomClient() {
 
                 <button
                   type="submit"
-                  className="btn-porcelain-blue w-full py-3.5 px-6 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2"
+                  disabled={isVerifyingAccess}
+                  className="btn-porcelain-blue w-full py-3.5 px-6 rounded-2xl disabled:opacity-60 font-bold text-sm sm:text-base flex items-center justify-center gap-2"
                 >
                   <Maximize2 className="w-5 h-5" />
-                  <span>เปิดข้อสอบ & เริ่มจับเวลา ({DEMO_OMR_EXAM.durationMinutes} นาที)</span>
+                  <span>
+                    {isVerifyingAccess
+                      ? "กำลังตรวจสอบรหัสเข้าห้องสอบ..."
+                      : `เปิดข้อสอบ & เริ่มจับเวลา (${DEMO_OMR_EXAM.durationMinutes} นาที)`}
+                  </span>
                 </button>
               </div>
             </div>
@@ -1668,10 +1704,11 @@ export function OmrExamRoomClient() {
 
                   <button
                     type="submit"
-                    className="btn-porcelain-blue w-full py-3 rounded-2xl font-bold text-sm inline-flex items-center justify-center gap-2"
+                    disabled={isUnlocking}
+                    className="btn-porcelain-blue w-full py-3 rounded-2xl disabled:opacity-60 font-bold text-sm inline-flex items-center justify-center gap-2"
                   >
                     <Unlock className="w-4 h-4" />
-                    <span>ครูปลดล็อกให้ทำสอบต่อ</span>
+                    <span>{isUnlocking ? "กำลังตรวจสอบรหัส..." : "ครูปลดล็อกให้ทำสอบต่อ"}</span>
                   </button>
                 </form>
 
@@ -1784,15 +1821,11 @@ export function OmrExamRoomClient() {
             {/* Key Metrics */}
             <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
               <div className="rounded-2xl bg-[#F6F9FE] border border-[#DCEBFC] p-3.5 sm:p-4 text-center">
-                <p className="text-[11px] sm:text-xs text-slate-500 font-medium">คะแนนที่ได้</p>
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium">จำนวนที่ฝน</p>
                 <p className="text-xl sm:text-3xl font-bold text-[#0074E0] mt-1">
-                  {showAnswersAfterSubmit
-                    ? `${scoreSummary.correct}/${scoreSummary.total}`
-                    : "บันทึกแล้ว"}
+                  {scoreSummary.answered}/{scoreSummary.total}
                 </p>
-                {showAnswersAfterSubmit && (
-                  <p className="text-xs font-semibold text-[#0C448D]">{scoreSummary.percent}%</p>
-                )}
+                <p className="text-[11px] text-slate-500">บันทึกแล้ว</p>
               </div>
 
               <div className="rounded-2xl bg-[#F6F9FE] border border-[#DCEBFC] p-3.5 sm:p-4 text-center">
@@ -1851,58 +1884,13 @@ export function OmrExamRoomClient() {
               )}
             </div>
 
-            {/* Optional Answer Review */}
-            {showAnswersAfterSubmit ? (
-              <div className="space-y-3">
-                <h2 className="text-sm font-bold text-[#0C448D]">เฉลยและคำอธิบายรายข้อ</h2>
-                <div className="space-y-2.5">
-                  {questions.map((q) => {
-                    const userChoice = answers[q.index];
-                    const isRight = userChoice === q.correctKey;
-                    return (
-                      <div
-                        key={q.originalId}
-                        className={`rounded-2xl border p-4 text-sm space-y-1.5 ${
-                          isRight
-                            ? "bg-[#EFF6FF]/65 border-[#DCEBFC]"
-                            : "bg-red-50/55 border-red-200"
-                        }`}
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <p className="font-semibold text-slate-900">
-                            ข้อ {q.index + 1}. {q.prompt}
-                          </p>
-                          <span
-                            className={`shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold ${
-                              isRight
-                                ? "bg-[#0074E0] text-white"
-                                : "bg-[#EF1018] text-white"
-                            }`}
-                          >
-                            {isRight ? "ถูก" : "ผิด"}
-                          </span>
-                        </div>
-                        <p className="text-xs text-slate-600">
-                          คำตอบที่ฝน:{" "}
-                          <b>{userChoice ? THAI_CHOICE_LABELS[userChoice] : "ไม่ได้ฝน"}</b> • เฉลย:{" "}
-                          <b className="text-[#0074E0]">{THAI_CHOICE_LABELS[q.correctKey]}</b>
-                        </p>
-                        <p className="text-xs text-slate-700 bg-white/90 rounded-xl p-2.5 border border-[#DCEBFC]">
-                          💡 {q.explanation}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            ) : (
-              <div className="rounded-2xl bg-[#F6F9FE] border border-[#DCEBFC] p-4 space-y-1.5 text-xs text-[#0C448D]">
-                <p className="font-bold">✅ {DEMO_OMR_EXAM.confirmationMessage}</p>
-                <p className="text-slate-600">
-                  🔒 ระบบซ่อนคะแนนและเฉลยไว้ชั่วคราวจนกว่าจะสอบครบทั้ง 7 ห้อง (ม.3/1 – ม.3/7)
-                </p>
-              </div>
-            )}
+            {/* Official Confirmation Message (Zero-Trust: answers & scores stay server-side) */}
+            <div className="rounded-2xl bg-[#F6F9FE] border border-[#DCEBFC] p-4 space-y-1.5 text-xs text-[#0C448D]">
+              <p className="font-bold">✅ {DEMO_OMR_EXAM.confirmationMessage}</p>
+              <p className="text-slate-600">
+                🔒 ระบบตรวจคะแนนฝั่งเซิร์ฟเวอร์และซ่อนเฉลยไว้ชั่วคราวจนกว่าจะสอบครบทุกห้องเรียน
+              </p>
+            </div>
 
             {/* Actions */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-[#DCEBFC]">

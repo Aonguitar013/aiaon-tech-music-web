@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { DEMO_OMR_EXAM } from "@/data/omrDemoExam";
+import { SERVER_OMR_QUESTIONS } from "@/data/omrExamBank.server";
 
 interface FocusIncidentPayload {
   id: number;
@@ -57,7 +58,7 @@ export async function POST(request: NextRequest) {
     let part1Score = 0;
     let part2Score = 0;
 
-    DEMO_OMR_EXAM.questions.forEach((q, idx) => {
+    SERVER_OMR_QUESTIONS.forEach((q, idx) => {
       const chosenId = answersMap[q.id];
       if (chosenId && chosenId === q.correctChoiceId) {
         totalScore += 1;
