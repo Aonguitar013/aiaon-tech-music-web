@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Song Form Lab V2.0 PRO — สตูดิโอสาธิตโครงสร้างบทเพลงสด | ศ23102 ม.3 ญ.ว.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --yw-blue: #0468ef;
+      --yw-sky: #15bcfe;
+      --yw-navy: #0b2545;
+      --yw-red: #c92026;
+      --yw-gold: #efbe2d;
+      --yw-cream: #fffdf5;
+      --surface: #ffffff;
+      --border: #dbe7f5;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: 'Prompt', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--yw-cream) 0%, #eff5fc 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--yw-navy) 0%, var(--yw-blue) 62%, var(--yw-sky) 100%);
+      color: #fff;
+      padding: 14px 20px;
+      box-shadow: 0 8px 24px rgba(4, 104, 239, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pro-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--yw-gold);
+      color: var(--yw-navy);
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand p { font-size: 0.8rem; opacity: 0.9; }
+
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Mode Tabs */
+    .mode-nav {
+      max-width: 1320px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--yw-navy);
+      padding: 11px 20px;
+      border-radius: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+      box-shadow: 0 4px 12px rgba(11, 37, 69, 0.04);
+    }
+
+    .tab-btn:hover { border-color: var(--yw-blue); color: var(--yw-blue); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--yw-navy), var(--yw-blue));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(4, 104, 239, 0.25);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; gap: 18px; }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: none;
+      border-radius: 14px;
+      padding: 9px 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:focus-visible { outline: 3px solid var(--yw-gold); outline-offset: 2px; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--yw-red), #e03137);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(201, 32, 38, 0.3);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, var(--yw-blue), var(--yw-sky));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(4, 104, 239, 0.25);
+    }
+
+    .btn-navy {
+      background: var(--yw-navy);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: var(--yw-gold);
+      color: var(--yw-navy);
+      box-shadow: 0 4px 12px rgba(239, 190, 45, 0.28);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.26); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--yw-navy);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover { border-color: var(--yw-blue); color: var(--yw-blue); }
+
+    /* Container & Cards */
+    .container {
+      max-width: 1320px;
+      margin: 16px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 18px 22px;
+      box-shadow: 0 10px 28px rgba(11, 37, 69, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--yw-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Presets & Mood Bar */
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .preset-btn {
+      font-family: inherit;
+      background: #f8fbff;
+      border: 1.5px solid var(--border);
+      color: var(--yw-navy);
+      padding: 9px 15px;
+      border-radius: 15px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn:hover { border-color: var(--yw-blue); background: #eef6ff; }
+    .preset-btn.active {
+      background: linear-gradient(135deg, var(--yw-blue), var(--yw-sky));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(4, 104, 239, 0.25);
+    }
+
+    .mood-toggle {
+      display: inline-flex;
+      background: #eef4fc;
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .mood-btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mood-btn.active-major {
+      background: var(--yw-gold);
+      color: var(--yw-navy);
+      box-shadow: 0 3px 10px rgba(239, 190, 45, 0.35);
+    }
+
+    .mood-btn.active-minor {
+      background: var(--yw-navy);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(11, 37, 69, 0.3);
+    }
+
+    /* Transport + Live Mixer */
+    .transport-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #f8fbff, #fff9eb);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .transport-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .bpm-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--yw-navy);
+      background: #fff;
+      padding: 7px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .bpm-control input[type="range"] { accent-color: var(--yw-blue); width: 100px; }
+
+    /* Live Mixer Strip (Feature 1) */
+    .mixer-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .mixer-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .mixer-ch {
+      background: #f8fbff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+
+    .mixer-ch.muted {
+      opacity: 0.5;
+      background: #f1f5f9;
+      border-style: dashed;
+    }
+
+    .mixer-ch.soloed {
+      border-color: var(--yw-gold);
+      background: #fffbeb;
+      box-shadow: 0 0 0 2px rgba(239, 190, 45, 0.35);
+    }
+
+    .ch-info { font-weight: 700; font-size: 0.88rem; color: var(--yw-navy); }
+    .ch-btns { display: flex; gap: 4px; }
+
+    .ch-pill {
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--yw-navy);
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .ch-pill.is-mute { background: var(--yw-red); color: #fff; border-color: var(--yw-red); }
+    .ch-pill.is-solo { background: var(--yw-gold); color: var(--yw-navy); border-color: #d97706; }
+
+    /* Timeline Blocks */
+    .timeline-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 96px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 20px;
+      align-items: stretch;
+    }
+
+    .block-item {
+      position: relative;
+      min-width: 120px;
+      flex: 1 1 128px;
+      max-width: 195px;
+      border-radius: 18px;
+      padding: 11px 12px 10px;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+      user-select: none;
+    }
+
+    .block-item:hover { transform: translateY(-2px); }
+
+    .block-item.playing {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 0 0 4px var(--yw-gold), 0 12px 24px rgba(11, 37, 69, 0.28);
+      z-index: 5;
+    }
+
+    .block-item.selected {
+      outline: 3px solid var(--yw-navy);
+      outline-offset: 2px;
+    }
+
+    .block-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .block-step {
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .block-name { font-size: 0.98rem; font-weight: 800; line-height: 1.15; }
+    .block-sub { font-size: 0.72rem; opacity: 0.92; }
+    .block-lyric-badge {
+      font-size: 0.68rem;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .block-controls { display: flex; gap: 4px; margin-top: 3px; }
+    .mini-btn {
+      border: none;
+      background: rgba(11, 37, 69, 0.28);
+      color: #fff;
+      border-radius: 8px;
+      width: 24px;
+      height: 24px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .mini-btn:hover { background: rgba(11, 37, 69, 0.55); }
+
+    /* Section Color Palette (Y.W. Safe — ZERO GREEN) */
+    .sec-intro      { background: linear-gradient(135deg, #0b2545, #1e40af); }
+    .sec-verse      { background: linear-gradient(135deg, #0468ef, #15bcfe); }
+    .sec-prechorus  { background: linear-gradient(135deg, #d97706, #efbe2d); color: #0b2545; }
+    .sec-prechorus .mini-btn { background: rgba(11, 37, 69, 0.16); color: #0b2545; }
+    .sec-chorus     { background: linear-gradient(135deg, #c92026, #f43f5e); }
+    .sec-bridge     { background: linear-gradient(135deg, #6d28d9, #a855f7); }
+    .sec-solo       { background: linear-gradient(135deg, #c2410c, #fb923c); }
+    .sec-outro      { background: linear-gradient(135deg, #334155, #64748b); }
+    .sec-buildup    { background: linear-gradient(135deg, #b45309, #f59e0b); }
+    .sec-drop       { background: linear-gradient(135deg, #991b1b, #e11d48); }
+    .sec-breakdown  { background: linear-gradient(135deg, #4338ca, #6366f1); }
+    .sec-repeat     { background: repeating-linear-gradient(135deg, #0b2545 0 12px, #1e3a8a 12px 24px); border: 2px solid var(--yw-gold); }
+
+    .block-item.has-star {
+      box-shadow: 0 0 0 3px var(--yw-gold), 0 8px 18px rgba(15, 23, 42, 0.16);
+    }
+
+    .block-item.drag-over {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px var(--yw-gold), 0 12px 28px rgba(239, 190, 45, 0.45);
+    }
+
+    .star-dock {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 2px dashed #d97706;
+      border-radius: 18px;
+      padding: 10px 16px;
+      margin-bottom: 12px;
+    }
+
+    .star-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .star-sticker:hover { transform: translateY(-2px) scale(1.04); }
+    .star-sticker:active { cursor: grabbing; transform: scale(0.96); }
+
+    .st-1 { background: #efbe2d; color: #0b2545; border: 2px solid #b45309; }
+    .st-2 { background: #0ea5e9; color: #ffffff; border: 2px solid #0369a1; }
+    .st-3 { background: #e11d48; color: #ffffff; border: 2px solid #9f1239; }
+    .st-4 { background: #7c3aed; color: #ffffff; border: 2px solid #5b21b6; }
+
+    .star-sticker.stamp-active {
+      box-shadow: 0 0 0 4px rgba(11, 37, 69, 0.35);
+      transform: scale(1.06);
+    }
+
+    .star-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .star-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .sec-repeat-1 { background: repeating-linear-gradient(135deg, #0b2545 0 12px, #1e3a8a 12px 24px); border: 2.5px solid #efbe2d; }
+    .sec-repeat-2 { background: repeating-linear-gradient(135deg, #0c4a6e 0 12px, #0369a1 12px 24px); border: 2.5px solid #38bdf8; }
+    .sec-repeat-3 { background: repeating-linear-gradient(135deg, #881337 0 12px, #be123c 12px 24px); border: 2.5px solid #fda4af; }
+    .sec-repeat-4 { background: repeating-linear-gradient(135deg, #4c1d95 0 12px, #6d28d9 12px 24px); border: 2.5px solid #ddd6fe; }
+
+    .block-item.repeat-caller {
+      outline: 3px dashed var(--yw-gold);
+      outline-offset: 2px;
+    }
+
+    .star-flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--yw-gold);
+      color: var(--yw-navy);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .mini-btn.active-star {
+      background: var(--yw-gold);
+      color: var(--yw-navy);
+      font-weight: 800;
+    }
+
+    .mini-btn.active-x2 {
+      background: var(--yw-red);
+      color: #fff;
+      font-weight: 800;
+      width: auto;
+      padding: 0 6px;
+    }
+
+    /* Palette */
+    .palette-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; align-items: center; }
+    .palette-label { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-right: 4px; }
+
+    .add-pill {
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 600;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--yw-navy);
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .add-pill:hover { border-color: var(--yw-blue); background: #eff6ff; transform: translateY(-1px); }
+
+    /* Lower 2-Column Grid */
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; }
+    @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .energy-box {
+      width: 100%;
+      height: 215px;
+      background: #f8fbff;
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      padding: 12px;
+    }
+
+    .energy-box svg { width: 100%; height: 100%; overflow: visible; }
+
+    /* Inspector + Lyrics Editor (Feature 5) */
+    .inspector { display: flex; flex-direction: column; gap: 12px; }
+    .inspector-hero {
+      border-radius: 20px;
+      padding: 16px 18px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--yw-navy), var(--yw-blue));
+    }
+
+    .inspector-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .inspector-title { font-size: 1.42rem; font-weight: 800; line-height: 1.2; }
+    .inspector-tagline { font-size: 0.94rem; font-weight: 600; margin-top: 4px; color: #fef08a; }
+
+    .inspector-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    @media (max-width: 520px) { .inspector-grid { grid-template-columns: 1fr; } }
+
+    .info-chip {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .info-chip h4 { font-size: 0.74rem; color: var(--yw-blue); margin-bottom: 3px; }
+    .info-chip p { font-size: 0.86rem; line-height: 1.42; }
+
+    .lyric-editor {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .lyric-editor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--yw-navy);
+    }
+
+    .lyric-editor textarea, .song-title-input, .bars-select {
+      font-family: inherit;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .lyric-editor textarea { width: 100%; min-height: 68px; resize: vertical; }
+
+    /* TAB 2: Real Song MP3 Lab (Feature 2) */
+    .mp3-dropzone {
+      border: 2.5px dashed var(--yw-blue);
+      background: linear-gradient(135deg, #f0f7ff, #fffdf5);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+    }
+
+    .mp3-timeline-bar {
+      position: relative;
+      height: 54px;
+      background: #0b2545;
+      border-radius: 16px;
+      cursor: pointer;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .mp3-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(4, 104, 239, 0.55), rgba(21, 188, 254, 0.75));
+      pointer-events: none;
+    }
+
+    .mp3-pin {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      width: 4px;
+      background: var(--yw-gold);
+      border-radius: 4px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .mp3-pin-label {
+      position: absolute;
+      top: 6px;
+      transform: translateX(-50%);
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #fff;
+      background: var(--yw-red);
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .marker-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .marker-card {
+      border-radius: 16px;
+      padding: 12px 14px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(11, 37, 69, 0.12);
+    }
+
+    /* TAB 3: Mystery Section Quiz (Feature 3) */
+    .quiz-stage {
+      background: linear-gradient(135deg, var(--yw-navy) 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 26px 24px;
+      text-align: center;
+      display: grid;
+      gap: 16px;
+      justify-items: center;
+    }
+
+    .mystery-box {
+      font-size: 2rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px dashed var(--yw-gold);
+      border-radius: 20px;
+      padding: 18px 30px;
+      min-width: 280px;
+      max-width: 100%;
+    }
+
+    .quiz-choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    .quiz-choice-btn {
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--yw-navy);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-choice-btn:hover { border-color: var(--yw-blue); background: #eff6ff; transform: translateY(-2px); }
+    .quiz-choice-btn.correct { background: var(--yw-gold); color: var(--yw-navy); border-color: #b45309; }
+    .quiz-choice-btn.wrong { background: #fee2e2; color: var(--yw-red); border-color: var(--yw-red); }
+
+    .scoreboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) { .scoreboard-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .team-card {
+      background: #f8fbff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+      display: grid;
+      gap: 8px;
+    }
+
+    .team-score { font-size: 2rem; font-weight: 800; color: var(--yw-blue); }
+
+    /* Native Dialog */
+    dialog {
+      margin: auto;
+      border: none;
+      border-radius: 26px;
+      padding: 0;
+      max-width: 640px;
+      width: calc(100% - 32px);
+      box-shadow: 0 24px 60px rgba(11, 37, 69, 0.35);
+      overflow: hidden;
+    }
+
+    dialog::backdrop {
+      background: rgba(11, 37, 69, 0.62);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-head {
+      background: linear-gradient(135deg, var(--yw-navy), var(--yw-blue));
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body { padding: 20px 22px; background: #fff; display: grid; gap: 14px; }
+
+    .timer-display {
+      font-size: 3rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--yw-red);
+      background: #fff5f5;
+      border: 2px solid #fecdd3;
+      border-radius: 20px;
+      padding: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .challenge-list { list-style: none; display: grid; gap: 8px; }
+    .challenge-list li {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--yw-navy);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(11, 37, 69, 0.3);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 60;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Print Blueprint Sheet (Feature 5) */
+    #printSheet { display: none; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printSheet, #printSheet * { visibility: visible; }
+      #printSheet {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #fff;
+        color: #000;
+        padding: 16px;
+      }
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+      }
+      .print-table th, .print-table td {
+        border: 1px solid #334155;
+        padding: 8px 10px;
+        text-align: left;
+        font-size: 0.9rem;
+      }
+      .print-table th { background: #eff6ff !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">🎛️</div>
+        <div>
+          <h1>Song Form Lab <span class="pro-pill">V2.0 PRO</span></h1>
+          <p>สตูดิโอสาธิตโครงสร้างบทเพลงสด | วิชา ศ23102 ดนตรี ม.3 (ครูอ้น ญ.ว.)</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a
+          id="btnBackToClassroom"
+          href="/class"
+          class="btn"
+          style="background: linear-gradient(135deg, #ef1018 0%, #d3151d 100%); color: #fff; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 12px; box-shadow: 0 6px 16px rgba(239, 16, 24, 0.35);"
+        >← กลับห้องเรียนดนตรี ญ.ว.</a>
+        <script>if (window.self !== window.top) { var b = document.getElementById('btnBackToClassroom'); if (b) b.style.display = 'none'; }</script>
+        <button class="btn btn-gold" id="btnOpenChallenge" type="button">🎧 Challenge 15 นาที</button>
+        <button class="btn btn-ghost" id="btnPrintBlueprint" type="button">🖨️ พิมพ์แผนผัง GarageBand</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mode-nav" aria-label="โหมดการใช้งาน">
+    <button class="tab-btn active" data-tab="synth" type="button">🎛️ 1. สตูดิโอจำลองเสียง &amp; Mixer สด</button>
+    <button class="tab-btn" data-tab="mp3" type="button">📂 2. ผ่าตัดเพลง MP3 จริง (Marker Lab)</button>
+    <button class="tab-btn" data-tab="quiz" type="button">🎲 3. เกมปิดตาทายท่อนปริศนา (ทีมแข่ง)</button>
+  </nav>
+
+  <main class="container">
+    <!-- ===================================================================== -->
+    <!-- TAB 1: SYNTH LAB + MIXER + MOOD + LYRICS BLUEPRINT                    -->
+    <!-- ===================================================================== -->
+    <div class="tab-panel active" id="tab-synth">
+      <!-- Presets + Mood Switcher -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏗️ สูตรโครงสร้างเพลง &amp; โทนอารมณ์ (Major ↔ Minor)</h2>
+          <div class="mood-toggle" role="group" aria-label="สลับโทนอารมณ์เพลง">
+            <button class="mood-btn active-major" id="btnMoodMajor" type="button">☀️ C Major (สดใส)</button>
+            <button class="mood-btn" id="btnMoodMinor" type="button">🌧️ A Minor (เศร้า/ดราม่า)</button>
+          </div>
+        </div>
+        <div class="preset-row" id="presetRow"></div>
+      </section>
+
+      <!-- Transport + Live Mixer + Timeline -->
+      <section class="card">
+        <div class="transport-bar">
+          <div class="transport-left">
+            <button class="btn btn-primary" id="btnPlayAll" type="button">▶ เล่นทั้งเพลง (Space)</button>
+            <button class="btn btn-outline" id="btnStop" type="button">⏹ หยุด</button>
+            <button class="btn btn-gold" id="btnExperiment" type="button">⚡ ทดลองตัด Pre-Chorus!</button>
+            <button class="btn btn-blue" id="btnResetPreset" type="button">🔄 รีเซ็ตสูตรเดิม</button>
+          </div>
+          <div class="bpm-control">
+            <label for="bpmSlider">⚡ BPM:</label>
+            <input type="range" id="bpmSlider" min="85" max="140" value="118" />
+            <span id="bpmValue">118</span>
+          </div>
+        </div>
+
+        <!-- Feature 1: Live Mixer -->
+        <div class="mixer-strip" aria-label="มิกเซอร์เปิด-ปิดเครื่องดนตรีสด">
+          <div class="mixer-ch" id="ch-drums">
+            <span class="ch-info">🥁 กลอง (Drums)</span>
+            <div class="ch-btns">
+              <button class="ch-pill" data-ch="drums" data-mode="mute" type="button">M</button>
+              <button class="ch-pill" data-ch="drums" data-mode="solo" type="button">S</button>
+            </div>
+          </div>
+          <div class="mixer-ch" id="ch-bass">
+            <span class="ch-info">🎸 เบส (Bass)</span>
+            <div class="ch-btns">
+              <button class="ch-pill" data-ch="bass" data-mode="mute" type="button">M</button>
+              <button class="ch-pill" data-ch="bass" data-mode="solo" type="button">S</button>
+            </div>
+          </div>
+          <div class="mixer-ch" id="ch-chords">
+            <span class="ch-info">🎹 คอร์ด (Chords)</span>
+            <div class="ch-btns">
+              <button class="ch-pill" data-ch="chords" data-mode="mute" type="button">M</button>
+              <button class="ch-pill" data-ch="chords" data-mode="solo" type="button">S</button>
+            </div>
+          </div>
+          <div class="mixer-ch" id="ch-lead">
+            <span class="ch-info">🎤 เมโลดี้ (Lead)</span>
+            <div class="ch-btns">
+              <button class="ch-pill" data-ch="lead" data-mode="mute" type="button">M</button>
+              <button class="ch-pill" data-ch="lead" data-mode="solo" type="button">S</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Draggable 4-Level Star Stickers (*, **, ***, ****) -->
+        <div class="star-dock">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:0.84rem;font-weight:800;color:var(--yw-navy);">⭐ ลากหรือแตะเลือกดอกจันไปแปะบนท่อนเพลง:</span>
+            <div class="star-sticker st-1" data-star-drag="*" draggable="true" title="ลาก * ไปแปะท่อนที่ต้องการ">★ *</div>
+            <div class="star-sticker st-2" data-star-drag="**" draggable="true" title="ลาก ** ไปแปะท่อนที่ต้องการ">★★ **</div>
+            <div class="star-sticker st-3" data-star-drag="***" draggable="true" title="ลาก *** ไปแปะท่อนที่ต้องการ">★★★ ***</div>
+            <div class="star-sticker st-4" data-star-drag="****" draggable="true" title="ลาก **** ไปแปะท่อนที่ต้องการ">★★★★ ****</div>
+          </div>
+          <span style="font-size:0.8rem;font-weight:600;color:#92400e;">💡 แปะ <strong>* / ** / *** / ****</strong> ไว้บนท่อนต้นทาง แล้ววางป้าย <strong>🔁 ซ้ำ</strong> ท้ายเพลงเพื่อให้กระโดดย้อนกลับมาเล่นทั้งท่อน!</span>
+        </div>
+
+        <div class="timeline-wrap" id="timelineWrap" aria-live="polite"></div>
+
+        <div class="palette-row">
+          <span class="palette-label">➕ เพิ่มท่อน:</span>
+          <button class="add-pill" data-add="intro" type="button">+ Intro</button>
+          <button class="add-pill" data-add="verse" type="button">+ Verse</button>
+          <button class="add-pill" data-add="prechorus" type="button">+ Pre-Chorus</button>
+          <button class="add-pill" data-add="chorus" type="button">+ Chorus</button>
+          <button class="add-pill" data-add="bridge" type="button">+ Bridge</button>
+          <button class="add-pill" data-add="solo" type="button">+ Solo</button>
+          <button class="add-pill" data-add="outro" type="button">+ Outro</button>
+          <button class="add-pill" data-add="buildup" type="button">+ Build-Up</button>
+          <button class="add-pill" data-add="drop" type="button">+ Drop</button>
+          <button class="add-pill" data-add="breakdown" type="button">+ Breakdown</button>
+        </div>
+        <div class="palette-row" style="margin-top:8px;">
+          <span class="palette-label">🔁 วางจุดย้อนกลับไปซ้ำ:</span>
+          <button class="add-pill st-1" data-add="repeat_1" type="button">+ 🔁 ซ้ำ (*)</button>
+          <button class="add-pill st-2" data-add="repeat_2" type="button">+ 🔁 ซ้ำ (**)</button>
+          <button class="add-pill st-3" data-add="repeat_3" type="button">+ 🔁 ซ้ำ (***)</button>
+          <button class="add-pill st-4" data-add="repeat_4" type="button">+ 🔁 ซ้ำ (****)</button>
+        </div>
+      </section>
+
+      <!-- Lower 2-Column: Energy Curve + Inspector & U1 Lyrics Editor -->
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📈 กราฟพลังอารมณ์เพลง (Energy Curve)</h2>
+            <span id="statusBadge" style="font-size:0.84rem;font-weight:700;color:var(--yw-blue);">พร้อมสาธิต</span>
+          </div>
+          <div class="energy-box" id="energyBox"></div>
+          <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+            <input type="text" id="songTitleInput" class="song-title-input" style="flex:1;min-width:200px;" placeholder="ตั้งชื่อเพลงของกลุ่ม (สำหรับพิมพ์แผนผัง GarageBand)..." value="เพลงต้นแบบ ม.3 ศ23102" />
+            <button class="btn btn-navy" id="btnPrintBlueprint2" type="button">🖨️ พิมพ์ใบแผนผัง</button>
+          </div>
+        </div>
+
+        <div class="card inspector">
+          <div class="inspector-hero" id="inspectorHero">
+            <span class="inspector-tag" id="insTag">ท่อนที่ 1</span>
+            <div class="inspector-title" id="insTitle">INTRO — บทนำ</div>
+            <div class="inspector-tagline" id="insTagline"></div>
+          </div>
+          <div class="inspector-grid">
+            <div class="info-chip"><h4>🎯 หน้าที่ในเพลง</h4><p id="insRole"></p></div>
+            <div class="info-chip"><h4>👂 จุดสังเกตตอนฟัง</h4><p id="insCue"></p></div>
+          </div>
+          <!-- Feature 5: Lyrics / U1 / GarageBand Notes per block -->
+          <div class="lyric-editor">
+            <div class="lyric-editor-head">
+              <span>📝 เนื้อร้อง / กลอน U1 / ไอเดีย GarageBand ท่อนนี้</span>
+              <select id="barsSelect" class="bars-select" aria-label="จำนวนบาร์">
+                <option value="4">4 บาร์</option>
+                <option value="8">8 บาร์</option>
+                <option value="16">16 บาร์</option>
+              </select>
+            </div>
+            <textarea id="lyricTextarea" placeholder="พิมพ์กลอน U1 หรือโน้ตเครื่องดนตรีสำหรับท่อนนี้ (บันทึกอัตโนมัติในหน้าเว็บ)..."></textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: REAL MP3 LAB + LIVE MARKER STAMPING (Feature 2)                -->
+    <!-- ===================================================================== -->
+    <div class="tab-panel" id="tab-mp3">
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">📂 โหลดเพลงฮิตจริง (.MP3 / .WAV / .M4A) มาผ่าตัดท่อนเพลงสด!</h2>
+          <span id="mp3FileName" style="font-size:0.86rem;font-weight:700;color:var(--yw-blue);">ยังไม่ได้เลือกไฟล์</span>
+        </div>
+
+        <div class="mp3-dropzone">
+          <div style="font-size:2rem;">🎧</div>
+          <p style="font-weight:600;color:var(--yw-navy);">เลือกไฟล์เพลงจากเครื่องครูอ้น เพื่อกดปักหมุด Intro / Verse / Chorus / Bridge สดๆ หน้าห้อง</p>
+          <input type="file" id="mp3FileInput" accept="audio/*" style="display:none;" />
+          <button class="btn btn-blue" id="btnPickMp3" type="button">📁 เลือกไฟล์เพลงจากเครื่อง</button>
+        </div>
+
+        <audio id="realAudio" style="display:none;"></audio>
+
+        <div id="mp3PlayerArea" style="display:none;margin-top:18px;">
+          <div class="transport-bar">
+            <div class="transport-left">
+              <button class="btn btn-primary" id="btnMp3Play" type="button">▶ เล่นเพลง</button>
+              <button class="btn btn-outline" id="btnMp3Back5" type="button">⏪ -5 วิ</button>
+              <button class="btn btn-outline" id="btnMp3Fwd5" type="button">⏩ +5 วิ</button>
+              <span id="mp3TimeDisplay" style="font-weight:800;font-variant-numeric:tabular-nums;color:var(--yw-navy);margin-left:6px;">00:00 / 00:00</span>
+            </div>
+            <div class="transport-left">
+              <button class="btn btn-outline" id="btnClearMarkers" type="button">🗑️ ล้างหมุดทั้งหมด</button>
+            </div>
+          </div>
+
+          <div class="mp3-timeline-bar" id="mp3TimelineBar" title="คลิกเพื่อกรอเพลง">
+            <div class="mp3-progress" id="mp3Progress"></div>
+            <div id="mp3PinsLayer"></div>
+          </div>
+
+          <div class="palette-row" style="margin-bottom:16px;">
+            <span class="palette-label">📌 กดปักหมุด ณ วินาทีนี้:</span>
+            <button class="btn btn-navy" data-stamp="intro" type="button">📌 Intro</button>
+            <button class="btn btn-blue" data-stamp="verse" type="button">📌 Verse</button>
+            <button class="btn btn-gold" data-stamp="prechorus" type="button">📌 Pre-Chorus</button>
+            <button class="btn btn-primary" data-stamp="chorus" type="button">📌 Chorus</button>
+            <button class="btn btn-outline" data-stamp="bridge" type="button">📌 Bridge</button>
+            <button class="btn btn-outline" data-stamp="solo" type="button">📌 Solo</button>
+            <button class="btn btn-outline" data-stamp="outro" type="button">📌 Outro</button>
+          </div>
+
+          <h3 style="font-size:0.96rem;margin-bottom:10px;color:var(--yw-navy);">🎯 หมุดท่อนเพลงที่ปักไว้ (คลิกเพื่อกระโดดไปฟังท่อนนั้นทันที)</h3>
+          <div class="marker-list" id="markerList"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: MYSTERY SECTION QUIZ + 4-TEAM SCOREBOARD (Feature 3)           -->
+    <!-- ===================================================================== -->
+    <div class="tab-panel" id="tab-quiz">
+      <section class="quiz-stage">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;">
+          <span class="pro-pill">GAME MODE</span>
+          <h2 style="font-size:1.45rem;font-weight:800;">🎲 เกมปิดตาทายท่อนปริศนา (Mystery Section Quiz)</h2>
+        </div>
+        <p style="opacity:0.9;max-width:640px;font-size:0.94rem;">
+          กดสุ่มเปิดเสียงท่อนปริศนา 2 บาร์ แล้วให้นักเรียนฟังจากจังหวะ กลอง และพลังเสียงว่าเป็นท่อนอะไร!
+        </p>
+
+        <div class="mystery-box" id="mysteryBox">❓ กดปุ่มสุ่มเพื่อเริ่มฟัง</div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+          <button class="btn btn-gold" id="btnQuizNext" type="button" style="font-size:1rem;padding:12px 22px;">🎲 สุ่มเปิดเสียงท่อนปริศนา</button>
+          <button class="btn btn-ghost" id="btnQuizReplay" type="button">🔊 ฟังซ้ำอีกครั้ง</button>
+          <button class="btn btn-ghost" id="btnQuizReveal" type="button">👁️ เฉลยเลย</button>
+        </div>
+
+        <div id="quizFeedback" style="font-weight:700;font-size:1rem;min-height:26px;color:#fef08a;"></div>
+
+        <div class="quiz-choices" id="quizChoices"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏆 ตารางคะแนนแข่ง 4 ทีมในห้องเรียน</h2>
+          <button class="btn btn-outline" id="btnResetScores" type="button">🔄 รีเซ็ตคะแนน</button>
+        </div>
+        <div class="scoreboard-grid" id="scoreboardGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Challenge 15-Min Dialog -->
+  <dialog id="challengeDialog">
+    <div class="modal-head">
+      <h3 style="font-size:1.08rem;font-weight:800;">🎧 Music Listening Challenge — นักสืบจับท่อนเพลง</h3>
+      <button class="btn btn-ghost" id="btnCloseChallenge" type="button" style="padding:6px 12px;">✕ ปิด</button>
+    </div>
+    <div class="modal-body">
+      <div class="timer-display" id="timerDisplay">15:00</div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="btnStartTimer" type="button">▶ เริ่มจับเวลา 15 นาที</button>
+        <button class="btn btn-outline" id="btnPauseTimer" type="button">⏸ พัก</button>
+        <button class="btn btn-outline" id="btnResetTimer" type="button">🔄 รีเซ็ต</button>
+      </div>
+      <ol class="challenge-list">
+        <li><strong>1. INTRO:</strong> อยู่ตรงไหน? ยาวกี่วินาที? ใช้เครื่องดนตรีอะไรเปิด?</li>
+        <li><strong>2. VERSE:</strong> เริ่มตรงเนื้อร้องท่อนไหน? (เทียบ Verse 1 กับ Verse 2)</li>
+        <li><strong>3. PRE-CHORUS:</strong> มีไหม? สังเกตจากดนตรีที่บิ้วขึ้นตรงไหน?</li>
+        <li><strong>4. CHORUS (ท่อนฮุค):</strong> คือท่อนไหน? ร้องซ้ำกี่รอบ?</li>
+        <li><strong>5. BRIDGE / SOLO &amp; OUTRO:</strong> มีท่อนเปลี่ยนฟีลไหม? และจบเพลงแบบไหน?</li>
+      </ol>
+    </div>
+  </dialog>
+
+  <!-- Hidden Print-Only GarageBand Blueprint Sheet -->
+  <div id="printSheet"></div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. MASTER SECTION DATABASE
+    // =========================================================================
+    const SECTION_DB = {
+      intro: {
+        id: 'intro', label: 'INTRO', th: 'บทนำ', energy: 35, css: 'sec-intro', defaultBars: 4,
+        tagline: '"เปิดประตูสู่เพลง — 5 วินาทีตัดสินว่าคนจะฟังต่อหรือกดข้าม!"',
+        role: 'ตั้งอารมณ์ ดึงความสนใจ และพาผู้ฟังเข้าสู่บรรยากาศของเพลง',
+        cue: 'สั้นประมาณ 4–8 บาร์ มักใช้ริฟฟ์กีตาร์ คอร์ดเปียโน หรือบีทสั้นๆ'
+      },
+      verse: {
+        id: 'verse', label: 'VERSE', th: 'ท่อนเนื้อเรื่อง', energy: 52, css: 'sec-verse', defaultBars: 8,
+        tagline: '"กำลังเล่าอะไร? — ทำนองเดิม แต่เนื้อร้องเปลี่ยนไปเรื่อยๆ"',
+        role: 'ปูบริบท เล่าเรื่องราว รายละเอียด ความคิด และอารมณ์หลักของเพลง',
+        cue: '1 เพลงมีหลาย Verse โครงทำนอง/คอร์ดคล้ายเดิม แต่เนื้อร้องไม่ซ้ำกัน'
+      },
+      prechorus: {
+        id: 'prechorus', label: 'PRE-CHORUS', th: 'ท่อนส่ง (บิ้วอารมณ์)', energy: 76, css: 'sec-prechorus', defaultBars: 4,
+        tagline: '"กำลังจะถึงจุดสำคัญแล้ว! — เพิ่มแรงส่ง (Tension) ก่อนปล่อยฮุค"',
+        role: 'เชื่อม Verse เข้าสู่ Chorus สร้างความตึงเครียดและความคาดหวัง',
+        cue: 'ทำนองไต่สูงขึ้น เสียงดนตรีเพิ่มชิ้น กลองรัว/จังหวะเข้มขึ้นชัดเจน'
+      },
+      chorus: {
+        id: 'chorus', label: 'CHORUS', th: 'ท่อนฮุค / ท่อนจำ', energy: 98, css: 'sec-chorus', defaultBars: 8,
+        tagline: '"ท่อนที่เราร้องตามได้! — Climax ใจกลางของเพลง"',
+        role: 'สื่อสารใจความหลักของเพลง ร้องซ้ำหลายรอบเพื่อให้ติดหูที่สุด',
+        cue: 'เมโลดี้สูงและติดหู ดนตรีแน่นเต็มวง Energy สูงที่สุดในเพลง'
+      },
+      bridge: {
+        id: 'bridge', label: 'BRIDGE', th: 'ท่อนแยก / เปลี่ยนฟีล', energy: 62, css: 'sec-bridge', defaultBars: 8,
+        tagline: '"เปลี่ยนมุม ก่อนกลับสู่จุดเด่น — พักหูไม่ให้เพลงจำเจ"',
+        role: 'สร้างความสดใหม่และขยายเรื่องราวทั้งหมดของเพลง มักอยู่หลัง Chorus 2',
+        cue: 'เปลี่ยนทางคอร์ด ทำนอง จังหวะ หรืออารมณ์ต่างจากท่อนอื่นชัดเจน'
+      },
+      solo: {
+        id: 'solo', label: 'SOLO', th: 'ท่อนโซโล่ดนตรี', energy: 86, css: 'sec-solo', defaultBars: 8,
+        tagline: '"พระเอกคือเครื่องดนตรี — โชว์เมโลดี้และเทคนิคเพิ่มสีสัน"',
+        role: 'ให้เครื่องดนตรีมานำ (Lead) แทนเสียงร้อง เพิ่มอารมณ์และความหลากหลาย',
+        cue: 'ไม่มีเสียงร้อง แต่มีเสียงกีตาร์ คีย์บอร์ด หรือซินธ์เล่นเมโลดี้เด่น'
+      },
+      outro: {
+        id: 'outro', label: 'OUTRO / CODA', th: 'ท่อนจบเพลง', energy: 24, css: 'sec-outro', defaultBars: 4,
+        tagline: '"บทส่งท้ายปิดเรื่องราว — ฝากความรู้สึกไว้กับคนฟัง"',
+        role: 'สรุปอารมณ์ภาพรวมและพาผู้ฟังออกจากเพลงอย่างสวยงาม',
+        cue: 'จบแบบ Fade Out, จบคอร์ดสุดท้ายชัดๆ, หรือร้อง Chorus ซ้ำ'
+      },
+      buildup: {
+        id: 'buildup', label: 'BUILD-UP', th: 'เร่งเครื่อง (EDM)', energy: 80, css: 'sec-buildup', defaultBars: 4,
+        tagline: '"ญาติสนิทของ Pre-Chorus — รัวกลองไต่ระดับก่อนระเบิด Drop!"',
+        role: 'สะสมแรงกดดัน (Tension) สูงสุดในเพลง EDM ก่อนเข้าจังหวะ Drop',
+        cue: 'เสียงสแนร์รัวถี่ขึ้นเรื่อยๆ พร้อมเสียงซินธ์ลากสูงขึ้น'
+      },
+      drop: {
+        id: 'drop', label: 'DROP', th: 'จุดระเบิด (EDM)', energy: 100, css: 'sec-drop', defaultBars: 8,
+        tagline: '"ญาติสนิทของ Chorus — ท่อนมันส์สุดที่ทุกคนกระโดดพร้อมกัน!"',
+        role: 'จุด Climax ของเพลงสาย EDM/Dance ที่เน้นบีทหนักและฮุคดนตรีติดหู',
+        cue: 'กลองกระเดื่องลงหนักทุกจังหวะ (Four-on-the-Floor) + ซับเบส + ซินธ์นำ'
+      },
+      breakdown: {
+        id: 'breakdown', label: 'BREAKDOWN', th: 'พักเบรก (EDM)', energy: 40, css: 'sec-breakdown', defaultBars: 4,
+        tagline: '"ญาติสนิทของ Bridge — ตัดกลองพักหายใจก่อนบิ้วรอบสอง"',
+        role: 'ลดความหนักของบีทลงให้ผู้ฟังพักหูก่อนเข้า Build-Up รอบถัดไป',
+        cue: 'กลองหายไป เหลือเพียงคอร์ด Pad นุ่มๆ หรือเสียงร้องลอยๆ'
+      },
+      repeat_1: {
+        id: 'repeat_1', repeatTarget: '*', label: '🔁 ซ้ำ (*)', th: 'ย้อนเล่นท่อนติด *', energy: 85, css: 'sec-repeat-1', defaultBars: 0,
+        tagline: '"ย้อนกลับไปเล่นทุกท่อนที่ติดดอกจัน (*) ทั้งท่อนตามลำดับ!"',
+        role: 'สั่งให้เพลงกระโดดย้อนกลับไปเล่นทุกท่อนที่มีเครื่องหมาย * แล้วกลับมาเดินต่อ',
+        cue: 'เหมือนคำว่า (ซ้ำ *) ในใบคอร์ดเพลงไทย — ช่วยให้ผังเพลงสั้นลง ไม่ต้องเขียนซ้ำ'
+      },
+      repeat_2: {
+        id: 'repeat_2', repeatTarget: '**', label: '🔁 ซ้ำ (**)', th: 'ย้อนเล่นท่อนติด **', energy: 92, css: 'sec-repeat-2', defaultBars: 0,
+        tagline: '"ย้อนกลับไปเล่นทุกท่อนที่ติดดอกจัน (**) ทั้งท่อนตามลำดับ!"',
+        role: 'สั่งให้เพลงกระโดดย้อนกลับไปเล่นทุกท่อนที่มีเครื่องหมาย ** (เช่น ซ้ำเฉพาะท่อนฮุค)',
+        cue: 'ในใบคอร์ดไทยนิยมใช้ ** คู่กับ * เพื่อแยกกลุ่มท่อนที่จะย้อนกลับไปซ้ำ'
+      },
+      repeat_3: {
+        id: 'repeat_3', repeatTarget: '***', label: '🔁 ซ้ำ (***)', th: 'ย้อนเล่นท่อนติด ***', energy: 88, css: 'sec-repeat-3', defaultBars: 0,
+        tagline: '"ย้อนกลับไปเล่นทุกท่อนที่ติดดอกจัน (***) ทั้งท่อนตามลำดับ!"',
+        role: 'สั่งให้เพลงกระโดดย้อนกลับไปเล่นทุกท่อนที่มีเครื่องหมาย ***',
+        cue: 'ใช้เมื่อเพลงมีช่วงซ้ำพิเศษหลายกลุ่ม (เช่น ซ้ำท่อน Bridge หรือ Solo)'
+      },
+      repeat_4: {
+        id: 'repeat_4', repeatTarget: '****', label: '🔁 ซ้ำ (****)', th: 'ย้อนเล่นท่อนติด ****', energy: 90, css: 'sec-repeat-4', defaultBars: 0,
+        tagline: '"ย้อนกลับไปเล่นทุกท่อนที่ติดดอกจัน (****) ทั้งท่อนตามลำดับ!"',
+        role: 'สั่งให้เพลงกระโดดย้อนกลับไปเล่นทุกท่อนที่มีเครื่องหมาย ****',
+        cue: 'รองรับเพลงโครงสร้างซับซ้อนที่ต้องการจุดย้อนซ้ำถึง 4 กลุ่ม'
+      }
+    };
+
+    const STAR_META = {
+      '*':    { cls: 'st-1', repeatId: 'repeat_1' },
+      '**':   { cls: 'st-2', repeatId: 'repeat_2' },
+      '***':  { cls: 'st-3', repeatId: 'repeat_3' },
+      '****': { cls: 'st-4', repeatId: 'repeat_4' }
+    };
+
+    const PRESETS = [
+      { id: 'thai_star', name: '⭐ ใบคอร์ดไทย (* และ **)', bpm: 116, sections: ['intro', 'verse', { s: 'prechorus', stars: ['*'] }, { s: 'chorus', stars: ['*', '**'] }, 'verse', 'repeat_1', 'bridge', 'solo', 'repeat_2', 'outro'] },
+      { id: 'pop',  name: '🎵 Pop ฮิต 90% (VPC-B-C)', bpm: 118, sections: ['intro', 'verse', 'prechorus', 'chorus', 'verse', 'bridge', 'solo', 'chorus', 'outro'] },
+      { id: 'aaba', name: '📖 สูตรเล่าเรื่อง (AABA)',    bpm: 104, sections: ['intro', 'verse', 'verse', 'chorus', 'verse', 'outro'] },
+      { id: 'abc',  name: '⚡ สูตรไวรัล TikTok (ABC)',  bpm: 122, sections: ['intro', 'verse', 'prechorus', 'chorus', 'verse', 'outro'] },
+      { id: 'edm',  name: '🎧 สูตร EDM (ใช้ * ซ้ำ Drop)', bpm: 128, sections: ['intro', 'verse', { s: 'buildup', stars: ['*'] }, { s: 'drop', stars: ['*', '**'] }, 'breakdown', 'repeat_1', 'repeat_2', 'outro'] }
+    ];
+
+    function makeBlock(spec) {
+      if (typeof spec === 'string') {
+        return { secId: spec, bars: SECTION_DB[spec].defaultBars, lyric: '', stars: [] };
+      }
+      return {
+        secId: spec.s,
+        bars: SECTION_DB[spec.s].defaultBars,
+        lyric: '',
+        stars: Array.isArray(spec.stars) ? [...spec.stars] : []
+      };
+    }
+
+    function isRepeatSection(secId) {
+      return Boolean(SECTION_DB[secId] && SECTION_DB[secId].repeatTarget);
+    }
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let currentPresetId = 'thai_star';
+    let currentMood = 'major'; // 'major' (C Major) | 'minor' (A Minor)
+    let arrangement = PRESETS[0].sections.map(makeBlock);
+    let selectedIndex = 0;
+    let playingIndex = -1;
+    let activeRepeatCaller = -1;
+    let activeStampStar = null; // null | '*' | '**' | '***' | '****'
+    let isPlaying = false;
+    let playTimer = null;
+
+    // Live Mixer State (Feature 1)
+    const mixer = {
+      drums:  { muted: false, solo: false },
+      bass:   { muted: false, solo: false },
+      chords: { muted: false, solo: false },
+      lead:   { muted: false, solo: false }
+    };
+
+    // Real MP3 Markers State (Feature 2)
+    let mp3Markers = [];
+
+    // Quiz State (Feature 3)
+    const QUIZ_POOL = ['intro', 'verse', 'prechorus', 'chorus', 'bridge', 'solo', 'outro', 'buildup', 'drop'];
+    let currentQuizAnswer = null;
+    let quizAnswered = false;
+    const teamScores = [0, 0, 0, 0];
+
+    // =========================================================================
+    // 3. WEB AUDIO API ENGINE WITH LIVE 4-BUS MIXER & MAJOR/MINOR MOOD
+    // =========================================================================
+    let audioCtx = null;
+    let buses = null;
+
+    const NOTE = {
+      E1: 41.20, F1: 43.65, G1: 49.00, A1: 55.00,
+      C2: 65.41, D2: 73.42, E2: 82.41, F2: 87.31, G2: 98.00, Gs2: 103.83, A2: 110.00,
+      C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, Gs3: 207.65, A3: 220.00, B3: 246.94,
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, Gs4: 415.30, A4: 440.00, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, Gs5: 830.61, A5: 880.00, C6: 1046.50
+    };
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+        buses = {
+          drums: audioCtx.createGain(),
+          bass: audioCtx.createGain(),
+          chords: audioCtx.createGain(),
+          lead: audioCtx.createGain()
+        };
+        Object.values(buses).forEach(g => g.connect(audioCtx.destination));
+        applyMixerGains();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function applyMixerGains() {
+      if (!buses || !audioCtx) return;
+      const anySolo = Object.values(mixer).some(c => c.solo);
+      Object.keys(mixer).forEach(ch => {
+        const isAudible = anySolo ? mixer[ch].solo : !mixer[ch].muted;
+        buses[ch].gain.setTargetAtTime(isAudible ? 1.0 : 0.0001, audioCtx.currentTime, 0.02);
+      });
+    }
+
+    function playTone(freq, startTime, duration, type, volume, busName) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(volume, startTime + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+      osc.connect(gain);
+      gain.connect(buses[busName] || audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.02);
+    }
+
+    function playChord(freqs, startTime, duration, type, volume) {
+      freqs.forEach(f => playTone(f, startTime, duration, type, volume, 'chords'));
+    }
+
+    function playKick(startTime, volume = 0.36) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.frequency.setValueAtTime(140, startTime);
+      osc.frequency.exponentialRampToValueAtTime(42, startTime + 0.12);
+      gain.gain.setValueAtTime(volume, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.16);
+      osc.connect(gain);
+      gain.connect(buses.drums);
+      osc.start(startTime);
+      osc.stop(startTime + 0.18);
+    }
+
+    function playSnare(startTime, volume = 0.18) {
+      const bufferSize = Math.floor(audioCtx.sampleRate * 0.11);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 1100;
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(volume, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.11);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(buses.drums);
+      noise.start(startTime);
+    }
+
+    function playHat(startTime, volume = 0.06) {
+      const bufferSize = Math.floor(audioCtx.sampleRate * 0.04);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 6500;
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(volume, startTime);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(buses.drums);
+      noise.start(startTime);
+    }
+
+    function playFanfare(isCorrect) {
+      ensureAudio();
+      const now = audioCtx.currentTime + 0.02;
+      if (isCorrect) {
+        [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C6].forEach((n, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n, now + i * 0.07);
+          gain.gain.setValueAtTime(0.14, now + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + 0.36);
+        });
+      } else {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(165, now);
+        osc.frequency.linearRampToValueAtTime(125, now + 0.25);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      }
+    }
+
+    function playSectionAudio(secId, bpm, ignoreMixer = false) {
+      ensureAudio();
+      if (ignoreMixer) {
+        Object.values(buses).forEach(g => g.gain.setValueAtTime(1.0, audioCtx.currentTime));
+      } else {
+        applyMixerGains();
+      }
+
+      const beat = 60 / bpm;
+      const now = audioCtx.currentTime + 0.04;
+      const isMinor = currentMood === 'minor';
+
+      if (secId === 'intro') {
+        const c1 = isMinor ? [NOTE.A3, NOTE.C4, NOTE.E4] : [NOTE.C3, NOTE.E3, NOTE.G3];
+        const c2 = isMinor ? [NOTE.E3, NOTE.Gs3, NOTE.B3] : [NOTE.G3, NOTE.B3, NOTE.D4];
+        const arp = isMinor
+          ? [NOTE.A4, NOTE.C5, NOTE.E5, NOTE.A5, NOTE.E5, NOTE.C5, NOTE.B4, NOTE.Gs4]
+          : [NOTE.C4, NOTE.E4, NOTE.G4, NOTE.C5, NOTE.G4, NOTE.E4, NOTE.D4, NOTE.G4];
+        playChord(c1, now, beat * 4, 'sine', 0.065);
+        playChord(c2, now + beat * 4, beat * 4, 'sine', 0.065);
+        arp.forEach((n, i) => playTone(n, now + i * beat, beat * 0.9, 'triangle', 0.11, 'lead'));
+      } else if (secId === 'verse') {
+        const c1 = isMinor ? [NOTE.A3, NOTE.C4, NOTE.E4] : [NOTE.C3, NOTE.E3, NOTE.G3];
+        const c2 = isMinor ? [NOTE.F3, NOTE.A3, NOTE.C4] : [NOTE.G3, NOTE.B3, NOTE.D4];
+        playChord(c1, now, beat * 3.8, 'triangle', 0.06);
+        playChord(c2, now + beat * 4, beat * 3.8, 'triangle', 0.06);
+        playTone(isMinor ? NOTE.A2 : NOTE.C2, now, beat * 3.8, 'sine', 0.17, 'bass');
+        playTone(isMinor ? NOTE.F2 : NOTE.G2, now + beat * 4, beat * 3.8, 'sine', 0.17, 'bass');
+        for (let b = 0; b < 8; b++) {
+          if (b % 2 === 0) playKick(now + b * beat, 0.24);
+          if (b % 4 === 2) playSnare(now + b * beat, 0.12);
+          playHat(now + b * beat, 0.05);
+          playHat(now + (b + 0.5) * beat, 0.035);
+        }
+        const mel = isMinor
+          ? [NOTE.C5, NOTE.C5, NOTE.B4, NOTE.A4, NOTE.A4, NOTE.A4, NOTE.G4, NOTE.F4]
+          : [NOTE.E4, NOTE.E4, NOTE.G4, NOTE.E4, NOTE.D4, NOTE.D4, NOTE.E4, NOTE.D4];
+        mel.forEach((n, i) => playTone(n, now + i * beat, beat * 0.75, 'sine', 0.12, 'lead'));
+      } else if (secId === 'prechorus') {
+        playChord([NOTE.D3, NOTE.F3, NOTE.A3], now, beat * 2, 'sawtooth', 0.045);
+        playChord([NOTE.F3, NOTE.A3, NOTE.C4], now + beat * 2, beat * 2, 'sawtooth', 0.055);
+        playChord(isMinor ? [NOTE.E3, NOTE.Gs3, NOTE.B3] : [NOTE.G3, NOTE.B3, NOTE.D4], now + beat * 4, beat * 4, 'sawtooth', 0.07);
+        playTone(NOTE.D2, now, beat * 2, 'sawtooth', 0.12, 'bass');
+        playTone(NOTE.F2, now + beat * 2, beat * 2, 'sawtooth', 0.13, 'bass');
+        playTone(isMinor ? NOTE.E2 : NOTE.G2, now + beat * 4, beat * 4, 'sawtooth', 0.15, 'bass');
+        const rise = isMinor
+          ? [NOTE.D4, NOTE.E4, NOTE.F4, NOTE.F4, NOTE.Gs4, NOTE.Gs4, NOTE.A4, NOTE.B4]
+          : [NOTE.F4, NOTE.G4, NOTE.A4, NOTE.A4, NOTE.B4, NOTE.B4, NOTE.C5, NOTE.D5];
+        rise.forEach((n, i) => playTone(n, now + i * beat, beat * 0.8, 'triangle', 0.13 + i * 0.01, 'lead'));
+        for (let b = 0; b < 4; b++) {
+          playKick(now + b * beat, 0.28);
+          playSnare(now + (b + 0.5) * beat, 0.11);
+        }
+        for (let s = 0; s < 8; s++) playSnare(now + (4 + s * 0.5) * beat, 0.12 + s * 0.02);
+      } else if (secId === 'chorus') {
+        const prog = isMinor
+          ? [
+              { b: NOTE.A2, c: [NOTE.A3, NOTE.C4, NOTE.E4] },
+              { b: NOTE.F2, c: [NOTE.F3, NOTE.A3, NOTE.C4] },
+              { b: NOTE.C2, c: [NOTE.C3, NOTE.E3, NOTE.G3] },
+              { b: NOTE.G2, c: [NOTE.G3, NOTE.B3, NOTE.D4] }
+            ]
+          : [
+              { b: NOTE.C2, c: [NOTE.C3, NOTE.E3, NOTE.G3, NOTE.C4] },
+              { b: NOTE.G2, c: [NOTE.G3, NOTE.B3, NOTE.D4] },
+              { b: NOTE.A2, c: [NOTE.A3, NOTE.C4, NOTE.E4] },
+              { b: NOTE.F2, c: [NOTE.F3, NOTE.A3, NOTE.C4] }
+            ];
+        prog.forEach((p, idx) => {
+          playTone(p.b, now + idx * 2 * beat, beat * 1.9, 'sawtooth', 0.15, 'bass');
+          playChord(p.c, now + idx * 2 * beat, beat * 1.9, 'sawtooth', 0.055);
+        });
+        const hook = isMinor
+          ? [NOTE.A5, NOTE.E5, NOTE.F5, NOTE.E5, NOTE.C5, NOTE.D5, NOTE.E5, NOTE.B4]
+          : [NOTE.G5, NOTE.E5, NOTE.C5, NOTE.D5, NOTE.E5, NOTE.C5, NOTE.A4, NOTE.C5];
+        hook.forEach((n, i) => playTone(n, now + i * beat, beat * 0.85, 'square', 0.11, 'lead'));
+        for (let b = 0; b < 8; b++) {
+          playKick(now + b * beat, 0.36);
+          if (b % 2 === 1) playSnare(now + b * beat, 0.22);
+          playHat(now + b * beat, 0.07);
+          playHat(now + (b + 0.5) * beat, 0.06);
+        }
+      } else if (secId === 'bridge') {
+        playChord([NOTE.F3, NOTE.A3, NOTE.C4], now, beat * 2, 'sine', 0.08);
+        playChord([NOTE.D3, NOTE.F3, NOTE.A3], now + beat * 2, beat * 2, 'sine', 0.08);
+        playChord([NOTE.A3, NOTE.C4, NOTE.E4], now + beat * 4, beat * 2, 'sine', 0.08);
+        playChord(isMinor ? [NOTE.E3, NOTE.Gs3, NOTE.B3] : [NOTE.G3, NOTE.B3, NOTE.D4], now + beat * 6, beat * 2, 'triangle', 0.09);
+        playTone(NOTE.F2, now, beat * 2, 'sine', 0.14, 'bass');
+        playTone(NOTE.D2, now + beat * 2, beat * 2, 'sine', 0.14, 'bass');
+        playTone(NOTE.A2, now + beat * 4, beat * 2, 'sine', 0.14, 'bass');
+        playTone(isMinor ? NOTE.E2 : NOTE.G2, now + beat * 6, beat * 2, 'sine', 0.15, 'bass');
+        playKick(now, 0.26); playSnare(now + beat * 2, 0.15);
+        playKick(now + beat * 4, 0.26); playSnare(now + beat * 6, 0.18);
+        const bMel = isMinor
+          ? [NOTE.F5, NOTE.E5, NOTE.D5, NOTE.C5, NOTE.A4, NOTE.C5, NOTE.B4, NOTE.Gs4]
+          : [NOTE.E5, NOTE.D5, NOTE.C5, NOTE.A4, NOTE.F4, NOTE.A4, NOTE.B4, NOTE.G4];
+        bMel.forEach((n, i) => playTone(n, now + i * beat, beat * 0.9, 'triangle', 0.12, 'lead'));
+      } else if (secId === 'solo') {
+        playChord(isMinor ? [NOTE.A3, NOTE.C4, NOTE.E4] : [NOTE.C3, NOTE.E3, NOTE.G3], now, beat * 4, 'triangle', 0.06);
+        playChord([NOTE.F3, NOTE.A3, NOTE.C4], now + beat * 4, beat * 4, 'triangle', 0.06);
+        playTone(isMinor ? NOTE.A2 : NOTE.C2, now, beat * 4, 'sine', 0.16, 'bass');
+        playTone(NOTE.F2, now + beat * 4, beat * 4, 'sine', 0.16, 'bass');
+        for (let b = 0; b < 8; b++) {
+          if (b % 2 === 0) playKick(now + b * beat, 0.30);
+          if (b % 2 === 1) playSnare(now + b * beat, 0.18);
+          playHat(now + (b + 0.5) * beat, 0.06);
+        }
+        const soloNotes = isMinor
+          ? [NOTE.A4, NOTE.C5, NOTE.D5, NOTE.E5, NOTE.G5, NOTE.E5, NOTE.A5, NOTE.G5, NOTE.E5, NOTE.D5, NOTE.C5, NOTE.D5, NOTE.E5, NOTE.Gs5, NOTE.A5, NOTE.E5]
+          : [NOTE.C5, NOTE.D5, NOTE.E5, NOTE.G5, NOTE.E5, NOTE.G5, NOTE.A5, NOTE.G5, NOTE.E5, NOTE.D5, NOTE.C5, NOTE.D5, NOTE.E5, NOTE.G5, NOTE.A5, NOTE.G5];
+        soloNotes.forEach((n, i) => playTone(n, now + i * 0.5 * beat, beat * 0.45, 'sawtooth', 0.11, 'lead'));
+      } else if (secId === 'outro') {
+        playChord([NOTE.F3, NOTE.A3, NOTE.C4], now, beat * 2.5, 'sine', 0.06);
+        playChord(isMinor ? [NOTE.E3, NOTE.Gs3, NOTE.B3] : [NOTE.G3, NOTE.B3, NOTE.D4], now + beat * 2.5, beat * 2, 'sine', 0.05);
+        playChord(isMinor ? [NOTE.A3, NOTE.C4, NOTE.E4, NOTE.A4] : [NOTE.C3, NOTE.E3, NOTE.G3, NOTE.C4], now + beat * 4.5, beat * 3.4, 'sine', 0.075);
+        playTone(isMinor ? NOTE.C5 : NOTE.E4, now, beat * 2, 'triangle', 0.09, 'lead');
+        playTone(isMinor ? NOTE.B4 : NOTE.D4, now + beat * 2.5, beat * 1.8, 'triangle', 0.07, 'lead');
+        playTone(isMinor ? NOTE.A4 : NOTE.C4, now + beat * 4.5, beat * 3.2, 'triangle', 0.08, 'lead');
+      } else if (secId === 'buildup') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.exponentialRampToValueAtTime(920, now + beat * 7);
+        gain.gain.setValueAtTime(0.03, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + beat * 7);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + beat * 7.4);
+        osc.connect(gain);
+        gain.connect(buses.lead);
+        osc.start(now);
+        osc.stop(now + beat * 7.5);
+        for (let i = 0; i < 4; i++) playSnare(now + i * beat, 0.14);
+        for (let i = 0; i < 6; i++) playSnare(now + (4 + i * 0.5) * beat, 0.18);
+        for (let i = 0; i < 4; i++) playSnare(now + (7 + i * 0.25) * beat, 0.22);
+      } else if (secId === 'drop') {
+        const dropHook = isMinor
+          ? [NOTE.A4, NOTE.A4, NOTE.E5, NOTE.C5, NOTE.F4, NOTE.F4, NOTE.D5, NOTE.B4]
+          : [NOTE.C5, NOTE.C5, NOTE.G5, NOTE.E5, NOTE.A4, NOTE.A4, NOTE.E5, NOTE.D5];
+        for (let b = 0; b < 8; b++) {
+          playKick(now + b * beat, 0.44);
+          playHat(now + (b + 0.5) * beat, 0.08);
+          playTone(b < 4 ? (isMinor ? NOTE.A1 : NOTE.C2) : (isMinor ? NOTE.F1 : NOTE.A2), now + b * beat, beat * 0.45, 'sawtooth', 0.16, 'bass');
+          playTone(dropHook[b], now + b * beat, beat * 0.65, 'sawtooth', 0.14, 'lead');
+        }
+      } else if (secId === 'breakdown') {
+        playChord([NOTE.A3, NOTE.C4, NOTE.E4, NOTE.G4], now, beat * 4, 'sine', 0.075);
+        playChord([NOTE.F3, NOTE.A3, NOTE.C4, NOTE.E4], now + beat * 4, beat * 4, 'sine', 0.075);
+      }
+
+      return beat * 8 * 1000;
+    }
+
+    // =========================================================================
+    // 4. UI RENDERING (TAB 1: SYNTH LAB)
+    // =========================================================================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function renderPresets() {
+      const row = document.getElementById('presetRow');
+      row.innerHTML = '';
+      PRESETS.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preset-btn' + (p.id === currentPresetId ? ' active' : '');
+        btn.textContent = p.name;
+        btn.addEventListener('click', () => {
+          stopPlayback();
+          currentPresetId = p.id;
+          arrangement = p.sections.map(makeBlock);
+          selectedIndex = 0;
+          document.getElementById('bpmSlider').value = p.bpm;
+          document.getElementById('bpmValue').textContent = p.bpm;
+          renderAll();
+          showToast(`โหลดสูตร: ${p.name}`);
+        });
+        row.appendChild(btn);
+      });
+    }
+
+    function renderMixer() {
+      Object.keys(mixer).forEach(ch => {
+        const wrap = document.getElementById(`ch-${ch}`);
+        const st = mixer[ch];
+        wrap.className = 'mixer-ch' + (st.muted ? ' muted' : '') + (st.solo ? ' soloed' : '');
+        const mBtn = wrap.querySelector('[data-mode="mute"]');
+        const sBtn = wrap.querySelector('[data-mode="solo"]');
+        mBtn.className = 'ch-pill' + (st.muted ? ' is-mute' : '');
+        sBtn.className = 'ch-pill' + (st.solo ? ' is-solo' : '');
+      });
+    }
+
+    function renderTimeline() {
+      const wrap = document.getElementById('timelineWrap');
+      wrap.innerHTML = '';
+      if (arrangement.length === 0) {
+        wrap.innerHTML = '<div style="margin:auto;color:#64748b;font-weight:600;">ยังไม่มีท่อนเพลง — กดปุ่ม "+ เพิ่มท่อน" ด้านล่างได้เลยครับ</div>';
+        return;
+      }
+
+      arrangement.forEach((blk, idx) => {
+        const info = SECTION_DB[blk.secId];
+        const isRep = isRepeatSection(blk.secId);
+        const targetSym = isRep ? info.repeatTarget : null;
+        const targetLabels = isRep
+          ? arrangement
+              .filter(b => !isRepeatSection(b.secId) && b.stars.includes(targetSym))
+              .map(b => SECTION_DB[b.secId].label)
+              .join(' → ')
+          : '';
+
+        const starChipsHtml = (!isRep && blk.stars.length > 0)
+          ? `<div class="star-badges-row">${blk.stars.map(s => `<span class="star-chip ${STAR_META[s].cls}" data-remove-star="${s}" title="คลิกเพื่อถอด ${s}">${s} ✕</span>`).join('')}</div>`
+          : '';
+
+        const card = document.createElement('div');
+        card.className = `block-item ${info.css}`
+          + (blk.stars.length > 0 ? ' has-star' : '')
+          + (idx === playingIndex ? ' playing' : '')
+          + (idx === activeRepeatCaller ? ' repeat-caller' : '')
+          + (idx === selectedIndex ? ' selected' : '');
+
+        card.innerHTML = `
+          <div class="block-top">
+            <span class="block-step">#${idx + 1}${isRep ? '' : ` • ${blk.bars}บาร์`}</span>
+            <span class="block-step">⚡${info.energy}%</span>
+          </div>
+          ${starChipsHtml}
+          <div>
+            <div class="block-name">${info.label}</div>
+            <div class="block-sub">${isRep ? (targetLabels || `ยังไม่ได้แปะ ${targetSym} ท่อนใด`) : info.th}</div>
+          </div>
+          ${blk.lyric ? `<div class="block-lyric-badge">📝 ${blk.lyric}</div>` : ''}
+          <div class="block-controls">
+            <button class="mini-btn" data-act="left" title="เลื่อนซ้าย" type="button">◀</button>
+            <button class="mini-btn" data-act="right" title="เลื่อนขวา" type="button">▶</button>
+            <button class="mini-btn" data-act="del" title="ลบท่อนนี้" type="button">✕</button>
+          </div>
+        `;
+
+        // Drag & Drop 4-level Star Stickers target
+        if (!isRep) {
+          card.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            card.classList.add('drag-over');
+          });
+          card.addEventListener('dragleave', () => {
+            card.classList.remove('drag-over');
+          });
+          card.addEventListener('drop', (e) => {
+            e.preventDefault();
+            card.classList.remove('drag-over');
+            const sym = e.dataTransfer.getData('text/plain') || '*';
+            if (STAR_META[sym]) toggleStarTag(blk, info, sym);
+          });
+        }
+
+        card.addEventListener('click', (e) => {
+          const removeStar = e.target.getAttribute('data-remove-star');
+          if (removeStar) {
+            blk.stars = blk.stars.filter(s => s !== removeStar);
+            cleanupUnusedRepeatBlock(removeStar);
+            selectedIndex = Math.max(0, Math.min(selectedIndex, arrangement.length - 1));
+            renderAll();
+            showToast(`ถอดดอกจัน (${removeStar}) ออกจาก ${info.label} แล้ว`);
+            return;
+          }
+          const act = e.target.getAttribute('data-act');
+          if (act === 'left' && idx > 0) {
+            stopPlayback();
+            [arrangement[idx - 1], arrangement[idx]] = [arrangement[idx], arrangement[idx - 1]];
+            selectedIndex = idx - 1;
+            renderAll();
+            return;
+          }
+          if (act === 'right' && idx < arrangement.length - 1) {
+            stopPlayback();
+            [arrangement[idx + 1], arrangement[idx]] = [arrangement[idx], arrangement[idx + 1]];
+            selectedIndex = idx + 1;
+            renderAll();
+            return;
+          }
+          if (act === 'del') {
+            stopPlayback();
+            arrangement.splice(idx, 1);
+            selectedIndex = Math.max(0, Math.min(selectedIndex, arrangement.length - 1));
+            renderAll();
+            showToast(`ลบท่อน ${info.label} ออกแล้ว`);
+            return;
+          }
+          if (activeStampStar && !isRep) {
+            toggleStarTag(blk, info, activeStampStar);
+            return;
+          }
+          auditionSingle(idx);
+        });
+
+        wrap.appendChild(card);
+      });
+    }
+
+    function renderInspector() {
+      const blk = arrangement[selectedIndex] || makeBlock('intro');
+      const info = SECTION_DB[blk.secId];
+      const hero = document.getElementById('inspectorHero');
+      hero.className = `inspector-hero ${info.css}`;
+      document.getElementById('insTag').textContent = `ท่อนที่ ${selectedIndex + 1} จาก ${arrangement.length} | คีย์ ${currentMood === 'major' ? 'C Major ☀️' : 'A Minor 🌧️'}`;
+      document.getElementById('insTitle').textContent = `${info.label} — ${info.th}`;
+      document.getElementById('insTagline').textContent = info.tagline;
+      document.getElementById('insRole').textContent = info.role;
+      document.getElementById('insCue').textContent = info.cue;
+      document.getElementById('barsSelect').value = String(blk.bars);
+      document.getElementById('lyricTextarea').value = blk.lyric || '';
+    }
+
+    function renderEnergyChart() {
+      const box = document.getElementById('energyBox');
+      if (arrangement.length === 0) { box.innerHTML = ''; return; }
+
+      const W = 600, H = 180, padX = 36, padY = 22;
+      const usableW = W - padX * 2, usableH = H - padY * 2;
+      const pts = arrangement.map((blk, i) => {
+        const energy = SECTION_DB[blk.secId].energy;
+        const x = arrangement.length === 1 ? W / 2 : padX + (usableW * i) / (arrangement.length - 1);
+        const y = padY + usableH * (1 - energy / 100);
+        return { x, y, label: SECTION_DB[blk.secId].label, idx: i };
+      });
+
+      const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${(H - padY).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(H - padY).toFixed(1)} Z`;
+
+      const dots = pts.map(p => {
+        const active = p.idx === playingIndex;
+        return `
+          <g style="cursor:pointer" onclick="auditionSingle(${p.idx})">
+            <circle cx="${p.x}" cy="${p.y}" r="${active ? 9 : 6}" fill="${active ? '#c92026' : '#0468ef'}" stroke="${active ? '#efbe2d' : '#fff'}" stroke-width="3" />
+            <text x="${p.x}" y="${p.y - 12}" text-anchor="middle" font-size="11" font-weight="700" fill="#0b2545">${p.label}</text>
+          </g>
+        `;
+      }).join('');
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0468ef" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#15bcfe" stop-opacity="0.03" />
+            </linearGradient>
+          </defs>
+          <line x1="${padX}" y1="${padY}" x2="${W - padX}" y2="${padY}" stroke="#e2e8f0" stroke-dasharray="4 4" />
+          <line x1="${padX}" y1="${H / 2}" x2="${W - padX}" y2="${H / 2}" stroke="#e2e8f0" stroke-dasharray="4 4" />
+          <line x1="${padX}" y1="${H - padY}" x2="${W - padX}" y2="${H - padY}" stroke="#cbd5e1" />
+          <path d="${areaPath}" fill="url(#areaGrad)" />
+          <path d="${linePath}" fill="none" stroke="#0468ef" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          ${dots}
+        </svg>
+      `;
+    }
+
+    function renderAll() {
+      renderPresets();
+      renderMixer();
+      renderTimeline();
+      renderInspector();
+      renderEnergyChart();
+    }
+
+    // =========================================================================
+    // 5. PLAYBACK CONTROLS
+    // =========================================================================
+    function stopPlayback() {
+      isPlaying = false;
+      playingIndex = -1;
+      activeRepeatCaller = -1;
+      clearTimeout(playTimer);
+      document.getElementById('btnPlayAll').textContent = '▶ เล่นทั้งเพลง (Space)';
+      document.getElementById('statusBadge').textContent = 'พร้อมสาธิต';
+      renderTimeline();
+      renderEnergyChart();
+    }
+
+    function buildPlaybackQueue() {
+      const queue = [];
+      arrangement.forEach((blk, idx) => {
+        if (isRepeatSection(blk.secId)) {
+          const sym = SECTION_DB[blk.secId].repeatTarget;
+          arrangement.forEach((b, sIdx) => {
+            if (!isRepeatSection(b.secId) && b.stars.includes(sym)) {
+              queue.push({ idx: sIdx, secId: b.secId, callerIdx: idx, repeatSym: sym });
+            }
+          });
+        } else {
+          queue.push({ idx, secId: blk.secId, callerIdx: -1, repeatSym: '' });
+        }
+      });
+      return queue;
+    }
+
+    function auditionSingle(idx) {
+      stopPlayback();
+      selectedIndex = idx;
+      const blk = arrangement[idx];
+      const bpm = Number(document.getElementById('bpmSlider').value);
+
+      if (isRepeatSection(blk.secId)) {
+        const sym = SECTION_DB[blk.secId].repeatTarget;
+        const targets = arrangement
+          .map((b, i) => (!isRepeatSection(b.secId) && b.stars.includes(sym) ? i : -1))
+          .filter(i => i !== -1);
+        if (targets.length === 0) {
+          renderAll();
+          showToast(`⚠️ ยังไม่ได้แปะ ${sym} บนท่อนไหนเลย! ลาก ${sym} ไปแปะท่อนที่อยากซ้ำก่อนครับ`);
+          return;
+        }
+        isPlaying = true;
+        let k = 0;
+        function playStarPreview() {
+          if (!isPlaying || k >= targets.length) { stopPlayback(); return; }
+          const sIdx = targets[k];
+          playingIndex = sIdx;
+          activeRepeatCaller = idx;
+          document.getElementById('statusBadge').textContent = `🔁 ซ้ำ (${sym}) ➔ ย้อนเล่น: ${SECTION_DB[arrangement[sIdx].secId].label}`;
+          renderAll();
+          const ms = playSectionAudio(arrangement[sIdx].secId, bpm, false);
+          k++;
+          playTimer = setTimeout(playStarPreview, ms);
+        }
+        playStarPreview();
+        return;
+      }
+
+      playingIndex = idx;
+      document.getElementById('statusBadge').textContent = `กำลังฟังท่อน: ${SECTION_DB[blk.secId].label}`;
+      renderAll();
+      const ms = playSectionAudio(blk.secId, bpm, false);
+      playTimer = setTimeout(() => {
+        playingIndex = -1;
+        document.getElementById('statusBadge').textContent = 'พร้อมสาธิต';
+        renderTimeline();
+        renderEnergyChart();
+      }, ms);
+    }
+
+    function playAllArrangement() {
+      if (isPlaying) { stopPlayback(); return; }
+      if (arrangement.length === 0) return;
+
+      const queue = buildPlaybackQueue();
+      if (queue.length === 0) {
+        showToast('⚠️ ไม่มีท่อนเสียงให้เล่นครับ');
+        return;
+      }
+
+      isPlaying = true;
+      document.getElementById('btnPlayAll').textContent = '⏹ หยุดเล่น (Space)';
+      const bpm = Number(document.getElementById('bpmSlider').value);
+      let qIdx = 0;
+
+      function nextStep() {
+        if (!isPlaying || qIdx >= queue.length) {
+          stopPlayback();
+          showToast('จบเพลงเรียบร้อย! สังเกตจังหวะกระโดดย้อนกลับไปซ้ำ * / ** ทันไหมครับ');
+          return;
+        }
+        const step = queue[qIdx];
+        playingIndex = step.idx;
+        selectedIndex = step.idx;
+        activeRepeatCaller = step.callerIdx;
+        const lbl = SECTION_DB[step.secId].label;
+        document.getElementById('statusBadge').textContent = step.callerIdx !== -1
+          ? `🔁 ซ้ำ (${step.repeatSym}) ➔ ย้อนเล่นทั้งท่อน: ${lbl}`
+          : `▶ #${step.idx + 1}: ${lbl}`;
+        renderTimeline();
+        renderInspector();
+        renderEnergyChart();
+        const ms = playSectionAudio(step.secId, bpm, false);
+        qIdx++;
+        playTimer = setTimeout(nextStep, ms);
+      }
+
+      nextStep();
+    }
+
+    // =========================================================================
+    // 6. TAB 2: REAL MP3 LAB LOGIC (Feature 2)
+    // =========================================================================
+    const realAudio = document.getElementById('realAudio');
+
+    function fmtTime(sec) {
+      if (!isFinite(sec)) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    document.getElementById('btnPickMp3').addEventListener('click', () => {
+      document.getElementById('mp3FileInput').click();
+    });
+
+    document.getElementById('mp3FileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      realAudio.src = URL.createObjectURL(file);
+      document.getElementById('mp3FileName').textContent = `🎵 ${file.name}`;
+      document.getElementById('mp3PlayerArea').style.display = 'block';
+      mp3Markers = [];
+      renderMp3Markers();
+      showToast('โหลดเพลงเรียบร้อย! กดเล่นแล้วปักหมุดท่อนเพลงสดๆ ได้เลย');
+    });
+
+    document.getElementById('btnMp3Play').addEventListener('click', () => {
+      if (realAudio.paused) {
+        realAudio.play();
+        document.getElementById('btnMp3Play').textContent = '⏸ พักเพลง';
+      } else {
+        realAudio.pause();
+        document.getElementById('btnMp3Play').textContent = '▶ เล่นเพลง';
+      }
+    });
+
+    document.getElementById('btnMp3Back5').addEventListener('click', () => { realAudio.currentTime = Math.max(0, realAudio.currentTime - 5); });
+    document.getElementById('btnMp3Fwd5').addEventListener('click', () => { realAudio.currentTime = Math.min(realAudio.duration || 0, realAudio.currentTime + 5); });
+
+    realAudio.addEventListener('timeupdate', () => {
+      const pct = realAudio.duration ? (realAudio.currentTime / realAudio.duration) * 100 : 0;
+      document.getElementById('mp3Progress').style.width = `${pct}%`;
+      document.getElementById('mp3TimeDisplay').textContent = `${fmtTime(realAudio.currentTime)} / ${fmtTime(realAudio.duration)}`;
+    });
+
+    realAudio.addEventListener('ended', () => {
+      document.getElementById('btnMp3Play').textContent = '▶ เล่นเพลง';
+    });
+
+    document.getElementById('mp3TimelineBar').addEventListener('click', (e) => {
+      if (!realAudio.duration) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pct = (e.clientX - rect.left) / rect.width;
+      realAudio.currentTime = pct * realAudio.duration;
+    });
+
+    document.querySelectorAll('[data-stamp]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!realAudio.src) return;
+        const secId = btn.getAttribute('data-stamp');
+        mp3Markers.push({ secId, time: realAudio.currentTime });
+        mp3Markers.sort((a, b) => a.time - b.time);
+        renderMp3Markers();
+        showToast(`📌 ปักหมุด ${SECTION_DB[secId].label} ที่ ${fmtTime(realAudio.currentTime)}`);
+      });
+    });
+
+    document.getElementById('btnClearMarkers').addEventListener('click', () => {
+      mp3Markers = [];
+      renderMp3Markers();
+    });
+
+    function renderMp3Markers() {
+      const list = document.getElementById('markerList');
+      const pinsLayer = document.getElementById('mp3PinsLayer');
+      list.innerHTML = '';
+      pinsLayer.innerHTML = '';
+
+      if (mp3Markers.length === 0) {
+        list.innerHTML = '<div style="color:#64748b;font-size:0.88rem;">ยังไม่มีหมุด — กดเล่นเพลงแล้วกดปุ่ม 📌 ด้านบนเพื่อปักหมุดท่อนเพลงได้เลย</div>';
+        return;
+      }
+
+      mp3Markers.forEach((m, i) => {
+        const info = SECTION_DB[m.secId];
+        if (realAudio.duration) {
+          const pct = (m.time / realAudio.duration) * 100;
+          pinsLayer.innerHTML += `
+            <div class="mp3-pin" style="left:${pct}%"></div>
+            <div class="mp3-pin-label" style="left:${pct}%">${info.label}</div>
+          `;
+        }
+        const card = document.createElement('div');
+        card.className = `marker-card ${info.css}`;
+        card.innerHTML = `
+          <div>
+            <div style="font-weight:800;font-size:0.95rem;">${info.label} (${info.th})</div>
+            <div style="font-size:0.82rem;opacity:0.92;">⏱️ ${fmtTime(m.time)}</div>
+          </div>
+          <button class="mini-btn" data-del-marker="${i}" type="button" title="ลบหมุด">✕</button>
+        `;
+        card.addEventListener('click', (e) => {
+          const delIdx = e.target.getAttribute('data-del-marker');
+          if (delIdx !== null) {
+            mp3Markers.splice(Number(delIdx), 1);
+            renderMp3Markers();
+            return;
+          }
+          realAudio.currentTime = m.time;
+          realAudio.play();
+          document.getElementById('btnMp3Play').textContent = '⏸ พักเพลง';
+        });
+        list.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 7. TAB 3: MYSTERY SECTION QUIZ & TEAM SCOREBOARD (Feature 3)
+    // =========================================================================
+    function renderQuizChoices() {
+      const wrap = document.getElementById('quizChoices');
+      wrap.innerHTML = '';
+      QUIZ_POOL.forEach(secId => {
+        const info = SECTION_DB[secId];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-choice-btn';
+        btn.dataset.sec = secId;
+        btn.textContent = `${info.label} (${info.th})`;
+        btn.addEventListener('click', () => handleQuizGuess(secId, btn));
+        wrap.appendChild(btn);
+      });
+    }
+
+    function startNextQuiz() {
+      stopPlayback();
+      currentQuizAnswer = QUIZ_POOL[Math.floor(Math.random() * QUIZ_POOL.length)];
+      quizAnswered = false;
+      document.getElementById('mysteryBox').textContent = '🔊 กำลังเล่นเสียงท่อนปริศนา... ทายเลย!';
+      document.getElementById('quizFeedback').textContent = '';
+      renderQuizChoices();
+      playSectionAudio(currentQuizAnswer, 118, true);
+    }
+
+    function handleQuizGuess(secId, btnEl) {
+      if (!currentQuizAnswer || quizAnswered) return;
+      const info = SECTION_DB[currentQuizAnswer];
+      if (secId === currentQuizAnswer) {
+        quizAnswered = true;
+        btnEl.classList.add('correct');
+        playFanfare(true);
+        document.getElementById('mysteryBox').textContent = `🎉 ถูกต้อง! นี่คือ ${info.label} (${info.th})`;
+        document.getElementById('quizFeedback').textContent = `💡 จุดสังเกต: ${info.cue}`;
+      } else {
+        btnEl.classList.add('wrong');
+        playFanfare(false);
+        document.getElementById('quizFeedback').textContent = '❌ ยังไม่ใช่ครับ! ลองกด "🔊 ฟังซ้ำอีกครั้ง" แล้วทายใหม่';
+      }
+    }
+
+    function renderScoreboard() {
+      const grid = document.getElementById('scoreboardGrid');
+      const names = ['ทีม 1 (ฟ้า)', 'ทีม 2 (แดง)', 'ทีม 3 (ทอง)', 'ทีม 4 (กรมท่า)'];
+      grid.innerHTML = '';
+      teamScores.forEach((sc, i) => {
+        const div = document.createElement('div');
+        div.className = 'team-card';
+        div.innerHTML = `
+          <div style="font-weight:700;color:var(--yw-navy);">${names[i]}</div>
+          <div class="team-score">${sc}</div>
+          <div style="display:flex;justify-content:center;gap:8px;">
+            <button class="btn btn-blue" data-team="${i}" data-delta="1" type="button" style="padding:6px 12px;">+1</button>
+            <button class="btn btn-outline" data-team="${i}" data-delta="-1" type="button" style="padding:6px 12px;">-1</button>
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+      grid.querySelectorAll('[data-team]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.team);
+          const d = Number(btn.dataset.delta);
+          teamScores[i] = Math.max(0, teamScores[i] + d);
+          renderScoreboard();
+        });
+      });
+    }
+
+    document.getElementById('btnQuizNext').addEventListener('click', startNextQuiz);
+    document.getElementById('btnQuizReplay').addEventListener('click', () => {
+      if (!currentQuizAnswer) { startNextQuiz(); return; }
+      playSectionAudio(currentQuizAnswer, 118, true);
+    });
+    document.getElementById('btnQuizReveal').addEventListener('click', () => {
+      if (!currentQuizAnswer) return;
+      quizAnswered = true;
+      const info = SECTION_DB[currentQuizAnswer];
+      document.getElementById('mysteryBox').textContent = `👁️ เฉลย: ${info.label} (${info.th})`;
+      document.getElementById('quizFeedback').textContent = `💡 จุดสังเกต: ${info.cue}`;
+      document.querySelectorAll('.quiz-choice-btn').forEach(b => {
+        if (b.dataset.sec === currentQuizAnswer) b.classList.add('correct');
+      });
+    });
+    document.getElementById('btnResetScores').addEventListener('click', () => {
+      for (let i = 0; i < 4; i++) teamScores[i] = 0;
+      renderScoreboard();
+    });
+
+    // =========================================================================
+    // 8. FEATURE 5: PRINT GARAGEBAND BLUEPRINT SHEET
+    // =========================================================================
+    function printBlueprintSheet() {
+      const title = document.getElementById('songTitleInput').value.trim() || 'โครงสร้างบทเพลงของกลุ่ม';
+      const bpm = document.getElementById('bpmSlider').value;
+      const moodTxt = currentMood === 'major' ? 'C Major (สดใส)' : 'A Minor (เศร้า/ดราม่า)';
+      function getStarredBars(sym) {
+        return arrangement
+          .filter(b => !isRepeatSection(b.secId) && b.stars.includes(sym))
+          .reduce((acc, b) => acc + Number(b.bars), 0);
+      }
+      const totalBars = arrangement.reduce((acc, b) => {
+        if (isRepeatSection(b.secId)) return acc + getStarredBars(SECTION_DB[b.secId].repeatTarget);
+        return acc + Number(b.bars);
+      }, 0);
+
+      const rows = arrangement.map((b, i) => {
+        const info = SECTION_DB[b.secId];
+        const isRep = isRepeatSection(b.secId);
+        const starMark = b.stars.length > 0 ? `[${b.stars.join(', ')}] ` : '';
+        const barCol = isRep ? `${getStarredBars(info.repeatTarget)} บาร์ (ซ้ำ ${info.repeatTarget})` : `${b.bars} บาร์`;
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${starMark}${info.label}</strong> (${info.th})</td>
+            <td>${barCol}</td>
+            <td>${info.energy}%</td>
+            <td>${(b.lyric || '-').replace(/\n/g, '<br>')}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('printSheet').innerHTML = `
+        <h2 style="margin-bottom:4px;">🎵 แผนผังโครงสร้างบทเพลงสำหรับ GarageBand (Song Blueprint)</h2>
+        <p style="margin-bottom:10px;font-size:0.9rem;">รายวิชา ศ23102 ดนตรีสากล ม.3 | โรงเรียนหาดใหญ่วิทยาลัย</p>
+        <p><strong>ชื่อเพลง:</strong> ${title} &nbsp;|&nbsp; <strong>ความเร็ว:</strong> ${bpm} BPM &nbsp;|&nbsp; <strong>โทนอารมณ์:</strong> ${moodTxt} &nbsp;|&nbsp; <strong>ความยาวรวม:</strong> ${totalBars} บาร์</p>
+        <table class="print-table">
+          <thead>
+            <tr>
+              <th style="width:45px;">#</th>
+              <th style="width:170px;">ท่อนเพลง (Section)</th>
+              <th style="width:75px;">จำนวนบาร์</th>
+              <th style="width:75px;">Energy</th>
+              <th>เนื้อร้อง / กลอน U1 / ไอเดียเครื่องดนตรีใน GarageBand</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+      window.print();
+    }
+
+    document.getElementById('btnPrintBlueprint').addEventListener('click', printBlueprintSheet);
+    document.getElementById('btnPrintBlueprint2').addEventListener('click', printBlueprintSheet);
+
+    // =========================================================================
+    // 9. EVENT WIRING (TABS, MIXER, MOOD, LYRICS, TIMER)
+    // =========================================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopPlayback();
+        realAudio.pause();
+        document.getElementById('btnMp3Play').textContent = '▶ เล่นเพลง';
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+      });
+    });
+
+    // Mixer buttons
+    document.querySelectorAll('.ch-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ch = btn.dataset.ch;
+        const mode = btn.dataset.mode;
+        if (mode === 'mute') {
+          mixer[ch].muted = !mixer[ch].muted;
+          if (mixer[ch].muted) mixer[ch].solo = false;
+        } else {
+          mixer[ch].solo = !mixer[ch].solo;
+          if (mixer[ch].solo) mixer[ch].muted = false;
+        }
+        applyMixerGains();
+        renderMixer();
+      });
+    });
+
+    // Mood Switcher (Feature 4)
+    document.getElementById('btnMoodMajor').addEventListener('click', () => {
+      currentMood = 'major';
+      document.getElementById('btnMoodMajor').className = 'mood-btn active-major';
+      document.getElementById('btnMoodMinor').className = 'mood-btn';
+      renderInspector();
+      showToast('☀️ เปลี่ยนเป็นคีย์ C Major (อารมณ์สดใส) แล้ว! ลองกดฟังเทียบดู');
+    });
+
+    document.getElementById('btnMoodMinor').addEventListener('click', () => {
+      currentMood = 'minor';
+      document.getElementById('btnMoodMajor').className = 'mood-btn';
+      document.getElementById('btnMoodMinor').className = 'mood-btn active-minor';
+      renderInspector();
+      showToast('🌧️ เปลี่ยนเป็นคีย์ A Minor (อารมณ์เศร้า/ดราม่า) แล้ว! ลองกดฟังเทียบดู');
+    });
+
+    // Transport & Palette
+    document.getElementById('btnPlayAll').addEventListener('click', playAllArrangement);
+    document.getElementById('btnStop').addEventListener('click', stopPlayback);
+    document.getElementById('btnResetPreset').addEventListener('click', () => {
+      stopPlayback();
+      const preset = PRESETS.find(p => p.id === currentPresetId) || PRESETS[0];
+      arrangement = preset.sections.map(makeBlock);
+      selectedIndex = 0;
+      renderAll();
+      showToast('รีเซ็ตโครงสร้างกลับเป็นสูตรต้นฉบับแล้ว');
+    });
+
+    document.getElementById('bpmSlider').addEventListener('input', (e) => {
+      document.getElementById('bpmValue').textContent = e.target.value;
+    });
+
+    document.querySelectorAll('.add-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        arrangement.push(makeBlock(btn.dataset.add));
+        selectedIndex = arrangement.length - 1;
+        renderAll();
+      });
+    });
+
+    document.getElementById('btnExperiment').addEventListener('click', () => {
+      stopPlayback();
+      const before = arrangement.length;
+      arrangement = arrangement.filter(b => b.secId !== 'prechorus' && b.secId !== 'buildup');
+      if (arrangement.length < before) {
+        selectedIndex = 0;
+        renderAll();
+        showToast('⚡ ตัด Pre-Chorus / Build-Up ออกแล้ว! กดเล่นฟังความต่างเลย');
+      } else {
+        showToast('ตอนนี้ไม่มีท่อน Pre-Chorus ให้ตัดแล้วครับ');
+      }
+    });
+
+    // Lyrics & Bars live binding
+    document.getElementById('lyricTextarea').addEventListener('input', (e) => {
+      if (arrangement[selectedIndex]) {
+        arrangement[selectedIndex].lyric = e.target.value;
+        renderTimeline();
+      }
+    });
+
+    document.getElementById('barsSelect').addEventListener('change', (e) => {
+      if (arrangement[selectedIndex]) {
+        arrangement[selectedIndex].bars = Number(e.target.value);
+        renderTimeline();
+      }
+    });
+
+    // Challenge 15-min Timer Dialog
+    const dialog = document.getElementById('challengeDialog');
+    let secondsLeft = 15 * 60;
+    let timerInterval = null;
+    function updateTimerUI() {
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+      const s = String(secondsLeft % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+    document.getElementById('btnOpenChallenge').addEventListener('click', () => dialog.showModal());
+    document.getElementById('btnCloseChallenge').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    document.getElementById('btnStartTimer').addEventListener('click', () => {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (secondsLeft > 0) { secondsLeft--; updateTimerUI(); }
+        else { clearInterval(timerInterval); timerInterval = null; showToast('⏰ หมดเวลา 15 นาที!'); }
+      }, 1000);
+    });
+    document.getElementById('btnPauseTimer').addEventListener('click', () => { clearInterval(timerInterval); timerInterval = null; });
+    document.getElementById('btnResetTimer').addEventListener('click', () => { clearInterval(timerInterval); timerInterval = null; secondsLeft = 15 * 60; updateTimerUI(); });
+
+    function ensureRepeatBlockForStar(sym) {
+      const repId = STAR_META[sym].repeatId;
+      const alreadyExists = arrangement.some(b => b.secId === repId);
+      if (alreadyExists) return false;
+
+      // Insert right before the last Outro (or at the end if no Outro)
+      let insertIdx = arrangement.length;
+      for (let i = arrangement.length - 1; i >= 0; i--) {
+        if (arrangement[i].secId === 'outro') {
+          insertIdx = i;
+          break;
+        }
+      }
+      arrangement.splice(insertIdx, 0, makeBlock(repId));
+      return true;
+    }
+
+    function cleanupUnusedRepeatBlock(sym) {
+      const stillHasStar = arrangement.some(b => !isRepeatSection(b.secId) && b.stars.includes(sym));
+      if (!stillHasStar) {
+        const repId = STAR_META[sym].repeatId;
+        arrangement = arrangement.filter(b => b.secId !== repId);
+      }
+    }
+
+    function toggleStarTag(blk, info, sym) {
+      if (blk.stars.includes(sym)) {
+        blk.stars = blk.stars.filter(s => s !== sym);
+        cleanupUnusedRepeatBlock(sym);
+        selectedIndex = Math.max(0, Math.min(selectedIndex, arrangement.length - 1));
+        renderAll();
+        showToast(`ถอดดอกจัน (${sym}) ออกจาก ${info.label} แล้ว`);
+      } else {
+        blk.stars.push(sym);
+        const order = ['*', '**', '***', '****'];
+        blk.stars.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+        const autoAdded = ensureRepeatBlockForStar(sym);
+        renderAll();
+        playFanfare(true);
+        showToast(autoAdded
+          ? `⭐ แปะ (${sym}) ที่ ${info.label} + สร้างจุด "🔁 ซ้ำ (${sym})" ก่อน Outro ให้อัตโนมัติแล้ว!`
+          : `⭐ แปะ (${sym}) บนท่อน ${info.label} แล้ว — จะย้อนกลับมาเล่นทั้งท่อนตอนถึง 🔁 ซ้ำ (${sym})!`);
+      }
+    }
+
+    // 4-Level Star Stickers Drag & Tap Stamp Mode
+    document.querySelectorAll('[data-star-drag]').forEach(el => {
+      const sym = el.getAttribute('data-star-drag');
+      el.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', sym);
+        e.dataTransfer.effectAllowed = 'copy';
+      });
+      el.addEventListener('click', () => {
+        if (activeStampStar === sym) {
+          activeStampStar = null;
+          el.classList.remove('stamp-active');
+          showToast('ปิดโหมดแตะแปะดอกจันแล้ว (กลับเป็นแตะฟังเสียงปกติ)');
+        } else {
+          activeStampStar = sym;
+          document.querySelectorAll('[data-star-drag]').forEach(x => x.classList.remove('stamp-active'));
+          el.classList.add('stamp-active');
+          showToast(`👆 โหมดแตะแปะ (${sym}): แตะที่ท่อนไหนก็ได้เพื่อแปะ/ถอด ${sym}`);
+        }
+      });
+    });
+
+    // Spacebar Shortcut (only when not typing in input/textarea)
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement.tagName;
+      if (e.code === 'Space' && !dialog.open && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'BUTTON') {
+        if (document.getElementById('tab-synth').classList.contains('active')) {
+          e.preventDefault();
+          playAllArrangement();
+        }
+      }
+    });
+
+    window.auditionSingle = auditionSingle;
+
+    // Initial Render
+    renderAll();
+    renderQuizChoices();
+    renderScoreboard();
+  </script>
+</body>
+</html>

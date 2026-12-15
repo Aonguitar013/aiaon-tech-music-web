@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Allow requests from local network IP (e.g. phone on same Wi-Fi)
-  allowedDevOrigins: ['192.168.1.161'],
+  // Allow requests from local network IP (e.g. phone on same Wi-Fi at home or school)
+  allowedDevOrigins: ['192.168.1.161', '10.5.7.121', '10.5.7.*', '192.168.1.*'],
 
   // Bundle private handwritten shortnote PDFs exclusively into the authenticated download API route
   outputFileTracingIncludes: {

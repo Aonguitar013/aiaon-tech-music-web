@@ -364,6 +364,18 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
     accentHex: "#64748B",
     items: [
       {
+        id: "yw-music-classroom",
+        label: "ห้องเรียนดนตรี ญ.ว. (สำหรับนักเรียน)",
+        labelEn: "Y.W. Music Classroom Portal",
+        description: "ห้องสอบ OMR 2B, ชีตสรุป-ใบงาน, เช็กคะแนน และห้องฝึกฟังดนตรี",
+        descriptionEn: "OMR 2B exam room, study sheets, score check & music lab",
+        href: "/class",
+        badge: "ญ.ว.",
+        badgeEn: "Y.W.",
+        badgeTone: "blue",
+        icon: "music",
+      },
+      {
         id: "music-store",
         label: "AiAon Audio • ร้านเพลง & BGM ว.PA",
         labelEn: "AiAon Audio • Music & BGM Store",
