@@ -1123,7 +1123,7 @@ export function OmrExamRoomClient() {
                       id="omr-classroom"
                       value={classroom}
                       onChange={(e) => setClassroom(e.target.value)}
-                      className="w-full h-11 px-2.5 rounded-xl border border-[#DCEBFC] bg-white text-slate-900 text-base font-semibold focus:border-[#0074E0] focus:outline-none"
+                      className="omr-select w-full h-11 px-2.5 rounded-xl border border-[#DCEBFC] bg-white text-slate-900 text-base font-semibold focus:border-[#0074E0] focus:outline-none"
                     >
                       {CLASSROOM_OPTIONS.map((room) => (
                         <option key={room} value={room}>

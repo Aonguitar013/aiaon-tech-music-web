@@ -26,6 +26,15 @@
   font-size: 16px;
 }
 
+.porcelain-bg select.omr-select {
+  height: 44px;
+  padding-top: 0;
+  padding-bottom: 0;
+  line-height: 42px;
+  text-align: center;
+  text-align-last: center;
+}
+
 .porcelain-card {
   position: relative;
   overflow: hidden;
