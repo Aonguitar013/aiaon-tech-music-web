@@ -597,16 +597,17 @@
       border-bottom-width: 1px;
     }
     @keyframes floatXpPop {
-      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.82); }
-      20% { opacity: 1; transform: translate(-50%, -6px) scale(1.08); }
-      100% { opacity: 0; transform: translate(-50%, -36px) scale(0.95); }
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.82); }
+      14% { opacity: 1; transform: translate(-50%, -6px) scale(1.08); }
+      72% { opacity: 1; transform: translate(-50%, -18px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -40px) scale(0.96); }
     }
     .xp-float-pop {
       position: fixed;
       z-index: 90;
       pointer-events: none;
       font-weight: 900;
-      animation: floatXpPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: floatXpPop 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* ==================== ⚔️ 5-TIER METALLIC DIVISION CARDS (GorPorPro Adult Civil-Servant Warm Editorial • WCAG AA) ==================== */
@@ -759,10 +760,11 @@
     .boss-hit-shake { animation: bossHitShake 0.32s ease; }
     @keyframes bossCritPop {
       0% { opacity: 0; transform: translateY(8px) scale(0.85); }
-      25% { opacity: 1; transform: translateY(-2px) scale(1.06); }
-      100% { opacity: 0; transform: translateY(-16px) scale(1); }
+      15% { opacity: 1; transform: translateY(-2px) scale(1.04); }
+      75% { opacity: 1; transform: translateY(-6px) scale(1); }
+      100% { opacity: 0; transform: translateY(-16px) scale(0.98); }
     }
-    .boss-crit-pop { animation: bossCritPop 0.8s ease forwards; }
+    .boss-crit-pop { animation: bossCritPop 2.2s ease forwards; }
   </style>
 </head>
 <body class="bg-[#FAF8F5] text-[#1E293B] antialiased relative">
@@ -8590,27 +8592,27 @@
         gpArenaState.critTimerId = setTimeout(() => {
           el.classList.add('hidden');
           el.classList.remove('boss-crit-pop');
-        }, 950);
+        }, 2300);
       }
     }
 
     function spawnFloatingXpPop(text, tone) {
       try {
         const el = document.createElement('div');
-        el.className = 'xp-float-pop text-base sm:text-lg px-3 py-1 rounded-full shadow-md ' + (
+        el.className = 'xp-float-pop text-base sm:text-lg px-3.5 py-1.5 rounded-full shadow-lg ' + (
           tone === 'gold'
-            ? 'bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]'
-            : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+            ? 'bg-[#FEF3C7] text-[#92400E] border-2 border-[#F59E0B]'
+            : 'bg-emerald-100 text-emerald-900 border-2 border-emerald-400'
         );
         el.innerText = text;
         el.style.left = '50%';
-        el.style.top = '34%';
+        el.style.top = '30%';
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 900);
+        setTimeout(() => el.remove(), 2250);
       } catch {}
     }
 
-    function applyGpBattleHpExchange(isCorrect, oppScored, q, elapsedMs, combo) {
+    function applyGpBattleHpExchange(isCorrect, oppScored, q, elapsedMs, combo, pointsEarned) {
       const st = gpArenaState;
       if (!st) return;
       const totalQ = (st.questions || []).length || 5;
@@ -8627,7 +8629,8 @@
         st.oppHp = Math.max(0, st.oppHp - dmg);
         triggerGpBattleShake('gpArenaOppScoreBox');
         if (isCrit) playCritSound(); else playCorrectSound();
-        spawnFloatingXpPop(isCrit ? `💥 CRIT -${dmg} HP!` : `⚡ -${dmg} HP`, isCrit ? 'gold' : 'green');
+        const ptsTxt = pointsEarned > 0 ? `+${pointsEarned.toLocaleString()} คะแนน • ` : '';
+        spawnFloatingXpPop(isCrit ? `💥 CRIT ${ptsTxt}-${dmg} HP!` : `⚡ ${ptsTxt}-${dmg} HP`, isCrit ? 'gold' : 'green');
         if (isCrit) {
           const label = isLaw6
             ? `💥 กฎหมาย ก.พ. CRITICAL! โจมตีคู่แข่ง -${dmg} HP`
@@ -8974,7 +8977,7 @@
           ? `✓ คู่ประลองถูก (+${data.opponent.points})`
           : '✕ คู่ประลองพลาด';
 
-        applyGpBattleHpExchange(Boolean(data.isCorrect), Boolean(data.opponent?.correct), q, elapsedMs, st.combo || 0);
+        applyGpBattleHpExchange(Boolean(data.isCorrect), Boolean(data.opponent?.correct), q, elapsedMs, st.combo || 0, data.playerPoints || 0);
         paintGpArenaAnswerFeedback(selectedIndex, data);
 
         const reviewWaitSec = 6;
@@ -9591,7 +9594,7 @@
         document.getElementById('gpArenaOppScore').innerText = String(st.oppScore);
         const liveElapsedMs = Math.max(400, Date.now() - (st.qStartedAt || Date.now()));
         const liveQ = (st.questions || [])[st.idx];
-        applyGpBattleHpExchange(Boolean(data.isCorrect), st.oppScore > prevOppScore, liveQ, data.elapsedMs ?? liveElapsedMs, st.combo || 0);
+        applyGpBattleHpExchange(Boolean(data.isCorrect), st.oppScore > prevOppScore, liveQ, data.elapsedMs ?? liveElapsedMs, st.combo || 0, data.playerPoints || 0);
         paintGpArenaAnswerFeedback(selectedIndex, data);
         const nextBtnLive = document.getElementById('btnGpArenaNextQ');
         if (nextBtnLive) nextBtnLive.classList.add('hidden');
