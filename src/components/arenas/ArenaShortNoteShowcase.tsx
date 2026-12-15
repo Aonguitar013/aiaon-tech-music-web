@@ -95,7 +95,7 @@ export function ArenaShortNoteShowcase({
 }) {
   const [status, setStatus] = useState<ShortNoteStatusPayload | null>(null);
   const [loading, setLoading] = useState(true);
-  const [activePreviewIdx, setActivePreviewIdx] = useState<0 | 1>(0);
+  const [activePreviewIdx, setActivePreviewIdx] = useState<number>(0);
   const [zoomOpen, setZoomOpen] = useState(false);
 
   const [slipFile, setSlipFile] = useState<File | null>(null);
@@ -224,6 +224,36 @@ export function ArenaShortNoteShowcase({
   const scrollToCheckout = () => {
     checkoutRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+
+  // Build unified page list (Pages 1-2 crisp free preview + Pages 3..N Zero-Trust blurred locked teasers)
+  const allPages = Array.from({ length: initialConfig.pagesCount }, (_, idx) => {
+    const pageNum = idx + 1;
+    const isFreePreview = idx < 2;
+    const lockedIdx = idx - 2;
+    const hasBakedBlur = Boolean(
+      !isFreePreview && initialConfig.lockedPreviewImages?.[lockedIdx]
+    );
+    const imgSrc = isFreePreview
+      ? initialConfig.previewImages[idx as 0 | 1]
+      : initialConfig.lockedPreviewImages?.[lockedIdx] ||
+        initialConfig.previewImages[1];
+    const title =
+      idx === 0
+        ? "หน้า 1 — ปกสมุดสันห่วงลายมือ"
+        : idx === 1
+          ? "หน้า 2 — เนื้อหาลายมือจริง (ตัวอย่างฟรี)"
+          : initialConfig.lockedPageTitles[lockedIdx] || `หน้า ${pageNum}`;
+    return {
+      idx,
+      pageNum,
+      isFreePreview,
+      hasBakedBlur,
+      imgSrc,
+      title,
+    };
+  });
+
+  const activePage = allPages[activePreviewIdx] || allPages[0];
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#0F172A] overflow-x-hidden pb-16">
@@ -360,62 +390,201 @@ export function ArenaShortNoteShowcase({
           </div>
         </section>
 
-        {/* Interactive 2-Page Free Preview Viewer */}
+        {/* Interactive Full-Deck Preview Viewer (Free 2 Pages + Blurred Padlock Pages 3..N) */}
         <section className="bg-white rounded-3xl border border-[#E2E8F0] shadow-sm p-5 sm:p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
-                👀 ตัวอย่างชีตสรุปลายมือจริง (ดูฟรี 2 หน้าแรก)
+                👀 เปิดดูชีตสรุปลายมือครบทั้ง {initialConfig.pagesCount} หน้า (ดูฟรี 2 หน้าแรก)
               </h2>
               <p className="text-xs text-[#64748B]">
-                แตะที่ภาพเพื่อขยายดูความคมชัดของลายมือและไฮไลต์สีได้เลยครับ
+                คลิกดูทีละหน้าด้านล่างได้เลยครับ — หน้า 1–2 ดูชัดเต็มจอ • หน้า 3–{initialConfig.pagesCount} เบลอไว้รอปลดล็อก
               </p>
             </div>
 
-            {/* Page Switch Tabs */}
-            <div className="inline-flex p-1 rounded-2xl bg-[#F1F5F9] self-start sm:self-auto">
+            {/* Prev / Next Quick Pager */}
+            <div className="inline-flex items-center gap-1.5 self-start sm:self-auto bg-[#F1F5F9] p-1 rounded-2xl">
               <button
                 type="button"
-                onClick={() => setActivePreviewIdx(0)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${
-                  activePreviewIdx === 0
-                    ? "bg-white text-[#0F172A] shadow-sm"
-                    : "text-[#64748B] hover:text-[#0F172A]"
-                }`}
+                disabled={activePreviewIdx <= 0}
+                onClick={() => setActivePreviewIdx((p) => Math.max(0, p - 1))}
+                className="min-h-[34px] px-2.5 rounded-xl text-xs font-extrabold bg-white text-[#0F172A] shadow-2xs disabled:opacity-40"
               >
-                หน้า 1 • ปกสมุดสันห่วง
+                ← ก่อนหน้า
               </button>
+              <span className="px-2 text-xs font-extrabold text-[#0F172A] tabular-nums">
+                หน้า {activePage.pageNum} / {initialConfig.pagesCount}
+              </span>
               <button
                 type="button"
-                onClick={() => setActivePreviewIdx(1)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${
-                  activePreviewIdx === 1
-                    ? "bg-white text-[#0F172A] shadow-sm"
-                    : "text-[#64748B] hover:text-[#0F172A]"
-                }`}
+                disabled={activePreviewIdx >= allPages.length - 1}
+                onClick={() =>
+                  setActivePreviewIdx((p) => Math.min(allPages.length - 1, p + 1))
+                }
+                className="min-h-[34px] px-2.5 rounded-xl text-xs font-extrabold bg-white text-[#0F172A] shadow-2xs disabled:opacity-40"
               >
-                หน้า 2 • เนื้อหาลายมือจริง
+                ถัดไป →
               </button>
             </div>
           </div>
 
-          {/* Preview Frame */}
+          {/* Main Active Page Stage */}
           <div className="relative rounded-2xl bg-[#FAF8F5] border border-[#E2E8F0] p-3 sm:p-5 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setZoomOpen(true)}
-              className="group relative block max-w-xl w-full rounded-xl overflow-hidden shadow-md border border-[#CBD5E1] focus:outline-none"
-              aria-label="ขยายดูภาพตัวอย่างขนาดใหญ่"
-            >
-              <img
-                src={initialConfig.previewImages[activePreviewIdx]}
-                alt={`${initialConfig.shortTitle} ตัวอย่างหน้า ${activePreviewIdx + 1}`}
-                className="w-full h-auto block"
-              />
-              <span className="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-[#0F172A]/85 text-white text-[11px] font-bold backdrop-blur-sm group-hover:scale-105 transition-transform">
-                🔍 แตะเพื่อขยายเต็มจอ
+            {activePage.isFreePreview ? (
+              <button
+                type="button"
+                onClick={() => setZoomOpen(true)}
+                className="group relative block max-w-xl w-full rounded-xl overflow-hidden shadow-md border border-[#CBD5E1] focus:outline-none"
+                aria-label="ขยายดูภาพตัวอย่างขนาดใหญ่"
+              >
+                <img
+                  src={activePage.imgSrc}
+                  alt={`${initialConfig.shortTitle} ${activePage.title}`}
+                  className="w-full h-auto block"
+                />
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-600/95 text-white text-[11px] font-extrabold shadow-sm">
+                  👁️ ตัวอย่างฟรี • หน้า {activePage.pageNum}
+                </span>
+                <span className="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-[#0F172A]/85 text-white text-[11px] font-bold backdrop-blur-sm group-hover:scale-105 transition-transform">
+                  🔍 แตะเพื่อขยายเต็มจอ
+                </span>
+              </button>
+            ) : (
+              <div className="relative max-w-xl w-full rounded-xl overflow-hidden shadow-md border-2 border-[#D4AF37]/70 bg-white select-none">
+                <img
+                  src={activePage.imgSrc}
+                  alt={`หน้า ${activePage.pageNum} (ล็อกอยู่)`}
+                  draggable={false}
+                  className={`w-full h-auto block pointer-events-none select-none ${
+                    activePage.hasBakedBlur
+                      ? "blur-[2px] scale-[1.02]"
+                      : "blur-md scale-105 opacity-85"
+                  }`}
+                />
+
+                {/* Frosted Padlock Overlay */}
+                <div className="absolute inset-0 bg-[#0F172A]/28 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 sm:p-6 text-center">
+                  <div className="max-w-sm w-full rounded-3xl bg-white/95 border-2 border-[#D4AF37] shadow-2xl p-5 sm:p-6 space-y-3">
+                    <div className="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FDE68A] via-[#F59E0B] to-[#B45309] text-[#0F172A] flex items-center justify-center text-3xl shadow-md">
+                      {unlocked ? "🔓" : "🔒"}
+                    </div>
+
+                    <div className="space-y-1">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#0F172A] text-[#FDE68A] border border-[#D4AF37] text-[10px] font-extrabold">
+                        หน้า {activePage.pageNum} / {initialConfig.pagesCount} •{" "}
+                        {unlocked ? "ปลดล็อกแล้ว" : "เนื้อหาเฉพาะฉบับเต็ม"}
+                      </span>
+                      <h3 className="text-sm sm:text-base font-extrabold text-[#0F172A] leading-snug pt-0.5">
+                        {activePage.title}
+                      </h3>
+                      {!unlocked && (
+                        <p className="text-[11px] sm:text-xs text-[#475569] leading-relaxed">
+                          หน้านี้ถูกล็อกและเบลอไว้ — ปลดล็อกครั้งเดียวได้ไฟล์ PDF คมชัดครบทั้ง {initialConfig.pagesCount} หน้าทันที
+                        </p>
+                      )}
+                    </div>
+
+                    {unlocked ? (
+                      <a
+                        href={`${downloadUrl}&view=inline`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ backgroundColor: initialConfig.accentColor }}
+                        className="w-full min-h-[44px] px-4 rounded-2xl text-white font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95"
+                      >
+                        <span>📖 เปิดอ่านหน้า {activePage.pageNum} ใน PDF ฉบับเต็ม →</span>
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={scrollToCheckout}
+                        className="w-full min-h-[46px] px-4 rounded-2xl bg-gradient-to-b from-[#FBBF24] to-[#D97706] hover:brightness-105 text-[#0F172A] border-b-4 border-[#92400E] active:translate-y-0.5 font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-md transition-all"
+                      >
+                        <span>🔓 ปลดล็อกครบ {initialConfig.pagesCount} หน้า ({activePrice} ฿) →</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* All 10 Pages Visual Thumbnail Grid (Free 1–2 Crisp + Locked 3–10 Blurred with Padlock) */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <span className="font-extrabold text-[#0F172A]">
+                🗂️ เลือกดูครบทั้ง {initialConfig.pagesCount} หน้า:
               </span>
-            </button>
+              <span className="text-[11px] font-bold text-[#64748B]">
+                👁️ ดูฟรี 2 หน้า • 🔒 ล็อก {initialConfig.pagesCount - 2} หน้า
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              {allPages.map((pg) => {
+                const isSelected = pg.idx === activePreviewIdx;
+                const showLock = !pg.isFreePreview && !unlocked;
+                return (
+                  <button
+                    key={pg.pageNum}
+                    type="button"
+                    onClick={() => setActivePreviewIdx(pg.idx)}
+                    className={`group relative text-left rounded-2xl overflow-hidden border-2 transition-all bg-[#FAF8F5] ${
+                      isSelected
+                        ? "border-[#1E3A8A] ring-2 ring-[#1E3A8A]/20 shadow-md -translate-y-0.5"
+                        : showLock
+                          ? "border-[#E2E8F0] hover:border-[#D4AF37]"
+                          : "border-emerald-300 hover:border-emerald-500"
+                    }`}
+                  >
+                    <div className="relative aspect-[3/4] w-full overflow-hidden bg-white">
+                      <img
+                        src={pg.imgSrc}
+                        alt={pg.title}
+                        loading="lazy"
+                        draggable={false}
+                        className={`w-full h-full object-cover object-top transition-transform duration-200 ${
+                          showLock
+                            ? pg.hasBakedBlur
+                              ? "blur-[1.5px] scale-[1.03]"
+                              : "blur-sm scale-105 opacity-80"
+                            : "group-hover:scale-[1.03]"
+                        }`}
+                      />
+
+                      {pg.isFreePreview ? (
+                        <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-extrabold shadow-xs">
+                          👁️ ดูฟรี
+                        </span>
+                      ) : (
+                        <div className="absolute inset-0 bg-[#0F172A]/28 flex flex-col items-center justify-center gap-1 p-1.5">
+                          <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#FDE68A] to-[#D97706] text-[#0F172A] flex items-center justify-center text-sm shadow-md border border-white/70">
+                            {unlocked ? "🔓" : "🔒"}
+                          </span>
+                          <span className="px-1.5 py-0.5 rounded-full bg-[#0F172A]/85 text-[#FDE68A] text-[9px] font-extrabold">
+                            {unlocked ? "เปิดแล้ว" : "ปลดล็อก"}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="px-2 py-1.5 bg-white border-t border-[#E2E8F0]">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-[11px] font-extrabold text-[#0F172A]">
+                          หน้า {pg.pageNum}
+                        </span>
+                        <span className="text-[10px]">
+                          {pg.isFreePreview ? "✅" : unlocked ? "🔓" : "🔒"}
+                        </span>
+                      </div>
+                      <p className="text-[10px] text-[#475569] truncate mt-0.5">
+                        {pg.title.replace(/^หน้า\s*\d+\s*—\s*/, "")}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Highlights Grid */}
@@ -667,8 +836,8 @@ export function ArenaShortNoteShowcase({
         </section>
       </main>
 
-      {/* Fullscreen Zoom Lightbox */}
-      {zoomOpen && (
+      {/* Fullscreen Zoom Lightbox (Free Preview Pages Only) */}
+      {zoomOpen && activePage.isFreePreview && (
         <div
           className="fixed inset-0 z-50 bg-[#0F172A]/85 backdrop-blur-sm p-3 sm:p-6 flex flex-col items-center justify-center"
           onClick={() => setZoomOpen(false)}
@@ -679,7 +848,7 @@ export function ArenaShortNoteShowcase({
           >
             <div className="sticky top-0 z-10 flex items-center justify-between bg-white/95 backdrop-blur-sm px-3 py-2 border-b border-[#E2E8F0] rounded-t-xl">
               <span className="text-xs font-extrabold text-[#0F172A]">
-                ตัวอย่างหน้า {activePreviewIdx + 1} / 2 (ดูฟรี)
+                ตัวอย่างหน้า {activePage.pageNum} / {initialConfig.pagesCount} (ดูฟรี)
               </span>
               <button
                 type="button"
@@ -690,7 +859,7 @@ export function ArenaShortNoteShowcase({
               </button>
             </div>
             <img
-              src={initialConfig.previewImages[activePreviewIdx]}
+              src={activePage.imgSrc}
               alt="ขยายตัวอย่างชีตสรุปลายมือ"
               className="w-full h-auto block rounded-b-xl"
             />

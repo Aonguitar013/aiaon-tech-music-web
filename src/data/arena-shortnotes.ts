@@ -23,6 +23,7 @@ export interface ArenaShortNoteConfig {
   pdfFileName: string;
   downloadDisplayName: string;
   previewImages: [string, string];
+  lockedPreviewImages?: string[];
   highlights: string[];
   lockedPageTitles: string[];
 }
@@ -56,6 +57,16 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
     previewImages: [
       "/shortnotes/gorporpro/page_01.webp",
       "/shortnotes/gorporpro/page_02.webp",
+    ],
+    lockedPreviewImages: [
+      "/shortnotes/gorporpro/page_03_blur.webp",
+      "/shortnotes/gorporpro/page_04_blur.webp",
+      "/shortnotes/gorporpro/page_05_blur.webp",
+      "/shortnotes/gorporpro/page_06_blur.webp",
+      "/shortnotes/gorporpro/page_07_blur.webp",
+      "/shortnotes/gorporpro/page_08_blur.webp",
+      "/shortnotes/gorporpro/page_09_blur.webp",
+      "/shortnotes/gorporpro/page_10_blur.webp",
     ],
     highlights: [
       "อัปเดตฉบับแก้ไขปี 2562 ครบ 100%: แผนปฏิบัติราชการ 5 ปี, แพลตฟอร์มกลาง สพร. (DGA), ยึดอายัดปกครอง 10 ปี",

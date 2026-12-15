@@ -40,11 +40,11 @@ export interface DivisionInfo {
 }
 
 const DIVISIONS: DivisionInfo[] = [
-  { div: 5, name: "Division 5", tier: "ผู้เตรียมสอบ ก.พ. (Bronze)", minRp: 0, nextRp: 100, color: "#B45309" },
-  { div: 4, name: "Division 4", tier: "ผู้ผ่านเกณฑ์พื้นฐาน (Silver)", minRp: 100, nextRp: 250, color: "#475569" },
-  { div: 3, name: "Division 3", tier: "ตัวเต็งภาค ก (Gold)", minRp: 250, nextRp: 450, color: "#D97706" },
-  { div: 2, name: "Division 2", tier: "ผู้เชี่ยวชาญ ก.พ. (Platinum)", minRp: 450, nextRp: 700, color: "#1E3A8A" },
-  { div: 1, name: "Division 1", tier: "ว่าที่ข้าราชการท็อป ก.พ.", minRp: 700, nextRp: null, color: "#7C3AED" },
+  { div: 5, name: "Division 5", tier: "น้องใหม่ ก.พ. ภาค ก (Bronze)", minRp: 0, nextRp: 120, color: "#B45309" },
+  { div: 4, name: "Division 4", tier: "สายปั่นคิดวิเคราะห์ & Eng (Silver)", minRp: 120, nextRp: 260, color: "#475569" },
+  { div: 3, name: "Division 3", tier: "ตัวตึงกฎหมาย 6 ฉบับ (Gold)", minRp: 260, nextRp: 450, color: "#D97706" },
+  { div: 2, name: "Division 2", tier: "ว่าที่ข้าราชการตัวท็อป (Diamond)", minRp: 450, nextRp: 700, color: "#1E3A8A" },
+  { div: 1, name: "Division 1", tier: "Grandmaster ผ่าน ก.พ. รอบเดียว", minRp: 700, nextRp: null, color: "#7C3AED" },
 ];
 
 function getDivisionForRp(rp: number): DivisionInfo {
@@ -166,6 +166,7 @@ interface OpponentStep {
 interface MatchTokenPayload {
   mid?: string;
   uid: string;
+  isGuestTrial?: boolean;
   qIds: number[];
   oppName: string;
   oppDiv: number;
@@ -332,33 +333,32 @@ function computeSpeedPoints(isCorrect: boolean, elapsedMs: number, extraTimeMs =
   return 500 + Math.round(500 * speedRatio);
 }
 
-// 5-Tier Adult Civil-Service Exam Opponents (สำนักงาน ก.พ. ภาค ก)
+// 5-Tier OCSC ก.พ. ภาค ก AI Stage Bosses & Challengers
 const GHOST_OPPONENTS_BY_DIV: Record<number, Array<{ name: string; avatar: string }>> = {
   5: [
-    { name: "ผู้เข้าสอบ ก.พ. e-Exam", avatar: "📘" },
-    { name: "บัณฑิตเตรียมสอบภาค ก", avatar: "🎓" },
-    { name: "สายซ้อม ก.พ. รอบ Paper", avatar: "📝" },
-    { name: "ผู้เตรียมสอบรอบแรก", avatar: "🎯" },
+    { name: "ผู้สอบสายชิลเพิ่งเริ่มอ่าน", avatar: "😴" },
+    { name: "บัณฑิตป้ายแดงซ้อม e-Exam", avatar: "🎓" },
+    { name: "สายฟิตเริ่มเก็บ 4 วิชา ก.พ.", avatar: "📘" },
   ],
   4: [
-    { name: "สายแข็งคิดวิเคราะห์", avatar: "📐" },
-    { name: "สายแม่นภาษาไทย ก.พ.", avatar: "📖" },
-    { name: "สายคล่องภาษาอังกฤษ ก.พ.", avatar: "🌐" },
+    { name: "สาย Eng เป๊ะ 50%+ ก.พ.", avatar: "🌐" },
+    { name: "สายคำนวณไวอนุกรม-ตาราง", avatar: "🧮" },
+    { name: "สายแม่นภาษาไทยจับใจความ", avatar: "📖" },
   ],
   3: [
-    { name: "ตัวเต็งผ่านภาค ก รอบเดียว", avatar: "⭐" },
-    { name: "สายแม่นกฎหมาย 6 ฉบับ", avatar: "⚖️" },
-    { name: "นักวิเคราะห์นโยบายและแผน", avatar: "🏅" },
+    { name: "เทพเงื่อนไขสัญลักษณ์ ก.พ.", avatar: "⚡" },
+    { name: "สายแม่น พ.ร.บ. 6 ฉบับ", avatar: "⚖️" },
+    { name: "ตัวเต็งผ่าน 3 หมวดรอบเดียว", avatar: "⭐" },
   ],
   2: [
-    { name: "ท็อปคะแนน ก.พ. ป.ตรี", avatar: "💎" },
-    { name: "สายแข็ง ก.พ. ป.โท", avatar: "🏛️" },
-    { name: "ตัวเต็งผ่าน 3 หมวดรวด", avatar: "🎖️" },
+    { name: "ตัวตึง ก.พ. ป.โท (เกณฑ์ 65%+)", avatar: "🏛️" },
+    { name: "นักวิเคราะห์คะแนน 80%+", avatar: "💎" },
+    { name: "จอมปราบข้อสอบดักหลอก ก.พ.", avatar: "🎖️" },
   ],
   1: [
-    { name: "อันดับ 1 ทำเนียบ ก.พ.", avatar: "👑" },
-    { name: "ครูอ้น AI (โค้ชติวสอบ ก.พ.)", avatar: "🏆" },
-    { name: "แชมป์ทำเนียบ GorPorPro", avatar: "🌟" },
+    { name: "น้องดำ AI โค้ชท็อป ก.พ.", avatar: "🐱" },
+    { name: "อันดับ 1 ทำเนียบ GorPorPro", avatar: "👑" },
+    { name: "แชมป์ ก.พ. ภาค ก ระดับประเทศ", avatar: "🌟" },
   ],
 };
 
@@ -598,7 +598,61 @@ export async function POST(req: NextRequest) {
     // ACTION 1: START 1v1 RANKED BATTLE MATCH
     // =====================================================
     if (action === "start") {
+      const subject = String(body.subject || "all").trim();
+      const wantShield = Boolean(body.useShield);
+      const rawChallengeCode = String(body.challengeCode || "").trim();
+      const wantGuestTrial = Boolean(body.guestTrial) && !rawChallengeCode;
+
       if (!user) {
+        if (wantGuestTrial) {
+          const pool = getPoolBySubject(subject);
+          const selected = selectQuestionsByDivision(pool, 5).slice(0, 3);
+          if (selected.length < 3) {
+            return NextResponse.json({ ok: false, error: "คลังข้อสอบในหมวดนี้ไม่เพียงพอ" }, { status: 500 });
+          }
+          const opponentInfo = buildGhostOpponent(5, selected);
+          const tokenPayload: MatchTokenPayload = {
+            mid: crypto.randomUUID(),
+            uid: "guest_trial",
+            isGuestTrial: true,
+            qIds: selected.map((q) => q.id),
+            oppName: opponentInfo.name,
+            oppDiv: opponentInfo.div,
+            oppAvatar: opponentInfo.avatar,
+            oppSteps: opponentInfo.steps,
+            useShield: false,
+            createdAt: Date.now(),
+          };
+          const matchToken = signMatchToken(tokenPayload);
+          return NextResponse.json(
+            {
+              ok: true,
+              isGuestTrial: true,
+              serverNow: Date.now(),
+              autoAdvanceMs: 2500,
+              matchToken,
+              timeLimitMs: QUESTION_TIME_LIMIT_MS,
+              timeBoostExtraMs: TIME_BOOST_EXTRA_MS,
+              timeBoostMaxPerMatch: 1,
+              timeBoostsBag: 0,
+              maxTimeBoosts: getMaxTimeBoosts(false),
+              finalRoundMultiplier: FINAL_ROUND_MULTIPLIER,
+              useShield: false,
+              hintsMax: FAIR_PLAY_HINTS_MAX,
+              pollsMax: FAIR_PLAY_POLLS_MAX,
+              opponent: {
+                name: opponentInfo.name,
+                avatar: opponentInfo.avatar,
+                div: opponentInfo.div,
+                tier: opponentInfo.tier,
+                isFriendChallenge: false,
+                answerTimesMs: opponentInfo.steps.map((s) => s.elapsedMs),
+              },
+              questions: selected.map(stripAnswer),
+            },
+            { headers: { "Cache-Control": "no-store" } }
+          );
+        }
         return NextResponse.json(
           {
             ok: false,
@@ -608,9 +662,7 @@ export async function POST(req: NextRequest) {
           { status: 401 }
         );
       }
-      const subject = String(body.subject || "all").trim();
-      const wantShield = Boolean(body.useShield);
-      const rawChallengeCode = String(body.challengeCode || "").trim();
+
       const battleState = normalizeBattleState(profileStats, isPro);
 
       if (!isPro && battleState.ticketsUsed >= FREE_DAILY_TICKETS) {
@@ -1257,19 +1309,33 @@ export async function POST(req: NextRequest) {
         .trim()
         .slice(0, 18);
 
-      const challengeCode = signChallengeCode({
-        n: rawPlayerName || "ผู้เตรียมสอบ ก.พ.",
-        d: nextDiv.div,
-        q: token.qIds,
-        t: playerTimes,
-        p: playerPointsArr,
-        s: playerScore,
-        ts: Math.floor(Date.now() / 1000),
-      });
+      const isGuestTrial = Boolean(token.isGuestTrial) || !user;
+      const virtualRpEarned = isGuestTrial
+        ? outcome === "win"
+          ? 25
+          : outcome === "draw"
+            ? 10
+            : 5
+        : 0;
+
+      const challengeCode =
+        !isGuestTrial && token.qIds.length === BATTLE_QUESTION_COUNT
+          ? signChallengeCode({
+              n: rawPlayerName || "ผู้เตรียมสอบ ก.พ.",
+              d: nextDiv.div,
+              q: token.qIds,
+              t: playerTimes,
+              p: playerPointsArr,
+              s: playerScore,
+              ts: Math.floor(Date.now() / 1000),
+            })
+          : "";
 
       return NextResponse.json(
         {
           ok: true,
+          isGuestTrial,
+          virtualRpEarned,
           outcome,
           playerScore,
           playerCorrect,
