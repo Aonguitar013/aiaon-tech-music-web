@@ -207,6 +207,7 @@ export function OmrExamRoomClient() {
   const [pinError, setPinError] = useState("");
   const [latestWarning, setLatestWarning] = useState<FocusIncident | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isSplitScreenBlocked, setIsSplitScreenBlocked] = useState(false);
 
   // --- Sheet Sync State ---
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -549,7 +550,57 @@ export function OmrExamRoomClient() {
       window.matchMedia("(pointer: fine)").matches;
 
     let hiddenAt: number | null = null;
-    let desktopBlurAt: number | null = null;
+    let blurTimerId: number | null = null;
+    let blurStartedAt: number | null = null;
+
+    // Track initial viewport height & orientation to detect Android Split-Screen / Pop-up Window
+    // Note: During phase === "active" (unlocked), there are ZERO text inputs so no keyboard opens.
+    let baselineHeight = window.innerHeight;
+    let baselinePortrait = window.innerHeight >= window.innerWidth;
+
+    const checkSplitScreen = () => {
+      if (isLocked) {
+        setIsSplitScreenBlocked(false);
+        return;
+      }
+      const curH = window.innerHeight;
+      const curW = window.innerWidth;
+      const curPortrait = curH >= curW;
+
+      // If student rotated phone, reset baseline cleanly instead of false-flagging
+      if (curPortrait !== baselinePortrait) {
+        baselinePortrait = curPortrait;
+        baselineHeight = curH;
+        setIsSplitScreenBlocked(false);
+        return;
+      }
+
+      // Expand baseline if browser address bar collapsed (made viewport taller)
+      if (curH > baselineHeight) {
+        baselineHeight = curH;
+      }
+
+      const dropPx = baselineHeight - curH;
+      const dropRatio = baselineHeight > 0 ? dropPx / baselineHeight : 0;
+
+      // Also catch students who entered Android Split-Screen BEFORE starting the exam
+      const screenH = window.screen?.height || curH;
+      const isAlreadySplitMobile =
+        !isDesktopPointer && curPortrait && screenH >= 600 && curH / screenH < 0.6;
+
+      const splitDetected = (dropPx >= 150 && dropRatio >= 0.22) || isAlreadySplitMobile;
+
+      if (splitDetected) {
+        setIsSplitScreenBlocked(true);
+        leaveTimestampRef.current = Date.now();
+        recordFocusLoss("แบ่งหน้าจอ / หน้าต่างลอย (Split-Screen)");
+      } else {
+        setIsSplitScreenBlocked(false);
+      }
+    };
+
+    // Check immediately on entering active exam
+    checkSplitScreen();
 
     const handleVisibilityChange = () => {
       if (document.hidden) {
@@ -566,40 +617,49 @@ export function OmrExamRoomClient() {
       }
     };
 
+    // Works on BOTH Desktop (Alt+Tab) and Android Split-Screen (tapping the other half-screen app):
+    // Requires sustained !document.hasFocus() (>= 1.8s) so iOS/Android scroll flickers NEVER false-trigger!
     const handleWindowBlur = () => {
-      if (!isDesktopPointer || document.hidden) return;
-      desktopBlurAt = Date.now();
-      leaveTimestampRef.current = desktopBlurAt;
+      if (document.hidden || isLocked) return;
+      blurStartedAt = Date.now();
+      leaveTimestampRef.current = blurStartedAt;
+      if (blurTimerId !== null) window.clearTimeout(blurTimerId);
+      blurTimerId = window.setTimeout(() => {
+        if (!document.hidden && !document.hasFocus() && !isLocked) {
+          recordFocusLoss("แตะใช้งานแอปอื่น / แบ่งหน้าจอ (Split-Screen)");
+        }
+      }, isDesktopPointer ? 2200 : 1800);
     };
 
     const handleWindowFocus = () => {
-      if (!isDesktopPointer || desktopBlurAt === null || document.hidden) {
-        desktopBlurAt = null;
-        return;
+      if (blurTimerId !== null) {
+        window.clearTimeout(blurTimerId);
+        blurTimerId = null;
       }
-      const awayMs = Date.now() - desktopBlurAt;
-      desktopBlurAt = null;
-      if (awayMs >= 2500) {
-        recordFocusLoss("หลุดโฟกัสหน้าจอ (แยกหน้าต่าง/สลับโปรแกรม)");
-      } else {
-        leaveTimestampRef.current = null;
+      if (blurStartedAt !== null && !document.hidden && !isLocked) {
+        const awayMs = Date.now() - blurStartedAt;
+        blurStartedAt = null;
+        if (awayMs >= (isDesktopPointer ? 2200 : 1800)) {
+          recordFocusLoss("แตะใช้งานแอปอื่น / แบ่งหน้าจอ (Split-Screen)");
+        } else {
+          leaveTimestampRef.current = null;
+        }
       }
     };
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
-    if (isDesktopPointer) {
-      window.addEventListener("blur", handleWindowBlur);
-      window.addEventListener("focus", handleWindowFocus);
-    }
+    window.addEventListener("resize", checkSplitScreen);
+    window.addEventListener("blur", handleWindowBlur);
+    window.addEventListener("focus", handleWindowFocus);
 
     return () => {
+      if (blurTimerId !== null) window.clearTimeout(blurTimerId);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
-      if (isDesktopPointer) {
-        window.removeEventListener("blur", handleWindowBlur);
-        window.removeEventListener("focus", handleWindowFocus);
-      }
+      window.removeEventListener("resize", checkSplitScreen);
+      window.removeEventListener("blur", handleWindowBlur);
+      window.removeEventListener("focus", handleWindowFocus);
     };
-  }, [phase, enableFocusGuard, recordFocusLoss]);
+  }, [phase, enableFocusGuard, isLocked, recordFocusLoss]);
 
   // --- Start Exam (Zero-Trust Server Passcode Verification) ---
   const handleStartExam = async (e: React.FormEvent) => {
@@ -1666,6 +1726,30 @@ export function OmrExamRoomClient() {
             </div>
           </div>
         </dialog>
+
+        {/* SPLIT-SCREEN BLOCKER OVERLAY (Hides exam immediately on Android Split-Screen / Pop-up Window) */}
+        {isSplitScreenBlocked && !isLocked && (
+          <div className="fixed inset-0 z-40 bg-[#0C448D]/90 backdrop-blur-lg flex items-center justify-center p-4">
+            <div className="porcelain-card max-w-sm w-full">
+              <div className="twin-ring-ribbon" />
+              <div className="p-6 text-center space-y-3">
+                <div className="w-12 h-12 rounded-2xl bg-red-50 border border-red-200 text-[#EF1018] mx-auto flex items-center justify-center">
+                  <ShieldAlert className="w-7 h-7" />
+                </div>
+                <h2 className="text-lg font-bold text-[#D3151D]">
+                  ห้ามแบ่งหน้าจอระหว่างสอบ!
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  ระบบตรวจพบโหมด <b>แบ่งหน้าจอ (Split-Screen)</b> หรือหน้าต่างลอย
+                  กรุณาปิดแอปอื่นและขยายหน้าจอสอบกลับเป็นเต็มจอเพื่อทำข้อสอบต่อ
+                </p>
+                <p className="text-[11px] font-bold text-[#D3151D]">
+                  บันทึกฟาวล์แล้ว {incidents.length} / {DEMO_OMR_EXAM.maxStrikes} ครั้ง
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* LOCK SCREEN OVERLAY (Strike 3/3) */}
         {isLocked && (
