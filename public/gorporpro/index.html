@@ -1475,6 +1475,12 @@
             <span class="text-[11px] sm:text-xs font-bold text-[#1E3A8A] truncate">📝 อยากทวนกฎหมาย ก.พ. ครบ 6 ฉบับ? เปิดชีตสรุปลายมือ 10 หน้า</span>
             <span class="text-[11px] font-extrabold text-[#1E3A8A] whitespace-nowrap flex-shrink-0">ดูฟรี 2 หน้า →</span>
           </a>
+          <div class="mt-2 flex justify-end">
+            <button type="button" onclick="(function(){var q=(typeof activeQuestions!=='undefined'&&typeof currentQuestionIndex!=='undefined')?activeQuestions[currentQuestionIndex]:null;var msg='🚩 แจ้งตรวจข้อสอบ GorPorPro'+(q?' ข้อ #'+q.id+' ('+(q.subject||q.category||'')+')':'')+': ';window.open('https://line.me/R/oaMessage/@deu6776s/?'+encodeURIComponent(msg),'_blank','noopener,noreferrer');})()" class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#64748B] hover:text-[#DC2626] px-2 py-1 rounded-lg hover:bg-red-50 transition-colors cursor-pointer">
+              <span>🚩</span>
+              <span>พบข้อสอบผิด/กำกวม? แจ้งตรวจสอบ</span>
+            </button>
+          </div>
           </div>
         </div>
       </div>
