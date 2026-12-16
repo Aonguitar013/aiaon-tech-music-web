@@ -1,4 +1,4 @@
-export type ShortNoteArenaSlug = "gorporpro" | "krurank" | "kurupro" | "policepro" | "sobtongtin" | "tgatpro";
+export type ShortNoteArenaSlug = "gorporpro" | "krurank" | "kurupro" | "m4pro" | "policepro" | "sobtongtin" | "tgatpro";
 
 export interface ArenaShortNoteConfig {
   slug: ShortNoteArenaSlug;
@@ -343,6 +343,64 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
       "หน้า 8 — TGAT3 หลักตอบให้ได้คะแนนเต็ม 1.0 (Value Creation / EQ / Civic)",
       "หน้า 9 — TGAT3 เจาะกรณีศึกษาการแก้ปัญหาซับซ้อน & บริหารจัดการอารมณ์",
       "หน้า 10 — Exam-Day Cheat Sheet: โพยทวน 10 นาทีสุดท้ายก่อนเข้าห้องสอบ TCAS",
+    ],
+  },
+  m4pro: {
+    slug: "m4pro",
+    shortnoteId: "m4pro_vol1",
+    arenaName: "M4Pro",
+    arenaUrl: "/M4Pro",
+    profileTable: "m4pro_profiles",
+    title: "ชีตสรุปลายมือ สอบเข้า ม.4 ครบ 5 วิชาหลัก (Vol.1 • 12 หน้า)",
+    shortTitle: "ชีตสรุปลายมือ สอบเข้า ม.4 ครบ 5 วิชา (12 หน้า)",
+    subtitle:
+      "สรุปเข้มครบ 5 วิชา (คณิต 60 • วิทย์ 60 • อังกฤษ 60 • ไทย 60 • สังคม 60) อิงคลัง 300 ข้อจริง พร้อมกฎหมายอัปเดตล่าสุด & โพย 5 นาทีสุดท้าย",
+    badge: "ฉบับสมุดสันห่วงลายมือ • 12 หน้า A4",
+    mascotName: "พี่แซลมอน",
+    mascotImage: "/m4pro/assets/cat-tutor.webp",
+    accentColor: "#0F766E",
+    accentDark: "#115E59",
+    accentSoftBg: "#F0FDFA",
+    accentBorder: "#5EEAD4",
+    pagesCount: 12,
+    standardPriceThb: 49,
+    proPriceThb: 39,
+    promptPayNumber: PROMPTPAY_NUMBER,
+    pdfFileName: "M4Pro_Vol1_5Subjects_ShortNote_V1_12Pages.pdf",
+    downloadDisplayName: "AiAon_M4Pro_5Subjects_ShortNote_Vol1_12Pages.pdf",
+    previewImages: [
+      "/shortnotes/m4pro/page_01.webp",
+      "/shortnotes/m4pro/page_02.webp",
+    ],
+    lockedPreviewImages: [
+      "/shortnotes/m4pro/page_03_blur.webp",
+      "/shortnotes/m4pro/page_04_blur.webp",
+      "/shortnotes/m4pro/page_05_blur.webp",
+      "/shortnotes/m4pro/page_06_blur.webp",
+      "/shortnotes/m4pro/page_07_blur.webp",
+      "/shortnotes/m4pro/page_08_blur.webp",
+      "/shortnotes/m4pro/page_09_blur.webp",
+      "/shortnotes/m4pro/page_10_blur.webp",
+      "/shortnotes/m4pro/page_11_blur.webp",
+      "/shortnotes/m4pro/page_12_blur.webp",
+    ],
+    highlights: [
+      "ครบ 5 วิชาหลักสอบเข้า ม.4 เตรียมอุดมฯ / รร.ดังในเล่มเดียว 12 หน้าเต็ม อิงคลัง 300 ข้อจริง 100%",
+      "แยกขาดสูตรหลอกคณิต–วิทย์ ม.ต้น: √(a²)=|a|, รูปคล้าย 2D/3D, S.D. ไม่บวกค่าคงที่, P=V²/R แรงดันลดครึ่งกำลังเหลือ 1/4",
+      "เก็บครบอังกฤษ–ไทย–สังคมอัปเดตใหม่: look forward to+V-ing, ห้าม that หลัง comma, กฎ 'ทรง', สมรส 18 ปี, อาญาเด็ก ≤12 ปี",
+      "ไฟล์ PDF สมุดสันห่วงคมชัดพร้อมโซน My Note Dot-Grid จดบน iPad / GoodNotes หรือปริ้นต์พกอ่านหน้าห้องสอบได้ทันที",
+    ],
+    lockedPageTitles: [
+      "หน้า 3 — แผนที่ภาพใหญ่ 5 วิชาหลักสอบเข้า ม.4 + Top 6 จุดหลอกระดับชาติ (ผิดเกิน 74%)",
+      "หน้า 4 — คณิตศาสตร์ (1/2): พีชคณิต • รากซ้อน • พหุนาม x⁴+4 • สมการกำลังสอง Vieta • พาราโบลา",
+      "หน้า 5 — คณิตศาสตร์ (2/2): พีทาโกรัส-ตรีโกณฯ • วงกลม PT²=PA·PB • รูปคล้าย 2D/3D • สถิติ S.D.",
+      "หน้า 6 — วิทยาศาสตร์ (1/2): ฟิสิกส์ ม.ต้น (P=V²/R, ลอยน้ำ, คลื่น) & เคมี (C₁V₁, %w/w, ดูด/คาย, ไอออน)",
+      "หน้า 7 — วิทยาศาสตร์ (2/2): ชีววิทยา (ตาบอดสี X, อาร์เทอรี/เวน, ไมโอซิส) & โลก-ดาราศาสตร์ (23.5°, 4 ชั้นบรรยากาศ)",
+      "หน้า 8 — ภาษาอังกฤษ: 8 สูตรทอง Grammar & S-V Agreement • Reported Wh-Q • Would you mind • 5 Idioms",
+      "หน้า 9 — ภาษาไทย: สมาสแท้ vs ประสมหลอก • สนธิ 3 แบบ • กฎเหล็ก 'ทรง' • ภาพพจน์ • โคลงสี่-กลอนสุภาพ",
+      "หน้า 10 — สังคมศึกษา (1/2): ศาสนา (อริยสัจ 4/มรรค 8) & กฎหมายอัปเดตใหม่ (สมรส 18 / เด็ก ≤12 / ศักดิ์กฎหมาย)",
+      "หน้า 11 — สังคมศึกษา (2/2): เศรษฐศาสตร์ (GDP/GNP, เงินเฟ้อ, การเงิน) • ประวัติศาสตร์ (เบาว์ริง 3%) • ภูมิศาสตร์",
+      "หน้า 12 — โพย 5 นาทีสุดท้าย (16 จุดหลอก 5 วิชา ห้ามกาผิด!) + QR ซ้อมข้อสอบจริง 300 ข้อ",
     ],
   },
 };
