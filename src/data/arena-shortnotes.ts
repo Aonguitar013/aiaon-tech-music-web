@@ -1,4 +1,4 @@
-export type ShortNoteArenaSlug = "gorporpro" | "icpro" | "krurank" | "kurupro" | "m1pro" | "m4pro" | "policepro" | "sobtongtin" | "tgatpro";
+export type ShortNoteArenaSlug = "directorpro" | "gorporpro" | "icpro" | "krurank" | "kurupro" | "m1pro" | "m4pro" | "policepro" | "sobtongtin" | "tgatpro";
 
 export interface ArenaShortNoteConfig {
   slug: ShortNoteArenaSlug;
@@ -31,6 +31,64 @@ export interface ArenaShortNoteConfig {
 export const PROMPTPAY_NUMBER = "0987262942";
 
 export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> = {
+  directorpro: {
+    slug: "directorpro",
+    shortnoteId: "directorpro_vol1",
+    arenaName: "DirectorPro",
+    arenaUrl: "/DirectorPro",
+    profileTable: "directorpro_profiles",
+    title: "ชีตสรุปลายมือ สอบรอง ผอ./ผอ.สถานศึกษา สพฐ. ครบ 4 หมวด (Vol.1 • 12 หน้า)",
+    shortTitle: "ชีตสรุปลายมือ รอง ผอ./ผอ. สพฐ. ครบ 4 หมวด (12 หน้า)",
+    subtitle:
+      "สรุปเข้มครบ 4 หมวด ก.ค.ศ. (กฎหมาย 15 ฉบับ 120 • บริหาร 4 ฝ่าย 120 • ภาวะผู้นำ/นโยบาย สพฐ. 80 • กรณีศึกษาวิกฤต 80) อิงคลัง 400 ข้อจริง",
+    badge: "ฉบับสมุดสันห่วงลายมือ • 12 หน้า A4",
+    mascotName: "ท่าน ผอ.วิเชียร",
+    mascotImage: "/directorpro/assets/cat-tutor.webp",
+    accentColor: "#312E81",
+    accentDark: "#1E1B4B",
+    accentSoftBg: "#EEF2FF",
+    accentBorder: "#A5B4FC",
+    pagesCount: 12,
+    standardPriceThb: 49,
+    proPriceThb: 39,
+    promptPayNumber: PROMPTPAY_NUMBER,
+    pdfFileName: "DirectorPro_Vol1_OBECAdmin_ShortNote_V1_12Pages.pdf",
+    downloadDisplayName: "AiAon_DirectorPro_OBECAdmin_ShortNote_Vol1_12Pages.pdf",
+    previewImages: [
+      "/shortnotes/directorpro/page_01.webp",
+      "/shortnotes/directorpro/page_02.webp",
+    ],
+    lockedPreviewImages: [
+      "/shortnotes/directorpro/page_03_blur.webp",
+      "/shortnotes/directorpro/page_04_blur.webp",
+      "/shortnotes/directorpro/page_05_blur.webp",
+      "/shortnotes/directorpro/page_06_blur.webp",
+      "/shortnotes/directorpro/page_07_blur.webp",
+      "/shortnotes/directorpro/page_08_blur.webp",
+      "/shortnotes/directorpro/page_09_blur.webp",
+      "/shortnotes/directorpro/page_10_blur.webp",
+      "/shortnotes/directorpro/page_11_blur.webp",
+      "/shortnotes/directorpro/page_12_blur.webp",
+    ],
+    highlights: [
+      "ครบ 4 หมวดสอบรอง ผอ./ผอ.สถานศึกษา สพฐ. ในเล่มเดียว 12 หน้าเต็ม อิงคลัง 400 ข้อจริง 100% (เกณฑ์ผ่าน ≥60%)",
+      "เป๊ะทุกตัวเลขกฎหมาย 15 ฉบับ: บอร์ด 9 vs 15 คน, รักษาราชการ ม.54 (ผอ.สพท.ตั้ง), วินัย 5 สถานใหม่, พัสดุ 5 แสน/ข้อ 20/ข้อ 26, อุทธรณ์ 7/15/30 วัน",
+      "เคลียร์บริหาร 4 ฝ่าย (17-22-20-22) & นโยบาย สพฐ. ล่าสุด: ว 2745, เครื่องราชฯ 5 ปี, พักแรมขอ ผอ.สพท., ยกเลิกครูอยู่เวร 23 ม.ค. 67, ส่ง SAR ต้นสังกัด, ITA ≥85",
+      "ไฟล์ PDF สมุดสันห่วงคมชัดพร้อมคัมภีร์วิกฤต 5 ด้าน + โซน My Note Dot-Grid จดบน iPad / GoodNotes หรือปริ้นต์อ่านหน้าห้องสอบได้ทันที",
+    ],
+    lockedPageTitles: [
+      "หน้า 3 — แผนที่ภาพใหญ่ 4 หมวดสอบผู้บริหาร สพฐ. (ผ่าน ≥60%) + Top 6 ข้อ Boss (ผิดเกิน 87%)",
+      "หน้า 4 — หมวด 1 (1/3): พ.ร.บ.การศึกษาฯ 2542 (บอร์ด 9 vs 15) & บริหารราชการ ศธ. 2546 (ม.39/44/54)",
+      "หน้า 5 — หมวด 1 (2/3): พ.ร.บ.ข้าราชการครูฯ 2547 (วินัย 5 สถาน/อายุความ 1-3 ปี) & จัดซื้อจัดจ้างฯ 2560",
+      "หน้า 6 — หมวด 1 (3/3): ตาราง Matrix กฎหมายเสริม 11 ฉบับ (ละเมิด • วิ.ปกครอง • คุ้มครองเด็ก • PDPA • สารบรรณ)",
+      "หน้า 7 — หมวด 2 (1/2): บริหารวิชาการ (ว 2745/เกณฑ์จบ/ปพ.) & บริหารงบประมาณ (เรียนฟรี 5 รายการ/กันเงิน)",
+      "หน้า 8 — หมวด 2 (2/2): บริหารงานบุคคล (ว PA/เครื่องราชฯ 5 ปี/ลา ≤23 วัน) & บริหารทั่วไป (ทัศนศึกษา/5 ขั้นดูแล)",
+      "หน้า 9 — หมวด 3 (1/2): ทฤษฎีภาวะผู้นำ 7 สำนัก (5 ฐานอำนาจ/S1-S4/4Is/คุรุสภา) & นโยบาย ศธ./สพฐ. ล่าสุด",
+      "หน้า 10 — หมวด 3 (2/2): ประกันคุณภาพฯ 2561 (SAR/RT-NT-PISA) • TOWS/SECI • OKR vs KPI & ITA Online ≥85",
+      "หน้า 11 — หมวด 4: คัมภีร์ตัดสินใจกรณีศึกษาวิกฤต 5 ด้านของผู้บริหารสถานศึกษา (80 ข้อจริง AvgTrap 75.2%)",
+      "หน้า 12 — โพย 5 นาทีสุดท้าย (16 จุดหลอก Boss ก.ค.ศ. ห้ามกาผิด!) + QR ซ้อมข้อสอบจริง 400 ข้อ",
+    ],
+  },
   gorporpro: {
     slug: "gorporpro",
     shortnoteId: "gorporpro_vol1",
