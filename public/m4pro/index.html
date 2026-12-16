@@ -829,19 +829,19 @@
               <span class="hidden sm:inline">👑 </span>PRO
             </span>
           </div>
-          <p class="text-[10px] sm:text-xs text-[#475569] leading-tight truncate flex items-center gap-1">
-            <span class="truncate"><span class="sm:hidden">สอบเข้า ม.4</span><span class="hidden sm:inline">สนามซ้อมสอบเข้า ม.4</span></span>
-            <a href="https://www.aiaon.tech" target="_blank" rel="noopener noreferrer" class="flex-shrink-0 text-[9px] sm:text-[10px] font-bold text-[#0F766E] hover:text-[#115E59] bg-[#CCFBF1] border border-[#99F6E4] px-1.5 py-0.5 rounded-md leading-none"><img src="/brand/aiaon-tech-mark.svg" alt="" width="14" height="9" class="inline-block h-[9px] sm:h-[10px] w-auto align-middle mr-1 -mt-0.5">by AiAon Tech</a>
+          <p class="text-[10px] sm:text-xs text-[#475569] leading-tight flex items-center gap-1 min-w-0">
+            <span class="hidden md:inline truncate">สอบเข้า ม.4</span>
+            <a href="https://www.aiaon.tech" target="_blank" rel="noopener noreferrer" class="flex-shrink-0 text-[9px] sm:text-[10px] font-bold text-[#0F766E] hover:text-[#115E59] bg-[#CCFBF1] border border-[#99F6E4] px-1.5 py-0.5 rounded-md leading-none whitespace-nowrap"><img src="/brand/aiaon-tech-mark.svg" alt="" width="14" height="9" class="inline-block h-[9px] sm:h-[10px] w-auto align-middle mr-1 -mt-0.5">by AiAon Tech</a>
           </p>
         </div>
       </div>
 
       <!-- Profile, Streak, SFX & PRO CTA -->
       <div class="flex items-center gap-1 sm:gap-1.5 flex-shrink-0 justify-end">
-        <button type="button" id="headerProfileBtn" onclick="openProfileModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-1 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F766E] px-1.5 sm:px-2.5 rounded-xl text-xs font-semibold text-[#0F172A] shadow-xs max-w-[82px] sm:max-w-[144px]" aria-label="แก้ไขข้อมูลโปรไฟล์ผู้สอบ">
+        <button type="button" id="headerProfileBtn" onclick="openProfileModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-1 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F766E] px-1.5 sm:px-2.5 rounded-xl text-xs font-semibold text-[#0F172A] shadow-xs max-w-[82px] sm:max-w-[132px]" aria-label="แก้ไขข้อมูลโปรไฟล์ผู้สอบ">
           <span id="headerProCrown" class="hidden flex-shrink-0 text-xs" aria-hidden="true">👑</span>
           <span id="headerUserIcon" aria-hidden="true" class="flex-shrink-0">👤</span>
-          <span id="headerUserName" class="block truncate max-w-[44px] sm:max-w-[92px]">ผู้สอบ</span>
+          <span id="headerUserName" class="block truncate max-w-[44px] sm:max-w-[82px]">ผู้สอบ</span>
         </button>
 
         <button type="button" id="headerStreakBtn" onclick="openStreakModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-0.5 sm:gap-1 bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] px-2 sm:px-2.5 rounded-xl text-xs font-bold text-[#92400E] whitespace-nowrap" title="สถิติการเข้าซ้อมต่อเนื่อง & รางวัล Streak" aria-label="เปิดดูสถิติการซ้อมต่อเนื่องและรางวัล">
@@ -850,7 +850,7 @@
           <span class="text-[10px] sm:text-xs font-semibold">วัน</span>
         </button>
 
-        <button type="button" id="headerSfxBtn" onclick="toggleM4SfxMute()" aria-label="เปิด/ปิดเสียงเอฟเฟกต์" title="เปิด/ปิดเสียงเอฟเฟกต์เกม" class="touch-btn min-h-[44px] w-10 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F766E] rounded-xl text-sm inline-flex items-center justify-center flex-shrink-0 shadow-xs">
+        <button type="button" id="headerSfxBtn" onclick="toggleM4SfxMute()" aria-label="เปิด/ปิดเสียงเอฟเฟกต์" title="เปิด/ปิดเสียงเอฟเฟกต์เกม" class="touch-btn min-h-[44px] w-10 bg-[#F8FAFC] hover:bg-[#CCFBF1]/60 border border-[#CBD5E1] hover:border-[#0F766E] text-[#0F172A] rounded-xl text-base inline-flex items-center justify-center flex-shrink-0 shadow-xs">
           <span id="headerSfxIcon" aria-hidden="true">🔊</span>
         </button>
 
@@ -1085,7 +1085,7 @@
                 <p class="text-[11px] font-medium text-[#5B21B6] mt-0.5 leading-snug">ฝากตัวเป็นศิษย์ ฝึกวิชาลับแก้จุดอ่อน</p>
               </div>
               <div class="relative z-10 mt-2 pt-1.5 border-t border-purple-300/60 flex items-center justify-between gap-1 text-[10px] font-extrabold text-[#6B21A8]">
-                <span>🛡️ ปิดจุดอ่อนสาย Gifted</span>
+                <span class="truncate">🛡️ ปิดจุดอ่อนเฉพาะทาง</span>
                 <span aria-hidden="true">→</span>
               </div>
             </button>
@@ -1105,36 +1105,36 @@
 
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
           <button type="button" onclick="launchLobbySubject('math')" class="touch-btn subject-tile-premium p-3 rounded-2xl text-left">
-            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
-              <span>🧮 คณิต</span><span class="text-[#0F766E] text-[11px]">60 ข้อ</span>
+            <div class="flex items-center justify-between gap-1 text-xs font-extrabold text-[#0F172A]">
+              <span class="whitespace-nowrap">🧮 คณิต</span><span class="text-[#0F766E] text-[10px] font-num whitespace-nowrap">60 ข้อ</span>
             </div>
             <div class="text-[11px] text-[#475569] mt-1">แตะเพื่อลุยโจทย์ →</div>
           </button>
 
           <button type="button" onclick="launchLobbySubject('science')" class="touch-btn subject-tile-premium p-3 rounded-2xl text-left">
-            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
-              <span>🔬 วิทย์</span><span class="text-[#0F766E] text-[11px]">60 ข้อ</span>
+            <div class="flex items-center justify-between gap-1 text-xs font-extrabold text-[#0F172A]">
+              <span class="whitespace-nowrap">🔬 วิทย์</span><span class="text-[#0F766E] text-[10px] font-num whitespace-nowrap">60 ข้อ</span>
             </div>
             <div class="text-[11px] text-[#475569] mt-1">แตะเพื่อลุยโจทย์ →</div>
           </button>
 
           <button type="button" onclick="launchLobbySubject('english')" class="touch-btn subject-tile-premium p-3 rounded-2xl text-left">
-            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
-              <span>🇬🇧 อังกฤษ</span><span class="text-[#0F766E] text-[11px]">60 ข้อ</span>
+            <div class="flex items-center justify-between gap-1 text-xs font-extrabold text-[#0F172A]">
+              <span class="whitespace-nowrap">🔤 อังกฤษ</span><span class="text-[#0F766E] text-[10px] font-num whitespace-nowrap">60 ข้อ</span>
             </div>
             <div class="text-[11px] text-[#475569] mt-1">แตะเพื่อลุยโจทย์ →</div>
           </button>
 
           <button type="button" onclick="launchLobbySubject('thai')" class="touch-btn subject-tile-premium p-3 rounded-2xl text-left">
-            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
-              <span>📖 ไทย</span><span class="text-[#0F766E] text-[11px]">60 ข้อ</span>
+            <div class="flex items-center justify-between gap-1 text-xs font-extrabold text-[#0F172A]">
+              <span class="whitespace-nowrap">📖 ไทย</span><span class="text-[#0F766E] text-[10px] font-num whitespace-nowrap">60 ข้อ</span>
             </div>
             <div class="text-[11px] text-[#475569] mt-1">แตะเพื่อลุยโจทย์ →</div>
           </button>
 
           <button type="button" onclick="launchLobbySubject('social')" class="touch-btn subject-tile-premium p-3 rounded-2xl text-left col-span-2 sm:col-span-1">
-            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
-              <span>🌏 สังคม</span><span class="text-[#0F766E] text-[11px]">60 ข้อ</span>
+            <div class="flex items-center justify-between gap-1 text-xs font-extrabold text-[#0F172A]">
+              <span class="whitespace-nowrap">🌏 สังคม</span><span class="text-[#0F766E] text-[10px] font-num whitespace-nowrap">60 ข้อ</span>
             </div>
             <div class="text-[11px] text-[#475569] mt-1">แตะเพื่อลุยโจทย์ →</div>
           </button>
@@ -3113,7 +3113,8 @@
 
   <!-- ==================== ⚡ 5-QUESTION SPRINT COMPLETE MODAL ==================== -->
   <div id="m4SprintModal" role="dialog" aria-modal="true" aria-label="สรุปด่าน 5 ข้อด่วน" onclick="if(event.target===this) closeM4SprintModal()" class="fixed inset-0 z-[68] bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="editorial-card rounded-3xl max-w-sm w-full p-5 space-y-4 text-center shadow-2xl border-2 border-[#D4AF37] bg-gradient-to-b from-[#FFFDF7] to-white">
+    <div onclick="event.stopPropagation()" class="relative editorial-card rounded-3xl max-w-sm w-full p-5 space-y-4 text-center shadow-2xl border-2 border-[#D4AF37] bg-gradient-to-b from-[#FFFDF7] to-white">
+      <button type="button" onclick="closeM4SprintModal()" aria-label="ปิดหน้าต่างสรุปด่าน" class="touch-btn absolute top-3 right-3 w-10 h-10 rounded-full bg-[#FAF8F5] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] flex items-center justify-center text-sm font-bold">✕</button>
       <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B] px-3 py-1 rounded-full">
         <span>🎉</span>
         <span>ผ่านด่าน 5 ข้อด่วนสำเร็จ!</span>
@@ -3133,10 +3134,10 @@
         </div>
       </div>
       <div class="space-y-2 pt-1">
-        <button type="button" onclick="continueNextM4Sprint()" class="touch-btn game-cta-gold w-full min-h-[48px] text-[#0F172A] font-extrabold text-sm rounded-2xl">
+        <button type="button" id="m4SprintPrimaryCta" onclick="continueNextM4Sprint()" class="touch-btn game-cta-gold w-full min-h-[48px] text-[#0F172A] font-extrabold text-sm rounded-2xl px-3">
           ⚡ ลุยต่ออีก 5 ข้อ! (ไม่ให้ไฟดับ)
         </button>
-        <button type="button" onclick="closeM4SprintModal(); openBattleLobby('ai');" class="touch-btn game-cta-teal w-full min-h-[44px] text-white font-extrabold text-xs sm:text-sm rounded-2xl">
+        <button type="button" onclick="closeM4SprintModal(); openBattleLobby('ai');" class="touch-btn game-cta-teal w-full min-h-[44px] text-white font-extrabold text-xs sm:text-sm rounded-2xl px-3">
           ⚔️ ไปดวล 1vs1 กับ AI วัดฝีมือเลย →
         </button>
       </div>
@@ -4625,8 +4626,21 @@
     }
     syncM4SfxIcon();
 
+    function clearFloatingPopups() {
+      try {
+        document.querySelectorAll('.xp-float-pop').forEach(el => el.remove());
+        const crit = document.getElementById('battleCritToast');
+        if (crit) crit.classList.add('hidden');
+        if (typeof battleCritHideTimer !== 'undefined' && battleCritHideTimer) {
+          clearTimeout(battleCritHideTimer);
+          battleCritHideTimer = null;
+        }
+      } catch {}
+    }
+
     function showFloatingPopup(text, tone) {
       try {
+        document.querySelectorAll('.xp-float-pop').forEach(el => el.remove());
         const el = document.createElement('div');
         const cls = tone === 'crit'
           ? 'bg-gradient-to-r from-[#FEF3C7] via-[#FDE68A] to-[#FEF3C7] text-[#92400E] border-2 border-[#D97706]'
@@ -4678,18 +4692,28 @@
     function openM4SprintModal() {
       const modal = document.getElementById('m4SprintModal');
       if (!modal) return;
+      clearFloatingPopups();
       const correctCount = m4SprintState.results.filter(Boolean).length;
       const scoreEl = document.getElementById('m4SprintModalScore');
       const subEl = document.getElementById('m4SprintModalSubtitle');
       const xpEl = document.getElementById('m4SprintModalXp');
       const comboEl = document.getElementById('m4SprintModalCombo');
+      const primaryBtn = document.getElementById('m4SprintPrimaryCta');
+      const isGuestOutOfQuota = !cloudUser && !isUserPro && userQuota <= 0 && userCredits <= 0;
       if (scoreEl) scoreEl.innerText = `${correctCount} / 5`;
       if (subEl) {
-        subEl.innerText = correctCount === 5
-          ? 'สมบูรณ์แบบ 5/5! พร้อมลงสนามสอบเข้า ม.4 สายแข่งแล้ว!'
-          : correctCount >= 3
-            ? 'เยี่ยมมาก! ทบทวนข้อที่พลาดแล้วลุยด่านต่อไปเลย'
-            : 'ฝึกอีกนิดเดี๋ยวแม่นขึ้นแน่นอน พี่แซลมอนเป็นกำลังใจให้!';
+        subEl.innerText = isGuestOutOfQuota
+          ? 'ครบโควตาลองซ้อมฟรี 5/5 ข้อแล้ว! ล็อกอิน LINE / Google ฟรี เพื่อรับเพิ่มเป็น 15 ข้อ/วัน + เซฟ XP ต่อได้เลย!'
+          : correctCount === 5
+            ? 'สมบูรณ์แบบ 5/5! พร้อมลงสนามสอบเข้า ม.4 สายแข่งแล้ว!'
+            : correctCount >= 3
+              ? 'เยี่ยมมาก! ทบทวนข้อที่พลาดแล้วลุยด่านต่อไปเลย'
+              : 'ฝึกอีกนิดเดี๋ยวแม่นขึ้นแน่นอน พี่แซลมอนเป็นกำลังใจให้!';
+      }
+      if (primaryBtn) {
+        primaryBtn.innerText = isGuestOutOfQuota
+          ? '🔐 ล็อกอินฟรี 1 คลิก รับต่อ 15 ข้อ/วัน + เซฟ XP'
+          : '⚡ ลุยต่ออีก 5 ข้อ! (ไม่ให้ไฟดับ)';
       }
       if (xpEl) xpEl.innerText = `+${m4SprintState.xp} XP`;
       if (comboEl) comboEl.innerText = m4SprintState.maxCombo > 0 ? `🔥 ×${m4SprintState.maxCombo}` : '×0';
@@ -4707,11 +4731,22 @@
 
     function continueNextM4Sprint() {
       closeM4SprintModal();
+      const isGuestOutOfQuota = !cloudUser && !isUserPro && userQuota <= 0 && userCredits <= 0;
       m4SprintState.results = [];
       m4SprintState.combo = 0;
       m4SprintState.maxCombo = 0;
       m4SprintState.xp = 0;
       renderM4SprintStrip();
+      if (isGuestOutOfQuota) {
+        if (typeof openConversionModal === 'function') {
+          openConversionModal(
+            'login',
+            '🔐 ล็อกอินฟรีเพื่อรับโควตาเพิ่มเป็น 15 ข้อ/วัน!',
+            'เข้าสู่ระบบด้วย LINE หรือ Google ฟรี 100% เพื่อปลดล็อกซ้อมต่อ 15 ข้อ/วัน + บันทึก XP และสถิติข้ามเครื่องครับ!'
+          );
+        }
+        return;
+      }
       if (typeof nextQuestion === 'function') nextQuestion();
     }
 
@@ -7573,11 +7608,11 @@
       typingDiv.className = 'flex items-start gap-2.5';
       typingDiv.innerHTML = `
         <div class="w-8 h-8 rounded-xl overflow-hidden flex-shrink-0 border border-[#99F6E4]">
-          <img src="assets/cat-tutor.webp?v=2" width="32" height="32" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover" onerror="this.src='assets/cat-tutor.png?v=2'">
+          <img src="assets/cat-tutor.webp?v=2" width="32" height="32" loading="lazy" decoding="async" alt="พี่แซลมอน ติวเตอร์ AI" class="w-full h-full object-cover" onerror="this.src='assets/cat-tutor.png?v=2'">
         </div>
         <div class="bg-[#FAF8F5] text-[#115E59] text-xs font-semibold p-3 rounded-2xl rounded-tl-none border border-[#E2E8F0] flex items-center gap-2">
           <span class="inline-block w-2 h-2 rounded-full bg-[#0F766E] animate-ping"></span>
-          <span>พี่เหมียวติวเตอร์ AI กำลังพิมพ์คำตอบ...</span>
+          <span>พี่แซลมอน ติวเตอร์ AI กำลังพิมพ์คำตอบ...</span>
         </div>
       `;
       history.appendChild(typingDiv);
@@ -7617,7 +7652,7 @@
       tutorDiv.className = 'flex items-start gap-2.5';
       const avatarWrap = document.createElement('div');
       avatarWrap.className = 'w-8 h-8 rounded-xl overflow-hidden flex-shrink-0 border border-[#99F6E4]';
-      avatarWrap.innerHTML = '<img src="assets/cat-tutor.webp?v=2" width="32" height="32" loading="lazy" decoding="async" alt="พี่เหมียวติวเตอร์ AI" class="w-full h-full object-cover" onerror="this.src=\'assets/cat-tutor.png?v=2\'">';
+      avatarWrap.innerHTML = '<img src="assets/cat-tutor.webp?v=2" width="32" height="32" loading="lazy" decoding="async" alt="พี่แซลมอน ติวเตอร์ AI" class="w-full h-full object-cover" onerror="this.src=\'assets/cat-tutor.png?v=2\'">';
       const replyBubble = document.createElement('div');
       replyBubble.className = 'bg-[#FAF8F5] text-[#1E293B] p-3.5 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed border border-[#E2E8F0] whitespace-pre-line';
       replyBubble.innerText = tutorReply;
@@ -9224,6 +9259,7 @@
     }
 
     function showBattleScreen(id) {
+      if (typeof clearFloatingPopups === 'function') clearFloatingPopups();
       ['battleLobby', 'battleLiveRoomWait', 'battleMatching', 'battleArena', 'battleResult'].forEach(s => {
         const el = document.getElementById(s);
         if (el) el.classList.toggle('hidden', s !== id);
@@ -9313,7 +9349,9 @@
       if (subjTitle) {
         subjTitle.innerText = isFriend
           ? '📚 เลือกวิชาที่จะสร้างห้องดวลสดกับเพื่อน:'
-          : '📚 เลือกวิชาที่จะลงดวลกับ AI (5 ข้อ • ข้อละ 30 วินาที):';
+          : !cloudUser
+            ? '📚 เลือกวิชาที่จะลองดวลกับ AI (ทดลองฟรี 3 ข้อ • ข้อละ 30 วิ):'
+            : '📚 เลือกวิชาที่จะลงดวลกับ AI (5 ข้อ • ข้อละ 30 วินาที):';
       }
       ['battleLobbyDivCard', 'battleItemBagCard', 'battleShieldToggleBtn', 'battleDailyQuestsCard', 'battleRulesMiniCard', 'btnStartBattleMatch', 'battleOutOfTicketsBox', 'battleDojoEntryCard'].forEach(id => {
         const el = document.getElementById(id);
@@ -9480,6 +9518,7 @@
 
     function skipBattleAutoAdvanceNow() {
       if (!battleMatch) return;
+      if (typeof clearFloatingPopups === 'function') clearFloatingPopups();
       const fn = battleMatch.advanceOnDone;
       battleMatch.advanceOnDone = null;
       if (battleMatch.nextTimerId) { clearTimeout(battleMatch.nextTimerId); battleMatch.nextTimerId = null; }
@@ -10370,26 +10409,28 @@
 
         renderBattleMatchReport(data.matchStats, myDisplayName, m.opp.name, totalQ);
 
+        const isGuestTrialRes = Boolean(data.isGuestTrial || !cloudUser);
+        const vRp = Number(data.virtualRpEarned) || 25;
         const sign = data.rpDelta > 0 ? `+${data.rpDelta}` : String(data.rpDelta);
         const gkTag = data.giantKillerBonus > 0 ? ` ⚡ Giant Killer +${data.giantKillerBonus}!` : '';
         const rpPillEl = document.getElementById('battleRpResultPill');
         if (rpPillEl) {
           rpPillEl.dataset.div = String(nextDiv.div);
-          rpPillEl.innerText = `${nextDiv.icon} ${sign} RP${gkTag} • ${nextDiv.name} (${battleState.rp} RP)`;
+          rpPillEl.innerText = isGuestTrialRes
+            ? `🎁 รอบทดลอง 3 ข้อ • +${vRp} RP จำลอง (ล็อกอินเพื่อบันทึก)`
+            : `${nextDiv.icon} ${sign} RP${gkTag} • ${nextDiv.name} (${battleState.rp} RP)`;
         }
         const promoEl = document.getElementById('battlePromotedBanner');
         if (promoEl) {
-          promoEl.classList.toggle('hidden', !promoted);
-          if (promoted) promoEl.innerText = `🎉 เลื่อนชั้นขึ้น ${nextDiv.icon} ${nextDiv.name} (${nextDiv.tier}) แล้ว!`;
+          promoEl.classList.toggle('hidden', isGuestTrialRes || !promoted);
+          if (!isGuestTrialRes && promoted) promoEl.innerText = `🎉 เลื่อนชั้นขึ้น ${nextDiv.icon} ${nextDiv.name} (${nextDiv.tier}) แล้ว!`;
         }
 
         const guestBanner = document.getElementById('battleGuestTrialBanner');
         const guestText = document.getElementById('battleGuestTrialText');
         if (guestBanner) {
-          const showGuestTrial = Boolean(data.isGuestTrial || !cloudUser);
-          guestBanner.classList.toggle('hidden', !showGuestTrial);
-          if (showGuestTrial && guestText) {
-            const vRp = Number(data.virtualRpEarned) || 25;
+          guestBanner.classList.toggle('hidden', !isGuestTrialRes);
+          if (isGuestTrialRes && guestText) {
             guestText.innerText = `น้องคว้า +${vRp} RP จำลองจากรอบทดลอง 3 ข้อ! ล็อกอิน LINE / Google ฟรี เพื่อบันทึกแรงก์ Division 5→1 และดวลกับ AI ฟรีวันละ 3 แมตช์ครับ!`;
           }
         }
@@ -10912,22 +10953,25 @@
       }
     }
 
-    function openDojoModal(focusSubject) {
-      const modal = document.getElementById('dojoModal');
-      const list = document.getElementById('dojoMastersList');
-      const acc = document.getElementById('dojoAcceptedBox');
-      if (!modal || !list) return;
-      if (acc) acc.classList.add('hidden');
+    let dojoPledgedMasterId = (() => {
+      try { return localStorage.getItem('m4pro_dojo_master') || ''; } catch { return ''; }
+    })();
 
+    function renderDojoMastersList(focusSubject) {
+      const list = document.getElementById('dojoMastersList');
+      if (!list) return;
       const preferred = focusSubject && focusSubject !== 'all' ? focusSubject : '';
       list.innerHTML = '';
 
       DOJO_MASTERS.forEach(m => {
         const isRecommended = preferred && m.id === preferred;
+        const isPledged = dojoPledgedMasterId === m.id;
         const card = document.createElement('div');
-        card.className = isRecommended
-          ? 'rounded-2xl p-3.5 bg-[#FFFDF7] border-2 border-[#F59E0B] shadow-xs space-y-2'
-          : 'rounded-2xl p-3.5 bg-white border border-[#E2E8F0] space-y-2';
+        card.className = isPledged
+          ? 'rounded-2xl p-3.5 bg-[#F0FDFA] border-2 border-[#0F766E] shadow-xs space-y-2'
+          : isRecommended
+            ? 'rounded-2xl p-3.5 bg-[#FFFDF7] border-2 border-[#F59E0B] shadow-xs space-y-2'
+            : 'rounded-2xl p-3.5 bg-white border border-[#E2E8F0] space-y-2';
 
         card.innerHTML = `
           <div class="flex items-start gap-2.5">
@@ -10936,19 +10980,26 @@
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="text-sm font-extrabold text-[#0F172A]">${m.name}</span>
                 <span class="text-[10px] font-bold bg-[#CCFBF1] text-[#115E59] px-2 py-0.5 rounded-full">${m.subjectLabel}</span>
-                ${isRecommended ? '<span class="text-[10px] font-extrabold bg-[#F59E0B] text-[#0F172A] px-2 py-0.5 rounded-full">แนะนำตรงจุดอ่อน!</span>' : ''}
+                ${isPledged ? '<span class="text-[10px] font-extrabold bg-[#0F766E] text-white px-2 py-0.5 rounded-full">✓ ศิษย์สำนักนี้</span>' : (isRecommended ? '<span class="text-[10px] font-extrabold bg-[#F59E0B] text-[#0F172A] px-2 py-0.5 rounded-full">แนะนำตรงจุดอ่อน!</span>' : '')}
               </div>
               <p class="text-xs text-[#475569] mt-0.5 leading-snug">"${m.quote}"</p>
             </div>
           </div>
-          <button type="button" onclick="pledgeToMaster('${m.id}')" class="touch-btn w-full min-h-[42px] rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-extrabold text-xs flex items-center justify-center gap-1.5">
-            <span>🙏</span>
-            <span>โปรดรับข้าเป็นศิษย์ด้วย!</span>
+          <button type="button" onclick="pledgeToMaster('${m.id}')" class="touch-btn w-full min-h-[42px] rounded-xl ${isPledged ? 'bg-[#115E59] text-[#CCFBF1] border border-[#2DD4BF]/50' : 'bg-[#0F766E] hover:bg-[#115E59] text-white'} font-extrabold text-xs flex items-center justify-center gap-1.5">
+            <span>${isPledged ? '✓' : '🙏'}</span>
+            <span>${isPledged ? 'ศิษย์สำนักนี้แล้ว (กดเพื่อดูคำรับศิษย์)' : 'โปรดรับข้าเป็นศิษย์ด้วย!'}</span>
           </button>
         `;
         list.appendChild(card);
       });
+    }
 
+    function openDojoModal(focusSubject) {
+      const modal = document.getElementById('dojoModal');
+      const acc = document.getElementById('dojoAcceptedBox');
+      if (!modal) return;
+      if (acc) acc.classList.add('hidden');
+      renderDojoMastersList(focusSubject);
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -10963,6 +11014,9 @@
     function pledgeToMaster(subjectId) {
       const master = DOJO_MASTERS.find(m => m.id === subjectId) || DOJO_MASTERS[0];
       dojoSelectedSubject = master.id;
+      dojoPledgedMasterId = master.id;
+      try { localStorage.setItem('m4pro_dojo_master', master.id); } catch {}
+      renderDojoMastersList(master.id);
       const acc = document.getElementById('dojoAcceptedBox');
       if (acc) {
         document.getElementById('dojoAcceptedEmoji').innerText = master.emoji;
@@ -10991,7 +11045,7 @@
     let battleBgmPanic = false;
     let battleBgmStep = 0;
     let battleBgmTimer = null;
-    let battleBgmMp3State = 'unknown'; // 'unknown' | 'available' | 'missing'
+    let battleBgmMp3State = 'missing'; // Built-in Web Audio synth (no missing MP3 HEAD request)
     let battleBgmAudioEl = null;
 
     function syncBattleBgmToggleUI() {
