@@ -115,7 +115,7 @@ export function getDivisionByRp(rp: number): DirectorProDivision {
 }
 
 export interface DirectorProPlan {
-  id: "pro_149" | "pro_299" | "pro_499";
+  id: "pro_99" | "pro_199" | "pro_399";
   label: string;
   priceThb: number;
   days: number;
@@ -124,13 +124,18 @@ export interface DirectorProPlan {
 }
 
 export const DIRECTORPRO_PRO_PLANS: readonly DirectorProPlan[] = [
-  { id: "pro_149", label: "PRO 30 วัน", priceThb: 149, days: 30, cardTier: "jade" },
-  { id: "pro_299", label: "PRO 90 วัน", priceThb: 299, days: 90, cardTier: "silver", highlight: true },
-  { id: "pro_499", label: "PRO 365 วัน", priceThb: 499, days: 365, cardTier: "gold" },
+  { id: "pro_99", label: "PRO 30 วัน", priceThb: 99, days: 30, cardTier: "jade" },
+  { id: "pro_199", label: "PRO 90 วัน", priceThb: 199, days: 90, cardTier: "silver", highlight: true },
+  { id: "pro_399", label: "PRO 365 วัน", priceThb: 399, days: 365, cardTier: "gold" },
 ] as const;
 
 export function getProPlanById(planId: string): DirectorProPlan | undefined {
-  return DIRECTORPRO_PRO_PLANS.find((p) => p.id === planId);
+  const direct = DIRECTORPRO_PRO_PLANS.find((p) => p.id === planId);
+  if (direct) return direct;
+  if (planId === "pro_149") return DIRECTORPRO_PRO_PLANS[0];
+  if (planId === "pro_299") return DIRECTORPRO_PRO_PLANS[1];
+  if (planId === "pro_499") return DIRECTORPRO_PRO_PLANS[2];
+  return undefined;
 }
 
 export function evaluateDirectorProPass(

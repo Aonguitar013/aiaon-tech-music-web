@@ -28,7 +28,8 @@ const RESPONSE_HEADERS = {
 
 const FREE_DAILY_TICKETS = 3;
 const BATTLE_QUESTION_COUNT = 5;
-const QUESTION_TIME_LIMIT_MS = 15_000;
+const QUESTION_TIME_LIMIT_MS = 30_000;
+const AUTO_ADVANCE_REVIEW_MS = 6_000;
 const TIME_BOOST_EXTRA_MS = 10_000;
 const TIME_BOOST_MAX_PER_MATCH = 2;
 const FAIR_PLAY_HINTS_MAX = 1;
@@ -690,7 +691,7 @@ export async function POST(req: NextRequest) {
         }
         const friendSteps: OpponentStep[] = selected.map((q, i) => {
           const pts = Math.max(0, Math.min(2400, Number(ch.p[i]) || 0));
-          const elapsedMs = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Number(ch.t[i]) || 6000));
+          const elapsedMs = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Number(ch.t[i]) || 9000));
           const correct = pts > 0;
           return {
             qId: q.id,
@@ -767,7 +768,7 @@ export async function POST(req: NextRequest) {
         {
           ok: true,
           serverNow: Date.now(),
-          autoAdvanceMs: 2500,
+          autoAdvanceMs: AUTO_ADVANCE_REVIEW_MS,
           matchToken,
           timeLimitMs: QUESTION_TIME_LIMIT_MS,
           timeBoostExtraMs: TIME_BOOST_EXTRA_MS,

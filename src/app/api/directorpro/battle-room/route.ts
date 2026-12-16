@@ -24,17 +24,17 @@ const RESPONSE_HEADERS = {
 const FAIR_PLAY_MAX_HINTS = 1;
 
 const DEFAULT_QUESTION_COUNT = 5;
-const DEFAULT_TIME_LIMIT_SEC = 15;
+const DEFAULT_TIME_LIMIT_SEC = 30;
 const REVEAL_BUFFER_MS = 2000;
 const INITIAL_VS_SPLASH_MS = 1500;
-const AUTO_ADVANCE_REVIEW_MS = 2500;
+const AUTO_ADVANCE_REVIEW_MS = 6000;
 const ANSWER_NETWORK_GRACE_MS = 2000;
 const ROUND_TIMEOUT_GRACE_MS = 2500;
 const MAX_CAS_RETRIES = 4;
 
 interface RoomMatchSettings {
   questionCount: 5 | 10 | 15;
-  timeLimitSec: 10 | 15 | 25;
+  timeLimitSec: 20 | 30 | 45;
   difficulty: "normal" | "traps";
   allowHint: boolean;
 }
@@ -117,7 +117,7 @@ function normalizeMatchSettings(raw: unknown): RoomMatchSettings {
   const qNum = Number(obj.questionCount);
   const questionCount: 5 | 10 | 15 = qNum === 10 ? 10 : qNum === 15 ? 15 : DEFAULT_QUESTION_COUNT;
   const tNum = Number(obj.timeLimitSec);
-  const timeLimitSec: 10 | 15 | 25 = tNum === 10 ? 10 : tNum === 25 ? 25 : DEFAULT_TIME_LIMIT_SEC;
+  const timeLimitSec: 20 | 30 | 45 = tNum === 20 ? 20 : tNum === 45 ? 45 : DEFAULT_TIME_LIMIT_SEC;
   const difficulty: "normal" | "traps" = obj.difficulty === "traps" ? "traps" : "normal";
   const allowHint = obj.allowHint === false ? false : true;
   return { questionCount, timeLimitSec, difficulty, allowHint };
