@@ -1288,57 +1288,28 @@
         <div class="lg:col-span-7 flex flex-col gap-3">
 
           <!-- PRIMARY DUAL CTA: 1vs1 AI RANKED + 1vs1 FRIEND LIVE ROOM (Prestige Foil Golden Template V2.5) -->
-          <div id="tourTargetBattle" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-
-            <!-- CARD 1: 1vs1 VS AI (IMPERIAL AMBER-GOLD PRESTIGE) -->
-            <div class="duel-ai-premium-card pro-shimmer rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3.5">
-              <div class="relative z-10 space-y-2 min-w-0">
-                <div class="flex items-start justify-between gap-2">
-                  <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#FDE68A] via-[#F59E0B] to-[#B45309] border border-white/85 text-[#0F172A] text-xl flex items-center justify-center flex-shrink-0 shadow-sm" aria-hidden="true">⚔️</span>
-                  <div class="flex flex-col items-end gap-1 min-w-0">
-                    <span class="inline-flex items-center gap-1 text-[10px] font-extrabold bg-[#0F172A] text-[#FDE68A] border border-[#D4AF37] px-2.5 py-0.5 rounded-full shadow-2xs whitespace-nowrap">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[#F59E0B] pulse-dot-amber" aria-hidden="true"></span>
-                      LIVE ARENA • ไต่แรงก์
-                    </span>
-                    <span id="lobbyBattleTicketsText" class="text-[10px] font-extrabold text-[#92400E] bg-white/80 border border-[#D4AF37]/50 px-2 py-0.5 rounded-full whitespace-nowrap">ตั๋วฟรี 3/3</span>
-                  </div>
-                </div>
-                <div>
-                  <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A] leading-snug">ดวล 1vs1 กับ AI</h2>
-                  <p class="text-xs font-extrabold text-[#92400E] mt-0.5">ไต่แรงก์ Division นายสิบตำรวจ (นสต.)</p>
-                  <p class="text-xs font-medium text-[#78350F]/90 leading-relaxed mt-1">แข่งตอบไว 5 ข้อ (30 วิ/ข้อ) คอมโบ ×5 + พี่ข้าวต้มช่วย 50:50 เก็บ RP ไต่จาก Div 5 สู่ Rank S!</p>
-                </div>
+          <div id="tourTargetBattle" class="bg-gradient-to-br from-[#FFFDF7] via-[#FEF9EF] to-[#FEF3C7]/80 border border-[#FCD34D] hover:border-[#F59E0B] rounded-3xl p-4 sm:p-5 relative overflow-hidden shadow-[0_6px_18px_rgba(245,158,11,0.12)] hover:shadow-[0_10px_26px_rgba(245,158,11,0.18)] transition-all space-y-3">
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/40 px-2.5 py-0.5 rounded-full">
+                  <span class="w-2 h-2 rounded-full bg-[#F59E0B] pulse-dot-amber" aria-hidden="true"></span>
+                  LIVE ARENA • นายสิบตำรวจ (นสต.)
+                </span>
+                <span id="lobbyBattleTicketsText" class="text-[11px] font-extrabold text-[#991B1B]">ตั๋วฟรี 3/3</span>
               </div>
-              <button type="button" onclick="openBattleLobby('ai')" class="relative z-10 touch-btn game-cta-gold w-full min-h-[46px] text-[#0F172A] font-extrabold text-sm px-4 py-2.5 rounded-2xl inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
-                <span aria-hidden="true">⚡</span>
-                <span>กดดวลกับ AI เลย!</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug">⚔️ สนามดวล 1vs1 ไต่แรงก์ Division นายสิบตำรวจ</h2>
+              <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">แข่งตอบไว <strong>30 วิ/ข้อ</strong> + หลอดเลือด Duel HP &amp; CRITICAL HIT + ตัวช่วย 50:50 + ห้องดวลสดรหัส 6 หลักกับเพื่อนได้ทันที!</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" onclick="openBattleLobby('ai')" class="touch-btn w-full min-h-[52px] bg-gradient-to-b from-[#FBBF24] via-[#F59E0B] to-[#D97706] hover:brightness-105 text-[#0F172A] border border-[#D97706] shadow-[0_4px_0_#B45309,0_8px_18px_rgba(217,119,6,0.28)] active:translate-y-[2px] font-extrabold text-sm sm:text-[15px] px-4 py-3 rounded-2xl inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all">
+                <span aria-hidden="true">🤖</span>
+                <span>ดวล 1vs1 กับ AI</span>
+              </button>
+              <button type="button" onclick="openBattleLobby('friend')" class="touch-btn w-full min-h-[52px] bg-gradient-to-b from-[#B91C1C] via-[#991B1B] to-[#7F1D1D] text-white border border-[#7F1D1D] shadow-[0_4px_0_#450A0A,0_8px_18px_rgba(127,29,29,0.28)] hover:brightness-105 active:translate-y-[2px] font-extrabold text-sm sm:text-[15px] px-4 py-3 rounded-2xl inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all">
+                <span aria-hidden="true">🤝</span>
+                <span>ดวล 1vs1 กับเพื่อน</span>
               </button>
             </div>
-
-            <!-- CARD 2: 1vs1 VS FRIEND (CRIMSON POLICE MAROON PRESTIGE) -->
-            <div class="duel-friend-premium-card pro-shimmer rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3.5">
-              <div class="relative z-10 space-y-2 min-w-0">
-                <div class="flex items-start justify-between gap-2">
-                  <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#DC2626] via-[#7F1D1D] to-[#450A0A] border border-white/85 text-white text-xl flex items-center justify-center flex-shrink-0 shadow-sm" aria-hidden="true">🎮</span>
-                  <div class="flex flex-col items-end gap-1 min-w-0">
-                    <span class="inline-flex items-center gap-1 text-[10px] font-extrabold bg-[#450A0A] text-[#FEE2E2] border border-[#F87171]/70 px-2.5 py-0.5 rounded-full shadow-2xs whitespace-nowrap">
-                      FRIEND ROOM • ห้องสด
-                    </span>
-                    <span class="text-[10px] font-extrabold text-emerald-800 bg-emerald-50/95 border border-emerald-300 px-2 py-0.5 rounded-full whitespace-nowrap">✓ เล่นฟรีไม่อั้น</span>
-                  </div>
-                </div>
-                <div>
-                  <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A] leading-snug">ดวล 1vs1 กับเพื่อน</h2>
-                  <p class="text-xs font-extrabold text-[#7F1D1D] mt-0.5">สร้างห้องสด 6 หลัก • ตั้งค่าแมตช์เอง</p>
-                  <p class="text-xs font-medium text-[#334155] leading-relaxed mt-1">เลือกวิชา จำนวนข้อ (5/10/15) และเวลา 20/30/45 วิ ส่งรหัส 6 หลักชวนเพื่อนเตรียมสอบ นสต. ดวลสด!</p>
-                </div>
-              </div>
-              <button type="button" onclick="openBattleLobby('friend')" class="relative z-10 touch-btn game-cta-crimson w-full min-h-[46px] text-white font-extrabold text-sm px-4 py-2.5 rounded-2xl inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
-                <span aria-hidden="true">🔑</span>
-                <span>ตั้งค่า &amp; ดวลกับเพื่อน</span>
-              </button>
-            </div>
-
           </div>
 
           <!-- SECONDARY MODES GRID (2x2: BOSS RAID + QUIZ + MOCK OMR 2B + TRAPS • Prestige Foil) -->
