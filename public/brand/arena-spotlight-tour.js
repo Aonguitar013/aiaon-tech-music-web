@@ -23,7 +23,8 @@
 
   function storageKey(mode) {
     const slug = (cfg && cfg.slug) || "arena";
-    return slug + "_spotlight_tour_" + mode + "_v1";
+    const ver = (cfg && cfg.version) || "v1";
+    return slug + "_spotlight_tour_" + mode + "_" + ver;
   }
 
   function hasSeen(mode) {
@@ -292,7 +293,10 @@
     }
 
     try {
-      target.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
+      const isFixedTarget = Boolean(target.closest && target.closest("nav, [class*='fixed']"));
+      if (!isFixedTarget) {
+        target.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
+      }
     } catch (_) {}
 
     const total = activeSteps.length;

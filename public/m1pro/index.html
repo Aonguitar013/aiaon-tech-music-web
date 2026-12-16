@@ -13639,6 +13639,7 @@
       if (!window.AiAonSpotlightTour) return;
       window.AiAonSpotlightTour.init({
         slug: 'm1pro',
+        version: 'v2',
         accentHex: '#0369A1',
         accentDarkHex: '#0C4A6E',
         mascotName: 'พี่บ๊อบ AI',
@@ -13648,24 +13649,34 @@
         },
         newUserSteps: [
           {
-            selector: '#tourTargetMission',
-            title: '🎯 ภารกิจซ้อมวันนี้ & ตีบอสจุดหลอก',
-            description: 'ซ้อมวันละนิดสะสม XP และสตรีคไฟลุกต่อเนื่องทุกวัน พร้อมปุ่มตีบอสข้อสอบจุดหลอก ม.1 รับโบนัส +100 XP ครับ!'
+            selector: '#navBtn-lobby',
+            title: '🏠 ล็อบบี้ — ฐานบัญชาการ & ภารกิจรายวัน',
+            description: 'หน้าหลักรวมแรงก์และภารกิจซ้อมประจำวัน ซ้อมวันละนิดเก็บไฟสตรีค 🔥 ไม่ให้ดับ พร้อมกดตีบอสจุดหลอกเก็บโบนัส XP พุ่งไวทุกวัน!'
+          },
+          {
+            selector: '#navBtn-quiz',
+            title: '📝 ฝึกโจทย์ — ตะลุยคลังข้อสอบ + เฉลย 4 มิติ',
+            description: 'ซ้อมแยกหมวดวิชาและตะลุยข้อสอบดักหลอกที่คนพลาดบ่อย ตอบปุ๊บรู้ผลปั๊บ พร้อมเฉลย 4 มิติชี้จุดหลอกเหมือนเปิดสูตรโกงให้เห็นไต๋คนออกข้อสอบ!'
           },
           {
             selector: '#tourTargetBattle',
-            title: '⚔️ จับคู่ดวล 1vs1 & สร้างห้องสด 6 หลัก',
-            description: 'โหมดยอดฮิต! จับคู่ดวลตอบไว 5 ข้อ (30 วิ/ข้อ) ไต่แรงก์จาก Division 5 สู่ตำนาน ม.1 หรือสร้างห้องรหัส 6 หลักดวลสดกับเพื่อนได้ทันทีครับ'
+            title: '⚔️ ประลอง — ดวลสด 1vs1 ลดเลือดคู่แข่ง!',
+            description: 'ดวลข้อสอบ 5 ข้อกับบอท AI (30 วิ/ข้อ) หรือสร้างห้องรหัส 6 หลักท้าเพื่อน ตอบถูกและไวติด CRITICAL HIT! ลดเลือดคู่แข่งและไต่แรงก์มันส์จนลืมว่ากำลังอ่านหนังสือ!'
           },
           {
             selector: '#tourTargetMock',
-            title: '⏱️ ห้องสอบจำลอง OMR 2B เสมือนจริง',
-            description: 'ฝึกฝนกระดาษคำตอบ OMR 2B จับเวลาจริงเสมือนสนามสอบเข้า ม.1 (Gifted/EP/ปกติ) ล็อกอินฟรีทดลอง Mini Mock 20 ข้อได้ทันทีครับ'
+            title: '⏱️ สอบจำลอง — ฝนกระดาษคำตอบ OMR 2B',
+            description: 'ลองลงสนามสอบเสมือนจริงแบบฝนกระดาษ OMR 2B จับเวลานับถอยหลัง ได้ฟีลลุ้นระทึกเหมือนห้องสอบจริง ตรวจปุ๊บรู้ทันทีว่าวันนี้พร้อมสอบผ่านหรือยัง!'
           },
           {
-            selector: '#tourTargetQuiz',
-            title: '📚 ตะลุยโจทย์ 300 ข้อ 5 วิชา เฉลย 4 มิติ',
-            description: 'เจาะลึกครบ 5 วิชาสอบเข้า ม.1 (คณิต • วิทย์ • อังกฤษ • ไทย • สังคม) พร้อมเฉลยชี้จุดหลอก 4 มิติและชีตติวคณิตครับ'
+            selector: '#navBtn-leaderboard',
+            title: '🏆 ทำเนียบ — กระดานอันดับทั่วประเทศ',
+            description: 'บอร์ดจัดอันดับสายดวลแรงก์และสายแม่นยำประจำสนามสอบ สนุกกับการเห็นชื่อตัวเองค่อยๆ แซงคู่แข่งขึ้น Top 10 และไต่สู่ Division สูงสุดแบบไม่เหงา!'
+          },
+          {
+            selector: '#navBtn-weakness',
+            title: '🎯 จุดอ่อน — เรดาร์สแกนจุดพลาด + ติวเตอร์ AI',
+            description: 'กราฟสแกนจุดอ่อนและคลังรวมข้อที่เคยพลาด ไม่ต้องเดาว่าควรอ่านอะไรต่อ กดซ่อมเฉพาะจุดที่ยังไม่แม่น หรือทักถาม พี่บ๊อบ AI ให้ช่วยติวตัวต่อตัวได้เลย!'
           }
         ],
         proSteps: [
@@ -13699,14 +13710,15 @@
       initM1ProSpotlightTour();
       setTimeout(function () {
         const profileOpen = !document.getElementById('profileModal')?.classList.contains('hidden');
-        const loggedIn = typeof cloudUser !== 'undefined' && Boolean(cloudUser);
-        if (loggedIn && !profileOpen && window.AiAonSpotlightTour && !window.AiAonSpotlightTour.hasSeen('new')) {
+        const proOpen = !document.getElementById('proModal')?.classList.contains('hidden');
+        const hasRoomInvite = /(?:\?|&)room=/i.test(window.location.search || '');
+        if (!profileOpen && !proOpen && !hasRoomInvite && window.AiAonSpotlightTour && !window.AiAonSpotlightTour.hasSeen('new')) {
           startM1ProTour('new', false);
         }
-      }, 1400);
+      }, 950);
     });
   </script>
-  <script src="/brand/arena-spotlight-tour.js?v=1"></script>
+  <script src="/brand/arena-spotlight-tour.js?v=2"></script>
 
 </body>
 </html>
