@@ -1,4 +1,4 @@
-export type ShortNoteArenaSlug = "gorporpro" | "krurank" | "kurupro" | "m4pro" | "policepro" | "sobtongtin" | "tgatpro";
+export type ShortNoteArenaSlug = "gorporpro" | "krurank" | "kurupro" | "m1pro" | "m4pro" | "policepro" | "sobtongtin" | "tgatpro";
 
 export interface ArenaShortNoteConfig {
   slug: ShortNoteArenaSlug;
@@ -343,6 +343,64 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
       "หน้า 8 — TGAT3 หลักตอบให้ได้คะแนนเต็ม 1.0 (Value Creation / EQ / Civic)",
       "หน้า 9 — TGAT3 เจาะกรณีศึกษาการแก้ปัญหาซับซ้อน & บริหารจัดการอารมณ์",
       "หน้า 10 — Exam-Day Cheat Sheet: โพยทวน 10 นาทีสุดท้ายก่อนเข้าห้องสอบ TCAS",
+    ],
+  },
+  m1pro: {
+    slug: "m1pro",
+    shortnoteId: "m1pro_vol1",
+    arenaName: "M1Pro",
+    arenaUrl: "/M1Pro",
+    profileTable: "m1pro_profiles",
+    title: "ชีตสรุปลายมือ สอบเข้า ม.1 ครบ 5 วิชาหลัก (Vol.1 • 12 หน้า)",
+    shortTitle: "ชีตสรุปลายมือ สอบเข้า ม.1 ครบ 5 วิชา (12 หน้า)",
+    subtitle:
+      "สรุปเข้มครบ 5 วิชา ป.6 (คณิต 60 • วิทย์ 60 • อังกฤษ 60 • ไทย 60 • สังคม 60) อิงคลัง 300 ข้อจริง พร้อมจุดดักหลอก Gifted/EP & โพย 5 นาทีสุดท้าย",
+    badge: "ฉบับสมุดสันห่วงลายมือ • 12 หน้า A4",
+    mascotName: "พี่บ๊อบ",
+    mascotImage: "/m1pro/assets/cat-tutor.webp",
+    accentColor: "#0369A1",
+    accentDark: "#0C4A6E",
+    accentSoftBg: "#F0F9FF",
+    accentBorder: "#7DD3FC",
+    pagesCount: 12,
+    standardPriceThb: 49,
+    proPriceThb: 39,
+    promptPayNumber: PROMPTPAY_NUMBER,
+    pdfFileName: "M1Pro_Vol1_5Subjects_ShortNote_V1_12Pages.pdf",
+    downloadDisplayName: "AiAon_M1Pro_5Subjects_ShortNote_Vol1_12Pages.pdf",
+    previewImages: [
+      "/shortnotes/m1pro/page_01.webp",
+      "/shortnotes/m1pro/page_02.webp",
+    ],
+    lockedPreviewImages: [
+      "/shortnotes/m1pro/page_03_blur.webp",
+      "/shortnotes/m1pro/page_04_blur.webp",
+      "/shortnotes/m1pro/page_05_blur.webp",
+      "/shortnotes/m1pro/page_06_blur.webp",
+      "/shortnotes/m1pro/page_07_blur.webp",
+      "/shortnotes/m1pro/page_08_blur.webp",
+      "/shortnotes/m1pro/page_09_blur.webp",
+      "/shortnotes/m1pro/page_10_blur.webp",
+      "/shortnotes/m1pro/page_11_blur.webp",
+      "/shortnotes/m1pro/page_12_blur.webp",
+    ],
+    highlights: [
+      "ครบ 5 วิชาหลักสอบเข้า ม.1 Gifted / EP / ห้องปกติในเล่มเดียว 12 หน้าเต็ม อิงคลัง 300 ข้อจริง 100%",
+      "เคลียร์ทุกสูตรหลอกคณิต–วิทย์ ป.6: ขายเท่ากันขาดทุน (a²/100)%, ครึ่งวงกลม πr+2r, ผู้ย่อยสลาย(เห็ดราแบคทีเรีย), แรงเสียดทาน, ดาวศุกร์ร้อนสุด",
+      "เก็บครบอังกฤษ–ไทย–สังคมออกทุกปี: The/A number of, Question Tag (never/Let's), คำเป็น อำ ใอ ไอ เอา, กฎ 'ทรง', ทะเบียนราษฎร 15 วัน/24 ชม.",
+      "ไฟล์ PDF สมุดสันห่วงคมชัดพร้อมโซน My Note Dot-Grid จดบน iPad / GoodNotes หรือปริ้นต์พกอ่านหน้าห้องสอบได้ทันที",
+    ],
+    lockedPageTitles: [
+      "หน้า 3 — แผนที่ภาพใหญ่ 5 วิชาหลักสอบเข้า ม.1 + Top 6 จุดหลอก ป.6 ผิดเกิน 75%",
+      "หน้า 4 — คณิตศาสตร์ (1/2): ห.ร.ม./ค.ร.น. (ปักเสารูปปิด) • ร้อยละ-กำไร-ลดซ้อน • เศษส่วนของที่เหลือ",
+      "หน้า 5 — คณิตศาสตร์ (2/2): อัตราเร็วเฉลี่ยไป-กลับ • สมการ-สัดส่วน • ครึ่งวงกลม πr+2r • วงแหวน • มัธยฐาน",
+      "หน้า 6 — วิทยาศาสตร์ (1/2): ร่างกาย (อาร์เทอรี/เวน-น้ำดี-หายใจ) & พืช-ระบบนิเวศ (เห็ดราแบคทีเรีย-กฎ 10%)",
+      "หน้า 7 — วิทยาศาสตร์ (2/2): สาร-แรงเสียดทาน-ถ่านกลับขั้ว & ดาราศาสตร์ (ดาวศุกร์ร้อนสุด-หยาดน้ำฟ้า-ลมบกทะเล)",
+      "หน้า 8 — ภาษาอังกฤษ: S-V Agreement • Question Tags • Tenses/If-Clause • Error ID • Conversation",
+      "หน้า 9 — ภาษาไทย: คำเป็น-ตาย-วรรณยุกต์ • สมาส/คำยืม • อาการนาม • ประโยคซ้อน • ราชาศัพท์ & กลอนสุภาพ",
+      "หน้า 10 — สังคมศึกษา (1/2): พระพุทธศาสนา (วันสำคัญ 4 วัน-อริยสัจ-ไตรลักษณ์) & ทะเบียนราษฎร-ท้องถิ่นพิเศษ",
+      "หน้า 11 — สังคมศึกษา (2/2): เศรษฐศาสตร์ (อุปสงค์/ภาษี VAT) • ประวัติศาสตร์ (จตุสดมภ์) • ภูมิศาสตร์ไทย-โลก",
+      "หน้า 12 — โพย 5 นาทีสุดท้าย (16 จุดหลอก 5 วิชา ห้ามกาผิด!) + QR ซ้อมข้อสอบจริง 300 ข้อ",
     ],
   },
   m4pro: {
