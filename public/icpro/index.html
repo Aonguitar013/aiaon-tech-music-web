@@ -604,6 +604,125 @@
     dialog.icpro-dialog[open] {
       opacity: 1;
     }
+
+    /* ==================== GOLDEN TEMPLATE V2.5: PRESTIGE UI, 3D CTA, DUEL HP & 2.2s POPUPS (ICPro Forest Green x Gold) ==================== */
+    .prestige-foil-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #FFFDF9 0%, #FFFFFF 55%, #F0FDF4 100%);
+      border: 1.5px solid rgba(22, 101, 52, 0.24);
+      box-shadow: 0 8px 24px -10px rgba(22, 101, 52, 0.14), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+    }
+    .prestige-foil-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.45) 45%, rgba(253, 230, 138, 0.22) 52%, transparent 72%);
+      transform: translateX(-110%);
+      transition: transform 0.8s ease;
+    }
+    .prestige-foil-card:hover::after {
+      transform: translateX(110%);
+    }
+    .btn-3d-game {
+      position: relative;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d-game-amber {
+      background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 55%, #D97706 100%);
+      color: #0F172A;
+      border: 1.5px solid #B45309;
+      box-shadow: 0 4px 0 #92400E, 0 8px 18px -6px rgba(217, 119, 6, 0.45);
+    }
+    .btn-3d-game-amber:hover {
+      filter: brightness(1.04);
+    }
+    .btn-3d-game-amber:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #92400E, 0 3px 8px -3px rgba(217, 119, 6, 0.35);
+    }
+    .btn-3d-game-green {
+      background: linear-gradient(180deg, #15803D 0%, #166534 60%, #14532D 100%);
+      color: #FFFFFF;
+      border: 1.5px solid #14532D;
+      box-shadow: 0 4px 0 #052E16, 0 8px 18px -6px rgba(22, 101, 52, 0.45);
+    }
+    .btn-3d-game-green:hover {
+      filter: brightness(1.06);
+    }
+    .btn-3d-game-green:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #052E16, 0 3px 8px -3px rgba(22, 101, 52, 0.35);
+    }
+    .duel-hp-track {
+      position: relative;
+      height: 10px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.14);
+    }
+    .duel-hp-trail {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 9999px;
+      background: #FDE047;
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+    .duel-hp-fill {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes duelHpShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-4px); }
+      45% { transform: translateX(4px); }
+      70% { transform: translateX(-2px); }
+    }
+    .duel-hp-hit {
+      animation: duelHpShake 0.36s ease;
+    }
+    /* Readable 2.2s Floating Score / HP / XP / CRITICAL Popup (opacity: 1 during 14%-72%) */
+    @keyframes icproFloatPopup22 {
+      0% { opacity: 0; transform: translate(-50%, 14px) scale(0.86); }
+      14% { opacity: 1; transform: translate(-50%, -6px) scale(1.04); }
+      72% { opacity: 1; transform: translate(-50%, -22px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); }
+    }
+    .icpro-float-popup {
+      position: fixed;
+      left: 50%;
+      top: 34%;
+      z-index: 95;
+      pointer-events: none;
+      animation: icproFloatPopup22 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+    .icpro-crit-popup {
+      position: fixed;
+      left: 50%;
+      top: 25%;
+      z-index: 96;
+      pointer-events: none;
+      animation: icproFloatPopup22 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+    .battle-thumb-zone {
+      position: sticky;
+      bottom: 8px;
+      z-index: 15;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 6px;
+      border-radius: 18px;
+      border: 1px solid rgba(22, 101, 52, 0.18);
+      box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.18);
+    }
     dialog.icpro-dialog[open]::backdrop {
       opacity: 1;
     }
@@ -689,8 +808,12 @@
         </div>
       </div>
 
-      <!-- Profile, Streak & PRO CTA -->
+      <!-- Profile, SFX, Streak & PRO CTA -->
       <div class="flex items-center gap-1 sm:gap-1.5 min-w-0 justify-end">
+        <button type="button" id="headerSfxToggleBtn" onclick="toggleSfxMute()" class="touch-btn min-h-[44px] w-9 sm:w-10 inline-flex items-center justify-center bg-white hover:bg-[#F0FDF4] border border-[#E2E8F0] hover:border-[#166534] rounded-xl text-sm font-bold text-[#166534] shadow-xs flex-shrink-0" title="เปิด/ปิดเสียงเอฟเฟกต์ (SFX)" aria-label="เปิดหรือปิดเสียงเอฟเฟกต์ SFX" aria-pressed="true">
+          <span class="icproSfxIcon" aria-hidden="true">🔊</span>
+        </button>
+
         <button type="button" id="headerProfileBtn" onclick="openProfileModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-1 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#166534] px-1.5 sm:px-2.5 rounded-xl text-xs font-semibold text-[#0F172A] shadow-xs max-w-[96px] sm:max-w-[220px]" aria-label="แก้ไขข้อมูลโปรไฟล์ผู้สอบ">
           <span id="headerProCrown" class="hidden flex-shrink-0 text-xs" aria-hidden="true">👑</span>
           <span id="headerBossBadge" class="hidden flex-shrink-0 text-xs" title="เหรียญตราผู้พิชิตบอส IC License ก.ล.ต." aria-hidden="true">⚔️</span>
@@ -832,30 +955,27 @@
         <!-- ZONE 4: GAME MODES SELECTOR -->
         <div class="lg:col-span-7 flex flex-col gap-3">
 
-          <!-- PRIMARY CTA: 1vs1 DUEL ARENA + 6-DIGIT FRIEND MATCH -->
-          <div id="tourTargetBattle" class="editorial-card border-2 border-[#F59E0B] rounded-3xl p-4 sm:p-5 relative overflow-hidden">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
-              <div class="space-y-1.5 min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2.5 py-0.5 rounded-full">
-                    <span class="w-2 h-2 rounded-full bg-[#F59E0B] pulse-dot-amber" aria-hidden="true"></span>
-                    LIVE ARENA • โหมดยอดฮิต
-                  </span>
-                  <span id="lobbyBattleTicketsText" class="text-[11px] font-extrabold text-[#166534]">ตั๋วฟรี 3/3</span>
-                </div>
-                <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug">⚔️ ดวล 1vs1 ไต่แรงก์ Division IC License ก.ล.ต.</h2>
-                <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">แข่งตอบไว 5 ข้อ (15 วิ/ข้อ) มีคอมโบ ×5 + พี่พอร์ตคำใบ้ 50:50 + ดวลสดรหัส 6 หลักกับเพื่อนได้ทันที!</p>
+          <!-- PRIMARY DUAL CTA: 1vs1 WITH AI ↔ 1vs1 WITH FRIEND (Golden Template V2.5 Prestige Foil) -->
+          <div id="tourTargetBattle" class="prestige-foil-card border-2 border-[#166534]/35 rounded-3xl p-4 sm:p-5 relative overflow-hidden space-y-3">
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/40 px-2.5 py-0.5 rounded-full">
+                  <span class="w-2 h-2 rounded-full bg-[#F59E0B] pulse-dot-amber" aria-hidden="true"></span>
+                  LIVE ARENA V2.5 • ก.ล.ต. P1
+                </span>
+                <span id="lobbyBattleTicketsText" class="text-[11px] font-extrabold text-[#166534]">ตั๋วฟรี 3/3</span>
               </div>
-              <button type="button" onclick="openBattleLobby()" class="touch-btn flex-shrink-0 min-h-[48px] bg-gradient-to-b from-[#F59E0B] to-[#D97706] hover:brightness-105 text-[#0F172A] font-extrabold text-sm sm:text-base px-5 py-3 rounded-2xl shadow-md inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
-                <span aria-hidden="true">⚡</span>
-                <span>กดดวลเลย!</span>
-              </button>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug">⚔️ สนามดวล 1vs1 ไต่แรงก์ Division IC License ก.ล.ต.</h2>
+              <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">แข่งตอบไว <strong>30 วิ/ข้อ</strong> + หลอดเลือด Duel HP &amp; CRITICAL HIT + อ่านเฉลย 6 วิพร้อมปุ่มข้าม + ห้องดวลสดรหัส 6 หลัก!</p>
             </div>
-            <div class="mt-3 pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-[11px] font-semibold text-[#475569]">อยากดวลสดกับเพื่อนห้องเดียวกัน?</span>
-              <button type="button" onclick="openBattleLobby(); setTimeout(() => { const el=document.getElementById('liveRoomSetupCard'); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); }, 140);" class="touch-btn min-h-[36px] inline-flex items-center gap-1.5 bg-[#F0FDF4] hover:bg-[#BBF7D0] text-[#14532D] font-extrabold text-xs px-3 py-1 rounded-xl whitespace-nowrap">
-                <span aria-hidden="true">🎮</span>
-                <span>ตั้งค่า &amp; สร้างห้อง 6 หลัก</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" onclick="openBattleLobby('ai')" class="touch-btn btn-3d-game btn-3d-game-amber w-full min-h-[52px] font-extrabold text-sm sm:text-[15px] px-4 py-3 rounded-2xl inline-flex items-center justify-center gap-2 whitespace-nowrap">
+                <span aria-hidden="true">🤖</span>
+                <span>ดวล 1vs1 กับ AI</span>
+              </button>
+              <button type="button" onclick="openBattleLobby('friend')" class="touch-btn btn-3d-game btn-3d-game-green w-full min-h-[52px] font-extrabold text-sm sm:text-[15px] px-4 py-3 rounded-2xl inline-flex items-center justify-center gap-2 whitespace-nowrap">
+                <span aria-hidden="true">🤝</span>
+                <span>ดวล 1vs1 กับเพื่อน</span>
               </button>
             </div>
           </div>
@@ -997,7 +1117,7 @@
               <span class="font-extrabold text-xs sm:text-sm tracking-tight">ดวล 1v1 ไต่แรงก์ Division</span>
               <span id="battleEntryDivBadge" data-div="5" class="division-tier-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap">Div 5 • 0 RP</span>
             </div>
-            <div class="text-[11px] text-white/85 truncate mt-0.5">แข่ง 5 ข้อ (15 วิ/ข้อ) ตอบไวได้แต้มเยอะ • <span id="battleEntryTicketsText">ตั๋วฟรี 3/3</span></div>
+            <div class="text-[11px] text-white/85 truncate mt-0.5">แข่ง 5 ข้อ (30 วิ/ข้อ) • Duel HP &amp; CRITICAL HIT • <span id="battleEntryTicketsText">ตั๋วฟรี 3/3</span></div>
           </div>
         </div>
         <span class="relative z-10 text-xs font-extrabold bg-white text-[#0F172A] px-3 py-1.5 rounded-xl flex-shrink-0 whitespace-nowrap shadow-xs">เข้าดวล →</span>
@@ -1044,6 +1164,24 @@
           </select>
         </div>
 
+        <!-- ⚡ 5-QUESTION SPRINT LOOP BAR (Gamified Micro-Session) -->
+        <div id="quizSprintBar" class="prestige-foil-card rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-sm flex-shrink-0" aria-hidden="true">🏃</span>
+            <div class="min-w-0">
+              <div class="text-[11px] font-extrabold text-[#0F172A] truncate">5-Question Sprint <span id="quizSprintCountLabel" class="text-[#166534] font-num tabular-nums">0/5 ข้อ</span></div>
+              <div id="quizSprintSubLabel" class="text-[10px] font-semibold text-[#64748B] truncate">ซ้อมครบ 5 ข้อรับโบนัส +25 XP ทันที!</div>
+            </div>
+          </div>
+          <div id="quizSprintDots" class="flex items-center gap-1 flex-shrink-0" aria-label="ความคืบหน้า Sprint 5 ข้อ">
+            <span data-sprint-dot="0" class="w-4 h-4 rounded-full bg-[#E2E8F0] border border-[#CBD5E1] inline-flex items-center justify-center text-[9px] font-extrabold text-[#64748B]">1</span>
+            <span data-sprint-dot="1" class="w-4 h-4 rounded-full bg-[#E2E8F0] border border-[#CBD5E1] inline-flex items-center justify-center text-[9px] font-extrabold text-[#64748B]">2</span>
+            <span data-sprint-dot="2" class="w-4 h-4 rounded-full bg-[#E2E8F0] border border-[#CBD5E1] inline-flex items-center justify-center text-[9px] font-extrabold text-[#64748B]">3</span>
+            <span data-sprint-dot="3" class="w-4 h-4 rounded-full bg-[#E2E8F0] border border-[#CBD5E1] inline-flex items-center justify-center text-[9px] font-extrabold text-[#64748B]">4</span>
+            <span data-sprint-dot="4" class="w-4 h-4 rounded-full bg-[#E2E8F0] border border-[#CBD5E1] inline-flex items-center justify-center text-[9px] font-extrabold text-[#64748B]">5</span>
+          </div>
+        </div>
+
         <!-- Compact Summary + Mock Exam Action Row -->
         <div class="flex items-center gap-2">
           <span id="catQuestionCountBadge" class="min-h-[44px] inline-flex items-center justify-center text-xs font-bold text-[#14532D] bg-[#F0FDF4] border border-[#BBF7D0] px-2.5 rounded-xl flex-shrink-0 font-num tabular-nums whitespace-nowrap">
@@ -1082,17 +1220,20 @@
         </div>
       </div>
 
-      <!-- Non-Blocking Guest Profile Prompt Banner (Replaces interrupting #profileModal on Question 4 / Leaderboard — P1-4) -->
-      <div id="guestProfilePromptBanner" class="hidden editorial-card rounded-2xl p-3 bg-[#F0FDF4] border border-[#BBF7D0] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-        <div class="flex items-start gap-2 text-[#166534] leading-snug">
+      <!-- Non-Blocking Guest Trial 3-Question Login & Profile Prompt Banner -->
+      <div id="guestProfilePromptBanner" class="hidden prestige-foil-card rounded-2xl p-3 border-2 border-[#166534]/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div class="flex items-start gap-2 text-[#14532D] leading-snug">
           <span class="text-base leading-none flex-shrink-0" aria-hidden="true">🏅</span>
-          <span id="guestProfilePromptText">ซ้อมครบ 3 ข้อแล้ว! ตั้งชื่อและเลือกประเภทตำแหน่ง IC License ก.ล.ต. (10 วิ) เพื่อเทียบอันดับกับเพื่อนทั่วประเทศครับ</span>
+          <span id="guestProfilePromptText">ซ้อมครบ 3 ข้อฟรีแล้ว! เข้าสู่ระบบฟรี (LINE / Google) เพื่อรับโควตาเพิ่มเป็น 15 ข้อ/วัน + บันทึกสถิติ Dual-Cutoff ก.ล.ต. ข้ามเครื่องครับ</span>
         </div>
-        <div class="flex items-center gap-1.5 flex-shrink-0">
-          <button type="button" onclick="dismissGuestProfileBanner(); openProfileModal();" class="touch-btn min-h-[44px] bg-[#166534] hover:bg-[#14532D] text-white font-bold px-3 rounded-xl whitespace-nowrap">
-            ตั้งชื่อเลย
+        <div class="flex items-center gap-1.5 flex-shrink-0 flex-wrap">
+          <button type="button" onclick="dismissGuestProfileBanner(); openConversionModal('login', '🔐 เข้าสู่ระบบฟรีเพื่อซ้อมเพิ่ม 15 ข้อ/วัน!', 'เข้าสู่ระบบด้วย LINE หรือ Google ฟรี 100% เพื่อบันทึกสถิติ Dual-Cutoff ก.ล.ต. + ดวล 1v1 ไต่แรงก์ Division + ลอง Mini Mock ฟรี 1 ชุดครับ');" class="touch-btn btn-3d-game btn-3d-game-green min-h-[40px] font-extrabold px-3 rounded-xl whitespace-nowrap">
+            🔐 เข้าสู่ระบบฟรี
           </button>
-          <button type="button" onclick="dismissGuestProfileBanner(true)" class="touch-btn min-h-[44px] bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] text-[#475569] font-semibold px-3 rounded-xl whitespace-nowrap">
+          <button type="button" onclick="dismissGuestProfileBanner(); openProfileModal();" class="touch-btn min-h-[40px] bg-white hover:bg-[#F0FDF4] border border-[#BBF7D0] text-[#166534] font-bold px-3 rounded-xl whitespace-nowrap">
+            ตั้งชื่อก่อน
+          </button>
+          <button type="button" onclick="dismissGuestProfileBanner(true)" class="touch-btn min-h-[40px] bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] text-[#475569] font-semibold px-2.5 rounded-xl whitespace-nowrap">
             ไว้ทีหลัง
           </button>
         </div>
@@ -1114,7 +1255,7 @@
         <div class="flex items-start gap-2 text-[#78350F] leading-relaxed">
           <span class="text-base leading-none flex-shrink-0" aria-hidden="true">⏳</span>
           <span id="quotaLowWarningText">
-            เหลือสิทธิ์ซ้อมฟรีวันนี้อีก <strong id="quotaLowRemainingCount" class="text-[#92400E] font-num tabular-nums">3</strong> ข้อสุดท้าย — อัปเกรด <strong>ICPro PRO (เริ่มต้น 199 ฿)</strong> เพื่อซ้อมไม่อั้น + ห้องสอบจำลองครับ
+            เหลือสิทธิ์ซ้อมฟรีวันนี้อีก <strong id="quotaLowRemainingCount" class="text-[#92400E] font-num tabular-nums">3</strong> ข้อสุดท้าย — อัปเกรด <strong>ICPro PRO (เริ่มต้น 99 ฿)</strong> เพื่อซ้อมไม่อั้น + ห้องสอบจำลองครับ
           </span>
         </div>
         <button type="button" id="quotaLowWarningBtn" onclick="handleQuotaUpsellCta()" class="touch-btn min-h-[44px] bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] border border-[#F59E0B]/40 font-bold px-3.5 py-2 rounded-xl flex-shrink-0 whitespace-nowrap">
@@ -1129,13 +1270,13 @@
           <div class="min-w-0 flex-1">
             <div id="quotaExhaustedTitle" class="font-extrabold text-[#92400E] text-sm">ใช้สิทธิ์ซ้อมฟรีวันนี้ครบ 15/15 ข้อแล้ว</div>
             <p id="quotaExhaustedDesc" class="text-[#78350F] mt-0.5 leading-relaxed">
-              ผู้สอบยังอ่านเฉลยข้อนี้ ดูแท็บ <strong>ทำเนียบ</strong> และ <strong>เจาะจุดอ่อน</strong> ได้ตามปกติ หรืออัปเกรด <strong>ICPro PRO (เริ่มต้น 199 ฿ / 30 วัน)</strong> เพื่อซ้อมต่อได้ไม่อั้นทันทีครับ
+              ผู้สอบยังอ่านเฉลยข้อนี้ ดูแท็บ <strong>ทำเนียบ</strong> และ <strong>เจาะจุดอ่อน</strong> ได้ตามปกติ หรืออัปเกรด <strong>ICPro PRO (เริ่มต้น 99 ฿ / 30 วัน)</strong> เพื่อซ้อมต่อได้ไม่อั้นทันทีครับ
             </p>
           </div>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" id="quotaExhaustedCtaBtn" onclick="handleQuotaUpsellCta()" class="touch-btn w-full min-h-[44px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold px-3 py-2 rounded-xl text-xs shadow-xs whitespace-nowrap">
-            👑 อัปเกรด ICPro PRO (เริ่มต้น 199 ฿) — ซ้อมไม่อั้น
+            👑 อัปเกรด ICPro PRO (เริ่มต้น 99 ฿) — ซ้อมไม่อั้น
           </button>
         </div>
         <a href="https://t.me/icpro_free" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 min-h-[44px] w-full rounded-xl bg-white/90 hover:bg-[#F0F9FF] border border-[#BBF7D0] text-[#166534] font-bold text-[11px] sm:text-xs px-3 py-2 transition-colors">
@@ -1339,18 +1480,18 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1 min-w-0">
             <span class="inline-flex items-center gap-1 text-xs font-extrabold bg-[#F59E0B] text-[#0F172A] px-2.5 py-0.5 rounded-full">
-              🔥 แพ็กยอดนิยม 90 วัน · 399 ฿ (4.4 ฿/วัน)
+              🔥 แพ็กยอดนิยม 90 วัน · 199 ฿ (2.2 ฿/วัน)
             </span>
             <h3 class="text-sm font-extrabold text-[#0F172A]">
               ICPro PRO: ซ้อมไม่อั้น + ห้องสอบจำลองจับเวลา
             </h3>
             <p class="text-xs text-[#475569]">
-              ทำข้อสอบ IC License (P1 ก.ล.ต.) ครบ 4 วิชาหลักไม่อั้น (400 ข้อ) + ห้องสอบจำลอง OMR 2B + เฉลย 4 มิติชี้จุดหลอก • เลือกเติมได้ 199 ฿ (30 วัน) / 399 ฿ (90 วัน) / 699 ฿ (365 วัน)
+              ทำข้อสอบ IC License (P1 ก.ล.ต.) ครบ 4 วิชาหลักไม่อั้น (400 ข้อ) + ห้องสอบจำลอง OMR 2B + เฉลย 4 มิติชี้จุดหลอก • เลือกเติมได้ 99 ฿ (30 วัน) / 199 ฿ (90 วัน) / 399 ฿ (365 วัน)
             </p>
           </div>
           <div class="flex sm:flex-col gap-2 flex-shrink-0">
             <button type="button" onclick="openProModal(199)" class="touch-btn flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold whitespace-nowrap">
-              ดูแพ็ก PRO (เริ่มต้น 199 ฿)
+              ดูแพ็ก PRO (เริ่มต้น 99 ฿)
             </button>
             <a href="/refund" class="touch-btn flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-[#F0FDF4] border border-[#E2E8F0] text-[#14532D] text-xs font-bold inline-flex items-center justify-center whitespace-nowrap">
               เงื่อนไข / คืนเงิน
@@ -1738,7 +1879,7 @@
         </div>
         <h3 id="proModalTitle" class="font-extrabold text-base sm:text-lg text-[#0F172A]">อัปเกรด ICPro PRO</h3>
         <p id="proModalSubtitle" class="text-xs text-[#92400E] font-semibold mt-0.5">
-          โปรเปิดตัว 399 ฿: ซ้อมไม่อั้น 400 ข้อ + ห้องสอบจำลอง + ตรวจเกณฑ์ผ่านรวม & จรรยาบรรณ ≥70% ครบ 4 วิชา IC License ก.ล.ต.
+          โปรเปิดตัวเริ่มต้น 99 ฿: ซ้อมไม่อั้น 400 ข้อ + ห้องสอบจำลอง + ตรวจเกณฑ์ผ่านรวม &amp; จรรยาบรรณ ≥70% ครบ 4 วิชา IC License ก.ล.ต.
         </p>
         <div class="mt-2 inline-flex items-center gap-1.5 flex-wrap justify-center text-[10px] sm:text-[11px] font-bold text-[#0F172A] bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1 rounded-full">
           <span class="inline-flex items-center gap-1"><img src="/brand/aiaon-tech-mark.svg" alt="AiAon Tech" width="18" height="11" class="h-[11px] w-auto"> ค่ายสนามสอบ <strong>AiAon Tech</strong> (โดยครูอ้น)</span>
@@ -1752,30 +1893,30 @@
 
         <!-- LEFT COLUMN: 3 PRO Day-Pack Cards + Entitlement Comparison Table -->
         <div class="space-y-2.5">
-          <!-- 3 PRO Day-Pack Selector Cards (Tier C High-Stakes: 199 / 399 / 699 THB) -->
+          <!-- 3 PRO Day-Pack Selector Cards (Golden Template V2.5: 99 / 199 / 399 THB) -->
           <div id="proPlanSelectorGrid" class="grid grid-cols-3 gap-2 text-center">
-            <button type="button" id="plan-199" onclick="selectPlan(199)" class="touch-btn relative rounded-2xl p-2.5 border-2 border-[#E2E8F0] bg-white hover:border-[#166534] text-center space-y-1 transition-all">
+            <button type="button" id="plan-99" onclick="selectPlan(99)" class="touch-btn relative rounded-2xl p-2.5 border-2 border-[#E2E8F0] bg-white hover:border-[#166534] text-center space-y-1 transition-all">
               <div class="text-[11px] font-extrabold text-[#475569]">30 วัน</div>
-              <div class="text-lg sm:text-xl font-extrabold text-[#0F172A] font-num tabular-nums leading-none">199 ฿</div>
-              <div class="text-[10px] font-semibold text-[#64748B]">6.6 ฿/วัน</div>
+              <div class="text-lg sm:text-xl font-extrabold text-[#0F172A] font-num tabular-nums leading-none">99 ฿</div>
+              <div class="text-[10px] font-semibold text-[#64748B]">3.3 ฿/วัน</div>
             </button>
 
-            <button type="button" id="plan-399" onclick="selectPlan(399)" class="touch-btn relative rounded-2xl p-2.5 border-2 border-[#F59E0B] bg-[#FEF9EF] shadow-sm text-center space-y-1 transition-all">
+            <button type="button" id="plan-199" onclick="selectPlan(199)" class="touch-btn relative rounded-2xl p-2.5 border-2 border-[#F59E0B] bg-[#FEF9EF] shadow-sm text-center space-y-1 transition-all">
               <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-[#DC2626] text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-xs whitespace-nowrap">
                 🔥 คุ้มสุด / ยอดนิยม
               </span>
               <div class="text-[11px] font-extrabold text-[#92400E] pt-0.5">90 วัน</div>
-              <div class="text-lg sm:text-xl font-extrabold text-[#0F172A] font-num tabular-nums leading-none">399 ฿</div>
-              <div class="text-[10px] font-bold text-emerald-700">4.4 ฿/วัน</div>
+              <div class="text-lg sm:text-xl font-extrabold text-[#0F172A] font-num tabular-nums leading-none">199 ฿</div>
+              <div class="text-[10px] font-bold text-emerald-700">2.2 ฿/วัน</div>
             </button>
 
-            <button type="button" id="plan-699" onclick="selectPlan(699)" class="touch-btn relative rounded-2xl p-2.5 border-2 border-[#E2E8F0] bg-white hover:border-[#166534] text-center space-y-1 transition-all">
+            <button type="button" id="plan-399" onclick="selectPlan(399)" class="touch-btn relative rounded-2xl p-2.5 border-2 border-[#E2E8F0] bg-white hover:border-[#166534] text-center space-y-1 transition-all">
               <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-[#166534] text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-xs whitespace-nowrap">
                 👑 ตลอดปี
               </span>
               <div class="text-[11px] font-extrabold text-[#14532D] pt-0.5">365 วัน</div>
-              <div class="text-lg sm:text-xl font-extrabold text-[#0F172A] font-num tabular-nums leading-none">699 ฿</div>
-              <div class="text-[10px] font-bold text-[#166534]">1.9 ฿/วัน</div>
+              <div class="text-lg sm:text-xl font-extrabold text-[#0F172A] font-num tabular-nums leading-none">399 ฿</div>
+              <div class="text-[10px] font-bold text-[#166534]">1.1 ฿/วัน</div>
             </button>
           </div>
 
@@ -2173,7 +2314,7 @@
           <div>👑 <strong>ห้องสอบจำลอง OMR 2B + ตีบอสจุดหลอกไม่อั้น</strong> • เริ่มต้น <strong>199 ฿ / 30 วัน</strong></div>
         </div>
         <button type="button" onclick="closeConversionModal(); openProModal(199);" class="touch-btn w-full min-h-[48px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-sm rounded-xl shadow-sm">
-          👑 ดูแพ็กเกจ ICPro PRO (เริ่มต้น 199 ฿)
+          👑 ดูแพ็กเกจ ICPro PRO (เริ่มต้น 99 ฿)
         </button>
       </div>
       <button type="button" onclick="closeConversionModal()" class="touch-btn w-full min-h-[38px] text-xs font-bold text-[#64748B] hover:text-[#0F172A]">ไว้ก่อน</button>
@@ -2223,7 +2364,7 @@
 
       <div class="text-center pr-8 pl-8 mb-3.5">
         <span class="inline-flex items-center gap-1 text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] px-2.5 py-0.5 rounded-full mb-1.5">
-          👑 สิทธิ์เฉพาะแพ็ก PRO 399 ฿
+          👑 สิทธิ์เฉพาะแพ็ก PRO 199 ฿
         </span>
         <h3 id="mockPreviewTitle" class="font-extrabold text-lg text-[#0F172A] leading-snug">
           ⏱️ ห้องสอบจำลองเสมือนจริง (จับเวลา)
@@ -2284,7 +2425,7 @@
       </div>
 
       <p class="text-[11px] text-center text-[#78350F] bg-[#FEF9EF] border border-[#FDE68A] rounded-xl px-3 py-2 mb-3 leading-relaxed">
-        ปลดล็อกได้ด้วย <strong>แพ็ก ICPro PRO 399 ฿</strong> (ทำข้อสอบไม่อั้น + ห้องสอบจำลองจับเวลา + แถมฟรีชีต 10 จุดหลอก PDF)
+        ปลดล็อกได้ด้วย <strong>แพ็ก ICPro PRO 199 ฿</strong> (ทำข้อสอบไม่อั้น + ห้องสอบจำลองจับเวลา + แถมฟรีชีต 10 จุดหลอก PDF)
       </p>
 
       <div class="space-y-2">
@@ -2294,12 +2435,30 @@
         </button>
         <button type="button" onclick="proceedToProFromMockPreview()" class="touch-btn w-full min-h-[46px] bg-[#F59E0B] hover:bg-[#F59E0B] text-[#0F172A] font-extrabold text-sm py-2.5 px-4 rounded-xl shadow-xs flex items-center justify-center gap-2">
           <span aria-hidden="true">👑</span>
-          <span>ปลดล็อกด้วยแพ็ก PRO 399 ฿</span>
+          <span>ปลดล็อกด้วยแพ็ก PRO 199 ฿</span>
         </button>
         <button type="button" onclick="closeMockPreviewModal()" class="touch-btn w-full min-h-[40px] bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] font-semibold text-xs py-2 px-4 rounded-xl">
           ไว้ก่อน กลับไปซ้อมโหมดปกติ
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== 🏃 5-QUESTION SPRINT CELEBRATION MODAL ==================== -->
+  <div id="sprintCelebrateModal" role="dialog" aria-modal="true" aria-label="ฉลองจบ 5-Question Sprint" class="fixed inset-0 z-[80] bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="prestige-foil-card max-w-sm w-full rounded-3xl p-5 sm:p-6 text-center space-y-3.5 shadow-2xl border-2 border-[#F59E0B]">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FEF3C7] border-2 border-[#F59E0B] flex items-center justify-center text-3xl shadow-inner">🏆</div>
+      <div class="space-y-1">
+        <span class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-[#F0FDF4] border border-[#BBF7D0] text-[#166534] text-[11px] font-extrabold">🏃 5-QUESTION SPRINT COMPLETE!</span>
+        <h3 class="text-xl font-extrabold text-[#0F172A]">เยี่ยมมาก! ซ้อมครบ 5 ข้อแล้ว</h3>
+        <p id="sprintModalSummary" class="text-xs sm:text-sm font-bold text-[#475569]">ตอบถูก 5/5 ข้อ • รับโบนัส +25 XP</p>
+      </div>
+      <div class="rounded-2xl bg-[#FFFDF7] border border-[#FDE68A] p-3 text-xs font-bold text-[#78350F]">
+        💡 ซ้อมทีละ 5 ข้อช่วยให้สมองจำจุดดักหลอกจรรยาบรรณ &amp; การคำนวณ IC License ก.ล.ต. ได้แม่นขึ้น 2 เท่าครับ!
+      </div>
+      <button type="button" onclick="closeSprintCelebrateModal()" class="touch-btn btn-3d-game btn-3d-game-green w-full min-h-[48px] rounded-2xl font-extrabold text-sm">
+        ลุย Sprint รอบถัดไป →
+      </button>
     </div>
   </div>
 
@@ -2309,17 +2468,38 @@
 
       <!-- SCREEN 1: BATTLE LOBBY (Division Card + Subject + Shield + Start) -->
       <div id="battleLobby" class="hidden space-y-3.5 pb-6">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold text-[#14532D] bg-[#F0FDF4] border border-[#BBF7D0] px-3 py-1 rounded-full">
-            ⚔️ ICPro Battle League • ซีซั่น 1
-          </span>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-xs font-extrabold text-[#14532D] bg-[#F0FDF4] border border-[#BBF7D0] px-3 py-1 rounded-full">
+              ⚔️ ICPro Battle League • ซีซั่น 1
+            </span>
+            <span id="battleLobbyProExpiryPill" class="hidden text-[11px] font-extrabold text-[#78350F] bg-[#FEF3C7] border border-[#D4AF37]/70 px-2.5 py-0.5 rounded-full whitespace-nowrap">
+              👑 PRO
+            </span>
+          </div>
           <div class="flex items-center gap-1.5">
+            <button type="button" id="battleSfxToggleLobby" onclick="toggleSfxMute()" aria-label="เปิดหรือปิดเสียงเอฟเฟกต์ SFX" class="touch-btn h-10 px-2.5 rounded-full bg-white border border-[#E2E8F0] text-[#166534] flex items-center justify-center gap-1 text-xs font-extrabold whitespace-nowrap">
+              <span class="icproSfxIcon">🔊</span>
+              <span>SFX</span>
+            </button>
             <button type="button" id="battleBgmToggleLobby" onclick="toggleBattleBgmMute()" aria-label="เปิดหรือปิดเพลงดวล" class="touch-btn h-10 px-3 rounded-full bg-white border border-[#E2E8F0] text-[#166534] flex items-center justify-center gap-1 text-xs font-extrabold whitespace-nowrap">
               <span class="battleBgmIcon">🔊</span>
               <span class="battleBgmLabel">เพลงดวล</span>
             </button>
             <button type="button" onclick="closeBattleModal()" aria-label="ปิดสนามดวล" class="touch-btn w-10 h-10 rounded-full bg-white border border-[#E2E8F0] text-[#475569] flex items-center justify-center font-bold">✕</button>
           </div>
+        </div>
+
+        <!-- BATTLE MODE SWITCHER: AI RANKED ↔ 6-DIGIT FRIEND ROOM (Golden Template V2.5) -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 bg-white border border-[#BBF7D0] rounded-2xl shadow-2xs" role="tablist" aria-label="สลับโหมดดวล AI หรือเพื่อน">
+          <button type="button" id="battleModeTabAi" role="tab" aria-selected="true" onclick="switchBattleLobbyMode('ai')" class="touch-btn min-h-[42px] rounded-xl text-xs sm:text-sm font-extrabold bg-[#166534] text-white shadow-xs flex items-center justify-center gap-1.5 transition-all">
+            <span aria-hidden="true">🤖</span>
+            <span>ดวล AI ไต่แรงก์</span>
+          </button>
+          <button type="button" id="battleModeTabFriend" role="tab" aria-selected="false" onclick="switchBattleLobbyMode('friend')" class="touch-btn min-h-[42px] rounded-xl text-xs sm:text-sm font-bold text-[#334155] hover:bg-[#F0FDF4] flex items-center justify-center gap-1.5 transition-all">
+            <span aria-hidden="true">🤝</span>
+            <span>ห้องดวลเพื่อน 6 หลัก</span>
+          </button>
         </div>
 
         <!-- Division Rank Card (Dynamic 5-Tier Metallic Theme + Foil Shimmer for Div 3–1) -->
@@ -2401,9 +2581,9 @@
           <div id="battleFriendChallengeMeta" class="text-xs font-semibold text-[#78350F]">ทำไว้ 0 แต้ม • รวม 4 วิชา IC License ก.ล.ต.</div>
         </div>
 
-        <!-- Subject Selector for 1v1 -->
-        <div id="battleSubjectSelectorCard" class="editorial-card rounded-2xl p-3.5 space-y-2">
-          <div class="text-xs font-extrabold text-[#0F172A]">📚 เลือกวิชาที่จะลงดวล (5 ข้อ • ข้อละ 15 วินาที):</div>
+        <!-- Shared Subject Selector for 1v1 (AI + Friend Room) -->
+        <div id="battleSubjectSelectorCard" class="prestige-foil-card rounded-2xl p-3.5 space-y-2">
+          <div class="text-xs font-extrabold text-[#0F172A]">📚 เลือกวิชาที่จะลงดวล (ใช้ร่วมกันทั้ง AI และห้องเพื่อน • 30 วิ/ข้อ):</div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5" id="battleSubjectGrid">
             <button type="button" data-bsubj="all" onclick="selectBattleSubject('all')" class="touch-btn min-h-[40px] rounded-xl text-xs font-extrabold bg-[#166534] text-white border border-[#166534] col-span-2 sm:col-span-1">📚 รวม 4 วิชา</button>
             <button type="button" data-bsubj="ethics_sec_regulation" onclick="selectBattleSubject('ethics_sec_regulation')" class="touch-btn min-h-[40px] rounded-xl text-xs font-bold bg-[#FAF8F5] text-[#334155] border border-[#E2E8F0]">⚖️ จรรยาบรรณ ก.ล.ต.</button>
@@ -2413,6 +2593,8 @@
           </div>
         </div>
 
+        <!-- AI MODE PANEL -->
+        <div id="battleLobbyAiPanel" class="space-y-3">
         <!-- Rank Shield Toggle -->
         <button type="button" id="battleShieldToggleBtn" onclick="toggleBattleShield()" aria-pressed="false" class="touch-btn w-full editorial-card rounded-2xl p-3.5 flex items-center justify-between gap-3 text-left border-2 border-[#E2E8F0]">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -2436,21 +2618,33 @@
 
         <!-- Rules Mini Card -->
         <div class="rounded-2xl bg-[#FFFDF7] border border-[#FDE68A] p-3 text-xs text-[#78350F] space-y-1">
-          <div class="font-extrabold text-[#92400E]">⚡ กติกาดวลความเร็ว 1v1 (Arena V2):</div>
-          <div>• ตอบไวได้สูงสุด <strong>1,000 แต้ม/ข้อ</strong> + คอมโบ ×5 • <strong>ข้อที่ 5 ข้อตัดสินท้ายเกม คะแนน ×2!</strong></div>
-          <div>• ยิ่งดิวิชั่นสูง ยิ่งเจอโจทย์ดักหลอก &amp; AI โหดขึ้น — ล้ม AI ดิวิชั่นสูงกว่าได้ <strong>⚡ Giant Killer +5 RP!</strong></div>
-          <div>• ชนะ <strong>+25 RP</strong> (ชนะรวด 3 ตา <strong>+30 RP</strong>) • เสมอ <strong>+8 RP</strong> • แพ้ <strong>-10 RP</strong></div>
+          <div class="font-extrabold text-[#92400E]">⚡ กติกาดวลความเร็ว 1v1 (Golden V2.5 • 30 วิ/ข้อ):</div>
+          <div>• 5 ข้อ • <strong>ข้อละ 30 วินาที</strong> • ตอบไวโดน <strong>⚡ CRITICAL HIT</strong> + คอมโบ ×5 • <strong>ข้อ 5 คะแนน ×2!</strong></div>
+          <div>• หลังตอบมีเวลาอ่านเฉลย <strong>6 วินาที</strong> พร้อมปุ่มกดข้าม <strong>"ข้อถัดไป →"</strong> ทันที</div>
+          <div>• ชนะ <strong>+25 RP</strong> (ชนะรวด 3 ตา <strong>+30 RP</strong>) • ล้ม AI ดิวิชั่นสูงกว่า <strong>+5 RP</strong> • เสมอ <strong>+8 RP</strong> • แพ้ <strong>-10 RP</strong></div>
         </div>
 
         <!-- Primary Matchmaking CTA -->
-        <button type="button" id="btnStartBattleMatch" onclick="startBattleMatch()" class="touch-btn w-full min-h-[56px] rounded-2xl bg-[#166534] hover:bg-[#14532D] text-white font-extrabold text-base shadow-md flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3 py-2">
+        <button type="button" id="btnStartBattleMatch" onclick="startBattleMatch()" class="touch-btn btn-3d-game btn-3d-game-amber w-full min-h-[56px] rounded-2xl font-extrabold text-base flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3 py-2">
           <span id="btnStartBattleIcon">⚔️</span>
-          <span id="btnStartBattleText">จับคู่ดวล 1v1 ทันที!</span>
-          <span id="btnStartBattleGuestBadge" class="hidden text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2.5 py-0.5 rounded-full border border-[#FDE68A] whitespace-nowrap">🔒 ล็อกอินฟรีเพื่อไต่แรงก์</span>
+          <span id="btnStartBattleText">จับคู่ดวล 1v1 กับ AI ทันที!</span>
+          <span id="btnStartBattleGuestBadge" class="hidden text-[11px] font-extrabold bg-white text-[#92400E] px-2.5 py-0.5 rounded-full border border-[#FDE68A] whitespace-nowrap">🔒 ล็อกอินฟรีเพื่อไต่แรงก์</span>
         </button>
 
-        <!-- 🎮 LIVE 6-DIGIT FRIEND MATCH ROOM (eFootball Mobile Style + Match Settings!) -->
-        <div id="liveRoomSetupCard" class="rounded-2xl p-3.5 bg-gradient-to-br from-[#F0F9FF] to-[#F0FDF4]/80 border-2 border-[#166534]/40 space-y-2.5">
+        <!-- Out of Tickets Upgrade CTA (Shown when 0 tickets left for Free) -->
+        <div id="battleOutOfTicketsBox" class="hidden rounded-2xl bg-[#FEF9EF] border-2 border-[#F59E0B] p-3.5 text-xs space-y-2">
+          <div class="font-extrabold text-[#92400E]">🎟️ ตั๋วดวลฟรีครบ 3/3 แมตช์วันนี้แล้ว!</div>
+          <p class="text-[#78350F]">อัปเกรด <strong>ICPro PRO (เริ่มต้น 99 ฿ / 30 วัน)</strong> เพื่อปลดล็อกดวล 1v1 ไต่แรงก์ไม่อั้น + โล่กันตก 3 ใบ/สัปดาห์ + สอบจำลอง OMR 2B ไม่อั้นครับ</p>
+          <button type="button" onclick="closeBattleModal(); openProModal(199);" class="touch-btn btn-3d-game btn-3d-game-amber w-full min-h-[44px] rounded-xl font-extrabold text-xs">
+            👑 อัปเกรด ICPro PRO (เริ่มต้น 99 ฿) — ดวลไม่อั้น!
+          </button>
+        </div>
+        </div><!-- END AI MODE PANEL -->
+
+        <!-- FRIEND MODE PANEL: LIVE 6-DIGIT FRIEND MATCH ROOM + CHALLENGE CODE -->
+        <div id="battleLobbyFriendPanel" class="hidden space-y-3">
+        <!-- 🎮 LIVE 6-DIGIT FRIEND MATCH ROOM (eFootball Mobile Style + Match Settings 20/30/45s!) -->
+        <div id="liveRoomSetupCard" class="prestige-foil-card rounded-2xl p-3.5 border-2 border-[#166534]/45 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-[#14532D]">🎮 ดวลสดกับเพื่อนพร้อมกัน (รหัส 6 หลัก)</span>
             <span class="text-[10px] font-extrabold bg-[#166534] text-white px-2 py-0.5 rounded-full">ห้องดวลสด</span>
@@ -2473,13 +2667,13 @@
               </div>
             </div>
 
-            <!-- Time Limit per Question -->
+            <!-- Time Limit per Question (20 / 30 / 45s) -->
             <div class="flex items-center justify-between gap-2">
               <span class="font-bold text-[#334155] shrink-0">⏱️ เวลา/ข้อ:</span>
               <div class="grid grid-cols-3 gap-1 flex-1 max-w-[210px]">
-                <button type="button" onclick="setLiveRoomSetting('timeLimitSec', 10)" data-lr-t="10" class="lr-chip-t touch-btn py-1 rounded-lg font-bold bg-[#FAF8F5] text-[#475569] border border-[#E2E8F0]">10 วิ ⚡</button>
-                <button type="button" onclick="setLiveRoomSetting('timeLimitSec', 15)" data-lr-t="15" class="lr-chip-t touch-btn py-1 rounded-lg font-extrabold bg-[#166534] text-white">15 วิ</button>
-                <button type="button" onclick="setLiveRoomSetting('timeLimitSec', 25)" data-lr-t="25" class="lr-chip-t touch-btn py-1 rounded-lg font-bold bg-[#FAF8F5] text-[#475569] border border-[#E2E8F0]">25 วิ</button>
+                <button type="button" onclick="setLiveRoomSetting('timeLimitSec', 20)" data-lr-t="20" class="lr-chip-t touch-btn py-1 rounded-lg font-bold bg-[#FAF8F5] text-[#475569] border border-[#E2E8F0]">20 วิ ⚡</button>
+                <button type="button" onclick="setLiveRoomSetting('timeLimitSec', 30)" data-lr-t="30" class="lr-chip-t touch-btn py-1 rounded-lg font-extrabold bg-[#166534] text-white">30 วิ</button>
+                <button type="button" onclick="setLiveRoomSetting('timeLimitSec', 45)" data-lr-t="45" class="lr-chip-t touch-btn py-1 rounded-lg font-bold bg-[#FAF8F5] text-[#475569] border border-[#E2E8F0]">45 วิ</button>
               </div>
             </div>
 
@@ -2494,37 +2688,29 @@
             </div>
           </div>
 
-          <button type="button" onclick="createLiveBattleRoom()" class="touch-btn w-full min-h-[44px] rounded-xl bg-white hover:bg-[#FEF9EF] border-2 border-[#166534] text-[#166534] font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-2xs">
+          <button type="button" onclick="createLiveBattleRoom()" class="touch-btn btn-3d-game btn-3d-game-green w-full min-h-[48px] rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5">
             <span>🔑</span>
             <span>สร้างห้องดวลสด (รับรหัส 6 หลักให้เพื่อน)</span>
           </button>
           <div class="flex items-center gap-2">
-            <input id="liveRoomCodeInput" type="text" inputmode="numeric" maxlength="6" placeholder="กรอกรหัสห้อง 6 หลัก เช่น 482910" class="flex-1 min-w-0 min-h-[42px] bg-white border border-[#BBF7D0] focus:border-[#166534] rounded-xl px-3 text-xs font-num font-bold tracking-widest text-[#0F172A] outline-none" />
-            <button type="button" onclick="joinLiveBattleRoom()" class="touch-btn min-h-[42px] px-3.5 rounded-xl bg-[#14532D] hover:bg-[#166534] text-white font-extrabold text-xs whitespace-nowrap flex-shrink-0">
+            <input id="liveRoomCodeInput" type="text" inputmode="numeric" maxlength="6" placeholder="กรอกรหัสห้อง 6 หลัก เช่น 482910" class="flex-1 min-w-0 min-h-[44px] bg-white border border-[#BBF7D0] focus:border-[#166534] rounded-xl px-3 text-xs font-num font-bold tracking-widest text-[#0F172A] outline-none" />
+            <button type="button" onclick="joinLiveBattleRoom()" class="touch-btn min-h-[44px] px-4 rounded-xl bg-[#0F172A] hover:bg-[#14532D] text-white font-extrabold text-xs whitespace-nowrap flex-shrink-0">
               🚪 เข้าห้อง
             </button>
           </div>
-        </div>
-
-        <!-- Out of Tickets Upgrade CTA (Shown when 0 tickets left for Free) -->
-        <div id="battleOutOfTicketsBox" class="hidden rounded-2xl bg-[#FEF9EF] border-2 border-[#F59E0B] p-3.5 text-xs space-y-2">
-          <div class="font-extrabold text-[#92400E]">🎟️ ตั๋วดวลฟรีครบ 3/3 แมตช์วันนี้แล้ว!</div>
-          <p class="text-[#78350F]">อัปเกรด <strong>ICPro PRO (เริ่มต้น 199 ฿ / 30 วัน)</strong> เพื่อปลดล็อกดวล 1v1 ไต่แรงก์ไม่อั้น + โล่กันตก 3 ใบ/สัปดาห์ + สอบจำลอง OMR 2B ไม่อั้นครับ</p>
-          <button type="button" onclick="closeBattleModal(); openProModal(199);" class="touch-btn w-full min-h-[44px] rounded-xl bg-[#F59E0B] text-[#0F172A] font-extrabold text-xs">
-            👑 อัปเกรด ICPro PRO (เริ่มต้น 199 ฿) — ดวลไม่อั้น!
-          </button>
         </div>
 
         <!-- 🤝 PASTE FRIEND CHALLENGE CODE BOX -->
         <div class="editorial-card rounded-2xl p-3.5 space-y-2">
           <div class="text-xs font-extrabold text-[#0F172A]">🤝 มีรหัสหรือลิงก์ท้าดวลจากเพื่อน? วางที่นี่ได้เลย:</div>
           <div class="flex items-center gap-2">
-            <input id="battleChallengeCodeInput" type="text" placeholder="วางรหัส STTD-... หรือข้อความจาก LINE" class="flex-1 min-w-0 min-h-[42px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#166534] rounded-xl px-3 text-xs text-[#0F172A] font-medium outline-none" />
+            <input id="battleChallengeCodeInput" type="text" placeholder="วางรหัส IC-... หรือข้อความจาก LINE" class="flex-1 min-w-0 min-h-[42px] bg-[#FAF8F5] border border-[#CBD5E1] focus:border-[#166534] rounded-xl px-3 text-xs text-[#0F172A] font-medium outline-none" />
             <button type="button" onclick="applyPastedChallengeCode()" class="touch-btn min-h-[42px] px-3.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white font-extrabold text-xs whitespace-nowrap flex-shrink-0">
               รับคำท้า
             </button>
           </div>
         </div>
+        </div><!-- END FRIEND MODE PANEL -->
       </div>
 
       <!-- SCREEN 1.5: LIVE 6-DIGIT ROOM WAITING SCREEN -->
@@ -2538,7 +2724,7 @@
             000000
           </div>
           <div id="liveRoomSettingsSummary" class="text-[11px] font-bold text-[#14532D] bg-[#FAF8F5] border border-[#E2E8F0] rounded-xl py-2 px-3 leading-relaxed">
-            ⚙️ 5 ข้อ • 15 วิ/ข้อ • คละปกติ • เปิด 50:50
+            ⚙️ 5 ข้อ • 30 วิ/ข้อ • คละปกติ • เปิด 50:50
           </div>
           <div class="flex items-center justify-center gap-2 text-xs font-bold text-[#92400E] bg-[#FEF9EF] border border-[#FDE68A] rounded-xl py-2 px-3">
             <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#F59E0B] animate-ping"></span>
@@ -2597,11 +2783,35 @@
             </div>
             <div class="flex flex-col items-center">
               <span class="text-[11px] font-extrabold bg-[#0F172A] text-white px-2.5 py-0.5 rounded-full font-num tabular-nums">ข้อ <span id="battleQIndex">1</span>/<span id="battleQTotal">5</span></span>
-              <span id="battleTimerSec" class="font-num tabular-nums text-lg font-extrabold text-[#166534] mt-0.5">15.0s</span>
+              <span id="battleTimerSec" class="font-num tabular-nums text-lg font-extrabold text-[#166534] mt-0.5">30.0s</span>
             </div>
             <div class="text-right">
               <div class="text-[11px] font-bold text-rose-700 truncate" id="battleLiveOppName">คู่แข่ง</div>
               <div id="battleLiveOppScore" class="font-num tabular-nums text-xl font-extrabold text-[#0F172A]">0</div>
+            </div>
+          </div>
+
+          <!-- ❤️ DUEL HP BARS (Player HP vs Opponent HP + Trailing Damage Bar) -->
+          <div class="grid grid-cols-2 gap-3 pt-0.5">
+            <div id="battlePlayerHpWrap" class="space-y-0.5">
+              <div class="flex items-center justify-between text-[10px] font-extrabold text-[#166534]">
+                <span>❤️ HP คุณ</span>
+                <span id="battlePlayerHpText" class="font-num tabular-nums">100/100</span>
+              </div>
+              <div class="duel-hp-track">
+                <div id="battlePlayerHpTrail" class="duel-hp-trail left-0" style="width: 100%"></div>
+                <div id="battlePlayerHpBar" class="duel-hp-fill bg-gradient-to-r from-[#166534] to-[#22C55E]" style="width: 100%"></div>
+              </div>
+            </div>
+            <div id="battleOppHpWrap" class="space-y-0.5">
+              <div class="flex items-center justify-between text-[10px] font-extrabold text-rose-700">
+                <span id="battleOppHpText" class="font-num tabular-nums">100/100</span>
+                <span>HP คู่แข่ง 💥</span>
+              </div>
+              <div class="duel-hp-track">
+                <div id="battleOppHpTrail" class="duel-hp-trail right-0" style="width: 100%"></div>
+                <div id="battleOppHpBar" class="duel-hp-fill bg-gradient-to-l from-rose-600 to-amber-500 ml-auto" style="width: 100%"></div>
+              </div>
             </div>
           </div>
 
@@ -2610,10 +2820,14 @@
             <div id="battleTimerBar" class="h-full bg-[#166534] rounded-full transition-all duration-100" style="width: 100%"></div>
           </div>
 
-          <!-- Opponent Live Status Pill + BGM Toggle -->
+          <!-- Opponent Live Status Pill + SFX & BGM Toggles -->
           <div class="flex items-center justify-between gap-2 text-[11px]">
             <div class="flex items-center gap-1.5 min-w-0">
-              <span id="battleQuestionSubjectPill" class="font-bold text-[#14532D] bg-[#F0FDF4] px-2 py-0.5 rounded-full truncate">คณิตศาสตร์</span>
+              <span id="battleQuestionSubjectPill" class="font-bold text-[#14532D] bg-[#F0FDF4] px-2 py-0.5 rounded-full truncate">IC License ก.ล.ต.</span>
+              <button type="button" id="battleSfxToggleArena" onclick="toggleSfxMute()" aria-label="เปิดหรือปิดเสียงเอฟเฟกต์ SFX" class="touch-btn inline-flex items-center gap-1 bg-[#FAF8F5] hover:bg-[#F0FDF4] border border-[#E2E8F0] text-[#166534] font-bold px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
+                <span class="icproSfxIcon">🔊</span>
+                <span>SFX</span>
+              </button>
               <button type="button" id="battleBgmToggleArena" onclick="toggleBattleBgmMute()" aria-label="เปิดหรือปิดเพลงดวล" class="touch-btn inline-flex items-center gap-1 bg-[#FAF8F5] hover:bg-[#FEF3C7] border border-[#E2E8F0] text-[#334155] font-bold px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
                 <span class="battleBgmIcon">🔊</span>
                 <span class="battleBgmLabel">เพลง</span>
@@ -2640,7 +2854,7 @@
         </div>
 
         <!-- Question Card (With Fair-Sync Pre-load Overlay) -->
-        <div class="exam-sheet no-copy-zone rounded-3xl p-4 space-y-3 relative overflow-hidden">
+        <div id="battleQuestionCard" class="exam-sheet no-copy-zone rounded-3xl p-4 space-y-3 relative overflow-hidden">
           <!-- ⚡ Fair Sync Pre-load Overlay (Hides question until Server revealAt) -->
           <div id="battleSyncOverlay" class="hidden absolute inset-0 z-20 bg-[#FFFDF7]/98 backdrop-blur-sm flex flex-col items-center justify-center text-center p-5 space-y-2.5">
             <span class="text-[11px] font-extrabold bg-[#F0FDF4] text-[#14532D] border border-[#BBF7D0] px-3 py-1 rounded-full">⚡ ซิงก์เวลาเซิร์ฟเวอร์พร้อมกัน 2 เครื่อง</span>
@@ -2664,8 +2878,8 @@
           <div id="battleOptions" class="space-y-2"></div>
         </div>
 
-        <!-- 🧰 TV QUIZ LIFELINES DOCK (50:50 • Hourglass +10s • Audience Poll) -->
-        <div id="battleLifelinesDock" class="grid grid-cols-3 gap-1.5">
+        <!-- 🧰 THUMB-ZONE LIFELINES DOCK (ใต้ตัวเลือก — กดมือเดียวถนัด) -->
+        <div id="battleLifelinesDock" class="battle-thumb-zone grid grid-cols-3 gap-1.5">
           <button type="button" id="battleHintBtn" onclick="requestBattleHint()" class="touch-btn min-h-[46px] rounded-2xl bg-gradient-to-r from-[#FEF9EF] to-[#FEF3C7] hover:from-[#FEF3C7] hover:to-[#FDE68A] border-2 border-[#F59E0B] text-[#92400E] font-extrabold text-[11px] sm:text-xs px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 shadow-2xs transition-all">
             <span class="flex items-center gap-1 leading-tight">
               <span aria-hidden="true">😼</span>
@@ -2707,11 +2921,11 @@
           </div>
         </div>
 
-        <!-- Round Mini-Feedback Banner (Auto-Advance 2.5s — No Manual Next Button) -->
+        <!-- Round Mini-Feedback Banner (Auto-Advance 6s + Skippable Button) -->
         <div id="battleRoundBanner" class="hidden rounded-2xl p-3 text-xs font-bold space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <span id="battleRoundBannerText" class="min-w-0 flex-1"></span>
-            <span id="battleAutoAdvancePill" class="hidden bg-white/90 border border-current px-2.5 py-1 rounded-xl font-extrabold text-[11px] font-num tabular-nums whitespace-nowrap flex-shrink-0">ข้อถัดไปใน 2.5 วิ...</span>
+            <button type="button" id="battleAutoAdvancePill" onclick="skipBattleAutoAdvance()" class="hidden touch-btn bg-[#166534] hover:bg-[#14532D] text-white border border-[#14532D] px-3 py-1.5 rounded-xl font-extrabold text-[11px] font-num tabular-nums whitespace-nowrap flex-shrink-0 shadow-xs">ข้อถัดไป (6 วิ) →</button>
           </div>
           <div id="battleRoundMiniTip" class="hidden text-[11px] font-semibold bg-white/80 rounded-xl px-2.5 py-1.5 leading-snug text-[#334155]"></div>
         </div>
@@ -3148,7 +3362,7 @@
             </div>
           </div>
           <button type="button" onclick="closeMock(false); openProModal(199);" class="touch-btn w-full min-h-[46px] bg-[#F59E0B] hover:bg-[#F59E0B] text-[#0F172A] font-extrabold text-sm py-2.5 px-4 rounded-xl shadow-xs flex items-center justify-center gap-1.5">
-            <span>👑 ปลดล็อกห้องสอบเต็มรูปแบบ (PRO 399 ฿)</span>
+            <span>👑 ปลดล็อกห้องสอบเต็มรูปแบบ (PRO 199 ฿)</span>
           </button>
         </div>
 
@@ -3344,7 +3558,7 @@
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
           <button type="button" onclick="closeBossRaid(); openProModal();" class="touch-btn min-h-[46px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-extrabold text-sm py-2.5 px-4 rounded-xl shadow-sm">
-            👑 อัปเกรด PRO 399 ฿
+            👑 อัปเกรด PRO 199 ฿
           </button>
           <button type="button" onclick="closeBossRaid()" class="touch-btn min-h-[46px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] text-[#475569] font-bold text-sm py-2.5 px-4 rounded-xl">
             ไว้มาสู้ใหม่พรุ่งนี้
@@ -3562,7 +3776,7 @@
     let userAiQuota = { used: 0, limit: 3, remaining: 3 };
     let guestQuotaMax = 5;
     let guestLiveRoomLeft = 1;
-    let selectedAmount = 399;
+    let selectedAmount = 199;
 
     function openConversionModal(mode, title, desc) {
       const modal = document.getElementById('conversionModal');
@@ -3578,7 +3792,7 @@
       const isUpg = mode === 'upgrade';
       if (iconEl) iconEl.innerText = isUpg ? '👑' : '🔐';
       if (titleEl) titleEl.innerText = title || (isUpg ? 'อัปเกรด ICPro PRO เพื่อไปต่อไม่อั้น!' : 'เข้าสู่ระบบฟรีเพื่อปลดล็อกฟีเจอร์นี้');
-      if (descEl) descEl.innerText = desc || (isUpg ? 'ปลดล็อกซ้อมไม่อั้น 400 ข้อ + ห้องสอบจำลอง OMR 2B + ตีบอสไม่อั้น เริ่มต้น 199 ฿ / 30 วัน' : 'เข้าสู่ระบบด้วย LINE หรือ Google ฟรี 100% เพื่อรับสิทธิ์เพิ่มทันที!');
+      if (descEl) descEl.innerText = desc || (isUpg ? 'ปลดล็อกซ้อมไม่อั้น 400 ข้อ + ห้องสอบจำลอง OMR 2B + ตีบอสไม่อั้น เริ่มต้น 99 ฿ / 30 วัน' : 'เข้าสู่ระบบด้วย LINE หรือ Google ฟรี 100% เพื่อรับสิทธิ์เพิ่มทันที!');
       if (loginBox) loginBox.classList.toggle('hidden', isUpg);
       if (upgBox) upgBox.classList.toggle('hidden', !isUpg);
       modal.classList.remove('hidden');
@@ -3592,21 +3806,48 @@
       modal.classList.remove('flex');
     }
 
+    function formatThaiExpiryDate(isoStr) {
+      if (!isoStr) return '';
+      try {
+        return new Intl.DateTimeFormat('th-TH', {
+          timeZone: 'Asia/Bangkok',
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        }).format(new Date(isoStr));
+      } catch {
+        return '';
+      }
+    }
+
     function updateProEntitlementBadges() {
       const tier = typeof getProTierConfig === 'function' ? getProTierConfig() : { key: 'gold', icon: '👑', shortLabel: 'GOLD' };
+      const expDateStr = formatThaiExpiryDate(userProExpiresAt);
+      const expLabelFull = typeof userProDaysLeft === 'number' && userProDaysLeft > 0
+        ? `เหลืออีก ${userProDaysLeft} วัน${expDateStr ? ' (ถึง ' + expDateStr + ')' : ''}`
+        : 'สมาชิก PRO';
+      const expLabelCompact = typeof userProDaysLeft === 'number' && userProDaysLeft > 0
+        ? `เหลืออีก ${userProDaysLeft} วัน`
+        : 'PRO';
+
+      // Point 1: Header PRO Badge + Expiry
+      const vipHeader = document.getElementById('vipBadgeHeader');
+      if (vipHeader && isUserPro) {
+        vipHeader.innerHTML = `<span class="hidden sm:inline">${tier.icon} </span>PRO • ${expLabelCompact}`;
+        vipHeader.title = `ICPro ${tier.shortLabel} PRO • ${expLabelFull}`;
+      }
+
+      // Point 2: Home Lobby + Battle Lobby PRO Expiry Pill
       const badge = document.getElementById('lobbyProStatusBadge');
       if (badge) {
         if (isUserPro) {
-          const expTxt = typeof userProDaysLeft === 'number'
-            ? `เหลืออีก ${userProDaysLeft} วัน`
-            : 'สมาชิก PRO';
           const badgeTone = tier.key === 'jade'
             ? 'text-[#065F46] bg-[#DCFCE7] border-[#34D399]'
             : tier.key === 'silver'
               ? 'text-[#1E293B] bg-[#F1F5F9] border-[#94A3B8]'
               : 'text-[#78350F] bg-[#FEF3C7] border-[#D4AF37]';
           badge.className = `inline-flex items-center gap-1.5 text-[11px] font-extrabold border px-2.5 py-0.5 rounded-full whitespace-nowrap ${badgeTone}`;
-          badge.innerHTML = `<span>${tier.icon} ${tier.shortLabel} PRO • ${expTxt}</span><span>•</span><span>♾️ ซ้อมไม่อั้น</span>`;
+          badge.innerHTML = `<span>${tier.icon} PRO • ${expLabelFull}</span>`;
         } else if (cloudUser) {
           badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#14532D] bg-[#F0FDF4]/80 border border-[#BBF7D0] px-2.5 py-0.5 rounded-full whitespace-nowrap';
           badge.innerHTML = `<span>🔓 สมาชิกฟรี</span><span>•</span><span>📝 เหลือ ${userQuota}/15</span>`;
@@ -3615,9 +3856,24 @@
           badge.innerHTML = `<span>👤 ผู้เยี่ยมชม</span><span>•</span><span>📝 ลองฟรี ${Math.min(userQuota, guestQuotaMax)}/${guestQuotaMax} ข้อ</span>`;
         }
       }
+      const battleLobbyProEl = document.getElementById('battleLobbyProExpiryPill');
+      if (battleLobbyProEl) {
+        if (isUserPro) {
+          battleLobbyProEl.classList.remove('hidden');
+          battleLobbyProEl.innerText = `${tier.icon} PRO • ${expLabelFull}`;
+        } else {
+          battleLobbyProEl.classList.add('hidden');
+        }
+      }
+
+      // Point 3: PRO Pass Card (kept in sync via updateProPassCardDetails)
+      if (isUserPro && typeof updateProPassCardDetails === 'function') {
+        try { updateProPassCardDetails(); } catch {}
+      }
+
       const syncTxt = document.getElementById('cloudSyncStatusText');
       if (syncTxt && cloudUser && isUserPro && typeof userProDaysLeft === 'number') {
-        syncTxt.innerText = `${tier.icon} ${tier.shortLabel} PRO (เหลือ ${userProDaysLeft} วัน)`;
+        syncTxt.innerText = `${tier.icon} ${tier.shortLabel} PRO (${expLabelFull})`;
       }
       const mockProTag = document.getElementById('mockExamProTag');
       if (mockProTag && !isUserPro) {
@@ -4474,7 +4730,114 @@
       }
     }
 
+    // --- SFX MUTE TOGGLE + READABLE 2.2s POPUPS + 5-QUESTION SPRINT LOOP ---
+    let isSfxMuted = localStorage.getItem('icpro_sfx_muted') === '1';
+
+    function syncSfxToggleUI() {
+      document.querySelectorAll('.icproSfxIcon').forEach(el => {
+        el.innerText = isSfxMuted ? '🔇' : '🔊';
+      });
+      const hdrBtn = document.getElementById('headerSfxToggleBtn');
+      if (hdrBtn) hdrBtn.setAttribute('aria-pressed', String(!isSfxMuted));
+    }
+
+    function toggleSfxMute() {
+      isSfxMuted = !isSfxMuted;
+      try { localStorage.setItem('icpro_sfx_muted', isSfxMuted ? '1' : '0'); } catch {}
+      syncSfxToggleUI();
+      if (typeof showToast === 'function') {
+        showToast(isSfxMuted ? '🔇 ปิดเสียงเอฟเฟกต์ (SFX) แล้ว' : '🔊 เปิดเสียงเอฟเฟกต์ (SFX) แล้ว', 'info');
+      }
+    }
+
+    function showICProFloatPopup(text, tone = 'green') {
+      try {
+        const el = document.createElement('div');
+        const toneCls = tone === 'emerald' || tone === 'green'
+          ? 'bg-[#166534] text-white border-2 border-[#BBF7D0]'
+          : tone === 'rose'
+          ? 'bg-rose-600 text-white border-2 border-rose-200'
+          : tone === 'amber'
+          ? 'bg-[#F59E0B] text-[#0F172A] border-2 border-[#FEF3C7]'
+          : 'bg-[#166534] text-white border-2 border-[#BBF7D0]';
+        el.className = `icpro-float-popup px-4 py-2 rounded-2xl font-extrabold text-sm sm:text-base shadow-xl whitespace-nowrap ${toneCls}`;
+        el.innerText = text;
+        document.body.appendChild(el);
+        setTimeout(() => { el.remove(); }, 2250);
+      } catch {}
+    }
+
+    function showICProCritPopup(subText) {
+      try {
+        const el = document.createElement('div');
+        el.className = 'icpro-crit-popup px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#F59E0B] text-[#0F172A] border-2 border-white shadow-2xl text-center';
+        el.innerHTML = `<div class="text-base sm:text-lg font-extrabold tracking-wide leading-tight">⚡ CRITICAL HIT!</div>${subText ? `<div class="text-[11px] font-extrabold text-[#78350F] mt-0.5">${subText}</div>` : ''}`;
+        document.body.appendChild(el);
+        setTimeout(() => { el.remove(); }, 2250);
+      } catch {}
+    }
+
+    let quizSprintProgress = 0;
+    let quizSprintCorrect = 0;
+
+    function openSprintCelebrateModal(scoreSnapshot) {
+      const m = document.getElementById('sprintCelebrateModal');
+      const s = document.getElementById('sprintModalSummary');
+      if (s) s.innerText = `ตอบถูก ${scoreSnapshot}/5 ข้อ • รับโบนัส +25 XP ทันที!`;
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+      if (typeof playFanfareSound === 'function') {
+        try { playFanfareSound(); } catch {}
+      }
+      if (typeof triggerConfettiBlast === 'function') {
+        try { triggerConfettiBlast(); } catch {}
+      }
+    }
+
+    function closeSprintCelebrateModal() {
+      const m = document.getElementById('sprintCelebrateModal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    function updateQuizSprintUI(isCorrect) {
+      if (typeof isCorrect === 'boolean') {
+        quizSprintProgress += 1;
+        if (isCorrect) quizSprintCorrect += 1;
+      }
+      const dots = document.querySelectorAll('#quizSprintDots [data-sprint-dot]');
+      dots.forEach((d, idx) => {
+        if (idx < quizSprintProgress) {
+          d.className = 'w-4 h-4 rounded-full bg-[#166534] border border-[#14532D] inline-flex items-center justify-center text-[9px] font-extrabold text-white';
+          d.innerText = '✓';
+        } else {
+          d.className = 'w-4 h-4 rounded-full bg-[#E2E8F0] border border-[#CBD5E1] inline-flex items-center justify-center text-[9px] font-extrabold text-[#64748B]';
+          d.innerText = String(idx + 1);
+        }
+      });
+      const cntEl = document.getElementById('quizSprintCountLabel');
+      const subEl = document.getElementById('quizSprintSubLabel');
+      if (cntEl) cntEl.innerText = `${Math.min(5, quizSprintProgress)}/5 ข้อ`;
+      if (quizSprintProgress >= 5) {
+        const scoreSnapshot = quizSprintCorrect;
+        if (subEl) subEl.innerText = `🎉 จบ Sprint 5 ข้อ! (ถูก ${scoreSnapshot}/5) รับโบนัส +25 XP!`;
+        showICProFloatPopup(`🏃 จบ 5-Question Sprint! +25 XP (ถูก ${scoreSnapshot}/5)`, 'amber');
+        openSprintCelebrateModal(scoreSnapshot);
+        quizSprintProgress = 0;
+        quizSprintCorrect = 0;
+        setTimeout(() => updateQuizSprintUI(), 600);
+      } else if (subEl) {
+        const rem = 5 - quizSprintProgress;
+        subEl.innerText = `อีก ${rem} ข้อจบ Sprint รับโบนัส +25 XP!`;
+      }
+    }
+
     function playCorrectSound() {
+      if (isSfxMuted) return;
       try {
         initAudio();
         const now = audioCtx.currentTime;
@@ -4505,6 +4868,7 @@
     }
 
     function playWrongSound() {
+      if (isSfxMuted) return;
       try {
         initAudio();
         const now = audioCtx.currentTime;
@@ -4730,6 +5094,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       initAdminControls();
       initAntiCopyGuard();
+      if (typeof syncSfxToggleUI === 'function') syncSfxToggleUI();
       initUserProfile();
       updateShuffleQuestionsUI();
       updateShuffleChoicesUI();
@@ -4852,7 +5217,9 @@
         if (reason === 'leaderboard') {
           txt.innerText = 'ตั้งชื่อและเลือกประเภทตำแหน่ง IC License ก.ล.ต. (10 วิ) เพื่อเทียบอันดับจริงกับผู้เตรียมสอบ IC License (P1 ก.ล.ต.) ทั่วประเทศครับ';
         } else {
-          txt.innerText = 'ซ้อมครบ 3 ข้อแล้ว! ตั้งชื่อและเลือกห้องเรียน IC License ก.ล.ต./EP/ห้องปกติ (10 วิ) เพื่อคำนวณเกณฑ์ผ่าน 60%/70%/75% อัตโนมัติครับ';
+          txt.innerText = !cloudUser
+            ? 'ซ้อมครบ 3 ข้อฟรีแล้ว! เข้าสู่ระบบฟรี (LINE / Google) เพื่อรับโควตาเพิ่มเป็น 15 ข้อ/วัน + บันทึกสถิติ Dual-Cutoff ก.ล.ต. ข้ามเครื่องครับ'
+            : 'ซ้อมครบ 3 ข้อแล้ว! ตั้งชื่อและเลือกสายงานเป้าหมาย IC License ก.ล.ต. (10 วิ) เพื่อเทียบอันดับและคำนวณเกณฑ์ Dual-Cutoff ≥70% อัตโนมัติครับ';
         }
       }
       if (banner) banner.classList.remove('hidden');
@@ -5277,10 +5644,12 @@
       if (isCorrect) {
         playCorrectSound();
         triggerHaptic('correct');
+        showICProFloatPopup('✅ ถูกต้อง! +10 XP', 'emerald');
       } else {
         playWrongSound();
         triggerHaptic('wrong');
       }
+      if (typeof updateQuizSprintUI === 'function') updateQuizSprintUI(isCorrect);
 
       q.options.forEach((_, i) => {
         const btn = document.getElementById(`optBtn-${i}`);
@@ -5856,7 +6225,7 @@
         if (!isUserAuthenticated) {
           lowTextEl.innerHTML = `เหลือสิทธิ์ลองซ้อมวันนี้อีก <strong id="quotaLowRemainingCount" class="text-[#92400E] font-num tabular-nums">${safeQuota}</strong> ข้อ — ล็อกอินฟรีรับเพิ่มเป็น <strong>15 ข้อ/วัน</strong> ทันทีครับ`;
         } else {
-          lowTextEl.innerHTML = `เหลือสิทธิ์ซ้อมฟรีวันนี้อีก <strong id="quotaLowRemainingCount" class="text-[#92400E] font-num tabular-nums">${safeQuota}</strong> ข้อสุดท้าย — อัปเกรด <strong>ICPro PRO (เริ่มต้น 199 ฿)</strong> เพื่อซ้อมไม่อั้น + ห้องสอบจำลองครับ`;
+          lowTextEl.innerHTML = `เหลือสิทธิ์ซ้อมฟรีวันนี้อีก <strong id="quotaLowRemainingCount" class="text-[#92400E] font-num tabular-nums">${safeQuota}</strong> ข้อสุดท้าย — อัปเกรด <strong>ICPro PRO (เริ่มต้น 99 ฿)</strong> เพื่อซ้อมไม่อั้น + ห้องสอบจำลองครับ`;
         }
       } else if (lowCountEl && isLowQuota) {
         lowCountEl.innerText = String(safeQuota);
@@ -5880,8 +6249,8 @@
           exhCtaEl.innerText = '🔐 เข้าสู่ระบบฟรีเพื่อรับ 15 ข้อ/วัน →';
         } else {
           exhTitleEl.innerText = 'ใช้สิทธิ์ซ้อมฟรีวันนี้ครบ 15/15 ข้อแล้ว';
-          exhDescEl.innerHTML = 'ผู้สอบยังอ่านเฉลย ดูแท็บ <strong>ทำเนียบ</strong> และ <strong>จุดอ่อน</strong> ได้ตามปกติ หรืออัปเกรด <strong>ICPro PRO (เริ่มต้น 199 ฿ / 30 วัน)</strong> เพื่อซ้อมต่อได้ไม่อั้นทันทีครับ';
-          exhCtaEl.innerText = '👑 อัปเกรด ICPro PRO (เริ่มต้น 199 ฿) — ซ้อมไม่อั้น';
+          exhDescEl.innerHTML = 'ผู้สอบยังอ่านเฉลย ดูแท็บ <strong>ทำเนียบ</strong> และ <strong>จุดอ่อน</strong> ได้ตามปกติ หรืออัปเกรด <strong>ICPro PRO (เริ่มต้น 99 ฿ / 30 วัน)</strong> เพื่อซ้อมต่อได้ไม่อั้นทันทีครับ';
+          exhCtaEl.innerText = '👑 อัปเกรด ICPro PRO (เริ่มต้น 99 ฿) — ซ้อมไม่อั้น';
         }
       }
       if (promoStrip) {
@@ -6032,11 +6401,11 @@
       const step3Text = document.getElementById('verifyStep3Text');
 
       const PRO_PACK_META = {
-        199: { days: 30, label: 'ICPro PRO 30 วัน (199 ฿)', sub: '199 ฿ / 30 วัน (เฉลี่ย 6.6 ฿/วัน) • คุ้มกว่าค่าสมัครสอบใหม่ ก.ล.ต. รอบละ 1,000+ ฿' },
-        399: { days: 90, label: 'ICPro PRO 90 วัน — แพ็กเกจแนะนำ! (399 ฿)', sub: '399 ฿ / 90 วัน (เฉลี่ย 4.4 ฿/วัน) • คุ้มสุด ยอดนิยมที่สุด!' },
-        699: { days: 365, label: 'ICPro PRO 365 วัน (699 ฿)', sub: '699 ฿ / 365 วัน (เฉลี่ย 1.9 ฿/วัน) • ซ้อมยาวตลอดปีสอบ IC License ก.ล.ต.' }
+        99: { days: 30, label: 'ICPro PRO 30 วัน (99 ฿)', sub: '99 ฿ / 30 วัน (เฉลี่ย 3.3 ฿/วัน) • คุ้มกว่าค่าสมัครสอบใหม่ ก.ล.ต. รอบละ 1,000+ ฿' },
+        199: { days: 90, label: 'ICPro PRO 90 วัน — แพ็กเกจแนะนำ! (199 ฿)', sub: '199 ฿ / 90 วัน (เฉลี่ย 2.2 ฿/วัน) • คุ้มสุด ยอดนิยมที่สุด!' },
+        399: { days: 365, label: 'ICPro PRO 365 วัน (399 ฿)', sub: '399 ฿ / 365 วัน (เฉลี่ย 1.1 ฿/วัน) • ซ้อมยาวตลอดปีสอบ IC License ก.ล.ต.' }
       };
-      const pack = PRO_PACK_META[amount] || PRO_PACK_META[399];
+      const pack = PRO_PACK_META[amount] || PRO_PACK_META[199];
       if (iconEl) {
         iconEl.innerText = '👑';
         iconEl.className = 'w-12 h-12 mx-auto rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center text-2xl mb-2';
@@ -6150,9 +6519,9 @@
     }
 
     function selectPlan(amt) {
-      const nextAmt = (amt === 199 || amt === 699) ? amt : 399;
+      const nextAmt = (amt === 99 || amt === 399) ? amt : 199;
       selectedAmount = nextAmt;
-      [199, 399, 699].forEach(p => {
+      [99, 199, 399].forEach(p => {
         const card = document.getElementById(`plan-${p}`);
         if (!card) return;
         const active = p === nextAmt;
@@ -6170,7 +6539,7 @@
     const qrPreloadCache = {};
 
     function preloadQrCodes() {
-      [199, 399, 699].forEach(amt => {
+      [99, 199, 399].forEach(amt => {
         const img = new Image();
         img.src = `https://promptpay.io/${PROMPTPAY_NUMBER}/${amt}.png`;
         qrPreloadCache[amt] = img;
@@ -6409,11 +6778,11 @@
       try {
         const formData = new FormData();
         formData.append('slip', currentSlipFile);
-        const submitPlanKey = selectedAmount === 199
-          ? 'pro_199'
-          : selectedAmount === 699
-          ? 'pro_699'
-          : 'pro_399';
+        const submitPlanKey = selectedAmount === 99
+          ? 'pro_99'
+          : selectedAmount === 399
+          ? 'pro_399'
+          : 'pro_199';
         formData.append('plan', submitPlanKey);
 
         const res = await fetch('/api/icpro/verify-slip', {
@@ -6778,6 +7147,9 @@
       }
 
       updateProPassCardDetails();
+      if (typeof updateProEntitlementBadges === 'function') {
+        updateProEntitlementBadges();
+      }
       if (typeof updateMajorAddonUI === 'function') {
         updateMajorAddonUI();
       }
@@ -7002,6 +7374,7 @@
     }
 
     function playFanfareSound() {
+      if (isSfxMuted) return;
       try {
         initAudio();
         const now = audioCtx.currentTime;
@@ -7434,7 +7807,7 @@
         if (miniBtn) {
           if (userTrialMockUsed) {
             miniBtn.className = 'touch-btn w-full min-h-[60px] text-left bg-[#FEF9EF] hover:bg-[#FEF3C7] border-2 border-[#F59E0B] text-[#92400E] rounded-2xl p-4 shadow-xs flex items-center justify-between gap-3';
-            miniBtn.innerHTML = `<div><div class="font-extrabold text-sm">🔒 ใช้สิทธิ์ทดลอง Mini Mock ฟรี 1 ชุดครบแล้ว</div><div class="text-xs text-[#78350F] mt-0.5">อัปเกรด ICPro PRO (เริ่มต้น 199 ฿ / 30 วัน) เพื่อสอบจำลองไม่อั้นทุกชุดครับ</div></div><span class="text-lg font-bold flex-shrink-0" aria-hidden="true">👑</span>`;
+            miniBtn.innerHTML = `<div><div class="font-extrabold text-sm">🔒 ใช้สิทธิ์ทดลอง Mini Mock ฟรี 1 ชุดครบแล้ว</div><div class="text-xs text-[#78350F] mt-0.5">อัปเกรด ICPro PRO (เริ่มต้น 99 ฿ / 30 วัน) เพื่อสอบจำลองไม่อั้นทุกชุดครับ</div></div><span class="text-lg font-bold flex-shrink-0" aria-hidden="true">👑</span>`;
           } else {
             miniBtn.className = 'touch-btn w-full min-h-[60px] text-left bg-[#166534] hover:bg-[#14532D] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3';
             miniBtn.innerHTML = `<div><div class="font-extrabold text-sm">🎁 เปิดซองทดลองฟรี 1 ชุด: Mini Mock สอบ IC License (5 ข้อ / 5 นาที)</div><div class="text-xs text-sky-100 mt-0.5">สุ่มครบ 4 วิชาหลัก (จรรยาบรรณ & กฎระเบียบ ก.ล.ต. / ตลาดการเงิน เศรษฐศาสตร์ & วิเคราะห์ฯ / ไทย / อังกฤษ วิชาละ 1 ข้อ) • จับเวลา 05:00 นาที</div></div><span class="text-lg font-bold flex-shrink-0" aria-hidden="true">→</span>`;
@@ -7509,7 +7882,7 @@
           openConversionModal(
             'upgrade',
             '👑 ห้องสอบจำลองชุดเต็มเฉพาะสมาชิก PRO',
-            'อัปเกรด ICPro PRO (เริ่มต้น 199 ฿ / 30 วัน) เพื่อปลดล็อกห้องสอบจำลอง OMR 2B 100 ข้อ / IC License ก.ล.ต. 60 ข้อ / EP 30 ข้อ ไม่อั้นครับ!'
+            'อัปเกรด ICPro PRO (เริ่มต้น 99 ฿ / 30 วัน) เพื่อปลดล็อกห้องสอบจำลอง OMR 2B 100 ข้อ / IC License ก.ล.ต. 60 ข้อ / EP 30 ข้อ ไม่อั้นครับ!'
           );
           return;
         }
@@ -7517,7 +7890,7 @@
           openConversionModal(
             'upgrade',
             '👑 ใช้สิทธิ์ทดลอง Mini Mock ฟรีครบ 1 ชุดแล้ว',
-            'อัปเกรด ICPro PRO (เริ่มต้น 199 ฿ / 30 วัน) เพื่อเข้าห้องสอบจำลองจับเวลาจริงได้ไม่อั้นทุกชุดครับ!'
+            'อัปเกรด ICPro PRO (เริ่มต้น 99 ฿ / 30 วัน) เพื่อเข้าห้องสอบจำลองจับเวลาจริงได้ไม่อั้นทุกชุดครับ!'
           );
           return;
         }
@@ -9518,7 +9891,32 @@
       if (typeof syncHomeLobbyUI === 'function') syncHomeLobbyUI();
     }
 
-    function openBattleLobby() {
+    let battleLobbyActiveMode = 'ai';
+
+    function switchBattleLobbyMode(mode) {
+      battleLobbyActiveMode = mode === 'friend' ? 'friend' : 'ai';
+      const aiTab = document.getElementById('battleModeTabAi');
+      const friendTab = document.getElementById('battleModeTabFriend');
+      const aiPanel = document.getElementById('battleLobbyAiPanel');
+      const friendPanel = document.getElementById('battleLobbyFriendPanel');
+      const isFriend = battleLobbyActiveMode === 'friend';
+      if (aiTab) {
+        aiTab.setAttribute('aria-selected', String(!isFriend));
+        aiTab.className = !isFriend
+          ? 'touch-btn min-h-[42px] rounded-xl text-xs sm:text-sm font-extrabold bg-[#166534] text-white shadow-xs flex items-center justify-center gap-1.5 transition-all'
+          : 'touch-btn min-h-[42px] rounded-xl text-xs sm:text-sm font-bold text-[#334155] hover:bg-[#F0FDF4] flex items-center justify-center gap-1.5 transition-all';
+      }
+      if (friendTab) {
+        friendTab.setAttribute('aria-selected', String(isFriend));
+        friendTab.className = isFriend
+          ? 'touch-btn min-h-[42px] rounded-xl text-xs sm:text-sm font-extrabold bg-[#166534] text-white shadow-xs flex items-center justify-center gap-1.5 transition-all'
+          : 'touch-btn min-h-[42px] rounded-xl text-xs sm:text-sm font-bold text-[#334155] hover:bg-[#F0FDF4] flex items-center justify-center gap-1.5 transition-all';
+      }
+      if (aiPanel) aiPanel.classList.toggle('hidden', isFriend);
+      if (friendPanel) friendPanel.classList.toggle('hidden', !isFriend);
+    }
+
+    function openBattleLobby(initialMode) {
       if (typeof closeProfileModal === 'function') closeProfileModal();
       clearBattleTimers();
       const modal = document.getElementById('battleModal');
@@ -9527,7 +9925,13 @@
         modal.classList.add('flex');
       }
       document.body.classList.add('battle-modal-open');
+      if (initialMode === 'friend' || initialMode === 'ai') {
+        switchBattleLobbyMode(initialMode);
+      } else {
+        switchBattleLobbyMode(battleLobbyActiveMode);
+      }
       renderBattleLobbyUI();
+      if (typeof updateProEntitlementBadges === 'function') updateProEntitlementBadges();
       showBattleScreen('battleLobby');
       refreshBattleProfile();
     }
@@ -9585,10 +9989,128 @@
     }
 
     // --- Server Clock Offset Calibration & Fair Sync Helpers ---
-    const BATTLE_AUTO_ADVANCE_MS = 2500;
+    const BATTLE_AUTO_ADVANCE_MS = 6000;
     let battleServerClockOffsetMs = 0;
     let battleClockCalibrated = false;
     let battleStartInFlight = false;
+    let battleAutoAdvanceCallback = null;
+
+    function resetBattleHp() {
+      if (!battleMatch) return;
+      battleMatch.playerHp = 100;
+      battleMatch.oppHp = 100;
+      renderBattleHpBars();
+    }
+
+    function renderBattleHpBars(hitTarget) {
+      const pHp = Math.max(0, Math.min(100, battleMatch ? (battleMatch.playerHp ?? 100) : 100));
+      const oHp = Math.max(0, Math.min(100, battleMatch ? (battleMatch.oppHp ?? 100) : 100));
+      const pBar = document.getElementById('battlePlayerHpBar');
+      const oBar = document.getElementById('battleOppHpBar');
+      const pTrail = document.getElementById('battlePlayerHpTrail');
+      const oTrail = document.getElementById('battleOppHpTrail');
+      const pTxt = document.getElementById('battlePlayerHpText');
+      const oTxt = document.getElementById('battleOppHpText');
+      const pWrap = document.getElementById('battlePlayerHpWrap');
+      const oWrap = document.getElementById('battleOppHpWrap');
+      const qCard = document.getElementById('battleQuestionCard');
+      if (pBar) pBar.style.width = `${pHp}%`;
+      if (oBar) oBar.style.width = `${oHp}%`;
+      if (pTrail) pTrail.style.width = `${pHp}%`;
+      if (oTrail) oTrail.style.width = `${oHp}%`;
+      if (pTxt) pTxt.innerText = `${pHp}/100`;
+      if (oTxt) oTxt.innerText = `${oHp}/100`;
+      if (hitTarget === 'player') {
+        [pWrap, qCard].forEach(el => {
+          if (!el) return;
+          el.classList.remove('duel-hp-hit');
+          void el.offsetWidth;
+          el.classList.add('duel-hp-hit');
+        });
+      }
+      if (hitTarget === 'opp' && oWrap) {
+        oWrap.classList.remove('duel-hp-hit');
+        void oWrap.offsetWidth;
+        oWrap.classList.add('duel-hp-hit');
+      }
+    }
+
+    function applyBattleRoundHp(isCorrect, elapsedMs, playerPoints, oppPoints, isFinalRound) {
+      if (!battleMatch) return { isCrit: false, dmgDealt: 0, dmgTaken: 0 };
+      const combo = battleMatch.combo || 0;
+      const isCrit = Boolean(isCorrect && (elapsedMs <= 5000 || combo >= 3 || isFinalRound));
+      let dmgDealt = 0;
+      let dmgTaken = 0;
+      if (isCorrect) {
+        dmgDealt = isCrit ? 28 : 18;
+        battleMatch.oppHp = Math.max(0, (battleMatch.oppHp ?? 100) - dmgDealt);
+        renderBattleHpBars('opp');
+        if (isCrit) {
+          showICProCritPopup(`+${playerPoints} คะแนน • คู่แข่ง -${dmgDealt} HP`);
+        } else {
+          showICProFloatPopup(`+${playerPoints} คะแนน • คู่แข่ง -${dmgDealt} HP`, 'emerald');
+        }
+      } else {
+        dmgTaken = oppPoints > 0 ? 22 : 12;
+        battleMatch.playerHp = Math.max(0, (battleMatch.playerHp ?? 100) - dmgTaken);
+        renderBattleHpBars('player');
+        showICProFloatPopup(`-${dmgTaken} HP • พลาดจังหวะ!`, 'rose');
+      }
+      return { isCrit, dmgDealt, dmgTaken };
+    }
+
+    function setBattleOptionBadge(btn, badgeText, badgeCls) {
+      if (!btn) return;
+      const old = btn.querySelector('.battle-opt-badge');
+      if (old) old.remove();
+      if (!badgeText) return;
+      const sp = document.createElement('span');
+      sp.className = `battle-opt-badge ml-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold whitespace-nowrap flex-shrink-0 ${badgeCls}`;
+      sp.innerText = badgeText;
+      btn.appendChild(sp);
+    }
+
+    function paintBattleChoiceResults(optLen, answerIndex, selectedIndex) {
+      for (let i = 0; i < optLen; i++) {
+        const b = document.getElementById(`battleOpt-${i}`);
+        if (!b) continue;
+        b.disabled = true;
+        if (i === answerIndex && i === selectedIndex) {
+          b.className = 'w-full min-h-[48px] text-left bg-emerald-50 border-2 border-emerald-500 text-emerald-900 rounded-2xl px-3.5 py-2.5 text-sm font-exam font-bold flex items-center justify-between gap-2';
+          setBattleOptionBadge(b, '✓ คุณตอบถูก', 'bg-emerald-600 text-white');
+        } else if (i === answerIndex) {
+          b.className = 'w-full min-h-[48px] text-left bg-emerald-50 border-2 border-emerald-500 text-emerald-900 rounded-2xl px-3.5 py-2.5 text-sm font-exam font-bold flex items-center justify-between gap-2';
+          setBattleOptionBadge(b, '✓ เฉลย', 'bg-emerald-600 text-white');
+        } else if (i === selectedIndex) {
+          b.className = 'w-full min-h-[48px] text-left bg-rose-50 border-2 border-rose-500 text-rose-800 rounded-2xl px-3.5 py-2.5 text-sm font-exam font-semibold flex items-center justify-between gap-2';
+          setBattleOptionBadge(b, '✕ คุณเลือก', 'bg-rose-600 text-white');
+        } else {
+          b.className = 'w-full min-h-[48px] text-left bg-white border border-[#E2E8F0] text-[#64748B] rounded-2xl px-3.5 py-2.5 text-sm font-exam font-medium opacity-45 flex items-center justify-between gap-2';
+          setBattleOptionBadge(b, '', '');
+        }
+      }
+    }
+
+    function restoreBattleChoiceInteractive(optLen) {
+      for (let i = 0; i < optLen; i++) {
+        const b = document.getElementById(`battleOpt-${i}`);
+        if (!b) continue;
+        b.disabled = false;
+        b.className = 'touch-btn w-full min-h-[48px] text-left bg-[#FAF8F5] hover:bg-[#F0FDF4]/60 border-2 border-[#E2E8F0] hover:border-[#166534] rounded-2xl px-3.5 py-2.5 text-sm font-exam font-semibold text-[#0F172A] transition-all flex items-center justify-between gap-2';
+        setBattleOptionBadge(b, '', '');
+      }
+    }
+
+    function skipBattleAutoAdvance() {
+      if (!battleMatch) return;
+      const cb = battleAutoAdvanceCallback;
+      battleAutoAdvanceCallback = null;
+      if (battleMatch.nextTimerId) { clearTimeout(battleMatch.nextTimerId); battleMatch.nextTimerId = null; }
+      if (battleMatch.advanceTickId) { clearInterval(battleMatch.advanceTickId); battleMatch.advanceTickId = null; }
+      const pill = document.getElementById('battleAutoAdvancePill');
+      if (pill) pill.classList.add('hidden');
+      if (typeof cb === 'function') cb();
+    }
 
     function calibrateBattleClock(serverNow, t0, t1) {
       if (!Number.isFinite(Number(serverNow))) return;
@@ -9618,28 +10140,31 @@
       if (!battleMatch) return;
       if (battleMatch.nextTimerId) { clearTimeout(battleMatch.nextTimerId); battleMatch.nextTimerId = null; }
       if (battleMatch.advanceTickId) { clearInterval(battleMatch.advanceTickId); battleMatch.advanceTickId = null; }
+      battleAutoAdvanceCallback = typeof onDone === 'function' ? onDone : null;
       const pill = document.getElementById('battleAutoAdvancePill');
       const endAt = Date.now() + totalMs;
-      const prefix = labelPrefix || 'ข้อถัดไปใน';
+      const prefix = labelPrefix || 'ข้อถัดไป';
       const updatePill = () => {
         if (!pill) return;
-        const left = Math.max(0, endAt - Date.now());
+        const leftSec = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
         pill.classList.remove('hidden');
-        pill.innerText = `${prefix} ${(left / 1000).toFixed(1)} วิ...`;
+        pill.innerText = `${prefix} (${leftSec} วิ) →`;
       };
       updatePill();
       battleMatch.advanceTickId = setInterval(() => {
         if (!battleMatch) return;
         updatePill();
-      }, 100);
+      }, 150);
       battleMatch.nextTimerId = setTimeout(() => {
+        const cb = battleAutoAdvanceCallback;
+        battleAutoAdvanceCallback = null;
         if (battleMatch && battleMatch.advanceTickId) {
           clearInterval(battleMatch.advanceTickId);
           battleMatch.advanceTickId = null;
         }
         if (battleMatch) battleMatch.nextTimerId = null;
         if (pill) pill.classList.add('hidden');
-        if (typeof onDone === 'function') onDone();
+        if (typeof cb === 'function') cb();
       }, totalMs);
     }
 
@@ -9693,7 +10218,7 @@
         openConversionModal(
           'upgrade',
           '🎟️ ตั๋วดวล 1vs1 ฟรีครบ 3/3 แมตช์วันนี้แล้ว!',
-          'อัปเกรด ICPro PRO (เริ่มต้น 199 ฿ / 30 วัน) เพื่อดวลไต่แรงก์ไม่อั้น + โล่กันตก 3 ใบ/สัปดาห์ครับ!'
+          'อัปเกรด ICPro PRO (เริ่มต้น 99 ฿ / 30 วัน) เพื่อดวลไต่แรงก์ไม่อั้น + โล่กันตก 3 ใบ/สัปดาห์ครับ!'
         );
         return;
       }
@@ -9761,7 +10286,7 @@
           revealAt: 0,
           locked: false,
           finishing: false,
-          timeLimitMs: data.timeLimitMs || 15000,
+          timeLimitMs: data.timeLimitMs || 30000,
           timeBoostExtraMs: Number(data.timeBoostExtraMs) || 10000,
           timeBoostMaxPerMatch: Number(data.timeBoostMaxPerMatch) || 2,
           timeBoostsUsedInMatch: 0,
@@ -9784,6 +10309,7 @@
           saveLocalBattleState(battleState);
         }
         updateBattleComboHUD(0);
+        resetBattleHp();
 
         const myName = (candidateName || 'คุณ').replace(' (คุณเอง)', '');
         const myDiv = getBattleDivInfo(battleState.rp).div;
@@ -10040,13 +10566,23 @@
       if (battleMatch.oppTimerId) { clearTimeout(battleMatch.oppTimerId); battleMatch.oppTimerId = null; }
       if (battleMatch.revealTimerId) { clearInterval(battleMatch.revealTimerId); battleMatch.revealTimerId = null; }
 
-      for (let i = 0; i < 4; i++) {
+      const q = battleMatch.qs[battleMatch.idx];
+      const optLen = (q && Array.isArray(q.options) && q.options.length) ? q.options.length : 4;
+      // 0ms Instant Optimistic Feedback with "เลือกแล้ว" badge
+      for (let i = 0; i < optLen; i++) {
         const b = document.getElementById(`battleOpt-${i}`);
-        if (b) b.disabled = true;
+        if (!b) continue;
+        b.disabled = true;
+        if (i === selectedIndex) {
+          b.className = 'w-full min-h-[48px] text-left bg-[#F0FDF4] border-2 border-[#166534] text-[#14532D] rounded-2xl px-3.5 py-2.5 text-sm font-exam font-bold shadow-xs transition-all flex items-center justify-between gap-2';
+          setBattleOptionBadge(b, 'เลือกแล้ว', 'bg-[#166534] text-white');
+        } else {
+          b.className = 'w-full min-h-[48px] text-left bg-white border border-[#E2E8F0] text-[#64748B] rounded-2xl px-3.5 py-2.5 text-sm font-exam font-medium opacity-60 transition-all flex items-center justify-between gap-2';
+          setBattleOptionBadge(b, '', '');
+        }
       }
       paintBattlePendingSelection(selectedIndex);
 
-      const q = battleMatch.qs[battleMatch.idx];
       const nowRef = battleMatch.liveRoomCode ? getBattleServerNow() : Date.now();
       const effectiveLimitMs = battleMatch.timeLimitMs + (battleMatch.currentQExtraMs || 0);
       const elapsedMs = Math.min(effectiveLimitMs, Math.max(400, Math.round(nowRef - battleMatch.qStartAt)));
@@ -10075,7 +10611,11 @@
         });
         const data = await res.json().catch(() => null);
         if (!res.ok || !data || !data.ok) {
-          battleAdvanceNext();
+          battleMatch.results.pop();
+          battleMatch.locked = false;
+          restoreBattleChoiceInteractive(optLen);
+          showToast(data?.error || '⚠️ เน็ตสะดุด กรุณาแตะเลือกคำตอบอีกครั้งครับ', 'warning');
+          startBattleQuestionTimer(battleMatch.qStartAt);
           return;
         }
 
@@ -10084,7 +10624,7 @@
         document.getElementById('battleLivePlayerScore').innerText = String(battleMatch.playerScore);
         document.getElementById('battleLiveOppScore').innerText = String(battleMatch.oppScore);
 
-        paintBattleAnswerFeedback(selectedIndex, data.answerIndex);
+        paintBattleChoiceResults(optLen, data.answerIndex, selectedIndex);
 
         if (data.isCorrect) {
           battleMatch.combo = Number(data.comboStreak) || (battleMatch.combo + 1);
@@ -10110,16 +10650,18 @@
         }
 
         const oppPts = (data.opponent && data.opponent.points) || 0;
+        const hpRes = applyBattleRoundHp(data.isCorrect, elapsedMs, data.playerPoints || 0, oppPts, Boolean(data.isFinalRound));
         const banner = document.getElementById('battleRoundBanner');
         const bTxt = document.getElementById('battleRoundBannerText');
         if (banner && bTxt) {
           banner.classList.remove('hidden');
           if (data.isCorrect) {
+            const critTag = hpRes.isCrit ? ' • ⚡ CRITICAL!' : '';
             const comboTag = battleMatch.combo >= 2 ? ` • 🔥 COMBO ×${battleMatch.combo} (+${data.comboBonus || 0})` : '';
             const finalTag = data.isFinalRound ? ' • ⚡ FINAL ×2!' : '';
             const boostTag = data.usedTimeBoost ? ' • ⏳+10วิ' : '';
             banner.className = 'rounded-2xl p-3 text-xs font-bold space-y-1.5 bg-emerald-50 border border-emerald-300 text-emerald-900';
-            bTxt.innerText = `✅ ถูกต้อง! +${data.playerPoints} แต้ม (${(elapsedMs / 1000).toFixed(1)} วิ)${comboTag}${finalTag}${boostTag} | คู่แข่ง +${oppPts}`;
+            bTxt.innerText = `✅ ถูกต้อง! +${data.playerPoints} แต้ม (${(elapsedMs / 1000).toFixed(1)} วิ)${critTag}${comboTag}${finalTag}${boostTag} | คู่แข่ง +${oppPts}`;
           } else {
             banner.className = 'rounded-2xl p-3 text-xs font-bold space-y-1.5 bg-rose-50 border border-rose-300 text-rose-900';
             bTxt.innerText = `${selectedIndex === null ? '⏰ หมดเวลา!' : '❌ พลาด!'} +0 แต้ม | คู่แข่ง +${oppPts}`;
@@ -10131,10 +10673,16 @@
         startBattleAutoAdvanceCountdown(
           BATTLE_AUTO_ADVANCE_MS,
           () => battleAdvanceNext(),
-          isLastQ ? 'สรุปผลใน' : 'ข้อถัดไปใน'
+          isLastQ ? 'สรุปผล' : 'ข้อถัดไป'
         );
       } catch {
-        battleAdvanceNext();
+        if (battleMatch) {
+          battleMatch.results.pop();
+          battleMatch.locked = false;
+          restoreBattleChoiceInteractive(optLen);
+          showToast('⚠️ สัญญาณขัดข้อง กู้ปุ่มให้แล้ว กรุณาแตะเลือกคำตอบอีกครั้งครับ', 'warning');
+          startBattleQuestionTimer(battleMatch.qStartAt);
+        }
       }
     }
 
@@ -10646,7 +11194,7 @@
     }
 
     function playBattleFinalRoundSting() {
-      if (battleBgmMuted) return;
+      if (isSfxMuted || battleBgmMuted) return;
       try {
         initAudio();
         const now = audioCtx.currentTime;
@@ -10918,7 +11466,7 @@
     }
 
     function playBattleVsSting() {
-      if (battleBgmMuted) return;
+      if (isSfxMuted || battleBgmMuted) return;
       try {
         initAudio();
         const now = audioCtx.currentTime;
@@ -11203,6 +11751,7 @@
 
     // ==================== 🔥 LIVE COMBO STREAK & 🎁 DAILY BATTLE QUESTS ====================
     function playBattleComboChime(combo) {
+      if (isSfxMuted) return;
       try {
         initAudio();
         const now = audioCtx.currentTime;
@@ -11630,18 +12179,24 @@
 
     let liveRoomSettings = {
       questionCount: 5,
-      timeLimitSec: 15,
+      timeLimitSec: 30,
       difficulty: 'normal',
       allowHint: true
     };
     let activeLiveRoomSettings = null;
 
     function formatLiveRoomSettingsLabel(subject, s) {
-      const subjNames = { all: 'รวม 4 วิชา', math: 'คณิตศาสตร์', science: 'วิทยาศาสตร์', equity_bond_mutual_fund: 'ภาษาอังกฤษ', thai: 'การจัดพอร์ต & เคสหน้างาน IC', social: 'สังคมศึกษา' };
+      const subjNames = {
+        all: 'รวม 4 วิชา IC License',
+        ethics_sec_regulation: 'จรรยาบรรณ ก.ล.ต.',
+        financial_markets_econ_analysis: 'ตลาดการเงิน & เศรษฐศาสตร์',
+        equity_bond_mutual_fund: 'หุ้น-บอนด์-กองทุน',
+        portfolio_ic_case_study: 'จัดพอร์ต & เคส IC'
+      };
       const st = s || liveRoomSettings;
       const diffTxt = st.difficulty === 'traps' ? '🔥 ดักหลอกล้วน' : '🎯 คละปกติ';
       const hintTxt = st.allowHint === false ? '🚫 ปิด 50:50 (สดล้วน)' : '😼 เปิด 50:50';
-      return `📚 ${subjNames[subject] || 'รวม 4 วิชา'} • 📝 ${st.questionCount || 5} ข้อ • ⏱️ ${st.timeLimitSec || 15} วิ/ข้อ • ${diffTxt} • ${hintTxt}`;
+      return `📚 ${subjNames[subject] || 'รวม 4 วิชา IC License'} • 📝 ${st.questionCount || 5} ข้อ • ⏱️ ${st.timeLimitSec || 30} วิ/ข้อ • ${diffTxt} • ${hintTxt}`;
     }
 
     function setLiveRoomSetting(key, val) {
@@ -11938,7 +12493,7 @@
         preRevealWaiting: false,
         advanceScheduled: false,
         finalRendered: false,
-        timeLimitMs: room.timeLimitMs || 15000,
+        timeLimitMs: room.timeLimitMs || 30000,
         useShield: false,
         hintsMax: room.settings && room.settings.allowHint === false ? 0 : 1,
         hintsUsed: Number(room.hintsUsed) || 0,
@@ -11947,6 +12502,7 @@
         maxCombo: 0
       };
       updateBattleComboHUD(0);
+      resetBattleHp();
 
       document.getElementById('battleVsPlayerName').innerText = room.me?.name || 'คุณ';
       document.getElementById('battleVsPlayerDiv').innerText = `Division ${room.me?.div || 5}`;
@@ -12023,16 +12579,8 @@
 
     function applyLiveRoomReviewUI(review, myAns, q) {
       if (!review || !battleMatch) return;
-      for (let i = 0; i < 4; i++) {
-        const b = document.getElementById(`battleOpt-${i}`);
-        if (!b) continue;
-        b.disabled = true;
-        if (i === review.answerIndex) {
-          b.className = 'w-full min-h-[48px] text-left bg-emerald-50 border-2 border-emerald-500 text-emerald-900 rounded-2xl px-3.5 py-2.5 text-sm font-exam font-bold';
-        } else if (myAns && i === myAns.picked) {
-          b.className = 'w-full min-h-[48px] text-left bg-rose-50 border-2 border-rose-500 text-rose-800 rounded-2xl px-3.5 py-2.5 text-sm font-exam font-semibold';
-        }
-      }
+      const optLen = (q && Array.isArray(q.options) && q.options.length) ? q.options.length : 4;
+      paintBattleChoiceResults(optLen, review.answerIndex, myAns ? myAns.picked : null);
       showBattleMiniExplanation(review.aiExplanation, review.legalRef);
     }
 
@@ -12092,7 +12640,7 @@
               startBattleAutoAdvanceCountdown(
                 BATTLE_AUTO_ADVANCE_MS,
                 () => renderLiveRoomFinalResult(r),
-                'สรุปผลใน'
+                'สรุปผล'
               );
               battleMatch.resultTimerId = battleMatch.nextTimerId;
             }
@@ -12138,7 +12686,7 @@
                 if (!battleMatch || battleMatch.liveRoomCode !== roomCode) return;
                 requestLiveRoomAdvance(roomCode, fromQ);
               },
-              isLastQ ? 'สรุปผลใน' : 'ข้อถัดไปใน'
+              isLastQ ? 'สรุปผล' : 'ข้อถัดไป'
             );
           }
         } catch {
@@ -12206,7 +12754,8 @@
       document.getElementById('battleLivePlayerScore').innerText = String(battleMatch.playerScore);
       document.getElementById('battleLiveOppScore').innerText = String(battleMatch.oppScore);
 
-      paintBattleAnswerFeedback(selectedIndex, data.answerIndex);
+      const lrOptLen = (q && Array.isArray(q.options) && q.options.length) ? q.options.length : 4;
+      paintBattleChoiceResults(lrOptLen, data.answerIndex, selectedIndex);
 
       if (data.isCorrect) {
         battleMatch.combo = Number(data.comboStreak) || (battleMatch.combo + 1);
@@ -12230,6 +12779,7 @@
           aiExplanation: data.aiExplanation
         });
       }
+      applyBattleRoundHp(data.isCorrect, data.elapsedMs || elapsedMs, data.playerPoints || 0, r.oppCurrentPoints || 0, false);
 
       const banner = document.getElementById('battleRoundBanner');
       const bTxt = document.getElementById('battleRoundBannerText');
@@ -12255,7 +12805,7 @@
           startBattleAutoAdvanceCountdown(
             BATTLE_AUTO_ADVANCE_MS,
             () => renderLiveRoomFinalResult(r),
-            'สรุปผลใน'
+            'สรุปผล'
           );
           battleMatch.resultTimerId = battleMatch.nextTimerId;
         }
@@ -12265,7 +12815,7 @@
         startBattleAutoAdvanceCountdown(
           BATTLE_AUTO_ADVANCE_MS,
           () => requestLiveRoomAdvance(roomCode, qIdx),
-          'ข้อถัดไปใน'
+          'ข้อถัดไป'
         );
       } else {
         startLiveRoomArenaPoller();

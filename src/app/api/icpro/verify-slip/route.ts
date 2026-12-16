@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. Parse FormData & Validate Plan (Tier C High-Stakes: 199 / 399 / 699 THB) + Image Binary
+    // 2. Parse FormData & Validate Plan (Golden Template V2.5: 99 / 199 / 399 THB) + Image Binary
     const formData = await req.formData().catch(() => null);
     if (!formData) {
       return NextResponse.json(
@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
           success: false,
           verified: false,
           status: "invalid_plan",
-          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือกแพ็กเกจ 199 ฿, 399 ฿ หรือ 699 ฿ ใหม่อีกครั้งครับ",
+          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือกแพ็กเกจ 99 ฿, 199 ฿ หรือ 399 ฿ ใหม่อีกครั้งครับ",
         },
         { status: 400, headers: RESPONSE_HEADERS }
       );

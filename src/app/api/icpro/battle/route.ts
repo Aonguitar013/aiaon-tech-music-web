@@ -28,7 +28,8 @@ const RESPONSE_HEADERS = {
 
 const FREE_DAILY_TICKETS = 3;
 const BATTLE_QUESTION_COUNT = 5;
-const QUESTION_TIME_LIMIT_MS = 15_000;
+const QUESTION_TIME_LIMIT_MS = 30_000;
+const AUTO_ADVANCE_REVIEW_MS = 6_000;
 const TIME_BOOST_EXTRA_MS = 10_000;
 const TIME_BOOST_MAX_PER_MATCH = 2;
 const FAIR_PLAY_HINTS_MAX = 1;
@@ -299,7 +300,7 @@ function signChallengeCode(payload: ChallengePayload): string {
 
 function verifyChallengeCode(raw: string): ChallengePayload | null {
   const trimmed = String(raw || "").trim();
-  const clean = trimmed.startsWith("IC-") ? trimmed.slice(4) : trimmed;
+  const clean = trimmed.startsWith("IC-") ? trimmed.slice(3) : trimmed;
   if (!clean || !clean.includes(".")) return null;
   const idx = clean.lastIndexOf(".");
   const b64 = clean.slice(0, idx);
@@ -430,11 +431,11 @@ function buildGhostOpponent(playerDiv: number, qs: ICProQuestion[]) {
   const pick = roster[Math.floor(Math.random() * roster.length)];
 
   const aiProfileByDiv: Record<number, { acc: number; minMs: number; maxMs: number }> = {
-    5: { acc: 0.55, minMs: 4500, maxMs: 12500 },
-    4: { acc: 0.64, minMs: 3900, maxMs: 11000 },
-    3: { acc: 0.73, minMs: 3200, maxMs: 9400 },
-    2: { acc: 0.82, minMs: 2400, maxMs: 7600 },
-    1: { acc: 0.90, minMs: 1800, maxMs: 6000 },
+    5: { acc: 0.55, minMs: 8500, maxMs: 22500 },
+    4: { acc: 0.64, minMs: 7200, maxMs: 19500 },
+    3: { acc: 0.73, minMs: 5800, maxMs: 16500 },
+    2: { acc: 0.82, minMs: 4500, maxMs: 13500 },
+    1: { acc: 0.90, minMs: 3200, maxMs: 10500 },
   };
   const aiCfg = aiProfileByDiv[oppDiv] ?? aiProfileByDiv[5];
 
@@ -690,7 +691,7 @@ export async function POST(req: NextRequest) {
         }
         const friendSteps: OpponentStep[] = selected.map((q, i) => {
           const pts = Math.max(0, Math.min(2400, Number(ch.p[i]) || 0));
-          const elapsedMs = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Number(ch.t[i]) || 6000));
+          const elapsedMs = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Number(ch.t[i]) || 9000));
           const correct = pts > 0;
           return {
             qId: q.id,
@@ -767,7 +768,7 @@ export async function POST(req: NextRequest) {
         {
           ok: true,
           serverNow: Date.now(),
-          autoAdvanceMs: 2500,
+          autoAdvanceMs: AUTO_ADVANCE_REVIEW_MS,
           matchToken,
           timeLimitMs: QUESTION_TIME_LIMIT_MS,
           timeBoostExtraMs: TIME_BOOST_EXTRA_MS,
