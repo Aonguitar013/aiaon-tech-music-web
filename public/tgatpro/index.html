@@ -1197,7 +1197,7 @@
                 <span aria-hidden="true">🏛️</span>
                 <span id="lobbyTargetLabel" class="truncate">บัญชี / บริหารธุรกิจ / เศรษฐศาสตร์ (TGAT 1-2-3 TCAS)</span>
               </span>
-              <button type="button" onclick="openProfileModal()" class="touch-btn text-[11px] font-semibold text-[#FDE68A] hover:text-white bg-white/5 hover:bg-white/15 border border-white/15 px-2.5 py-1 rounded-full flex-shrink-0 whitespace-nowrap transition-colors">เปลี่ยนเป้า</button>
+              <button type="button" onclick="openProfileModal()" class="touch-btn min-h-[36px] inline-flex items-center text-[11px] font-semibold text-[#FDE68A] hover:text-white bg-white/5 hover:bg-white/15 border border-white/15 px-2.5 py-1 rounded-full flex-shrink-0 whitespace-nowrap transition-colors">เปลี่ยนเป้า</button>
             </div>
 
             <div class="mt-4 flex items-center gap-3.5">
@@ -1221,10 +1221,10 @@
             <div class="mt-4 bg-black/25 backdrop-blur-sm border border-white/12 rounded-2xl p-3.5 shadow-inner">
               <div class="flex items-center justify-between text-[11px] font-bold gap-2">
                 <span id="lobbyHeroNextLabel" class="text-sky-50 truncate">อีก 120 XP ขึ้น ดาวรุ่งห้องเรียน</span>
-                <span id="lobbyHeroPctLabel" class="text-[#FDE68A] font-num tabular-nums flex-shrink-0">4%</span>
+                <span id="lobbyHeroPctLabel" class="text-[#FDE68A] font-num tabular-nums flex-shrink-0">0%</span>
               </div>
               <div class="w-full bg-white/20 h-2 rounded-full mt-1.5 overflow-hidden">
-                <div id="lobbyHeroXpBar" class="bg-gradient-to-r from-[#F59E0B] via-[#FDE68A] to-[#F59E0B] h-full rounded-full transition-all duration-500 shadow-[0_0_10px_rgba(253,230,138,0.5)]" style="width: 4%;"></div>
+                <div id="lobbyHeroXpBar" class="bg-gradient-to-r from-[#F59E0B] via-[#FDE68A] to-[#F59E0B] h-full rounded-full transition-all duration-500 shadow-[0_0_10px_rgba(253,230,138,0.5)]" style="width: 0%;"></div>
               </div>
             </div>
             <!-- Executive Telemetry Strip -->
@@ -1250,7 +1250,7 @@
               <span class="text-sky-100">คลังจุดอ่อน:</span>
               <strong id="lobbySmartRetryText" class="text-white">พร้อมวิเคราะห์จุดอ่อน</strong>
             </div>
-            <button type="button" onclick="switchTab('weakness')" class="touch-btn flex-shrink-0 bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] hover:from-white hover:to-[#FEF3C7] text-[#0F172A] text-xs font-bold px-3.5 py-2 rounded-xl shadow-[0_4px_12px_rgba(253,230,138,0.28)] whitespace-nowrap transition-all">
+            <button type="button" onclick="switchTab('weakness')" class="touch-btn min-h-[40px] inline-flex items-center flex-shrink-0 bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] hover:from-white hover:to-[#FEF3C7] text-[#0F172A] text-xs font-bold px-3.5 py-2 rounded-xl shadow-[0_4px_12px_rgba(253,230,138,0.28)] whitespace-nowrap transition-all">
               กราฟ & จุดอ่อน →
             </button>
           </div>
@@ -1586,9 +1586,9 @@
 
         <!-- 3-Part Quick Pills (1-Click TGAT Switcher) -->
         <div class="grid grid-cols-3 gap-1" role="group" aria-label="เลือกซ้อมรายพาร์ท TGAT 1-2-3">
-          <button type="button" id="subjPill-tgat1_english" onclick="setQuizCategory('tgat1_english')" class="touch-btn min-h-[38px] rounded-xl text-[11px] font-bold bg-[#FAF8F5] hover:bg-[#FFF7ED] border border-[#E2E8F0] text-[#334155] px-1 whitespace-nowrap">🌐 TGAT1 อังกฤษ</button>
-          <button type="button" id="subjPill-tgat2_critical_logical" onclick="setQuizCategory('tgat2_critical_logical')" class="touch-btn min-h-[38px] rounded-xl text-[11px] font-bold bg-[#FAF8F5] hover:bg-[#FFF7ED] border border-[#E2E8F0] text-[#334155] px-1 whitespace-nowrap">🧠 TGAT2 เหตุผล</button>
-          <button type="button" id="subjPill-tgat3_future_workforce" onclick="setQuizCategory('tgat3_future_workforce')" class="touch-btn min-h-[38px] rounded-xl text-[11px] font-bold bg-[#FAF8F5] hover:bg-[#FFF7ED] border border-[#E2E8F0] text-[#334155] px-1 whitespace-nowrap">💼 TGAT3 สมรรถนะ</button>
+          <button type="button" id="subjPill-tgat1_english" onclick="setQuizCategory('tgat1_english')" class="touch-btn min-h-[42px] rounded-xl text-[11px] font-bold bg-[#FAF8F5] hover:bg-[#FFF7ED] border border-[#E2E8F0] text-[#334155] px-1 whitespace-nowrap">🌐 TGAT1 อังกฤษ</button>
+          <button type="button" id="subjPill-tgat2_critical_logical" onclick="setQuizCategory('tgat2_critical_logical')" class="touch-btn min-h-[42px] rounded-xl text-[11px] font-bold bg-[#FAF8F5] hover:bg-[#FFF7ED] border border-[#E2E8F0] text-[#334155] px-1 whitespace-nowrap">🧠 TGAT2 เหตุผล</button>
+          <button type="button" id="subjPill-tgat3_future_workforce" onclick="setQuizCategory('tgat3_future_workforce')" class="touch-btn min-h-[42px] rounded-xl text-[11px] font-bold bg-[#FAF8F5] hover:bg-[#FFF7ED] border border-[#E2E8F0] text-[#334155] px-1 whitespace-nowrap">💼 TGAT3 สมรรถนะ</button>
         </div>
 
         <label for="categorySelect" id="categorySelectLabel" class="sr-only">
@@ -1961,6 +1961,14 @@
           </div>
 
           <div class="relative z-10">
+          <!-- Desktop Instant Next-Question Bar (Always above the fold in right sticky column) -->
+          <div class="hidden lg:flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#E2E8F0]">
+            <span class="text-[11px] font-semibold text-[#64748B]">กด <kbd class="px-1.5 py-0.5 rounded bg-[#F1F5F9] border border-[#CBD5E1] text-[10px] font-bold text-[#334155]">Enter</kbd> หรือปุ่มขวาเพื่อไปข้อถัดไป</span>
+            <button type="button" onclick="nextQuestion()" class="touch-btn min-h-[38px] bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-extrabold px-4 py-1.5 rounded-xl inline-flex items-center gap-1.5 shadow-sm whitespace-nowrap transition-colors">
+              <span>ข้อถัดไป</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
           <div class="flex items-start gap-3 mb-3">
             <!-- Cat Tutor AI Avatar -->
             <div id="tutorAvatar" class="relative w-12 h-12 rounded-2xl p-0.5 bg-[#FFF7ED] border border-[#FED7AA] shadow-xs flex-shrink-0">
@@ -2912,7 +2920,7 @@
           👑 ดูแพ็กเกจ TGATPro PRO (เริ่มต้น 99 ฿)
         </button>
       </div>
-      <button type="button" onclick="closeConversionModal()" class="touch-btn w-full min-h-[38px] text-xs font-bold text-[#64748B] hover:text-[#0F172A]">ไว้ก่อน</button>
+      <button type="button" onclick="closeConversionModal()" class="touch-btn w-full min-h-[42px] text-xs font-bold text-[#64748B] hover:text-[#0F172A]">ไว้ก่อน</button>
     </div>
   </div>
 
@@ -4041,7 +4049,7 @@
           <p class="text-[11px] text-[#475569] leading-relaxed">
             💡 สิทธิ์ PRO / เครดิต และสถิติผูกกับช่องทางนี้ กรุณาใช้ช่องทางเดิมเข้าสู่ระบบครั้งถัดไปครับ
           </p>
-          <button type="button" id="btnSwitchAccount" onclick="switchTGATProAccount()" class="touch-btn w-full min-h-[38px] bg-white hover:bg-rose-50 border border-[#CBD5E1] hover:border-rose-300 text-[#475569] hover:text-rose-700 font-bold py-1.5 px-3 rounded-xl text-xs">
+          <button type="button" id="btnSwitchAccount" onclick="switchTGATProAccount()" class="touch-btn w-full min-h-[42px] bg-white hover:bg-rose-50 border border-[#CBD5E1] hover:border-rose-300 text-[#475569] hover:text-rose-700 font-bold py-1.5 px-3 rounded-xl text-xs">
             🔄 ออกจากระบบ / สลับบัญชี
           </button>
         </div>
@@ -4051,7 +4059,7 @@
             <strong class="block mb-0.5">🔐 ยังไม่ได้เชื่อมต่อบัญชี Cloud</strong>
             <span id="profileGuestLastHint">เข้าสู่ระบบด้วย LINE หรือ Google เพื่อเก็บสถิติข้ามเครื่องและผูกสิทธิ์ PRO ถาวร</span>
           </div>
-          <a href="/login?next=/TGATPro" class="touch-btn w-full min-h-[38px] bg-[#C2410C] hover:bg-[#9A3412] text-white font-bold py-1.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
+          <a href="/login?next=/TGATPro" class="touch-btn w-full min-h-[42px] bg-[#C2410C] hover:bg-[#9A3412] text-white font-bold py-1.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
             <span>เข้าสู่ระบบ (LINE / Google)</span>
           </a>
         </div>
@@ -4186,7 +4194,7 @@
           <p id="tutorSheetModalSub" class="text-xs text-[#FFF7ED] mt-0.5 truncate"></p>
         </div>
         <div class="flex items-center gap-1.5 flex-shrink-0">
-          <button type="button" id="tutorSheetPrintBtn" onclick="printCurrentTutorSheet()" class="hidden touch-btn min-h-[38px] px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-bold inline-flex items-center gap-1 whitespace-nowrap">
+          <button type="button" id="tutorSheetPrintBtn" onclick="printCurrentTutorSheet()" class="hidden touch-btn min-h-[42px] px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-bold inline-flex items-center gap-1 whitespace-nowrap">
             <span aria-hidden="true">🖨️</span>
             <span>พิมพ์ / PDF</span>
           </button>
@@ -5076,9 +5084,9 @@
         const el = document.getElementById('subjPill-' + p);
         if (!el) return;
         if (category === p) {
-          el.className = 'touch-btn min-h-[38px] rounded-xl text-[11px] font-extrabold bg-[#C2410C] text-white border border-[#C2410C] shadow-xs px-1 whitespace-nowrap';
+          el.className = 'touch-btn min-h-[42px] rounded-xl text-[11px] font-extrabold bg-[#C2410C] text-white border border-[#C2410C] shadow-xs px-1 whitespace-nowrap';
         } else {
-          el.className = 'touch-btn min-h-[38px] rounded-xl text-[11px] font-bold bg-[#FAF8F5] hover:bg-[#FFF7ED] border border-[#E2E8F0] text-[#334155] px-1 whitespace-nowrap';
+          el.className = 'touch-btn min-h-[42px] rounded-xl text-[11px] font-bold bg-[#FAF8F5] hover:bg-[#FFF7ED] border border-[#E2E8F0] text-[#334155] px-1 whitespace-nowrap';
         }
       });
     }
@@ -6840,6 +6848,7 @@
 
     // --- QUOTA, CREDITS & PRO MANAGEMENT ---
     function updateQuotaDisplay() {
+      try { if (typeof updateProEntitlementBadges === 'function' && !window.__aiaonInLobbySync) { window.__aiaonInLobbySync = true; Promise.resolve().then(() => { try { updateProEntitlementBadges(); } finally { window.__aiaonInLobbySync = false; } }); } } catch (_) {}
       const quotaText = document.getElementById('quotaText');
       const quotaBar = document.getElementById('quotaBar');
       const quotaIcon = document.getElementById('quotaIcon');
@@ -8155,8 +8164,13 @@
       if (!toast) return;
       const stickyBar = document.getElementById('stickyNextBar');
       const stickyVisible = Boolean(stickyBar && !stickyBar.classList.contains('hidden'));
-      const isMobileFloating = stickyVisible && window.innerWidth < 1024;
-      toast.style.bottom = isMobileFloating ? '148px' : '82px';
+      if (window.innerWidth < 1024) {
+        toast.style.top = '66px';
+        toast.style.bottom = 'auto';
+      } else {
+        toast.style.top = 'auto';
+        toast.style.bottom = '82px';
+      }
     }
 
     // Editorial Floating Toast Notification
@@ -8413,7 +8427,7 @@
     }
 
     // --- MOCK EXAM (Timed, 100% Server-Side Questions & Server-Side Grading) ---
-    let mock = null;
+    let mock = null; try { if (typeof clearMockDraft === 'function') clearMockDraft(); } catch (_) {}
 
     function showMockScreen(name) {
       ['mockSetup', 'mockExam', 'mockResult'].forEach(id => document.getElementById(id).classList.add('hidden'));
@@ -8522,7 +8536,7 @@
     function closeMock(confirmFirst) {
       if (confirmFirst && mock && !confirm('ออกจากห้องสอบ? ความคืบหน้าจะหายไป')) return;
       if (mock && mock.timerId) clearInterval(mock.timerId);
-      mock = null;
+      mock = null; try { if (typeof clearMockDraft === 'function') clearMockDraft(); } catch (_) {}
       const m = document.getElementById('mockModal');
       m.classList.add('hidden'); m.classList.remove('flex');
     }
@@ -8648,6 +8662,7 @@
     }
 
     function renderMock() {
+      try { if (typeof saveMockDraft === 'function') saveMockDraft(); } catch (_) {}
       const q = mock.qs[mock.idx];
       document.getElementById('mockQNum').innerText = mock.idx + 1;
       document.getElementById('mockQMeta').innerText = `ข้อที่ ${mock.idx + 1} • ${q.category} — ${q.subject}`;
@@ -9052,13 +9067,15 @@
           showToast(data?.error || '⚠️ ไม่สามารถตรวจข้อสอบจำลองได้ กรุณาลองใหม่', 'warning');
           if (mock) {
             mock.submitting = false;
-            resumeMockTimerIfActive();
+            const expired = Boolean(auto || (mock.endAt && mock.endAt <= Date.now()));
+            if (!expired) resumeMockTimerIfActive();
           }
-          if (finishBtn) { finishBtn.disabled = false; finishBtn.innerText = 'ส่งข้อสอบ'; }
+          if (finishBtn) { finishBtn.disabled = false; finishBtn.innerText = 'ส่งข้อสอบ'; if (auto || (mock && mock.endAt <= Date.now())) finishBtn.innerText = 'ส่งคำตอบอีกครั้ง (Retry)'; }
           if (mockNextBtn) mockNextBtn.disabled = false;
           return;
         }
         graded = data;
+      try { if (typeof clearMockDraft === 'function') clearMockDraft(); } catch (_) {}
         if (graded && graded.trialMockUsed) {
           userTrialMockUsed = true;
         }
@@ -9067,9 +9084,10 @@
         showToast('⚠️ เชื่อมต่อเซิร์ฟเวอร์ตรวจข้อสอบไม่ได้ กรุณาลองใหม่', 'warning');
         if (mock) {
           mock.submitting = false;
-          resumeMockTimerIfActive();
+          const expired = Boolean(auto || (mock.endAt && mock.endAt <= Date.now()));
+            if (!expired) resumeMockTimerIfActive();
         }
-        if (finishBtn) { finishBtn.disabled = false; finishBtn.innerText = 'ส่งข้อสอบ'; }
+        if (finishBtn) { finishBtn.disabled = false; finishBtn.innerText = 'ส่งข้อสอบ'; if (auto || (mock && mock.endAt <= Date.now())) finishBtn.innerText = 'ส่งคำตอบอีกครั้ง (Retry)'; }
         if (mockNextBtn) mockNextBtn.disabled = false;
         return;
       }
@@ -9734,7 +9752,7 @@
       const cur = M1_RANK_TIERS[tierIndex];
       const nxt = M1_RANK_TIERS[tierIndex + 1] || null;
       const progressPct = nxt
-        ? Math.min(100, Math.max(4, Math.round(((xp - cur.minXp) / Math.max(1, nxt.minXp - cur.minXp)) * 100)))
+        ? Math.min(100, Math.max(0, Math.round(((xp - cur.minXp) / Math.max(1, nxt.minXp - cur.minXp)) * 100)))
         : 100;
       return {
         title: cur.title,
@@ -11602,7 +11620,7 @@
         const isTgat3 = String(q.category || '').includes('TGAT3');
         const toggleBtn = document.createElement('button');
         toggleBtn.type = 'button';
-        toggleBtn.className = 'touch-btn w-full min-h-[38px] rounded-xl bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#F59E0B]/60 text-[#92400E] font-extrabold text-xs px-3 py-1.5 flex items-center justify-between gap-2';
+        toggleBtn.className = 'touch-btn w-full min-h-[42px] rounded-xl bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#F59E0B]/60 text-[#92400E] font-extrabold text-xs px-3 py-1.5 flex items-center justify-between gap-2';
         const openLabel = isTgat3
           ? '📖 ดูเฉลย 4 มิติ (ชี้จุดตัด 1.0 vs 0.25 ทันที)'
           : '📖 ดูเฉลย 4 มิติ (ชี้จุดหลอก + ทริกพี่ส้มจี๊ด)';
@@ -14319,6 +14337,232 @@
         }
       }, 950);
     });
+  
+    // === QA TASK 3: MOCK/QUIZ AUTO-SAVE, BEFOREUNLOAD & PULL-TO-REFRESH GUARD ===
+    const AIAON_MOCK_DRAFT_KEY = 'aiaon_mock_draft_tgatpro_v1';
+    const AIAON_QUIZ_POS_KEY = 'aiaon_quiz_pos_tgatpro_v1';
+
+    function saveMockDraft() {
+      try {
+        if (!mock || !Array.isArray(mock.qs) || !mock.qs.length || mock.submitting) return;
+        document.documentElement.style.overscrollBehaviorY = 'contain';
+        const payload = {
+          qs: mock.qs,
+          answers: mock.answers,
+          flags: mock.flags || [],
+          idx: mock.idx || 0,
+          endAt: mock.endAt,
+          isTrial: Boolean(mock.isTrial),
+          majorKey: mock.majorKey || null,
+          signerName: mock.signerName || '',
+          scopeLabel: mock.scopeLabel || '',
+          savedAt: Date.now()
+        };
+        sessionStorage.setItem(AIAON_MOCK_DRAFT_KEY, JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    function clearMockDraft() {
+      try {
+        sessionStorage.removeItem(AIAON_MOCK_DRAFT_KEY);
+        document.documentElement.style.overscrollBehaviorY = '';
+        const b = document.getElementById('aiaonMockResumeBanner');
+        if (b) b.remove();
+      } catch (_) {}
+    }
+
+    function resumeSavedMockDraft() {
+      try {
+        const raw = sessionStorage.getItem(AIAON_MOCK_DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (!d || !Array.isArray(d.qs) || !d.qs.length) { clearMockDraft(); return; }
+        const remainMs = Math.max(15000, (d.endAt || Date.now()) - Date.now());
+        mock = {
+          qs: d.qs,
+          answers: Array.isArray(d.answers) ? d.answers : new Array(d.qs.length).fill(null),
+          flags: Array.isArray(d.flags) ? d.flags : new Array(d.qs.length).fill(false),
+          idx: Math.min(d.qs.length - 1, Math.max(0, d.idx || 0)),
+          endAt: Date.now() + remainMs,
+          timerId: null,
+          isTrial: Boolean(d.isTrial),
+          majorKey: d.majorKey || null,
+          signerName: d.signerName || '',
+          scopeLabel: d.scopeLabel || '',
+          submitting: false
+        };
+        const totalEl = document.getElementById('mockQTotal');
+        if (totalEl) totalEl.innerText = mock.qs.length;
+        const modal = document.getElementById('mockModal');
+        if (modal) modal.classList.remove('hidden');
+        if (typeof showMockScreen === 'function') showMockScreen('mockExam');
+        mock.timerId = setInterval(tickMock, 1000);
+        tickMock();
+        renderMock();
+        const b = document.getElementById('aiaonMockResumeBanner');
+        if (b) b.remove();
+        if (typeof showToast === 'function') showToast('♻️ กู้คืนข้อสอบจำลองและคำตอบเดิมครบถ้วนแล้วครับ!', 'info');
+      } catch (_) { clearMockDraft(); }
+    }
+
+    window.addEventListener('beforeunload', function (e) {
+      if (typeof mock !== 'undefined' && mock && !mock.submitting) {
+        saveMockDraft();
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        const raw = sessionStorage.getItem(AIAON_MOCK_DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (!d || !Array.isArray(d.qs) || !d.qs.length || (Date.now() - (d.savedAt || 0)) > 7200000) {
+          sessionStorage.removeItem(AIAON_MOCK_DRAFT_KEY);
+          return;
+        }
+        const answeredCount = (d.answers || []).filter(x => x !== null && x !== undefined).length;
+        const bar = document.createElement('div');
+        bar.id = 'aiaonMockResumeBanner';
+        bar.className = 'fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-24px)] max-w-lg rounded-2xl border-2 border-[#F59E0B] bg-[#FFFDF7] px-3.5 py-2.5 shadow-xl flex items-center justify-between gap-2.5';
+        bar.innerHTML = `<div class="min-w-0 text-xs font-bold text-[#0F172A]"><span class="text-[#B45309]">♻️ พบข้อสอบจำลองที่ทำค้างไว้</span> <span class="text-[#475569] font-medium">(ตอบแล้ว ${answeredCount}/${d.qs.length} ข้อ)</span></div><div class="flex items-center gap-1.5 flex-shrink-0"><button type="button" onclick="resumeSavedMockDraft()" class="touch-btn px-3 py-1.5 rounded-xl bg-[#F59E0B] text-[#0F172A] text-xs font-extrabold whitespace-nowrap">ทำต่อทันที</button><button type="button" onclick="clearMockDraft()" class="touch-btn px-2 py-1.5 rounded-xl bg-[#F1F5F9] text-[#475569] text-xs font-bold">ทิ้ง</button></div>`;
+        document.body.appendChild(bar);
+      } catch (_) {}
+    });
+
+  
+    // === QA TASK 6: SMART API FETCH TIMEOUT (AbortController) & OFFLINE/ONLINE BANNER ===
+    (function initNetworkResilience() {
+      if (window.__aiaonFetchResilienceInit) return;
+      window.__aiaonFetchResilienceInit = true;
+      const origFetch = window.fetch.bind(window);
+      window.fetch = function (input, init) {
+        try {
+          const url = typeof input === 'string' ? input : (input && input.url) || '';
+          const isInternalApi = url.startsWith('/api/') || url.includes('/api/');
+          if (isInternalApi && !(init && init.signal) && typeof AbortController !== 'undefined') {
+            const isSlowAi = /ask-ai|verify-slip/i.test(url);
+            const timeoutMs = isSlowAi ? 35000 : 12000;
+            const ctrl = new AbortController();
+            const tid = setTimeout(() => ctrl.abort(), timeoutMs);
+            const nextInit = Object.assign({}, init || {}, { signal: ctrl.signal });
+            return origFetch(input, nextInit).finally(() => clearTimeout(tid));
+          }
+        } catch (_) {}
+        return origFetch(input, init);
+      };
+
+      function showOfflineBanner(isOffline) {
+        let el = document.getElementById('aiaonOfflineBanner');
+        if (isOffline) {
+          if (!el) {
+            el = document.createElement('div');
+            el.id = 'aiaonOfflineBanner';
+            el.setAttribute('role', 'alert');
+            el.className = 'fixed top-2 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-24px)] max-w-md rounded-2xl border border-rose-300 bg-rose-50/95 backdrop-blur-md text-rose-900 px-3.5 py-2 text-xs font-bold shadow-lg flex items-center justify-center gap-2 text-center';
+            el.innerHTML = '<span aria-hidden="true">📡</span><span>อินเทอร์เน็ตขาดการเชื่อมต่อชั่วคราว — คำตอบยังอยู่ครบ รอสัญญาณกลับมาเพื่อส่งต่อครับ</span>';
+            document.body.appendChild(el);
+          }
+        } else {
+          if (el) el.remove();
+          if (typeof showToast === 'function') showToast('🟢 เชื่อมต่ออินเทอร์เน็ตกลับมาแล้ว ซ้อมต่อได้เลยครับ!', 'info');
+        }
+      }
+
+      window.addEventListener('offline', () => showOfflineBanner(true));
+      window.addEventListener('online', () => showOfflineBanner(false));
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        document.addEventListener('DOMContentLoaded', () => showOfflineBanner(true));
+      }
+    })();
+
+  
+    // === QA TASK 7: BACK BUTTON (popstate), KEYBOARD SHORTCUTS (1-5, Enter, B) ===
+    (function initAppGradeNavAndKeys() {
+      if (window.__aiaonAppGradeUxInit) return;
+      window.__aiaonAppGradeUxInit = true;
+
+      // 1) History pushState / popstate wrapper for switchTab
+      if (typeof window.switchTab === 'function') {
+        const origSwitchTab = window.switchTab;
+        const defaultTab = document.getElementById('tab-home') ? 'home' : 'lobby';
+        try {
+          if (!history.state || !history.state.aiaonTab) {
+            history.replaceState({ aiaonTab: defaultTab }, '', window.location.pathname + window.location.search);
+          }
+        } catch (_) {}
+
+        window.switchTab = function (tabName) {
+          const res = origSwitchTab.apply(this, arguments);
+          try {
+            if (!window.__aiaonFromPopstate && tabName && (!history.state || history.state.aiaonTab !== tabName)) {
+              history.pushState({ aiaonTab: tabName }, '', window.location.pathname + window.location.search + '#' + tabName);
+            }
+          } catch (_) {}
+          return res;
+        };
+
+        window.addEventListener('popstate', function (ev) {
+          const targetTab = (ev.state && ev.state.aiaonTab) || defaultTab;
+          window.__aiaonFromPopstate = true;
+          try {
+            origSwitchTab(targetTab);
+          } catch (_) {} finally {
+            window.__aiaonFromPopstate = false;
+          }
+        });
+      }
+
+      // 2) Desktop Keyboard Shortcuts in Quiz Tab: 1-5 select choice, Enter/ArrowRight next, B bookmark
+      document.addEventListener('keydown', function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+
+        // Skip if any modal is open
+        const modals = ['mockModal', 'proModal', 'profileModal', 'bossRaidModal', 'battleModal', 'askAiModal'];
+        for (const mid of modals) {
+          const m = document.getElementById(mid);
+          if (m && !m.classList.contains('hidden')) return;
+        }
+        const tabQuiz = document.getElementById('tab-quiz');
+        if (!tabQuiz || tabQuiz.classList.contains('hidden')) return;
+
+        // Keys 1-5: click visible choice button by display order
+        if (e.key >= '1' && e.key <= '5') {
+          const idx = parseInt(e.key, 10) - 1;
+          const container = document.getElementById('optionsContainer');
+          if (!container) return;
+          const btns = Array.from(container.querySelectorAll('button:not([disabled])'));
+          if (btns[idx]) {
+            e.preventDefault();
+            btns[idx].click();
+          }
+          return;
+        }
+
+        // Enter or ArrowRight: next question when already answered
+        if (e.key === 'Enter' || e.key === 'ArrowRight') {
+          const fb = document.getElementById('aiFeedbackBox');
+          if (fb && !fb.classList.contains('hidden') && typeof window.nextQuestion === 'function') {
+            e.preventDefault();
+            window.nextQuestion();
+          }
+          return;
+        }
+
+        // Key B: toggle bookmark
+        if (e.key === 'b' || e.key === 'B') {
+          const bm = document.getElementById('btnBookmarkQuestion');
+          if (bm) {
+            e.preventDefault();
+            bm.click();
+          }
+        }
+      });
+    })();
+
   </script>
   <script src="/brand/arena-spotlight-tour.js?v=2"></script>
 
