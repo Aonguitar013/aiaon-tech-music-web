@@ -18,17 +18,17 @@ export const runtime = "nodejs";
 const FAIR_PLAY_MAX_HINTS = 1; // Fair Play: 1 hint per match for everyone (Guest/Free/PRO)
 
 const DEFAULT_QUESTION_COUNT = 5;
-const DEFAULT_TIME_LIMIT_SEC = 15;
-const REVEAL_BUFFER_MS = 2000;        // Pre-load Fair Sync buffer before revealing each question
-const INITIAL_VS_SPLASH_MS = 1500;    // Shared VS splash duration before Q1 Pre-load countdown
-const AUTO_ADVANCE_REVIEW_MS = 2500;  // Brief explanation display duration before auto-advance
+const DEFAULT_TIME_LIMIT_SEC = 30;
+const REVEAL_BUFFER_MS = 2000;        // Pre-load Fair Sync buffer
+const INITIAL_VS_SPLASH_MS = 1500;    // Shared VS splash duration before Q1
+const AUTO_ADVANCE_REVIEW_MS = 6000;  // 6s explanation display duration before auto-advance (with Skip button)
 const ANSWER_NETWORK_GRACE_MS = 2000; // Extra network grace window for in-flight answers
 const ROUND_TIMEOUT_GRACE_MS = 2500;  // Auto-resolve missing player if disconnected/tab closed
 const MAX_CAS_RETRIES = 4;            // Optimistic Concurrency Control retry attempts
 
 interface RoomMatchSettings {
   questionCount: 5 | 10 | 15;
-  timeLimitSec: 10 | 15 | 25;
+  timeLimitSec: 20 | 30 | 45;
   difficulty: "normal" | "traps";
   allowHint: boolean;
 }
@@ -114,7 +114,7 @@ function normalizeMatchSettings(raw: unknown): RoomMatchSettings {
   const qNum = Number(obj.questionCount);
   const questionCount: 5 | 10 | 15 = qNum === 10 ? 10 : qNum === 15 ? 15 : DEFAULT_QUESTION_COUNT;
   const tNum = Number(obj.timeLimitSec);
-  const timeLimitSec: 10 | 15 | 25 = tNum === 10 ? 10 : tNum === 25 ? 25 : DEFAULT_TIME_LIMIT_SEC;
+  const timeLimitSec: 20 | 30 | 45 = tNum === 20 ? 20 : tNum === 45 ? 45 : DEFAULT_TIME_LIMIT_SEC;
   const difficulty: "normal" | "traps" = obj.difficulty === "traps" ? "traps" : "normal";
   const allowHint = obj.allowHint === false ? false : true;
   return { questionCount, timeLimitSec, difficulty, allowHint };
@@ -130,11 +130,10 @@ function getRoundEntry(
   idx: number
 ): { host?: RoundAnswerEntry; guest?: RoundAnswerEntry } | undefined {
   const v = answers[String(idx)];
-  if (!v || typeof v !== "object" || "questionCount" in v || "host" in v === false && "guest" in v === false) {
-    // Allow empty round object if already initialized, reject _settings/_hints
-    if (v && typeof v === "object" && !("questionCount" in v) && !Array.isArray((v as RoomHintsMap).host) && !Array.isArray((v as RoomHintsMap).guest)) {
-      return v as { host?: RoundAnswerEntry; guest?: RoundAnswerEntry };
-    }
+  if (!v || typeof v !== "object" || "questionCount" in v) {
+    return undefined;
+  }
+  if (Array.isArray((v as RoomHintsMap).host) || Array.isArray((v as RoomHintsMap).guest)) {
     return undefined;
   }
   return v as { host?: RoundAnswerEntry; guest?: RoundAnswerEntry };
@@ -422,6 +421,29 @@ function buildClientSnapshot(room: BattleRoomRow, playerId: string) {
         }
       : null;
 
+  const reviewItems =
+    room.status === "finished"
+      ? qs.map((q, idx) => {
+          const r = getRoundEntry(answers, idx);
+          const mine = r?.[role];
+          return {
+            index: idx + 1,
+            questionId: q.id,
+            category: q.category,
+            subject: q.subject,
+            question: q.question,
+            options: q.options,
+            picked: mine?.picked ?? null,
+            answerIndex: q.answerIndex,
+            isCorrect: Boolean(mine?.correct),
+            points: mine?.points ?? 0,
+            elapsedMs: mine?.elapsedMs ?? settings.timeLimitSec * 1000,
+            legalRef: q.legalRef,
+            aiExplanation: q.aiExplanation,
+          };
+        })
+      : [];
+
   const myHintsList = answers._hints?.[role] || [];
   const oppHintsList = answers._hints?.[oppRole] || [];
   const myHintsUsed = Array.isArray(myHintsList) ? myHintsList.length : 0;
@@ -487,6 +509,7 @@ function buildClientSnapshot(room: BattleRoomRow, playerId: string) {
     oppCurrentPoints: bothAnsweredCurrent && oppRound ? oppRound.points : null,
     bothAnsweredCurrent,
     currentReview,
+    reviewItems,
     questions: room.status !== "waiting" ? qs.map(stripAnswer) : [],
   };
 }
@@ -703,8 +726,8 @@ export async function POST(req: NextRequest) {
       const guestName = sanitizeName(body.playerName, "ผู้ท้าชิง ม.4");
       const guestDiv = Math.max(1, Math.min(5, Math.floor(Number(body.playerDiv) || 5)));
 
-      // Schedule Q1 revealAt = now + VS splash (1500ms) + Fair Sync buffer (2000ms)
-      const q1RevealAt = new Date(Date.now() + INITIAL_VS_SPLASH_MS + REVEAL_BUFFER_MS).toISOString();
+      // Schedule Q1 revealAt = now + VS splash (1500ms) — zero extra lock delay
+      const q1RevealAt = new Date(Date.now() + INITIAL_VS_SPLASH_MS).toISOString();
 
       const { data: updated, error: updErr } = await admin
         .from("m4pro_battle_rooms")
@@ -875,12 +898,6 @@ export async function POST(req: NextRequest) {
 
         // Server-Authoritative elapsed time from revealAt
         const rawServerElapsed = nowMs - revealAtMs;
-        if (qIndex === latest.current_q && rawServerElapsed < -350 && selectedIndex !== null) {
-          return NextResponse.json(
-            { ok: false, error: "ยังไม่ถึงเวลาเปิดโจทย์ กรุณารอสัญญาณเริ่มพร้อมกันครับ" },
-            { status: 400 }
-          );
-        }
 
         // Reject answers arriving past timeLimit + network grace (count as timeout)
         const timedOutOnServer =
@@ -1035,7 +1052,7 @@ export async function POST(req: NextRequest) {
         fromQ < roomQCount - 1 &&
         bothReady
       ) {
-        const nextRevealAt = new Date(Date.now() + REVEAL_BUFFER_MS).toISOString();
+        const nextRevealAt = new Date().toISOString();
         const { data: updated } = await admin
           .from("m4pro_battle_rooms")
           .update({
@@ -1086,7 +1103,7 @@ export async function POST(req: NextRequest) {
 
         if (nextHostRematch && nextGuestRematch) {
           const rematchRevealAt = new Date(
-            Date.now() + INITIAL_VS_SPLASH_MS + REVEAL_BUFFER_MS
+            Date.now() + INITIAL_VS_SPLASH_MS
           ).toISOString();
           patch = {
             status: "playing",

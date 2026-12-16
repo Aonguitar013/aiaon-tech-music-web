@@ -22,7 +22,7 @@ export const runtime = "nodejs";
 
 const FREE_DAILY_TICKETS = 3;
 const BATTLE_QUESTION_COUNT = 5;
-const QUESTION_TIME_LIMIT_MS = 15_000;
+const QUESTION_TIME_LIMIT_MS = 30_000;
 const TIME_BOOST_EXTRA_MS = 10_000;
 const TIME_BOOST_MAX_PER_MATCH = 2;
 const FAIR_PLAY_HINTS_MAX = 1; // Fair Play: everyone gets 1 hint per match
@@ -166,6 +166,7 @@ interface OpponentStep {
 interface MatchTokenPayload {
   mid?: string;
   uid: string;
+  isGuestTrial?: boolean;
   qIds: number[];
   oppName: string;
   oppDiv: number;
@@ -414,13 +415,13 @@ function buildGhostOpponent(playerDiv: number, qs: M4Question[]) {
   const roster = GHOST_OPPONENTS_BY_DIV[oppDiv] || GHOST_OPPONENTS_BY_DIV[5];
   const pick = roster[Math.floor(Math.random() * roster.length)];
 
-  // 5-Tier AI Accuracy & Speed Scaling + Fair Combo & Final Round x2
+  // 5-Tier AI Accuracy & Speed Scaling + Fair Combo & Final Round x2 (30s calibrated)
   const aiProfileByDiv: Record<number, { acc: number; minMs: number; maxMs: number }> = {
-    5: { acc: 0.55, minMs: 4500, maxMs: 12500 },
-    4: { acc: 0.64, minMs: 3900, maxMs: 11000 },
-    3: { acc: 0.73, minMs: 3200, maxMs: 9400 },
-    2: { acc: 0.82, minMs: 2400, maxMs: 7600 },
-    1: { acc: 0.90, minMs: 1800, maxMs: 6000 },
+    5: { acc: 0.55, minMs: 8500, maxMs: 24000 },
+    4: { acc: 0.64, minMs: 7000, maxMs: 20500 },
+    3: { acc: 0.73, minMs: 5800, maxMs: 17500 },
+    2: { acc: 0.82, minMs: 4600, maxMs: 14500 },
+    1: { acc: 0.90, minMs: 3600, maxMs: 11500 },
   };
   const aiCfg = aiProfileByDiv[oppDiv] ?? aiProfileByDiv[5];
 
@@ -605,7 +606,61 @@ export async function POST(req: NextRequest) {
     // ACTION 1: START 1v1 BATTLE MATCH (5 Questions — Random or Friend Challenge)
     // =====================================================
     if (action === "start") {
+      const subject = String(body.subject || "all").trim();
+      const wantShield = Boolean(body.useShield);
+      const rawChallengeCode = String(body.challengeCode || "").trim();
+      const wantGuestTrial = Boolean(body.guestTrial) && !rawChallengeCode;
+
       if (!user) {
+        if (wantGuestTrial) {
+          const pool = getPoolBySubject(subject);
+          const selected = selectQuestionsByDivision(pool, 5).slice(0, 3);
+          if (selected.length < 3) {
+            return NextResponse.json({ ok: false, error: "คลังข้อสอบในหมวดนี้ไม่เพียงพอ" }, { status: 500 });
+          }
+          const opponentInfo = buildGhostOpponent(5, selected);
+          const tokenPayload: MatchTokenPayload = {
+            mid: crypto.randomUUID(),
+            uid: "guest_trial",
+            isGuestTrial: true,
+            qIds: selected.map((q) => q.id),
+            oppName: opponentInfo.name,
+            oppDiv: opponentInfo.div,
+            oppAvatar: opponentInfo.avatar,
+            oppSteps: opponentInfo.steps,
+            useShield: false,
+            createdAt: Date.now(),
+          };
+          const matchToken = signMatchToken(tokenPayload);
+          return NextResponse.json(
+            {
+              ok: true,
+              isGuestTrial: true,
+              serverNow: Date.now(),
+              autoAdvanceMs: 6000,
+              matchToken,
+              timeLimitMs: QUESTION_TIME_LIMIT_MS,
+              timeBoostExtraMs: TIME_BOOST_EXTRA_MS,
+              timeBoostMaxPerMatch: 1,
+              timeBoostsBag: 0,
+              maxTimeBoosts: getMaxTimeBoosts(false),
+              finalRoundMultiplier: FINAL_ROUND_MULTIPLIER,
+              useShield: false,
+              hintsMax: FAIR_PLAY_HINTS_MAX,
+              pollsMax: FAIR_PLAY_POLLS_MAX,
+              opponent: {
+                name: opponentInfo.name,
+                avatar: opponentInfo.avatar,
+                div: opponentInfo.div,
+                tier: opponentInfo.tier,
+                isFriendChallenge: false,
+                answerTimesMs: opponentInfo.steps.map((s) => s.elapsedMs),
+              },
+              questions: selected.map(stripAnswer),
+            },
+            { headers: { "Cache-Control": "no-store" } }
+          );
+        }
         return NextResponse.json(
           {
             ok: false,
@@ -615,9 +670,6 @@ export async function POST(req: NextRequest) {
           { status: 401 }
         );
       }
-      const subject = String(body.subject || "all").trim();
-      const wantShield = Boolean(body.useShield);
-      const rawChallengeCode = String(body.challengeCode || "").trim();
       const battleState = normalizeBattleState(profileStats, isPro);
 
       if (!isPro && battleState.ticketsUsed >= FREE_DAILY_TICKETS) {
@@ -644,7 +696,7 @@ export async function POST(req: NextRequest) {
           return NextResponse.json({ ok: false, error: "ไม่พบชุดข้อสอบในคำท้าดวลนี้" }, { status: 404 });
         }
         const friendSteps: OpponentStep[] = selected.map((q, i) => {
-          const pts = Math.max(0, Math.min(1000, Number(ch.p[i]) || 0));
+          const pts = Math.max(0, Math.min(2400, Number(ch.p[i]) || 0));
           const elapsedMs = Math.max(400, Math.min(QUESTION_TIME_LIMIT_MS, Number(ch.t[i]) || 6000));
           const correct = pts > 0;
           return {
@@ -720,7 +772,7 @@ export async function POST(req: NextRequest) {
         {
           ok: true,
           serverNow: Date.now(),
-          autoAdvanceMs: 2500,
+          autoAdvanceMs: 6000,
           matchToken,
           timeLimitMs: QUESTION_TIME_LIMIT_MS,
           timeBoostExtraMs: TIME_BOOST_EXTRA_MS,
@@ -1036,6 +1088,21 @@ export async function POST(req: NextRequest) {
       const playerPointsArr: number[] = [];
       const myTimeline: Array<{ q: number; answered: boolean; correct: boolean; timedOut: boolean; points: number; elapsedMs: number }> = [];
       const oppTimeline: Array<{ q: number; answered: boolean; correct: boolean; timedOut: boolean; points: number; elapsedMs: number }> = [];
+      const reviewItems: Array<{
+        index: number;
+        questionId: number;
+        category: string;
+        subject: string;
+        question: string;
+        options: [string, string, string, string];
+        picked: number | null;
+        answerIndex: number;
+        isCorrect: boolean;
+        points: number;
+        elapsedMs: number;
+        legalRef: string;
+        aiExplanation: M4Question["aiExplanation"];
+      }> = [];
 
       for (let i = 0; i < token.qIds.length; i++) {
         const qId = token.qIds[i];
@@ -1073,25 +1140,42 @@ export async function POST(req: NextRequest) {
         const ok = sel !== null && sel === q.answerIndex;
         const isFinalRound = i === token.qIds.length - 1;
         const roundMult = isFinalRound ? FINAL_ROUND_MULTIPLIER : 1;
+        let roundPts = 0;
         if (ok) {
           currentCombo += 1;
           if (currentCombo > maxCombo) maxCombo = currentCombo;
           const bonus = getComboBonus(currentCombo);
           totalComboBonus += bonus * roundMult;
           const basePts = computeSpeedPoints(true, elapsed, extraMs);
-          const pts = basePts > 0 ? (basePts + bonus) * roundMult : 0;
+          roundPts = basePts > 0 ? (basePts + bonus) * roundMult : 0;
           playerTimes.push(elapsed);
-          playerPointsArr.push(pts);
+          playerPointsArr.push(roundPts);
           playerCorrect++;
-          playerScore += pts;
+          playerScore += roundPts;
           if (fastestMs === null || elapsed < fastestMs) fastestMs = elapsed;
-          myTimeline.push({ q: i + 1, answered: true, correct: true, timedOut: false, points: pts, elapsedMs: elapsed });
+          myTimeline.push({ q: i + 1, answered: true, correct: true, timedOut: false, points: roundPts, elapsedMs: elapsed });
         } else {
           currentCombo = 0;
           playerTimes.push(elapsed);
           playerPointsArr.push(0);
           myTimeline.push({ q: i + 1, answered: true, correct: false, timedOut: sel === null, points: 0, elapsedMs: elapsed });
         }
+
+        reviewItems.push({
+          index: i + 1,
+          questionId: q.id,
+          category: q.category,
+          subject: q.subject,
+          question: q.question,
+          options: q.options,
+          picked: sel,
+          answerIndex: q.answerIndex,
+          isCorrect: ok,
+          points: roundPts,
+          elapsedMs: elapsed,
+          legalRef: q.legalRef,
+          aiExplanation: q.aiExplanation,
+        });
       }
       const totalQ = Math.max(1, token.qIds.length);
       const matchStats = {
@@ -1232,19 +1316,33 @@ export async function POST(req: NextRequest) {
         .trim()
         .slice(0, 18);
 
-      const challengeCode = signChallengeCode({
-        n: rawPlayerName || "นักดวล ม.4",
-        d: nextDiv.div,
-        q: token.qIds,
-        t: playerTimes,
-        p: playerPointsArr,
-        s: playerScore,
-        ts: Math.floor(Date.now() / 1000),
-      });
+      const isGuestTrial = Boolean(token.isGuestTrial) || !user;
+      const virtualRpEarned = isGuestTrial
+        ? outcome === "win"
+          ? 25
+          : outcome === "draw"
+            ? 10
+            : 5
+        : 0;
+
+      const challengeCode =
+        !isGuestTrial && token.qIds.length === BATTLE_QUESTION_COUNT
+          ? signChallengeCode({
+              n: rawPlayerName || "นักดวล ม.4",
+              d: nextDiv.div,
+              q: token.qIds,
+              t: playerTimes,
+              p: playerPointsArr,
+              s: playerScore,
+              ts: Math.floor(Date.now() / 1000),
+            })
+          : "";
 
       return NextResponse.json(
         {
           ok: true,
+          isGuestTrial,
+          virtualRpEarned,
           outcome,
           playerScore,
           playerCorrect,
@@ -1262,6 +1360,7 @@ export async function POST(req: NextRequest) {
           nextDiv,
           challengeCode,
           matchStats,
+          reviewItems,
           battle: {
             ...nextBattle,
             ticketsLeft: isPro ? 999 : Math.max(0, FREE_DAILY_TICKETS - nextBattle.ticketsUsed),

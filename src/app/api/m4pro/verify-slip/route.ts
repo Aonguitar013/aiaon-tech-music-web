@@ -13,24 +13,45 @@ import {
 } from "@/utils/m4pro/quotaCookie";
 
 const PLAN_CONFIG = {
+  pro_99: {
+    amount: 99,
+    addDays: 30,
+    title: "M4Pro PRO 30 วัน (ปลดล็อกไม่อั้น 5 วิชาหลัก + ห้องสอบจำลอง + AI 30 ครั้ง/วัน)",
+    creditsBonus: 0,
+    unlockPro: true,
+  },
+  pro_199: {
+    amount: 199,
+    addDays: 90,
+    title: "M4Pro PRO 90 วัน — แพ็กเกจยอดนิยม คุ้มสุด! (ปลดล็อกไม่อั้น 5 วิชาหลัก + ห้องสอบจำลอง + AI 30 ครั้ง/วัน)",
+    creditsBonus: 0,
+    unlockPro: true,
+  },
+  pro_399: {
+    amount: 399,
+    addDays: 365,
+    title: "M4Pro PRO 365 วัน (ซ้อมยาวตลอดปีสอบเข้า ม.4 + ห้องสอบจำลอง + AI 30 ครั้ง/วัน)",
+    creditsBonus: 0,
+    unlockPro: true,
+  },
   pro_129: {
     amount: 129,
     addDays: 30,
-    title: "M4Pro PRO 30 วัน (ปลดล็อกไม่อั้น 5 วิชาหลัก + ห้องสอบจำลอง + AI 30 ครั้ง/วัน)",
+    title: "M4Pro PRO 30 วัน (Legacy)",
     creditsBonus: 0,
     unlockPro: true,
   },
   pro_249: {
     amount: 249,
     addDays: 90,
-    title: "M4Pro PRO 90 วัน — แพ็กเกจแนะนำ คุ้มสุด! (ปลดล็อกไม่อั้น + ห้องสอบจำลอง + AI 30 ครั้ง/วัน)",
+    title: "M4Pro PRO 90 วัน (Legacy)",
     creditsBonus: 0,
     unlockPro: true,
   },
   pro_499: {
     amount: 499,
     addDays: 365,
-    title: "M4Pro PRO 365 วัน (ซ้อมยาวตลอดปีสอบเข้า ม.4 + ห้องสอบจำลอง + AI 30 ครั้ง/วัน)",
+    title: "M4Pro PRO 365 วัน (Legacy)",
     creditsBonus: 0,
     unlockPro: true,
   },
@@ -88,7 +109,7 @@ export async function POST(req: NextRequest) {
           success: false,
           verified: false,
           status: "invalid_plan",
-          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือกแพ็กเกจ 129 ฿, 249 ฿ หรือ 499 ฿ ใหม่อีกครั้งครับ",
+          error: "ไม่พบแพ็กเกจที่เลือก กรุณาเลือกแพ็กเกจ 99 ฿ (30 วัน), 199 ฿ (90 วัน) หรือ 399 ฿ (365 วัน) ใหม่อีกครั้งครับ",
         },
         { status: 400 }
       );
@@ -175,7 +196,8 @@ export async function POST(req: NextRequest) {
       }
 
       const today = getThaiDateKey();
-      const { data: existing } = await supabase
+      const dbWriter = getM4ProAdminWriter(supabase);
+      const { data: existing } = await dbWriter
         .from("m4pro_profiles")
         .select("is_pro, credits, display_name, stats_json")
         .eq("user_id", user.id)
@@ -202,7 +224,6 @@ export async function POST(req: NextRequest) {
       }
       const nextStatsJson = baseStatsJson;
 
-      const dbWriter = getM4ProAdminWriter(supabase);
       if (existing) {
         const { error: updateErr } = await dbWriter
           .from("m4pro_profiles")
@@ -265,6 +286,8 @@ export async function POST(req: NextRequest) {
         is_pro: nextIsPro,
         proExpiresAt: nextProExpiresAt,
         proDaysLeft,
+        pro_expires_at: nextProExpiresAt,
+        pro_days_left: proDaysLeft,
         addedDays: plan.addDays,
         credits: nextCredits,
         unlocked_majors: [],
