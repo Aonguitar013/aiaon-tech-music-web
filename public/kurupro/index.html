@@ -31,7 +31,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <!-- Compiled Static Tailwind CSS (Instant FCP/LCP, zero runtime JIT overhead) -->
-  <link rel="stylesheet" href="kurupro.css?v=3">
+  <link rel="stylesheet" href="kurupro.css?v=7">
 
   <style>
     html, body {
@@ -310,10 +310,13 @@
     }
 
     select.clean-select {
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      appearance: none;
-      background-image: none;
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      appearance: none !important;
+      background-image: none !important;
+    }
+    select.clean-select::picker-icon {
+      display: none;
     }
     select.clean-select::-ms-expand {
       display: none;
@@ -747,6 +750,213 @@
       border: 1px solid rgba(29, 78, 216, 0.16);
       box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.18);
     }
+
+    button, input, select, textarea {
+      font-family: 'Prompt', sans-serif;
+    }
+    .exam-tab-sub {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    [role="tab"][aria-selected="true"] .exam-tab-sub {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    @media (max-width: 1023px) {
+    }
+
+    /* 3D Floating Book & OMR 2B Mockup (Master UI Standard) */
+    .sn-book-stage {
+      perspective: 460px;
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sn-book-3d {
+      position: relative;
+      width: 50px;
+      height: 68px;
+      transform-style: preserve-3d;
+      transform: rotateY(-18deg) rotateX(4deg);
+      animation: snFloatBook 3.4s ease-in-out infinite;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    @media (min-width: 640px) {
+      .sn-book-3d {
+        width: 56px;
+        height: 76px;
+      }
+    }
+    .sn-book-3d-mini {
+      width: 34px;
+      height: 46px;
+    }
+    .group:hover .sn-book-3d {
+      animation-play-state: paused;
+      transform: rotateY(-5deg) rotateX(1deg) translateY(-4px) scale(1.07);
+    }
+    .sn-book-3d::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      left: -5px;
+      width: 6px;
+      background: linear-gradient(180deg, #1E3A8A 0%, #2563EB 55%, #1D4ED8 100%);
+      border-radius: 3px 0 0 3px;
+      transform: rotateY(-78deg) translateX(-1px);
+      transform-origin: right center;
+      box-shadow: inset 1px 0 2px rgba(255, 255, 255, 0.35);
+    }
+    .sn-book-3d-omr {
+      animation-delay: -1.7s;
+    }
+    .sn-book-3d-omr::before {
+      background: linear-gradient(180deg, #0F172A 0%, #B45309 55%, #D97706 100%);
+    }
+    .sn-book-shadow-omr {
+      animation-delay: -1.7s;
+      background: radial-gradient(ellipse at center, rgba(180, 83, 9, 0.28) 0%, transparent 72%);
+    }
+    .sn-book-sheen-omr {
+      animation-delay: -2.2s;
+    }
+    .sn-book-3d::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      right: -3px;
+      width: 4px;
+      background: repeating-linear-gradient(
+        to right,
+        #FFFFFF 0px,
+        #E2E8F0 1px,
+        #FFFFFF 2px
+      );
+      border-radius: 0 2px 2px 0;
+      border-right: 1px solid #CBD5E1;
+      transform: translateZ(-2px);
+    }
+    .sn-book-cover {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 3px 6px 6px 3px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.2);
+      box-shadow:
+        -3px 6px 14px rgba(15, 23, 42, 0.18),
+        inset 3px 0 6px rgba(15, 23, 42, 0.08);
+    }
+    .sn-book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .sn-book-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(255, 255, 255, 0.52) 48%,
+        transparent 68%
+      );
+      transform: translateX(-140%);
+      animation: snCoverSheen 4.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .sn-book-shadow {
+      width: 44px;
+      height: 7px;
+      margin-top: 4px;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(29, 78, 216, 0.28) 0%, transparent 72%);
+      animation: snShadowPulse 3.4s ease-in-out infinite;
+    }
+    .sn-book-shadow-mini {
+      width: 28px;
+      height: 5px;
+      margin-top: 3px;
+    }
+    @keyframes snFloatBook {
+      0%, 100% { transform: rotateY(-19deg) rotateX(4deg) translateY(0px); }
+      50% { transform: rotateY(-11deg) rotateX(2deg) translateY(-4.5px); }
+    }
+    @keyframes snShadowPulse {
+      0%, 100% { transform: scaleX(1); opacity: 0.72; }
+      50% { transform: scaleX(0.82); opacity: 0.36; }
+    }
+    @keyframes snCoverSheen {
+      0%, 58% { transform: translateX(-145%); }
+      88%, 100% { transform: translateX(155%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sn-book-3d,
+      .sn-book-shadow,
+      .sn-book-sheen,
+      .hero-prestige-sheen,
+      .hero-crest-float {
+        animation: none !important;
+      }
+    }
+
+    /* Executive Prestige Hero Rank Card (KuruPro Signature × Champagne Gold) */
+    .hero-prestige-card {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(253, 230, 138, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 88% 88%, rgba(37, 99, 235, 0.34) 0%, transparent 50%),
+        linear-gradient(148deg, #1D4ED8 0%, #1E3A8A 48%, #0F172A 100%) !important;
+      border: 1.5px solid rgba(253, 230, 138, 0.42) !important;
+      box-shadow:
+        0 18px 40px rgba(15, 23, 42, 0.22),
+        0 4px 14px rgba(212, 175, 55, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .hero-prestige-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-prestige-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        118deg,
+        transparent 30%,
+        rgba(253, 230, 138, 0.11) 48%,
+        rgba(255, 255, 255, 0.14) 51%,
+        transparent 68%
+      );
+      transform: translateX(-140%);
+      animation: heroPrestigeSheen 6.4s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-crest-float {
+      animation: heroCrestFloat 4s ease-in-out infinite;
+    }
+    @keyframes heroPrestigeSheen {
+      0%, 62% { transform: translateX(-140%); }
+      90%, 100% { transform: translateX(150%); }
+    }
+    @keyframes heroCrestFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
   </style>
 </head>
 <body class="bg-[#FAF8F5] text-[#1E293B] antialiased relative">
@@ -890,7 +1100,7 @@
             </div>
           </div>
         </div>
-        <button type="button" onclick="openBossRaid()" class="touch-btn flex-shrink-0 min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] border border-[#F59E0B]/60 whitespace-nowrap">
+        <button type="button" onclick="openBossRaid()" class="touch-btn group text-left bg-gradient-to-br from-[#FFFDF7] via-[#FFF7ED] to-[#FFEDD5]/80 hover:from-[#FFF7ED] hover:to-[#FED7AA]/75 border border-[#FDBA74]/90 hover:border-[#EA580C] rounded-2xl p-3.5 shadow-[0_4px_14px_rgba(234,88,12,0.08)] hover:shadow-[0_8px_20px_rgba(234,88,12,0.16)] transition-all">
           ⚔️ ตีบอสรับ +100 XP →
         </button>
       </div>
@@ -899,17 +1109,23 @@
       <div class="space-y-3.5 lg:grid lg:grid-cols-12 lg:gap-4 lg:space-y-0">
 
         <!-- ZONE 3: HERO RANK & TARGET SCHOOL STAGE -->
-        <div class="lg:col-span-5 bg-gradient-to-br from-[#1D4ED8] via-[#1E3A8A] to-[#0F172A] text-white rounded-3xl p-4 sm:p-5 shadow-md relative overflow-hidden flex flex-col justify-between">
-          <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none" aria-hidden="true"></div>
-          <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-[#F59E0B]/20 pointer-events-none" aria-hidden="true"></div>
+        <div class="lg:col-span-5 hero-prestige-card text-white rounded-3xl p-4 sm:p-5 relative overflow-hidden flex flex-col justify-between">
+          <!-- Metallic Champagne Gold Top Rim Accent -->
+          <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#B8860B] via-[#FDE68A] to-[#D4AF37] z-20" aria-hidden="true"></div>
+          <!-- Slow Luxury Champagne Sheen -->
+          <div class="hero-prestige-sheen" aria-hidden="true"></div>
+          <!-- Decorative Corner Watermark Crest -->
+          <div class="absolute -bottom-8 -right-8 w-40 h-40 rounded-full border border-[#FDE68A]/10 flex items-center justify-center pointer-events-none z-0" aria-hidden="true">
+            <div class="w-28 h-28 rounded-full border border-[#FDE68A]/10"></div>
+          </div>
 
           <div class="relative z-10">
             <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1 text-[11px] font-bold bg-white/15 px-2.5 py-1 rounded-full min-w-0 truncate">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white/10 backdrop-blur-md border border-[#FDE68A]/35 text-[#FEF9EB] px-2.5 py-1 rounded-full min-w-0 truncate shadow-2xs">
                 <span aria-hidden="true">🏛️</span>
                 <span id="lobbyTargetLabel" class="truncate">หลักสูตร ป.บัณฑิต วิชาชีพครู (วิชาครู 5 มาตรฐาน คุรุสภา)</span>
               </span>
-              <button type="button" onclick="openProfileModal()" class="touch-btn text-[11px] font-bold underline text-sky-100 hover:text-white flex-shrink-0 whitespace-nowrap">เปลี่ยนเป้า</button>
+              <button type="button" onclick="openProfileModal()" class="touch-btn text-[11px] font-semibold text-[#FDE68A] hover:text-white bg-white/5 hover:bg-white/15 border border-white/15 px-2.5 py-1 rounded-full flex-shrink-0 whitespace-nowrap transition-colors">เปลี่ยนเป้า</button>
             </div>
 
             <div class="mt-4 flex items-center gap-3.5">
@@ -930,24 +1146,39 @@
             </div>
 
             <!-- XP Progress Bar -->
-            <div class="mt-4 bg-black/20 rounded-2xl p-3">
+            <div class="mt-4 bg-black/25 backdrop-blur-sm border border-white/12 rounded-2xl p-3.5 shadow-inner">
               <div class="flex items-center justify-between text-[11px] font-bold gap-2">
                 <span id="lobbyHeroNextLabel" class="text-sky-50 truncate">อีก 120 XP ขึ้น ดาวรุ่งห้องเรียน</span>
                 <span id="lobbyHeroPctLabel" class="text-[#FDE68A] font-num tabular-nums flex-shrink-0">4%</span>
               </div>
               <div class="w-full bg-white/20 h-2 rounded-full mt-1.5 overflow-hidden">
-                <div id="lobbyHeroXpBar" class="bg-[#F59E0B] h-full rounded-full transition-all duration-500" style="width: 4%;"></div>
+                <div id="lobbyHeroXpBar" class="bg-gradient-to-r from-[#F59E0B] via-[#FDE68A] to-[#F59E0B] h-full rounded-full transition-all duration-500 shadow-[0_0_10px_rgba(253,230,138,0.5)]" style="width: 4%;"></div>
+              </div>
+            </div>
+            <!-- Executive Telemetry Strip -->
+            <div class="mt-3 grid grid-cols-3 gap-2">
+              <div class="bg-white/[0.07] border border-white/12 rounded-xl px-2.5 py-2 text-center">
+                <div class="text-[10px] text-white/75 font-medium">เกณฑ์ผ่าน</div>
+                <div class="text-xs font-bold text-[#FDE68A] mt-0.5 font-num">≥ 60%</div>
+              </div>
+              <div class="bg-white/[0.07] border border-white/12 rounded-xl px-2.5 py-2 text-center">
+                <div class="text-[10px] text-white/75 font-medium">คลังข้อสอบ</div>
+                <div class="text-xs font-bold text-white mt-0.5 font-num">300 ข้อ</div>
+              </div>
+              <div class="bg-white/[0.07] border border-white/12 rounded-xl px-2.5 py-2 text-center">
+                <div class="text-[10px] text-white/75 font-medium">สายไต่ยศ</div>
+                <div class="text-xs font-bold text-white mt-0.5">5 ระดับ</div>
               </div>
             </div>
           </div>
 
           <!-- Smart Retry Footer -->
-          <div class="relative z-10 mt-4 pt-3 border-t border-white/15 flex items-center justify-between gap-2">
+          <div class="relative z-10 mt-4 pt-3 border-t border-[#FDE68A]/20 flex items-center justify-between gap-2">
             <div class="text-xs min-w-0 truncate">
               <span class="text-sky-100">คลังจุดอ่อน:</span>
               <strong id="lobbySmartRetryText" class="text-white">พร้อมวิเคราะห์จุดอ่อน</strong>
             </div>
-            <button type="button" onclick="switchTab('weakness')" class="touch-btn flex-shrink-0 bg-white hover:bg-[#FEF3C7] text-[#1E3A8A] text-xs font-extrabold px-3 py-1.5 rounded-xl whitespace-nowrap transition-colors">
+            <button type="button" onclick="switchTab('weakness')" class="touch-btn flex-shrink-0 bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] hover:from-white hover:to-[#FEF3C7] text-[#0F172A] text-xs font-bold px-3.5 py-2 rounded-xl shadow-[0_4px_12px_rgba(253,230,138,0.28)] whitespace-nowrap transition-all">
               กราฟ & จุดอ่อน →
             </button>
           </div>
@@ -957,7 +1188,7 @@
         <div class="lg:col-span-7 flex flex-col gap-3">
 
           <!-- PRIMARY DUAL CTA: 1vs1 WITH AI ↔ 1vs1 WITH FRIEND (Golden Template V2.5 Prestige Foil) -->
-          <div id="tourTargetBattle" class="prestige-foil-card border-2 border-[#1D4ED8]/35 rounded-3xl p-4 sm:p-5 relative overflow-hidden space-y-3">
+          <div id="tourTargetBattle" class="bg-gradient-to-br from-[#FFFDF7] via-[#FEF9EF] to-[#FEF3C7]/80 border border-[#FCD34D] hover:border-[#F59E0B] rounded-3xl p-4 sm:p-5 relative overflow-hidden shadow-[0_6px_18px_rgba(245,158,11,0.12)] hover:shadow-[0_10px_26px_rgba(245,158,11,0.18)] transition-all space-y-3">
             <div class="space-y-1.5 min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/40 px-2.5 py-0.5 rounded-full">
@@ -992,7 +1223,7 @@
               <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">หัวใจ 3 ดวง ปราบบอสรับเหรียญตรา</p>
             </button>
 
-            <button type="button" id="tourTargetQuiz" onclick="switchTab('quiz')" class="touch-btn text-left editorial-card hover:border-[#1D4ED8] rounded-2xl p-3.5 transition-all">
+            <button type="button" id="tourTargetQuiz" onclick="switchTab('quiz')" class="touch-btn group text-left bg-gradient-to-br from-[#FFFDF7] via-[#F8FAFC] to-[#EFF6FF] hover:from-[#F0F9FF] hover:to-[#DBEAFE]/85 border border-[#93C5FD]/90 hover:border-[#2563EB] rounded-2xl p-3.5 shadow-[0_4px_14px_rgba(37,99,235,0.08)] hover:shadow-[0_8px_20px_rgba(37,99,235,0.16)] transition-all">
               <div class="flex items-center justify-between gap-1">
                 <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] text-lg sm:text-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">📚</span>
                 <span class="text-[10px] font-extrabold bg-[#EFF6FF] text-[#1E3A8A] px-2 py-0.5 rounded-full">300 ข้อ (Zero-Defect)</span>
@@ -1001,7 +1232,7 @@
               <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">ฝึกทีละข้อ เฉลย 4 มิติชี้จุดหลอก</p>
             </button>
 
-            <button type="button" id="tourTargetMock" onclick="openMockSetup()" class="touch-btn text-left editorial-card hover:border-[#1D4ED8] rounded-2xl p-3.5 transition-all">
+            <button type="button" id="tourTargetMock" onclick="openMockSetup()" class="touch-btn group text-left bg-gradient-to-br from-[#FFFDF7] via-[#ECFDF5]/85 to-[#D1FAE5]/70 hover:from-[#ECFDF5] hover:to-[#A7F3D0]/70 border border-[#6EE7B7]/90 hover:border-[#059669] rounded-2xl p-3.5 shadow-[0_4px_14px_rgba(5,150,105,0.08)] hover:shadow-[0_8px_20px_rgba(5,150,105,0.16)] transition-all">
               <div class="flex items-center justify-between gap-1">
                 <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] text-lg sm:text-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">⏱️</span>
                 <span class="text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 rounded-full">OMR 2B</span>
@@ -1010,7 +1241,7 @@
               <p class="text-[11px] text-[#475569] mt-0.5 leading-snug">Mock Exam จับเวลา (ล็อกอินฟรี 1 ชุด)</p>
             </button>
 
-            <button type="button" onclick="switchTab('quiz'); if(typeof switchExamPart==='function') switchExamPart('traps');" class="touch-btn text-left editorial-card hover:border-[#1D4ED8] rounded-2xl p-3.5 transition-all">
+            <button type="button" onclick="switchTab('quiz'); if(typeof switchExamPart==='function') switchExamPart('traps');" class="touch-btn group text-left bg-gradient-to-br from-[#FFFDF7] via-[#FFF1F2]/85 to-[#FFE4E6]/80 hover:from-[#FFF1F2] hover:to-[#FECDD3]/75 border border-[#FDA4AF]/90 hover:border-[#E11D48] rounded-2xl p-3.5 shadow-[0_4px_14px_rgba(225,29,72,0.08)] hover:shadow-[0_8px_20px_rgba(225,29,72,0.16)] transition-all">
               <div class="flex items-center justify-between gap-1">
                 <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FFF1F2] text-[#BE123C] text-lg sm:text-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">🎯</span>
                 <span class="text-[10px] font-extrabold bg-[#FFE4E6] text-[#9F1239] px-2 py-0.5 rounded-full">ปราบจุดหลอก</span>
@@ -1020,6 +1251,118 @@
             </button>
           </div>
         </div>
+      </div>
+
+      <!-- ZONE 4.5: 3D FLOATING SHOWCASE STRIP (Handwritten ShortNote Book + OMR 2B Mock Exam Sheet) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 lg:gap-3.5">
+        <!-- 3D Card 1: Handwritten ShortNote Book -->
+        <a id="lobbyShortnoteBanner" href="/arenas/kurupro/shortnote" class="touch-btn w-full bg-gradient-to-r from-[#FFFDF7] via-[#F8FAFC] to-[#EFF6FF] hover:from-[#FEF9EF] hover:to-[#DBEAFE]/70 border-[#93C5FD]/90 hover:border-[#1D4ED8] border rounded-2xl px-3.5 py-3 flex items-center justify-between gap-3 transition-all shadow-[0_4px_14px_rgba(15,23,42,0.08)] hover:shadow-[0_8px_22px_rgba(15,23,42,0.14)] group">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="sn-book-stage pl-1 pt-0.5" aria-hidden="true">
+              <div class="sn-book-3d">
+                <div class="sn-book-cover">
+                  <img src="/shortnotes/kurupro/page_01.webp" width="56" height="76" loading="lazy" decoding="async" alt="">
+                  <span class="sn-book-sheen"></span>
+                </div>
+              </div>
+              <span class="sn-book-shadow"></span>
+            </div>
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="inline-flex items-center gap-1 text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] px-2 py-0.5 rounded-full leading-none">✨ ชีตสรุปลายมือ 10 หน้า</span>
+                <span class="text-[10px] font-bold text-[#1D4ED8] leading-none">GoodNotes + A4</span>
+              </div>
+              <div class="text-xs sm:text-[13.5px] font-extrabold text-[#0F172A] leading-snug truncate">
+                วิชาครู 5 มาตรฐาน คุรุสภา จบเป๊ะทุกจุดหลอก!
+              </div>
+              <div class="text-[10px] sm:text-[11px] text-[#475569] font-medium truncate">
+                สรุปลัดครบ 5 มาตรฐาน • จรรยาบรรณ • วัดผล (ดูฟรี 2 หน้า)
+              </div>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-extrabold text-white bg-[#1D4ED8] group-hover:bg-[#1E3A8A] px-3 py-2 rounded-xl shadow-xs whitespace-nowrap flex-shrink-0 transition-colors">
+            <span>ดูฟรี</span>
+            <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+          </span>
+        </a>
+
+        <!-- 3D Card: OMR 2B Timed Mock Exam Sheet -->
+        <button type="button" id="lobbyMockExamBtn" onclick="openMockSetup()" class="touch-btn w-full text-left bg-gradient-to-r from-[#FFFDF7] via-[#FEF9EF] to-[#FEF3C7]/80 hover:from-[#FEF9EF] hover:to-[#FDE68A]/75 border border-[#FCD34D]/90 hover:border-[#D97706] rounded-2xl px-3.5 py-3 flex items-center justify-between gap-3 transition-all shadow-[0_4px_14px_rgba(217,119,6,0.10)] hover:shadow-[0_8px_22px_rgba(217,119,6,0.18)] group">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="sn-book-stage pl-1 pt-0.5" aria-hidden="true">
+              <div class="sn-book-3d sn-book-3d-omr">
+                <div class="sn-book-cover border-[#D97706]/30">
+                  <svg viewBox="0 0 56 76" width="56" height="76" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="56" height="76" fill="#FFFDF9"/>
+                    <rect width="56" height="13" fill="#0F172A"/>
+                    <rect y="13" width="56" height="2" fill="#F59E0B"/>
+                    <text x="6" y="9" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="5.5" font-weight="800" letter-spacing="0.4">OMR 2B</text>
+                    <rect x="37" y="4" width="14" height="5" rx="1.5" fill="#F59E0B"/>
+                    <text x="44" y="8" text-anchor="middle" fill="#0F172A" font-family="Inter, sans-serif" font-size="3.8" font-weight="800">EXAM</text>
+                    <rect x="2.5" y="19" width="3" height="2.2" rx="0.5" fill="#0F172A"/>
+                    <rect x="2.5" y="27" width="3" height="2.2" rx="0.5" fill="#0F172A"/>
+                    <rect x="2.5" y="35" width="3" height="2.2" rx="0.5" fill="#0F172A"/>
+                    <rect x="2.5" y="43" width="3" height="2.2" rx="0.5" fill="#0F172A"/>
+                    <rect x="2.5" y="51" width="3" height="2.2" rx="0.5" fill="#0F172A"/>
+                    <rect x="2.5" y="59" width="3" height="2.2" rx="0.5" fill="#0F172A"/>
+                    <rect x="8.5" y="18" width="43" height="6" rx="1.5" fill="#FEF3C7"/>
+                    <text x="17" y="22.5" text-anchor="middle" fill="#92400E" font-family="Prompt, sans-serif" font-size="4.3" font-weight="800">ก</text>
+                    <text x="26" y="22.5" text-anchor="middle" fill="#92400E" font-family="Prompt, sans-serif" font-size="4.3" font-weight="800">ข</text>
+                    <text x="35" y="22.5" text-anchor="middle" fill="#92400E" font-family="Prompt, sans-serif" font-size="4.3" font-weight="800">ค</text>
+                    <text x="44" y="22.5" text-anchor="middle" fill="#92400E" font-family="Prompt, sans-serif" font-size="4.3" font-weight="800">ง</text>
+                    <text x="10.5" y="30" fill="#64748B" font-family="Inter, sans-serif" font-size="4.2" font-weight="700">1</text>
+                    <circle cx="17" cy="28.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="26" cy="28.5" r="2.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.8"/>
+                    <circle cx="35" cy="28.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="44" cy="28.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <text x="10.5" y="38" fill="#64748B" font-family="Inter, sans-serif" font-size="4.2" font-weight="700">2</text>
+                    <circle cx="17" cy="36.5" r="2.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.8"/>
+                    <circle cx="26" cy="36.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="35" cy="36.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="44" cy="36.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <text x="10.5" y="46" fill="#64748B" font-family="Inter, sans-serif" font-size="4.2" font-weight="700">3</text>
+                    <circle cx="17" cy="44.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="26" cy="44.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="35" cy="44.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="44" cy="44.5" r="2.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.8"/>
+                    <text x="10.5" y="54" fill="#64748B" font-family="Inter, sans-serif" font-size="4.2" font-weight="700">4</text>
+                    <circle cx="17" cy="52.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="26" cy="52.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="35" cy="52.5" r="2.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.8"/>
+                    <circle cx="44" cy="52.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <text x="10.5" y="62" fill="#64748B" font-family="Inter, sans-serif" font-size="4.2" font-weight="700">5</text>
+                    <circle cx="17" cy="60.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="26" cy="60.5" r="2.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.8"/>
+                    <circle cx="35" cy="60.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="44" cy="60.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <line x1="8.5" y1="67" x2="51.5" y2="67" stroke="#CBD5E1" stroke-width="0.8"/>
+                    <text x="9" y="72.5" fill="#475569" font-family="Inter, sans-serif" font-size="4" font-weight="700">TIME • 60%</text>
+                    <rect x="38" y="68.5" width="13.5" height="5" rx="1.5" fill="#10B981"/>
+                    <text x="44.75" y="72.2" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="3.6" font-weight="800">PASS</text>
+                  </svg>
+                  <span class="sn-book-sheen sn-book-sheen-omr"></span>
+                </div>
+              </div>
+              <span class="sn-book-shadow sn-book-shadow-omr"></span>
+            </div>
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="inline-flex items-center gap-1 text-[10px] font-extrabold bg-[#0F172A] text-[#FDE68A] px-2 py-0.5 rounded-full leading-none">⏱️ กระดาษคำตอบ OMR 2B</span>
+                <span class="inline-flex items-center text-[10px] font-extrabold text-[#1E3A8A] bg-[#EFF6FF] border border-[#BFDBFE] px-1.5 py-0.5 rounded-full leading-none font-num tabular-nums whitespace-nowrap">300 ข้อ</span>
+              </div>
+              <div class="text-xs sm:text-[13.5px] font-extrabold text-[#0F172A] leading-snug truncate">
+                ห้องสอบจำลองจับเวลาเสมือนจริง
+              </div>
+              <div class="text-[10px] sm:text-[11px] text-[#78350F] font-medium truncate">
+                ฝนคำตอบจับเวลาจริง • ตรวจเกณฑ์ผ่าน 60% อัตโนมัติ
+              </div>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-extrabold bg-[#F59E0B] group-hover:bg-[#D97706] text-[#0F172A] px-3 py-2 rounded-xl shadow-xs whitespace-nowrap flex-shrink-0 transition-colors">
+            <span>ลองฟรี</span>
+            <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+          </span>
+        </button>
       </div>
 
       <!-- ZONE 5: 3-PART QUICK LAUNCH STRIP (วิชาครู 5 มาตรฐาน คุรุสภา) -->
@@ -1032,26 +1375,26 @@
           <button type="button" onclick="switchTab('quiz')" class="touch-btn hidden sm:inline-flex text-xs font-extrabold text-[#1D4ED8] hover:underline whitespace-nowrap">เปิดหน้าฝึกเต็ม →</button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <button type="button" onclick="launchLobbySubject('tgat1_english')" class="touch-btn p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#1D4ED8] text-left transition-all">
-            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
-              <span>🌐 M1 บริบทโลก/จรรยาบรรณ</span><span class="text-[#1D4ED8] text-[11px]">140 ข้อ</span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" onclick="launchLobbySubject('tgat1_english')" class="touch-btn p-3 rounded-2xl bg-gradient-to-br from-[#FFFDF7] to-[#EFF6FF] hover:from-[#F0F9FF] hover:to-[#DBEAFE]/85 border border-[#93C5FD]/90 hover:border-[#2563EB] shadow-[0_3px_10px_rgba(37,99,235,0.07)] hover:shadow-[0_6px_16px_rgba(37,99,235,0.14)] text-left transition-all">
+            <div class="flex items-center justify-between text-xs font-bold text-[#0F172A]">
+              <span>🌐 M1 บริบทโลก/จรรยาบรรณ</span><span class="text-[#1D4ED8] bg-white/85 border border-[#93C5FD]/70 px-1.5 py-0.5 rounded-full text-[10px] font-num">140 ข้อ</span>
             </div>
-            <div class="text-[11px] text-[#475569] mt-1">BANI • SDG 4 • 4Cs • จรรยาบรรณ 5×9 →</div>
+            <div class="text-[11px] text-[#1E3A8A]/75 font-medium mt-1.5">BANI • SDG 4 • 4Cs • จรรยาบรรณ 5×9 →</div>
           </button>
 
-          <button type="button" onclick="launchLobbySubject('tgat2_critical_logical')" class="touch-btn p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#1D4ED8] text-left transition-all">
-            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
-              <span>🧠 M2 จิตวิทยา/ให้คำปรึกษา</span><span class="text-[#1D4ED8] text-[11px]">140 ข้อ</span>
+          <button type="button" onclick="launchLobbySubject('tgat2_critical_logical')" class="touch-btn p-3 rounded-2xl bg-gradient-to-br from-[#FFFDF7] to-[#F5F3FF] hover:from-[#F5F3FF] hover:to-[#EDE9FE]/90 border border-[#C4B5FD]/90 hover:border-[#7C3AED] shadow-[0_3px_10px_rgba(124,58,237,0.07)] hover:shadow-[0_6px_16px_rgba(124,58,237,0.14)] text-left transition-all">
+            <div class="flex items-center justify-between text-xs font-bold text-[#0F172A]">
+              <span>🧠 M2 จิตวิทยา/ให้คำปรึกษา</span><span class="text-[#6D28D9] bg-white/85 border border-[#C4B5FD]/70 px-1.5 py-0.5 rounded-full text-[10px] font-num">140 ข้อ</span>
             </div>
-            <div class="text-[11px] text-[#475569] mt-1">Piaget • Vygotsky • Skinner • SDQ →</div>
+            <div class="text-[11px] text-[#5B21B6]/75 font-medium mt-1.5">Piaget • Vygotsky • Skinner • SDQ →</div>
           </button>
 
-          <button type="button" onclick="launchLobbySubject('tgat3_future_workforce')" class="touch-btn p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#1D4ED8] text-left transition-all">
-            <div class="flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
-              <span>💼 M3 หลักสูตร/ศาสตร์การสอน</span><span class="text-[#1D4ED8] text-[11px]">120 ข้อ</span>
+          <button type="button" onclick="launchLobbySubject('tgat3_future_workforce')" class="touch-btn p-3 rounded-2xl bg-gradient-to-br from-[#FFFDF7] to-[#FFF1F2] hover:from-[#FFF1F2] hover:to-[#FFE4E6]/90 border border-[#FDA4AF]/90 hover:border-[#E11D48] shadow-[0_3px_10px_rgba(225,29,72,0.07)] hover:shadow-[0_6px_16px_rgba(225,29,72,0.14)] text-left transition-all">
+            <div class="flex items-center justify-between text-xs font-bold text-[#0F172A]">
+              <span>💼 M3 หลักสูตร/ศาสตร์การสอน</span><span class="text-[#BE123C] bg-white/85 border border-[#FDA4AF]/70 px-1.5 py-0.5 rounded-full text-[10px] font-num">120 ข้อ</span>
             </div>
-            <div class="text-[11px] text-[#475569] mt-1">เฉลย 1.0 เต็ม + ชี้จุดตัดคะแนน 3 ช้อยส์ →</div>
+            <div class="text-[11px] text-[#9F1239]/75 font-medium mt-1.5">เฉลย 1.0 เต็ม + ชี้จุดตัดคะแนน 3 ช้อยส์ →</div>
           </button>
         </div>
       </div>
@@ -1123,15 +1466,18 @@
       <!-- COMPACT EXAM MODE & SUBJECT SELECTOR CARD (Above-the-Fold Optimized) -->
       <div class="editorial-card rounded-2xl p-2.5 space-y-2">
         <!-- Segmented Mode Switcher: KuruPro Quick Modes -->
-        <div class="grid grid-cols-3 gap-1 bg-[#FAF8F5] p-1 rounded-xl border border-[#E2E8F0]" role="tablist" aria-label="เลือกโหมดซ้อมสอบ วิชาครู คุรุสภา (5 มาตรฐาน)">
-          <button type="button" role="tab" aria-selected="true" id="modeBtn-all" onclick="switchExamPart('all')" class="touch-btn min-h-[44px] rounded-lg text-[11px] sm:text-xs font-extrabold bg-[#1D4ED8] text-white shadow-xs transition-all px-1 sm:px-1.5 whitespace-nowrap">
-            📚 <span class="sm:hidden">รวม 3 พาร์ท</span><span class="hidden sm:inline">รวม 3 พาร์ท วิชาครู 5 มาตรฐาน</span>
+        <div class="grid grid-cols-3 gap-1.5 bg-[#F1F5F9]/90 p-1.5 rounded-2xl border border-[#E2E8F0] shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)]" role="tablist" aria-label="เลือกโหมดซ้อมสอบ วิชาครู คุรุสภา (5 มาตรฐาน)">
+          <button type="button" role="tab" aria-selected="true" id="modeBtn-all" onclick="switchExamPart('all')" class="touch-btn min-h-[48px] rounded-xl bg-gradient-to-b from-[#1D4ED8] to-[#1E3A8A] text-white shadow-[0_4px_12px_rgba(29, 78, 216, 0.28)] ring-1 ring-inset ring-white/20 transition-all px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 whitespace-nowrap">
+            <span class="text-xs sm:text-[13px] font-semibold tracking-tight leading-none">รวม 3 พาร์ท</span>
+            <span class="exam-tab-sub text-[10px] font-medium px-1.5 py-0.5 rounded-full border border-transparent leading-none bg-white/20 text-white">300 ข้อ</span>
           </button>
-          <button type="button" role="tab" aria-selected="false" id="modeBtn-law" onclick="switchExamPart('law')" class="touch-btn min-h-[44px] rounded-lg text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1 sm:px-1.5 whitespace-nowrap">
-            🌐 M1 บริบทโลก/จรรยาบรรณ
+          <button type="button" role="tab" aria-selected="false" id="modeBtn-law" onclick="switchExamPart('law')" class="touch-btn min-h-[48px] rounded-xl text-[#334155] hover:bg-white/90 hover:text-[#0F172A] hover:shadow-2xs transition-all px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 whitespace-nowrap">
+            <span class="text-xs sm:text-[13px] font-semibold tracking-tight leading-none">M1 บริบทโลก</span>
+            <span class="exam-tab-sub text-[10px] font-medium px-1.5 py-0.5 rounded-full border border-[#E2E8F0] leading-none bg-white/80 text-[#64748B]">140 ข้อ</span>
           </button>
-          <button type="button" role="tab" aria-selected="false" id="modeBtn-traps" onclick="switchExamPart('traps')" class="touch-btn min-h-[44px] rounded-lg text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1 sm:px-1.5 whitespace-nowrap">
-            🎯 <span class="sm:hidden">จุดดักหลอก</span><span class="hidden sm:inline">ข้อสอบดักหลอก</span>
+          <button type="button" role="tab" aria-selected="false" id="modeBtn-traps" onclick="switchExamPart('traps')" class="touch-btn min-h-[48px] rounded-xl text-[#334155] hover:bg-white/90 hover:text-[#0F172A] hover:shadow-2xs transition-all px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 whitespace-nowrap">
+            <span class="text-xs sm:text-[13px] font-semibold tracking-tight leading-none">ดักหลอก</span>
+            <span class="exam-tab-sub text-[10px] font-medium px-1.5 py-0.5 rounded-full border border-[#E2E8F0] leading-none bg-white/80 text-[#64748B]">พลาดบ่อย</span>
           </button>
         </div>
 
@@ -1146,8 +1492,11 @@
           <span>เลือกพาร์ทสอบ วิชาครู คุรุสภา (5 มาตรฐาน) (ครบ 5 มาตรฐาน 300 ข้อ (Zero-Defect))</span>
         </label>
 
-        <div id="partASelectWrap">
-          <select id="categorySelect" onchange="setQuizCategory(this.value)" class="w-full min-h-[44px] bg-[#FAF8F5] hover:bg-white border border-[#CBD5E1] hover:border-[#1D4ED8] focus:border-[#1D4ED8] text-[#0F172A] font-medium text-xs sm:text-sm rounded-xl py-2 px-3 transition-all cursor-pointer">
+        <div id="partASelectWrap" class="relative flex items-center group">
+          <span class="pointer-events-none absolute left-2.5 w-7 h-7 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] flex items-center justify-center transition-colors" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
+          </span>
+          <select id="categorySelect" onchange="setQuizCategory(this.value)" class="clean-select appearance-none w-full min-h-[48px] bg-white hover:bg-[#FFFDF9] border border-[#CBD5E1] hover:border-[#1D4ED8] focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 text-[#0F172A] font-semibold text-xs sm:text-[13.5px] rounded-2xl py-2.5 pl-11 pr-10 shadow-[0_2px_8px_rgba(15,23,42,0.03)] transition-all cursor-pointer outline-none">
             <option value="all_subjects" id="opt-cat-all_subjects" selected>📚 รวมครบ 5 มาตรฐาน วิชาครู 5 มาตรฐาน (300 ข้อ (Zero-Defect))</option>
             <optgroup label="🎓 ซ้อมแยกพาร์ท วิชาครู 5 มาตรฐาน (พร้อมเฉลย 4 มิติชี้จุดหลอก)">
               <option value="tgat1_english" id="opt-cat-tgat1_english">🌐 M1 บริบทโลกและจรรยาบรรณ (140 ข้อ)</option>
@@ -1157,15 +1506,41 @@
             <option value="traps_core" id="opt-cat-traps_core">🎯 รวมข้อสอบดักจุดหลอก วิชาครู 5 มาตรฐาน ทั้งหมด</option>
             <option value="__drill__" id="opt-cat-drill" hidden>🎯 โหมดทบทวนเฉพาะบุคคล</option>
           </select>
+          <span class="pointer-events-none absolute right-2.5 w-6 h-6 rounded-full bg-[#F1F5F9] group-hover:bg-[#EFF6FF] text-[#475569] group-hover:text-[#1D4ED8] flex items-center justify-center transition-colors" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
         </div>
 
         <!-- Optional Contextual Handwritten ShortNote Banner (Decoupled — 10-Page Gallery Preview) -->
-        <a id="shortnoteContextBanner" href="/arenas/kurupro/shortnote" class="touch-btn w-full min-h-[44px] bg-[#FFFDF9] hover:bg-[#EFF6FF] border border-[#93C5FD] rounded-xl px-3 py-2 flex items-center justify-between gap-2 transition-all group">
-          <span class="flex items-center gap-1.5 min-w-0">
-            <span aria-hidden="true" class="text-sm leading-none flex-shrink-0">📝</span>
-            <span id="shortnoteContextText" class="text-[11px] sm:text-xs font-bold text-[#1D4ED8] truncate">ชีตสรุปลายมือ ใบประกอบวิชาชีพครู 10 หน้า (ดูชัดฟรี 2 หน้า + เบลอล็อก 8 หน้า)</span>
+        <!-- Optional Contextual Handwritten ShortNote Banner (3D Floating Book Mockup) -->
+        <a id="shortnoteContextBanner" href="/arenas/kurupro/shortnote" class="touch-btn w-full bg-gradient-to-r from-[#FFFDF7] via-[#F8FAFC] to-[#EFF6FF] hover:from-[#FEF9EF] hover:to-[#DBEAFE]/70 border-[#93C5FD]/90 hover:border-[#1D4ED8] border rounded-2xl px-3 py-2.5 flex items-center justify-between gap-3 transition-all shadow-[0_4px_14px_rgba(15,23,42,0.08)] hover:shadow-[0_8px_22px_rgba(15,23,42,0.14)] group">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="sn-book-stage pl-1 pt-0.5" aria-hidden="true">
+              <div class="sn-book-3d">
+                <div class="sn-book-cover">
+                  <img src="/shortnotes/kurupro/page_01.webp" width="56" height="76" loading="lazy" decoding="async" alt="">
+                  <span class="sn-book-sheen"></span>
+                </div>
+              </div>
+              <span class="sn-book-shadow"></span>
+            </div>
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="inline-flex items-center gap-1 text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] px-2 py-0.5 rounded-full leading-none">✨ ชีตสรุปลายมือ 10 หน้า</span>
+                <span class="text-[10px] font-bold text-[#1D4ED8] leading-none">GoodNotes + A4</span>
+              </div>
+              <div id="shortnoteContextText" class="text-xs sm:text-[13px] font-extrabold text-[#0F172A] leading-snug truncate">
+                วิชาครู 5 มาตรฐาน คุรุสภา จบเป๊ะทุกจุดหลอก!
+              </div>
+              <div class="text-[10px] sm:text-[11px] text-[#475569] font-medium truncate">
+                สรุปลัดครบ 5 มาตรฐาน • จรรยาบรรณ • วัดผล (ดูฟรี 2 หน้า)
+              </div>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-extrabold text-white bg-[#1D4ED8] group-hover:bg-[#1E3A8A] px-3 py-2 rounded-xl shadow-xs whitespace-nowrap flex-shrink-0 transition-colors">
+            <span>ดูฟรี</span>
+            <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
           </span>
-          <span class="text-[11px] font-extrabold text-[#1D4ED8] bg-[#EFF6FF] border border-[#93C5FD] px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0 group-hover:bg-[#1D4ED8] group-hover:text-white transition-colors">เปิดแกลเลอรี →</span>
         </a>
 
         <!-- ⚡ 5-QUESTION SPRINT LOOP BAR (Gamified Micro-Session) -->
@@ -1186,17 +1561,90 @@
           </div>
         </div>
 
-        <!-- Compact Summary + Mock Exam Action Row -->
-        <div class="flex items-center gap-2">
-          <span id="catQuestionCountBadge" class="min-h-[44px] inline-flex items-center justify-center text-xs font-bold text-[#1E3A8A] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 rounded-xl flex-shrink-0 font-num tabular-nums whitespace-nowrap">
-            300 ข้อ (Zero-Defect)
-          </span>
-          <span id="coreBankSummaryPill" class="sr-only">รวม 300 ข้อ (Zero-Defect)</span>
-          <button type="button" id="mockExamEntryBtn" onclick="openMockSetup()" class="touch-btn flex-1 min-h-[44px] bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] font-bold text-xs sm:text-sm py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 min-w-0">
-            <span aria-hidden="true" class="flex-shrink-0">⏱️</span>
-            <span class="truncate">ห้องสอบจำลองจับเวลา</span>
-            <span id="mockExamProTag" class="text-[11px] bg-[#F59E0B] text-[#0F172A] px-2 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0">ล็อกอิน · ลองฟรี</span>
-            <span id="mockExamUnlockedTag" class="hidden text-[11px] bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0">✓ พร้อมใช้</span>
+        <!-- Compact Summary + Mock Exam Action Card (3D Floating OMR 2B Sheet Mockup) -->
+        <div>
+          <span id="coreBankSummaryPill" class="sr-only">รวม 300 ข้อ</span>
+          <button type="button" id="mockExamEntryBtn" onclick="openMockSetup()" class="touch-btn w-full text-left bg-gradient-to-r from-[#FFFDF7] via-[#FEF9EF] to-[#FEF3C7]/80 hover:from-[#FEF9EF] hover:to-[#FDE68A]/75 border border-[#FCD34D]/90 hover:border-[#D97706] rounded-2xl px-3 py-2.5 flex items-center justify-between gap-3 transition-all shadow-[0_4px_14px_rgba(217,119,6,0.10)] hover:shadow-[0_8px_22px_rgba(217,119,6,0.18)] group">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="sn-book-stage pl-1 pt-0.5" aria-hidden="true">
+                <div class="sn-book-3d sn-book-3d-omr">
+                  <div class="sn-book-cover border-[#D97706]/30">
+                    <svg viewBox="0 0 56 76" width="56" height="76" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="56" height="76" fill="#FFFDF9"/>
+                    <rect width="56" height="13" fill="#0F172A"/>
+                    <rect y="13" width="56" height="2" fill="#F59E0B"/>
+                    <text x="6" y="9" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="5.5" font-weight="800" letter-spacing="0.4">OMR 2B</text>
+                    <rect x="37" y="4" width="14" height="5" rx="1.5" fill="#F59E0B"/>
+                    <text x="44" y="8" text-anchor="middle" fill="#0F172A" font-family="Inter, sans-serif" font-size="3.8" font-weight="800">EXAM</text>
+                    <rect x="2.5" y="19" width="3" height="2.2" rx="0.5" fill="#0F172A"/>
+                    <rect x="2.5" y="27" width="3" height="2.2" rx="0.5" fill="#0F172A"/>
+                    <rect x="2.5" y="35" width="3" height="2.2" rx="0.5" fill="#0F172A"/>
+                    <rect x="2.5" y="43" width="3" height="2.2" rx="0.5" fill="#0F172A"/>
+                    <rect x="2.5" y="51" width="3" height="2.2" rx="0.5" fill="#0F172A"/>
+                    <rect x="2.5" y="59" width="3" height="2.2" rx="0.5" fill="#0F172A"/>
+                    <rect x="8.5" y="18" width="43" height="6" rx="1.5" fill="#FEF3C7"/>
+                    <text x="17" y="22.5" text-anchor="middle" fill="#92400E" font-family="Prompt, sans-serif" font-size="4.3" font-weight="800">ก</text>
+                    <text x="26" y="22.5" text-anchor="middle" fill="#92400E" font-family="Prompt, sans-serif" font-size="4.3" font-weight="800">ข</text>
+                    <text x="35" y="22.5" text-anchor="middle" fill="#92400E" font-family="Prompt, sans-serif" font-size="4.3" font-weight="800">ค</text>
+                    <text x="44" y="22.5" text-anchor="middle" fill="#92400E" font-family="Prompt, sans-serif" font-size="4.3" font-weight="800">ง</text>
+                    <text x="10.5" y="30" fill="#64748B" font-family="Inter, sans-serif" font-size="4.2" font-weight="700">1</text>
+                    <circle cx="17" cy="28.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="26" cy="28.5" r="2.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.8"/>
+                    <circle cx="35" cy="28.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="44" cy="28.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <text x="10.5" y="38" fill="#64748B" font-family="Inter, sans-serif" font-size="4.2" font-weight="700">2</text>
+                    <circle cx="17" cy="36.5" r="2.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.8"/>
+                    <circle cx="26" cy="36.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="35" cy="36.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="44" cy="36.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <text x="10.5" y="46" fill="#64748B" font-family="Inter, sans-serif" font-size="4.2" font-weight="700">3</text>
+                    <circle cx="17" cy="44.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="26" cy="44.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="35" cy="44.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="44" cy="44.5" r="2.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.8"/>
+                    <text x="10.5" y="54" fill="#64748B" font-family="Inter, sans-serif" font-size="4.2" font-weight="700">4</text>
+                    <circle cx="17" cy="52.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="26" cy="52.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="35" cy="52.5" r="2.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.8"/>
+                    <circle cx="44" cy="52.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <text x="10.5" y="62" fill="#64748B" font-family="Inter, sans-serif" font-size="4.2" font-weight="700">5</text>
+                    <circle cx="17" cy="60.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="26" cy="60.5" r="2.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.8"/>
+                    <circle cx="35" cy="60.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <circle cx="44" cy="60.5" r="2.7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+                    <line x1="8.5" y1="67" x2="51.5" y2="67" stroke="#CBD5E1" stroke-width="0.8"/>
+                    <text x="9" y="72.5" fill="#475569" font-family="Inter, sans-serif" font-size="4" font-weight="700">TIME • 60%</text>
+                    <rect x="38" y="68.5" width="13.5" height="5" rx="1.5" fill="#10B981"/>
+                    <text x="44.75" y="72.2" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="3.6" font-weight="800">PASS</text>
+                  </svg>
+                    <span class="sn-book-sheen sn-book-sheen-omr"></span>
+                  </div>
+                </div>
+                <span class="sn-book-shadow sn-book-shadow-omr"></span>
+              </div>
+              <div class="min-w-0 flex-1 space-y-0.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="inline-flex items-center gap-1 text-[10px] font-extrabold bg-[#0F172A] text-[#FDE68A] px-2 py-0.5 rounded-full leading-none">⏱️ กระดาษคำตอบ OMR 2B</span>
+                  <span id="catQuestionCountBadge" class="inline-flex items-center text-[10px] font-extrabold text-[#1E3A8A] bg-[#EFF6FF] border border-[#BFDBFE] px-1.5 py-0.5 rounded-full leading-none font-num tabular-nums whitespace-nowrap">300 ข้อ</span>
+                </div>
+                <div class="text-xs sm:text-[13px] font-extrabold text-[#0F172A] leading-snug truncate">
+                  ห้องสอบจำลองจับเวลาเสมือนจริง
+                </div>
+                <div class="text-[10px] sm:text-[11px] text-[#78350F] font-medium truncate">
+                  ฝนคำตอบจับเวลาจริง • ตรวจเกณฑ์ผ่าน 60% อัตโนมัติ
+                </div>
+              </div>
+            </div>
+            <div class="flex-shrink-0">
+              <span id="mockExamProTag" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-extrabold bg-[#F59E0B] group-hover:bg-[#D97706] text-[#0F172A] px-3 py-2 rounded-xl shadow-xs whitespace-nowrap transition-colors">
+                <span>ลองฟรี</span>
+                <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+              </span>
+              <span id="mockExamUnlockedTag" class="hidden inline-flex items-center gap-1 text-[11px] sm:text-xs font-extrabold bg-emerald-600 group-hover:bg-emerald-700 text-white px-3 py-2 rounded-xl shadow-xs whitespace-nowrap transition-colors">
+                <span>✓ เข้าสอบ</span>
+                <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+              </span>
+            </div>
           </button>
         </div>
 
@@ -1349,6 +1797,20 @@
           </div>
         </div>
       </article>
+      <!-- ==================== STICKY NEXT-QUESTION ACTION BAR (Desktop: inline directly under exam sheet | Mobile: floating pill above nav) ==================== -->
+      <div id="stickyNextBar" class="hidden fixed bottom-[70px] left-3 right-3 max-w-lg mx-auto rounded-2xl border border-[#CBD5E1] bg-[#FFFDF7]/95 backdrop-blur-xl px-2.5 py-2 shadow-[0_8px_24px_rgba(15,23,42,0.12)] z-30 lg:static lg:inset-auto lg:w-full lg:max-w-none lg:mx-0 lg:px-3.5 lg:py-2.5 lg:bg-[#FFFDF7] lg:backdrop-blur-none lg:shadow-[0_6px_18px_rgba(15,23,42,0.05)]">
+        <div class="flex items-center justify-between gap-2">
+          <span id="stickyNextStatusBadge" class="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 flex-shrink-0 whitespace-nowrap min-h-[44px]">✓ ถูกต้อง</span>
+          <button type="button" id="stickyToggleBtn" onclick="toggleFeedbackQuestionView()" class="touch-btn flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#BFDBFE]/60 border-2 border-[#1D4ED8] text-[#1E3A8A] text-xs sm:text-sm font-extrabold shadow-xs whitespace-nowrap">
+            <span id="stickyToggleLabel">ดูคำถาม ↑</span>
+          </button>
+          <button type="button" id="stickyNextBtn" onclick="nextQuestion()" class="touch-btn min-h-[44px] bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-extrabold px-4 lg:px-5 py-2 rounded-xl flex items-center justify-center gap-1 shadow-sm flex-shrink-0 whitespace-nowrap">
+            <span id="stickyNextBtnText">ข้อถัดไป</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
       </div><!-- END LEFT COLUMN -->
 
       <!-- RIGHT COLUMN (Desktop 5/12 Sticky): 4-Dimension Tutor Feedback, VIP Perks & Trust -->
@@ -1438,9 +1900,24 @@
           </div>
 
           <!-- Optional Handwritten ShortNote Contextual Trigger -->
-          <a href="/arenas/kurupro/shortnote" class="mt-2.5 touch-btn w-full min-h-[40px] bg-[#F0F9FF] hover:bg-[#E0F2FE] border border-[#BAE6FD] rounded-xl px-3 py-2 flex items-center justify-between gap-2 transition-colors">
-            <span class="text-[11px] sm:text-xs font-bold text-[#0369A1] truncate">📝 อยากทวนสรุปลัดทั้งเรื่อง? เปิดชีตสรุปลายมือ 10 หน้า</span>
-            <span class="text-[11px] font-extrabold text-[#0284C7] whitespace-nowrap flex-shrink-0">ดูฟรี 2 หน้า →</span>
+          <!-- Optional Handwritten ShortNote Contextual Trigger (Mini 3D Floating Book) -->
+          <a href="/arenas/kurupro/shortnote" class="mt-3 touch-btn w-full bg-gradient-to-r from-[#FFFDF7] to-[#EFF6FF] hover:to-[#DBEAFE]/80 border-[#93C5FD] border rounded-2xl px-3 py-2 flex items-center justify-between gap-2.5 transition-all group shadow-2xs">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="sn-book-stage pl-0.5" aria-hidden="true">
+                <div class="sn-book-3d sn-book-3d-mini">
+                  <div class="sn-book-cover">
+                    <img src="/shortnotes/kurupro/page_01.webp" width="34" height="46" loading="lazy" decoding="async" alt="">
+                    <span class="sn-book-sheen"></span>
+                  </div>
+                </div>
+                <span class="sn-book-shadow sn-book-shadow-mini"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[11px] sm:text-xs font-extrabold text-[#1E3A8A] truncate">อยากทวนวิชาครู 5 มาตรฐาน คุรุสภา ครบจบ?</div>
+                <div class="text-[10px] text-[#475569] font-semibold truncate">เปิดชีตสรุปลายมือ 10 หน้า (GoodNotes • ดูฟรี 2 หน้า)</div>
+              </div>
+            </div>
+            <span class="text-[11px] font-extrabold text-white bg-[#1D4ED8] group-hover:bg-[#1E3A8A] px-2.5 py-1.5 rounded-xl whitespace-nowrap flex-shrink-0 transition-colors">ดูฟรี →</span>
           </a>
           </div>
         </div>
@@ -1832,19 +2309,6 @@
 
   </main>
 
-  <!-- ==================== STICKY NEXT-QUESTION ACTION BAR (Shown while Feedback Box is open) ==================== -->
-  <div id="stickyNextBar" class="hidden fixed bottom-[65px] left-0 right-0 md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-full md:max-w-2xl lg:max-w-3xl lg:bottom-[74px] lg:rounded-2xl lg:border z-30 px-3 py-2 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] shadow-[0_-6px_18px_rgba(15,23,42,0.08)] lg:shadow-[0_10px_28px_rgba(15,23,42,0.12)]">
-    <div class="max-w-lg lg:max-w-none mx-auto flex items-center justify-between gap-2">
-      <span id="stickyNextStatusBadge" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 flex-shrink-0 whitespace-nowrap min-h-[44px]">✓ ถูกต้อง</span>
-      <button type="button" id="stickyToggleBtn" onclick="toggleFeedbackQuestionView()" class="touch-btn flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border-2 border-[#1D4ED8] text-[#1E3A8A] text-xs sm:text-sm font-extrabold shadow-xs whitespace-nowrap">
-        <span id="stickyToggleLabel">ดูคำถาม ↑</span>
-      </button>
-      <button type="button" id="stickyNextBtn" onclick="nextQuestion()" class="touch-btn min-h-[44px] bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-xl flex items-center justify-center gap-1 shadow-sm flex-shrink-0 whitespace-nowrap">
-        <span id="stickyNextBtnText">ข้อถัดไป</span>
-        <span aria-hidden="true">→</span>
-      </button>
-    </div>
-  </div>
 
   <!-- ==================== BOTTOM STICKY NAVIGATION ==================== -->
   <nav id="mainBottomNav" aria-label="เมนูหลัก" class="fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-xl border-t border-[#E2E8F0] px-2 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
@@ -4507,8 +4971,8 @@
       const btnAll = document.getElementById('modeBtn-all');
       const btnLaw = document.getElementById('modeBtn-law');
       const btnT = document.getElementById('modeBtn-traps');
-      const activeCls = 'touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-extrabold bg-[#1D4ED8] text-white shadow-xs transition-all px-1 sm:px-1.5 whitespace-nowrap';
-      const idleCls = 'touch-btn min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold text-[#475569] hover:text-[#0F172A] transition-all px-1 sm:px-1.5 whitespace-nowrap';
+      const activeCls = 'touch-btn min-h-[48px] rounded-xl bg-gradient-to-b from-[#1D4ED8] to-[#1E3A8A] text-white shadow-[0_4px_12px_rgba(29, 78, 216, 0.28)] ring-1 ring-inset ring-white/20 transition-all px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 whitespace-nowrap';
+      const idleCls = 'touch-btn min-h-[48px] rounded-xl text-[#334155] hover:bg-white/90 hover:text-[#0F172A] hover:shadow-2xs transition-all px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 whitespace-nowrap';
 
       [btnAll, btnLaw, btnT].forEach(b => {
         if (!b) return;
@@ -5797,12 +6261,14 @@
       if (nextBtn) nextBtn.disabled = false;
       updateStickyToggleLabel(true);
       bar.classList.remove('hidden');
+      document.body.classList.add('sticky-next-open');
       syncToastPosition();
     }
 
     function hideStickyNextBar() {
       const bar = document.getElementById('stickyNextBar');
       if (bar) bar.classList.add('hidden');
+      document.body.classList.remove('sticky-next-open');
       updateStickyToggleLabel(false);
       syncToastPosition();
     }
@@ -6175,7 +6641,11 @@
         const feedbackBox = document.getElementById('aiFeedbackBox');
         if (answeredCurrent && feedbackBox && !feedbackBox.classList.contains('hidden')) {
           const bar = document.getElementById('stickyNextBar');
-          if (bar) bar.classList.remove('hidden');
+          if (bar) {
+            bar.classList.remove('hidden');
+            document.body.classList.add('sticky-next-open');
+            syncToastPosition();
+          }
         }
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -7498,7 +7968,8 @@
       if (!toast) return;
       const stickyBar = document.getElementById('stickyNextBar');
       const stickyVisible = Boolean(stickyBar && !stickyBar.classList.contains('hidden'));
-      toast.style.bottom = stickyVisible ? '144px' : '82px';
+      const isMobileFloating = stickyVisible && window.innerWidth < 1024;
+      toast.style.bottom = isMobileFloating ? '148px' : '82px';
     }
 
     // Editorial Floating Toast Notification
