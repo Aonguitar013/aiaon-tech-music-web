@@ -31,7 +31,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <!-- Compiled Static Tailwind CSS (Instant FCP/LCP, zero runtime JIT overhead) -->
-  <link rel="stylesheet" href="icpro.css?v=7">
+  <link rel="stylesheet" href="icpro.css?v=8">
 
   <style>
     html, body {
@@ -996,13 +996,13 @@
     <div class="max-w-lg lg:max-w-5xl mx-auto flex items-center justify-between gap-2">
 
       <!-- Brand & Title -->
-      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
         <div id="brandLogoFrame" class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl p-0.5 bg-[#F0FDF4] border border-[#BBF7D0] shadow-sm flex-shrink-0 transition-colors">
           <img src="assets/icon.webp?v=4" width="40" height="40" decoding="async" fetchpriority="high" alt="โลโก้ ICPro โดยครูอ้น AiAon Tech" class="w-full h-full object-cover rounded-[10px] bg-white" onerror="this.src='assets/icon.png?v=4'">
           <span id="brandLogoCheck" class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#166534] border-2 border-white flex items-center justify-center text-[9px] font-bold text-white" aria-hidden="true">✓</span>
         </div>
 
-        <div class="shrink-0">
+        <div class="min-w-0 flex-1">
           <div class="flex items-center gap-1">
             <h1 class="font-extrabold text-[15px] sm:text-base tracking-tight text-[#0F172A] whitespace-nowrap leading-tight">
               IC<span class="text-[#166534]">Pro</span>
@@ -1011,8 +1011,8 @@
               <span class="hidden sm:inline">👑 </span>PRO
             </span>
           </div>
-          <p class="text-[10px] sm:text-xs text-[#475569] leading-tight whitespace-nowrap flex items-center gap-1 truncate">
-            <span class="sm:hidden">สอบ IC License (P1 ก.ล.ต.)</span><span class="hidden sm:inline">สนามซ้อมสอบ IC License (P1 ก.ล.ต.)</span>
+          <p class="text-[10px] sm:text-xs text-[#475569] leading-tight whitespace-nowrap flex items-center gap-1 min-w-0">
+            <span class="sm:hidden truncate">IC License P1</span><span class="hidden sm:inline truncate">สนามซ้อมสอบ IC License (P1 ก.ล.ต.)</span>
             <a href="https://www.aiaon.tech" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center flex-shrink-0 text-[9px] sm:text-[10px] font-bold text-[#166534] hover:text-[#14532D] bg-[#F0FDF4] border border-[#BBF7D0] px-1.5 py-0.5 rounded-md leading-none"><img src="/brand/aiaon-tech-mark.svg" alt="" width="14" height="9" class="inline-block h-[9px] sm:h-[10px] w-auto align-middle mr-1 -mt-0.5">by AiAon Tech</a>
           </p>
         </div>
@@ -1020,24 +1020,24 @@
 
       <!-- Profile, SFX, Streak & PRO CTA -->
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0 justify-end">
-        <button type="button" id="headerSfxToggleBtn" onclick="toggleSfxMute()" class="touch-btn min-h-[44px] w-10 inline-flex items-center justify-center bg-white hover:bg-[#F0FDF4] border border-[#E2E8F0] hover:border-[#166534] rounded-xl text-sm font-bold text-[#166534] shadow-xs flex-shrink-0" title="เปิด/ปิดเสียงเอฟเฟกต์ (SFX)" aria-label="เปิดหรือปิดเสียงเอฟเฟกต์ SFX" aria-pressed="true">
+        <button type="button" id="headerSfxToggleBtn" onclick="toggleSfxMute()" class="touch-btn min-h-[44px] w-9 sm:w-10 inline-flex items-center justify-center bg-white hover:bg-[#F0FDF4] border border-[#E2E8F0] hover:border-[#166534] rounded-xl text-sm font-bold text-[#166534] shadow-xs flex-shrink-0" title="เปิด/ปิดเสียงเอฟเฟกต์ (SFX)" aria-label="เปิดหรือปิดเสียงเอฟเฟกต์ SFX" aria-pressed="true">
           <span class="icproSfxIcon" aria-hidden="true">🔊</span>
         </button>
 
-        <button type="button" id="headerProfileBtn" onclick="openProfileModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-1 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#166534] px-1.5 sm:px-2.5 rounded-xl text-xs font-semibold text-[#0F172A] shadow-xs max-w-[96px] sm:max-w-[220px]" aria-label="แก้ไขข้อมูลโปรไฟล์ผู้สอบ">
+        <button type="button" id="headerProfileBtn" onclick="openProfileModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-1 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#166534] px-1.5 sm:px-2.5 rounded-xl text-xs font-semibold text-[#0F172A] shadow-xs max-w-[78px] sm:max-w-[220px]" aria-label="แก้ไขข้อมูลโปรไฟล์ผู้สอบ">
           <span id="headerProCrown" class="hidden flex-shrink-0 text-xs" aria-hidden="true">👑</span>
           <span id="headerBossBadge" class="hidden flex-shrink-0 text-xs" title="เหรียญตราผู้พิชิตบอส IC License ก.ล.ต." aria-hidden="true">⚔️</span>
           <span id="headerUserIcon" aria-hidden="true" class="flex-shrink-0">👤</span>
-          <span id="headerUserName" class="block truncate max-w-[46px] sm:max-w-[160px]">ผู้สอบ</span>
+          <span id="headerUserName" class="block truncate max-w-[40px] sm:max-w-[160px]">ผู้สอบ</span>
         </button>
 
-        <button type="button" id="headerStreakBtn" onclick="openStreakModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-0.5 sm:gap-1 bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] px-2 sm:px-2.5 rounded-xl text-xs font-bold text-[#92400E] whitespace-nowrap" title="สถิติการเข้าซ้อมต่อเนื่อง &amp; รางวัล Streak" aria-label="เปิดดูสถิติการซ้อมต่อเนื่องและรางวัล">
+        <button type="button" id="headerStreakBtn" onclick="openStreakModal()" class="touch-btn min-h-[44px] inline-flex items-center gap-0.5 sm:gap-1 bg-[#FEF9EF] hover:bg-[#FEF3C7] border border-[#FDE68A] px-1.5 sm:px-2.5 rounded-xl text-xs font-bold text-[#92400E] whitespace-nowrap" title="สถิติการเข้าซ้อมต่อเนื่อง &amp; รางวัล Streak" aria-label="เปิดดูสถิติการซ้อมต่อเนื่องและรางวัล">
           <span aria-hidden="true">🔥</span>
           <span id="streakCount" class="font-num tabular-nums">0</span>
           <span class="text-[10px] sm:text-xs font-semibold">วัน</span>
         </button>
 
-        <button type="button" id="headerProUpgradeBtn" onclick="openProModal()" class="touch-btn min-h-[44px] bg-[#F59E0B] hover:bg-[#F59E0B] text-[#0F172A] font-extrabold text-xs px-2.5 sm:px-3 rounded-xl shadow-xs inline-flex items-center gap-1 flex-shrink-0">
+        <button type="button" id="headerProUpgradeBtn" onclick="openProModal()" class="touch-btn min-h-[44px] bg-[#F59E0B] hover:bg-[#F59E0B] text-[#0F172A] font-extrabold text-xs px-2 sm:px-3 rounded-xl shadow-xs inline-flex items-center gap-1 flex-shrink-0">
           <span aria-hidden="true">👑</span>
           <span>PRO</span>
         </button>
@@ -14201,7 +14201,7 @@
 
         // Key B: toggle bookmark
         if (e.key === 'b' || e.key === 'B') {
-          const bm = document.getElementById('btnBookmarkQuestion');
+          const bm = document.getElementById('bookmarkBtn');
           if (bm) {
             e.preventDefault();
             bm.click();

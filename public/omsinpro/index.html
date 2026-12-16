@@ -877,13 +877,13 @@
     <div class="max-w-lg lg:max-w-5xl mx-auto flex items-center justify-between gap-2">
 
       <!-- Brand & Title -->
-      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
         <div id="brandLogoFrame" class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl p-0.5 bg-[#FDF2F8] border border-[#FBCFE8] shadow-sm flex-shrink-0 transition-colors">
           <img src="assets/icon.webp?v=4" width="40" height="40" decoding="async" fetchpriority="high" alt="โลโก้ OmsinPro โดยครูอ้น AiAon Tech" class="w-full h-full object-cover rounded-[10px] bg-white" onerror="this.src='assets/icon.png?v=4'">
           <span id="brandLogoCheck" class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#BE185D] border-2 border-white flex items-center justify-center text-[9px] font-bold text-white" aria-hidden="true">✓</span>
         </div>
 
-        <div class="shrink-0">
+        <div class="min-w-0 flex-1">
           <div class="flex items-center gap-1">
             <h1 class="font-extrabold text-[15px] sm:text-base tracking-tight text-[#0F172A] whitespace-nowrap leading-tight">
               Omsin<span class="text-[#BE185D]">Pro</span>
@@ -892,8 +892,8 @@
               <span class="hidden sm:inline">👑 </span>PRO
             </span>
           </div>
-          <p class="text-[10px] sm:text-xs text-[#475569] leading-tight whitespace-nowrap flex items-center gap-1 truncate">
-            <span class="sm:hidden">สอบธนาคารออมสิน (GSB)</span><span class="hidden sm:inline">สนามซ้อมสอบธนาคารออมสิน (GSB)</span>
+          <p class="text-[10px] sm:text-xs text-[#475569] leading-tight whitespace-nowrap flex items-center gap-1 min-w-0">
+            <span class="sm:hidden truncate">ออมสิน GSB</span><span class="hidden sm:inline truncate">สนามซ้อมสอบธนาคารออมสิน (GSB)</span>
             <a href="https://www.aiaon.tech" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center flex-shrink-0 text-[9px] sm:text-[10px] font-bold text-[#BE185D] hover:text-[#831843] bg-[#FDF2F8] border border-[#FBCFE8] px-1.5 py-0.5 rounded-md leading-none"><img src="/brand/aiaon-tech-mark.svg" alt="" width="14" height="9" class="inline-block h-[9px] sm:h-[10px] w-auto align-middle mr-1 -mt-0.5">by AiAon Tech</a>
           </p>
         </div>
@@ -13639,7 +13639,7 @@
 
         // Key B: toggle bookmark
         if (e.key === 'b' || e.key === 'B') {
-          const bm = document.getElementById('btnBookmarkQuestion');
+          const bm = document.getElementById('bookmarkBtn');
           if (bm) {
             e.preventDefault();
             bm.click();

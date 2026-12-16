@@ -320,11 +320,11 @@ export async function POST(request: Request) {
       display_name:
         typeof body.display_name === "string" && body.display_name.trim()
           ? body.display_name.trim().slice(0, 80)
-          : "น้องเตรียมสอบ TCAS",
+          : "ผู้เตรียมสอบวิชาครู",
       major:
         typeof body.major === "string" && body.major.trim()
           ? body.major.trim().slice(0, 80)
-          : "บัญชี / บริหารธุรกิจ / เศรษฐศาสตร์",
+          : "หลักสูตร ป.บัณฑิต วิชาชีพครู",
       area:
         typeof body.area === "string" && body.area.trim()
           ? body.area.trim().slice(0, 80)

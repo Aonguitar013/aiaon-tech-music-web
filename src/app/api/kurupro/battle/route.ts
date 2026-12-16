@@ -927,7 +927,7 @@ export async function POST(req: NextRequest) {
           {
             user_id: user.id,
             display_name:
-              (user.user_metadata?.full_name as string | undefined) || "น้องเตรียมสอบ TCAS",
+              (user.user_metadata?.full_name as string | undefined) || "ผู้เตรียมสอบวิชาครู",
             stats_json: nextStats,
             updated_at: new Date().toISOString(),
           },
@@ -1354,7 +1354,7 @@ export async function POST(req: NextRequest) {
             {
               user_id: user.id,
               display_name:
-                (user.user_metadata?.full_name as string | undefined) || "น้องเตรียมสอบ TCAS",
+                (user.user_metadata?.full_name as string | undefined) || "ผู้เตรียมสอบวิชาครู",
               stats_json: nextStats,
               updated_at: new Date().toISOString(),
             },
@@ -1477,7 +1477,7 @@ export async function POST(req: NextRequest) {
             {
               user_id: user.id,
               display_name:
-                (user.user_metadata?.full_name as string | undefined) || "น้องเตรียมสอบ TCAS",
+                (user.user_metadata?.full_name as string | undefined) || "ผู้เตรียมสอบวิชาครู",
               stats_json: nextStats,
               updated_at: new Date().toISOString(),
             },

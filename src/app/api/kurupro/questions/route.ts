@@ -101,7 +101,7 @@ export async function GET(req: NextRequest) {
             ok: false,
             code: "PRO_REQUIRED",
             error:
-              "อัปเกรด KuruPro PRO เพื่อปลดล็อกห้องสอบจำลอง Full Mock 100 ข้อ / 90 นาที คิดคะแนนเต็ม 100 แยก 3 พาร์ทตรงระบบ TCAS ครับ",
+              "อัปเกรด KuruPro PRO เพื่อปลดล็อกห้องสอบจำลอง Full Mock 100 ข้อ / 180 นาที ครบ 5 มาตรฐานตรงเกณฑ์คุรุสภาครับ",
           },
           { status: 403, headers: RESPONSE_HEADERS }
         );

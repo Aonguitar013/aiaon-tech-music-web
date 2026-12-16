@@ -100,9 +100,9 @@ export async function GET() {
         const battleBestStreak = toSafeInt(b?.bestStreak);
         const divInfo = getDivisionByRp(battleRp);
 
-        const major = (row.major || "บัญชี / บริหารธุรกิจ / เศรษฐศาสตร์").trim();
+        const major = (row.major || "หลักสูตร ป.บัณฑิต วิชาชีพครู").trim();
         const area = (row.area || "รอบสอบปี 2570 (มุ่งคว้า B-License)").trim();
-        const displayName = (row.display_name || "น้องเตรียมสอบ TCAS").trim().slice(0, 60);
+        const displayName = (row.display_name || "ผู้เตรียมสอบวิชาครู").trim().slice(0, 60);
 
         // PDPA-SAFE: NEVER expose user_id, email, credits, or raw is_pro
         return {
@@ -125,10 +125,10 @@ export async function GET() {
           battleTitle: divInfo.title,
           isVIP: isProActive(row),
           isCurrentPlayer: Boolean(user && row.user_id === user.id),
-          avatar: TRACK_AVATAR[major] || "🍊",
+          avatar: TRACK_AVATAR[major] || "🎓",
           badge:
             scoreRate >= 80 && answered >= 10
-              ? "ตัวเต็งคณะในฝัน TCAS ระดับทองคำ"
+              ? "ว่าที่ครู B-License ระดับทองคำ"
               : answered >= 5
               ? "กำลังไต่อันดับสนาม KuruPro"
               : "เริ่มต้นซ้อมสอบ วิชาครู 5 มาตรฐาน",
