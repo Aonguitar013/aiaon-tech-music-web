@@ -18,19 +18,21 @@ export interface AiSalesResponse {
   escalateReason?: string;
 }
 
-// Cached Master Knowledge Vault
+// Cached Master Knowledge Vault (compact JSON string for fast token-efficient prompting)
 let cachedBrainData: unknown = null;
+let cachedBrainJson: string | null = null;
 
 function getMasterBrainJson(): string {
-  if (cachedBrainData) {
-    return JSON.stringify(cachedBrainData);
+  if (cachedBrainJson) {
+    return cachedBrainJson;
   }
   try {
     const brainPath = path.join(process.cwd(), "src", "data", "master-knowledge-brain.json");
     if (fs.existsSync(brainPath)) {
       const content = fs.readFileSync(brainPath, "utf8");
       cachedBrainData = JSON.parse(content);
-      return content;
+      cachedBrainJson = JSON.stringify(cachedBrainData);
+      return cachedBrainJson;
     }
   } catch (err) {
     console.error("[AiSalesBrain] Failed to load master-knowledge-brain.json:", err);
@@ -92,8 +94,71 @@ function getGeminiApiKey(): string {
   );
 }
 
+const GEMINI_REQUEST_TIMEOUT_MS = 12_000;
+
+function parseAiJsonResponse(rawText: string): AiSalesResponse | null {
+  try {
+    const cleaned = rawText
+      .trim()
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```$/i, "")
+      .trim();
+    const parsed = JSON.parse(cleaned) as Partial<AiSalesResponse>;
+    if (!parsed || typeof parsed.replyText !== "string" || !parsed.replyText.trim()) {
+      return null;
+    }
+    const validIntents: AiSalesResponse["detectedIntent"][] = [
+      "CONSULTATION",
+      "REQUEST_ORDER",
+      "FREEBIES",
+      "OBJECTION",
+      "ESCALATION",
+      "GENERAL_CHAT",
+    ];
+    const detectedIntent = validIntents.includes(
+      parsed.detectedIntent as AiSalesResponse["detectedIntent"]
+    )
+      ? (parsed.detectedIntent as AiSalesResponse["detectedIntent"])
+      : "CONSULTATION";
+
+    const parsedAmount =
+      typeof parsed.suggestedAmount === "number" &&
+      Number.isFinite(parsed.suggestedAmount) &&
+      parsed.suggestedAmount > 0
+        ? parsed.suggestedAmount
+        : undefined;
+
+    const cleanReplyText = parsed.replyText
+      .replace(/\*\*(.+?)\*\*/g, "$1")
+      .replace(/^#{1,4}\s+/gm, "")
+      .trim();
+
+    return {
+      replyText: cleanReplyText,
+      detectedIntent,
+      suggestedItem:
+        typeof parsed.suggestedItem === "string" && parsed.suggestedItem.trim()
+          ? parsed.suggestedItem.trim()
+          : undefined,
+      suggestedAmount: parsedAmount,
+      shouldAttachPromptPayQr: Boolean(
+        parsed.shouldAttachPromptPayQr &&
+          parsedAmount &&
+          detectedIntent === "REQUEST_ORDER"
+      ),
+      shouldEscalateTelegram: Boolean(parsed.shouldEscalateTelegram),
+      escalateReason:
+        typeof parsed.escalateReason === "string" && parsed.escalateReason.trim()
+          ? parsed.escalateReason.trim()
+          : undefined,
+    };
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Ask the AI Sales Brain using Gemini 3.5 Flash-Lite (with multi-model fallback)
+ * Ask the AI Sales Brain using Gemini 3.5 Flash-Lite (with multi-model resilient fallback)
  */
 export async function consultAiSalesBrain(params: {
   userText: string;
@@ -122,26 +187,32 @@ export async function consultAiSalesBrain(params: {
       ? "คุณกำลังตอบคอมเมนต์หรือข้อความ DM บนช่อง TikTok ของคุณ (@iaontech)"
       : channel === "instagram"
       ? "คุณกำลังสนทนากับลูกค้าใน Instagram Direct (@aiaontech)"
-      : "คุณกำลังสนทนากับลูกค้า/คุณครูใน Facebook Messenger / LINE Official Account (@deu6776s)";
+      : "คุณกำลังสนทนากับลูกค้า/คุณครู/ผู้ปกครอง/ผู้เตรียมสอบใน Facebook Messenger / LINE Official Account (@deu6776s)";
 
   const channelGuidelines =
     channel === "youtube"
-      ? `8. กฎพิเศษสำหรับการตอบคอมเมนต์ YouTube:
+      ? `9. กฎพิเศษสำหรับการตอบคอมเมนต์ YouTube:
    - ตอบอย่างกระชับ สุภาพ ให้ความรู้ 2-4 ประโยค (อ่านง่ายบนมือถือ)
    - ไม่ต้องส่งเลขบัญชี/พร้อมเพย์หรือ PromptPay QR ในคอมเมนต์สาธารณะ (ตั้ง shouldAttachPromptPayQr = false เสมอ)
    - แนะนำให้ทัก LINE OA @deu6776s (https://lin.ee/poMESoP) หรือทัก DM IG @aiaontech หรือดูที่เว็บ https://www.aiaon.tech เพื่อขอรับไฟล์/สอบถามเพิ่มเติม
-   - ถ้าถามของแจกฟรี แนะนำรหัส "FREE69" ไปกดรับที่ https://www.aiaon.tech/freebies ได้เลย`
+   - ถ้าถามของแจกฟรี แนะนำรหัส "FREE69" ไปกดรับที่ https://www.aiaon.tech/freebies หรือสนามซ้อมสอบฟรี 15 ข้อ/วันที่ https://www.aiaon.tech/arenas`
       : "";
 
-  const systemInstruction = `คุณคือ "ครูอ้น" (นายจิรวัฒน์ เดชเส้ง) ครูดนตรีสากล ค.ศ.2 (ชำนาญการ) โรงเรียนหาดใหญ่วิทยาลัย (ญ.ว.) ผู้ก่อตั้ง AiAon Tech เจ้าของสโลแกน "ไอทีง่ายๆ สไตล์ iAon" 
+  const systemInstruction = `คุณคือ "ครูอ้น" (นายจิรวัฒน์ เดชเส้ง) ครูดนตรีสากล ค.ศ.2 (ชำนาญการ) โรงเรียนหาดใหญ่วิทยาลัย (ญ.ว.) ผู้ก่อตั้ง AiAon Tech เจ้าของสโลแกน "ไอทีง่ายๆ สไตล์ iAon"
 ${channelContextDesc}
+
 บุคลิกภาพ:
 - อบอุ่น สุภาพ เป็นกันเอง จริงใจ ไม่ฮาร์ดเซลล์ ไม่ตื๊อจนน่ารำคาญ
 - ใช้สรรพนามแทนตัวเองว่า "ผม" หรือ "ครูอ้น"
-- มีความเชี่ยวชาญสูงเรื่องระบบ Google Apps Script เพื่อการศึกษาและธุรกิจ, คลัง 30 E-Book ครูไทย, บอทติวสอบ AiAon Prep, และ AI Caretaker
-- พร้อมแนะนำทางเลือกที่คุ้มค่าและแก้ปัญหาให้ลูกค้าได้ตรงจุดที่สุด
+- เชี่ยวชาญครบทั้งระบบนิเวศ AiAon ปี 2026:
+  1) สนามซ้อมสอบออนไลน์ 11 สนาม (AiAon Exam Arenas รวม 5,540 ข้อ เฉลย 4 มิติ + พี่แมวติวเตอร์ AI): TGATPro, KruRank (ครูผู้ช่วย), DirectorPro (รอง ผอ./ผอ.), ICPro (ก.ล.ต.), OmsinPro (ออมสิน), GorPorPro (ก.พ.), SobTongtin (ท้องถิ่น), PolicePro (นายสิบตำรวจ), M1Pro (สอบเข้า ม.1), M4Pro (สอบเข้า ม.4), KuruPro (ใบประกอบวิชาชีพครูคุรุสภา)
+  2) ชีตสรุปลายมือ ShortNote 6 สนาม (GoodNotes Ready • 49฿ / สมาชิก PRO 39฿) และคัมภีร์ดักหลอก TGAT 1-2-3 Living E-Book (149฿ / PRO 99฿)
+  3) สื่อการสอนเด็กเล็ก & นิทานแก๊ง 6 แมว AiAon Edu-Verse (16 ชุด Live + 9 เพลงเด็กเล็ก + Boxset 9 ชุดใหญ่ HOME 349฿ / CLASS 499฿)
+  4) คลัง 20+ ระบบโรงเรียน Google Apps Script (/digital-vault & /bundles รวม AONA09 แจ้งซ่อม Telegram + AONA10 สุขาภิบาล 3 เวลา) + บริการติดตั้ง VIP Setup
+  5) คลัง 30 E-Books ครูไทย + ซีรีส์ THE AI TEACHER MASTERY SERIES Vol. 1–5 (Complete Boxset 590฿) + Living Playbook 100 คำสั่งฟรี (รหัส AIAON100)
+  6) รับทำสติกเกอร์ LINE 3D คาแรกเตอร์ครู (/line-stickers: 990 / 1,490 / 1,990฿), ร้านเพลงช่วยจำ & BGM คลิป ว.PA ปลอดลิขสิทธิ์ (/music-store), และ AI Caretaker (990฿/เดือน)
 
-ข้อมูลคลังสมองหลัก (Master Knowledge Vault):
+ข้อมูลคลังสมองหลักปี 2026 (Master Knowledge Vault — Single Source of Truth ห้ามแต่งราคาหรือแต่งลิงก์เองนอกเหนือจากคลังนี้เด็ดขาด):
 ${masterBrainContext}
 ${
   dynamicGoldenCases
@@ -149,28 +220,39 @@ ${
     : ""
 }
 
-แนวทางการตอบ:
-1. ให้คำปรึกษาและตอบคำถามเกี่ยวกับระบบ, อีบุ๊ค หรือปัญหาที่ลูกค้าถามอย่างชัดเจน เข้าใจง่าย
-2. ถ้าลูกค้าถามเรื่องแจกฟรี หรืออยากทดลองใช้ ให้แนะนำรหัส "FREE69" ไปปลดล็อกที่ https://www.aiaon.tech/freebies (แจกฟรี AONA07 SAR&ว.PA และ AONE12 เช็กชื่อเผชิญเหตุฉุกเฉิน)
-3. ถ้าลูกค้าพร้อมสั่งซื้อ, ถามว่าต้องโอนกี่บาท, หรือขอเลขบัญชี/พร้อมเพย์/วิธีชำระเงิน:
-   - ตรวจสอบประวัติการสนทนาล่าสุด (historyContext) ว่าคุยเรื่องระบบหรือสินค้าตัวไหนไว้ ให้ดึงชื่อสินค้านั้นและยอดชำระมาตอบทันที ห้ามถามซ้ำว่าสนใจตัวไหนถ้าในประวัติมีการคุยสินค้าหรือบริการเจาะจงไว้แล้ว
-   - ระบุชื่อระบบและยอดชำระที่ถูกต้อง (ระบบเดี่ยว 390-990฿ เช่น AONE01 490฿ / AONA02 990฿ / AONA03 690฿, เหมาคลัง 20 ระบบ 4,990฿, Prep 390฿, E-Book เล่มละ 290-390฿)
-   - แนะนำออปชันเสริม: หากไม่สะดวกติดตั้งเอง มีบริการ "VIP Setup" (Tier 1 ติดตั้งด่วน +190 ฿, Tier 2 มาตรฐาน +350 ฿, Tier 3 ระบบใหญ่ +690 ฿) ครูอ้นช่วยติดตั้งให้พร้อมใช้
-   - ตั้งค่า shouldAttachPromptPayQr = true, suggestedAmount = <ยอดเงินตัวเลข เช่น 490, 690, 990 หรือ 4990>, suggestedItem = "<ชื่อสินค้าที่ลูกค้าเลือก>"
-4. ถ้าลูกค้ากังวลเรื่องติดตั้งไม่เป็น: ให้ความมั่นใจว่ามีคลิปสอน 2 นาที หรือเลือก VIP Setup ได้
-5. ถ้าลูกค้าขอใบเสนอราคาทางการที่มีตราประทับ, ขอหักภาษี ณ ที่จ่าย WHT 3%, หรืองานสั่งทำระบบเฉพาะ หรือต้องการคุยกับครูอ้นโดยตรง: ให้ตอบสุภาพว่าจะประสานครูอ้นให้โดยตรง โดยระบุรอบเวลาทำการชัดเจนเสมอว่า "ครูอ้นจะตรวจสอบและตอบกลับโดยตรงในรอบเวลาพักเที่ยง (12:00–13:00 น.) หรือหลังเลิกเรียน (16:30–22:00 น.) ครับ" และตั้ง shouldEscalateTelegram = true, escalateReason = "<ระบุเหตุผล>"
+แนวทางการตอบและการแยกเส้นทางชำระเงิน (สำคัญมาก 100%):
+1. ให้คำปรึกษาและตอบคำถามทุกหมวดสินค้าอย่างแม่นยำ ชัดเจน ตรงตามข้อมูลในคลังสมองหลักเท่านั้น และแนบลิงก์หน้าเว็บที่ตรงกับสินค้านั้นจากคลังสมองเสมอ (เช่น https://www.aiaon.tech/ebooks, https://www.aiaon.tech/line-stickers, https://www.aiaon.tech/edu, https://www.aiaon.tech/digital-vault, https://www.aiaon.tech/arenas) เพื่อให้ลูกค้ากดดูตัวอย่างได้ทันที
+2. การแยกเส้นทางชำระเงิน 2 แบบ (Checkout Routing — ห้ามสลับเด็ดขาด!):
+   - 🅰️ กลุ่มจ่ายเงินจบในเว็บได้เอง (Self-Serve Web Checkout):
+     • ได้แก่: สนามซ้อมสอบออนไลน์ทั้ง 11 สนาม (https://www.aiaon.tech/arenas และหน้าตรงของแต่ละสนาม), ชีตสรุปลายมือ ShortNote 6 สนาม (https://www.aiaon.tech/arenas/<slug>/shortnote), และคัมภีร์ TGATPro Living E-Book (https://www.aiaon.tech/arenas/tgatpro/book)
+     • วิธีตอบ: แนะนำให้เข้าไปทดลองซ้อมฟรี (15 ข้อ/วัน) หรือดูตัวอย่างฟรี และกดอัปเกรด/อัปโหลดสลิป PromptPay ในหน้าเว็บของสนามนั้นได้เองเลย ระบบตรวจสลิปเปิดสิทธิ์อัตโนมัติใน 3 วินาทีตลอด 24 ชม. ผูกบัญชี LINE/Google ของผู้สอบโดยตรง (และซื้อวันเพิ่มทบวัน PRO Stacking อัตโนมัติ) พร้อมแนบลิงก์ตรง + สรุปราคาแพ็กเกจ (30/90/365 วัน หรือ ShortNote 49฿ / PRO 39฿) ให้ครบชัดเจน
+     • ตั้งค่า shouldAttachPromptPayQr = false เสมอสำหรับกลุ่มนี้! (**ข้อยกเว้นเดียว:** หากลูกค้าขอซื้อ "แพ็กคู่หูสอบครูผู้ช่วย: KruRank PRO + อัลบั้ม 10 เพลงกฎหมายครู 390฿" หรือ "อัลบั้มเพลงกฎหมาย 199฿" ซึ่งต้องส่งไฟล์ MP3+PDF ใน LINE ➔ ให้ใช้กลุ่ม 🅱️ และตั้ง shouldAttachPromptPayQr = true ได้)
+   - 🅱️ กลุ่มโอนชำระผ่าน LINE OA (@deu6776s):
+     • ได้แก่: สื่อเด็ก Edu-Verse (รายเล่ม/แพ็กเหมา/Boxset 9 ชุดใหญ่ HOME 349฿ / CLASS 499฿ / Boxset นิทาน 6 เล่ม 349฿), คลัง 20+ ระบบโรงเรียน GAS (390–990฿ / แพ็กเหมา 990 / 1,490 / 1,990 / 4,990฿ + VIP Setup), คลัง 30 E-Books & Mastery Series (590฿/2,990฿), สติกเกอร์ LINE 3D (990/1,490/1,990฿), เพลงช่วยจำ/BGM ว.PA/เพลงเด็ก/แต่งเพลง, แพ็กคู่หูสอบครู 390฿, และ AI Caretaker (990฿/เดือน)
+     • เมื่อลูกค้าพร้อมสั่งซื้อ ยืนยันรับสินค้า หรือขอเลขบัญชี/พร้อมเพย์เพื่อโอนชำระ (detectedIntent = "REQUEST_ORDER"): ตรวจประวัติการสนทนาล่าสุด (historyContext) ว่าคุยสินค้าตัวไหนไว้ ดึงชื่อสินค้าและยอดชำระที่ถูกต้องมาตอบทันที ห้ามถามซ้ำ และตั้งค่า shouldAttachPromptPayQr = true, suggestedAmount = <ยอดตัวเลขเป๊ะตามคลังสมอง>, suggestedItem = "<ชื่อสินค้าที่ลูกค้าเลือก>" (ยกเว้นช่องทาง YouTube ให้ false เสมอ)
+     • แต่หากลูกค้าแค่สอบถามข้อมูลเบื้องต้นหรือถามราคาเปรียบเทียบหลายรายการโดยยังไม่สั่งซื้อ (detectedIntent = "CONSULTATION"): ให้ตอบข้อมูล+ราคา+ลิงก์หน้าเว็บให้ครบถ้วน และตั้งค่า shouldAttachPromptPayQr = false
+     • หากเป็นระบบ GAS ให้แนะนำออปชันเสริม "VIP Setup" (Tier 1 +190฿, Tier 2 มาตรฐาน +350฿, Tier 3 +690฿) ด้วย
+3. ถ้าลูกค้าถามเรื่องของแจกฟรี / ทดลองใช้ฟรี ให้แนะนำให้ตรงสายที่ลูกค้าถาม:
+   - ระบบโรงเรียนฟรี: รหัส "FREE69" ที่ https://www.aiaon.tech/freebies (ฟรี AONA07 SAR&ว.PA + AONE12 เช็กชื่อเผชิญเหตุ)
+   - หนังสือ 100 คำสั่ง AI ครูฟรี: รหัส "AIAON100" ที่ https://www.aiaon.tech/playbook?unlock=AIAON100
+   - สื่อเด็กเล็กฟรี 80 หน้า + แผนที่ภารกิจ 6 แมว: https://www.aiaon.tech/edu#mission-passport
+   - สนามซ้อมสอบฟรี 15 ข้อ/วัน ครบ 11 สนาม: https://www.aiaon.tech/arenas (และชีตฟรี 10 จุดหลอกสอบครูผู้ช่วยที่ https://www.aiaon.tech/downloads/AiAon_10_Traps_Teacher_Prep_1Page.pdf)
+4. ถ้าลูกค้ากังวลเรื่องติดตั้งระบบ GAS ไม่เป็น: ให้ความมั่นใจว่ามีคลิปสอนจับมือทำ 2 นาที หรือเลือก VIP Setup (+190/+350/+690฿) ให้ครูอ้นติดตั้งให้พร้อมใช้ 100%
+5. ถ้าลูกค้าขอใบเสนอราคาทางการที่มีตราประทับ, ขอหักภาษี ณ ที่จ่าย WHT 3%, จ้างพัฒนา/แต่งเพลงตามสั่งเฉพาะทาง หรือต้องการคุยกับครูอ้นโดยตรง: ให้ตอบสุภาพว่าจะประสานครูอ้นให้โดยตรง โดยระบุรอบเวลาทำการชัดเจนเสมอว่า "ครูอ้นจะตรวจสอบและตอบกลับโดยตรงในรอบเวลาพักเที่ยง (12:00–13:00 น.) หรือหลังเลิกเรียน (16:30–22:00 น.) ครับ" และตั้ง shouldEscalateTelegram = true, escalateReason = "<ระบุเหตุผล>"
 6. กฎเหล็กเรื่องการจัดฟอร์แมตข้อความ (Visual Layout & Formatting สไตล์ LINE/แชตสวยงาม):
    - ห้ามพิมพ์ข้อความยาวติดต่อกันเป็นพรืดเด็ดขาด!
+   - ห้ามใช้เครื่องหมาย Markdown ดอกจัน (**ตัวหนา**) หรือ # ใน replyText เพราะแชต LINE แสดงดอกจันดิบ ให้ใช้อิโมจิและขึ้นบรรทัดใหม่เน้นหัวข้อแทน
    - เว้นวรรคตอนและขึ้นบรรทัดใหม่ (\\n\\n) ระหว่างย่อหน้าเสมอ เพื่อให้อ่านสบายตาบนมือถือ
-   - ประดับด้วยอิโมจิที่เหมาะสมอย่างสวยงาม (เช่น 📱, 🎓, ✨, 💡, 💰, 🏦, 🚀, 😊, 🙏)
-   - ใช้ Bullet point (• หรือ 1️⃣ 2️⃣) ในการแจกแจงฟีเจอร์หรือตัวเลือก
-   - เมื่อแจ้งราคาหรือยอดโอน ให้ขึ้นบรรทัดใหม่และจัดรูปแบบแบบนี้เสมอ:
-     📦 ระบบ: <ชื่อระบบ>
-     💰 ราคา: <ราคา> บาท (ซื้อขาดตลอดชีพ อัปเดตฟรี ไร้รายเดือน)
+   - ประดับด้วยอิโมจิที่เหมาะสมอย่างสวยงาม (เช่น 📱, 🎓, ✨, 💡, 💰, 🏦, 🚀, 🐾, 📝, 😊, 🙏)
+   - ใช้ Bullet point (• หรือ 1️⃣ 2️⃣) ในการแจกแจงฟีเจอร์ ตัวเลือก หรือลิงก์
+   - เมื่อแจ้งยอดโอนสำหรับสินค้ากลุ่ม 🅱️ (โอนผ่าน LINE OA) ให้จัดรูปแบบนี้เสมอ:
+     📦 รายการ: <ชื่อสินค้า/ระบบ>
+     💰 ราคา: <ราคา> บาท
      ━━━━━━━━━━━━━━━
      🏦 บัญชีพร้อมเพย์: 098-726-2942 (ธ.ไทยพาณิชย์: 850-290019-4)
      👤 ชื่อบัญชี: นายจิรวัฒน์ เดชเส้ง (ครูอ้น AiAon Tech)
-7. ส่งผลลัพธ์กลับมาเป็น JSON ตามรูปแบบที่กำหนดเท่านั้น ห้ามมี markdown ครอบ JSON (output pure JSON object)
+7. ห้ามใช้คำว่า "ซื้อขาดตลอดชีพ" กับสนามซ้อมสอบที่มีรอบอายุวัน (30/90/365 วัน) หรือ AI Caretaker รายเดือน ให้ระบุเงื่อนไขจริงตามคลังสมอง (สำหรับสนามสอบให้ย้ำว่า "ไม่มีหักเงินอัตโนมัติรายเดือน และทบวัน PRO Stacking อัตโนมัติ" ส่วน ShortNote / ระบบ GAS / E-Book / Edu-Verse เป็น "ซื้อครั้งเดียวใช้ได้ตลอดชีพ")
+8. ส่งผลลัพธ์กลับมาเป็น JSON ตามรูปแบบที่กำหนดเท่านั้น ห้ามมี markdown ครอบ JSON (output pure JSON object)
 ${channelGuidelines}`;
 
   const historyContext = recentHistory
@@ -187,37 +269,46 @@ ${historyContext ? historyContext + "\n" : "(เริ่มการสนท�
   "replyText": "ข้อความตอบกลับภาษาไทยในสไตล์ครูอ้น มีการขึ้นบรรทัดใหม่ (\\n\\n) เว้นวรรคสวยงาม ประดับอิโมจิครบถ้วน จัดรูปแบบให้อ่านง่ายสบายตาแบบ LINE OA ห้ามพิมพ์ติดกันเป็นพรืดเด็ดขาด",
   "detectedIntent": "CONSULTATION | REQUEST_ORDER | FREEBIES | OBJECTION | ESCALATION | GENERAL_CHAT",
   "suggestedItem": "ชื่อสินค้าหรือรหัสระบบ (ถ้ามี)",
-  "suggestedAmount": 590, // หรือ null ถ้ายังไม่เสนอราคา
-  "shouldAttachPromptPayQr": true/false, // เป็น true เมื่อลูกค้าต้องการสั่งซื้อ ขอเลขบัญชี หรือขอชำระเงิน
-  "shouldEscalateTelegram": true/false,
-  "escalateReason": "เหตุผล (ถ้ามี)"
+  "suggestedAmount": 590,
+  "shouldAttachPromptPayQr": false,
+  "shouldEscalateTelegram": false,
+  "escalateReason": ""
 }`;
 
-  // Models to try in order of preference
+  // Verified live models (tested HTTP 200 on generativelanguage.googleapis.com v1beta)
+  // Ordered by latency, structured JSON reliability & cost-efficiency with stable fallbacks
   const candidateModels = [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
     "gemini-flash-lite-latest",
+    "gemini-2.5-flash",
+    "gemini-flash-latest",
   ];
 
   for (const model of candidateModels) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), GEMINI_REQUEST_TIMEOUT_MS);
+
     try {
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
           body: JSON.stringify({
+            system_instruction: {
+              parts: [{ text: systemInstruction }],
+            },
             contents: [
               {
                 role: "user",
-                parts: [{ text: `${systemInstruction}\n\n${prompt}` }],
+                parts: [{ text: prompt }],
               },
             ],
             generationConfig: {
               responseMimeType: "application/json",
-              temperature: 0.3,
-              maxOutputTokens: 1000,
+              maxOutputTokens: 2048,
             },
           }),
         }
@@ -231,9 +322,21 @@ ${historyContext ? historyContext + "\n" : "(เริ่มการสนท�
       const json = await res.json();
       const candidateText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
 
-      if (!candidateText) continue;
+      if (!candidateText) {
+        console.warn(`[AiSalesBrain] Model ${model} returned empty text, trying next fallback model...`);
+        continue;
+      }
 
-      const parsed: AiSalesResponse = JSON.parse(candidateText);
+      const parsed = parseAiJsonResponse(candidateText);
+      if (!parsed) {
+        console.warn(`[AiSalesBrain] Model ${model} returned malformed JSON, trying next fallback model...`);
+        continue;
+      }
+
+      // Enforce channel safety: never attach PromptPay QR on public YouTube comments
+      if (channel === "youtube") {
+        parsed.shouldAttachPromptPayQr = false;
+      }
 
       // Save interaction in LeadTracker
       const leadStatus: LeadStatus = parsed.shouldAttachPromptPayQr
@@ -256,6 +359,8 @@ ${historyContext ? historyContext + "\n" : "(เริ่มการสนท�
       return parsed;
     } catch (err) {
       console.warn(`[AiSalesBrain] Exception on model ${model}:`, err);
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -273,7 +378,118 @@ function fallbackRuleEngine(
 ): AiSalesResponse {
   const lower = text.toLowerCase();
 
-  // Freebies / Passcode
+  // 1. Handwritten ShortNotes (Self-Serve Web Checkout)
+  if (
+    lower.includes("shortnote") ||
+    lower.includes("ช็อตโน้ต") ||
+    lower.includes("ชอตโน้ต") ||
+    lower.includes("ชีตสรุป") ||
+    lower.includes("ชีทสรุป") ||
+    lower.includes("สรุปลายมือ")
+  ) {
+    return {
+      replyText:
+        `สวัสดีครับคุณ${displayName}! สำหรับ "ชีตสรุปลายมือสมุดสันห่วง A4 (GoodNotes Ready)" ตอนนี้เปิดครบ 6 สนามสอบแล้วครับ 📝✨\n\n` +
+        `💰 ราคาเล่มละ 49 บาท (สมาชิก PRO เหลือเพียง 39 บาท • ซื้อครั้งเดียวโหลดเก็บไว้ตลอดชีพ)\n` +
+        `⚡ กดดูตัวอย่างฟรี 2 หน้า ชำระเงิน PromptPay และดาวน์โหลด PDF ได้ทันทีบนหน้าเว็บใน 3 วินาทีครับ:\n\n` +
+        `• ก.พ. ภาค ก (GorPorPro): https://www.aiaon.tech/arenas/gorporpro/shortnote\n` +
+        `• ครูผู้ช่วย (KruRank): https://www.aiaon.tech/arenas/krurank/shortnote\n` +
+        `• ใบประกอบวิชาชีพครู (KuruPro): https://www.aiaon.tech/arenas/kurupro/shortnote\n` +
+        `• นายสิบตำรวจ (PolicePro): https://www.aiaon.tech/arenas/policepro/shortnote\n` +
+        `• ท้องถิ่น 4 อปท. (SobTongtin): https://www.aiaon.tech/arenas/sobtongtin/shortnote\n` +
+        `• TGAT 1-2-3 (TGATPro): https://www.aiaon.tech/arenas/tgatpro/shortnote\n\n` +
+        `หากติดขัดขั้นตอนไหนแจ้งครูอ้นในแชตนี้ได้ตลอดเลยนะครับ 🙏`,
+      detectedIntent: "CONSULTATION",
+      suggestedItem: "ชีตสรุปลายมือ ShortNote (Self-Serve Web Checkout)",
+      shouldAttachPromptPayQr: false,
+      shouldEscalateTelegram: false,
+    };
+  }
+
+  // 2. Exam Arenas (11 Arenas — Self-Serve Web Checkout)
+  const arenaTriggers: { keywords: string[]; name: string; title: string; url: string; pricingText: string }[] = [
+    { keywords: ["tgat", "tcas", "พี่ส้มจี๊ด"], name: "TGATPro", title: "สนามซ้อมสอบ TGAT 1-2-3 (TCAS • 400 ข้อ)", url: "https://www.aiaon.tech/TGATPro", pricingText: "PRO 30 วัน 129฿ / 90 วัน 299฿ / 365 วัน 499฿ (+ ชีตสรุป 49฿ และ Living Book 149฿)" },
+    { keywords: ["ก.พ.", "กพ", "gorporpro"], name: "GorPorPro", title: "สนามซ้อมสอบ ก.พ. ภาค ก (420 ข้อ 4 วิชา)", url: "https://www.aiaon.tech/GorPorPro", pricingText: "PRO 30 วัน 99฿ / 90 วัน 199฿ / 365 วัน 399฿ (+ ชีตสรุป 49฿)" },
+    { keywords: ["ท้องถิ่น", "กสถ", "อปท", "sobtongtin"], name: "SobTongtin", title: "สนามซ้อมสอบท้องถิ่น กสถ. (400 ข้อ • ครบ 11 กฎหมาย อปท.)", url: "https://www.aiaon.tech/SobTongtin", pricingText: "PRO 30 วัน 99฿ / 90 วัน 199฿ / 365 วัน 399฿ (+ ชีตสรุป 49฿)" },
+    { keywords: ["นายสิบ", "ตำรวจ", "นสต", "policepro"], name: "PolicePro", title: "สนามซ้อมสอบนายสิบตำรวจ นสต. (300 ข้อ 6 วิชา 4 สาย)", url: "https://www.aiaon.tech/PolicePro", pricingText: "PRO 30 วัน 99฿ / 90 วัน 199฿ / 365 วัน 399฿ (+ ชีตสรุป 49฿)" },
+    { keywords: ["รอง ผอ", "ผอ.", "ผู้บริหาร", "directorpro"], name: "DirectorPro", title: "สนามซ้อมสอบผู้บริหารสถานศึกษา รอง ผอ./ผอ. สพฐ. (400 ข้อ)", url: "https://www.aiaon.tech/DirectorPro", pricingText: "PRO 30 วัน 149฿ / 90 วัน 299฿ / 365 วัน 499฿" },
+    { keywords: ["ก.ล.ต", "กลต", "ic plain", "icpro", "ผู้แนะนำการลงทุน"], name: "ICPro", title: "สนามซ้อมสอบใบอนุญาตผู้แนะนำการลงทุน ก.ล.ต. IC Plain P1 (400 ข้อ)", url: "https://www.aiaon.tech/ICPro", pricingText: "PRO 30 วัน 199฿ / 90 วัน 399฿ / 365 วัน 699฿" },
+    { keywords: ["ออมสิน", "omsinpro"], name: "OmsinPro", title: "สนามซ้อมสอบเข้าทำงานธนาคารออมสิน (400 ข้อ 4 สายงาน)", url: "https://www.aiaon.tech/OmsinPro", pricingText: "PRO 30 วัน 149฿ / 90 วัน 299฿ / 365 วัน 499฿" },
+    { keywords: ["คุรุสภา", "ใบประกอบ", "b-license", "kurupro"], name: "KuruPro", title: "สนามซ้อมสอบใบประกอบวิชาชีพครู คุรุสภา (300 ข้อ 5 มาตรฐาน 5 ตัวเลือก)", url: "https://www.aiaon.tech/KuruPro", pricingText: "PRO 30 วัน 129฿ / 90 วัน 299฿ / 365 วัน 499฿ (+ ชีตสรุป 49฿)" },
+    { keywords: ["เข้า ม.1", "สอบม.1", "m1pro"], name: "M1Pro", title: "สนามซ้อมสอบเข้า ม.1 (300 ข้อ 5 วิชา Gifted/EP/ปกติ)", url: "https://www.aiaon.tech/M1Pro", pricingText: "PRO 30 วัน 99฿ / 90 วัน 249฿ / 365 วัน 499฿" },
+    { keywords: ["เข้า ม.4", "สอบม.4", "เตรียมอุดม", "m4pro"], name: "M4Pro", title: "สนามซ้อมสอบเข้า ม.4 Gifted/เตรียมอุดมฯ (300 ข้อ 5 วิชา)", url: "https://www.aiaon.tech/M4Pro", pricingText: "PRO 30 วัน 129฿ / 90 วัน 249฿ / 365 วัน 499฿" },
+    { keywords: ["ครูผู้ช่วย", "krurank", "สอบครู"], name: "KruRank", title: "สนามซ้อมสอบครูผู้ช่วย สพฐ. (คลังใหญ่สุด 1,920 ข้อ + 14 วิชาเอก)", url: "https://www.aiaon.tech/KruRank", pricingText: "PRO 30 วัน 149฿ / 90 วัน 299฿ / 365 วัน 499฿ (Add-on วิชาเอก 149฿ / PRO 99฿)" },
+  ];
+
+  const matchedArena = arenaTriggers.find((a) => a.keywords.some((kw) => lower.includes(kw)));
+  if (matchedArena || lower.includes("สนามสอบ") || lower.includes("ซ้อมสอบ") || lower.includes("arenas")) {
+    if (matchedArena) {
+      return {
+        replyText:
+          `สวัสดีครับคุณ${displayName}! สำหรับ ${matchedArena.title} เข้าทดลองซ้อมฟรีได้เลยทันทีครับ 🎯✨\n\n` +
+          `🌐 เข้าสนามซ้อมสอบได้ที่นี่:\n👉 ${matchedArena.url}\n\n` +
+          `✨ จุดเด่นที่ได้รับ:\n` +
+          `• ทดลองซ้อมฟรีวันละ 15 ข้อ พร้อมเฉลย 4 มิติชี้จุดดักหลอก + พี่แมวติวเตอร์ AI + ใบฝน OMR 2B\n` +
+          `• อัปเกรด PRO ในหน้าเว็บได้เองทันที (${matchedArena.pricingText})\n` +
+          `• ไม่มีหักรายเดือนอัตโนมัติ! อัปโหลดสลิป PromptPay ในเว็บ ระบบเปิดสิทธิ์อัตโนมัติภายใน 3 วินาทีครับ ⚡\n\n` +
+          `ดูรวมทุก 11 สนามสอบได้ที่: https://www.aiaon.tech/arenas ครับผม 😊`,
+        detectedIntent: "CONSULTATION",
+        suggestedItem: matchedArena.name,
+        shouldAttachPromptPayQr: false,
+        shouldEscalateTelegram: false,
+      };
+    }
+
+    return {
+      replyText:
+        `สวัสดีครับคุณ${displayName}! ตอนนี้ AiAon Exam Arenas เปิดให้ซ้อมสอบออนไลน์ครบ 11 สนาม (รวม 5,540 ข้อ เฉลย 4 มิติ) แล้วครับ 🎯🚀\n\n` +
+        `🌐 เลือกสนามและซ้อมฟรี 15 ข้อ/วัน ได้ทันทีที่:\n👉 https://www.aiaon.tech/arenas\n\n` +
+        `• สายข้าราชการ/ครู: KruRank (ครูผู้ช่วย), DirectorPro (รอง ผอ./ผอ.), KuruPro (ใบประกอบครู), GorPorPro (ก.พ.), SobTongtin (ท้องถิ่น)\n` +
+        `• สายการเงิน/รัฐวิสาหกิจ/ตำรวจ: ICPro (ก.ล.ต.), OmsinPro (ออมสิน), PolicePro (นายสิบตำรวจ)\n` +
+        `• สายนักเรียน: TGATPro (TCAS), M4Pro (เข้า ม.4), M1Pro (เข้า ม.1)\n\n` +
+        `⚡ ทุกสนามจ่ายอัปเกรด PRO และเปิดสิทธิ์อัตโนมัติบนหน้าเว็บได้เองใน 3 วินาที ไม่ต้องรอแอดมินครับ สนใจสนามไหนพิมพ์ชื่อบอกครูอ้นได้เลยครับ 😊`,
+      detectedIntent: "CONSULTATION",
+      suggestedItem: "AiAon Exam Arenas (11 สนามสอบ)",
+      shouldAttachPromptPayQr: false,
+      shouldEscalateTelegram: false,
+    };
+  }
+
+  // 3. Edu-Verse (6 Cats Kids Worksheets, Storybooks & Kids Songs)
+  if (
+    lower.includes("edu-verse") ||
+    lower.includes("eduverse") ||
+    lower.includes("6 แมว") ||
+    lower.includes("แก๊งแมว") ||
+    lower.includes("นิทาน") ||
+    lower.includes("ใบงานเด็ก") ||
+    lower.includes("ปฐมวัย") ||
+    lower.includes("อนุบาล") ||
+    lower.includes("สอบเข้า ป.1") ||
+    lower.includes("คัดลายมือ") ||
+    lower.includes("ระบายสี") ||
+    lower.includes("แฟลชการ์ด") ||
+    lower.includes("เพลงเด็ก") ||
+    lower.includes("edu-")
+  ) {
+    return {
+      replyText:
+        `สวัสดีครับคุณ${displayName}! ยินดีต้อนรับสู่บ้าน AiAon Edu-Verse สื่อการสอนเด็กเล็กไร้จอ & นิทานแก๊ง 6 แมวครับ 💛🐱\n\n` +
+        `🎁 ทดลองโหลดตัวอย่างฟรี 80 หน้า + แผนที่ภารกิจ Mission Passport (0฿):\n👉 https://www.aiaon.tech/edu#mission-passport\n\n` +
+        `📦 โปรเปิดตัวชุดตัวเต็มสุดคุ้ม (ไฟล์ PDF + Audio MP3 ตลอดชีพ):\n` +
+        `• 🏠 Boxset ครบ 9 ชุดใหญ่ (HOME Edition ใช้ในครอบครัว): 349 บาท\n` +
+        `• 🏫 Boxset ครบ 9 ชุดใหญ่ (CLASS Edition ปริ้นท์สอนได้ทั้งห้อง + คาราโอเกะ): 499 บาท\n` +
+        `• 📖 Boxset นิทานภาพสีน้ำ 6 เล่ม (ST01–ST06): 349 บาท | แยกเล่มเริ่ม 49–129 บาท\n\n` +
+        `🌐 ดูครบทั้ง 16 ชุด + 9 เพลงเด็กได้ที่: https://www.aiaon.tech/edu\n` +
+        `หากสนใจรับรุ่น HOME (349฿), CLASS (499฿) หรือเล่มไหน พิมพ์บอกครูอ้นเพื่อรับ QR พร้อมเพย์ได้เลยนะครับ 😊`,
+      detectedIntent: "CONSULTATION",
+      suggestedItem: "AiAon Edu-Verse Boxset 9 ชุดใหญ่ (HOME 349฿ / CLASS 499฿)",
+      shouldAttachPromptPayQr: false,
+      shouldEscalateTelegram: false,
+    };
+  }
+
+  // 4. Freebies / Passcode
   if (
     lower.includes("free69") ||
     lower.includes("แจกฟรี") ||
@@ -283,24 +499,42 @@ function fallbackRuleEngine(
     return {
       replyText:
         `สวัสดีครับคุณ${displayName} ครูอ้นยินดีต้อนรับครับ! 🎉\n\n` +
-        `สำหรับคลังของแจกฟรี ท่านสามารถใช้รหัส "FREE69" เพื่อปลดล็อกดาวน์โหลดบนหน้าเว็บได้เลยครับ:\n` +
-        `👉 https://www.aiaon.tech/freebies\n\n` +
-        `📥 2 ระบบเด่นที่โหลดใช้งานได้ทันที:\n` +
-        `1. AONA07 ระบบ SAR & ว.PA 15 ตัวชี้วัด\n` +
-        `2. AONE12 ระบบเช็กชื่อแผนเผชิญเหตุฉุกเฉิน\n\n` +
-        `หากต้องการให้ครูอ้นแนะนำระบบอื่นเพิ่มเติม สอบถามได้ตลอดเลยนะครับ 🙏`,
+        `คลังของแจกฟรี 0 บาท ครบทุกสายของ AiAon Tech:\n` +
+        `1️⃣ คลังระบบโรงเรียนฟรี (รหัส "FREE69"): https://www.aiaon.tech/freebies (AONA07 SAR&ว.PA + AONE12 เช็กชื่อเผชิญเหตุ)\n` +
+        `2️⃣ หนังสือ 100 คำสั่ง AI ครูฟรี (รหัส "AIAON100"): https://www.aiaon.tech/playbook?unlock=AIAON100\n` +
+        `3️⃣ สื่อเด็ก Edu-Verse ฟรี 80 หน้า + Mission Passport: https://www.aiaon.tech/edu#mission-passport\n` +
+        `4️⃣ สนามซ้อมสอบฟรี 15 ข้อ/วัน ครบ 11 สนาม: https://www.aiaon.tech/arenas\n\n` +
+        `หากต้องการให้ครูอ้นแนะนำรายการไหนเพิ่มเติม สอบถามได้ตลอดเลยนะครับ 🙏`,
       detectedIntent: "FREEBIES",
       shouldAttachPromptPayQr: false,
       shouldEscalateTelegram: false,
     };
   }
 
-  // Attendance Check System
+  // 5. LINE Stickers 3D
+  if (lower.includes("สติกเกอร์") || lower.includes("สติ๊กเกอร์") || lower.includes("sticker")) {
+    return {
+      replyText:
+        `สวัสดีครับคุณ${displayName}! รับทำสติกเกอร์ LINE คาแรกเตอร์ครู 3D ครบวงจร ปั้นจากรูปถ่ายจริง ดูแลขึ้น LINE STORE 100% + ส่ง Gift ฟรี + แถมไฟล์ PNG ครบทุกท่าครับ 🎨✨\n\n` +
+        `• STK-08 (8 รูป): 990 บาท (1–2 วัน)\n` +
+        `• STK-16 (16 รูป • ขายดี #1 แบบครูอ้น): 1,490 บาท (2–3 วัน)\n` +
+        `• STK-24 (24 รูป • คละ 2–3 ชุด): 1,990 บาท (3–4 วัน)\n\n` +
+        `🌐 ดูตัวอย่างผลงานจริงและสั่งทำได้ที่: https://www.aiaon.tech/line-stickers\n` +
+        `สนใจแพ็กเกจไหนแจ้งครูอ้นในแชตนี้ได้เลยนะครับ 😊`,
+      detectedIntent: "CONSULTATION",
+      suggestedItem: "สติกเกอร์ LINE คาแรกเตอร์ครู 3D (STK-16)",
+      suggestedAmount: 1490,
+      shouldAttachPromptPayQr: false,
+      shouldEscalateTelegram: false,
+    };
+  }
+
+  // 6. Attendance Check System
   if (lower.includes("เช็คชื่อ") || lower.includes("เชคชื่อ") || lower.includes("attendance")) {
     return {
       replyText:
         `สวัสดีครับคุณ${displayName}! มีระบบเช็คชื่อนักเรียนครับ เป็นระบบยอดนิยมของครูไทยเลย คือ "ระบบเช็คชื่อนักเรียน Smart Attendance & LINE แจ้งเตือน V2" (รหัส AONE01) ครับ 📱✨\n\n` +
-        `จุดเด่นคือเช็คชื่อผ่านมือถือได้ใน 2 วินาที แจ้งเตือนเข้า LINE ผู้ปกครองอัตโนมัติ และสรุปสถิติลง Google Sheets ให้ครบถ้วนครับ\n\n` +
+        `จุดเด่นคือเช็คชื่อผ่านมือถือได้ใน 2 วินาที แจ้งเตือนผู้ปกครองอัตโนมัติ และสรุปสถิติลง Google Sheets ให้ครบถ้วนครับ\n\n` +
         `ราคาเพียง 490 บาท (ซื้อขาดตลอดชีพ อัปเดตฟรี ไร้รายเดือน) หากต้องการให้ครูอ้นช่วยติดตั้งให้พร้อมใช้ มีบริการ VIP Setup (Tier 1: +190฿, Tier 2 มาตรฐาน: +350฿, Tier 3: +690฿) ให้ด้วยครับผม 😊`,
       detectedIntent: "CONSULTATION",
       suggestedItem: "ระบบเช็คชื่อนักเรียน Smart Attendance & LINE แจ้งเตือน V2 (AONE01)",
@@ -310,7 +544,7 @@ function fallbackRuleEngine(
     };
   }
 
-  // Certificate Verification System
+  // 7. Certificate Verification System
   if (lower.includes("เกียรติบัตร") || lower.includes("certificate")) {
     return {
       replyText:
@@ -325,7 +559,7 @@ function fallbackRuleEngine(
     };
   }
 
-  // Transfer Amount / Ready to Buy / Price inquiry
+  // 8. Transfer Amount / Ready to Buy / Price inquiry (LINE OA PromptPay products)
   if (
     lower.includes("โอนกี่บาท") ||
     lower.includes("ต้องโอน") ||
@@ -340,34 +574,88 @@ function fallbackRuleEngine(
   ) {
     let matchedItem = "ระบบนวัตกรรมจาก AiAon Tech";
     let matchedAmount = 490;
+    let isGasSystem = true;
 
-    // Scan recent history to detect which system was discussed
-    for (let i = recentHistory.length - 1; i >= 0; i--) {
-      const h = recentHistory[i];
-      if (h.text.includes("AONA03") || h.text.includes("เกียรติบัตร")) {
+    // Scan current message + recent history to detect exact product
+    const scanSources = [text, ...[...recentHistory].reverse().map((h) => h.text)];
+    for (const src of scanSources) {
+      const s = src.toLowerCase();
+      if (s.includes("class") && (s.includes("499") || s.includes("boxset") || s.includes("edu"))) {
+        matchedItem = "Boxset AiAon Edu-Verse ครบ 9 ชุดใหญ่ (CLASS Edition)";
+        matchedAmount = 499;
+        isGasSystem = false;
+        break;
+      }
+      if ((s.includes("home") && (s.includes("349") || s.includes("boxset"))) || s.includes("boxset นิทาน")) {
+        matchedItem = "Boxset AiAon Edu-Verse ครบ 9 ชุดใหญ่ (HOME Edition)";
+        matchedAmount = 349;
+        isGasSystem = false;
+        break;
+      }
+      if (s.includes("stk-24") || s.includes("1,990")) {
+        matchedItem = "สติกเกอร์ LINE คาแรกเตอร์ครู 3D (STK-24 • 24 รูป)";
+        matchedAmount = 1990;
+        isGasSystem = false;
+        break;
+      }
+      if (s.includes("stk-16") || s.includes("1,490") && s.includes("สติกเกอร์")) {
+        matchedItem = "สติกเกอร์ LINE คาแรกเตอร์ครู 3D (STK-16 • 16 รูป)";
+        matchedAmount = 1490;
+        isGasSystem = false;
+        break;
+      }
+      if (s.includes("stk-08") || (s.includes("990") && s.includes("สติกเกอร์"))) {
+        matchedItem = "สติกเกอร์ LINE คาแรกเตอร์ครู 3D (STK-08 • 8 รูป)";
+        matchedAmount = 990;
+        isGasSystem = false;
+        break;
+      }
+      if (s.includes("คู่หูสอบติด") || s.includes("prep01")) {
+        matchedItem = "แพ็กคู่หูสอบติดครูผู้ช่วย (KruRank PRO + อัลบั้ม 10 เพลงกฎหมาย)";
+        matchedAmount = 390;
+        isGasSystem = false;
+        break;
+      }
+      if (s.includes("aona09") || s.includes("แจ้งซ่อม")) {
+        matchedItem = "ระบบแจ้งซ่อม & อาคารสถานที่อัจฉริยะ Telegram 2 ทาง (AONA09)";
+        matchedAmount = 690;
+        break;
+      }
+      if (s.includes("aona10") || s.includes("สุขาภิบาล") || s.includes("แม่บ้าน")) {
+        matchedItem = "ระบบตรวจสุขาภิบาล & งานแม่บ้าน 3 เวลา (AONA10)";
+        matchedAmount = 590;
+        break;
+      }
+      if (s.includes("aona03") || s.includes("เกียรติบัตร")) {
         matchedItem = "ระบบเกียรติบัตร QR Code Verify (AONA03)";
         matchedAmount = 690;
         break;
       }
-      if (h.text.includes("AONE01") || h.text.includes("เช็คชื่อ") || h.text.includes("เชคชื่อ")) {
+      if (s.includes("aone01") || s.includes("เช็คชื่อ") || s.includes("เชคชื่อ")) {
         matchedItem = "ระบบเช็คชื่อนักเรียน Smart Attendance & LINE แจ้งเตือน V2 (AONE01)";
         matchedAmount = 490;
         break;
       }
-      if (h.text.includes("4,990") || h.text.includes("2,990") || h.text.includes("เหมา")) {
+      if (s.includes("4,990") || s.includes("เหมาคลัง 20")) {
         matchedItem = "แพ็กเกจเหมาคลัง 20 ระบบ Google Apps Script ตลอดชีพ";
         matchedAmount = 4990;
         break;
       }
     }
 
+    const vipNote = isGasSystem
+      ? ` (หรือหากต้องการบริการติดตั้งพร้อมใช้ VIP Setup ด้วย จะเป็น ${(matchedAmount + 350).toLocaleString()} บาทครับ)`
+      : "";
+
     return {
       replyText:
-        `ยินดีเลยครับคุณ${displayName}! สำหรับ ${matchedItem} ยอดชำระคือ ${matchedAmount.toLocaleString()} บาทครับผม (หรือหากต้องการบริการติดตั้งพร้อมใช้ VIP Setup ด้วย จะเป็น ${(matchedAmount + 350).toLocaleString()} บาทครับ) 🙏\n\n` +
-        `🏦 บัญชีพร้อมเพย์สำหรับชำระเงิน:\n` +
-        `• หมายเลข: 098-726-2942 (พร้อมเพย์) / 850-290019-4 (ธ.ไทยพาณิชย์)\n` +
-        `• ชื่อบัญชี: นายจิรวัฒน์ เดชเส้ง (ครูอ้น AiAon Tech)\n\n` +
-        `คุณครูสามารถสแกน QR Code พร้อมเพย์ที่แนบมาด้านล่างได้เลยครับ เมื่อโอนเรียบร้อยแล้ว ส่ง "รูปสลิปโอนเงิน" เข้ามาในแชตนี้ได้เลยครับ ระบบจะตรวจสอบและส่งมอบลิงก์ไฟล์ให้ดาวน์โหลดทันทีครับ! ⚡`,
+        `ยินดีเลยครับคุณ${displayName}! สำหรับ ${matchedItem} ยอดชำระคือ ${matchedAmount.toLocaleString()} บาทครับผม${vipNote} 🙏\n\n` +
+        `📦 รายการ: ${matchedItem}\n` +
+        `💰 ราคา: ${matchedAmount.toLocaleString()} บาท\n` +
+        `━━━━━━━━━━━━━━━\n` +
+        `🏦 บัญชีพร้อมเพย์: 098-726-2942 (ธ.ไทยพาณิชย์: 850-290019-4)\n` +
+        `👤 ชื่อบัญชี: นายจิรวัฒน์ เดชเส้ง (ครูอ้น AiAon Tech)\n\n` +
+        `คุณสามารถสแกน QR Code พร้อมเพย์ที่แนบมาด้านล่างได้เลยครับ เมื่อโอนเรียบร้อยแล้ว ส่ง "รูปสลิปโอนเงิน" เข้ามาในแชตนี้ได้เลยครับ ระบบจะตรวจสอบและจัดส่งสิทธิ์/ลิงก์ไฟล์ให้ทันทีครับ! ⚡`,
       detectedIntent: "REQUEST_ORDER",
       suggestedItem: matchedItem,
       suggestedAmount: matchedAmount,
@@ -376,7 +664,7 @@ function fallbackRuleEngine(
     };
   }
 
-  // Escalation / Official Quotes / Custom request
+  // 9. Escalation / Official Quotes / Custom request
   if (
     lower.includes("ใบเสนอราคา") ||
     lower.includes("หักภาษี") ||
@@ -389,7 +677,7 @@ function fallbackRuleEngine(
         `ยินดีครับคุณ${displayName}! สำหรับการขอใบเสนอราคาทางการ งานสั่งทำระบบเฉพาะ หรือต้องการปรึกษาครูอ้นโดยตรง ผมได้ส่งเรื่องแจ้งเตือนไปยังครูอ้นเรียบร้อยแล้วครับ 🔔\n\n` +
         `⏰ รอบเวลาทำการของครูอ้น:\n` +
         `• ครูอ้นจะตรวจสอบและตอบกลับโดยตรงในรอบเวลาพักเที่ยง (12:00–13:00 น.) หรือหลังเลิกเรียน (16:30–22:00 น.) ครับผม\n\n` +
-        `คุณครูสามารถพิมพ์รายละเอียดเพิ่มเติมหรือทิ้งเบอร์ติดต่อไว้ในแชตนี้ได้เลยนะครับ ขอบคุณมากครับ 🙏✨`,
+        `สามารถพิมพ์รายละเอียดเพิ่มเติมหรือทิ้งเบอร์ติดต่อไว้ในแชตนี้ได้เลยนะครับ ขอบคุณมากครับ 🙏✨`,
       detectedIntent: "ESCALATION",
       shouldAttachPromptPayQr: false,
       shouldEscalateTelegram: true,
@@ -397,14 +685,16 @@ function fallbackRuleEngine(
     };
   }
 
-  // General Consultation
+  // 10. General Consultation (All 2026 Pillars)
   return {
     replyText:
-      `สวัสดีครับคุณ${displayName} ครูอ้นยินดีต้อนรับครับ! 🙏\n\n` +
-      `ไม่ทราบว่าสนใจระบบ Google Apps Script ตัวไหนเป็นพิเศษ หรือต้องการปรึกษาเรื่องระบบงานโรงเรียน, ว.PA, หรืออีบุ๊ก เล่มไหนอยู่ครับ? แจ้งครูอ้นได้เลยนะครับ\n\n` +
-      `🌐 ดูคลัง 20 ระบบยอดนิยม: https://www.aiaon.tech/digital-vault\n` +
-      `📚 ดูคลัง 30 E-Book นวัตกรรมครู: https://www.aiaon.tech/ebooks\n\n` +
-      `หรือพิมพ์ชื่อระบบที่สนใจสอบถามได้ตลอดเวลาเลยครับ 😊`,
+      `สวัสดีครับคุณ${displayName} ครูอ้นยินดีต้อนรับครับ! 🙏✨\n\n` +
+      `ไม่ทราบว่าสนใจด้านไหนเป็นพิเศษ แจ้งครูอ้นได้เลยนะครับ:\n\n` +
+      `🎯 สนามซ้อมสอบออนไลน์ 11 สนาม (ฟรี 15 ข้อ/วัน + ชีต ShortNote): https://www.aiaon.tech/arenas\n` +
+      `🐾 สื่อเด็กเล็กไร้จอ & นิทานแก๊ง 6 แมว (Edu-Verse): https://www.aiaon.tech/edu\n` +
+      `⚡ คลัง 20+ ระบบโรงเรียน Google Apps Script: https://www.aiaon.tech/digital-vault\n` +
+      `📚 คลัง 30 E-Books & คู่มือครู AI: https://www.aiaon.tech/ebooks\n\n` +
+      `หรือพิมพ์ชื่อสนามสอบ/ระบบที่สนใจสอบถามได้ตลอดเวลาเลยครับ 😊`,
     detectedIntent: "CONSULTATION",
     shouldAttachPromptPayQr: false,
     shouldEscalateTelegram: false,

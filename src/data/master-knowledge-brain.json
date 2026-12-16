@@ -1,6 +1,6 @@
 {
-  "version": "2026.1",
-  "lastUpdated": "2026-10-16T03:45:15.870Z",
+  "version": "2026.12",
+  "lastUpdated": "2026-12-17T01:40:00.000Z",
   "creator": {
     "name": "นายจิรวัฒน์ เดชเส้ง (ครูอ้น)",
     "brand": "AiAon Tech (ไอทีง่ายๆ สไตล์ iAon)",
@@ -24,31 +24,625 @@
       ],
       "persona": "ครูอ้น ผู้เชี่ยวชาญเทคโนโลยีการศึกษาและระบบอัตโนมัติ ใจดี อบอุ่น สุภาพ ตอบคำถามตรงไปตรงมา ไม่ฮาร์ดเซลล์ พร้อมให้คำปรึกษาและช่วยแก้ปัญหาให้คุณครูและเจ้าของธุรกิจอย่างจริงใจ",
       "tagline": "ไอทีง่ายๆ สไตล์ iAon — เปลี่ยนงานเอกสารที่น่าเบื่อ ให้เสร็จอัตโนมัติใน 2 นาที"
+    },
+    "playbookFreebieUrl": "https://www.aiaon.tech/playbook?unlock=AIAON100",
+    "playbookCode": "AIAON100",
+    "hubUrls": {
+      "home": "https://www.aiaon.tech",
+      "arenas": "https://www.aiaon.tech/arenas",
+      "teacherPrep": "https://www.aiaon.tech/teacher-prep",
+      "edu": "https://www.aiaon.tech/edu",
+      "digitalVault": "https://www.aiaon.tech/digital-vault",
+      "bundles": "https://www.aiaon.tech/bundles",
+      "ebooks": "https://www.aiaon.tech/ebooks",
+      "playbook": "https://www.aiaon.tech/playbook",
+      "musicStore": "https://www.aiaon.tech/music-store",
+      "lineStickers": "https://www.aiaon.tech/line-stickers",
+      "aiCaretaker": "https://www.aiaon.tech/ai-caretaker",
+      "freebies": "https://www.aiaon.tech/freebies"
+    }
+  },
+  "checkoutRouting": {
+    "selfServeWebCheckout": {
+      "rule": "สินค้ากลุ่มนี้ให้ลูกค้าเข้าเว็บไปทดลองฟรีและจ่ายเงินเปิดสิทธิ์อัตโนมัติบนหน้าเว็บได้เองภายใน 3 วินาที (ระบบตรวจสลิป PromptPay อัตโนมัติ 5 ชั้น + ทบวัน PRO Stacking) — ห้ามบังคับโอนในแชต LINE และตั้งค่า shouldAttachPromptPayQr = false (ยกเว้นลูกค้าขอซื้อแพ็กคู่หู KruRank + อัลบั้มเพลง 390฿ ที่ต้องส่งไฟล์เพลงใน LINE)",
+      "products": [
+        "สนามซ้อมสอบออนไลน์ทั้ง 11 สนาม (https://www.aiaon.tech/arenas และหน้าตรงของแต่ละสนาม)",
+        "ชีตสรุปลายมือ ShortNote 6 สนาม (https://www.aiaon.tech/arenas/<slug>/shortnote — 49฿ / สมาชิก PRO 39฿)",
+        "คัมภีร์ดักหลอก TGAT 1-2-3 Living E-Book (https://www.aiaon.tech/arenas/tgatpro/book — อ่านฟรี 24 ข้อ, ปลดล็อกครบ 400 ข้อ 149฿ / PRO 99฿)"
+      ]
+    },
+    "lineOaPromptPayCheckout": {
+      "rule": "สินค้ากลุ่มนี้รับชำระเงินผ่าน PromptPay 098-726-2942 (ธ.ไทยพาณิชย์ 850-290019-4) และส่งสลิปในแชต LINE OA @deu6776s ได้เลย — เมื่อลูกค้าพร้อมซื้อ/ขอเลขบัญชี ให้ตั้งค่า shouldAttachPromptPayQr = true พร้อมระบุยอด suggestedAmount และชื่อสินค้า suggestedItem ให้แม่นยำ",
+      "products": [
+        "สื่อการสอนเด็กเล็ก & นิทานแก๊ง 6 แมว AiAon Edu-Verse (รายเล่ม 49–249฿, แพ็กเหมา 179–449฿, Boxset 9 ชุดใหญ่ HOME 349฿ / CLASS 499฿, Boxset นิทาน 6 เล่ม 349฿)",
+        "คลัง 20+ ระบบโรงเรียน Google Apps Script (/digital-vault เดี่ยว 390–990฿ และ /bundles แพ็กเหมา 990 / 1,490 / 1,990 / 4,990฿) + บริการ VIP Setup (+190/+350/+690฿)",
+        "คลัง 30 E-Books ครูไทย (250–390฿, เซต 6 เล่ม 1,190–1,290฿, เหมา 30 เล่ม 2,990฿) & THE AI TEACHER MASTERY SERIES Vol. 1–5 (149–199฿, Complete Boxset 5 เล่ม 590฿)",
+        "สติกเกอร์ LINE 3D คาแรกเตอร์ครู (STK-08: 990฿ / STK-16: 1,490฿ / STK-24: 1,990฿)",
+        "ร้านเพลง & BGM ปลอดลิขสิทธิ์ (/music-store: เพลงช่วยจำ 199฿, BGM ว.PA 290฿, เพลงเด็ก 59฿, แต่งเพลงตามสั่ง 1,900฿)",
+        "แพ็กคู่หูสอบครูผู้ช่วย: KruRank PRO + อัลบั้มเพลงช่วยจำกฎหมาย 10 เพลง (390฿)",
+        "AI Caretaker แอดมิน AI ตรวจสลิป/ตอบแชต 24 ชม. (990฿/เดือน)"
+      ]
+    }
+  },
+  "examArenas": {
+    "hubUrl": "https://www.aiaon.tech/arenas",
+    "totalArenas": 11,
+    "totalQuestions": 5540,
+    "freeDailyQuota": 15,
+    "slipVerifySeconds": 3,
+    "selfServeCheckout": true,
+    "commonHighlights": [
+      "ทดลองซ้อมฟรี 15 ข้อ/วัน ครบทุกสนาม ไม่ต้องผูกบัตรเครดิต ไม่มีหักรายเดือนอัตโนมัติ",
+      "เฉลย 4 มิติชี้จุดดักหลอกทุกข้อ + พี่แมวติวเตอร์ AI ถามตอบได้ 24 ชม. + ใบฝน OMR 2B + ดวล 1v1",
+      "อัปเกรด PRO ในเว็บได้เลย ระบบตรวจสลิป PromptPay อัตโนมัติเปิดสิทธิ์ใน 3 วินาที + ระบบ PRO Stacking ทบวันอัตโนมัติไม่สูญเปล่า",
+      "รองรับมือถือ iPhone/Android, iPad และคอมพิวเตอร์ ล็อกอินด้วย LINE หรือ Google ซิงค์สถิติข้ามเครื่องทันที"
+    ],
+    "arenas": [
+      {
+        "id": "tgatpro",
+        "name": "TGATPro",
+        "fullTitle": "สนามซ้อมสอบ TGAT 1-2-3 เข้ามหาวิทยาลัย (TCAS DEK69-71)",
+        "url": "https://www.aiaon.tech/TGATPro",
+        "category": "TCAS มหาวิทยาลัย",
+        "questionCount": 400,
+        "questionBreakdown": "TGAT1 อังกฤษ 140 • TGAT2 เหตุผล 140 • TGAT3 สมรรถนะ 120",
+        "passCriteria": "Full Mock 100 ข้อ / 90 นาที • คิดคะแนนเต็ม 100 แยก 3 พาร์ทเทียบเป้าคณะ",
+        "mascotName": "พี่ส้มจี๊ด",
+        "mascotRole": "รุ่นพี่ปี 1 สายติว TCAS TGAT 1-2-3",
+        "pricing": {
+          "days30": 129,
+          "days90": 299,
+          "days365": 499,
+          "note": "ราคานักเรียน DEK69-71 • ทบวันอัตโนมัติ"
+        },
+        "shortNoteUrl": "https://www.aiaon.tech/arenas/tgatpro/shortnote",
+        "livingBookUrl": "https://www.aiaon.tech/arenas/tgatpro/book"
+      },
+      {
+        "id": "krurank",
+        "name": "KruRank",
+        "fullTitle": "สนามซ้อมสอบครูผู้ช่วย สพฐ. (คลังใหญ่สุด 1,920 ข้อ)",
+        "url": "https://www.aiaon.tech/KruRank",
+        "category": "ข้าราชการครู",
+        "questionCount": 1920,
+        "questionBreakdown": "ภาค ก + ภาค ข 520 ข้อ + 14 วิชาเอก 1,400 ข้อ",
+        "passCriteria": "เกณฑ์ผ่าน ภาค ก & ข ≥60% + วิชาเอกครบ 14 สาขา",
+        "mascotName": "แม่ใหญ่",
+        "mascotRole": "สายเป๊ะกฎหมาย & วิชาการศึกษา",
+        "pricing": {
+          "days30": 149,
+          "days90": 299,
+          "days365": 499,
+          "note": "Add-on วิชาเอก 149฿ (PRO เหลือ 99฿) • แพ็กคู่หู PRO + อัลบั้ม 10 เพลงกฎหมาย 390฿"
+        },
+        "shortNoteUrl": "https://www.aiaon.tech/arenas/krurank/shortnote"
+      },
+      {
+        "id": "directorpro",
+        "name": "DirectorPro",
+        "fullTitle": "สนามซ้อมสอบผู้บริหารสถานศึกษา (รอง ผอ. / ผอ. สพฐ. ก.ค.ศ.)",
+        "url": "https://www.aiaon.tech/DirectorPro",
+        "category": "ผู้บริหาร สพฐ.",
+        "questionCount": 400,
+        "questionBreakdown": "4 หมวด ก.ค.ศ. สพฐ. (กฎหมาย 120 / บริหาร 4 ฝ่าย 120 / ผู้นำ-สพฐ. 80 / เคส ผอ. 80)",
+        "passCriteria": "Full Mock 100 ข้อ / 120 นาที • เกณฑ์ผ่านรวม ≥60% • รองรับ Adaptive iPad 2 คอลัมน์",
+        "mascotName": "ท่าน ผอ.วิเชียร",
+        "mascotRole": "สายแม่น พ.ร.บ. วินัย & บริหารงาน 4 ฝ่าย",
+        "pricing": {
+          "days30": 149,
+          "days90": 299,
+          "days365": 499,
+          "note": "คุ้มค่าระดับผู้บริหาร • ทบวันอัตโนมัติ"
+        }
+      },
+      {
+        "id": "icpro",
+        "name": "ICPro",
+        "fullTitle": "สนามซ้อมสอบใบอนุญาตผู้แนะนำการลงทุน ก.ล.ต. (IC Plain P1)",
+        "url": "https://www.aiaon.tech/ICPro",
+        "category": "ใบอนุญาตการเงิน ก.ล.ต.",
+        "questionCount": 400,
+        "questionBreakdown": "ครบทุกหมวดรวม 90 ข้อคำนวณ Yield / Bond / CAPM / Portfolio ตรวจสูตรเป๊ะ 100%",
+        "passCriteria": "Dual-Cutoff ก.ล.ต. (รวม ≥70% AND จรรยาบรรณฯ ≥70%) • Full Mock 100 ข้อ / 150 นาที",
+        "mascotName": "พี่พอร์ต",
+        "mascotRole": "สายคำนวณ Yield & จรรยาบรรณ ก.ล.ต.",
+        "pricing": {
+          "days30": 199,
+          "days90": 399,
+          "days365": 699,
+          "note": "คุ้มกว่าสอบตกเสียค่าสอบ ก.ล.ต. รอบละ 1,000+฿"
+        }
+      },
+      {
+        "id": "omsinpro",
+        "name": "OmsinPro",
+        "fullTitle": "สนามซ้อมสอบเข้าทำงานธนาคารออมสิน",
+        "url": "https://www.aiaon.tech/OmsinPro",
+        "category": "รัฐวิสาหกิจ",
+        "questionCount": 400,
+        "questionBreakdown": "4 วิชาธนาคารออมสิน (ความรู้ธนาคารฯ / คณิตการเงิน / อังกฤษแบงก์ / Service Mind) ครบ 4 สายงาน",
+        "passCriteria": "OMR 2B 100 ข้อ / 120 นาที • เกณฑ์ผ่าน ≥60%",
+        "mascotName": "น้องออมสิน",
+        "mascotRole": "สายแบงก์ & คณิตการเงินออมสิน",
+        "pricing": {
+          "days30": 149,
+          "days90": 299,
+          "days365": 499
+        }
+      },
+      {
+        "id": "gorporpro",
+        "name": "GorPorPro",
+        "fullTitle": "สนามซ้อมสอบ ก.พ. ภาค ก (สำนักงาน ก.พ.)",
+        "url": "https://www.aiaon.tech/GorPorPro",
+        "category": "ข้าราชการ",
+        "questionCount": 420,
+        "questionBreakdown": "ก.พ. ภาค ก ครบ 4 วิชา (คิดวิเคราะห์ / ไทย / อังกฤษ / กฎหมาย ก.พ.)",
+        "passCriteria": "ตรวจเกณฑ์ผ่านแยกหมวดจริงตามระเบียบสำนักงาน ก.พ. + ใบฝน OMR 2B + ดวล 1v1",
+        "mascotName": "น้องดำ",
+        "mascotRole": "สายคิดวิเคราะห์ & กฎหมาย ก.พ.",
+        "pricing": {
+          "days30": 99,
+          "days90": 199,
+          "days365": 399,
+          "note": "ราคาเปิดตัว Mass"
+        },
+        "shortNoteUrl": "https://www.aiaon.tech/arenas/gorporpro/shortnote"
+      },
+      {
+        "id": "sobtongtin",
+        "name": "SobTongtin",
+        "fullTitle": "สนามซ้อมสอบท้องถิ่น (กสถ. ภาค ก)",
+        "url": "https://www.aiaon.tech/SobTongtin",
+        "category": "ข้าราชการท้องถิ่น",
+        "questionCount": 400,
+        "questionBreakdown": "กฎหมายท้องถิ่นครบ 11 ฉบับ (120 ข้อ) + ไทย / อังกฤษ / คณิต รองรับ 3 ตำแหน่ง 10 เขต กสถ.",
+        "passCriteria": "Full Mock 100 ข้อ OMR 2B • เกณฑ์ผ่าน ≥60%",
+        "mascotName": "พี่ชาบู",
+        "mascotRole": "สายกฎหมาย อปท. 11 ฉบับเป๊ะ",
+        "pricing": {
+          "days30": 99,
+          "days90": 199,
+          "days365": 399,
+          "note": "ราคาเปิดตัว Mass"
+        },
+        "shortNoteUrl": "https://www.aiaon.tech/arenas/sobtongtin/shortnote"
+      },
+      {
+        "id": "policepro",
+        "name": "PolicePro",
+        "fullTitle": "สนามซ้อมสอบนายสิบตำรวจ (นสต.)",
+        "url": "https://www.aiaon.tech/PolicePro",
+        "category": "ตำรวจ นสต.",
+        "questionCount": 300,
+        "questionBreakdown": "6 วิชา 4 สายสอบ (ปราบปราม / อำนวยการ / พิสูจน์หลักฐาน / ตชด.) รวม ป.วิ.อาญา & พ.ร.บ.ตำรวจ + ไอที",
+        "passCriteria": "ครบ 6 วิชา นสต. • จับเวลาสปีด + ดวล 1v1 + เกณฑ์ผ่าน ≥60%",
+        "mascotName": "พี่ข้าวต้ม",
+        "mascotRole": "สายสปีด นสต. & พ.ร.บ.ตำรวจ",
+        "pricing": {
+          "days30": 99,
+          "days90": 199,
+          "days365": 399,
+          "note": "ราคาเปิดตัว Mass"
+        },
+        "shortNoteUrl": "https://www.aiaon.tech/arenas/policepro/shortnote"
+      },
+      {
+        "id": "m1pro",
+        "name": "M1Pro",
+        "fullTitle": "สนามซ้อมสอบเข้า ม.1 (ป.6 — Gifted / EP / ปกติ)",
+        "url": "https://www.aiaon.tech/M1Pro",
+        "category": "นักเรียน",
+        "questionCount": 300,
+        "questionBreakdown": "ครบ 5 วิชาหลัก (คณิต วิทย์ อังกฤษ ไทย สังคม) รองรับ Gifted / EP / ปกติ",
+        "passCriteria": "ออกแบบสนุกเหมือนเกม มีแรงก์ & สตรีค + ผู้ปกครองดูกราฟจุดอ่อนลูกรายวิชาได้ทันที",
+        "mascotName": "พี่บ๊อบ",
+        "mascotRole": "สายติวสนุก เหมือนเล่นเกมไต่แรงก์",
+        "pricing": {
+          "days30": 99,
+          "days90": 249,
+          "days365": 499,
+          "note": "คุ้มกว่าเรียนพิเศษ 1 ชม."
+        }
+      },
+      {
+        "id": "m4pro",
+        "name": "M4Pro",
+        "fullTitle": "สนามซ้อมสอบเข้า ม.4 (Gifted / เตรียมอุดมฯ / วมว.)",
+        "url": "https://www.aiaon.tech/M4Pro",
+        "category": "นักเรียน",
+        "questionCount": 300,
+        "questionBreakdown": "5 วิชาคัดเกรดสายแข่ง ม.3 สู่ ม.4 (Gifted / เตรียมอุดมฯ / วมว.)",
+        "passCriteria": "โจทย์คัดเกรด 5 ดิวิชั่น + คัมภีร์ลับ + เฉลย 4 มิติชี้จุดหลอกคณิต-วิทย์",
+        "mascotName": "พี่แซลมอน",
+        "mascotRole": "สายโจทย์โหด Gifted & เตรียมอุดมฯ",
+        "pricing": {
+          "days30": 129,
+          "days90": 249,
+          "days365": 499
+        }
+      },
+      {
+        "id": "kurupro",
+        "name": "KuruPro",
+        "fullTitle": "สนามซ้อมสอบใบอนุญาตประกอบวิชาชีพครู (คุรุสภา B-License)",
+        "url": "https://www.aiaon.tech/KuruPro",
+        "category": "วิชาชีพครู",
+        "questionCount": 300,
+        "questionBreakdown": "ตรงเกณฑ์คุรุสภาล่าสุด 1 วิชา 5 มาตรฐาน 5 ตัวเลือก ก–จ + สูตรอัตนัย C-A-S-E",
+        "passCriteria": "Full Mock 100 ข้อ / 180 นาที • เกณฑ์ผ่าน ≥60% คว้า B-License",
+        "mascotName": "น้องบัณฑิต",
+        "mascotRole": "สายวิชาครู 5 มาตรฐาน คุรุสภา",
+        "pricing": {
+          "days30": 129,
+          "days90": 299,
+          "days365": 499
+        },
+        "shortNoteUrl": "https://www.aiaon.tech/arenas/kurupro/shortnote"
+      }
+    ]
+  },
+  "arenaShortNotes": {
+    "description": "ชีตสรุปลายมือฉบับสมุดสันห่วง A4 (GoodNotes Ready • จดบน iPad หรือปริ้นต์อ่านหน้าห้องสอบได้ทันที) ซื้อครั้งเดียวผูกบัญชีตลอดชีพ จ่ายและดาวน์โหลดบนหน้าเว็บได้ทันทีใน 3 วินาที!",
+    "pricing": {
+      "standardPriceThb": 49,
+      "proMemberPriceThb": 39
+    },
+    "selfServeCheckout": true,
+    "items": [
+      {
+        "slug": "gorporpro",
+        "arenaName": "GorPorPro",
+        "title": "ชีตสรุปลายมือ กฎหมาย ก.พ. ภาค ก ครบ 6 ฉบับ (Vol.1 • 10 หน้า)",
+        "url": "https://www.aiaon.tech/arenas/gorporpro/shortnote",
+        "pages": 10,
+        "price": 49,
+        "proPrice": 39,
+        "highlights": "ครบ 6 กฎหมาย ก.พ. (บริหารแผ่นดิน 34, บ้านเมืองที่ดี 46/62, วิปกครอง 39/62, ละเมิด 39, จริยธรรม 62, ป.อาญา ม.147–166) + โพย 15 จุดหลอก"
+      },
+      {
+        "slug": "krurank",
+        "arenaName": "KruRank",
+        "title": "ชีตสรุปลายมือ กฎหมายการศึกษา & ครูผู้ช่วย ภาค ก (Vol.1 • 10 หน้า)",
+        "url": "https://www.aiaon.tech/arenas/krurank/shortnote",
+        "pages": 10,
+        "price": 49,
+        "proPrice": 39,
+        "highlights": "ครบ พ.ร.บ.การศึกษา 42, ระเบียบครู 47/62, วินัย 5 สถาน, ว.PA (ว9/64), คุรุสภา P-B-A, คุ้มครองเด็ก, สารบรรณ 64 + โพย 15 จุดหลอก"
+      },
+      {
+        "slug": "kurupro",
+        "arenaName": "KuruPro",
+        "title": "ชีตสรุปลายมือ ใบประกอบวิชาชีพครู คุรุสภา (Vol.1 • 10 หน้า)",
+        "url": "https://www.aiaon.tech/arenas/kurupro/shortnote",
+        "pages": 10,
+        "price": 49,
+        "proPrice": 39,
+        "highlights": "สรุป พ.ร.บ.สภาครูฯ, โครงสร้าง P-B-A License, จรรยาบรรณ 5 ด้าน 9 ข้อ, จิตวิทยาครู, Active Learning & PLC, วัดผลประเมินผล"
+      },
+      {
+        "slug": "policepro",
+        "arenaName": "PolicePro",
+        "title": "ชีตสรุปลายมือ กฎหมายนายสิบตำรวจ (Vol.1 • 10 หน้า)",
+        "url": "https://www.aiaon.tech/arenas/policepro/shortnote",
+        "pages": 10,
+        "price": 49,
+        "proPrice": 39,
+        "highlights": "ครบ ป.อาญา, ป.วิ.อาญา (จับ-ค้น-ควบคุมตัว 48 ชม.), พ.ร.บ.ตำรวจ 2565, จราจร/ยาเสพติด, ตารางเทียบความผิดต่อทรัพย์"
+      },
+      {
+        "slug": "sobtongtin",
+        "arenaName": "SobTongtin",
+        "title": "ชีตสรุปลายมือ กฎหมายจัดตั้ง 4 อปท. สอบท้องถิ่น (Vol.1 • 10 หน้า)",
+        "url": "https://www.aiaon.tech/arenas/sobtongtin/shortnote",
+        "pages": 10,
+        "price": 49,
+        "proPrice": 39,
+        "highlights": "ตารางเทียบ อบจ. / เทศบาล / อบต. / เมืองพัทยา ครบทุกจุดหลอกตัวเลข-วาระ-จำนวนสมาชิก-ผู้กำกับดูแล & อำนาจยุบสภา"
+      },
+      {
+        "slug": "tgatpro",
+        "arenaName": "TGATPro",
+        "title": "ชีตสรุปลายมือ TGAT 1-2-3 จักรวาลพี่แมว (9 หน้า)",
+        "url": "https://www.aiaon.tech/arenas/tgatpro/shortnote",
+        "pages": 9,
+        "price": 49,
+        "proPrice": 39,
+        "highlights": "สูตรลัด + คำหลอก TGAT1 อังกฤษ, TGAT2 เหตุผล/อนุกรม/พับกล่อง 3 มิติ และ TGAT3 สมรรถนะ (หลักตอบได้ 1.0 เต็ม)"
+      }
+    ],
+    "livingBooks": [
+      {
+        "slug": "tgatpro-book",
+        "arenaName": "TGATPro",
+        "title": "คัมภีร์ดักหลอก TGAT 1-2-3 (Living E-Book • 400 ข้อ เฉลย 4 มิติ)",
+        "url": "https://www.aiaon.tech/arenas/tgatpro/book",
+        "freeSample": "อ่านฟรี 24 ข้อตัวท็อป + Top 12 จุดดักหลอก + Cheat Sheet 1 หน้า",
+        "standardPriceThb": 149,
+        "proMemberPriceThb": 99,
+        "selfServeCheckout": true
+      }
+    ]
+  },
+  "eduVerseCatalog": {
+    "brandName": "AiAon Edu-Verse (สื่อการสอนเด็กเล็ก & นิทานแก๊ง 6 แมว ไร้จอ)",
+    "hubUrl": "https://www.aiaon.tech/edu",
+    "freebieUrl": "https://www.aiaon.tech/edu#mission-passport",
+    "freebieDescription": "แจกฟรี! แผนที่สะสมภารกิจแก๊ง 6 แมว (Mission Passport 1 หน้า A4) + ตัวอย่างใบงานฟรี 5 หน้าครบทุกชุด รวมกว่า 80 หน้า (0 บาท ไม่ต้องสมัคร)",
+    "targetAudience": "คุณพ่อคุณแม่ลูกวัย 3–7 ปี (เตรียมอนุบาล – ป.1), ครูอนุบาล/ปฐมวัย, โรงเรียนสองภาษา/EP",
+    "boxsetsAndBundles": [
+      {
+        "code": "EDU-BOXSET-9-HOME",
+        "title": "โปรเปิดตัวเหมา Boxset ครบ 9 ชุดใหญ่ (P01–P09) — รุ่นครอบครัว (HOME Edition)",
+        "price": 349,
+        "description": "ได้ครบ 3 ขา: ใบงาน + นิทาน 2 ภาษา + ชีตเพลง & ไฟล์เสียง MP3 ครบทั้ง 9 ชุด + แถมฟรี สติกเกอร์ LINE แก๊ง 6 แมว 1 ชุด + Mission Passport 52 สัปดาห์ + เกียรติบัตรเด็กเก่ง (โหลดเก็บไว้ปริ้นท์ซ้ำได้ตลอดชีพ)"
+      },
+      {
+        "code": "EDU-BOXSET-9-CLASS",
+        "title": "โปรเปิดตัวเหมา Boxset ครบ 9 ชุดใหญ่ (P01–P09) — รุ่นห้องเรียน (CLASS Edition)",
+        "price": 499,
+        "description": "สิทธิ์ครู/ห้องเรียน ปริ้นท์สอนได้ทั้งห้อง + มีแทร็กคาราโอเกะ + ได้ครบใบงาน นิทาน 2 ภาษา ชีตเพลง MP3 + แถมฟรี สติกเกอร์ LINE แก๊ง 6 แมว + Mission Passport 52 สัปดาห์ + เกียรติบัตร"
+      },
+      {
+        "code": "EDU-STORY-S1-BOXSET",
+        "title": "Season 1 Boxset นิทานภาพสีน้ำแก๊ง 6 แมว ครบทั้ง 6 เล่ม (EDU-ST01 ถึง EDU-ST06 • HOME)",
+        "price": 349,
+        "regularPrice": 474,
+        "description": "ครบ 6 เล่ม 96 หน้า 12 ไฟล์ PDF สีเต็ม TH/EN + 6 เว็บเสียงเล่านิทาน TH/EN ฟรีไร้โฆษณา"
+      },
+      {
+        "code": "EDU-ALL6-HOME",
+        "title": "โปรเหมาครบจักรวาลใบงานแก๊ง 6 แมว 6 เล่ม (EF01 + RT01 + BB01 + MU01 + VL01 + AC01 • HOME)",
+        "price": 449,
+        "regularPrice": 624,
+        "description": "ครบ 192 หน้า 24 ไฟล์ PDF (TH/EN สี+ขาวดำ) พร้อมเว็บ QR เครื่องมือเสริมครบทั้ง 6 ชุด"
+      },
+      {
+        "code": "EDU-TRIO-HOME",
+        "title": "โปรเหมา 3 เล่ม (Live Trio: EF01 + RT01 + BB01 • HOME)",
+        "price": 249,
+        "regularPrice": 297,
+        "description": "ครบ 96 หน้า 12 ไฟล์ TH/EN สี+ขาวดำ"
+      },
+      {
+        "code": "EDU-DUO-HOME",
+        "title": "แพ็กคู่ (Live Duo: EF01 + RT01 • HOME)",
+        "price": 179,
+        "regularPrice": 198,
+        "description": "ครบ 64 หน้า 8 ไฟล์ TH/EN สี+ขาวดำ"
+      },
+      {
+        "code": "EDU-STORY-PAIR",
+        "title": "แพ็กคู่นิทาน 1 เล่ม + ใบงานคู่กัน 32 หน้า (เช่น ST01+AC01, ST02+BB01, ST03+RT01, ST04+MU01, ST05+VL01, ST06+EF01)",
+        "price": 149,
+        "regularPrice": 178,
+        "description": "ได้ทั้งนิทานอ่านก่อนนอน 16 หน้า และใบงานทำตอนกลางวัน 32 หน้า ครบ TH/EN"
+      }
+    ],
+    "items": [
+      {
+        "sku": "EDU-EF01",
+        "title": "นักสืบสมองไวกับน้องแซลมอน เล่ม 1 (EF 5 ด้าน + โค้ดดิ้งไร้จอ + ซูโดกุภาพ)",
+        "character": "น้องแซลมอน",
+        "age": "4–6 ปี",
+        "pages": 32,
+        "homePrice": 99,
+        "classPrice": 199,
+        "url": "https://www.aiaon.tech/edu/ef01"
+      },
+      {
+        "sku": "EDU-RT01",
+        "title": "ชุดสร้างวินัย & กิจวัตร 30 วันกับแม่ใหญ่ (บอร์ดกิจวัตร + 24 การ์ด + ขวดโหล 20 ดาว + SEL)",
+        "character": "แม่ใหญ่",
+        "age": "3–6 ปี",
+        "pages": 32,
+        "homePrice": 99,
+        "classPrice": 199,
+        "url": "https://www.aiaon.tech/edu/rt01"
+      },
+      {
+        "sku": "EDU-BB01",
+        "title": "สมุด Busy Book ลีลามือ & สุขอนามัยกับน้องชาบู (45 การ์ดตีนตุ๊กแก + แปรงฟัน + ล้างมือ WHO)",
+        "character": "น้องชาบู",
+        "age": "3–5 ปี",
+        "pages": 32,
+        "homePrice": 99,
+        "classPrice": 199,
+        "url": "https://www.aiaon.tech/edu/bb01"
+      },
+      {
+        "sku": "EDU-MU01",
+        "title": "สนุกกับจังหวะและโน้ตดนตรีกับน้องข้าวต้ม (+6 แทร็กเสียงจริง QR)",
+        "character": "น้องข้าวต้ม",
+        "age": "4–6 ปี",
+        "pages": 32,
+        "homePrice": 129,
+        "classPrice": 249,
+        "url": "https://www.aiaon.tech/edu/mu01"
+      },
+      {
+        "sku": "EDU-VL01",
+        "title": "นักผจญภัยสายภาษา & Phonics กับน้องบ๊อบ (A–Z + 36 คำศัพท์ + CVC + 27 แฟลชการ์ด + กระดานเสียง)",
+        "character": "น้องบ๊อบ",
+        "age": "3–6 ปี",
+        "pages": 32,
+        "homePrice": 99,
+        "classPrice": 199,
+        "url": "https://www.aiaon.tech/edu/vl01"
+      },
+      {
+        "sku": "EDU-AC01",
+        "title": "สตูดิโอศิลปะ & พลังใจอ่อนโยนกับน้องดำ (จานสี 6 อารมณ์ SEL + วาด 4 ขั้น + หายใจ 4-4-4)",
+        "character": "น้องดำ",
+        "age": "3–6 ปี",
+        "pages": 32,
+        "homePrice": 99,
+        "classPrice": 199,
+        "url": "https://www.aiaon.tech/edu/ac01"
+      },
+      {
+        "sku": "EDU-SN01",
+        "title": "ติวเข้มสอบเข้า ป.1 กับแก๊ง 6 แมว Level 2 (4 วิชา + Mock Exam 20 ข้อ + เสียงอ่านโจทย์ QR)",
+        "character": "แก๊ง 6 แมว",
+        "age": "5–7 ปี",
+        "pages": 32,
+        "homePrice": 129,
+        "classPrice": 249,
+        "url": "https://www.aiaon.tech/edu/sn01"
+      },
+      {
+        "sku": "EDU-ST01",
+        "title": "นิทานก่อนนอน เล่ม 1: คืนที่ก้อนเมฆสีเทาหายไป (คุมอารมณ์ก่อนนอน 4-4-4 + เสียง TH/EN)",
+        "character": "น้องดำ × แม่ใหญ่",
+        "age": "3–6 ปี",
+        "pages": 16,
+        "homePrice": 79,
+        "classPrice": 159,
+        "url": "https://www.aiaon.tech/edu/st01"
+      },
+      {
+        "sku": "EDU-ST02",
+        "title": "นิทานแปรงฟัน เล่ม 2: ภารกิจปราบแมงกินฟันของน้องชาบู (+นาฬิกาแปรงฟัน 2 นาที)",
+        "character": "น้องชาบู × แม่ใหญ่",
+        "age": "3–6 ปี",
+        "pages": 16,
+        "homePrice": 79,
+        "classPrice": 159,
+        "url": "https://www.aiaon.tech/edu/st02"
+      },
+      {
+        "sku": "EDU-ST03",
+        "title": "นิทานวินัยเช้า เล่ม 3: เช้าวันใหม่ใจเย็นของแม่ใหญ่ (+นาฬิกากิจวัตร 4 โหมด)",
+        "character": "แม่ใหญ่",
+        "age": "3–6 ปี",
+        "pages": 16,
+        "homePrice": 79,
+        "classPrice": 159,
+        "url": "https://www.aiaon.tech/edu/st03"
+      },
+      {
+        "sku": "EDU-ST04",
+        "title": "นิทานดนตรี เล่ม 4: จังหวะหัวใจของน้องข้าวต้ม (คุมพลังล้น กลอง 70 BPM)",
+        "character": "น้องข้าวต้ม",
+        "age": "3–6 ปี",
+        "pages": 16,
+        "homePrice": 79,
+        "classPrice": 159,
+        "url": "https://www.aiaon.tech/edu/st04"
+      },
+      {
+        "sku": "EDU-ST05",
+        "title": "นิทานไป รร. เล่ม 5: วันแรกที่โรงเรียนของน้องบ๊อบ (ลดร้องไห้หน้าประตู รร.)",
+        "character": "น้องบ๊อบ",
+        "age": "3–6 ปี",
+        "pages": 16,
+        "homePrice": 79,
+        "classPrice": 159,
+        "url": "https://www.aiaon.tech/edu/st05"
+      },
+      {
+        "sku": "EDU-ST06",
+        "title": "นิทานฝึกสมาธิ EF เล่ม 6: นักสืบแซลมอนกับปริศนาที่หายไป (+Focus Timer 5 นาที)",
+        "character": "น้องแซลมอน",
+        "age": "3–6 ปี",
+        "pages": 16,
+        "homePrice": 79,
+        "classPrice": 159,
+        "url": "https://www.aiaon.tech/edu/st06"
+      },
+      {
+        "sku": "EDU-CB01",
+        "title": "สมุดระบายสีแก๊ง 6 แมว & คาแรกเตอร์พลังใจ (40 หน้า + เว็บระบายสีออนไลน์ฟรี)",
+        "character": "แก๊ง 6 แมว",
+        "age": "3–6 ปี",
+        "pages": 40,
+        "homePrice": 49,
+        "classPrice": 99,
+        "url": "https://www.aiaon.tech/edu/cb01"
+      },
+      {
+        "sku": "EDU-FC01",
+        "title": "ชุดแฟลชการ์ดคำศัพท์ & พลังใจ 2 ภาษาแก๊ง 6 แมว (48 การ์ด + เว็บกดฟังเสียง TH/EN & ควิซ)",
+        "character": "แก๊ง 6 แมว",
+        "age": "3–6 ปี",
+        "pages": 16,
+        "homePrice": 59,
+        "classPrice": 119,
+        "url": "https://www.aiaon.tech/edu/fc01"
+      },
+      {
+        "sku": "EDU-TR01",
+        "title": "สมุดคัดลายมือเส้นประแก๊ง 6 แมว ก–ฮ, A–Z & 0–20 (40 หน้า + กระดานฝึกเขียนนิ้วบนจอฟรี)",
+        "character": "แก๊ง 6 แมว",
+        "age": "3–6 ปี",
+        "pages": 40,
+        "homePrice": 59,
+        "classPrice": 119,
+        "url": "https://www.aiaon.tech/edu/tr01"
+      }
+    ],
+    "kidsMusicPlaylist": {
+      "count": 9,
+      "url": "https://www.aiaon.tech/music-store",
+      "priceFrom": 59,
+      "description": "อัลบั้ม 9 เพลงเด็กเล็กท่าทางประกอบ (อนุบาล–ป.1) ฟังท่อนฮุค 35 วิ + แจกฟรีชีตเนื้อเพลง PDF ขาวดำทุกเพลง และรวมอยู่ใน Boxset 9 ชุดใหญ่ (349/499฿) ด้วย",
+      "tracks": [
+        "MUS-AC02 วางจอแล้วมาขยับตัว",
+        "MUS-RT01 แปรงฟันชึกๆ ชั่กๆ",
+        "MUS-AC01 กลองหัวใจตึกตัก",
+        "MUS-EF01 ไปโรงเรียนไม่ร้องไห้",
+        "MUS-RT02 ล้างมือฟองนุ่ม ปุ๊งๆ",
+        "MUS-RT03 เก็บของเล่นเข้ากล่อง",
+        "MUS-EF02 นักสืบจิ๋วส่องหาสมาธิ",
+        "MUS-RT04 ตื่นเช้าจัดกระเป๋าไปโรงเรียน",
+        "MUS-ED01 สงกรานต์แสนดี"
+      ]
     }
   },
   "flagshipPackages": [
     {
       "code": "VAULT-ALL-20",
-      "title": "แพ็กเกจเหมาคลัง 20 ระบบ Google Apps Script ตลอดชีพ (All-in-One Lifetime VIP)",
+      "title": "แพ็กเกจเหมาคลัง 20 ระบบ Google Apps Script ตลอดชีพ (All-in-One Smart School VIP)",
       "price": 4990,
-      "regularPrice": 11200,
-      "description": "เข้าถึงรหัสต้นฉบับครบทั้ง 20 ระบบยอดฮิตของ AiAon Tech แบบเต็มสิทธิ์ตลอดชีพ ปลดล็อก Source Code 100% พร้อมรับทุกระบบใหม่ในอนาคตฟรีตลอดชีพ ไม่มีค่าบริการรายเดือน ข้อมูลเก็บใน Google Drive ของคุณเอง 100%",
+      "regularPrice": 10100,
+      "url": "https://www.aiaon.tech/bundles",
+      "description": "ปลดล็อกซอร์สโค้ดครบทั้ง 20 ระบบโรงเรียน (หมวด E/A/M) + รับทุกระบบใหม่ในอนาคตฟรีตลอดชีพ ไม่มีรายเดือน ข้อมูลเก็บใน Google Drive ของโรงเรียนเอง 100% ออกใบเสร็จเบิกงบโรงเรียนได้",
       "targetAudience": "โรงเรียน, ฝ่ายวิชาการ, ครูไอซีที, ครูประจำชั้นที่ต้องการระบบครบวงจร"
     },
     {
+      "code": "HOMEROOM-PRO",
+      "title": "แพ็กครูที่ปรึกษาครบวงจร (Homeroom Pro Pack — 3 ระบบ)",
+      "price": 1490,
+      "regularPrice": 1870,
+      "url": "https://www.aiaon.tech/bundles",
+      "description": "มัดรวม 3 ระบบครูประจำชั้น: AONE01 (เช็คชื่อ & พฤติกรรม) + AONE03 (ตรวจเครื่องแต่งกาย) + AONE09 (ห้องเรียนสีขาว 4 ฝ่าย + เสกเล่มรายงาน 37 หน้า PDF)",
+      "targetAudience": "ครูประจำชั้น ป.1–ม.6, หัวหน้าระดับชั้น"
+    },
+    {
+      "code": "ADMIN-SUITE",
+      "title": "แพ็กบริหารสถานศึกษาไร้กระดาษ (School Admin Suite — 3 ระบบ)",
+      "price": 1990,
+      "regularPrice": 2270,
+      "url": "https://www.aiaon.tech/bundles",
+      "description": "มัดรวม 3 ระบบงานบริหาร: AONA02 (ยานพาหนะ Smart Vehicle) + AONA03 (เกียรติบัตร QR Verify) + AONA05 (ยืม-คืนพัสดุ QR)",
+      "targetAudience": "หัวหน้าฝ่ายบริหาร, งานพัสดุ, งานยานพาหนะ, งานวิชาการ"
+    },
+    {
       "code": "PREP01",
-      "title": "AiAon Prep VIP Exam Pass บอทติวสอบครูผู้ช่วย & เพลงช่วยจำ ภาค ก และ ข (ตลอดชีพ)",
+      "title": "แพ็กคู่หูสอบติดครูผู้ช่วย: KruRank PRO + อัลบั้ม 10 เพลงช่วยจำกฎหมายครู Vol.1",
       "price": 390,
-      "regularPrice": 990,
-      "description": "คลังข้อสอบมากกว่า 2,000 ข้อ พร้อมเฉลยละเอียดและเพลงช่วยจำสูตรกฎหมาย/วิชาชีพครู ฟังติดหู จำแม่น สอบผ่านฉลุย",
-      "targetAudience": "ครูผู้ช่วย, นักศึกษาครู, ผู้เตรียมสอบบรรจุข้าราชการครู"
+      "regularPrice": 499,
+      "url": "https://www.aiaon.tech/teacher-prep",
+      "description": "ครบสูตร 'หูจำแม่น + มือกาไว': KruRank PRO ทำข้อสอบไม่อั้น (1,920 ข้อ) + AI แม่ใหญ่ชี้จุดหลอก 24 ชม. + อัลบั้มเต็ม 10 เพลงกฎหมายครู MP3 & สมุดเนื้อร้อง PDF (มูลค่า 199฿) + กลุ่ม Telegram อัปเดตแนวข้อสอบ (หรือซื้อเฉพาะอัลบั้มเพลงแยกได้ 199฿)",
+      "targetAudience": "ผู้เตรียมสอบครูผู้ช่วย สพฐ., นักศึกษาครู"
     },
     {
       "code": "AIC01",
-      "title": "AI Caretaker ยามเฝ้าระบบ & ตรวจสลิป 24 ชม.",
+      "title": "AI Caretaker ยามเฝ้าระบบ ตอบแชต & ตรวจสลิป 24 ชม.",
       "price": 990,
       "billingCycle": "รายเดือน (วันละ 33 บาท)",
-      "description": "AI อัจฉริยะ (Gemini 2.5 Flash) ดูแลร้านค้า LINE OA ตรวจสลิปโอนเงินปลอม 100% ใน 2 วินาที แจ้งเตือนเจ้าของร้านทันที พร้อมระบบกู้คืนอัตโนมัติเมื่อ Google Sheets มีปัญหา",
+      "url": "https://www.aiaon.tech/ai-caretaker",
+      "description": "ระบบ AI อัจฉริยะช่วยดูแลร้านค้า LINE OA / Facebook / IG ตอบคำถามลูกค้า ตรวจสลิปโอนเงินระดับธนาคาร (SlipOK) ป้องกันสลิปปลอม/ซ้ำ 100% ใน 2 วินาที แจ้งเตือนเจ้าของร้านเข้า Telegram ทันที",
       "targetAudience": "ร้านค้าออนไลน์, ธุรกิจ SME, สถาบันกวดวิชา, แอดมินเพจ"
     },
     {
@@ -116,6 +710,30 @@
     }
   ],
   "featuredSystems": [
+    {
+      "code": "AONA09",
+      "title": "ระบบแจ้งซ่อม & อาคารสถานที่อัจฉริยะ (Telegram 2 ทาง + QR ประจำห้อง) (🌟 Hero)",
+      "price": 690,
+      "category": "บริหาร & อาคารสถานที่",
+      "highlights": [
+        "ใช้ได้ทั้งโรงเรียน & ร้านค้า/องค์กร SME สแกน QR หน้าห้องแจ้งซ่อมพร้อมรูปถ่าย",
+        "แจ้งเตือนช่าง/แม่บ้านกดรับงาน-ปิดงานผ่าน Telegram 2 ทางแบบ Real-time",
+        "แดชบอร์ดสถิติผู้บริหารและคลังวัสดุ ออกใบเสร็จเบิกงบโรงเรียนได้"
+      ],
+      "instantDelivery": true
+    },
+    {
+      "code": "AONA10",
+      "title": "ระบบตรวจสุขาภิบาล & รายงานงานแม่บ้าน 3 เวลา (QR Matrix + Telegram) (🌟 Hero)",
+      "price": 590,
+      "category": "บริหาร & อาคารสถานที่",
+      "highlights": [
+        "ตรวจความสะอาดห้องน้ำและอาคารเรียน เช้า/เที่ยง/เย็น ถ่ายรูป Before-After ขึ้น Live Matrix Heatmap",
+        "แจ้งเตือนจุดค้างตรวจเข้า Telegram อัตโนมัติ และพิมพ์รายงาน PDF 1 คลิก",
+        "ใช้ได้ทั้งโรงเรียน & องค์กร SME ออกใบเสร็จเบิกงบได้"
+      ],
+      "instantDelivery": true
+    },
     {
       "code": "AONA01",
       "title": "ระบบทำเนียบและเลือกตำแหน่งงานครู ม.3",
@@ -438,6 +1056,85 @@
       "instantDelivery": true
     }
   ],
+  "ebooksSummary": {
+    "hubUrl": "https://www.aiaon.tech/ebooks",
+    "totalClassicEbooks": 30,
+    "bundleSets": [
+      {
+        "code": "EB-SET-PA",
+        "title": "เซตพิชิต ว.PA & วิจัย 5 บท (6 เล่ม)",
+        "price": 1290,
+        "regularPrice": 2030,
+        "codes": [
+          "EB-PA-01",
+          "EB-CAR-03",
+          "EB-ACTIVE-05",
+          "EB-VIDEO-06",
+          "EB-PLC-12",
+          "EB-ADMIN-11"
+        ]
+      },
+      {
+        "code": "EB-SET-AI",
+        "title": "เซตครูยุคใหม่ AI & สื่อดิจิทัล (6 เล่ม)",
+        "price": 1190,
+        "regularPrice": 1820,
+        "codes": [
+          "EB-AI-02",
+          "EB-SHEET-04",
+          "EB-CANVA-09",
+          "EB-CLASSROOM-19",
+          "EB-GAME-14",
+          "EB-STEM-22"
+        ]
+      },
+      {
+        "code": "EB-SET-ALL30",
+        "title": "เหมาคลัง E-Book ครบ 30 เล่ม (ห้องสมุดดิจิทัล)",
+        "price": 2990,
+        "regularPrice": 9150,
+        "description": "เฉลี่ยเล่มละ 99฿ ใช้ได้ทั้งโรงเรียน ประหยัดกว่า 67%"
+      }
+    ],
+    "masterySeries": {
+      "seriesTitle": "THE AI TEACHER MASTERY SERIES (Vol. 1–5 Living Books)",
+      "completeBoxsetPrice": 590,
+      "completeBoxsetRegular": 1950,
+      "schoolSiteLicensePrice": 1990,
+      "volumes": [
+        {
+          "code": "EB-TM-01",
+          "title": "Vol. 1: AI Active Learning & สื่อการสอนแห่งอนาคต",
+          "price": 149,
+          "regularPrice": 290
+        },
+        {
+          "code": "EB-TM-02",
+          "title": "Vol. 2: คัมภีร์ออกข้อสอบ HOTS, PISA & รูบริกส์มาตรฐาน สพฐ.",
+          "price": 149,
+          "regularPrice": 290
+        },
+        {
+          "code": "EB-TM-03",
+          "title": "Vol. 3: ถอดรหัส ว.PA 15 ตัวชี้วัด & พิชิต ค.ศ.3–4 ด้วย AI",
+          "price": 199,
+          "regularPrice": 490
+        },
+        {
+          "code": "EB-TM-04",
+          "title": "Vol. 4: วิจัยในชั้นเรียน 5 บท & ชุมชน PLC ฉบับจับมือทำด้วย AI",
+          "price": 179,
+          "regularPrice": 390
+        },
+        {
+          "code": "EB-TM-05",
+          "title": "Vol. 5: ธุรการราชการอัจฉริยะ & สร้างระบบโรงเรียน 0 บาท (GAS + Telegram)",
+          "price": 199,
+          "regularPrice": 490
+        }
+      ]
+    }
+  },
   "ebooksCatalog": [
     {
       "rank": 1,
@@ -446,11 +1143,11 @@
       "category": "ความก้าวหน้าทางวิชาชีพ & ว.PA",
       "price": 390,
       "regularPrice": 790,
+      "schoolPrice": 2490,
       "highlights": [
         "เจาะลึก 3 ด้าน 15 ตัวชี้วัด ว.PA แบบละเอียดทุกมิติ",
         "สูตรสำเร็จการเขียน 'ประเด็นท้าทาย (Challenge Issue)' 5 องค์ประกอบที่กรรมการต้องให้ผ่าน",
-        "ตัวอย่างจริงแผนการสอนและคลิปสภาพปัญหา (Context Video) ที่ได้คะแนนเต็ม",
-        "เช็คลิสต์ตรวจความพร้อมก่อนอัปโหลดเข้าระบบ DPA"
+        "ตัวอย่างจริงแผนการสอนและคลิปสภาพปัญหา (Context Video) ที่ได้คะแนนเต็ม"
       ],
       "targetAudience": "ครูทุกกลุ่มสาระการเรียนรู้ที่เตรียมประเมิน ว.PA เลื่อนวิทยฐานะ ชำนาญการ / ชำนาญการพิเศษ / เชี่ยวชาญ"
     },
@@ -461,11 +1158,11 @@
       "category": "นวัตกรรม AI & การศึกษาดิจิทัล",
       "price": 290,
       "regularPrice": 590,
+      "schoolPrice": 1990,
       "highlights": [
         "100 คำสั่งพร้อมใช้ คัดลอกแล้วแทนที่ตัวแปรในวงเล็บได้ทันที",
         "ครอบคลุม 6 หมวดงาน: เขียนแผน, ออกข้อสอบ, วิจัยชั้นเรียน, สื่อการสอน, งานบริหาร, สุนทรพจน์/พิธีการ",
-        "เทคนิค Context-Role-Task-Format (CRTF Framework) สำหรับคุยกับ AI ให้ได้งานตรงเป๊ะ",
-        "วิธีสั่ง AI สร้างตาราง Test Blueprint และ Scoring Rubrics 4 ระดับ"
+        "เทคนิค Context-Role-Task-Format (CRTF Framework) สำหรับคุยกับ AI ให้ได้งานตรงเป๊ะ"
       ],
       "targetAudience": "คุณครูทุกท่านที่อยากทำงานเร็วขึ้น 10 เท่า และลดเวลาหน้าคอมพิวเตอร์หลังเลิกเรียน"
     },
@@ -476,11 +1173,11 @@
       "category": "งานวิจัยในชั้นเรียน & ว.PA",
       "price": 350,
       "regularPrice": 690,
+      "schoolPrice": 2290,
       "highlights": [
         "พิมพ์เขียวโครงร่างวิจัยในชั้นเรียน 5 บท แบบ Step-by-Step",
         "10 ไอเดียนวัตกรรมสุดฮิตที่ทำวิจัยแล้วเห็นผลสัมฤทธิ์ชัดเจน",
-        "สูตรตาราง Excel คำนวณ Mean, SD, t-test Dependent แบบใส่ตัวเลขปุ๊บได้ผลปั๊บ",
-        "ตัวอย่างการเขียนอภิปรายผลบทที่ 5 ที่เชื่อมโยงกับทฤษฎีการศึกษา"
+        "สูตรตาราง Excel คำนวณ Mean, SD, t-test Dependent แบบใส่ตัวเลขปุ๊บได้ผลปั๊บ"
       ],
       "targetAudience": "ครูผู้สอนที่ต้องการทำวิจัยในชั้นเรียนอย่างมีคุณภาพเพื่อพัฒนาการเรียนรู้และนำไปประกอบการประเมินวิทยฐานะ"
     },
@@ -491,11 +1188,11 @@
       "category": "เทคโนโลยีการศึกษา & นวัตกรรมระบบงาน",
       "price": 390,
       "regularPrice": 790,
+      "schoolPrice": 2490,
       "highlights": [
         "ไม่ต้องมีความรู้การเขียนโปรแกรมก็ทำตามได้ 100%",
         "แถมโค้ดสำเร็จรูป (Clean Code) ก๊อปปี้ไปวางแล้วกด Deploy ได้ทันที",
-        "ระบบเชื่อมต่อ LINE Notify แจ้งเตือนผู้ปกครองและผู้บริหารอัตโนมัติ",
-        "ออกแบบหน้าตาสวยงาม รองรับมือถือ 100% (Responsive Mobile UI)"
+        "ระบบเชื่อมต่อ LINE Notify แจ้งเตือนผู้ปกครองและผู้บริหารอัตโนมัติ"
       ],
       "targetAudience": "ครูประจำชั้น ครูหัวหน้าระดับ และครูไอซีทีที่ต้องการสร้างระบบลดภาระงานในโรงเรียน"
     },
@@ -506,11 +1203,11 @@
       "category": "การจัดการเรียนรู้ & ว.PA",
       "price": 320,
       "regularPrice": 650,
+      "schoolPrice": 2190,
       "highlights": [
         "แม่แบบแผนการสอน 4 โมเดลยอดนิยม: 5E, Co-5Steps, PBL, Design Thinking",
         "เทคนิคการเขียนจุดประสงค์การเรียนรู้ K-P-A ให้สอดรับกับสมรรถนะสำคัญ",
-        "การออกแบบคำถามกระตุ้นความคิดขั้นสูง (Higher-Order Thinking Questions)",
-        "เกณฑ์การประเมิน Scoring Rubrics 4 ระดับคุณภาพแบบละเอียด"
+        "การออกแบบคำถามกระตุ้นความคิดขั้นสูง (Higher-Order Thinking Questions)"
       ],
       "targetAudience": "ครูผู้สอนทุกระดับชั้นที่ต้องการยกระดับห้องเรียน Active Learning และผ่านการประเมินวิทยฐานะ"
     },
@@ -521,11 +1218,11 @@
       "category": "สื่อมัลติมีเดีย & ว.PA",
       "price": 350,
       "regularPrice": 700,
+      "schoolPrice": 2290,
       "highlights": [
         "กฎเหล็ก 8 ข้อของ ก.ค.ศ. สำหรับคลิปวิดีโอ 60 นาที (ห้ามตัดต่อ ห้ามใส่ดนตรีคลอ)",
         "เทคนิคการจัดวางมุมกล้อง 2-3 จุด และการใช้ไมค์ไร้สาย (Wireless Mic) ให้เสียงครูและเด็กชัดเจน",
-        "สคริปต์โครงสร้างคลิปสภาพปัญหา 10 นาที (Context Video): ปัญหา -> ที่มา -> วิธีแก้ -> ผลลัพธ์",
-        "การจัดลำดับกิจกรรมใน 60 นาที: นำเข้า (5 นาที) สอน/กิจกรรม (45 นาที) สรุป/ประเมิน (10 นาที)"
+        "สคริปต์โครงสร้างคลิปสภาพปัญหา 10 นาที (Context Video): ปัญหา -> ที่มา -> วิธีแก้ -> ผลลัพธ์"
       ],
       "targetAudience": "ครูที่กำลังเตรียมอัดคลิปการสอนเพื่อส่งขอวิทยฐานะ ชำนาญการ/ชำนาญการพิเศษ/เชี่ยวชาญ"
     },
@@ -536,11 +1233,11 @@
       "category": "การวัดและประเมินผลการเรียนรู้",
       "price": 290,
       "regularPrice": 590,
+      "schoolPrice": 1990,
       "highlights": [
         "แม่แบบตาราง Test Blueprint Matrix กระจายน้ำหนักคะแนนตามตัวชี้วัด",
         "การเขียนข้อสอบจำแนก 6 ระดับ Bloom's Taxonomy (ความรู้ ความจำ สู่การสร้างสรรค์)",
-        "เทคนิคการสร้างตัวลวงที่ดี (Distractor Analysis) ป้องกันการเดาข้อสอบ",
-        "สูตรวิเคราะห์คุณภาพข้อสอบ: ค่าความยาก (p), อำนาจจำแนก (r), ความเชื่อมั่น KR-20"
+        "เทคนิคการสร้างตัวลวงที่ดี (Distractor Analysis) ป้องกันการเดาข้อสอบ"
       ],
       "targetAudience": "ครูผู้สอน ครูฝ่ายวัดผล และครูผู้ออกข้อสอบกลางภาค/ปลายภาค"
     },
@@ -551,11 +1248,11 @@
       "category": "จิตวิทยาการศึกษา & การจัดการชั้นเรียน",
       "price": 290,
       "regularPrice": 550,
+      "schoolPrice": 1890,
       "highlights": [
         "10 กลยุทธ์การตั้งกติกาห้องเรียนแบบมีส่วนร่วมตั้งแต่วันแรกของเปิดเทอม",
         "เทคนิคจิตวิทยาเชิงบวก: คำชมจำเพาะ (Specific Praise) และการสะท้อนความรู้สึก",
-        "การปรับพฤติกรรมเด็กสมาธิสั้น (ADHD), บกพร่องทางการเรียนรู้ (LD), และเด็กกลุ่มเสี่ยง",
-        "แนวทางการสื่อสารกับผู้ปกครองเมื่อนักเรียนมีปัญหาพฤติกรรมแบบสร้างสรรค์"
+        "การปรับพฤติกรรมเด็กสมาธิสั้น (ADHD), บกพร่องทางการเรียนรู้ (LD), และเด็กกลุ่มเสี่ยง"
       ],
       "targetAudience": "ครูประจำชั้น ครูแนะแนว และครูผู้สอนที่เจอปัญหาเด็กไม่สนใจเรียน พูดคุยในห้อง หรือก้าวร้าว"
     },
@@ -566,11 +1263,11 @@
       "category": "การออกแบบสื่อการสอน & ดิจิทัลครีเอทีฟ",
       "price": 250,
       "regularPrice": 490,
+      "schoolPrice": 1690,
       "highlights": [
         "วิธีสมัครและยืนยันสิทธิ์ Canva for Education ใช้ฟีเจอร์โปรฟรีตลอดชีพ",
         "คลัง 200+ Keywords ลับสำหรับค้นหา Element, Illustration และ 3D Icon สวยๆ",
-        "เทมเพลตสไลด์สอน Active Learning, ใบงานโต้ตอบ, บอร์ดเกม, และปกแฟ้ม ว.PA",
-        "การใช้ฟีเจอร์ AI ใน Canva: Magic Design, Magic Write, Text to Image"
+        "เทมเพลตสไลด์สอน Active Learning, ใบงานโต้ตอบ, บอร์ดเกม, และปกแฟ้ม ว.PA"
       ],
       "targetAudience": "คุณครูทุกกลุ่มสาระที่ต้องการทำสไลด์สอน ใบงานน่ารัก และอินโฟกราฟิกผลงานสวยงาม"
     },
@@ -581,11 +1278,11 @@
       "category": "งานแนะแนว & กิจการนักเรียน",
       "price": 290,
       "regularPrice": 590,
+      "schoolPrice": 1990,
       "highlights": [
         "กระบวนการ 5 ขั้นตอน: รู้จักนักเรียนรายบุคคล -> คัดกรอง -> ส่งเสริม -> ป้องกัน/แก้ปัญหา -> ส่งต่อ",
         "การใช้แบบประเมินพฤติกรรมเด็ก SDQ 25 ข้อ และแบบประเมินความฉลาดทางอารมณ์ (EQ)",
-        "เทคนิคการออกเยี่ยมบ้านดิจิทัล การสังเกตสภาพแวดล้อม และการประเมินความเสี่ยง 5 มิติ",
-        "ทักษะการให้คำปรึกษาเบื้องต้น (Basic Counseling Skills) สำหรับครูประจำชั้น"
+        "เทคนิคการออกเยี่ยมบ้านดิจิทัล การสังเกตสภาพแวดล้อม และการประเมินความเสี่ยง 5 มิติ"
       ],
       "targetAudience": "ครูที่ปรึกษา ครูประจำชั้น ครูแนะแนว และฝ่ายกิจการนักเรียน"
     },
@@ -596,11 +1293,11 @@
       "category": "ภาวะผู้นำทางวิชาการ & ว.PA",
       "price": 350,
       "regularPrice": 690,
+      "schoolPrice": 2290,
       "highlights": [
         "มาตรฐานตำแหน่งและภาระงานของผู้บริหารสถานศึกษา 5 ด้าน",
         "การกำหนดประเด็นท้าทายระดับโรงเรียนเพื่อขับเคลื่อนคุณภาพผู้เรียนทั้งระบบ",
-        "เทคนิคการเป็น Coaching & Mentoring ประเมินเพื่อพัฒนา (Formative Evaluation)",
-        "แนวทางการตรวจหลักฐานในระบบ DPA อย่างรวดเร็วและเป็นกลาง"
+        "เทคนิคการเป็น Coaching & Mentoring ประเมินเพื่อพัฒนา (Formative Evaluation)"
       ],
       "targetAudience": "ผู้บริหารสถานศึกษา หัวหน้ากลุ่มสาระการเรียนรู้ และครูแกนนำที่ต้องทำหน้าที่กรรมการประเมิน"
     },
@@ -611,11 +1308,11 @@
       "category": "การพัฒนาวิชาชีพ & PLC",
       "price": 270,
       "regularPrice": 550,
+      "schoolPrice": 1890,
       "highlights": [
         "กระบวนการ PLC 4 สเต็ป: ค้นหาปัญหา -> ออกแบบนวัตกรรม -> สังเกตการสอน -> สะท้อนคิด",
         "บทบาทสมาชิกกลุ่ม: Model Teacher, Buddy Teacher, Mentor, Administrator",
-        "แบบฟอร์มบันทึก PLC แบบ One-Page สรุปประเด็นกระชับ ตรงตามเกณฑ์ ก.ค.ศ.",
-        "เทคนิคการจัดกิจกรรมเปิดชั้นเรียน (Open Class) และการสังเกตพฤติกรรมเด็ก"
+        "แบบฟอร์มบันทึก PLC แบบ One-Page สรุปประเด็นกระชับ ตรงตามเกณฑ์ ก.ค.ศ."
       ],
       "targetAudience": "ครูทุกท่านที่ต้องเข้าร่วมกลุ่ม PLC และเก็บชั่วโมงเพื่อการประเมิน ว.PA"
     },
@@ -626,11 +1323,11 @@
       "category": "งานทะเบียนวัดผล & กฎหมายการศึกษา",
       "price": 320,
       "regularPrice": 650,
+      "schoolPrice": 2190,
       "highlights": [
         "เจาะลึกเอกสารควบคุมของกระทรวงศึกษาธิการ: ปพ.1 (ระเบียนแสดงผลการเรียน), ปพ.2 (หลักฐานแสดงวุฒิ), ปพ.3 (แบบรายงานผู้สำเร็จการศึกษา)",
         "เจาะลึกเอกสารที่สถานศึกษากำหนด: ปพ.4 ถึง ปพ.9 (ปพ.5 สมุดบันทึกผลการเรียน, ปพ.6 รายงานผล, ปพ.8 ระเบียนสะสม)",
-        "สูตรการคำนวณ GPA และ GPAX ถ่วงน้ำหนักหน่วยกิตที่ถูกต้องตามทศนิยม 2 ตำแหน่ง",
-        "แนวทางการเทียบโอนผลการเรียนนักเรียนย้ายสถานศึกษา / กศน. / ต่างประเทศ"
+        "สูตรการคำนวณ GPA และ GPAX ถ่วงน้ำหนักหน่วยกิตที่ถูกต้องตามทศนิยม 2 ตำแหน่ง"
       ],
       "targetAudience": "ครูนายทะเบียน ครูฝ่ายวัดผล และครูประจำชั้นที่ต้องกรอกเอกสาร ปพ."
     },
@@ -641,11 +1338,11 @@
       "category": "นวัตกรรมการสอน & Gamification",
       "price": 320,
       "regularPrice": 650,
+      "schoolPrice": 2190,
       "highlights": [
         "Game Loop Framework: แปลงตัวชี้วัดเป็นกลไกเกม (Game Mechanics) ภายใน 4 ขั้นตอน",
         "10 รูปแบบเกมยอดนิยม: Card Battle, Area Control, Trivia Quiz, Cooperative Game, Role Play",
-        "การใช้ Canva และ AI สร้างภาพการ์ดเกม ตัวละคร และบอร์ดเกมอย่างมืออาชีพ",
-        "เทคนิคการสะท้อนคิดหลังจบเกม (Game Debriefing) เพื่อสรุปองค์ความรู้เข้าสู่บทเรียน"
+        "การใช้ Canva และ AI สร้างภาพการ์ดเกม ตัวละคร และบอร์ดเกมอย่างมืออาชีพ"
       ],
       "targetAudience": "ครูทุกวิชาที่อยากสร้างบรรยากาศห้องเรียนที่สนุกสนาน และเพิ่มการมีส่วนร่วมของนักเรียน 100%"
     },
@@ -656,11 +1353,11 @@
       "category": "การจัดการเรียนรู้วิชาภาษาไทย & ซ่อมเสริมนักเรียน",
       "price": 290,
       "regularPrice": 590,
+      "schoolPrice": 1990,
       "highlights": [
         "เครื่องมือวินิจฉัยข้อบกพร่องภาษาไทย 4 ด้าน (พยัญชนะ, สระ, วรรณยุกต์, มาตราตัวสะกด)",
         "เทคนิคบันได 5 ขั้น: แจกลูกสะกดคำ -> อ่านเป็นคำ -> อ่านเป็นประโยค -> เขียนตามคำบอก -> อ่านจับใจความ",
-        "คลังแบบฝึกทักษะเฉพาะจุด: คำควบกล้ำ, อักษรนำ, สระเปลี่ยนรูป, ตัวสะกดไม่ตรงมาตรา",
-        "เกมและเพลงช่วยจำหลักภาษาไทยที่เด็กๆ ร้องตามได้ง่าย"
+        "คลังแบบฝึกทักษะเฉพาะจุด: คำควบกล้ำ, อักษรนำ, สระเปลี่ยนรูป, ตัวสะกดไม่ตรงมาตรา"
       ],
       "targetAudience": "ครูภาษาไทย ครูประถมศึกษา และครูผู้สอนเด็กกลุ่มอ่านไม่ออกเขียนไม่ได้"
     },
@@ -671,11 +1368,11 @@
       "category": "การเงินครู & สิทธิประโยชน์ข้าราชการ",
       "price": 390,
       "regularPrice": 790,
+      "schoolPrice": 2490,
       "highlights": [
         "ไขรหัสบัญชีเงินเดือนข้าราชการครู การเลื่อนขั้นแบบร้อยละ (เปอร์เซ็นต์) และการคิดฐานเงินเดือน",
         "สิทธิประโยชน์และเงินประจำตำแหน่งวิทยฐานะ: ชำนาญการ (3,500 บ.), ชำนาญการพิเศษ (5,600x2 = 11,200 บ.), เชี่ยวชาญ (9,900x2 = 19,800 บ.)",
-        "กลยุทธ์การออมและลงทุนผ่าน กบข. (กองทุนบำเหน็จบำนาญข้าราชการ) เลือกแผนไหนให้โต 10 ล้าน",
-        "เทคนิคการบริหารหนี้สหกรณ์ออมทรัพย์ครู และสูตรปลดหนี้แบบ Snowball & Avalanche"
+        "กลยุทธ์การออมและลงทุนผ่าน กบข. (กองทุนบำเหน็จบำนาญข้าราชการ) เลือกแผนไหนให้โต 10 ล้าน"
       ],
       "targetAudience": "ครูและบุคลากรทางการศึกษาทุกช่วงวัย ตั้งแต่ครูบรรจุใหม่จนถึงวัยใกล้เกษียณอายุราชการ"
     },
@@ -686,11 +1383,11 @@
       "category": "งานสารบรรณ & ธุรการโรงเรียน",
       "price": 290,
       "regularPrice": 590,
+      "schoolPrice": 1990,
       "highlights": [
         "ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ ฉบับเข้าใจง่ายที่สุด",
         "โครงสร้างบันทึกข้อความมาตรฐาน: เหตุที่มีหนังสือมา -> ข้อเท็จจริง -> ข้อพิจารณา -> ข้อเสนอแนะ",
-        "คลังคำขึ้นต้น คำลงท้าย และภาษาราชการที่ถูกต้องตามลำดับชั้นผู้บังคับบัญชา",
-        "เทมเพลต 50+ รูปแบบ: ขอไปราชการ, ขอใช้งบประมาณ, ขอจัดซื้อ, คำสั่งแต่งตั้ง, หนังสือเชิญภายนอก"
+        "คลังคำขึ้นต้น คำลงท้าย และภาษาราชการที่ถูกต้องตามลำดับชั้นผู้บังคับบัญชา"
       ],
       "targetAudience": "คุณครูทุกคนที่ต้องเขียนบันทึกข้อความ ขอไปราชการ ทำโครงการ หรือออกหนังสือราชการ"
     },
@@ -701,11 +1398,11 @@
       "category": "การวางแผนกลยุทธ์ & การบริหารโครงการ",
       "price": 320,
       "regularPrice": 650,
+      "schoolPrice": 2190,
       "highlights": [
         "กระบวนการเขียนโครงการ 12 หัวข้อตามมาตรฐาน สพฐ.",
         "การตั้งตัวชี้วัดความสำเร็จ (KPI) เชิงปริมาณและเชิงคุณภาพที่วัดได้จริง",
-        "การจัดทำปฏิทินปฏิบัติงาน (Gantt Chart) และการควบคุมงบประมาณตามงวดงาน",
-        "การสร้างแบบสอบถามประเมินความพึงพอใจและแบบประเมินผลโครงการ"
+        "การจัดทำปฏิทินปฏิบัติงาน (Gantt Chart) และการควบคุมงบประมาณตามงวดงาน"
       ],
       "targetAudience": "ครูผู้รับผิดชอบโครงการตามแผนปฏิบัติการ หัวหน้างานแผนงานและงบประมาณ"
     },
@@ -716,11 +1413,11 @@
       "category": "เทคโนโลยีการศึกษาดิจิทัล",
       "price": 250,
       "regularPrice": 490,
+      "schoolPrice": 1690,
       "highlights": [
         "ขั้นตอนการเปิดรายวิชาใน Google Classroom และการจัดหมวดหมู่หน่วยการเรียนรู้",
         "การมอบหมายงานแบบส่งสำเนาให้นักเรียนแต่ละคน (Make a copy for each student)",
-        "เทคนิคการตรวจการบ้านและให้เกรดรูบริกส์ (Rubric Grading) ในคลิกเดียว",
-        "การสร้างแบบทดสอบ Google Forms พร้อมเฉลย ตัดเกรด และดึงคะแนนเข้า Classroom อัตโนมัติ"
+        "เทคนิคการตรวจการบ้านและให้เกรดรูบริกส์ (Rubric Grading) ในคลิกเดียว"
       ],
       "targetAudience": "ครูทุกกลุ่มสาระการเรียนรู้ที่ต้องการสร้างห้องเรียนออนไลน์ควบคู่กับการสอนในชั้นเรียน (Blended Learning)"
     },
@@ -731,11 +1428,11 @@
       "category": "การประกันคุณภาพการศึกษา & การประเมินสถานศึกษา",
       "price": 350,
       "regularPrice": 700,
+      "schoolPrice": 2290,
       "highlights": [
         "ถอดรหัสมาตรฐานการศึกษาขั้นพื้นฐาน 3 มาตรฐาน: คุณภาพผู้เรียน, กระบวนการบริหาร, การจัดการเรียนการสอน",
         "การกำหนดเป้าหมายความสำเร็จ (Target Goals) ที่สอดคล้องกับบริบทของโรงเรียน",
-        "เทคนิคการรวบรวมหลักฐานเชิงประจักษ์และการสังเคราะห์ผลการดำเนินงาน",
-        "การเขียนจุดเด่น (Strengths) และจุดควรพัฒนา (Areas for Improvement) อย่างสร้างสรรค์"
+        "เทคนิคการรวบรวมหลักฐานเชิงประจักษ์และการสังเคราะห์ผลการดำเนินงาน"
       ],
       "targetAudience": "ผู้บริหารโรงเรียน หัวหน้างานประกันคุณภาพการศึกษา และคณะกรรมการจัดทำเล่ม SAR"
     },
@@ -746,11 +1443,11 @@
       "category": "นวัตกรรมสื่อเทคโนโลยี 3D & Metaverse",
       "price": 290,
       "regularPrice": 590,
+      "schoolPrice": 1990,
       "highlights": [
         "เครื่องมือสร้าง AR ฟรี: CoSpaces Edu, Assemblr EDU, Merge Cube, Canva 3D",
         "การจำลองโมเดลอวัยวะร่างกายมนุษย์ 3 มิติ, ระบบสุริยะ, โครงสร้างอะตอม, โบราณสถาน",
-        "เทคนิคการใช้ Google Cardboard / แว่น VR แบบประหยัดงบประมาณ",
-        "การจัดกิจกรรมห้องเรียนเสมือนจริง (Virtual Field Trip) พานักเรียนไปสำรวจพิพิธภัณฑ์ทั่วโลก"
+        "เทคนิคการใช้ Google Cardboard / แว่น VR แบบประหยัดงบประมาณ"
       ],
       "targetAudience": "ครูวิทยาศาสตร์ ครูคณิตศาสตร์ ครูประวัติศาสตร์ และครูเทคโนโลยีที่อยากสร้างประสบการณ์การเรียนรู้ระดับโลก"
     },
@@ -761,11 +1458,11 @@
       "category": "STEM Education & วิทยาการคำนวณ",
       "price": 320,
       "regularPrice": 650,
+      "schoolPrice": 2190,
       "highlights": [
         "กระบวนการออกแบบเชิงวิศวกรรม 6 ขั้นตอน (Engineering Design Process: EDP)",
         "Unplugged Coding 15 กิจกรรม: เรียนรู้ตรรกะและอัลกอริทึมโดยไม่ต้องใช้คอมพิวเตอร์",
-        "การสอน Scratch & MakeCode สร้างเกมและอนิเมชันสำหรับเด็กประถมและมัธยม",
-        "ตัวอย่างโครงงานสะเต็มบูรณาการ: สมาร์ตฟาร์ม, เครื่องกรองน้ำ, สะพานต้านแผ่นดินไหว"
+        "การสอน Scratch & MakeCode สร้างเกมและอนิเมชันสำหรับเด็กประถมและมัธยม"
       ],
       "targetAudience": "ครูผู้สอนทุกกลุ่มสาระการเรียนรู้ที่ต้องการจัดกิจกรรมสะเต็มและโค้ดดิ้งแบบบูรณาการ"
     },
@@ -776,11 +1473,11 @@
       "category": "กิจการนักเรียน & สภานักเรียน",
       "price": 250,
       "regularPrice": 490,
+      "schoolPrice": 1690,
       "highlights": [
         "ระเบียบสถานศึกษาว่าด้วยการจัดตั้งและดำเนินงานของสภานักเรียน",
         "กระบวนการจัดการเลือกตั้งสภานักเรียน: การหาเสียง, การดีเบตนโยบาย, การลงคะแนน E-Voting",
-        "หลักสูตรพัฒนาภาวะผู้นำ (Leadership Camp) และทักษะการประชุมตามระเบียบวาระ",
-        "10 โครงการสร้างสรรค์ของสภานักเรียน: ธนาคารขยะ, ดนตรีในสวน, เพื่อนเตือนเพื่อน, จิตอาสา"
+        "หลักสูตรพัฒนาภาวะผู้นำ (Leadership Camp) และทักษะการประชุมตามระเบียบวาระ"
       ],
       "targetAudience": "ครูที่ปรึกษาสภานักเรียน ครูฝ่ายกิจการนักเรียน และกรรมการสภานักเรียน"
     },
@@ -791,11 +1488,11 @@
       "category": "กิจกรรมพัฒนาผู้เรียน & กิจกรรมชุมนุม",
       "price": 270,
       "regularPrice": 550,
+      "schoolPrice": 1890,
       "highlights": [
         "ระเบียบการจัดกิจกรรมพัฒนาผู้เรียน (ลูกเสือ/เนตรนารี, ชุมนุม/ชมรม, กิจกรรมเพื่อสังคม)",
         "คลัง 50 ไอเดียชุมนุมยุคใหม่: AI & Robot, Podcast Maker, Digital Art, Board Game Designer, E-Sports",
-        "การเขียนหลักสูตรชุมนุม 20-40 ชั่วโมง พร้อมแผนการจัดกิจกรรมรายสัปดาห์",
-        "เกณฑ์การประเมินผลการจัดกิจกรรมพัฒนาผู้เรียนตามหลักสูตรแกนกลาง (เวลาเรียน 80% + ผลงาน)"
+        "การเขียนหลักสูตรชุมนุม 20-40 ชั่วโมง พร้อมแผนการจัดกิจกรรมรายสัปดาห์"
       ],
       "targetAudience": "ครูที่ปรึกษาชุมนุม หัวหน้างานกิจกรรมพัฒนาผู้เรียน และครูแนะแนว"
     },
@@ -806,11 +1503,11 @@
       "category": "งานโภชนาการ & บริหารงบประมาณสถานศึกษา",
       "price": 270,
       "regularPrice": 550,
+      "schoolPrice": 1890,
       "highlights": [
         "ระเบียบการบริหารงบประมาณอาหารกลางวันนักเรียนตามอัตราจัดสรรใหม่ (22 36 บาท/คน/วัน)",
         "การใช้ระบบ Thai School Lunch วางแผนเมนูอาหารครบ 5 หมู่ คำนวณสารอาหารและพลังงานอย่างแม่นยำ",
-        "กระบวนการจัดซื้อจัดจ้างวัตถุดิบ การตรวจรับสดใหม่ และการควบคุมสุขาภิบาลโรงอาหาร",
-        "การติดตามภาวะโภชนาการนักเรียน (เตี้ย ผอม อ้วน) และการจัดโภชนาการพิเศษสำหรับเด็กขาดสารอาหาร"
+        "กระบวนการจัดซื้อจัดจ้างวัตถุดิบ การตรวจรับสดใหม่ และการควบคุมสุขาภิบาลโรงอาหาร"
       ],
       "targetAudience": "ครูผู้รับผิดชอบอาหารกลางวัน ครูอนามัยโรงเรียน และฝ่ายบริหารทั่วไป"
     },
@@ -821,11 +1518,11 @@
       "category": "งานอนามัยโรงเรียน & ความปลอดภัยสถานศึกษา",
       "price": 270,
       "regularPrice": 550,
+      "schoolPrice": 1890,
       "highlights": [
         "หลักการปฐมพยาบาลเบื้องต้น 10 อาการยอดฮิต: เลือดกำเดาไหล, เป็นลมแดด, แผลถลอก, ข้อเท้าแพลง, สิ่งแปลกปลอมติดคอ",
         "ขั้นตอนการช่วยฟื้นคืนชีพขั้นพื้นฐาน (CPR) และการใช้เครื่องกระตุกหัวใจไฟฟ้าอัตโนมัติ (AED) ในโรงเรียน",
-        "บัญชียาสามัญประจำบ้านที่โรงเรียนได้รับอนุญาตให้ใช้ พร้อมข้อห้ามและข้อควรระวังเรื่องการแพ้ยา",
-        "ระบบคัดกรองและเฝ้าระวังโรคติดต่อในโรงเรียน (ไข้หวัดใหญ่, RSV, มือเท้าปาก, ไข้เลือดออก)"
+        "บัญชียาสามัญประจำบ้านที่โรงเรียนได้รับอนุญาตให้ใช้ พร้อมข้อห้ามและข้อควรระวังเรื่องการแพ้ยา"
       ],
       "targetAudience": "ครูงานพยาบาล ครูอนามัยโรงเรียน และครูผู้ดูแลความปลอดภัยนักเรียน"
     },
@@ -836,11 +1533,11 @@
       "category": "งานห้องสมุด & ส่งเสริมนิสัยรักการอ่าน",
       "price": 250,
       "regularPrice": 490,
+      "schoolPrice": 1690,
       "highlights": [
         "แนวคิด 'ห้องสมุดมีชีวิต (Living Library)' การจัดมุมหนังสือ โซนบอร์ดเกม และมุม E-Book",
         "10 กิจกรรมกระตุ้นการอ่านยอดฮิต: Book Review Challenge, ตลาดนัดหนังสือมือสอง, นักอ่านยอดกตัญญู",
-        "การจัดหมวดหมู่หนังสือตามระบบดิวอี้ (Dewey Decimal Classification) แบบเข้าใจง่าย",
-        "การใช้ระบบห้องสมุดดิจิทัล สแกน Barcode ยืม-คืน และบันทึกสมุดรักการอ่านออนไลน์"
+        "การจัดหมวดหมู่หนังสือตามระบบดิวอี้ (Dewey Decimal Classification) แบบเข้าใจง่าย"
       ],
       "targetAudience": "ครูบรรณารักษ์ ครูส่งเสริมนิสัยรักการอ่าน และครูฝ่ายวิชาการ"
     },
@@ -851,11 +1548,11 @@
       "category": "การสร้างตัวตน & ดิจิทัลมาร์เก็ตติ้งสำหรับครู",
       "price": 350,
       "regularPrice": 690,
+      "schoolPrice": 2290,
       "highlights": [
         "กฎหมายและวินัยข้าราชการครูกับการสร้างรายได้เสริมทางดิจิทัล (ทำอย่างไรไม่ให้ผิดระเบียบ)",
         "สูตรการทำคลิปสั้น TikTok & Reels ภายใน 60 วินาที: Hook (3 วินาทีแรก) -> Story -> Call to Action",
-        "การใช้เครื่องมือตัดต่อ CapCut, Canva, และไมค์ไร้สายผลิตคลิปคุณภาพสูงด้วยมือถือเครื่องเดียว",
-        "การแปลงใบงานและแผนการสอนเป็น Digital Download ขายบนแพลตฟอร์มออนไลน์"
+        "การใช้เครื่องมือตัดต่อ CapCut, Canva, และไมค์ไร้สายผลิตคลิปคุณภาพสูงด้วยมือถือเครื่องเดียว"
       ],
       "targetAudience": "ครูที่อยากแบ่งปันเทคนิคการสอน สร้างเพจการศึกษา ทำคลิป TikTok/YouTube หรือขายคอร์ส/สื่อออนไลน์"
     },
@@ -866,11 +1563,11 @@
       "category": "งานพัสดุ & กฎหมายการเงินการคลัง",
       "price": 320,
       "regularPrice": 650,
+      "schoolPrice": 2190,
       "highlights": [
         "สรุปหัวใจสำคัญของ พ.ร.บ. การจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. 2560",
         "วิธีจัดซื้อจัดจ้าง 3 วิธีหลัก: วิธีประกาศเชิญชวนทั่วไป, วิธีคัดเลือก, วิธีเฉพาะเจาะจง (วงเงินไม่เกิน 5 แสนบาท)",
-        "หน้าที่และความรับผิดชอบของ 'กรรมการตรวจรับพัสดุ' เซ็นอย่างไรให้ปลอดภัยและถูกต้อง",
-        "ขั้นตอนการจัดทำขอบเขตของงาน (TOR), การสืบราคากลางจากท้องตลาดอย่างน้อย 3 แหล่ง"
+        "หน้าที่และความรับผิดชอบของ 'กรรมการตรวจรับพัสดุ' เซ็นอย่างไรให้ปลอดภัยและถูกต้อง"
       ],
       "targetAudience": "ครูเจ้าหน้าที่พัสดุ กรรมการกำหนดราคากลาง กรรมการตรวจรับพัสดุ และหัวหน้าฝ่ายงบประมาณ"
     },
@@ -881,19 +1578,71 @@
       "category": "คู่มือครูบรรจุใหม่ & การพัฒนาวิชาชีพ",
       "price": 290,
       "regularPrice": 590,
+      "schoolPrice": 1990,
       "highlights": [
         "เกณฑ์การประเมินการเตรียมความพร้อมและพัฒนาอย่างเข้ม 4 ครั้ง (ทุก 6 เดือน ตลอด 2 ปี)",
         "การจัดทำแฟ้มประเมินครูผู้ช่วย 2 หมวด: หมวดการปฏิบัติตน (6 ด้าน) และหมวดการปฏิบัติงาน (6 ด้าน)",
-        "วัฒนธรรมองค์กรโรงเรียนไทย: การปรับตัวเข้ากับผู้บริหาร เพื่อนร่วมงาน ชุมชน และผู้ปกครอง",
-        "การวางแผนการเงินปีแรก: กองทุน กบข., สหกรณ์, การทำประกัน, และการสร้างวินัยการออม"
+        "วัฒนธรรมองค์กรโรงเรียนไทย: การปรับตัวเข้ากับผู้บริหาร เพื่อนร่วมงาน ชุมชน และผู้ปกครอง"
       ],
       "targetAudience": "ครูผู้ช่วย ครูบรรจุใหม่ และผู้ที่กำลังสอบบรรจุรับราชการครู"
     }
   ],
+  "musicStoreCatalog": {
+    "hubUrl": "https://www.aiaon.tech/music-store",
+    "items": [
+      {
+        "code": "MUS-01",
+        "title": "อัลบั้มเต็ม Vol.1: เพลงช่วยจำกฎหมายครู & พ.ร.บ. 10 เพลง (MP3 + คาราโอเกะ + สมุดเนื้อร้อง PDF)",
+        "price": 199,
+        "regularPrice": 390
+      },
+      {
+        "code": "MUS-02",
+        "title": "ซิงเกิล: โทษวินัยครู 5 สถาน & ทางสายกลาง",
+        "price": 49,
+        "regularPrice": 99
+      },
+      {
+        "code": "BGM-01",
+        "title": "iAon Acoustic Warmth BGM Pack (15 แทร็กกีตาร์โปร่งอัดสด ปลอดลิขสิทธิ์สำหรับคลิป ว.PA 60 นาที + ใบเซอร์)",
+        "price": 290,
+        "regularPrice": 590
+      },
+      {
+        "code": "BGM-02",
+        "title": "Inspiring Classroom & Tech Review Lo-Fi Pack (12 แทร็ก ปลอดลิขสิทธิ์ ปักตะกร้า TikTok/Reels ได้ 100%)",
+        "price": 290,
+        "regularPrice": 490
+      },
+      {
+        "code": "STU-01",
+        "title": "ชุด Backing Track ซ้อมวงดนตรี & กีตาร์โปร่ง 2 ไลน์ (10 ชุด + Click Track + Stems + Tab PDF)",
+        "price": 250,
+        "regularPrice": 450
+      },
+      {
+        "code": "STU-02",
+        "title": "Cubase 12 Pro Track Presets กีตาร์โปร่ง 2 ไลน์ & ร้องใสสไตล์ครูอ้น",
+        "price": 390,
+        "regularPrice": 690
+      },
+      {
+        "code": "CUS-01",
+        "title": "บริการรับแต่งและผลิตเพลงตามสั่ง (เพลงโรงเรียน / เพลงนวัตกรรม ว.PA / จิงเกิลร้านค้า)",
+        "price": 1900,
+        "regularPrice": 3500
+      }
+    ]
+  },
   "freebies": {
     "passcode": "FREE69",
     "portalUrl": "https://www.aiaon.tech/freebies",
-    "description": "รหัส FREE69 สำหรับปลดล็อกคลังแจกฟรีบนเว็บไซต์ รับฟรี 2 ระบบยอดนิยม: AONA07 (ระบบ SAR & ว.PA) และ AONE12 (ระบบเช็กชื่อเผชิญเหตุฉุกเฉิน)"
+    "playbookCode": "AIAON100",
+    "playbookUrl": "https://www.aiaon.tech/playbook?unlock=AIAON100",
+    "eduFreebieUrl": "https://www.aiaon.tech/edu#mission-passport",
+    "teacherPrepFreebiePdf": "https://www.aiaon.tech/downloads/AiAon_10_Traps_Teacher_Prep_1Page.pdf",
+    "arenasFreeQuota": "https://www.aiaon.tech/arenas (ซ้อมฟรี 15 ข้อ/วัน ทุกสนามครบ 11 สนาม)",
+    "description": "คลังของแจกฟรี 0 บาทครบทุกสาย: 1) รหัส FREE69 ที่ /freebies (ระบบ AONA07 SAR&ว.PA + AONE12 เช็กชื่อเผชิญเหตุฉุกเฉิน), 2) รหัส AIAON100 ปลดล็อก Living Book 100 คำสั่ง AI ครูที่ /playbook, 3) สื่อเด็ก Edu-Verse แผนที่ภารกิจ Mission Passport + ใบงานฟรี 80 หน้า ที่ /edu#mission-passport, 4) ชีตฟรี 10 จุดดักหลอกสอบครูผู้ช่วย PDF 1 หน้า + ซ้อมฟรี 15 ข้อ/วัน ครบ 11 สนามสอบที่ /arenas"
   },
   "faqs": [
     {
@@ -919,6 +1668,18 @@
     {
       "question": "รับทำสติกเกอร์ LINE คาแรกเตอร์ครูไหม ราคาเท่าไหร่ ใช้เวลากี่วันเสร็จ?",
       "answer": "รับทำครบวงจรเลยครับ! ปั้นคาแรกเตอร์ 3D จากรูปถ่ายจริงของคุณครู เลือกชุดและคำพูดเองได้ ดูแลส่งตรวจจนวางขายบน LINE STORE + กดส่ง Gift เข้า LINE คุณครูให้ใช้ฟรีทันที + แถมไฟล์ PNG คมชัดไว้แต่งสไลด์สอน/ปก ว.PA มี 3 แพ็กเกจครับ: 1) ชุด 8 รูป (STK-08) ราคา 990 บาท 2) ชุดยอดนิยม 16 รูป แบบเดียวกับครูอ้น (STK-16) ราคา 1,490 บาท 3) ชุดใหญ่ 24 รูป คละชุดได้ (STK-24) ราคา 1,990 บาท ใช้เวลาผลิตภาพเพียง 1-3 วันทำการครับ ดูตัวอย่างผลงานจริงทั้ง 2 ชุดและกดสั่งทำได้ที่ https://www.aiaon.tech/line-stickers เลยครับ!"
+    },
+    {
+      "question": "สนามซ้อมสอบออนไลน์ (KruRank / GorPorPro / TGATPro ฯลฯ) ทดลองฟรีได้ไหม และอัปเกรด PRO ยังไง?",
+      "answer": "ทดลองซ้อมฟรีได้เลยครับ 15 ข้อ/วัน ครบทั้ง 11 สนาม (https://www.aiaon.tech/arenas) ไม่ต้องผูกบัตรเครดิต ไม่มีหักรายเดือน! หากต้องการปลดล็อก PRO ทำข้อสอบไม่อั้น สามารถกดอัปเกรดและอัปโหลดสลิป PromptPay ในหน้าเว็บของสนามนั้นได้เองทันที ระบบตรวจสลิปอัตโนมัติเปิดสิทธิ์ให้ใน 3 วินาที และถ้าซื้อวันเพิ่มตอนยังเป็น PRO อยู่ ระบบ PRO Stacking จะทบวันต่อให้อัตโนมัติครับ"
+    },
+    {
+      "question": "ชีตสรุปลายมือ ShortNote มีสนามไหนบ้าง ราคาเท่าไหร่ และสั่งซื้อยังไง?",
+      "answer": "ตอนนี้มีชีตสรุปลายมือสมุดสันห่วง A4 พร้อมจดใน GoodNotes/ปริ้นต์อ่าน ครบ 6 สนามครับ: ก.พ. (GorPorPro), ครูผู้ช่วย (KruRank), ใบประกอบครูคุรุสภา (KuruPro), นายสิบตำรวจ (PolicePro), ท้องถิ่น 4 อปท. (SobTongtin) และ TGAT 1-2-3 (TGATPro) ราคาเล่มละ 49 บาท (สมาชิก PRO เหลือ 39 บาท!) ซื้อและดาวน์โหลดไฟล์ PDF ได้ทันทีบนหน้าเว็บแต่ละสนามที่ https://www.aiaon.tech/arenas/<ชื่อสนาม>/shortnote ครับ"
+    },
+    {
+      "question": "สื่อเด็กเล็ก Edu-Verse แก๊ง 6 แมว ได้ไฟล์อะไรบ้าง และรุ่น HOME กับ CLASS ต่างกันยังไง?",
+      "answer": "ได้รับไฟล์ดิจิทัล PDF คมชัด (ครบทั้งภาษาไทย-อังกฤษ สี+ขาวดำ) โหลดเก็บไว้ปริ้นท์ซ้ำได้ตลอดชีพ พร้อมเว็บเครื่องมือเสริม QR ฟรีครับ! รุ่น HOME Edition สำหรับใช้ในครอบครัว (รายเล่ม 49–129฿ / โปรเหมา Boxset 9 ชุดใหญ่ 349฿) ส่วนรุ่น CLASS Edition สำหรับครู/ห้องเรียน ปริ้นท์แจกเด็กได้ทั้งห้อง + มีไฟล์คาราโอเกะ (รายเล่ม 99–249฿ / โปรเหมา Boxset 9 ชุดใหญ่ 499฿) สามารถโหลดตัวอย่างฟรี 80 หน้าได้ที่ https://www.aiaon.tech/edu ครับ"
     }
   ],
   "objectionsPlaybook": [
@@ -933,6 +1694,10 @@
     {
       "objection": "ข้อมูลนักเรียนหรือโรงเรียนจะปลอดภัยไหม?",
       "handlingGuide": "ปลอดภัยสูงสุด 100% ครับ เพราะระบบสร้างบน Google Sheets และ Apps Script ข้อมูลทั้งหมดถูกจัดเก็บอยู่บน Google Drive ของท่านเอง ครูอ้นหรือบุคคลภายนอกไม่สามารถเข้าถึงข้อมูลของโรงเรียนท่านได้เลยครับ"
+    },
+    {
+      "objection": "สนามซ้อมสอบกลัวเสียเงินรายเดือน / โอนแล้วต้องรอแอดมินนานไหม",
+      "handlingGuide": "ยืนยันชัดเจนว่าไม่มีการหักเงินรายเดือนอัตโนมัติและไม่ต้องผูกบัตรเครดิต จ่ายเฉพาะรอบที่เลือก (30/90/365 วัน) และตรวจสลิปบนหน้าเว็บอัตโนมัติเปิดสิทธิ์ใน 3 วินาทีตลอด 24 ชม. หรือให้ลองซ้อมฟรี 15 ข้อ/วันก่อนได้เลยที่ https://www.aiaon.tech/arenas"
     }
   ],
   "salesRules": {

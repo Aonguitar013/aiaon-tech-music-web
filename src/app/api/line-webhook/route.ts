@@ -440,6 +440,96 @@ async function buildSmartAutoReply(
     ];
   }
 
+  // ── 1D. AIAON EXAM ARENAS & HANDWRITTEN SHORTNOTES: STRICT SHORT KEYWORDS (ZERO COLLISION) ──
+  if (
+    isShortEduKeyword &&
+    (normalizedPrepCompact === "สนามสอบ" ||
+      normalizedPrepCompact === "สนามซ้อมสอบ" ||
+      normalizedPrepCompact === "ซ้อมสอบ" ||
+      normalizedPrepCompact === "arenas" ||
+      normalizedPrepCompact === "arena")
+  ) {
+    const customerName = await getLineUserDisplayName(userId, lineAccessToken);
+    if (userId) {
+      recordLeadInteraction({
+        userId,
+        displayName: customerName,
+        userText: text,
+        assistantReply: "ส่งลิงก์ศูนย์รวมสนามซ้อมสอบออนไลน์ 11 สนาม (https://www.aiaon.tech/arenas)",
+        status: "inquiry",
+        item: "AiAon Exam Arenas Hub (11 สนามสอบ)",
+        amount: 0,
+      });
+    }
+
+    notifyKruAonTelegram(
+      `🎯 [ผู้ใช้พิมพ์ "${text}" ขอเข้าสนามซ้อมสอบใน LINE OA]\n` +
+        `👤 ชื่อ LINE: ${customerName}\n` +
+        `✅ บอทส่งลิงก์รวม 11 สนามสอบ (/arenas) ให้เรียบร้อยอัตโนมัติ!`
+    );
+
+    return [
+      {
+        type: "text",
+        text:
+          `ยินดีต้อนรับสู่ศูนย์รวมสนามซ้อมสอบ AiAon Exam Arenas ครับ! 🎯🚀\n` +
+          `เปิดให้ซ้อมฟรีวันละ 15 ข้อครบทั้ง 11 สนาม (รวม 5,540 ข้อ เฉลย 4 มิติ + พี่แมวติวเตอร์ AI + ใบฝน OMR 2B):\n\n` +
+          `🌐 เข้าเลือกสนามซ้อมฟรีได้ที่:\n👉 https://www.aiaon.tech/arenas\n\n` +
+          `🏛️ ข้าราชการ/ครู/ผู้บริหาร: KruRank (ครูผู้ช่วย) • DirectorPro (รอง ผอ./ผอ.) • KuruPro (ใบประกอบครู) • GorPorPro (ก.พ.) • SobTongtin (ท้องถิ่น)\n` +
+          `📈 การเงิน/รัฐวิสาหกิจ/ตำรวจ: ICPro (ก.ล.ต.) • OmsinPro (ออมสิน) • PolicePro (นายสิบตำรวจ)\n` +
+          `🎒 นักเรียน/TCAS: TGATPro • M4Pro (เข้า ม.4) • M1Pro (เข้า ม.1)\n\n` +
+          `⚡ ต้องการอัปเกรด PRO สามารถกดชำระเงินและอัปโหลดสลิป PromptPay ในหน้าเว็บของแต่ละสนามได้เลย ระบบเปิดสิทธิ์อัตโนมัติใน 3 วินาที (ไม่มีหักรายเดือน) ครับ!\n` +
+          `📝 หากสนใจชีตสรุปลายมือ 49฿ พิมพ์คำว่า "ชีตสรุป" ได้เลยครับ 😊`,
+      },
+    ];
+  }
+
+  if (
+    isShortEduKeyword &&
+    (normalizedPrepCompact === "shortnote" ||
+      normalizedPrepCompact === "ช็อตโน้ต" ||
+      normalizedPrepCompact === "ชอตโน้ต" ||
+      normalizedPrepCompact === "ชีตสรุป" ||
+      normalizedPrepCompact === "ชีทสรุป" ||
+      normalizedPrepCompact === "สรุปลายมือ")
+  ) {
+    const customerName = await getLineUserDisplayName(userId, lineAccessToken);
+    if (userId) {
+      recordLeadInteraction({
+        userId,
+        displayName: customerName,
+        userText: text,
+        assistantReply: "ส่งรายการชีตสรุปลายมือ ShortNote ครบ 6 สนาม (49฿ / PRO 39฿) พร้อมลิงก์ซื้อ-โหลดในเว็บ",
+        status: "inquiry",
+        item: "AiAon Arena Handwritten ShortNotes (6 สนาม)",
+        amount: 49,
+      });
+    }
+
+    notifyKruAonTelegram(
+      `📝 [ผู้ใช้พิมพ์ "${text}" สนใจชีตสรุปลายมือ ShortNote ใน LINE OA!]\n` +
+        `👤 ชื่อ LINE: ${customerName}\n` +
+        `✅ บอทส่งลิงก์ซื้อ-ดาวน์โหลดอัตโนมัติครบ 6 สนาม (49฿ / PRO 39฿) ให้แล้วครับ!`
+    );
+
+    return [
+      {
+        type: "text",
+        text:
+          `ชีตสรุปลายมือฉบับสมุดสันห่วง A4 (GoodNotes Ready) เปิดครบ 6 สนามสอบแล้วครับ! 📝✨\n` +
+          `💰 ราคาเล่มละ 49 บาท (สมาชิก PRO เหลือเพียง 39 บาท • ซื้อครั้งเดียวผูกบัญชีตลอดชีพ)\n` +
+          `⚡ กดดูตัวอย่างฟรี 2 หน้า ชำระ PromptPay และดาวน์โหลด PDF บนหน้าเว็บได้ทันทีใน 3 วินาที:\n\n` +
+          `• ก.พ. ภาค ก (GorPorPro • 10 หน้า):\n  https://www.aiaon.tech/arenas/gorporpro/shortnote\n` +
+          `• ครูผู้ช่วย (KruRank • 10 หน้า):\n  https://www.aiaon.tech/arenas/krurank/shortnote\n` +
+          `• ใบประกอบวิชาชีพครู (KuruPro • 10 หน้า):\n  https://www.aiaon.tech/arenas/kurupro/shortnote\n` +
+          `• นายสิบตำรวจ (PolicePro • 10 หน้า):\n  https://www.aiaon.tech/arenas/policepro/shortnote\n` +
+          `• ท้องถิ่น 4 อปท. (SobTongtin • 10 หน้า):\n  https://www.aiaon.tech/arenas/sobtongtin/shortnote\n` +
+          `• TGAT 1-2-3 (TGATPro • 9 หน้า):\n  https://www.aiaon.tech/arenas/tgatpro/shortnote\n\n` +
+          `หากติดขัดการดาวน์โหลดหรืออยากสอบถามรายละเอียดเพิ่มเติม พิมพ์บอกครูอ้นในแชตนี้ได้ตลอดเลยนะครับ 🙏`,
+      },
+    ];
+  }
+
   // ── 1. FREEBIES: User already unlocked with FREE69 and clicked a specific LINE download item ──
   if (text.includes("ปลดล็อกรหัสสำเร็จแล้ว") || text.includes("ขอรับลิงก์ดาวน์โหลดไฟล์ฟรี")) {
     const itemTitle = extractQuotedTitle(text) || "ทรัพยากรแจกฟรีจากคลัง AiAon Tech";
