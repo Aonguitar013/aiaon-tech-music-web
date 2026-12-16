@@ -1,4 +1,4 @@
-export type ShortNoteArenaSlug = "gorporpro" | "krurank" | "kurupro" | "m1pro" | "m4pro" | "policepro" | "sobtongtin" | "tgatpro";
+export type ShortNoteArenaSlug = "gorporpro" | "icpro" | "krurank" | "kurupro" | "m1pro" | "m4pro" | "policepro" | "sobtongtin" | "tgatpro";
 
 export interface ArenaShortNoteConfig {
   slug: ShortNoteArenaSlug;
@@ -83,6 +83,64 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
       "หน้า 8 — พ.ร.บ. มาตรฐานทางจริยธรรม พ.ศ. 2562 (7 ประการ • พีระมิด 3 ชั้น • ก.ม.จ. 3 ปี)",
       "หน้า 9 — ป.อาญา ความผิดต่อตำแหน่งหน้าที่ราชการ (ตารางเทียบ ม.147–166 • โทษประหาร/จำคุก)",
       "หน้า 10 — โพย 5 นาทีสุดท้าย (15 จุดหลอกห้ามกาผิด!) + QR ซ้อมข้อสอบจริง 420 ข้อ",
+    ],
+  },
+  icpro: {
+    slug: "icpro",
+    shortnoteId: "icpro_vol1",
+    arenaName: "ICPro",
+    arenaUrl: "/ICPro",
+    profileTable: "icpro_profiles",
+    title: "ชีตสรุปลายมือ สอบ IC Plain (P1) ก.ล.ต. ครบ 4 หมวด (Vol.1 • 12 หน้า)",
+    shortTitle: "ชีตสรุปลายมือ IC Plain P1 ครบ 4 หมวด (12 หน้า)",
+    subtitle:
+      "สรุปเข้มครบ 4 หมวด ก.ล.ต. (จรรยาบรรณ/ปปง. 120 • TVM/งบ/เศรษฐศาสตร์ 100 • หุ้น/บอนด์/กองทุน 100 • พอร์ต MPT/CAPM 80) อิงคลัง 400 ข้อจริง",
+    badge: "ฉบับสมุดสันห่วงลายมือ • 12 หน้า A4",
+    mascotName: "พี่พอร์ต",
+    mascotImage: "/icpro/assets/cat-tutor.webp",
+    accentColor: "#166534",
+    accentDark: "#14532D",
+    accentSoftBg: "#F0FDF4",
+    accentBorder: "#86EFAC",
+    pagesCount: 12,
+    standardPriceThb: 49,
+    proPriceThb: 39,
+    promptPayNumber: PROMPTPAY_NUMBER,
+    pdfFileName: "ICPro_Vol1_ICPlainP1_ShortNote_V1_12Pages.pdf",
+    downloadDisplayName: "AiAon_ICPro_ICPlainP1_ShortNote_Vol1_12Pages.pdf",
+    previewImages: [
+      "/shortnotes/icpro/page_01.webp",
+      "/shortnotes/icpro/page_02.webp",
+    ],
+    lockedPreviewImages: [
+      "/shortnotes/icpro/page_03_blur.webp",
+      "/shortnotes/icpro/page_04_blur.webp",
+      "/shortnotes/icpro/page_05_blur.webp",
+      "/shortnotes/icpro/page_06_blur.webp",
+      "/shortnotes/icpro/page_07_blur.webp",
+      "/shortnotes/icpro/page_08_blur.webp",
+      "/shortnotes/icpro/page_09_blur.webp",
+      "/shortnotes/icpro/page_10_blur.webp",
+      "/shortnotes/icpro/page_11_blur.webp",
+      "/shortnotes/icpro/page_12_blur.webp",
+    ],
+    highlights: [
+      "ครบ 4 หมวด IC Plain (P1) ก.ล.ต. อิงคลัง 400 ข้อจริง เก็บเกณฑ์ผ่าน 70% ทั้งจรรยาบรรณและคะแนนรวมในรอบเดียว",
+      "เป๊ะทุกตัวเลขเดดไลน์ ก.ล.ต.–ปปง.: หมดอายุ 31 ธ.ค. ปีที่ 2, EFT 1 แสน/7 แสน, KYC 10 ปี, Tender 25/50/75%, Suitability 1-5 vs 1-8+",
+      "เคลียร์สูตรคำนวณที่คนพลาด 80%+: Gordon D₁, DuPont, TERP, Approx YTM หาร 2, Duration, ภาษีตราสารหนี้ 15%, RMF/Thai ESG, CAPM & SML",
+      "ไฟล์ PDF สมุดสันห่วงคมชัดพร้อมโซน My Note Dot-Grid จดบน iPad / GoodNotes หรือปริ้นต์อ่านหน้าศูนย์สอบ ATI ได้ทันที",
+    ],
+    lockedPageTitles: [
+      "หน้า 3 — แผนที่ภาพใหญ่ 4 หมวดสอบ IC Plain (เกณฑ์ผ่าน 70%) + Top 6 ข้อ Boss ก.ล.ต.",
+      "หน้า 4 — หมวด 1 (1/2): ใบอนุญาต IC (Plain/Complex 1-3) & 6 ข้อห้ามเด็ดขาดของ IC",
+      "หน้า 5 — หมวด 1 (2/2): พ.ร.บ.หลักทรัพย์ฯ • ปปง. (EFT 1แสน/7แสน/STR) • Suitability 1-5 vs 1-8+",
+      "หน้า 6 — หมวด 2 (1/2): TVM (EAR/Annuity Due/กฎ 72/Gordon D₁) & งบการเงิน (DuPont/EPS/g)",
+      "หน้า 7 — หมวด 2 (2/2): เศรษฐศาสตร์ (OMO/Fisher/ดัชนี) • EMH 3 ระดับ • TCH (T+2) / TSD",
+      "หน้า 8 — หมวด 3 (1/3): ตราสารทุน (XD/XR TERP • Circuit Breaker 8/15/20% • Warrant • ภาษีหุ้น)",
+      "หน้า 9 — หมวด 3 (2/3): ตราสารหนี้ (Approx YTM • Duration • Callable/Perpetual • ภาษี 15%)",
+      "หน้า 10 — หมวด 3 (3/3): กองทุนรวม (Cut-off/FIF/REIT) & ลดหย่อนภาษี RMF 500k / Thai ESG",
+      "หน้า 11 — หมวด 4: การจัดพอร์ต MPT • CAPM (SML vs CML) • Sharpe/Treynor • TWR/MWR & เคสหน้างาน",
+      "หน้า 12 — โพย 5 นาทีสุดท้าย (16 จุดหลอก Boss ก.ล.ต.!) + QR ซ้อมข้อสอบจริง 400 ข้อ",
     ],
   },
   krurank: {
