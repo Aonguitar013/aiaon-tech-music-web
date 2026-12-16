@@ -9426,7 +9426,11 @@
       } catch (err) {
         bossRaidState.locked = false;
         btns.forEach(b => { b.disabled = false; });
-        showToast('เกิดข้อผิดพลาดในการตรวจคำตอบ กรุณาลองใหม่ครับ', 'error');
+        if (clickedBtn) clickedBtn.classList.remove('ring-2', 'ring-[#312E81]');
+        const msg = (err && err.message && err.message !== 'Failed to fetch')
+          ? err.message
+          : 'เกิดข้อผิดพลาดในการตรวจคำตอบ กรุณาลองใหม่ครับ';
+        showToast(msg, 'error');
       }
     }
 

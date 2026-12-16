@@ -40,7 +40,49 @@ interface DailyIdBucket {
 }
 
 const guestDailyMap = new Map<string, DailyIdBucket>();
+const bossDailyMap = new Map<string, DailyIdBucket>();
 const trialMockDailyMap = new Map<string, DailyIdBucket>();
+const BOSS_DAILY_FREE_LIMIT = 10; // 1 full Boss Raid (10 questions) per day for Guest / Free
+
+function checkAndTrackBossDaily(
+  key: string,
+  persistedIds: number[],
+  questionId: number,
+  today: string
+) {
+  const bucket = getOrCreateDailyBucket(bossDailyMap, key, today);
+  const merged = new Set<number>(persistedIds);
+  for (const id of bucket.questionIds) merged.add(id);
+
+  if (merged.has(questionId)) {
+    const nextIds = Array.from(merged);
+    return {
+      allowed: true,
+      isReview: true,
+      remaining: Math.max(0, BOSS_DAILY_FREE_LIMIT - nextIds.length),
+      nextIds,
+    };
+  }
+
+  if (merged.size >= BOSS_DAILY_FREE_LIMIT) {
+    return {
+      allowed: false,
+      isReview: false,
+      remaining: 0,
+      nextIds: Array.from(merged),
+    };
+  }
+
+  merged.add(questionId);
+  bucket.questionIds.add(questionId);
+  const nextIds = Array.from(merged);
+  return {
+    allowed: true,
+    isReview: false,
+    remaining: Math.max(0, BOSS_DAILY_FREE_LIMIT - nextIds.length),
+    nextIds,
+  };
+}
 
 function getOrCreateDailyBucket(
   store: Map<string, DailyIdBucket>,
@@ -190,8 +232,43 @@ export async function POST(req: NextRequest) {
 
       const isCorrect = q.answerIndex === selectedIndex;
 
-      // --- Guest flow (Signed HttpOnly Cookie + IP Daily Guard: 5 Qs/day) ---
+      // --- Guest flow (Single: 5 Qs/day via Signed Cookie + IP | Boss Raid: 10 Qs/day = 1 full round) ---
       if (!user) {
+        if (mode === "boss") {
+          const bossCheck = checkAndTrackBossDaily(`guest:${ip}`, [], questionId, today);
+          if (!bossCheck.allowed) {
+            return NextResponse.json(
+              {
+                ok: false,
+                code: "BOSS_QUOTA_EXCEEDED",
+                quotaLeft: 0,
+                quotaMax: BOSS_DAILY_FREE_LIMIT,
+                error:
+                  "ใช้สิทธิ์ตีบอสฟรีครบ 1 รอบ (10 ข้อ) ของวันนี้แล้วครับ อัปเกรด DirectorPro PRO เพื่อตีบอสไม่อั้นครับ",
+              },
+              { status: 403, headers: RESPONSE_HEADERS }
+            );
+          }
+
+          return NextResponse.json(
+            {
+              ok: true,
+              mode,
+              questionId: q.id,
+              isCorrect,
+              correctIndex: q.answerIndex,
+              answerIndex: q.answerIndex,
+              legalRef: q.legalRef,
+              aiExplanation: q.aiExplanation,
+              isBoss: Boolean(q.is_boss),
+              bossQuotaLeft: bossCheck.remaining,
+              bossQuotaMax: BOSS_DAILY_FREE_LIMIT,
+              isReview: bossCheck.isReview,
+            },
+            { status: 200, headers: RESPONSE_HEADERS }
+          );
+        }
+
         const cookieState = readGuestQuotaCookie(req);
         const guestCheck = checkAndTrackGuestSingle(
           ip,
@@ -260,12 +337,53 @@ export async function POST(req: NextRequest) {
 
       const activePro = isProActive(profile);
       const answeredToday = extractServerAnsweredToday(profile?.stats_json, today);
-      const isReview = answeredToday.includes(questionId);
+      const isBossMode = mode === "boss";
+      const bossTodayObj =
+        profile?.stats_json &&
+        typeof profile.stats_json === "object" &&
+        profile.stats_json.boss_answered_today &&
+        typeof profile.stats_json.boss_answered_today === "object"
+          ? (profile.stats_json.boss_answered_today as { date?: string; ids?: unknown[] })
+          : null;
+      const persistedBossToday: number[] =
+        bossTodayObj && bossTodayObj.date === today && Array.isArray(bossTodayObj.ids)
+          ? bossTodayObj.ids.filter((n): n is number => Number.isInteger(n))
+          : [];
+
+      let isReview = answeredToday.includes(questionId);
       let nextCredits = profile?.credits ?? 0;
       let nextAnsweredToday = answeredToday;
+      let nextBossAnsweredToday = persistedBossToday;
       let usedCredit = false;
 
-      if (!activePro && !isReview) {
+      if (isBossMode) {
+        if (!activePro) {
+          const bossCheck = checkAndTrackBossDaily(
+            `user:${user.id}`,
+            persistedBossToday,
+            questionId,
+            today
+          );
+          if (!bossCheck.allowed) {
+            return NextResponse.json(
+              {
+                ok: false,
+                code: "BOSS_QUOTA_EXCEEDED",
+                quotaLeft: 0,
+                quotaMax: BOSS_DAILY_FREE_LIMIT,
+                error:
+                  "ใช้สิทธิ์ตีบอสฟรีครบ 1 รอบ (10 ข้อ) ของวันนี้แล้วครับ อัปเกรด DirectorPro PRO เพื่อตีบอสไม่อั้นครับ",
+              },
+              { status: 403, headers: RESPONSE_HEADERS }
+            );
+          }
+          isReview = bossCheck.isReview;
+          nextBossAnsweredToday = bossCheck.nextIds;
+        } else {
+          isReview = persistedBossToday.includes(questionId);
+          if (!isReview) nextBossAnsweredToday = [...persistedBossToday, questionId];
+        }
+      } else if (!activePro && !isReview) {
         if (answeredToday.length < FREE_DAILY_SINGLE_LIMIT) {
           nextAnsweredToday = [...answeredToday, questionId];
         } else if (nextCredits > 0) {
@@ -303,6 +421,7 @@ export async function POST(req: NextRequest) {
       let updatedStats: Record<string, unknown> = {
         ...streakResult.nextStats,
         answered_today: { date: today, ids: nextAnsweredToday },
+        boss_answered_today: { date: today, ids: nextBossAnsweredToday },
       };
 
       let timeBoostReward: StudyTimeBoostReward | null = null;
