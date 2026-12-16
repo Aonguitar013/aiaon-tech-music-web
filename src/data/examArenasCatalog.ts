@@ -39,8 +39,9 @@ export interface ArenaCategoryTab {
 }
 
 export const EXAM_ARENA_STATS = {
-  totalArenas: 10,
-  totalQuestions: 5240,
+  totalArenas: 11,
+  totalQuestions: 5540,
+  totalShortNoteArenas: 9,
   freeDailyQuota: 15,
   slipVerifySeconds: 3,
 } as const;
@@ -461,6 +462,11 @@ export const ARENA_FAQ_ITEMS: ArenaFaqItem[] = [
     question: "หมดอายุ PRO แล้วสถิติ คะแนน และแรงก์ 1v1 จะหายไหม?",
     answer:
       "อยู่ครบ 100% ถาวรครับ ทั้งประวัติการทำโจทย์, กราฟจุดอ่อน, Study Streak และแรงก์ 1v1 จะผูกไว้กับบัญชี LINE หรือ Google ของคุณตลอดไป และกลับมาซ้อมฟรี 15 ข้อ/วันต่อได้ทันที",
+  },
+  {
+    question: "ชีตสรุปลายมือ PDF ใช้กับ GoodNotes หรือปริ้นต์อ่านได้ไหม?",
+    answer:
+      "ได้ 100% ครับ! ชีตสรุปลายมือทุกเล่มออกแบบสไตล์สมุดสันห่วง A4 คมชัดระดับเวกเตอร์ (0 สระลอย) พร้อมโซน My Note Dot-Grid จดต่อบน iPad / GoodNotes หรือปริ้นต์อ่านหน้าห้องสอบได้ทันที ซื้อครั้งเดียวผูกบัญชีตลอดชีพ (สมาชิก PRO ลดพิเศษเหลือเพียง 39฿)",
   },
   {
     question: "ใช้งานบนมือถือ iPad หรือคอมพิวเตอร์ได้ไหม?",

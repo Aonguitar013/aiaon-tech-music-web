@@ -9,19 +9,15 @@ import {
   ArrowUp,
   BookOpen,
   CalendarClock,
-  Cat,
-  Check,
   CheckCircle2,
   ChevronDown,
   Flame,
   Layers,
   MessageCircle,
   PencilLine,
-  Radar,
-  ShieldCheck,
   Sparkles,
   Swords,
-  Target,
+  Users,
   X,
 } from "lucide-react";
 import {
@@ -32,24 +28,60 @@ import {
   type ExamArenaItem,
 } from "@/data/examArenasCatalog";
 import {
+  ARENA_SHORTNOTES,
+  getShortNoteConfig,
+} from "@/data/arena-shortnotes";
+import {
   ARENA_EXAM_SCHEDULES,
   computeBangkokCountdown,
 } from "@/data/examCountdownCalendar";
+import {
+  ArenaFeatureShowcase,
+  type ShowcaseTabId,
+} from "./ArenaFeatureShowcase";
 import { ArenaQuickPreviewModal } from "./ArenaQuickPreviewModal";
 import { ExamCountdownBoard } from "./ExamCountdownBoard";
 
 const LINE_OA_URL = "https://line.me/R/ti/p/@deu6776s";
+
+const HERO_DECK_IDS = [
+  "krurank",
+  "gorporpro",
+  "tgatpro",
+  "icpro",
+  "policepro",
+] as const;
 
 export function ArenasHubClient() {
   const prefersReducedMotion = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState<ArenaCategoryId>("all");
   const [previewArena, setPreviewArena] = useState<ExamArenaItem | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [activeShowcaseTab, setActiveShowcaseTab] =
+    useState<ShowcaseTabId>("omr");
+  const [heroDeckId, setHeroDeckId] =
+    useState<(typeof HERO_DECK_IDS)[number]>("krurank");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  const totalShortNotes = Object.keys(ARENA_SHORTNOTES).length;
+  const totalArenas = EXAM_ARENAS_CATALOG.length;
+  const totalQuestions = useMemo(
+    () => EXAM_ARENAS_CATALOG.reduce((sum, a) => sum + a.questionCount, 0),
+    []
+  );
+
+  const heroDeckArena = useMemo(
+    () =>
+      EXAM_ARENAS_CATALOG.find((a) => a.id === heroDeckId) ??
+      EXAM_ARENAS_CATALOG[0],
+    [heroDeckId]
+  );
+
+  const heroDeckShortNote = getShortNoteConfig(heroDeckArena.id);
 
   const filteredArenas = useMemo(() => {
     if (activeCategory === "all") return EXAM_ARENAS_CATALOG;
@@ -61,7 +93,7 @@ export function ArenasHubClient() {
     : {
         initial: { opacity: 0, y: 18 },
         whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, amount: 0.15 },
+        viewport: { once: true, amount: 0.12 },
         transition: { duration: 0.45, ease: "easeOut" as const },
       };
 
@@ -72,55 +104,110 @@ export function ArenasHubClient() {
     }
   };
 
+  const jumpToShowcaseTab = (tab: ShowcaseTabId) => {
+    setActiveShowcaseTab(tab);
+    scrollToSection("arena-feature-stage");
+  };
+
   return (
     <div className="w-full overflow-x-clip bg-[#F8FAFC] text-[#1E293B]">
       {/* =================================================================
-          ZONE 1: EDITORIAL HERO SECTION
+          ZONE 1: EDITORIAL HERO + INTERACTIVE MULTI-ARENA COMMAND DECK
       ================================================================= */}
       <section
         id="arenas-hero"
         className="relative bg-[#FAF8F5] border-b border-[#E2E8F0] pt-8 pb-14 sm:pt-12 sm:pb-20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
             {/* Left Editorial Copy */}
-            <motion.div
-              {...fadeUp}
-              className="lg:col-span-6 space-y-6"
-            >
+            <motion.div {...fadeUp} className="lg:col-span-6 space-y-6">
               {/* Eyebrow Badge */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white border border-[#E2E8F0] shadow-[0_4px_12px_rgba(15,23,42,0.04)] max-w-full">
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-[#E2E8F0] shadow-[0_4px_12px_rgba(15,23,42,0.04)] max-w-full">
                 <img
                   src="/brand/aiaon-tech-mark.svg"
                   alt="AiAon Tech"
                   className="w-5 h-5 shrink-0 object-contain"
                 />
-                <span className="text-xs font-bold tracking-wide text-[#0F172A] truncate">
-                  AIAON EXAM ARENA UNIVERSE • 10 สนามสอบ • 5,240 ข้อสอบ 4 มิติ
+                <span className="text-xs font-bold tracking-wide text-[#0F172A] sm:hidden">
+                  AIAON ARENA • {totalArenas} สนาม •{" "}
+                  {totalQuestions.toLocaleString("th-TH")}+ ข้อ
+                </span>
+                <span className="hidden sm:inline text-xs font-bold tracking-wide text-[#0F172A]">
+                  AIAON EXAM ARENA UNIVERSE • {totalArenas} สนาม •{" "}
+                  {totalQuestions.toLocaleString("th-TH")}+ ข้อสอบ 4 มิติ
                 </span>
               </div>
 
               {/* H1 Headline */}
               <div className="space-y-3">
-                <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#0F172A] leading-[1.18] tracking-tight font-prompt">
-                  ซ้อมสอบให้เหมือนลงสนามจริง
+                <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#0F172A] leading-[1.2] tracking-tight font-prompt">
+                  ไม่ใช่แค่เว็บทำข้อสอบ{" "}
+                  <span className="block sm:inline">
+                    แต่คือ{" "}
+                    <span className="text-[#2563EB]">
+                      &ldquo;สนามจำลองสอบจริง&rdquo;
+                    </span>
+                  </span>
                 </h1>
-                <p className="text-lg sm:text-xl font-semibold text-[#2563EB] leading-snug">
-                  จับจุดหลอกครบ 4 มิติ • ฝนกระดาษ OMR 2B • ดวลไต่แรงก์ 1v1
+                <p className="text-base sm:text-lg font-semibold text-[#1E293B] leading-snug">
+                  กระดาษ OMR 2B • ตีบอสจุดหลอก • ดวล 1v1 AI &amp; ห้องเพื่อน 6 หลัก • ชีตสรุปลายมือ GoodNotes
                 </p>
               </div>
 
               {/* Subheadline */}
-              <p className="text-base text-[#475569] leading-relaxed max-w-xl">
-                เลิกเสียเวลาอ่านเฉลยแบบท่องจำ รวม 10 สนามซ้อมสอบออนไลน์ที่ออกแบบโดยครูตัวจริง มี{" "}
+              <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-xl">
+                รวม {totalArenas} สนามซ้อมสอบออนไลน์ที่ออกแบบโดยครูตัวจริง มี{" "}
                 <strong className="text-[#0F172A] font-semibold">
-                  แก๊ง 10 แมวติวเตอร์ AI
+                  แก๊ง {totalArenas} แมวติวเตอร์ AI
                 </strong>{" "}
-                คอยอธิบาย 24 ชม. ทดลองซ้อมฟรีได้ทันทีทุกสนาม{" "}
+                คอยชี้จุดหลอก 4 มิติและอธิบายซ้ำ 24 ชม. ทดลองซ้อมฟรีได้ทันทีทุกสนาม{" "}
                 <strong className="text-[#0F172A] font-semibold">
-                  บัญชีเดียวใช้ได้ครบทั้งจักรวาล
+                  1 บัญชีใช้ได้ครบทั้งจักรวาล
                 </strong>
               </p>
+
+              {/* Quick Feature Jump Chips */}
+              <div className="flex flex-wrap gap-2">
+                {[
+                  {
+                    label: "✏️ ลองฝน OMR 2B",
+                    tab: "omr" as ShowcaseTabId,
+                  },
+                  {
+                    label: "📒 ดูชีตสรุปลายมือจริง",
+                    tab: "shortnote" as ShowcaseTabId,
+                  },
+                  {
+                    label: "⚔️ ดวล 1v1 AI",
+                    tab: "duel-ai" as ShowcaseTabId,
+                  },
+                  {
+                    label: "👥 ห้องเพื่อน 6 หลัก",
+                    tab: "duel-friend" as ShowcaseTabId,
+                  },
+                  {
+                    label: "👹 ตีบอสจุดหลอก",
+                    tab: "boss-raid" as ShowcaseTabId,
+                  },
+                ].map((chip) => (
+                  <button
+                    key={chip.label}
+                    type="button"
+                    onClick={() => jumpToShowcaseTab(chip.tab)}
+                    className="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#93C5FD] text-xs font-bold text-[#0F172A] transition-colors cursor-pointer shadow-[0_2px_8px_rgba(15,23,42,0.03)]"
+                  >
+                    {chip.label}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("exam-countdown")}
+                  className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FFF7ED] hover:bg-[#FFEDD5] border border-[#FED7AA] text-xs font-bold text-[#9A3412] transition-colors cursor-pointer shadow-[0_2px_8px_rgba(15,23,42,0.03)]"
+                >
+                  ⏰ นับถอยหลังวันสอบ
+                </button>
+              </div>
 
               {/* Dual CTA Buttons */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
@@ -129,174 +216,274 @@ export function ArenasHubClient() {
                   onClick={() => scrollToSection("arena-finder")}
                   className="min-h-[48px] px-6 py-3 rounded-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(15,23,42,0.14)] transition-colors cursor-pointer"
                 >
-                  <span>เลือกสนามสอบของคุณ (10 สนาม)</span>
+                  <span>เลือกสนามสอบของคุณ ({totalArenas} สนาม)</span>
                   <ArrowDown className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => scrollToSection("exam-countdown")}
-                  className="min-h-[48px] px-6 py-3 rounded-2xl bg-white hover:bg-[#FFF7ED] text-[#0F172A] border border-[#FED7AA] text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  onClick={() => scrollToSection("arena-feature-stage")}
+                  className="min-h-[48px] px-6 py-3 rounded-2xl bg-white hover:bg-[#F8FAFC] text-[#0F172A] border border-[#CBD5E1] text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  <CalendarClock className="w-4 h-4 text-[#C2410C]" />
-                  <span>นับถอยหลังวันสอบ 10 สนาม</span>
+                  <Sparkles className="w-4 h-4 text-[#D97706]" />
+                  <span>ลองกดเล่น 6 โหมดด้านล่าง</span>
                 </button>
               </div>
             </motion.div>
 
-            {/* Right Hero Visual: Interactive SaaS Browser Window Mockup */}
-            <motion.div
-              {...fadeUp}
-              className="lg:col-span-6 relative"
-            >
-              <div className="rounded-3xl bg-white border border-[#E2E8F0] shadow-[0_18px_44px_rgba(15,23,42,0.08)] overflow-hidden">
+            {/* Right Hero Visual: Interactive Multi-Arena Command Deck */}
+            <motion.div {...fadeUp} className="lg:col-span-6 relative">
+              <div className="rounded-3xl bg-white border border-[#E2E8F0] shadow-[0_20px_48px_rgba(15,23,42,0.09)] overflow-hidden">
                 {/* Browser Top Bar */}
-                <div className="flex items-center justify-between gap-3 px-4 py-3 bg-[#F8FAFC] border-b border-[#E2E8F0]">
-                  <div className="flex items-center gap-1.5">
+                <div className="flex items-center justify-between gap-2 px-4 py-3 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#FCA5A5]" />
                     <span className="w-2.5 h-2.5 rounded-full bg-[#FCD34D]" />
                     <span className="w-2.5 h-2.5 rounded-full bg-[#86EFAC]" />
                   </div>
                   <div className="flex-1 max-w-[260px] mx-auto px-3 py-1 rounded-lg bg-white border border-[#E2E8F0] text-xs font-mono text-[#475569] text-center truncate">
-                    www.aiaon.tech/KruRank
+                    www.aiaon.tech{heroDeckArena.slugPath}
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0] text-xs font-semibold">
-                    LIVE
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0] text-[11px] font-bold shrink-0">
+                    LIVE V2.5
                   </span>
                 </div>
 
-                {/* Browser Inner UI */}
-                <div className="p-4 sm:p-5 space-y-4">
-                  {/* OMR 2B Live Simulator Bar */}
-                  <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="inline-flex items-center justify-center w-7 h-7 shrink-0 rounded-xl bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
-                          <PencilLine className="w-4 h-4" />
-                        </span>
-                        <div className="min-w-0">
-                          <div className="text-xs font-bold text-[#0F172A] truncate">
-                            OMR 2B Live Simulator
-                          </div>
-                          <div className="text-xs text-[#475569] truncate">
-                            ตรวจใบคำตอบทันที • จับเวลาจริง
-                          </div>
-                        </div>
-                      </div>
-                      <span className="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg bg-[#FEF3C7] text-[#78350F] border border-[#FDE68A] text-xs font-bold tabular-nums">
-                        ⏱ 42:18
-                      </span>
-                    </div>
+                {/* Live Arena Switcher Bar inside Browser */}
+                <div className="px-4 pt-3.5 pb-2 bg-[#FAF8F5] border-b border-[#E2E8F0] flex items-center gap-1.5 overflow-x-auto">
+                  {HERO_DECK_IDS.map((id) => {
+                    const item = EXAM_ARENAS_CATALOG.find((a) => a.id === id);
+                    if (!item) return null;
+                    const isSelected = id === heroDeckId;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => setHeroDeckId(id)}
+                        className={`min-h-[34px] px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap border transition-all cursor-pointer ${
+                          isSelected
+                            ? "text-white shadow-xs"
+                            : "bg-white text-[#475569] border-[#E2E8F0] hover:text-[#0F172A]"
+                        }`}
+                        style={
+                          isSelected
+                            ? {
+                                backgroundColor: item.accentHex,
+                                borderColor: item.accentHex,
+                              }
+                            : undefined
+                        }
+                      >
+                        {item.name}
+                      </button>
+                    );
+                  })}
+                </div>
 
-                    {/* Bubble Answer Rows */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      {[
-                        { num: "01", ans: "ข", ok: true },
-                        { num: "02", ans: "ค", ok: true },
-                        { num: "03", ans: "ก", ok: false },
-                        { num: "04", ans: "ง", ok: true },
-                      ].map((row) => (
-                        <div
-                          key={row.num}
-                          className={`flex items-center justify-between px-2.5 py-2 rounded-xl border text-xs font-semibold tabular-nums ${
-                            row.ok
-                              ? "bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]"
-                              : "bg-[#FFF1F2] border-[#FECDD3] text-[#9F1239]"
-                          }`}
-                        >
-                          <span>ข้อ {row.num}</span>
-                          <span className="inline-flex items-center gap-1">
-                            ({row.ans})
-                            {row.ok ? (
-                              <Check className="w-3.5 h-3.5" />
-                            ) : (
-                              <X className="w-3.5 h-3.5" />
-                            )}
+                {/* Browser Inner 5-Zone Game Lobby Mini-Preview */}
+                <div className="p-4 sm:p-5 space-y-3.5">
+                  {/* Arena Banner Header */}
+                  <div
+                    className="rounded-2xl p-3.5 border flex items-center justify-between gap-3"
+                    style={{
+                      backgroundColor: heroDeckArena.softBgHex,
+                      borderColor: heroDeckArena.softBorderHex,
+                    }}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <img
+                        src={heroDeckArena.mascotImage}
+                        alt={heroDeckArena.mascotName}
+                        className="w-12 h-12 rounded-full object-cover object-top border-2 bg-white shrink-0"
+                        style={{ borderColor: heroDeckArena.accentHex }}
+                      />
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-sm font-bold text-[#0F172A] truncate">
+                            {heroDeckArena.name}
+                          </span>
+                          <span
+                            className="text-[11px] font-bold px-2 py-0.5 rounded-full text-white shrink-0 tabular-nums"
+                            style={{ backgroundColor: heroDeckArena.accentHex }}
+                          >
+                            {heroDeckArena.questionCount.toLocaleString("th-TH")}{" "}
+                            ข้อ
                           </span>
                         </div>
-                      ))}
+                        <div className="text-xs text-[#475569] truncate">
+                          ติวเตอร์ {heroDeckArena.mascotName} AI •{" "}
+                          {heroDeckArena.questionBreakdown}
+                        </div>
+                      </div>
                     </div>
+                    <a
+                      href={heroDeckArena.slugPath}
+                      className="min-h-[36px] px-3 py-1.5 rounded-xl bg-white border border-[#CBD5E1] hover:bg-[#F8FAFC] text-xs font-bold text-[#0F172A] whitespace-nowrap inline-flex items-center gap-1 shrink-0"
+                    >
+                      <span>เข้าสนาม</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
                   </div>
 
-                  {/* 4-Dimension Explanation Card */}
-                  <div className="rounded-2xl bg-[#FAF8F5] border border-[#FDE68A] p-3.5 space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#78350F]">
-                        <Target className="w-3.5 h-3.5 text-[#D97706]" />
-                        เฉลย 4 มิติชี้จุดหลอก (ข้อ 03)
-                      </span>
-                      <span className="text-xs font-semibold text-[#166534] bg-[#ECFDF5] px-2 py-0.5 rounded-full border border-[#A7F3D0]">
-                        เฉลย: ข
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#1E293B]">
-                      <div className="bg-white rounded-xl p-2.5 border border-[#E2E8F0]">
-                        <span className="font-bold text-[#166534]">✓ ทำไมถูก:</span>{" "}
-                        อ้างอิง พ.ร.บ. ฉบับแก้ไขล่าสุด
-                      </div>
-                      <div className="bg-white rounded-xl p-2.5 border border-[#E2E8F0]">
-                        <span className="font-bold text-[#BE123C]">✕ จุดหลอก:</span>{" "}
-                        ตัวเลือก ก สลับคำว่า &ldquo;ต้อง&rdquo; กับ &ldquo;อาจ&rdquo;
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Floating 1v1 Ranked Division + Mascots Strip */}
-                  <div className="rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] p-3.5 flex flex-wrap items-center justify-between gap-3">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E3A8A]">
-                        <Swords className="w-3.5 h-3.5 text-[#2563EB]" />
-                        1v1 Ranked Division
-                      </div>
-                      <div className="text-sm font-bold text-[#0F172A] tracking-wide">
-                        🥉 🥈 🥇 💎 👑{" "}
-                        <span className="text-xs font-semibold text-[#2563EB]">
-                          +5 RP Giant Killer
+                  {/* Interactive 4-Mode Mini Grid (Each Jumps to Live Stage!) */}
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => jumpToShowcaseTab("omr")}
+                      className="rounded-2xl bg-[#F8FAFC] hover:bg-[#ECFDF5] border border-[#E2E8F0] hover:border-[#A7F3D0] p-3 text-left transition-colors cursor-pointer space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#065F46]">
+                          <PencilLine className="w-3.5 h-3.5" /> OMR 2B
+                        </span>
+                        <span className="text-[11px] font-bold text-[#065F46] tabular-nums">
+                          ⏱ 84:12
                         </span>
                       </div>
-                    </div>
-                    <div className="flex items-center -space-x-2">
-                      <img
-                        src="/krurank/assets/cat-tutor.webp"
-                        alt="แม่ใหญ่ AI — KruRank"
-                        className="w-10 h-10 rounded-full object-cover object-top border-2 border-white shadow-xs bg-white"
-                      />
-                      <img
-                        src="/icpro/assets/cat-tutor.webp"
-                        alt="พี่พอร์ต AI — ICPro"
-                        className="w-10 h-10 rounded-full object-cover object-top border-2 border-white shadow-xs bg-white"
-                      />
-                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border-2 border-[#BFDBFE] text-xs font-bold text-[#2563EB]">
-                        +6
-                      </span>
-                    </div>
+                      <div className="flex items-center gap-1">
+                        {["ก", "ข", "ค", "ง"].map((c, idx) => (
+                          <span
+                            key={c}
+                            className={`w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0 ${
+                              idx === 1
+                                ? "bg-[#0F172A] text-white"
+                                : "bg-white border border-[#CBD5E1] text-[#64748B]"
+                            }`}
+                          >
+                            {c}
+                          </span>
+                        ))}
+                        <span className="ml-auto hidden sm:inline whitespace-nowrap text-[11px] font-bold text-[#166534]">
+                          กดลองฝน →
+                        </span>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => jumpToShowcaseTab("boss-raid")}
+                      className="rounded-2xl bg-[#FFF1F2]/70 hover:bg-[#FFF1F2] border border-[#FECDD3] p-3 text-left transition-colors cursor-pointer space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#9F1239] whitespace-nowrap">
+                          <Flame className="w-3.5 h-3.5 shrink-0" />
+                          <span className="sm:hidden">ตีบอส</span>
+                          <span className="hidden sm:inline">ตีบอสจุดหลอก</span>
+                        </span>
+                        <span className="text-[10px] sm:text-[11px] font-bold text-[#BE123C] whitespace-nowrap shrink-0">
+                          ❤️❤️❤️
+                        </span>
+                      </div>
+                      <div className="space-y-1">
+                        <div className="h-2 w-full rounded-full bg-[#FECDD3] overflow-hidden">
+                          <div className="h-full w-[42%] rounded-full bg-[#BE123C]" />
+                        </div>
+                        <div className="text-[11px] font-semibold text-[#9F1239] whitespace-nowrap">
+                          <span className="sm:hidden">BOSS HP 42% →</span>
+                          <span className="hidden sm:inline">
+                            BOSS HP 42% • กดลองตี →
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => jumpToShowcaseTab("duel-ai")}
+                      className="rounded-2xl bg-[#EFF6FF]/75 hover:bg-[#EFF6FF] border border-[#BFDBFE] p-3 text-left transition-colors cursor-pointer space-y-1"
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#1D4ED8] truncate">
+                          <Swords className="w-3.5 h-3.5 shrink-0" /> ดวล 1v1 AI
+                        </span>
+                        <span className="text-[10px] font-bold text-[#78350F] bg-[#FEF3C7] px-1.5 py-0.5 rounded-md whitespace-nowrap shrink-0">
+                          ×2
+                        </span>
+                      </div>
+                      <div className="text-[11px] font-semibold text-[#1E3A8A] truncate">
+                        🥉🥈🥇💎👑 +5 RP
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => jumpToShowcaseTab("duel-friend")}
+                      className="rounded-2xl bg-[#F5F3FF]/75 hover:bg-[#F5F3FF] border border-[#DDD6FE] p-3 text-left transition-colors cursor-pointer space-y-1"
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#6D28D9] truncate">
+                          <Users className="w-3.5 h-3.5 shrink-0" /> ห้องเพื่อน
+                        </span>
+                        <span className="text-[11px] font-mono font-bold text-[#5B21B6] whitespace-nowrap shrink-0">
+                          #849206
+                        </span>
+                      </div>
+                      <div className="text-[11px] font-semibold text-[#5B21B6] truncate">
+                        20 / 30 / 45 วิ • ซิงก์สด!
+                      </div>
+                    </button>
                   </div>
+
+                  {/* Real Handwritten ShortNote Mini-Banner inside Command Deck */}
+                  <button
+                    type="button"
+                    onClick={() => jumpToShowcaseTab("shortnote")}
+                    className="w-full rounded-2xl bg-[#FFF7ED] hover:bg-[#FFEDD5]/70 border border-[#FED7AA] p-3 flex items-center gap-3 text-left transition-colors cursor-pointer"
+                  >
+                    <div className="w-12 h-16 rounded-xl overflow-hidden border border-[#FDBA74] bg-white shadow-xs shrink-0">
+                      <img
+                        src={
+                          heroDeckShortNote?.previewImages[0] ??
+                          "/shortnotes/krurank/page_01.webp"
+                        }
+                        alt="ตัวอย่างชีตสรุปลายมือสมุดสันห่วง"
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <div className="inline-flex items-center gap-1 text-[11px] font-bold text-[#9A3412]">
+                        <BookOpen className="w-3.5 h-3.5" />
+                        ชีตสรุปลายมือสมุดสันห่วง GoodNotes (มีแล้ว {totalShortNotes} สนาม!)
+                      </div>
+                      <div className="text-xs font-bold text-[#0F172A] truncate">
+                        {heroDeckShortNote
+                          ? heroDeckShortNote.shortTitle
+                          : "สรุปจุดหลอก & โพย 5 นาทีสุดท้าย 9–10 หน้า A4"}
+                      </div>
+                      <div className="text-[11px] text-[#475569]">
+                        กดดูภาพหน้าจริงแบบเต็มตา →
+                      </div>
+                    </div>
+                    <span className="shrink-0 px-2.5 py-1 rounded-xl bg-[#C2410C] text-white text-xs font-bold tabular-nums">
+                      PRO 39฿
+                    </span>
+                  </button>
                 </div>
               </div>
             </motion.div>
           </div>
 
-          {/* Trust Metrics Strip (4 Real Numbers) */}
+          {/* Trust Metrics Strip (4 Real Dynamic Numbers) */}
           <div className="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {[
               {
-                value: "5,240+",
+                value: `${totalQuestions.toLocaleString("th-TH")}+`,
                 label: "ข้อสอบ 4 มิติชี้จุดหลอก",
                 sub: "อัปเดตตรงแนวสนามจริงทุกข้อ",
               },
               {
-                value: "10 สนาม",
+                value: `${totalArenas} สนาม`,
                 label: "ครอบคลุมสอบเข้า–บรรจุ–ก.ล.ต.",
                 sub: "1 บัญชีใช้ได้ครบทั้งจักรวาล",
               },
               {
-                value: "3 วินาที",
-                label: "ตรวจสลิปอัตโนมัติ 5 ชั้น",
-                sub: "ปลดล็อก PRO ทันที 24 ชม.",
+                value: "6 โหมดหลัก",
+                label: "OMR • ตีบอส • ดวล • ชีตสรุป",
+                sub: "ครบเครื่องที่สุดในเว็บเดียว",
               },
               {
-                value: "100%",
-                label: "ทดลองซ้อมฟรีได้ทุกสนาม",
-                sub: "ไม่ต้องผูกบัตรเครดิต",
+                value: "3 วินาที",
+                label: "ตรวจสลิปอัตโนมัติ 5 ชั้น",
+                sub: "ทดลองฟรี 15 ข้อ/วัน ไม่ผูกบัตร",
               },
             ].map((stat) => (
               <div
@@ -317,14 +504,25 @@ export function ArenasHubClient() {
       </section>
 
       {/* =================================================================
-          ZONE 1.5: LIVE EXAM COUNTDOWN BOARD (10 ARENAS)
+          ZONE 2: FLAGSHIP INTERACTIVE 6-MODE FEATURE STAGE
+          (OMR 2B, Real ShortNotes, 1v1 AI Duel, 6-Digit Friend Room,
+           Boss Raid, 4D Explanation + Weakness Radar + Cat Tutor AI)
+      ================================================================= */}
+      <ArenaFeatureShowcase
+        activeTab={activeShowcaseTab}
+        onTabChange={setActiveShowcaseTab}
+        onScrollToArenas={() => scrollToSection("arena-finder")}
+      />
+
+      {/* =================================================================
+          ZONE 2.5: LIVE EXAM COUNTDOWN BOARD
       ================================================================= */}
       <ExamCountdownBoard />
 
       {/* =================================================================
-          ZONE 2: INTERACTIVE ARENA FINDER & 10-ARENA SHOWCASE GRID
+          ZONE 3: INTERACTIVE ARENA FINDER & 11-ARENA SHOWCASE GRID
       ================================================================= */}
-      <section id="arena-finder" className="py-14 sm:py-20 bg-[#F8FAFC]">
+      <section id="arena-finder" className="py-14 sm:py-20 bg-[#FAF8F5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
           <div className="max-w-3xl space-y-3 mb-8">
@@ -333,10 +531,10 @@ export function ArenasHubClient() {
               เลือกสนามสอบที่ใช่สำหรับคุณ
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] font-prompt">
-              ศูนย์รวม 10 สนามซ้อมสอบออนไลน์ AiAon Tech
+              ศูนย์รวม {totalArenas} สนามซ้อมสอบออนไลน์ AiAon Tech
             </h2>
             <p className="text-sm sm:text-base text-[#475569]">
-              เลือกหมวดหมู่ที่กำลังเตรียมสอบด้านล่าง ทุกสนามเปิดให้ทดลองซ้อมฟรี 15 ข้อ/วัน พร้อมใบฝน OMR 2B และเฉลย 4 มิติทันที
+              เลือกหมวดหมู่ที่กำลังเตรียมสอบด้านล่าง ทุกสนามเปิดให้ทดลองซ้อมฟรี 15 ข้อ/วัน พร้อมใบฝน OMR 2B, โหมดตีบอส, ดวล 1v1 และเฉลย 4 มิติทันที
             </p>
           </div>
 
@@ -358,7 +556,7 @@ export function ArenasHubClient() {
                   className={`min-h-[44px] px-4 py-2 rounded-2xl text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer border ${
                     isActive
                       ? "bg-[#0F172A] text-white border-[#0F172A] shadow-[0_8px_18px_rgba(15,23,42,0.12)]"
-                      : "bg-white text-[#1E293B] border-[#E2E8F0] hover:border-[#94A3B8] hover:bg-[#FAF8F5]"
+                      : "bg-white text-[#1E293B] border-[#E2E8F0] hover:border-[#94A3B8] hover:bg-[#F8FAFC]"
                   }`}
                 >
                   <span aria-hidden="true">{tab.emoji}</span>
@@ -377,379 +575,263 @@ export function ArenasHubClient() {
             })}
           </div>
 
-          {/* 8-Arena Showcase Grid (2 Columns Desktop, 1 Column Mobile) */}
+          {/* 11-Arena Showcase Grid (2 Columns Desktop, 1 Column Mobile) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {filteredArenas.map((arena) => (
-              <motion.article
-                key={arena.id}
-                layout={!prefersReducedMotion}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3 }}
-                className="group relative flex flex-col justify-between rounded-3xl bg-white border border-[#E2E8F0] shadow-[0_8px_22px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_36px_rgba(15,23,42,0.08)] hover:border-[#CBD5E1] transition-all overflow-hidden"
-              >
-                {/* 1. Top Accent Ribbon */}
-                <div
-                  className="h-2 w-full"
-                  style={{
-                    background: `linear-gradient(90deg, ${arena.accentHex}, ${arena.secondaryHex})`,
-                  }}
-                />
+            {filteredArenas.map((arena) => {
+              const arenaShortNote = getShortNoteConfig(arena.id);
+              return (
+                <motion.article
+                  key={arena.id}
+                  layout={!prefersReducedMotion}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="group relative flex flex-col justify-between rounded-3xl bg-white border border-[#E2E8F0] shadow-[0_8px_22px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_36px_rgba(15,23,42,0.08)] hover:border-[#CBD5E1] transition-all overflow-hidden"
+                >
+                  {/* 1. Top Accent Ribbon */}
+                  <div
+                    className="h-2 w-full"
+                    style={{
+                      background: `linear-gradient(90deg, ${arena.accentHex}, ${arena.secondaryHex})`,
+                    }}
+                  />
 
-                <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-5">
-                  <div className="space-y-4">
-                    {/* Header Row: Mascot + Badges + Question Count */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <div
-                          className="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 bg-[#FAF8F5] shadow-xs"
-                          style={{ borderColor: arena.accentHex }}
-                        >
-                          <img
-                            src={arena.mascotImage}
-                            alt={`มาสคอต ${arena.mascotName} ประจำสนาม ${arena.name}`}
-                            loading="lazy"
-                            className="w-full h-full object-cover object-top"
-                          />
-                        </div>
-                        <div className="min-w-0 space-y-1">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span
-                              className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border"
-                              style={{
-                                backgroundColor: arena.softBgHex,
-                                borderColor: arena.softBorderHex,
-                                color: arena.accentHex,
-                              }}
-                            >
-                              {arena.categoryLabel}
-                            </span>
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FEF3C7] text-[#78350F] border border-[#FDE68A]">
-                              {arena.statusBadge}
-                            </span>
+                  <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-5">
+                    <div className="space-y-4">
+                      {/* Header Row: Mascot + Badges + Question Count */}
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <div
+                            className="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 bg-[#FAF8F5] shadow-xs"
+                            style={{ borderColor: arena.accentHex }}
+                          >
+                            <img
+                              src={arena.mascotImage}
+                              alt={`มาสคอต ${arena.mascotName} ประจำสนาม ${arena.name}`}
+                              loading="lazy"
+                              className="w-full h-full object-cover object-top"
+                            />
                           </div>
-                          {/* 2. Arena Name + URL Path */}
-                          <div className="flex flex-wrap items-baseline gap-2">
-                            <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] font-prompt">
-                              {arena.name}
-                            </h3>
-                            <span className="text-xs font-mono font-medium text-[#475569]">
-                              {arena.slugPath}
-                            </span>
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span
+                                className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border"
+                                style={{
+                                  backgroundColor: arena.softBgHex,
+                                  borderColor: arena.softBorderHex,
+                                  color: arena.accentHex,
+                                }}
+                              >
+                                {arena.categoryLabel}
+                              </span>
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FEF3C7] text-[#78350F] border border-[#FDE68A]">
+                                {arena.statusBadge}
+                              </span>
+                            </div>
+                            {/* 2. Arena Name + URL Path */}
+                            <div className="flex flex-wrap items-baseline gap-2">
+                              <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] font-prompt">
+                                {arena.name}
+                              </h3>
+                              <span className="text-xs font-mono font-medium text-[#475569]">
+                                {arena.slugPath}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Question Bank Pill */}
+                        <div className="shrink-0 text-right hidden sm:block">
+                          <div
+                            className="text-lg font-bold tabular-nums"
+                            style={{ color: arena.accentHex }}
+                          >
+                            {arena.questionCount.toLocaleString("th-TH")} ข้อ
+                          </div>
+                          <div className="text-xs text-[#475569]">
+                            {arena.questionBreakdown}
                           </div>
                         </div>
                       </div>
 
-                      {/* Question Bank Pill */}
-                      <div className="shrink-0 text-right hidden sm:block">
-                        <div
-                          className="text-lg font-bold tabular-nums"
+                      {/* Full Title + Mobile Question Breakdown + Live Exam Countdown */}
+                      <div className="space-y-1.5">
+                        <p className="text-sm font-semibold text-[#0F172A]">
+                          {arena.fullTitle}
+                        </p>
+                        <p
+                          className="text-xs font-semibold sm:hidden tabular-nums"
                           style={{ color: arena.accentHex }}
                         >
-                          {arena.questionCount.toLocaleString("th-TH")} ข้อ
-                        </div>
-                        <div className="text-xs text-[#475569]">
-                          {arena.questionBreakdown}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Full Title + Mobile Question Breakdown */}
-                    <div className="space-y-1.5">
-                      <p className="text-sm font-semibold text-[#0F172A]">
-                        {arena.fullTitle}
-                      </p>
-                      <p className="text-xs font-semibold sm:hidden tabular-nums" style={{ color: arena.accentHex }}>
-                        คลังข้อสอบ {arena.questionCount.toLocaleString("th-TH")} ข้อ ({arena.questionBreakdown})
-                      </p>
-                      {(() => {
-                        const sched = ARENA_EXAM_SCHEDULES[arena.id];
-                        if (!sched) return null;
-                        const cd = mounted
-                          ? computeBangkokCountdown(sched.targetDate, sched.targetTime)
-                          : null;
-                        return (
-                          <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] text-xs font-semibold text-[#9A3412]">
-                              <CalendarClock className="w-3.5 h-3.5 shrink-0 text-[#C2410C]" />
-                              <span>{sched.examDateThai}</span>
-                            </span>
-                            {cd && !cd.isPast && (
-                              <span
-                                className="inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-bold tabular-nums text-white"
-                                style={{ backgroundColor: arena.accentHex }}
-                              >
-                                อีก {cd.days} วัน
+                          คลังข้อสอบ {arena.questionCount.toLocaleString("th-TH")}{" "}
+                          ข้อ ({arena.questionBreakdown})
+                        </p>
+                        {(() => {
+                          const sched = ARENA_EXAM_SCHEDULES[arena.id];
+                          if (!sched) return null;
+                          const cd = mounted
+                            ? computeBangkokCountdown(
+                                sched.targetDate,
+                                sched.targetTime
+                              )
+                            : null;
+                          return (
+                            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] text-xs font-semibold text-[#9A3412]">
+                                <CalendarClock className="w-3.5 h-3.5 shrink-0 text-[#C2410C]" />
+                                <span>{sched.examDateThai}</span>
                               </span>
-                            )}
-                          </div>
-                        );
-                      })()}
-                    </div>
+                              {cd && !cd.isPast && (
+                                <span
+                                  className="inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-bold tabular-nums text-white"
+                                  style={{ backgroundColor: arena.accentHex }}
+                                >
+                                  อีก {cd.days} วัน
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })()}
+                      </div>
 
-                    {/* 3. Pain-Point Hook */}
-                    <p className="text-sm text-[#475569] leading-relaxed bg-[#FAF8F5] border border-[#E2E8F0] rounded-2xl px-3.5 py-2.5">
-                      {arena.painPointHook}
-                    </p>
-
-                    {/* 4. 3 Killer Specs */}
-                    <ul className="space-y-2">
-                      {arena.killerFeatures.map((feat) => (
-                        <li
-                          key={feat}
-                          className="flex items-start gap-2.5 text-sm text-[#1E293B]"
-                        >
-                          <CheckCircle2
-                            className="w-4 h-4 shrink-0 mt-0.5"
-                            style={{ color: arena.accentHex }}
-                          />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* 5. Mascot Tutor Tag */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#1E293B]">
-                        <span aria-hidden="true">🐱</span>
-                        ติวเตอร์ประจำสนาม:{" "}
-                        <strong style={{ color: arena.accentHex }}>
-                          {arena.mascotName} AI
-                        </strong>
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#065F46] bg-[#ECFDF5] border border-[#A7F3D0] px-2.5 py-1 rounded-full">
-                        ทดลองฟรี 15 ข้อ/วัน
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Bottom Pricing + Dual CTAs */}
-                  <div className="space-y-3.5 pt-4 border-t border-[#E2E8F0]">
-                    {/* 6. Transparent Price Pill */}
-                    <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 space-y-1.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-[#475569]">
-                          แพ็กเกจ PRO (30 / 90 / 365 วัน)
+                      {/* Signature Capabilities Strip */}
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="px-2.5 py-1 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] font-bold text-[#1E293B]">
+                          ✏️ OMR 2B
                         </span>
-                        <span className="text-sm sm:text-base font-bold text-[#0F172A] tabular-nums">
-                          <span style={{ color: arena.accentHex }}>
-                            {arena.pricing.days30}฿
-                          </span>{" "}
-                          / {arena.pricing.days90}฿ / {arena.pricing.days365}฿
+                        <span className="px-2.5 py-1 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] font-bold text-[#1E293B]">
+                          👹 ตีบอส
+                        </span>
+                        <span className="px-2.5 py-1 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] font-bold text-[#1E293B]">
+                          ⚔️ ดวล AI &amp; เพื่อน
+                        </span>
+                        {arenaShortNote && (
+                          <button
+                            type="button"
+                            onClick={() => setPreviewArena(arena)}
+                            className="px-2.5 py-1 rounded-xl bg-[#FFF7ED] hover:bg-[#FFEDD5] border border-[#FED7AA] text-[11px] font-bold text-[#9A3412] transition-colors cursor-pointer"
+                          >
+                            📒 มีชีตสรุปลายมือ {arenaShortNote.pagesCount} หน้า
+                          </button>
+                        )}
+                      </div>
+
+                      {/* 3. Pain-Point Hook */}
+                      <p className="text-sm text-[#475569] leading-relaxed bg-[#FAF8F5] border border-[#E2E8F0] rounded-2xl px-3.5 py-2.5">
+                        {arena.painPointHook}
+                      </p>
+
+                      {/* 4. 3 Killer Specs */}
+                      <ul className="space-y-2">
+                        {arena.killerFeatures.map((feat) => (
+                          <li
+                            key={feat}
+                            className="flex items-start gap-2.5 text-sm text-[#1E293B]"
+                          >
+                            <CheckCircle2
+                              className="w-4 h-4 shrink-0 mt-0.5"
+                              style={{ color: arena.accentHex }}
+                            />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {/* Optional Real ShortNote Mini Strip on Cards that have ShortNotes */}
+                      {arenaShortNote && (
+                        <button
+                          type="button"
+                          onClick={() => setPreviewArena(arena)}
+                          className="w-full rounded-2xl bg-[#FFF7ED]/70 hover:bg-[#FFF7ED] border border-[#FED7AA] p-2.5 flex items-center gap-3 text-left transition-colors cursor-pointer"
+                        >
+                          <img
+                            src={arenaShortNote.previewImages[0]}
+                            alt={`ตัวอย่างชีตสรุปลายมือ ${arena.name}`}
+                            loading="lazy"
+                            className="w-10 h-14 rounded-lg object-cover object-top border border-[#FDBA74] bg-white shrink-0"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div className="text-xs font-bold text-[#9A3412] truncate">
+                              📒 {arenaShortNote.shortTitle}
+                            </div>
+                            <div className="text-[11px] text-[#475569]">
+                              GoodNotes Ready • ปกติ{" "}
+                              {arenaShortNote.standardPriceThb}฿ / PRO เหลือ{" "}
+                              <strong className="text-[#C2410C]">
+                                {arenaShortNote.proPriceThb}฿
+                              </strong>
+                            </div>
+                          </div>
+                          <span className="text-xs font-bold text-[#9A3412] whitespace-nowrap shrink-0">
+                            ดูตัวอย่าง →
+                          </span>
+                        </button>
+                      )}
+
+                      {/* 5. Mascot Tutor Tag */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#1E293B]">
+                          <span aria-hidden="true">🐱</span>
+                          ติวเตอร์ประจำสนาม:{" "}
+                          <strong style={{ color: arena.accentHex }}>
+                            {arena.mascotName} AI
+                          </strong>
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#065F46] bg-[#ECFDF5] border border-[#A7F3D0] px-2.5 py-1 rounded-full">
+                          ทดลองฟรี 15 ข้อ/วัน
                         </span>
                       </div>
-                      {arena.pricing.note && (
-                        <div className="text-xs font-medium text-[#78350F] bg-[#FEF3C7] border border-[#FDE68A] rounded-xl px-2.5 py-1 inline-block">
-                          {arena.pricing.note}
-                        </div>
-                      )}
                     </div>
 
-                    {/* 7. Two Real CTA Buttons (min-h-[44px]) */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <a
-                        href={arena.slugPath}
-                        className="min-h-[44px] px-4 py-2.5 rounded-2xl text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-xs hover:opacity-95 transition-opacity"
-                        style={{ backgroundColor: arena.accentHex }}
-                      >
-                        <span>เข้าซ้อมฟรีทันที</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => setPreviewArena(arena)}
-                        className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-white hover:bg-[#FAF8F5] text-[#0F172A] border border-[#CBD5E1] text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                      >
-                        <span>ดูรายละเอียด &amp; แพ็ก PRO</span>
-                      </button>
+                    {/* Bottom Pricing + Dual CTAs */}
+                    <div className="space-y-3.5 pt-4 border-t border-[#E2E8F0]">
+                      {/* 6. Transparent Price Pill */}
+                      <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-xs font-semibold text-[#475569]">
+                            แพ็กเกจ PRO (30 / 90 / 365 วัน)
+                          </span>
+                          <span className="text-sm sm:text-base font-bold text-[#0F172A] tabular-nums">
+                            <span style={{ color: arena.accentHex }}>
+                              {arena.pricing.days30}฿
+                            </span>{" "}
+                            / {arena.pricing.days90}฿ / {arena.pricing.days365}฿
+                          </span>
+                        </div>
+                        {arena.pricing.note && (
+                          <div className="text-xs font-medium text-[#78350F] bg-[#FEF3C7] border border-[#FDE68A] rounded-xl px-2.5 py-1 inline-block">
+                            {arena.pricing.note}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* 7. Two Real CTA Buttons (min-h-[44px]) */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <a
+                          href={arena.slugPath}
+                          className="min-h-[44px] px-4 py-2.5 rounded-2xl text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-xs hover:opacity-95 transition-opacity"
+                          style={{ backgroundColor: arena.accentHex }}
+                        >
+                          <span>เข้าซ้อมฟรีทันที</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => setPreviewArena(arena)}
+                          className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-white hover:bg-[#FAF8F5] text-[#0F172A] border border-[#CBD5E1] text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                        >
+                          <span>
+                            {arenaShortNote
+                              ? "ดูตัวอย่าง & ชีตสรุป"
+                              : "ดูรายละเอียด & แพ็ก PRO"}
+                          </span>
+                        </button>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =================================================================
-          ZONE 3: BENTO GRID — 6 พลังลับของ Exam Arena Engine V2.5
-      ================================================================= */}
-      <section
-        id="engine-features"
-        className="py-14 sm:py-20 bg-[#FAF8F5] border-y border-[#E2E8F0]"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-3 mb-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-xs font-bold text-[#0F172A]">
-              <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
-              EXAM ARENA ENGINE V2.5
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] font-prompt">
-              6 พลังลับที่ทำให้ซ้อมที่นี่ โหดกว่าอ่านหนังสือ 10 เท่า
-            </h2>
-            <p className="text-sm sm:text-base text-[#475569]">
-              ทุกสนามทั้ง 10 สนามขับเคลื่อนด้วย Engine เดียวกันมาตรฐานระดับโปรดักชัน — ไม่ใช่แค่เว็บกดช้อยส์ธรรมดา
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {/* Bento 1 */}
-            <div className="rounded-3xl bg-white border border-[#E2E8F0] shadow-[0_8px_22px_rgba(15,23,42,0.04)] p-6 flex flex-col justify-between gap-5">
-              <div className="space-y-3">
-                <div className="w-11 h-11 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] flex items-center justify-center">
-                  <Target className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-bold text-[#0F172A]">
-                  🎯 เฉลย 4 มิติชี้จุดหลอกทุกข้อ
-                </h3>
-                <p className="text-sm text-[#475569] leading-relaxed">
-                  ไม่ใช่แค่บอกข้อถูก แต่บอกครบ: ทำไมข้อนี้ถูก / ทำไมข้ออื่นเป็นตัวลวง / แหล่งอ้างอิงกฎหมาย-สูตร / ทริคจำด่วน 3 วินาที
-                </p>
-              </div>
-              <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
-                <span className="px-2.5 py-1.5 rounded-xl bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]">
-                  1. เหตุผลข้อถูก
-                </span>
-                <span className="px-2.5 py-1.5 rounded-xl bg-[#FFF1F2] text-[#9F1239] border border-[#FECDD3]">
-                  2. ชี้จุดตัวลวง
-                </span>
-                <span className="px-2.5 py-1.5 rounded-xl bg-[#EFF6FF] text-[#1E3A8A] border border-[#BFDBFE]">
-                  3. อ้างอิงมาตรา/สูตร
-                </span>
-                <span className="px-2.5 py-1.5 rounded-xl bg-[#FEF3C7] text-[#78350F] border border-[#FDE68A]">
-                  4. ทริคจำ 3 วิ
-                </span>
-              </div>
-            </div>
-
-            {/* Bento 2 */}
-            <div className="rounded-3xl bg-white border border-[#E2E8F0] shadow-[0_8px_22px_rgba(15,23,42,0.04)] p-6 flex flex-col justify-between gap-5">
-              <div className="space-y-3">
-                <div className="w-11 h-11 rounded-2xl bg-[#ECFDF5] border border-[#A7F3D0] text-[#166534] flex items-center justify-center">
-                  <PencilLine className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-bold text-[#0F172A]">
-                  ✏️ กระดาษคำตอบ OMR 2B เสมือนห้องสอบจริง
-                </h3>
-                <p className="text-sm text-[#475569] leading-relaxed">
-                  จับเวลาถอยหลัง ฝนคำตอบ ปักธงข้ามข้อ และตรวจใบคำตอบสีเขียว/แดงทันทีที่ส่งกระดาษ ฝึกคุมสติและบริหารเวลาก่อนวันจริง
-                </p>
-              </div>
-              <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 flex items-center justify-between text-xs font-semibold tabular-nums">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-6 h-6 rounded-full bg-[#0F172A] text-white flex items-center justify-center">
-                    ก
-                  </span>
-                  <span className="w-6 h-6 rounded-full border border-[#CBD5E1] bg-white text-[#475569] flex items-center justify-center">
-                    ข
-                  </span>
-                  <span className="w-6 h-6 rounded-full bg-[#166534] text-white flex items-center justify-center">
-                    ค
-                  </span>
-                  <span className="w-6 h-6 rounded-full border border-[#CBD5E1] bg-white text-[#475569] flex items-center justify-center">
-                    ง
-                  </span>
-                </div>
-                <span className="text-[#166534]">84 / 100 ผ่านเกณฑ์</span>
-              </div>
-            </div>
-
-            {/* Bento 3 */}
-            <div className="rounded-3xl bg-white border border-[#E2E8F0] shadow-[0_8px_22px_rgba(15,23,42,0.04)] p-6 flex flex-col justify-between gap-5">
-              <div className="space-y-3">
-                <div className="w-11 h-11 rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] text-[#BE123C] flex items-center justify-center">
-                  <Swords className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-bold text-[#0F172A]">
-                  ⚔️ ดวล 1v1 ไต่แรงก์ 5 ดิวิชั่น + ห้องดวลสด 6 หลัก
-                </h3>
-                <p className="text-sm text-[#475569] leading-relaxed">
-                  ชวนเพื่อนซ้อมพร้อมกันสดๆ หรือลงแรงก์ Bronze → Grandmaster มีโล่กันตก, Giant Killer +5 RP และข้อตัดสิน FINAL ×2
-                </p>
-              </div>
-              <div className="rounded-2xl bg-[#FAF8F5] border border-[#E2E8F0] p-3 flex items-center justify-between text-xs font-bold">
-                <span>🥉 🥈 🥇 💎 👑</span>
-                <span className="px-2 py-0.5 rounded-lg bg-[#FEF3C7] text-[#78350F] border border-[#FDE68A]">
-                  FINAL ×2
-                </span>
-              </div>
-            </div>
-
-            {/* Bento 4 */}
-            <div className="rounded-3xl bg-white border border-[#E2E8F0] shadow-[0_8px_22px_rgba(15,23,42,0.04)] p-6 flex flex-col justify-between gap-5">
-              <div className="space-y-3">
-                <div className="w-11 h-11 rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] text-[#78350F] flex items-center justify-center">
-                  <Cat className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-bold text-[#0F172A]">
-                  🐱 แก๊ง 10 แมวติวเตอร์ AI ถามตอบ 24 ชม.
-                </h3>
-                <p className="text-sm text-[#475569] leading-relaxed">
-                  งงข้อไหนกดถามพี่เหมียวได้ทันที อธิบายซ้ำแบบใจเย็น เข้าใจง่าย ไม่มีวันเหนื่อย เหมือนมีติวเตอร์ส่วนตัวนั่งข้างโต๊ะ
-                </p>
-              </div>
-              <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 flex items-center gap-2.5">
-                <img
-                  src="/krurank/assets/cat-tutor.webp"
-                  alt="แม่ใหญ่ AI"
-                  loading="lazy"
-                  className="w-9 h-9 rounded-full object-cover object-top border border-[#BFDBFE] shrink-0"
-                />
-                <p className="text-xs text-[#1E293B]">
-                  &ldquo;ข้อนี้หลอกตรงคำว่า <strong>ภายใน 15 วัน</strong> นะลูก จริงๆ ต้อง 30 วันจ้า!&rdquo;
-                </p>
-              </div>
-            </div>
-
-            {/* Bento 5 */}
-            <div className="rounded-3xl bg-white border border-[#E2E8F0] shadow-[0_8px_22px_rgba(15,23,42,0.04)] p-6 flex flex-col justify-between gap-5">
-              <div className="space-y-3">
-                <div className="w-11 h-11 rounded-2xl bg-[#F5F3FF] border border-[#DDD6FE] text-[#5B21B6] flex items-center justify-center">
-                  <Radar className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-bold text-[#0F172A]">
-                  📊 เรดาร์เจาะจุดอ่อน &amp; Study Streak
-                </h3>
-                <p className="text-sm text-[#475569] leading-relaxed">
-                  ระบบจำสถิติทุกข้อที่คุณทำผิด สะสมวันซ้อมต่อเนื่องรับรางวัลโบนัส และจัดข้อสอบซ่อมจุดอ่อนให้ตรงเป้าไม่เสียเวลาวนอ่านเรื่องที่เก่งแล้ว
-                </p>
-              </div>
-              <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 space-y-1.5">
-                <div className="flex items-center justify-between text-xs font-semibold">
-                  <span className="text-[#0F172A] flex items-center gap-1">
-                    <Flame className="w-3.5 h-3.5 text-[#EA580C]" />
-                    Study Streak 14 วันติด
-                  </span>
-                  <span className="text-[#5B21B6] tabular-nums">แม่นยำ 88%</span>
-                </div>
-                <div className="h-2 w-full rounded-full bg-[#E2E8F0] overflow-hidden">
-                  <div className="h-full w-[88%] rounded-full bg-[#5B21B6]" />
-                </div>
-              </div>
-            </div>
-
-            {/* Bento 6 */}
-            <div className="rounded-3xl bg-white border border-[#E2E8F0] shadow-[0_8px_22px_rgba(15,23,42,0.04)] p-6 flex flex-col justify-between gap-5">
-              <div className="space-y-3">
-                <div className="w-11 h-11 rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] text-[#0F766E] flex items-center justify-center">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-bold text-[#0F172A]">
-                  🛡️ 1 บัญชี ซิงค์ข้ามเครื่อง + ตรวจสลิปออโต้ 3 วิ
-                </h3>
-                <p className="text-sm text-[#475569] leading-relaxed">
-                  ล็อกอิน LINE หรือ Google ครั้งเดียวใช้ได้ครบทั้ง 10 สนาม ระบบตรวจสลิป PromptPay 5 ชั้นเปิดสิทธิ์ PRO อัตโนมัติ 24 ชม. พร้อมทบวัน (Stacking) ไม่มีวันหาย
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span className="px-2.5 py-1 rounded-xl bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]">
-                  LINE / Google SSO
-                </span>
-                <span className="px-2.5 py-1 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
-                  PRO Stacking ทบวันได้
-                </span>
-              </div>
-            </div>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -757,7 +839,7 @@ export function ArenasHubClient() {
       {/* =================================================================
           ZONE 4: COMPARISON TABLE
       ================================================================= */}
-      <section className="py-14 sm:py-20 bg-[#F8FAFC]">
+      <section className="py-14 sm:py-20 bg-[#F8FAFC] border-t border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3 mb-10">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-xs font-bold text-[#2563EB]">
@@ -819,7 +901,7 @@ export function ArenasHubClient() {
                   {[
                     "ราคาสูง หลักพันต่อหนึ่งสนามสอบ",
                     "นั่งฟังคลิปอย่างเดียว ไม่ค่อยได้ลงมือจับเวลาทำโจทย์",
-                    "ไม่มีระบบดวล 1v1 หรือ Streak กระตุ้นวินัย",
+                    "ไม่มีโหมดตีบอสจุดหลอก ดวล 1v1 หรือห้องเพื่อน 6 หลัก",
                     "ถามคำถามต้องรอแอดมินหรือผู้สอนตอบข้ามวัน",
                     "ไม่มีระบบตรวจเกณฑ์ผ่านแยกหมวดอัตโนมัติ",
                   ].map((item) => (
@@ -858,10 +940,10 @@ export function ArenasHubClient() {
                 </div>
                 <ul className="space-y-2.5 text-sm text-[#0F172A] font-medium">
                   {[
-                    "ซ้อมจริง OMR 2B จับเวลา + ตรวจเกณฑ์ผ่านจริงทุกสนาม",
-                    "เฉลย 4 มิติชี้จุดหลอก + แหล่งอ้างอิง + ทริคจำ 3 วิ",
-                    "แก๊ง 10 แมวติวเตอร์ AI ถามตอบได้ 24 ชม.",
-                    "ดวล 1v1 ไต่แรงก์ 5 ดิวิชั่น + เรดาร์เจาะจุดอ่อน",
+                    "กระดาษ OMR 2B จับเวลาจริง + ตรวจเกณฑ์ผ่านทุกสนาม",
+                    "โหมดตีบอสจุดหลอก + ดวล 1v1 AI & ห้องดวลสดเพื่อน 6 หลัก",
+                    "ชีตสรุปลายมือสมุดสันห่วง GoodNotes (สมาชิก PRO เหลือ 39฿)",
+                    `เฉลย 4 มิติชี้จุดหลอก + แก๊ง ${totalArenas} แมวติวเตอร์ AI 24 ชม.`,
                     "ทดลองซ้อมฟรี 15 ข้อ/วัน ทุกสนาม ไม่ต้องผูกบัตร!",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
@@ -885,7 +967,7 @@ export function ArenasHubClient() {
       </section>
 
       {/* =================================================================
-          ZONE 5: SHOWCASE แก๊ง 10 แมวติวเตอร์ AI บ้านครูอ้น
+          ZONE 5: SHOWCASE แก๊ง 11 แมวติวเตอร์ AI บ้านครูอ้น
       ================================================================= */}
       <section className="py-14 sm:py-20 bg-[#FAF8F5] border-y border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -894,14 +976,14 @@ export function ArenasHubClient() {
               🐾 WARM AUTHENTICITY • MADE BY TEACHER AON
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] font-prompt">
-              รู้จัก &ldquo;แก๊ง 10 แมวติวเตอร์ AI บ้านครูอ้น&rdquo;
+              รู้จัก &ldquo;แก๊ง {totalArenas} แมวติวเตอร์ AI บ้านครูอ้น&rdquo;
             </h2>
             <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               สร้างจากแมวจริงบ้านครูอ้น เพื่อให้การอ่านหนังสือสอบไม่เหงาและไม่เครียดอีกต่อไป — แต่ละตัวมีคาแรกเตอร์และเชี่ยวชาญสนามสอบของตัวเองโดยเฉพาะ
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
             {EXAM_ARENAS_CATALOG.map((arena) => (
               <a
                 key={arena.id}
@@ -960,19 +1042,19 @@ export function ArenasHubClient() {
               {
                 step: "01",
                 title: "เลือกสนามสอบที่ตรงเป้า",
-                desc: "เลือกสนามที่คุณกำลังเตรียมตัวจาก 10 สนามด้านบน กดเข้าเว็บได้ทันทีไม่ต้องลงแอปเพิ่ม",
+                desc: `เลือกสนามที่คุณกำลังเตรียมตัวจาก ${totalArenas} สนามด้านบน กดเข้าเว็บได้ทันทีไม่ต้องลงแอปเพิ่ม`,
                 accent: "#2563EB",
               },
               {
                 step: "02",
                 title: "ลองซ้อมฟรีทันที 15 ข้อ/วัน",
-                desc: "ทดลองฝนกระดาษ OMR 2B, ดวล 1v1 และอ่านเฉลย 4 มิติชี้จุดหลอกให้มั่นใจก่อนตัดสินใจ",
+                desc: "ทดลองฝนกระดาษ OMR 2B, ตีบอสจุดหลอก, ดวล 1v1 AI / เพื่อน และอ่านเฉลย 4 มิติให้มั่นใจก่อนตัดสินใจ",
                 accent: "#D97706",
               },
               {
                 step: "03",
                 title: "อยากซ้อมไม่อั้นค่อยอัปเกรด PRO",
-                desc: "สแกน PromptPay → แนบสลิป → ระบบตรวจ 5 ชั้นปลดล็อกให้ใน 3 วินาที ไม่ต้องรอแอดมิน!",
+                desc: "สแกน PromptPay → แนบสลิป → ระบบตรวจ 5 ชั้นปลดล็อกให้ใน 3 วินาที พร้อมส่วนลดชีตสรุปลายมือเหลือ 39฿!",
                 accent: "#166534",
               },
             ].map((item) => (
@@ -999,7 +1081,7 @@ export function ArenasHubClient() {
       </section>
 
       {/* =================================================================
-          ZONE 7: FAQ 5 คำถามยอดฮิต (INTERACTIVE ACCORDION)
+          ZONE 7: FAQ คำถามยอดฮิต (INTERACTIVE ACCORDION)
       ================================================================= */}
       <section className="py-14 sm:py-20 bg-[#FAF8F5] border-t border-[#E2E8F0]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1066,7 +1148,7 @@ export function ArenasHubClient() {
                 ทุกคะแนนที่เพิ่มขึ้นวันนี้ คืออนาคตที่คุณเลือกได้ — เริ่มซ้อมข้อแรกฟรีตอนนี้เลย
               </h2>
               <p className="text-sm sm:text-base text-[#475569]">
-                ทดลองซ้อมฟรีครบทั้ง 10 สนาม ไม่ต้องผูกบัตรเครดิต มีข้อสงสัยหรืออยากให้ครูอ้นแนะนำสนามที่เหมาะกับคุณ ทักมาคุยกันได้ตลอดครับ
+                ทดลองซ้อมฟรีครบทั้ง {totalArenas} สนาม ไม่ต้องผูกบัตรเครดิต มีข้อสงสัยหรืออยากให้ครูอ้นแนะนำสนามที่เหมาะกับคุณ ทักมาคุยกันได้ตลอดครับ
               </p>
             </div>
 
@@ -1093,9 +1175,13 @@ export function ArenasHubClient() {
             {/* Brand Trust Footer Strip */}
             <div className="pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#475569]">
               <span>พัฒนาโดยครูอ้น (นายจิรวัฒน์ เดชเส้ง)</span>
-              <span className="hidden sm:inline" aria-hidden="true">•</span>
+              <span className="hidden sm:inline" aria-hidden="true">
+                •
+              </span>
               <span>พร้อมเพย์ / SCB ชื่อบัญชีจริง (นายจิรวัฒน์ เดชเส้ง)</span>
-              <span className="hidden sm:inline" aria-hidden="true">•</span>
+              <span className="hidden sm:inline" aria-hidden="true">
+                •
+              </span>
               <div className="flex items-center gap-3">
                 <Link
                   href="/refund"
@@ -1118,6 +1204,7 @@ export function ArenasHubClient() {
 
       {/* Quick-Preview Modal */}
       <ArenaQuickPreviewModal
+        key={previewArena?.id ?? "closed"}
         arena={previewArena}
         onClose={() => setPreviewArena(null)}
       />

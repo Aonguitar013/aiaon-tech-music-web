@@ -1,27 +1,42 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   X,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   ShieldCheck,
   Sparkles,
   Clock,
   Cat,
   Zap,
+  Image as ImageIcon,
 } from "lucide-react";
 import type { ExamArenaItem } from "@/data/examArenasCatalog";
+import { getShortNoteConfig } from "@/data/arena-shortnotes";
 
 interface ArenaQuickPreviewModalProps {
   arena: ExamArenaItem | null;
   onClose: () => void;
 }
 
+const INCLUDED_ENGINE_BADGES = [
+  "✏️ กระดาษ OMR 2B",
+  "👹 ตีบอสจุดหลอก",
+  "⚔️ ดวล 1v1 AI",
+  "👥 ห้องเพื่อน 6 หลัก",
+  "🎯 เฉลย 4 มิติ",
+  "📊 เรดาร์จุดอ่อน",
+] as const;
+
 export function ArenaQuickPreviewModal({
   arena,
   onClose,
 }: ArenaQuickPreviewModalProps) {
+  const [mediaTab, setMediaTab] = useState<"og" | "shortnote">("og");
+
   useEffect(() => {
     if (!arena) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -36,14 +51,17 @@ export function ArenaQuickPreviewModal({
     };
   }, [arena, onClose]);
 
-  if (!arena) return null;
+  if (!arena || typeof document === "undefined") return null;
 
-  return (
+  const shortNote = getShortNoteConfig(arena.id);
+  const activeMediaTab = shortNote ? mediaTab : "og";
+
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="arena-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#0F172A]/55 backdrop-blur-xs"
+      className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 bg-[#0F172A]/55 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
@@ -110,14 +128,101 @@ export function ArenaQuickPreviewModal({
             </div>
           </div>
 
-          {/* OG Preview Banner */}
-          <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]">
-            <img
-              src={arena.ogImage}
-              alt={`ตัวอย่างหน้าสนามซ้อมสอบ ${arena.name}`}
-              loading="lazy"
-              className="w-full h-auto aspect-[1200/630] object-cover"
-            />
+          {/* Media Viewer Switcher (OG Banner vs Real Handwritten ShortNote Pages) */}
+          <div className="space-y-3">
+            {shortNote && (
+              <div
+                role="tablist"
+                aria-label="สลับดูภาพตัวอย่างสนามสอบหรือชีตสรุปลายมือ"
+                className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeMediaTab === "og"}
+                  onClick={() => setMediaTab("og")}
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    activeMediaTab === "og"
+                      ? "bg-[#0F172A] text-white"
+                      : "text-[#475569] hover:text-[#0F172A]"
+                  }`}
+                >
+                  <ImageIcon className="w-3.5 h-3.5" />
+                  <span>หน้าปกสนามสอบ</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeMediaTab === "shortnote"}
+                  onClick={() => setMediaTab("shortnote")}
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    activeMediaTab === "shortnote"
+                      ? "bg-[#C2410C] text-white"
+                      : "text-[#9A3412] bg-[#FFF7ED] hover:bg-[#FFEDD5]"
+                  }`}
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>
+                    พรีวิวชีตสรุปลายมือ ({shortNote.pagesCount} หน้า • PRO{" "}
+                    {shortNote.proPriceThb}฿)
+                  </span>
+                </button>
+              </div>
+            )}
+
+            {activeMediaTab === "og" ? (
+              <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]">
+                <img
+                  src={arena.ogImage}
+                  alt={`ตัวอย่างหน้าสนามซ้อมสอบ ${arena.name}`}
+                  loading="lazy"
+                  className="w-full h-auto aspect-[1200/630] object-cover"
+                />
+              </div>
+            ) : (
+              shortNote && (
+                <div className="rounded-2xl border border-[#FED7AA] bg-[#FFF7ED]/70 p-3.5 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-bold text-[#9A3412]">
+                      📒 {shortNote.shortTitle} (GoodNotes Ready)
+                    </span>
+                    <span className="font-bold text-[#0F172A] tabular-nums">
+                      ปกติ {shortNote.standardPriceThb}฿ • PRO เหลือ{" "}
+                      <span className="text-[#C2410C]">
+                        {shortNote.proPriceThb}฿
+                      </span>
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {shortNote.previewImages.map((imgSrc, idx) => (
+                      <div
+                        key={imgSrc}
+                        className="rounded-xl overflow-hidden border border-[#E2E8F0] bg-white shadow-xs"
+                      >
+                        <img
+                          src={imgSrc}
+                          alt={`${shortNote.shortTitle} หน้า ${idx + 1}`}
+                          loading="lazy"
+                          className="w-full h-auto block"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )
+            )}
+          </div>
+
+          {/* 6 Included Arena Engines Strip */}
+          <div className="flex flex-wrap gap-1.5">
+            {INCLUDED_ENGINE_BADGES.map((badge) => (
+              <span
+                key={badge}
+                className="px-2.5 py-1 rounded-xl bg-[#FAF8F5] border border-[#E2E8F0] text-xs font-semibold text-[#1E293B]"
+              >
+                {badge}
+              </span>
+            ))}
           </div>
 
           {/* Specs Summary */}
@@ -263,6 +368,7 @@ export function ArenaQuickPreviewModal({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
