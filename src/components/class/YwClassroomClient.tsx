@@ -292,15 +292,30 @@ export function YwClassroomClient() {
                   </div>
                 </div>
 
-                {/* Primary Exam CTA */}
-                <Link
-                  href={YW_CLASSROOM_CONFIG.activeExam.href}
-                  className="btn-porcelain-blue w-full py-3.5 px-6 rounded-2xl font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2"
-                >
-                  <FileCheck2 className="w-5 h-5" />
-                  <span>เข้าห้องสอบออนไลน์ (OMR 2B)</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                {/* Primary Exam & Score Portal CTAs */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <Link
+                    href={YW_CLASSROOM_CONFIG.activeExam.href}
+                    className="btn-porcelain-blue w-full py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2"
+                  >
+                    <FileCheck2 className="w-5 h-5 shrink-0" />
+                    <span>เข้าห้องสอบออนไลน์ (OMR 2B)</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </Link>
+
+                  {YW_CLASSROOM_CONFIG.scorePortalUrl && (
+                    <a
+                      href={YW_CLASSROOM_CONFIG.scorePortalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#EF1018] to-[#D3151D] text-white shadow-[0_8px_20px_-6px_rgba(239,16,24,0.45)] hover:brightness-105 active:scale-[0.99] transition"
+                    >
+                      <Award className="w-5 h-5 shrink-0" />
+                      <span>ตรวจเช็กคะแนน</span>
+                      <ExternalLink className="w-4 h-4 shrink-0" />
+                    </a>
+                  )}
+                </div>
               </div>
             </section>
 

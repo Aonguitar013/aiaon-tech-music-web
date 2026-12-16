@@ -34,8 +34,9 @@ export const YW_CLASSROOM_CONFIG = {
     href: "/exam",
     isOpen: true,
   },
-  /** วางลิงก์เว็บแอปประกาศคะแนน Y.W. Band Life (Google Apps Script) ของครูอ้นที่นี่เมื่อพร้อมเชื่อมตรง */
-  scorePortalUrl: "",
+  /** ลิงก์เว็บแอปประกาศคะแนน Y.W. Band Life (Google Apps Script) ของครูอ้น */
+  scorePortalUrl:
+    "https://script.google.com/macros/s/AKfycbwwkRcANH5AJumqX0nF1gFt8oXp_2Bdxif0bzieS08u0gdHwtJ3_PIFkDpPXHyK-Jwp/exec",
 };
 
 export const CLASSROOM_ANNOUNCEMENTS: ClassroomAnnouncement[] = [
