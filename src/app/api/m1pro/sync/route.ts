@@ -157,7 +157,8 @@ export async function GET(request: NextRequest) {
     }
 
     const today = getThaiDateKey();
-    const { data: created, error: insertError } = await supabase
+    const dbWriter = getM1ProAdminWriter(supabase);
+    const { data: created, error: insertError } = await dbWriter
       .from("m1pro_profiles")
       .insert({
         user_id: user.id,
