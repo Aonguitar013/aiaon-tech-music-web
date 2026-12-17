@@ -1132,9 +1132,40 @@
         </div>
       </div>
 
-      <!-- ZONE 4.5: 3D FLOATING SHOWCASE STRIP (OMR 2B Mock Exam Sheet) -->
-      <div class="grid grid-cols-1 gap-2.5">
-        <!-- 3D Card: OMR 2B Timed Mock Exam Sheet -->
+      <!-- ZONE 4.5: 3D FLOATING SHOWCASE STRIP (Handwritten ShortNote Book + OMR 2B Mock Exam Sheet) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 lg:gap-3.5">
+        <!-- 3D Card 1: Handwritten ShortNote Book -->
+        <a id="lobbyShortnoteBanner" href="/arenas/omsinpro/shortnote" class="touch-btn w-full bg-gradient-to-r from-[#FFFDF7] via-[#F8FAFC] to-[#FDF2F8] hover:from-[#FEF9EF] hover:to-[#FCE7F3]/80 border-[#F9A8D4]/90 hover:border-[#BE185D] border rounded-2xl px-3.5 py-3 flex items-center justify-between gap-3 transition-all shadow-[0_4px_14px_rgba(190,24,93,0.08)] hover:shadow-[0_8px_22px_rgba(190,24,93,0.14)] group">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="sn-book-stage pl-1 pt-0.5" aria-hidden="true">
+              <div class="sn-book-3d">
+                <div class="sn-book-cover">
+                  <img src="/shortnotes/omsinpro/page_01.webp" width="56" height="76" loading="lazy" decoding="async" alt="">
+                  <span class="sn-book-sheen"></span>
+                </div>
+              </div>
+              <span class="sn-book-shadow"></span>
+            </div>
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="inline-flex items-center gap-1 text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] px-2 py-0.5 rounded-full leading-none">✨ ชีตสรุปลายมือ 12 หน้า</span>
+                <span class="text-[10px] font-bold text-[#BE185D] leading-none">GoodNotes + A4</span>
+              </div>
+              <div class="text-xs sm:text-[13.5px] font-extrabold text-[#0F172A] leading-snug truncate">
+                ธนาคารออมสิน GSB ครบ 4 หมวด จบเป๊ะทุกจุดหลอก!
+              </div>
+              <div class="text-[10px] sm:text-[11px] text-[#475569] font-medium truncate">
+                สรุปลัด 400 ข้อ • พ.ร.บ.ออมสิน/EAR/Grammar/ไซเบอร์ • โพย 5 นาที (ดูฟรี 2 หน้า)
+              </div>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-extrabold text-white bg-[#BE185D] group-hover:bg-[#831843] px-3 py-2 rounded-xl shadow-xs whitespace-nowrap flex-shrink-0 transition-colors">
+            <span>ดูฟรี</span>
+            <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+          </span>
+        </a>
+
+        <!-- 3D Card 2: OMR 2B Timed Mock Exam Sheet -->
         <button type="button" id="lobbyMockExamBtn" onclick="openMockSetup()" class="touch-btn w-full text-left bg-gradient-to-r from-[#FFFDF7] via-[#FEF9EF] to-[#FEF3C7]/80 hover:from-[#FEF9EF] hover:to-[#FDE68A]/75 border border-[#FCD34D]/90 hover:border-[#D97706] rounded-2xl px-3.5 py-3 flex items-center justify-between gap-3 transition-all shadow-[0_4px_14px_rgba(217,119,6,0.10)] hover:shadow-[0_8px_22px_rgba(217,119,6,0.18)] group">
           <div class="flex items-center gap-3 min-w-0">
             <div class="sn-book-stage pl-1 pt-0.5" aria-hidden="true">
@@ -1460,6 +1491,37 @@
           <span id="bossRaidQuotaPill" class="text-[11px] bg-rose-600 text-white px-2.5 py-0.5 rounded-full font-extrabold whitespace-nowrap flex-shrink-0">ฟรี 1 รอบ/วัน</span>
         </button>
 
+        <!-- Optional Contextual Handwritten ShortNote Banner (3D Floating Book Mockup) -->
+        <a id="shortnoteContextBanner" href="/arenas/omsinpro/shortnote" class="touch-btn w-full bg-gradient-to-r from-[#FFFDF7] via-[#F8FAFC] to-[#FDF2F8] hover:from-[#FEF9EF] hover:to-[#FCE7F3]/80 border-[#F9A8D4]/90 hover:border-[#BE185D] border rounded-2xl px-3 py-2.5 flex items-center justify-between gap-3 transition-all shadow-[0_4px_14px_rgba(190,24,93,0.08)] hover:shadow-[0_8px_22px_rgba(190,24,93,0.14)] group">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="sn-book-stage pl-1 pt-0.5" aria-hidden="true">
+              <div class="sn-book-3d">
+                <div class="sn-book-cover">
+                  <img src="/shortnotes/omsinpro/page_01.webp" width="56" height="76" loading="lazy" decoding="async" alt="">
+                  <span class="sn-book-sheen"></span>
+                </div>
+              </div>
+              <span class="sn-book-shadow"></span>
+            </div>
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="inline-flex items-center gap-1 text-[10px] font-extrabold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] px-2 py-0.5 rounded-full leading-none">✨ ชีตสรุปลายมือ 12 หน้า</span>
+                <span class="text-[10px] font-bold text-[#BE185D] leading-none">49฿ (PRO 39฿)</span>
+              </div>
+              <div class="text-xs sm:text-[13px] font-extrabold text-[#0F172A] leading-snug truncate">
+                ทวนครบ 4 หมวดออมสิน GSB ก่อนสอบจริง — สมุดสันห่วงน้องออมสิน
+              </div>
+              <div class="text-[10px] sm:text-[11px] text-[#475569] font-medium truncate">
+                GoodNotes + A4 • พ.ร.บ.ออมสิน กฎหมายการเงิน EAR อังกฤษ ไซเบอร์ (ดูฟรี 2 หน้า)
+              </div>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-extrabold text-white bg-[#BE185D] group-hover:bg-[#831843] px-3 py-2 rounded-xl shadow-xs whitespace-nowrap flex-shrink-0 transition-colors">
+            <span>ดูฟรี</span>
+            <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+          </span>
+        </a>
+
         <!-- Practice Randomizer Toggles: Shuffle Questions + Shuffle Choices (2-Column 390px-Safe) -->
         <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="ตัวเลือกสุ่มข้อสอบและช้อยส์">
           <button type="button" id="shuffleQuestionsBtn" onclick="toggleShuffleQuestions()" aria-pressed="false" title="สุ่มลำดับข้อสอบใหม่ทุกครั้ง เพื่อไม่ให้จำลำดับข้อเดิม" class="touch-btn min-h-[40px] bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] text-[#475569] font-bold text-xs py-1.5 px-2.5 rounded-xl inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-all">
@@ -1709,6 +1771,26 @@
             <span class="text-[#831843] font-bold flex-shrink-0">📌 แหล่งอ้างอิง:</span>
             <span id="legalRefText" class="text-[#334155] leading-relaxed"></span>
           </div>
+
+          <!-- Optional Handwritten ShortNote Contextual Trigger (Mini 3D Floating Book) -->
+          <a href="/arenas/omsinpro/shortnote" class="mt-3 touch-btn w-full bg-gradient-to-r from-[#FFFDF7] to-[#FDF2F8] hover:to-[#FCE7F3]/85 border-[#F9A8D4] border rounded-2xl px-3 py-2 flex items-center justify-between gap-2.5 transition-all group shadow-2xs">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="sn-book-stage pl-0.5" aria-hidden="true">
+                <div class="sn-book-3d sn-book-3d-mini">
+                  <div class="sn-book-cover">
+                    <img src="/shortnotes/omsinpro/page_01.webp" width="34" height="46" loading="lazy" decoding="async" alt="">
+                    <span class="sn-book-sheen"></span>
+                  </div>
+                </div>
+                <span class="sn-book-shadow sn-book-shadow-mini"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[11px] sm:text-xs font-extrabold text-[#831843] truncate">อยากทวน พ.ร.บ.ออมสิน &amp; สูตรการเงิน GSB ครบจบ?</div>
+                <div class="text-[10px] text-[#475569] font-semibold truncate">เปิดชีตสรุปลายมือ 12 หน้า (GoodNotes • ดูฟรี 2 หน้า)</div>
+              </div>
+            </div>
+            <span class="text-[11px] font-extrabold text-white bg-[#BE185D] group-hover:bg-[#831843] px-2.5 py-1.5 rounded-xl whitespace-nowrap flex-shrink-0 transition-colors">ดูฟรี →</span>
+          </a>
           </div>
         </div>
       </div>

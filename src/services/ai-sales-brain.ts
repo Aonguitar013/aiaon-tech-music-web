@@ -389,7 +389,7 @@ function fallbackRuleEngine(
   ) {
     return {
       replyText:
-        `สวัสดีครับคุณ${displayName}! สำหรับ "ชีตสรุปลายมือสมุดสันห่วง A4 (GoodNotes Ready)" ตอนนี้เปิดครบ 10 สนามสอบแล้วครับ 📝✨\n\n` +
+        `สวัสดีครับคุณ${displayName}! สำหรับ "ชีตสรุปลายมือสมุดสันห่วง A4 (GoodNotes Ready)" ตอนนี้เปิดครบทั้ง 11 สนามสอบแล้วครับ 📝✨\n\n` +
         `💰 ราคาเล่มละ 49 บาท (สมาชิก PRO เหลือเพียง 39 บาท • ซื้อครั้งเดียวโหลดเก็บไว้ตลอดชีพ)\n` +
         `⚡ กดดูตัวอย่างฟรี 2 หน้า ชำระเงิน PromptPay และดาวน์โหลด PDF ได้ทันทีบนหน้าเว็บใน 3 วินาทีครับ:\n\n` +
         `• ผู้บริหารสถานศึกษา รอง ผอ./ผอ. (DirectorPro • 12 หน้า): https://www.aiaon.tech/arenas/directorpro/shortnote\n` +
@@ -399,6 +399,7 @@ function fallbackRuleEngine(
         `• ใบประกอบวิชาชีพครู (KuruPro): https://www.aiaon.tech/arenas/kurupro/shortnote\n` +
         `• สอบเข้า ม.1 ครบ 5 วิชา (M1Pro • 12 หน้า): https://www.aiaon.tech/arenas/m1pro/shortnote\n` +
         `• สอบเข้า ม.4 ครบ 5 วิชา (M4Pro • 12 หน้า): https://www.aiaon.tech/arenas/m4pro/shortnote\n` +
+        `• ธนาคารออมสิน GSB (OmsinPro • 12 หน้า): https://www.aiaon.tech/arenas/omsinpro/shortnote\n` +
         `• นายสิบตำรวจ (PolicePro): https://www.aiaon.tech/arenas/policepro/shortnote\n` +
         `• ท้องถิ่น 4 อปท. (SobTongtin): https://www.aiaon.tech/arenas/sobtongtin/shortnote\n` +
         `• TGAT 1-2-3 (TGATPro): https://www.aiaon.tech/arenas/tgatpro/shortnote\n\n` +
@@ -418,7 +419,7 @@ function fallbackRuleEngine(
     { keywords: ["นายสิบ", "ตำรวจ", "นสต", "policepro"], name: "PolicePro", title: "สนามซ้อมสอบนายสิบตำรวจ นสต. (300 ข้อ 6 วิชา 4 สาย)", url: "https://www.aiaon.tech/PolicePro", pricingText: "PRO 30 วัน 99฿ / 90 วัน 199฿ / 365 วัน 399฿ (+ ชีตสรุป 49฿)" },
     { keywords: ["รอง ผอ", "ผอ.", "ผู้บริหาร", "directorpro"], name: "DirectorPro", title: "สนามซ้อมสอบผู้บริหารสถานศึกษา รอง ผอ./ผอ. สพฐ. (400 ข้อ)", url: "https://www.aiaon.tech/DirectorPro", pricingText: "PRO 30 วัน 99฿ / 90 วัน 199฿ / 365 วัน 399฿ (+ ชีตสรุป 12 หน้า 49฿)" },
     { keywords: ["ก.ล.ต", "กลต", "ic plain", "icpro", "ผู้แนะนำการลงทุน"], name: "ICPro", title: "สนามซ้อมสอบใบอนุญาตผู้แนะนำการลงทุน ก.ล.ต. IC Plain P1 (400 ข้อ)", url: "https://www.aiaon.tech/ICPro", pricingText: "PRO 30 วัน 199฿ / 90 วัน 399฿ / 365 วัน 699฿ (+ ชีตสรุป 12 หน้า 49฿)" },
-    { keywords: ["ออมสิน", "omsinpro"], name: "OmsinPro", title: "สนามซ้อมสอบเข้าทำงานธนาคารออมสิน (400 ข้อ 4 สายงาน)", url: "https://www.aiaon.tech/OmsinPro", pricingText: "PRO 30 วัน 149฿ / 90 วัน 299฿ / 365 วัน 499฿" },
+    { keywords: ["ออมสิน", "omsinpro"], name: "OmsinPro", title: "สนามซ้อมสอบเข้าทำงานธนาคารออมสิน (400 ข้อ 4 สายงาน)", url: "https://www.aiaon.tech/OmsinPro", pricingText: "PRO 30 วัน 149฿ / 90 วัน 299฿ / 365 วัน 499฿ (+ ชีตสรุป 12 หน้า 49฿)" },
     { keywords: ["คุรุสภา", "ใบประกอบ", "b-license", "kurupro"], name: "KuruPro", title: "สนามซ้อมสอบใบประกอบวิชาชีพครู คุรุสภา (300 ข้อ 5 มาตรฐาน 5 ตัวเลือก)", url: "https://www.aiaon.tech/KuruPro", pricingText: "PRO 30 วัน 129฿ / 90 วัน 299฿ / 365 วัน 499฿ (+ ชีตสรุป 49฿)" },
     { keywords: ["เข้า ม.1", "สอบม.1", "m1pro"], name: "M1Pro", title: "สนามซ้อมสอบเข้า ม.1 (300 ข้อ 5 วิชา Gifted/EP/ปกติ)", url: "https://www.aiaon.tech/M1Pro", pricingText: "PRO 30 วัน 99฿ / 90 วัน 249฿ / 365 วัน 499฿ (+ ชีตสรุป 12 หน้า 49฿)" },
     { keywords: ["เข้า ม.4", "สอบม.4", "เตรียมอุดม", "m4pro"], name: "M4Pro", title: "สนามซ้อมสอบเข้า ม.4 Gifted/เตรียมอุดมฯ (300 ข้อ 5 วิชา)", url: "https://www.aiaon.tech/M4Pro", pricingText: "PRO 30 วัน 129฿ / 90 วัน 249฿ / 365 วัน 499฿ (+ ชีตสรุป 12 หน้า 49฿)" },

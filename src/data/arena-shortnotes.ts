@@ -1,4 +1,4 @@
-export type ShortNoteArenaSlug = "directorpro" | "gorporpro" | "icpro" | "krurank" | "kurupro" | "m1pro" | "m4pro" | "policepro" | "sobtongtin" | "tgatpro";
+export type ShortNoteArenaSlug = "directorpro" | "gorporpro" | "icpro" | "krurank" | "kurupro" | "m1pro" | "m4pro" | "omsinpro" | "policepro" | "sobtongtin" | "tgatpro";
 
 export interface ArenaShortNoteConfig {
   slug: ShortNoteArenaSlug;
@@ -297,6 +297,64 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
       "หน้า 8 — หลักสูตรและการจัดการเรียนรู้เชิงรุก (Active Learning & PLC)",
       "หน้า 9 — การวัดและประเมินผลการศึกษา (IOC / ความเที่ยงตรง / ค่าความยาก)",
       "หน้า 10 — สรุปสูตรจำพี่แมว 1 หน้าก่อนเข้าห้องสอบ (Exam-Day Cheat Sheet)",
+    ],
+  },
+  omsinpro: {
+    slug: "omsinpro",
+    shortnoteId: "omsinpro_vol1",
+    arenaName: "OmsinPro",
+    arenaUrl: "/OmsinPro",
+    profileTable: "omsinpro_profiles",
+    title: "ชีตสรุปลายมือ สอบธนาคารออมสิน (GSB) ครบ 4 หมวด (Vol.1 • 12 หน้า)",
+    shortTitle: "ชีตสรุปลายมือ สอบออมสิน GSB ครบ 4 หมวด (12 หน้า)",
+    subtitle:
+      "สรุปเข้มครบ 4 หมวด GSB (พ.ร.บ.ออมสิน/Social Bank/กฎหมายการเงิน 120 • คณิตการเงิน/ตรรกศาสตร์ 100 • อังกฤษธนาคาร 100 • ดิจิทัล/ไซเบอร์/Service Mind 80) อิงคลัง 400 ข้อจริง",
+    badge: "ฉบับสมุดสันห่วงลายมือ • 12 หน้า A4",
+    mascotName: "น้องออมสิน",
+    mascotImage: "/omsinpro/assets/cat-tutor.webp",
+    accentColor: "#BE185D",
+    accentDark: "#831843",
+    accentSoftBg: "#FDF2F8",
+    accentBorder: "#F9A8D4",
+    pagesCount: 12,
+    standardPriceThb: 49,
+    proPriceThb: 39,
+    promptPayNumber: PROMPTPAY_NUMBER,
+    pdfFileName: "OmsinPro_Vol1_GSBExam_ShortNote_V1_12Pages.pdf",
+    downloadDisplayName: "AiAon_OmsinPro_GSBExam_ShortNote_Vol1_12Pages.pdf",
+    previewImages: [
+      "/shortnotes/omsinpro/page_01.webp",
+      "/shortnotes/omsinpro/page_02.webp",
+    ],
+    lockedPreviewImages: [
+      "/shortnotes/omsinpro/page_03_blur.webp",
+      "/shortnotes/omsinpro/page_04_blur.webp",
+      "/shortnotes/omsinpro/page_05_blur.webp",
+      "/shortnotes/omsinpro/page_06_blur.webp",
+      "/shortnotes/omsinpro/page_07_blur.webp",
+      "/shortnotes/omsinpro/page_08_blur.webp",
+      "/shortnotes/omsinpro/page_09_blur.webp",
+      "/shortnotes/omsinpro/page_10_blur.webp",
+      "/shortnotes/omsinpro/page_11_blur.webp",
+      "/shortnotes/omsinpro/page_12_blur.webp",
+    ],
+    highlights: [
+      "ครบ 4 หมวดสอบเข้าทำงานธนาคารออมสิน GSB (ครบ 4 สายงาน) ในเล่มเดียว 12 หน้าเต็ม อิงคลัง 400 ข้อจริง 100%",
+      "เป๊ะทุกตัวเลข พ.ร.บ.ออมสิน & กฎหมายการเงิน: ก่อตั้ง 1 เม.ย. 2456, ม.7 ค้ำเต็มจำนวน, อายัด 72 ชม., ปปง. 2ล./7แสน/5ล., ทวงหนี้, NCB 36 เดือน",
+      "เคลียร์สูตรคณิตการเงิน & อังกฤษธนาคาร: EAR (12%➔12.55%), ภาษี 15% (×0.85), FX มุมมองแบงก์, 14 ศัพท์การเงิน, Had Inversion, Subjunctive",
+      "เก็บครบดิจิทัล-ไซเบอร์-Market Conduct (Virtual Bank/NDID/สแกนหน้า 50k-200k/ห้ามขายพ่วง MRTA/LAST) พร้อมโซน My Note Dot-Grid GoodNotes Ready",
+    ],
+    lockedPageTitles: [
+      "หน้า 3 — แผนที่ภาพใหญ่ 4 หมวดสอบธนาคารออมสิน (ผ่าน ≥60%) + Top 6 ข้อ Boss (ผิดเกิน 86%)",
+      "หน้า 4 — หมวด 1 (1/2): ประวัติ & พ.ร.บ.ออมสิน 2489 • ยุทธศาสตร์ Social Bank (ARI-AMC) & สลากออมสิน",
+      "หน้า 5 — หมวด 1 (2/2): ตารางกฎหมายการเงิน 7 ฉบับ (72 ชม./ปปง./PDPA/DPA/ทวงหนี้) & ความรู้ ธปท.",
+      "หน้า 6 — หมวด 2 (1/2): คณิตศาสตร์การเงิน (EAR/ภาษี 15%/FX/ลดต้นลดดอก/NPV) & กำไร-ส่วนลด-NIM",
+      "หน้า 7 — หมวด 2 (2/2): อนุกรม 6 ลาย • โอเปอเรต • ตรรกศาสตร์ (~P สรุป ~Q ไม่ได้!) • เงื่อนไขสัญลักษณ์ & CAGR",
+      "หน้า 8 — หมวด 3 (1/2): 14 ศัพท์การเงินธนาคาร • บทสนทนาเคาน์เตอร์ & 4 กับดักอ่านประกาศธนาคาร",
+      "หน้า 9 — หมวด 3 (2/2): 10 กฎทอง Grammar ธุรกิจ (Had Inversion / Subjunctive / The number of / Despite)",
+      "หน้า 10 — หมวด 4 (1/2): ดิจิทัลแบงกิ้ง (Virtual Bank/NDID/CBDC) & ไซเบอร์ (สแกนหน้า 50k/200k/Vishing)",
+      "หน้า 11 — หมวด 4 (2/2): เศรษฐกิจมหภาค (กนง. 1–3%/GDP-GNP/CBAM) & Service Mind / Market Conduct",
+      "หน้า 12 — โพย 5 นาทีสุดท้าย (16 จุดหลอก Boss ออมสิน ห้ามกาผิด!) + QR ซ้อมข้อสอบจริง 400 ข้อ",
     ],
   },
   policepro: {
