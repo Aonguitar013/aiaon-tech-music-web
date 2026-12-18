@@ -43,7 +43,12 @@ function doPost(e) {
     }
 
     const ss = omr_getTargetSpreadsheet_();
-    const sheet = omr_getOrCreateScoreSheet_(ss);
+    const requestedSheetName = String(data.sheetName || '').trim();
+    const targetSheetName =
+      requestedSheetName && /^[A-Za-z0-9_\-\u0E00-\u0E7F ]{1,60}$/.test(requestedSheetName)
+        ? requestedSheetName
+        : OMR_SCORE_SHEET_NAME;
+    const sheet = omr_getOrCreateScoreSheet_(ss, targetSheetName);
 
     const roomCode = String(data.roomCode || 'MUS302').trim();
     const studentId = String(data.studentId || '').trim();
@@ -161,10 +166,11 @@ function omr_getTargetSpreadsheet_() {
   return SpreadsheetApp.getActiveSpreadsheet();
 }
 
-function omr_getOrCreateScoreSheet_(ss) {
-  let sheet = ss.getSheetByName(OMR_SCORE_SHEET_NAME);
+function omr_getOrCreateScoreSheet_(ss, sheetName) {
+  const name = sheetName || OMR_SCORE_SHEET_NAME;
+  let sheet = ss.getSheetByName(name);
   if (!sheet) {
-    sheet = ss.insertSheet(OMR_SCORE_SHEET_NAME);
+    sheet = ss.insertSheet(name);
     const headers = [
       'วัน-เวลาที่ส่ง',
       'รหัสห้องสอบ',

@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import type { PublicOmrQuestion } from "@/data/omrDemoExam";
-import { SERVER_OMR_QUESTIONS, verifyExamPasscode } from "@/data/omrExamBank.server";
+import { getOmrExamMeta, type PublicOmrQuestion } from "@/data/omrDemoExam";
+import { getServerOmrQuestions, verifyExamPasscode } from "@/data/omrExamBank.server";
 
 interface AccessRequestBody {
+  examSlug?: string;
   roomCode?: string;
   classroom?: string;
   studentNumber?: string;
@@ -13,6 +14,14 @@ interface AccessRequestBody {
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as AccessRequestBody;
+    const examMeta = getOmrExamMeta(body.examSlug);
+    if (!examMeta) {
+      return NextResponse.json(
+        { ok: false, error: "ไม่พบชุดข้อสอบที่ระบุ" },
+        { status: 404 }
+      );
+    }
+
     const roomCode = String(body.roomCode ?? "").trim();
     const classroom = String(body.classroom ?? "").trim();
     const studentNumber = String(body.studentNumber ?? "").trim();
@@ -33,7 +42,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const check = verifyExamPasscode(roomCode, classroom);
+    const check = verifyExamPasscode(roomCode, classroom, examMeta.examSlug);
     if (!check.allowed) {
       return NextResponse.json(
         { ok: false, error: check.error || "รหัสเข้าห้องสอบไม่ถูกต้อง" },
@@ -42,7 +51,8 @@ export async function POST(request: NextRequest) {
     }
 
     // Strip answer keys & explanations before sending questions to the browser
-    const publicQuestions: PublicOmrQuestion[] = SERVER_OMR_QUESTIONS.map((q) => ({
+    const serverQuestions = getServerOmrQuestions(examMeta.examSlug);
+    const publicQuestions: PublicOmrQuestion[] = serverQuestions.map((q) => ({
       id: q.id,
       topic: q.topic,
       prompt: q.prompt,

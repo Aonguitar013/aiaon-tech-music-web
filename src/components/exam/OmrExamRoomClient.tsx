@@ -23,10 +23,10 @@ import {
   X,
 } from "lucide-react";
 import {
-  CLASSROOM_OPTIONS,
   DEMO_OMR_EXAM,
   THAI_CHOICE_LABELS,
   type ChoiceKey,
+  type OmrExamMeta,
   type PublicOmrQuestion,
 } from "@/data/omrDemoExam";
 
@@ -68,8 +68,6 @@ interface SavedOmrSession {
   startedAt: number;
   endAt: number;
 }
-
-const STORAGE_KEY = "aiaon_omr_session_sh23102";
 
 const CHOICE_KEYS: ChoiceKey[] = ["A", "B", "C", "D"];
 
@@ -169,10 +167,17 @@ function playPencilShadeSound(audioCtxRef: React.MutableRefObject<AudioContext |
   }
 }
 
-export function OmrExamRoomClient() {
+export function OmrExamRoomClient({
+  examMeta = DEMO_OMR_EXAM,
+}: {
+  examMeta?: OmrExamMeta;
+}) {
+  const storageKey = examMeta.storageKey;
+  const defaultClassroom = examMeta.classroomOptions[0] || "ม.3/1";
+
   // --- Lobby / Student Profile State ---
   const [roomCode, setRoomCode] = useState("");
-  const [classroom, setClassroom] = useState("ม.3/1");
+  const [classroom, setClassroom] = useState(defaultClassroom);
   const [studentNumber, setStudentNumber] = useState("");
   const [studentId, setStudentId] = useState("");
   const [studentName, setStudentName] = useState("");
@@ -192,7 +197,7 @@ export function OmrExamRoomClient() {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<number, ChoiceKey>>({});
   const [flagged, setFlagged] = useState<Record<number, boolean>>({});
-  const [secondsLeft, setSecondsLeft] = useState(DEMO_OMR_EXAM.durationMinutes * 60);
+  const [secondsLeft, setSecondsLeft] = useState(examMeta.durationMinutes * 60);
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [endAt, setEndAt] = useState<number | null>(null);
   const [submittedAt, setSubmittedAt] = useState<number | null>(null);
@@ -230,7 +235,7 @@ export function OmrExamRoomClient() {
     // Detect in-progress exam if browser refreshed or phone call interrupted
     // Show a Resume Banner on the Cover Sheet instead of skipping the Cover Sheet silently
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = window.localStorage.getItem(storageKey);
       if (!raw) return;
       const saved = JSON.parse(raw) as SavedOmrSession;
       if (
@@ -245,7 +250,7 @@ export function OmrExamRoomClient() {
           // If the session was already locked (3/3 strikes), enforce lock immediately
           if (saved.isLocked) {
             setRoomCode(saved.roomCode || "");
-            setClassroom(saved.classroom || "ม.3/1");
+            setClassroom(saved.classroom || defaultClassroom);
             setStudentNumber(saved.studentNumber || "");
             setStudentId(saved.studentId || "");
             setStudentName(saved.studentName || "");
@@ -261,7 +266,7 @@ export function OmrExamRoomClient() {
             setPhase("active");
           }
         } else {
-          window.localStorage.removeItem(STORAGE_KEY);
+          window.localStorage.removeItem(storageKey);
         }
       }
     } catch {
@@ -273,12 +278,12 @@ export function OmrExamRoomClient() {
     if (!savedSession) return;
     const remainingSec = Math.ceil((savedSession.endAt - Date.now()) / 1000);
     if (remainingSec <= 0) {
-      window.localStorage.removeItem(STORAGE_KEY);
+      window.localStorage.removeItem(storageKey);
       setSavedSession(null);
       return;
     }
     setRoomCode(savedSession.roomCode || "");
-    setClassroom(savedSession.classroom || "ม.3/1");
+    setClassroom(savedSession.classroom || defaultClassroom);
     setStudentNumber(savedSession.studentNumber || "");
     setStudentId(savedSession.studentId || "");
     setStudentName(savedSession.studentName || "");
@@ -299,7 +304,7 @@ export function OmrExamRoomClient() {
 
   const handleDiscardSavedSession = () => {
     try {
-      window.localStorage.removeItem(STORAGE_KEY);
+      window.localStorage.removeItem(storageKey);
     } catch {
       // Ignore
     }
@@ -325,7 +330,7 @@ export function OmrExamRoomClient() {
         startedAt,
         endAt,
       };
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      window.localStorage.setItem(storageKey, JSON.stringify(payload));
     } catch {
       // Ignore storage quota errors gracefully
     }
@@ -357,7 +362,7 @@ export function OmrExamRoomClient() {
     }
   }, [phase]);
 
-  const totalQuestions = questions.length || DEMO_OMR_EXAM.questionCount;
+  const totalQuestions = questions.length || examMeta.questionCount;
   const answeredCount = Object.keys(answers).length;
   const flaggedCount = Object.values(flagged).filter(Boolean).length;
   const currentQuestion = questions[currentIdx];
@@ -421,6 +426,7 @@ export function OmrExamRoomClient() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
+            examSlug: examMeta.examSlug,
             roomCode: roomCode.trim().toUpperCase(),
             classroom,
             studentNumber: studentNumber.trim(),
@@ -468,7 +474,7 @@ export function OmrExamRoomClient() {
       omrSheetDialogRef.current?.close();
       warningDialogRef.current?.close();
       try {
-        window.localStorage.removeItem(STORAGE_KEY);
+        window.localStorage.removeItem(storageKey);
       } catch {
         // Ignore
       }
@@ -525,7 +531,7 @@ export function OmrExamRoomClient() {
         };
         setLatestWarning(incident);
 
-        if (nextCount >= DEMO_OMR_EXAM.maxStrikes) {
+        if (nextCount >= examMeta.maxStrikes) {
           warningDialogRef.current?.close();
           setIsLocked(true);
         } else {
@@ -699,6 +705,7 @@ export function OmrExamRoomClient() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          examSlug: examMeta.examSlug,
           roomCode: cleanedCode,
           classroom,
           studentNumber: studentNumber.trim(),
@@ -728,7 +735,7 @@ export function OmrExamRoomClient() {
       setTeacherPinInput("");
       setPinError("");
       const now = Date.now();
-      const durationSec = DEMO_OMR_EXAM.durationMinutes * 60;
+      const durationSec = examMeta.durationMinutes * 60;
       setSecondsLeft(durationSec);
       setStartedAt(now);
       setEndAt(now + durationSec * 1000);
@@ -805,7 +812,7 @@ export function OmrExamRoomClient() {
       startedAt && submittedAt ? Math.max(1, Math.round((submittedAt - startedAt) / 1000)) : 0;
     return {
       answered: Object.keys(answers).length,
-      total: questions.length || DEMO_OMR_EXAM.questionCount,
+      total: questions.length || examMeta.questionCount,
       elapsedSec,
     };
   }, [questions, answers, startedAt, submittedAt]);
@@ -1042,16 +1049,16 @@ export function OmrExamRoomClient() {
                     />
                   </div>
                   <p className="text-xs sm:text-sm font-bold text-[#0C448D]">
-                    {DEMO_OMR_EXAM.schoolName}
+                    {examMeta.schoolName}
                   </p>
                   <h1 className="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5 leading-snug">
-                    {DEMO_OMR_EXAM.title}
+                    {examMeta.title}
                   </h1>
                   <p className="text-xs sm:text-sm font-semibold text-[#0074E0]">
-                    {DEMO_OMR_EXAM.subject} • {DEMO_OMR_EXAM.gradeLevel}
+                    {examMeta.subject} • {examMeta.gradeLevel}
                   </p>
                   <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                    {DEMO_OMR_EXAM.department} • ผู้ออกข้อสอบ: {DEMO_OMR_EXAM.teacherName}
+                    {examMeta.department} • ผู้ออกข้อสอบ: {examMeta.teacherName}
                   </p>
                 </div>
               </div>
@@ -1061,7 +1068,7 @@ export function OmrExamRoomClient() {
                 <div className="rounded-2xl bg-[#F6F9FE] border border-[#DCEBFC] p-3 text-center">
                   <p className="text-[11px] font-semibold text-slate-500">จำนวนข้อสอบ</p>
                   <p className="text-lg sm:text-xl font-bold text-[#0074E0] mt-0.5">
-                    {DEMO_OMR_EXAM.questionCount} ข้อ
+                    {examMeta.questionCount} ข้อ
                   </p>
                   <p className="text-[10px] text-slate-500">ปรนัย 4 ตัวเลือก</p>
                 </div>
@@ -1069,7 +1076,7 @@ export function OmrExamRoomClient() {
                 <div className="rounded-2xl bg-[#F6F9FE] border border-[#DCEBFC] p-3 text-center">
                   <p className="text-[11px] font-semibold text-slate-500">เวลาทำข้อสอบ</p>
                   <p className="text-lg sm:text-xl font-bold text-[#EF1018] mt-0.5">
-                    {DEMO_OMR_EXAM.durationMinutes} นาที
+                    {examMeta.durationMinutes} นาที
                   </p>
                   <p className="text-[10px] text-slate-500">จับเวลาอัตโนมัติ</p>
                 </div>
@@ -1077,7 +1084,7 @@ export function OmrExamRoomClient() {
                 <div className="rounded-2xl bg-[#F6F9FE] border border-[#DCEBFC] p-3 text-center">
                   <p className="text-[11px] font-semibold text-slate-500">คะแนนเต็ม</p>
                   <p className="text-lg sm:text-xl font-bold text-[#0C448D] mt-0.5">
-                    {DEMO_OMR_EXAM.totalPoints} คะแนน
+                    {examMeta.totalPoints} คะแนน
                   </p>
                   <p className="text-[10px] text-slate-500">กระดาษ OMR 2B</p>
                 </div>
@@ -1097,8 +1104,11 @@ export function OmrExamRoomClient() {
 
                 <ol className="space-y-1.5 text-xs text-slate-700 leading-relaxed list-decimal pl-4">
                   <li>
-                    ข้อสอบแบ่งเป็น <b>2 ตอน</b>: ตอนที่ 1 องค์ประกอบดนตรีสากล (10 ข้อ) และ
-                    ตอนที่ 2 โครงสร้างบทเพลง (10 ข้อ) รวม <b>20 ข้อ 20 คะแนน</b>
+                    ข้อสอบแบ่งเป็น <b>2 ตอน</b>: {examMeta.part1Description} และ{" "}
+                    {examMeta.part2Description} รวม{" "}
+                    <b>
+                      {examMeta.questionCount} ข้อ {examMeta.totalPoints} คะแนน
+                    </b>
                   </li>
                   <li>
                     ลำดับข้อสอบและตัวเลือกถูก <b>สุ่มใหม่ทุกเครื่องไม่ตรงกัน</b> ให้แตะฝนวงกลม
@@ -1107,11 +1117,11 @@ export function OmrExamRoomClient() {
                   <li>
                     <b className="text-[#D3151D]">กฎ Focus Guard กันทุจริต:</b> ห้ามสลับแท็บ ปัดออกจากหน้าจอสอบ
                     หรือเปิดแอป AI ระหว่างสอบ หากออกจากหน้าจอครบ{" "}
-                    <b className="text-[#D3151D]">{DEMO_OMR_EXAM.maxStrikes} ครั้ง</b> ระบบจะล็อกกระดาษคำตอบทันที
+                    <b className="text-[#D3151D]">{examMeta.maxStrikes} ครั้ง</b> ระบบจะล็อกกระดาษคำตอบทันที
                   </li>
                   <li>
                     เมื่อทำครบแล้วให้กดปุ่ม <b>&quot;ส่งกระดาษ&quot;</b> หรือหากครบเวลา{" "}
-                    <b>{DEMO_OMR_EXAM.durationMinutes} นาที</b> ระบบจะเก็บกระดาษคำตอบอัตโนมัติ
+                    <b>{examMeta.durationMinutes} นาที</b> ระบบจะเก็บกระดาษคำตอบอัตโนมัติ
                   </li>
                 </ol>
               </div>
@@ -1185,7 +1195,7 @@ export function OmrExamRoomClient() {
                       onChange={(e) => setClassroom(e.target.value)}
                       className="omr-select w-full h-11 px-2.5 rounded-xl border border-[#DCEBFC] bg-white text-slate-900 text-base font-semibold focus:border-[#0074E0] focus:outline-none"
                     >
-                      {CLASSROOM_OPTIONS.map((room) => (
+                      {examMeta.classroomOptions.map((room) => (
                         <option key={room} value={room}>
                           {room}
                         </option>
@@ -1260,7 +1270,7 @@ export function OmrExamRoomClient() {
                   />
                   <span className="text-xs text-[#0C448D] font-medium leading-relaxed">
                     ข้าพเจ้าได้อ่านคำชี้แจงและยอมรับกติกาการเข้าสอบแล้ว (หากออกจากหน้าจอครบ{" "}
-                    {DEMO_OMR_EXAM.maxStrikes} ครั้ง ยินยอมให้ระบบล็อกกระดาษคำตอบทันที)
+                    {examMeta.maxStrikes} ครั้ง ยินยอมให้ระบบล็อกกระดาษคำตอบทันที)
                   </span>
                 </label>
 
@@ -1273,7 +1283,7 @@ export function OmrExamRoomClient() {
                   <span>
                     {isVerifyingAccess
                       ? "กำลังตรวจสอบรหัสเข้าห้องสอบ..."
-                      : `เปิดข้อสอบ & เริ่มจับเวลา (${DEMO_OMR_EXAM.durationMinutes} นาที)`}
+                      : `เปิดข้อสอบ & เริ่มจับเวลา (${examMeta.durationMinutes} นาที)`}
                   </span>
                 </button>
               </div>
@@ -1327,7 +1337,7 @@ export function OmrExamRoomClient() {
                   {classroom} เลขที่ {studentNumber} • {studentName}
                 </p>
                 <p className="text-[11px] text-slate-500 truncate hidden sm:block">
-                  {DEMO_OMR_EXAM.subject}
+                  {examMeta.subject}
                 </p>
               </div>
             </div>
@@ -1349,7 +1359,7 @@ export function OmrExamRoomClient() {
                   )}
                   <span className="hidden sm:inline">Focus</span>
                   <span>
-                    {strikeCount}/{DEMO_OMR_EXAM.maxStrikes}
+                    {strikeCount}/{examMeta.maxStrikes}
                   </span>
                 </div>
               )}
@@ -1695,7 +1705,7 @@ export function OmrExamRoomClient() {
                     ตรวจพบการออกจากหน้าจอสอบ!
                   </h1>
                   <p className="text-xs font-semibold text-slate-600 mt-0.5">
-                    เตือนครั้งที่ {incidents.length} / {DEMO_OMR_EXAM.maxStrikes}
+                    เตือนครั้งที่ {incidents.length} / {examMeta.maxStrikes}
                   </p>
                 </div>
               </div>
@@ -1710,7 +1720,7 @@ export function OmrExamRoomClient() {
                     {latestWarning.awaySeconds} วินาที)
                   </p>
                   <p className="pt-1 font-bold text-[#D3151D]">
-                    หากครบ {DEMO_OMR_EXAM.maxStrikes} ครั้ง ระบบจะล็อกกระดาษคำตอบทันทีและต้องให้ครูปลดล็อก
+                    หากครบ {examMeta.maxStrikes} ครั้ง ระบบจะล็อกกระดาษคำตอบทันทีและต้องให้ครูปลดล็อก
                   </p>
                 </div>
               )}
@@ -1744,7 +1754,7 @@ export function OmrExamRoomClient() {
                   กรุณาปิดแอปอื่นและขยายหน้าจอสอบกลับเป็นเต็มจอเพื่อทำข้อสอบต่อ
                 </p>
                 <p className="text-[11px] font-bold text-[#D3151D]">
-                  บันทึกฟาวล์แล้ว {incidents.length} / {DEMO_OMR_EXAM.maxStrikes} ครั้ง
+                  บันทึกฟาวล์แล้ว {incidents.length} / {examMeta.maxStrikes} ครั้ง
                 </p>
               </div>
             </div>
@@ -1763,7 +1773,7 @@ export function OmrExamRoomClient() {
                   </div>
                   <h2 className="text-xl font-bold text-[#D3151D]">ล็อกกระดาษคำตอบอัตโนมัติ</h2>
                   <p className="text-sm text-slate-600">
-                    ระบบตรวจพบการออกจากหน้าจอสอบครบ <b>{DEMO_OMR_EXAM.maxStrikes} ครั้ง</b>{" "}
+                    ระบบตรวจพบการออกจากหน้าจอสอบครบ <b>{examMeta.maxStrikes} ครั้ง</b>{" "}
                     กรุณาแจ้งครูผู้คุมสอบเพื่อปลดล็อก หรือกดส่งคำตอบเท่าที่ทำไว้
                   </p>
                 </div>
@@ -1970,7 +1980,7 @@ export function OmrExamRoomClient() {
 
             {/* Official Confirmation Message (Zero-Trust: answers & scores stay server-side) */}
             <div className="rounded-2xl bg-[#F6F9FE] border border-[#DCEBFC] p-4 space-y-1.5 text-xs text-[#0C448D]">
-              <p className="font-bold">✅ {DEMO_OMR_EXAM.confirmationMessage}</p>
+              <p className="font-bold">✅ {examMeta.confirmationMessage}</p>
               <p className="text-slate-600">
                 🔒 ระบบตรวจคะแนนฝั่งเซิร์ฟเวอร์และซ่อนเฉลยไว้ชั่วคราวจนกว่าจะสอบครบทุกห้องเรียน
               </p>
@@ -1987,7 +1997,7 @@ export function OmrExamRoomClient() {
               </Link>
 
               <p className="text-xs font-medium text-slate-500 text-center sm:text-right">
-                {DEMO_OMR_EXAM.schoolName} • {DEMO_OMR_EXAM.subject}
+                {examMeta.schoolName} • {examMeta.subject}
               </p>
             </div>
           </div>

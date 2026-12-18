@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { DEMO_OMR_EXAM } from "@/data/omrDemoExam";
-import { SERVER_OMR_QUESTIONS } from "@/data/omrExamBank.server";
+import { getOmrExamMeta } from "@/data/omrDemoExam";
+import { getServerOmrQuestions } from "@/data/omrExamBank.server";
 
 interface FocusIncidentPayload {
   id: number;
@@ -10,6 +10,7 @@ interface FocusIncidentPayload {
 }
 
 interface SubmitExamBody {
+  examSlug?: string;
   roomCode?: string;
   classroom?: string;
   studentNumber?: string;
@@ -25,6 +26,14 @@ interface SubmitExamBody {
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as SubmitExamBody;
+    const examMeta = getOmrExamMeta(body.examSlug);
+    if (!examMeta) {
+      return NextResponse.json(
+        { ok: false, error: "ไม่พบชุดข้อสอบที่ระบุ" },
+        { status: 404 }
+      );
+    }
+    const serverQuestions = getServerOmrQuestions(examMeta.examSlug);
 
     const roomCode = String(body.roomCode ?? "").trim().toUpperCase();
     const classroom = String(body.classroom ?? "").trim();
@@ -58,7 +67,7 @@ export async function POST(request: NextRequest) {
     let part1Score = 0;
     let part2Score = 0;
 
-    SERVER_OMR_QUESTIONS.forEach((q, idx) => {
+    serverQuestions.forEach((q, idx) => {
       const chosenId = answersMap[q.id];
       if (chosenId && chosenId === q.correctChoiceId) {
         totalScore += 1;
@@ -86,22 +95,32 @@ export async function POST(request: NextRequest) {
 
     const submittedAtIso = new Date().toISOString();
 
-    const webhookUrl = process.env.EXAM_GAS_WEBHOOK_URL?.trim();
+    const webhookUrl =
+      examMeta.examSlug === "m2-talent"
+        ? process.env.EXAM_M2_TALENT_GAS_WEBHOOK_URL?.trim() ||
+          process.env.EXAM_GAS_WEBHOOK_URL?.trim()
+        : process.env.EXAM_GAS_WEBHOOK_URL?.trim();
     const webhookSecret = process.env.EXAM_GAS_SECRET?.trim() ?? "";
+    const targetSheetName =
+      examMeta.examSlug === "m2-talent"
+        ? "OMR_MIDTERM_M2_TALENT_2569"
+        : "OMR_MIDTERM_2569";
 
     // Forward to Google Apps Script Webhook if configured
     if (webhookUrl) {
       const payload = {
         secret: webhookSecret,
         submittedAt: submittedAtIso,
+        examSlug: examMeta.examSlug,
+        sheetName: targetSheetName,
         roomCode,
-        examCode: DEMO_OMR_EXAM.examCode,
+        examCode: examMeta.examCode,
         classroom,
         studentNumber,
         studentId,
         studentName,
         totalScore,
-        maxScore: DEMO_OMR_EXAM.totalPoints,
+        maxScore: examMeta.totalPoints,
         part1Score,
         part2Score,
         answeredCount: Object.keys(answersMap).length,
@@ -153,8 +172,8 @@ export async function POST(request: NextRequest) {
         submittedAt: submittedAtIso,
         message: gasJson.message || "บันทึกคะแนนลง Google Sheet เรียบร้อยแล้ว",
         // Only reveal score to client if exam allows it
-        ...(DEMO_OMR_EXAM.showAnswersAfterSubmit
-          ? { totalScore, part1Score, part2Score, maxScore: DEMO_OMR_EXAM.totalPoints }
+        ...(examMeta.showAnswersAfterSubmit
+          ? { totalScore, part1Score, part2Score, maxScore: examMeta.totalPoints }
           : {}),
       });
     }
@@ -166,8 +185,8 @@ export async function POST(request: NextRequest) {
       duplicate: false,
       submittedAt: submittedAtIso,
       message: "โหมดทดสอบ (ยังไม่ได้ตั้งค่า EXAM_GAS_WEBHOOK_URL ใน .env.local)",
-      ...(DEMO_OMR_EXAM.showAnswersAfterSubmit
-        ? { totalScore, part1Score, part2Score, maxScore: DEMO_OMR_EXAM.totalPoints }
+      ...(examMeta.showAnswersAfterSubmit
+        ? { totalScore, part1Score, part2Score, maxScore: examMeta.totalPoints }
         : {}),
     });
   } catch (err) {
