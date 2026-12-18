@@ -1,3 +1,5 @@
+export type GradeLevel = "m3" | "m4";
+
 export interface ClassroomAnnouncement {
   id: string;
   tag: string;
@@ -11,8 +13,8 @@ export interface StudySheetItem {
   unit: string;
   title: string;
   subtitle: string;
-  grade: "ม.3" | "ทุกระดับ";
-  type: "ชีตสรุปกลางภาค" | "ชีตปฏิบัติ" | "เตรียมสอบปลายภาค";
+  grade: "ม.3" | "ม.4" | "ทุกระดับ";
+  type: "ชีตสรุปกลางภาค" | "ชีตปฏิบัติ" | "เตรียมสอบปลายภาค" | "คู่มือคอนเสิร์ต";
   sizeLabel: string;
   isMidtermFocus?: boolean;
   downloadUrl: string;
@@ -199,4 +201,122 @@ export const COURSE_ROADMAP_20: RoadmapLessonItem[] = [
   { week: 18, unitGroup: "unit3", unitLabel: "หน่วยที่ 3", title: "ซ้อมใหญ่การแสดงดนตรีเดี่ยว (Dress Rehearsal & Stage Presence)", indicator: "ศ 2.1 ม.3/4", taskLabel: "ซ้อมใหญ่หน้าเวที" },
   { week: 19, unitGroup: "unit3", unitLabel: "หน่วยที่ 3", title: "การสอบปฏิบัติการแสดงดนตรีเดี่ยว รอบที่ 1 (Solo Exam)", indicator: "ศ 2.1 ม.3/4", taskLabel: "สอบเดี่ยว 20 คะแนน", isExam: true, isScoreTask: true },
   { week: 20, unitGroup: "unit3", unitLabel: "หน่วยที่ 3", title: "สอบปฏิบัติเดี่ยว รอบที่ 2 (ปลายภาค) / ตัดเกรดสุทธิ 100 คะแนน", indicator: "ศ 2.1 ม.3/4, 6", taskLabel: "สรุปผลการเรียน", isExam: true },
+];
+
+// ============================================================================
+// ข้อมูลห้องเรียนดนตรี ม.4 (ศ31102 — การจัดแสดงมินิคอนเสิร์ต 5 ฝ่าย)
+// ============================================================================
+
+export const YW_M4_WARROOM_URL =
+  "https://script.google.com/macros/s/AKfycbwUdSyAWC-vwb5HId-eFD-1xiCdW0uJJkt9ITq4f9fpQrUIEKCOloNlzHUMxnuhkA1G/exec";
+
+export const YW_M4_SCORE_PORTAL_URL = `${YW_M4_WARROOM_URL}?page=score`;
+
+export const YW_M4_CONFIG = {
+  code: "ศ31102",
+  title: "ห้องเรียนดนตรี ม.4 (Mini-Concert)",
+  subtitle: "ศูนย์รวม Concert War Room • ลงชื่อแบ่ง 5 ฝ่ายงาน • คู่มือคอนเสิร์ต • เช็กคะแนนส่วนตัว",
+  roomsLabel: "ม.4/6 – ม.4/10",
+  warRoomUrl: YW_M4_WARROOM_URL,
+  scorePortalUrl: YW_M4_SCORE_PORTAL_URL,
+};
+
+export const CLASSROOM_ANNOUNCEMENTS_M4: ClassroomAnnouncement[] = [
+  {
+    id: "m4-ann-warroom",
+    tag: "Concert War Room",
+    title: "ลงชื่อแบ่งฝ่ายงาน & วางแผนคอนเสิร์ตประจำห้อง (ใช้รหัส Room PIN)",
+    detail:
+      "นักเรียน ม.4/6 – ม.4/10 เข้าใช้งานระบบ War Room เพื่อลงชื่อเลือกตำแหน่งใน 5 ฝ่ายงาน และร่วมกันบันทึกแผนคอนเสิร์ตประจำห้อง (30 คะแนนเก็บรายหน่วย)",
+    tone: "blue",
+  },
+  {
+    id: "m4-ann-score",
+    tag: "เกณฑ์คะแนน 50 : 50",
+    title: "โครงสร้างคะแนน ศ31102 เทอม 2/2569 และระบบเช็กคะแนนส่วนตัว (PDPA)",
+    detail:
+      "ครึ่งแรก 50 คะแนน (วางแผน War Room 30 + สอบกลางภาค 20) • ครึ่งหลัง 50 คะแนน (แสดงสดรายฝ่าย 30 + ภาพรวมห้อง 20) ตรวจสอบคะแนนด้วยรหัส 5 หลัก + เบอร์โทรศัพท์",
+    tone: "red",
+  },
+];
+
+export const STUDY_SHEETS_M4: StudySheetItem[] = [
+  {
+    id: "m4-sheet-01",
+    unit: "คู่มือหลัก ม.4 • 5 ฝ่ายงานคอนเสิร์ต",
+    title: "คู่มือและตัวอย่างผลงาน 5 ฝ่ายงานมินิคอนเสิร์ต (ศ31102 ม.4)",
+    subtitle: "ศิลปิน/นักดนตรี • ระบบเสียง/เวที • สื่อและประชาสัมพันธ์ • อำนวยการ/พิธีกร • สวัสดิการ/ประสานงาน",
+    grade: "ม.4",
+    type: "คู่มือคอนเสิร์ต",
+    sizeLabel: "PDF • 1.5 MB",
+    isMidtermFocus: true,
+    downloadUrl: "/class/sheets/m4_concert_guide_5depts.pdf",
+    downloadFilename: "คู่มือและตัวอย่างผลงาน5ฝ่าย_มินิคอนเสิร์ต_ศ31102_ม4_ญว.pdf",
+    quickSummary: [
+      "รูปแบบการแสดงประจำห้อง: แสดงสด 50 นาที (2 วง วงละ 1 เพลง หรือ 1 วง 2 เพลง) พร้อมพิธีการเปิดประตูห้อง (Doors Open)",
+      "เกณฑ์วางแผน War Room (30 คะแนน): แผนงานเฉพาะฝ่าย 20 คะแนน (ครบถ้วน 8 + ปฏิบัติได้จริง 8 + เชื่อมโยงข้ามฝ่าย 4) + ภาพรวมห้อง 10 คะแนน",
+      "เกณฑ์วันแสดงสด (50 คะแนน): คะแนนรายฝ่าย 30 คะแนน (ทุกคนในฝ่ายได้เท่ากัน) + ภาพรวมความสำเร็จของห้อง 20 คะแนน",
+      "สลับวงบนเวที (Stage Transition) ไม่เกิน 90 วินาที พร้อมบันทึกวิดีโอ One-Take 1080p/720p ส่งในโฟลเดอร์ Drive ของห้อง",
+    ],
+  },
+  {
+    id: "m4-sheet-02",
+    unit: "ทบทวนทฤษฎีพื้นฐาน • ใช้ร่วม ม.3–ม.4",
+    title: "ชีตสรุปลายมือ: โครงสร้างของบทเพลง (Song Form & Energy Curve)",
+    subtitle: "Intro • Verse 1/2 • Pre-Chorus • Chorus/Hook • Bridge • Solo • Outro สำหรับใช้วาง Song Map",
+    grade: "ทุกระดับ",
+    type: "ชีตสรุปกลางภาค",
+    sizeLabel: "PDF • 5.4 MB",
+    downloadUrl: "/class/sheets/02_song_form_m3.pdf",
+    downloadFilename: "ชีตสรุปลายมือ_โครงสร้างของบทเพลง_SongForm_ญว.pdf",
+    quickSummary: [
+      "ใช้วิเคราะห์โครงสร้างเพลง (Song Map) และกราฟพลังงาน (Energy Arc) ก่อนเรียบเรียงดนตรีสำหรับวงสด",
+      "ช่วยฝ่ายอำนวยการและฝ่ายสื่อวางคิวไฟ/สไลด์/พิธีกรให้ตรงจังหวะ Intro, Chorus และ Outro",
+    ],
+  },
+  {
+    id: "m4-sheet-03",
+    unit: "ทบทวนทฤษฎีพื้นฐาน • ใช้ร่วม ม.3–ม.4",
+    title: "ชีตสรุปลายมือ: องค์ประกอบของดนตรีสากล (Elements of Music)",
+    subtitle: "Tempo/BPM • Pitch • Melody • Harmony • Dynamics • Timbre • Texture",
+    grade: "ทุกระดับ",
+    type: "ชีตสรุปกลางภาค",
+    sizeLabel: "PDF • 7.4 MB",
+    downloadUrl: "/class/sheets/01_elements_of_music_m3.pdf",
+    downloadFilename: "ชีตสรุปลายมือ_องค์ประกอบของดนตรี_ญว.pdf",
+    quickSummary: [
+      "Tempo/BPM และ Dynamics (ดัง-เบา) สำคัญมากต่อการคุมอารมณ์โชว์สดและการปรับบาลานซ์เสียง PA",
+      "Timbre และ Texture ช่วยให้ฝ่ายเสียงจัด EQ และบาลานซ์ไมโครโฟน/เครื่องดนตรีแต่ละชิ้นได้ชัดเจน",
+    ],
+  },
+];
+
+export const COURSE_SCORE_BREAKDOWN_M4 = [
+  { label: "วางแผน War Room", points: 30, detail: "เฉพาะฝ่าย 20 + ภาพรวมห้อง 10", tone: "blue" as const },
+  { label: "สอบกลางภาค", points: 20, detail: "ปรนัย 20 ข้อประจำห้อง", tone: "red" as const },
+  { label: "แสดงสดรายฝ่าย", points: 30, detail: "ประเมินผลงาน 5 ฝ่ายวันจริง", tone: "blue" as const },
+  { label: "ปลายภาค (ภาพรวม)", points: 20, detail: "โชว์ 2 เพลง เวลา & ทีมเวิร์ก", tone: "red" as const },
+];
+
+export const COURSE_ROADMAP_20_M4: RoadmapLessonItem[] = [
+  { week: 1, unitGroup: "unit1", unitLabel: "ระยะที่ 1", title: "ปฐมนิเทศ ศ31102 ชี้แจงเกณฑ์ 50:50 และสำรวจความถนัดดนตรี", indicator: "ศ 2.1 ม.4-6", taskLabel: "สำรวจความถนัด" },
+  { week: 2, unitGroup: "unit1", unitLabel: "ระยะที่ 1", title: "ทฤษฎีดนตรีสากล: บันไดเสียง Major/Minor และโครงสร้างคอร์ด", indicator: "ศ 2.1 ม.4-6", taskLabel: "ทฤษฎี & ฟังเสียง" },
+  { week: 3, unitGroup: "unit1", unitLabel: "ระยะที่ 1", title: "สถาปัตยกรรมบทเพลง (Song Map) และกราฟพลังงาน (Energy Arc)", indicator: "ศ 2.1 ม.4-6", taskLabel: "ใบงาน Song Map" },
+  { week: 4, unitGroup: "unit1", unitLabel: "ระยะที่ 1", title: "เทคนิคการขับร้อง เครื่องดนตรี และการคุมจังหวะร่วมกับ Metronome", indicator: "ศ 2.1 ม.4-6", taskLabel: "Workshop ปฏิบัติ" },
+  { week: 5, unitGroup: "unit1", unitLabel: "ระยะที่ 1", title: "การรวมวงขั้นพื้นฐาน (Ensemble Workshop) และการฟังเสียงเพื่อนร่วมวง", indicator: "ศ 2.1 ม.4-6", taskLabel: "รวมวงกลุ่มย่อย" },
+  { week: 6, unitGroup: "unit1", unitLabel: "ระยะที่ 2", title: "โครงสร้างทีมงานคอนเสิร์ต 5 ฝ่าย & ลงชื่อเลือกตำแหน่งใน War Room", indicator: "ศ 2.1 ม.4-6", taskLabel: "ลงชื่อ 5 ฝ่ายงาน", isScoreTask: true },
+  { week: 7, unitGroup: "unit1", unitLabel: "ระยะที่ 2", title: "คัดเลือกบทเพลงประจำห้อง (2 เพลง) และกำหนดธีมคอนเสิร์ต", indicator: "ศ 2.1 ม.4-6", taskLabel: "Song Proposal" },
+  { week: 8, unitGroup: "unit1", unitLabel: "ระยะที่ 2", title: "เรียบเรียงดนตรีวงสด (Arrangement) & ระดมสมองวางแผน 5 ฝ่าย", indicator: "ศ 2.1 ม.4-6", taskLabel: "แผนงาน 5 ฝ่าย" },
+  { week: 9, unitGroup: "unit1", unitLabel: "ระยะที่ 2", title: "ปิดยอดและประเมินแผนปฏิบัติการคอนเสิร์ตใน Concert War Room", indicator: "ศ 2.1 ม.4-6", taskLabel: "วางแผน 30 คะแนน", isScoreTask: true },
+  { week: 10, unitGroup: "unit1", unitLabel: "กลางภาค", title: "สอบวัดผลกลางภาคเรียน (ข้อสอบปรนัย 20 ข้อ เฉพาะแผนจริงประจำห้อง)", indicator: "ศ 2.1 ม.4-6", taskLabel: "สอบกลางภาค 20 คะแนน", isExam: true, isScoreTask: true },
+  { week: 11, unitGroup: "unit2", unitLabel: "ระยะที่ 3", title: "ระบบเสียงและเทคนิคเวที (Live Sound PA, ไมโครโฟน, มิกเซอร์ EQ/Gain)", indicator: "ศ 2.1 ม.4-6", taskLabel: "Live Sound Setup" },
+  { week: 12, unitGroup: "unit2", unitLabel: "ระยะที่ 3", title: "ซ้อมการแสดงสด วงที่ 1 / เพลงที่ 1 พร้อมระบบขยายเสียงและฟีดแบ็ก", indicator: "ศ 2.1 ม.4-6", taskLabel: "ซ้อมสดเพลงที่ 1" },
+  { week: 13, unitGroup: "unit2", unitLabel: "ระยะที่ 3", title: "ซ้อมการแสดงสด วงที่ 2 / เพลงที่ 2 & ฝึกสลับวงไม่เกิน 90 วินาที", indicator: "ศ 2.1 ม.4-6", taskLabel: "ซ้อมสดเพลงที่ 2" },
+  { week: 14, unitGroup: "unit2", unitLabel: "ระยะที่ 3", title: "ผลิตสื่อประชาสัมพันธ์ โปสเตอร์ สไลด์จอ และสูจิบัตรดิจิทัล", indicator: "ศ 2.2 ม.4-6", taskLabel: "สื่อ & สูจิบัตร" },
+  { week: 15, unitGroup: "unit2", unitLabel: "ระยะที่ 3", title: "ส่งแผนปฏิบัติการ Cue Sheet วินาทีต่อวินาที ผังเวที และ Input List", indicator: "ศ 2.1 ม.4-6", taskLabel: "Cue Sheet & Stage Plot" },
+  { week: 16, unitGroup: "unit3", unitLabel: "ระยะที่ 4", title: "ซ้อมใหญ่รันคิวเต็มรูปแบบ (Full Run-Through / Dry Run) 50 นาที", indicator: "ศ 2.1 ม.4-6", taskLabel: "Dry Run เต็มระบบ" },
+  { week: 17, unitGroup: "unit3", unitLabel: "ระยะที่ 4", title: "Final Polish & Sound Check เก็บรายละเอียดเวที แสง เสียง และพิธีกร", indicator: "ศ 2.1 ม.4-6", taskLabel: "Final Sound Check" },
+  { week: 18, unitGroup: "unit3", unitLabel: "ระยะที่ 4", title: "Mini-Concert Live Showcase (วันแสดงสดจริง รอบที่ 1)", indicator: "ศ 2.1 ม.4-6", taskLabel: "แสดงสด 50 คะแนน", isExam: true, isScoreTask: true },
+  { week: 19, unitGroup: "unit3", unitLabel: "ระยะที่ 4", title: "Mini-Concert Live Showcase (วันแสดงสดจริง รอบที่ 2)", indicator: "ศ 2.1 ม.4-6", taskLabel: "แสดงสด 50 คะแนน", isExam: true, isScoreTask: true },
+  { week: 20, unitGroup: "unit3", unitLabel: "ระยะที่ 4", title: "ถอดบทเรียน AAR ส่งมอบคลิป One-Take และสรุปเกรดสุทธิ 100 คะแนน", indicator: "ศ 2.2 ม.4-6", taskLabel: "สรุปผลการเรียน", isExam: true },
 ];

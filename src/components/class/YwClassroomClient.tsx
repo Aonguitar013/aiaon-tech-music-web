@@ -19,18 +19,26 @@ import {
   Music,
   Pause,
   Play,
+  Radio,
   Sliders,
   Sparkles,
+  Users,
   Volume2,
 } from "lucide-react";
 import {
   BPM_PRESETS,
   CLASSROOM_ANNOUNCEMENTS,
+  CLASSROOM_ANNOUNCEMENTS_M4,
   COURSE_ROADMAP_20,
+  COURSE_ROADMAP_20_M4,
   COURSE_SCORE_BREAKDOWN,
+  COURSE_SCORE_BREAKDOWN_M4,
   SONG_FORM_LAB_URL,
   STUDY_SHEETS,
+  STUDY_SHEETS_M4,
   YW_CLASSROOM_CONFIG,
+  YW_M4_CONFIG,
+  type GradeLevel,
   type StudySheetItem,
 } from "@/data/ywMusicClassroom";
 
@@ -45,6 +53,7 @@ const CHORD_FREQS: Record<string, { label: string; mood: string; notes: number[]
 
 export function YwClassroomClient() {
   const [isMounted, setIsMounted] = useState(false);
+  const [grade, setGrade] = useState<GradeLevel>("m3");
   const [activeTab, setActiveTab] = useState<ClassroomTab>("home");
   const [sheetFilter, setSheetFilter] = useState<"ทั้งหมด" | StudySheetItem["type"]>("ทั้งหมด");
   const [expandedSheetId, setExpandedSheetId] = useState<string | null>("sheet-01");
@@ -63,13 +72,49 @@ export function YwClassroomClient() {
 
   useEffect(() => {
     setIsMounted(true);
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qGrade = params.get("grade")?.toLowerCase();
+      if (qGrade === "m4" || qGrade === "4") {
+        setGrade("m4");
+        setExpandedSheetId("m4-sheet-01");
+        return;
+      }
+      if (qGrade === "m3" || qGrade === "3") {
+        setGrade("m3");
+        setExpandedSheetId("sheet-01");
+        return;
+      }
+      const saved = window.localStorage.getItem("yw_classroom_grade");
+      if (saved === "m4") {
+        setGrade("m4");
+        setExpandedSheetId("m4-sheet-01");
+      }
+    } catch {
+      // Ignore storage/URL errors
+    }
+  }, []);
+
+  const handleSelectGrade = useCallback((nextGrade: GradeLevel) => {
+    setGrade(nextGrade);
+    setSheetFilter("ทั้งหมด");
+    setRoadmapFilter("all");
+    setExpandedSheetId(nextGrade === "m4" ? "m4-sheet-01" : "sheet-01");
+    try {
+      window.localStorage.setItem("yw_classroom_grade", nextGrade);
+      const url = new URL(window.location.href);
+      url.searchParams.set("grade", nextGrade);
+      window.history.replaceState({}, "", url.toString());
+    } catch {
+      // Ignore
+    }
   }, []);
 
   useEffect(() => {
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTop = 0;
     }
-  }, [activeTab]);
+  }, [activeTab, grade]);
 
   const getAudioCtx = useCallback(() => {
     if (typeof window === "undefined") return null;
@@ -153,15 +198,22 @@ export function YwClassroomClient() {
     return () => window.clearInterval(id);
   }, [isMetronomeOn, bpm, playClickSound]);
 
+  const isM4 = grade === "m4";
+  const activeSheets = isM4 ? STUDY_SHEETS_M4 : STUDY_SHEETS;
+  const activeRoadmap = isM4 ? COURSE_ROADMAP_20_M4 : COURSE_ROADMAP_20;
+  const activeScoreBreakdown = isM4 ? COURSE_SCORE_BREAKDOWN_M4 : COURSE_SCORE_BREAKDOWN;
+  const activeAnnouncements = isM4 ? CLASSROOM_ANNOUNCEMENTS_M4 : CLASSROOM_ANNOUNCEMENTS;
+  const activeScoreUrl = isM4 ? YW_M4_CONFIG.scorePortalUrl : YW_CLASSROOM_CONFIG.scorePortalUrl;
+
   const filteredSheets =
     sheetFilter === "ทั้งหมด"
-      ? STUDY_SHEETS
-      : STUDY_SHEETS.filter((s) => s.type === sheetFilter);
+      ? activeSheets
+      : activeSheets.filter((s) => s.type === sheetFilter);
 
   const filteredRoadmap =
     roadmapFilter === "all"
-      ? COURSE_ROADMAP_20
-      : COURSE_ROADMAP_20.filter((item) => item.unitGroup === roadmapFilter);
+      ? activeRoadmap
+      : activeRoadmap.filter((item) => item.unitGroup === roadmapFilter);
 
   const classroomShell = (
     <div
@@ -191,13 +243,75 @@ export function YwClassroomClient() {
             </div>
           </div>
 
-          <Link
-            href="/exam"
-            className="btn-porcelain-blue shrink-0 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5"
+          {isM4 ? (
+            <a
+              href={YW_M4_CONFIG.warRoomUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-porcelain-blue shrink-0 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5"
+            >
+              <Radio className="w-3.5 h-3.5" />
+              <span>War Room</span>
+            </a>
+          ) : (
+            <Link
+              href="/exam"
+              className="btn-porcelain-blue shrink-0 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5"
+            >
+              <FileCheck2 className="w-3.5 h-3.5" />
+              <span>เข้าห้องสอบ</span>
+            </Link>
+          )}
+        </div>
+
+        {/* Sticky Grade Switcher (ม.3 ศ23102 | ม.4 ศ31102) */}
+        <div className="max-w-3xl mx-auto px-3.5 sm:px-5 pb-2.5">
+          <div
+            role="tablist"
+            aria-label="เลือกระดับชั้นเรียน"
+            className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#F1F6FD] border border-[#DCEBFC]"
           >
-            <FileCheck2 className="w-3.5 h-3.5" />
-            <span>เข้าห้องสอบ</span>
-          </Link>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={!isM4}
+              onClick={() => handleSelectGrade("m3")}
+              className={`py-1.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                !isM4
+                  ? "bg-gradient-to-r from-[#0074E0] to-[#0C448D] text-white shadow-xs"
+                  : "text-[#0C448D] hover:bg-white/80"
+              }`}
+            >
+              <span>ชั้น ม.3</span>
+              <span
+                className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                  !isM4 ? "bg-white/20 text-white" : "bg-[#DCEBFC]/70 text-[#0074E0]"
+                }`}
+              >
+                ศ23102
+              </span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={isM4}
+              onClick={() => handleSelectGrade("m4")}
+              className={`py-1.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                isM4
+                  ? "bg-gradient-to-r from-[#EF1018] to-[#C92026] text-white shadow-xs"
+                  : "text-[#0C448D] hover:bg-white/80"
+              }`}
+            >
+              <span>ชั้น ม.4</span>
+              <span
+                className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                  isM4 ? "bg-white/20 text-white" : "bg-red-100 text-[#D3151D]"
+                }`}
+              >
+                ศ31102
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -237,13 +351,14 @@ export function YwClassroomClient() {
                       <span className="eq-bar h-full bg-[#EF1018]" />
                     </div>
                     <span className="text-[11px] font-bold text-[#0C448D]">
-                      {YW_CLASSROOM_CONFIG.schoolName} • {YW_CLASSROOM_CONFIG.activeExam.code}
+                      {YW_CLASSROOM_CONFIG.schoolName} •{" "}
+                      {isM4 ? YW_M4_CONFIG.code : YW_CLASSROOM_CONFIG.activeExam.code}
                     </span>
                   </div>
 
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-[#D3151D] text-[11px] font-bold">
                     <span className="w-2 h-2 rounded-full bg-[#EF1018] animate-pulse" />
-                    <span>ห้องเรียนออนไลน์</span>
+                    <span>{isM4 ? YW_M4_CONFIG.roomsLabel : "ห้องเรียนออนไลน์"}</span>
                   </span>
                 </div>
 
@@ -268,7 +383,7 @@ export function YwClassroomClient() {
                       {YW_CLASSROOM_CONFIG.department}
                     </p>
                     <h2 className="text-lg sm:text-2xl font-bold text-slate-900 leading-tight">
-                      {YW_CLASSROOM_CONFIG.activeExam.title}
+                      {isM4 ? YW_M4_CONFIG.title : YW_CLASSROOM_CONFIG.activeExam.title}
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5">
                       {YW_CLASSROOM_CONFIG.teacherName} • {YW_CLASSROOM_CONFIG.termLabel}
@@ -279,12 +394,20 @@ export function YwClassroomClient() {
                 {/* 3 Crisp Stat Pills */}
                 <div className="grid grid-cols-3 gap-2">
                   <div className="rounded-2xl bg-[#F6F9FE] border border-[#DCEBFC] px-2.5 py-2 text-center">
-                    <p className="text-sm sm:text-base font-bold text-[#0074E0]">OMR 2B</p>
-                    <p className="text-[10px] text-slate-500">สอบย่อย • กลางภาค</p>
+                    <p className="text-sm sm:text-base font-bold text-[#0074E0]">
+                      {isM4 ? "War Room" : "OMR 2B"}
+                    </p>
+                    <p className="text-[10px] text-slate-500">
+                      {isM4 ? "ลงชื่อ & วางแผน 5 ฝ่าย" : "สอบย่อย • กลางภาค"}
+                    </p>
                   </div>
                   <div className="rounded-2xl bg-[#F6F9FE] border border-[#DCEBFC] px-2.5 py-2 text-center">
-                    <p className="text-sm sm:text-base font-bold text-[#0C448D]">5 เล่ม</p>
-                    <p className="text-[10px] text-slate-500">ชีตสรุปลายมือ PDF</p>
+                    <p className="text-sm sm:text-base font-bold text-[#0C448D]">
+                      {isM4 ? "50 : 50" : "5 เล่ม"}
+                    </p>
+                    <p className="text-[10px] text-slate-500">
+                      {isM4 ? "แผน+สอบ : แสดงสด" : "ชีตสรุปลายมือ PDF"}
+                    </p>
                   </div>
                   <div className="rounded-2xl bg-red-50/70 border border-red-200 px-2.5 py-2 text-center">
                     <p className="text-sm sm:text-base font-bold text-[#EF1018]">20 คาบ</p>
@@ -292,26 +415,39 @@ export function YwClassroomClient() {
                   </div>
                 </div>
 
-                {/* Primary Exam & Score Portal CTAs */}
+                {/* Primary CTAs */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <Link
-                    href={YW_CLASSROOM_CONFIG.activeExam.href}
-                    className="btn-porcelain-blue w-full py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2"
-                  >
-                    <FileCheck2 className="w-5 h-5 shrink-0" />
-                    <span>เข้าห้องสอบออนไลน์ (OMR 2B)</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" />
-                  </Link>
-
-                  {YW_CLASSROOM_CONFIG.scorePortalUrl && (
+                  {isM4 ? (
                     <a
-                      href={YW_CLASSROOM_CONFIG.scorePortalUrl}
+                      href={YW_M4_CONFIG.warRoomUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-porcelain-blue w-full py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2"
+                    >
+                      <Users className="w-5 h-5 shrink-0" />
+                      <span>เข้า Concert War Room ม.4</span>
+                      <ExternalLink className="w-4 h-4 shrink-0" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={YW_CLASSROOM_CONFIG.activeExam.href}
+                      className="btn-porcelain-blue w-full py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2"
+                    >
+                      <FileCheck2 className="w-5 h-5 shrink-0" />
+                      <span>เข้าห้องสอบออนไลน์ (OMR 2B)</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </Link>
+                  )}
+
+                  {activeScoreUrl && (
+                    <a
+                      href={activeScoreUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#EF1018] to-[#D3151D] text-white shadow-[0_8px_20px_-6px_rgba(239,16,24,0.45)] hover:brightness-105 active:scale-[0.99] transition"
                     >
                       <Award className="w-5 h-5 shrink-0" />
-                      <span>ตรวจเช็กคะแนน</span>
+                      <span>{isM4 ? "ตรวจเช็กคะแนน ม.4" : "ตรวจเช็กคะแนน"}</span>
                       <ExternalLink className="w-4 h-4 shrink-0" />
                     </a>
                   )}
@@ -321,27 +457,53 @@ export function YwClassroomClient() {
 
             {/* 4 Modern Bento Classroom Module Cards */}
             <section className="grid grid-cols-2 gap-3">
-              <Link
-                href="/exam"
-                className="porcelain-card porcelain-bento p-4 flex flex-col justify-between gap-3 group"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0074E0] to-[#0C448D] text-white flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(0,116,224,0.45)]">
-                    <FileCheck2 className="w-5 h-5" />
+              {isM4 ? (
+                <a
+                  href={YW_M4_CONFIG.warRoomUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="porcelain-card porcelain-bento p-4 flex flex-col justify-between gap-3 group"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0074E0] to-[#0C448D] text-white flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(0,116,224,0.45)]">
+                      <Users className="w-5 h-5" />
+                    </div>
+                    <span className="px-2 py-0.5 rounded-full bg-red-50 border border-red-200 text-[#D3151D] text-[10px] font-bold">
+                      5 ฝ่าย
+                    </span>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-red-50 border border-red-200 text-[#D3151D] text-[10px] font-bold">
-                    OMR 2B
-                  </span>
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-[#0C448D] group-hover:text-[#0074E0]">
-                    ห้องสอบออนไลน์
-                  </h3>
-                  <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
-                    สอบย่อยรายเรื่อง • สอบกลางภาค • ปลายภาค
-                  </p>
-                </div>
-              </Link>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#0C448D] group-hover:text-[#0074E0]">
+                      Concert War Room
+                    </h3>
+                    <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                      ลงชื่อเลือกตำแหน่ง & วางแผนคอนเสิร์ตประจำห้อง
+                    </p>
+                  </div>
+                </a>
+              ) : (
+                <Link
+                  href="/exam"
+                  className="porcelain-card porcelain-bento p-4 flex flex-col justify-between gap-3 group"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0074E0] to-[#0C448D] text-white flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(0,116,224,0.45)]">
+                      <FileCheck2 className="w-5 h-5" />
+                    </div>
+                    <span className="px-2 py-0.5 rounded-full bg-red-50 border border-red-200 text-[#D3151D] text-[10px] font-bold">
+                      OMR 2B
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#0C448D] group-hover:text-[#0074E0]">
+                      ห้องสอบออนไลน์
+                    </h3>
+                    <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                      สอบย่อยรายเรื่อง • สอบกลางภาค • ปลายภาค
+                    </p>
+                  </div>
+                </Link>
+              )}
 
               <button
                 type="button"
@@ -353,15 +515,17 @@ export function YwClassroomClient() {
                     <BookOpen className="w-5 h-5" />
                   </div>
                   <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] border border-[#DCEBFC] text-[#0074E0] text-[10px] font-bold">
-                    5 PDF
+                    {isM4 ? `${STUDY_SHEETS_M4.length} PDF` : "5 PDF"}
                   </span>
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-[#0C448D] group-hover:text-[#0074E0]">
-                    ชีตสรุปลายมือ
+                    {isM4 ? "คู่มือ & ชีตเรียน" : "ชีตสรุปลายมือ"}
                   </h3>
                   <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
-                    เปิดอ่าน & ดาวน์โหลดชีตติวครบ 5 เรื่อง
+                    {isM4
+                      ? "คู่มือ 5 ฝ่ายคอนเสิร์ต & ชีตทฤษฎีพื้นฐาน"
+                      : "เปิดอ่าน & ดาวน์โหลดชีตติวครบ 5 เรื่อง"}
                   </p>
                 </div>
               </button>
@@ -376,15 +540,17 @@ export function YwClassroomClient() {
                     <Award className="w-5 h-5" />
                   </div>
                   <span className="px-2 py-0.5 rounded-full bg-[#F6F9FE] border border-[#DCEBFC] text-[#0C448D] text-[10px] font-bold">
-                    DATA1
+                    {isM4 ? "PDPA ม.4" : "DATA1"}
                   </span>
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-[#0C448D] group-hover:text-[#D3151D]">
-                    เช็กคะแนน & งานค้าง
+                    {isM4 ? "เช็กคะแนน ม.4" : "เช็กคะแนน & งานค้าง"}
                   </h3>
                   <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
-                    ตรวจสอบคะแนนเก็บด้วยรหัสนักเรียน 5 หลัก
+                    {isM4
+                      ? "เช็กคะแนนวางแผน • กลางภาค • สิทธิ์สอบแก้"
+                      : "ตรวจสอบคะแนนเก็บด้วยรหัสนักเรียน 5 หลัก"}
                   </p>
                 </div>
               </button>
@@ -423,7 +589,7 @@ export function YwClassroomClient() {
                 </h2>
 
                 <div className="space-y-2.5">
-                  {CLASSROOM_ANNOUNCEMENTS.map((ann) => (
+                  {activeAnnouncements.map((ann) => (
                     <div
                       key={ann.id}
                       className={`rounded-2xl border p-3.5 space-y-1 ${
@@ -464,7 +630,9 @@ export function YwClassroomClient() {
                       <span>Roadmap แผนการเรียน 20 คาบ (Course Syllabus)</span>
                     </h2>
                     <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                      สัดส่วนคะแนน 60 : 20 : 20 (รวม 100 คะแนน) • น้ำหนัก 0.5 หน่วยกิต
+                      {isM4
+                        ? "สัดส่วนคะแนน 50 : 50 (วางแผน/กลางภาค 50 : แสดงสด 50) • 0.5 หน่วยกิต"
+                        : "สัดส่วนคะแนน 60 : 20 : 20 (รวม 100 คะแนน) • น้ำหนัก 0.5 หน่วยกิต"}
                     </p>
                   </div>
                   <span className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#F6F9FE] border border-[#DCEBFC] text-[#0074E0] text-xs font-bold">
@@ -479,7 +647,7 @@ export function YwClassroomClient() {
 
                 {/* Score Ratio 4-Box Summary (Always visible — compact & useful) */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {COURSE_SCORE_BREAKDOWN.map((box) => (
+                  {activeScoreBreakdown.map((box) => (
                     <div
                       key={box.label}
                       className={`rounded-2xl border p-2.5 text-center ${
@@ -506,13 +674,19 @@ export function YwClassroomClient() {
                   <div className="space-y-3 pt-1 border-t border-[#DCEBFC]">
                     {/* Unit Filter Pills */}
                     <div className="flex items-center gap-1.5 flex-wrap pt-2">
-                      {(
-                        [
-                          { id: "all", label: "ครบ 20 คาบ" },
-                          { id: "unit1", label: "หน่วย 1 (คาบ 1–10)" },
-                          { id: "unit2", label: "หน่วย 2 (คาบ 11–15)" },
-                          { id: "unit3", label: "หน่วย 3 (คาบ 16–20)" },
-                        ] as const
+                      {(isM4
+                        ? ([
+                            { id: "all", label: "ครบ 20 คาบ" },
+                            { id: "unit1", label: "ครึ่งแรก (คาบ 1–10)" },
+                            { id: "unit2", label: "เตรียมคอนเสิร์ต (คาบ 11–15)" },
+                            { id: "unit3", label: "ซ้อมใหญ่ & แสดงสด (คาบ 16–20)" },
+                          ] as const)
+                        : ([
+                            { id: "all", label: "ครบ 20 คาบ" },
+                            { id: "unit1", label: "หน่วย 1 (คาบ 1–10)" },
+                            { id: "unit2", label: "หน่วย 2 (คาบ 11–15)" },
+                            { id: "unit3", label: "หน่วย 3 (คาบ 16–20)" },
+                          ] as const)
                       ).map((u) => (
                         <button
                           key={u.id}
@@ -605,7 +779,10 @@ export function YwClassroomClient() {
 
                 {/* Filter Pills */}
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  {(["ทั้งหมด", "ชีตสรุปกลางภาค", "ชีตปฏิบัติ", "เตรียมสอบปลายภาค"] as const).map((tab) => {
+                  {(isM4
+                    ? (["ทั้งหมด", "คู่มือคอนเสิร์ต", "ชีตสรุปกลางภาค"] as const)
+                    : (["ทั้งหมด", "ชีตสรุปกลางภาค", "ชีตปฏิบัติ", "เตรียมสอบปลายภาค"] as const)
+                  ).map((tab) => {
                     const isActive = sheetFilter === tab;
                     return (
                       <button
@@ -642,7 +819,11 @@ export function YwClassroomClient() {
                                 : "bg-[#EFF6FF] border-[#DCEBFC] text-[#0074E0]"
                             }`}
                           >
-                            {sheet.isMidtermFocus ? "ออกสอบกลางภาค" : sheet.type}
+                            {sheet.type === "คู่มือคอนเสิร์ต"
+                              ? "คู่มือหลัก ม.4"
+                              : sheet.isMidtermFocus
+                              ? "ออกสอบกลางภาค"
+                              : sheet.type}
                           </span>
                           <span className="text-[10px] font-semibold text-slate-500">
                             {sheet.unit} • {sheet.sizeLabel}
@@ -720,10 +901,14 @@ export function YwClassroomClient() {
                 </div>
                 <div>
                   <h2 className="text-base sm:text-lg font-bold text-[#0C448D]">
-                    ระบบตรวจสอบคะแนน & งานค้างด้วยตนเอง
+                    {isM4
+                      ? "ระบบตรวจสอบคะแนนส่วนตัว ม.4 (ศ31102)"
+                      : "ระบบตรวจสอบคะแนน & งานค้างด้วยตนเอง"}
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-                    เชื่อมต่อสมุดคะแนนกลาง (DATA1 • Y.W. Band Life) โรงเรียนหาดใหญ่วิทยาลัย
+                    {isM4
+                      ? "เชื่อมต่อสมุดคะแนนกลาง Gradebook 100 คะแนน (ม.4/6 – ม.4/10) • มาตรฐาน PDPA 100%"
+                      : "เชื่อมต่อสมุดคะแนนกลาง (DATA1 • Y.W. Band Life) โรงเรียนหาดใหญ่วิทยาลัย"}
                   </p>
                 </div>
               </div>
@@ -731,21 +916,34 @@ export function YwClassroomClient() {
               <div className="rounded-2xl bg-[#F6F9FE] border border-[#DCEBFC] p-4 space-y-2 text-xs text-slate-700">
                 <p className="font-bold text-[#0C448D]">📌 ขั้นตอนตรวจสอบคะแนนของตนเอง:</p>
                 <ol className="list-decimal pl-4 space-y-1 leading-relaxed">
-                  <li>เตรียม <b>รหัสนักเรียน 5 หลัก</b> และรหัสผ่าน/เบอร์โทรศัพท์ที่ลงทะเบียนไว้</li>
-                  <li>ตรวจสอบสถานะการส่งงานครบ 15 คาบ และคะแนนสอบกลางภาค/ปลายภาค</li>
-                  <li>หากพบงานค้าง สามารถตามส่งและตรวจสอบสถานะอัปเดตได้ทันที</li>
+                  <li>เตรียม <b>รหัสนักเรียน 5 หลัก</b> และเบอร์โทรศัพท์ที่ลงทะเบียนไว้กับโรงเรียน</li>
+                  {isM4 ? (
+                    <>
+                      <li>ตรวจสอบคะแนนครบ 4 ส่วน: วางแผน War Room (30) • กลางภาค (20) • แสดงสดรายฝ่าย (30) • ภาพรวมห้อง (20)</li>
+                      <li>ดูสิทธิ์การปรับพัฒนาคะแนนสอบกลางภาคตามเกณฑ์ ญ.ว. (เพดาน 60% / 70% / 80%) ได้ทันทีในหน้าเดียว</li>
+                    </>
+                  ) : (
+                    <>
+                      <li>ตรวจสอบสถานะการส่งงานครบ 15 คาบ และคะแนนสอบกลางภาค/ปลายภาค</li>
+                      <li>หากพบงานค้าง สามารถตามส่งและตรวจสอบสถานะอัปเดตได้ทันที</li>
+                    </>
+                  )}
                 </ol>
               </div>
 
-              {YW_CLASSROOM_CONFIG.scorePortalUrl ? (
+              {activeScoreUrl ? (
                 <a
-                  href={YW_CLASSROOM_CONFIG.scorePortalUrl}
+                  href={activeScoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-porcelain-blue w-full py-3.5 px-5 rounded-2xl font-bold text-sm inline-flex items-center justify-center gap-2"
                 >
                   <ExternalLink className="w-4 h-4" />
-                  <span>เปิดระบบตรวจคะแนน (Y.W. Band Life)</span>
+                  <span>
+                    {isM4
+                      ? "เปิดระบบตรวจคะแนน ม.4 (ศ31102)"
+                      : "เปิดระบบตรวจคะแนน (Y.W. Band Life)"}
+                  </span>
                 </a>
               ) : (
                 <div className="rounded-2xl bg-red-50/75 border border-red-200 p-4 text-xs text-[#D3151D] space-y-1">
