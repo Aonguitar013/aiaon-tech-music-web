@@ -775,12 +775,25 @@ export function getServerOmrQuestions(examSlug?: string): OmrQuestion[] {
   return SERVER_QUESTION_BANKS[normalized] ?? SERVER_OMR_QUESTIONS;
 }
 
+// Per-classroom passcodes for M.3 (ศ23102) Midterm 2/2569 — rotated 2026-12-28 (retired "MUS302")
+const DEFAULT_M3_ROOM_CODES: Record<string, string> = {
+  "ม.3/1": "YW742",
+  "ม.3/2": "YW518",
+  "ม.3/3": "YW863",
+  "ม.3/4": "YW295",
+  "ม.3/5": "YW639",
+  "ม.3/6": "YW481",
+  "ม.3/7": "YW924",
+};
+const DEFAULT_M3_FALLBACK_CODE = "YW576";
+
 /**
  * Validates room passcode on the server (supports Multi-Exam without affecting M.3).
  * For m3-music (default):
  *   1) EXAM_LOCKED="true" -> closes exam room completely
- *   2) EXAM_ROOM_CODES="ม.3/1:3019,ม.3/2:3025" -> per-classroom passcodes
- *   3) EXAM_ROOM_CODE="YW302" -> single active passcode (defaults to "MUS302")
+ *   2) EXAM_ROOM_CODES="ม.3/1:3019,ม.3/2:3025" -> per-classroom passcodes override
+ *   3) EXAM_ROOM_CODE="YW302" -> single active passcode override (ignores retired "MUS302")
+ *   4) DEFAULT_M3_ROOM_CODES -> built-in per-classroom passcodes for ม.3/1–ม.3/7 (fallback "YW576")
  * For m2-talent:
  *   1) EXAM_M2_TALENT_LOCKED="true" -> closes only M.2 Talent exam room
  *   2) EXAM_M2_TALENT_ROOM_CODE -> single active passcode (defaults to "YW210")
@@ -834,7 +847,7 @@ export function verifyExamPasscode(
     };
   }
 
-  // Optional per-classroom passcodes: e.g. "ม.3/1:3019,ม.3/2:3025"
+  // Optional per-classroom passcodes from Vercel Env: e.g. "ม.3/1:3019,ม.3/2:3025"
   const perRoomRaw = process.env.EXAM_ROOM_CODES?.trim();
   if (perRoomRaw) {
     const map: Record<string, string> = {};
@@ -855,11 +868,24 @@ export function verifyExamPasscode(
     }
   }
 
-  const expectedCode = (process.env.EXAM_ROOM_CODE?.trim() || "MUS302").toUpperCase();
-  if (normalizedInput !== expectedCode) {
+  // Optional single-code override from Vercel Env (ignore retired "MUS302")
+  const envSingleCode = process.env.EXAM_ROOM_CODE?.trim().toUpperCase();
+  if (envSingleCode && envSingleCode !== "MUS302") {
+    if (normalizedInput === envSingleCode) {
+      return { allowed: true };
+    }
     return {
       allowed: false,
       error: "รหัสเข้าห้องสอบไม่ถูกต้อง กรุณารอรหัสจากครูผู้สอนหน้าห้อง",
+    };
+  }
+
+  // Built-in per-classroom passcodes for ม.3/1–ม.3/7 (fallback for other rooms)
+  const expectedCode = (DEFAULT_M3_ROOM_CODES[classroom] || DEFAULT_M3_FALLBACK_CODE).toUpperCase();
+  if (normalizedInput !== expectedCode) {
+    return {
+      allowed: false,
+      error: `รหัสเข้าห้องสอบของห้อง ${classroom} ไม่ถูกต้อง กรุณาตรวจสอบรหัสจากครูผู้สอนหน้าห้อง`,
     };
   }
 
