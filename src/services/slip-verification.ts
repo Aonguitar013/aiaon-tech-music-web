@@ -132,6 +132,28 @@ export const INSTANT_DELIVERY_LINKS: Record<string, string> = {
   "MUS-ED01": "https://drive.google.com/drive/folders/1VkIdyhYaRJv_0n-a0k8ZkovpvavtlH9M",
   "MUS-AC02": "https://drive.google.com/drive/folders/1JufKdUG1qnPHzja7G0oygAzU-dnZRcBs",
   "MUS-AC01": "https://drive.google.com/drive/folders/1BdHU6WEWipbg5o1PN9PP_l8XBNLqrSwP",
+
+  // 06_SCHOOL_PRO_SYSTEMS & 07_AI_OS_AND_AUTOMATION (20-Systems Catalog — run 00_GAS_AUTO_SHARE_AND_EXPORT_LINKS.gs to replace with direct GDrive folder URLs)
+  "DEV-CSS3D-01": "https://www.aiaon.tech/digital-vault?delivery_sku=DEV-CSS3D-01#aiaon-20-systems-vault",
+  "SCH-WPA-01": "https://www.aiaon.tech/teacher-prep?delivery_sku=SCH-WPA-01#aiaon-20-systems-vault",
+  "SCH-GEAR-01": "https://www.aiaon.tech/music-templates?delivery_sku=SCH-GEAR-01#aiaon-20-systems-vault",
+  "SCH-MQUEST-01": "https://www.aiaon.tech/music-templates?delivery_sku=SCH-MQUEST-01#aiaon-20-systems-vault",
+  "SCH-HUB-01": "https://www.aiaon.tech/teacher-prep?delivery_sku=SCH-HUB-01#aiaon-20-systems-vault",
+  "SCH-FLEET-01": "https://www.aiaon.tech/digital-vault?delivery_sku=SCH-FLEET-01#aiaon-20-systems-vault",
+  "SCH-TEACH-01": "https://www.aiaon.tech/teacher-prep?delivery_sku=SCH-TEACH-01#aiaon-20-systems-vault",
+  "SCH-SNOTE-01": "https://www.aiaon.tech/teacher-prep?delivery_sku=SCH-SNOTE-01#aiaon-20-systems-vault",
+  "AIOS-VALLEY-01": "https://www.aiaon.tech/ai-caretaker?delivery_sku=AIOS-VALLEY-01#aiaon-20-systems-vault",
+  "AUTO-CMD-01": "https://www.aiaon.tech/ai-caretaker?delivery_sku=AUTO-CMD-01#aiaon-20-systems-vault",
+  "AIOS-TGCHK-01": "https://www.aiaon.tech/ai-caretaker?delivery_sku=AIOS-TGCHK-01#aiaon-20-systems-vault",
+  "AIOS-TGCOP-01": "https://www.aiaon.tech/ai-caretaker?delivery_sku=AIOS-TGCOP-01#aiaon-20-systems-vault",
+  "AIOS-MEM3-01": "https://www.aiaon.tech/ai-caretaker?delivery_sku=AIOS-MEM3-01#aiaon-20-systems-vault",
+  "AIOS-RADAR-01": "https://www.aiaon.tech/ai-caretaker?delivery_sku=AIOS-RADAR-01#aiaon-20-systems-vault",
+  "AIOS-SYNC-01": "https://www.aiaon.tech/ai-caretaker?delivery_sku=AIOS-SYNC-01#aiaon-20-systems-vault",
+  "PRO-LINEW-01": "https://www.aiaon.tech/ai-caretaker?delivery_sku=PRO-LINEW-01#aiaon-20-systems-vault",
+  "PRO-SUNO-01": "https://www.aiaon.tech/music-store?delivery_sku=PRO-SUNO-01#aiaon-20-systems-vault",
+  "PRO-VID-01": "https://www.aiaon.tech/saas?delivery_sku=PRO-VID-01#aiaon-20-systems-vault",
+  "PRO-OMNI-01": "https://www.aiaon.tech/saas?delivery_sku=PRO-OMNI-01#aiaon-20-systems-vault",
+  "PRO-QUANT-01": "https://www.aiaon.tech/saas?delivery_sku=PRO-QUANT-01#aiaon-20-systems-vault",
 };
 
 export function findInstantDownloadLink(title: string): string | null {

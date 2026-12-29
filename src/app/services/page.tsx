@@ -1,4 +1,5 @@
 import { ServicesView } from "@/components/services/ServicesView";
+import { Systems20ShowcaseSection } from "@/components/catalog/Systems20ShowcaseSection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -24,5 +25,13 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  return <ServicesView />;
+  return (
+    <>
+      <ServicesView />
+      <Systems20ShowcaseSection
+        pagePath="/services"
+        sectionTitle="ระบบ High-Ticket พร้อมติดตั้งสำหรับองค์กรและธุรกิจ (VIP Setup)"
+      />
+    </>
+  );
 }

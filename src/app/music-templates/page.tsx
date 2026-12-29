@@ -1,4 +1,5 @@
 import { MusicStoreView } from "@/components/music-store/MusicStoreView";
+import { Systems20ShowcaseSection } from "@/components/catalog/Systems20ShowcaseSection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -8,5 +9,13 @@ export const metadata: Metadata = {
 };
 
 export default function MusicTemplatesPage() {
-  return <MusicStoreView />;
+  return (
+    <>
+      <MusicStoreView />
+      <Systems20ShowcaseSection
+        pagePath="/music-templates"
+        sectionTitle="ชุดระบบ & เทมเพลตสำหรับห้องเรียนดนตรีและวงดนตรีโรงเรียน"
+      />
+    </>
+  );
 }

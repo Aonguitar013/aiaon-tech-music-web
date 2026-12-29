@@ -1,5 +1,6 @@
 import { createClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
+import { Systems20ShowcaseSection } from "@/components/catalog/Systems20ShowcaseSection";
 
 export const metadata = {
   title: "Manus AI Slide Presentation | TechxMusic",
@@ -49,6 +50,11 @@ export default async function PresentationPage() {
       <div className="mt-8 text-center text-slate-500 font-prompt text-xs">
         <p>iAonTechxMusic Ecosystem · Powered by Manus AI</p>
       </div>
+
+      <Systems20ShowcaseSection
+        pagePath="/presentation"
+        sectionTitle="เทมเพลตเว็บสไลด์ประเมิน ว.PA แบบโค้ด (Interactive Web Deck)"
+      />
     </div>
   );
 }

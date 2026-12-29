@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Systems20ShowcaseSection } from "@/components/catalog/Systems20ShowcaseSection";
 
 export const metadata: Metadata = {
   title: "ระบบบันทึกข้อมูลการใช้ยานพาหนะ | Hatyaiwittayalai School",
@@ -77,6 +78,11 @@ export default function VehicleLogPage() {
       <div className="mt-8 text-center text-slate-500 text-xs">
         <p>iAonTechxMusic Ecosystem · Powered by Google Apps Script</p>
       </div>
+
+      <Systems20ShowcaseSection
+        pagePath="/vehicle-log"
+        sectionTitle="ชุดระบบยานพาหนะ & แจ้งซ่อมครบวงจร 4 ระบบสำหรับโรงเรียน (DIY / VIP Setup)"
+      />
     </div>
   );
 }

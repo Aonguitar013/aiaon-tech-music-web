@@ -3,6 +3,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { DigitalVaultView } from "@/components/digital-vault/DigitalVaultView";
+import { Systems20ShowcaseSection } from "@/components/catalog/Systems20ShowcaseSection";
 import { transformDigitalVaultProducts } from "@/config/catalogVisibility";
 
 // Cache the public catalog on Vercel Edge CDN (ISR) so navigation is instant (0ms)
@@ -59,6 +60,10 @@ export default async function DigitalVaultPage() {
   return (
     <PillarThemeWrapper pillar="tech">
       <DigitalVaultView initialProducts={universalProducts} />
+      <Systems20ShowcaseSection
+        pagePath="/digital-vault"
+        sectionTitle="คลังระบบอัตโนมัติ & ชุดโค้ดพร้อมใช้รุ่นใหม่ (Digital Vault Pro)"
+      />
     </PillarThemeWrapper>
   );
 }

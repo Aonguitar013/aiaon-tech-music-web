@@ -1,4 +1,5 @@
 import { AICaretakerView } from "@/components/services/AICaretakerView";
+import { Systems20ShowcaseSection } from "@/components/catalog/Systems20ShowcaseSection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -24,5 +25,13 @@ export const metadata: Metadata = {
 };
 
 export default function AICaretakerPage() {
-  return <AICaretakerView />;
+  return (
+    <>
+      <AICaretakerView />
+      <Systems20ShowcaseSection
+        pagePath="/ai-caretaker"
+        sectionTitle="คลังระบบ AI Agents, Bots & Personal OS พร้อมติดตั้ง (DIY / VIP Setup)"
+      />
+    </>
+  );
 }

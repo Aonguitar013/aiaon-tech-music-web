@@ -1,4 +1,5 @@
 import { TeacherPrepView } from "@/components/prep/TeacherPrepView";
+import { Systems20ShowcaseSection } from "@/components/catalog/Systems20ShowcaseSection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -25,5 +26,13 @@ export const metadata: Metadata = {
 };
 
 export default function TeacherPrepPage() {
-  return <TeacherPrepView />;
+  return (
+    <>
+      <TeacherPrepView />
+      <Systems20ShowcaseSection
+        pagePath="/teacher-prep"
+        sectionTitle="ชุดระบบช่วยสอน, สไลด์ ว.PA & เครื่องมือครูมืออาชีพ (DIY / VIP Setup)"
+      />
+    </>
+  );
 }

@@ -1,5 +1,6 @@
 import { PillarThemeWrapper } from "@/components/layout/PillarThemeWrapper";
 import { MusicStoreView } from "@/components/music-store/MusicStoreView";
+import { Systems20ShowcaseSection } from "@/components/catalog/Systems20ShowcaseSection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -24,5 +25,13 @@ export const metadata: Metadata = {
 };
 
 export default function MusicStorePage() {
-  return <PillarThemeWrapper pillar="audio"><MusicStoreView /></PillarThemeWrapper>;
+  return (
+    <PillarThemeWrapper pillar="audio">
+      <MusicStoreView />
+      <Systems20ShowcaseSection
+        pagePath="/music-store"
+        sectionTitle="เครื่องมือ AI สร้างเพลง & ออโตเมชันสำหรับสายดนตรี"
+      />
+    </PillarThemeWrapper>
+  );
 }
