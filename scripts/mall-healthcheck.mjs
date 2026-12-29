@@ -27,10 +27,14 @@
  *   SKIP_BROWSER               (set "1" to skip Layer 3 Playwright)
  */
 
+import dns from "node:dns";
 import fs from "node:fs";
 import path from "node:path";
 import tls from "node:tls";
 import { performance } from "node:perf_hooks";
+
+// Prefer IPv4 first on GitHub Actions / Node 22 runners to avoid IPv6 ETIMEDOUT to api.telegram.org
+dns.setDefaultResultOrder("ipv4first");
 
 const SITE_URL = (process.env.SITE_URL || "https://www.aiaon.tech").replace(/\/+$/, "");
 const SONGCRAFT_URL = "https://songcraft.aiaon.tech";
@@ -944,22 +948,44 @@ async function sendTelegramReport(summary) {
     return;
   }
 
-  const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      chat_id: TELEGRAM_CHAT_ID,
-      text: summary.telegramHtml,
-      parse_mode: "HTML",
-      disable_web_page_preview: true,
-    }),
-  });
-
-  if (!res.ok) {
-    const errText = await res.text().catch(() => "");
-    console.error(`❌ ส่ง Telegram ไม่สำเร็จ (HTTP ${res.status}): ${errText}`);
-  } else {
-    console.log("✅ ส่งรายงานสรุปเข้า Telegram สำเร็จ!");
+  let sent = false;
+  let lastErr = "";
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const { res, error } = await fetchWithTimeout(
+        `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: summary.telegramHtml,
+            parse_mode: "HTML",
+            disable_web_page_preview: true,
+          }),
+        },
+        20000
+      );
+      if (error || !res) {
+        lastErr = error || "No response";
+      } else if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        lastErr = `HTTP ${res.status}: ${errText}`;
+      } else {
+        sent = true;
+        console.log(`✅ ส่งรายงานสรุปเข้า Telegram สำเร็จ! (รอบที่ ${attempt})`);
+        break;
+      }
+    } catch (err) {
+      lastErr = String(err?.message || err);
+    }
+    if (attempt < 3) {
+      console.log(`⏳ ส่ง Telegram รอบที่ ${attempt} ไม่สำเร็จ (${lastErr}) — ลองใหม่ใน 3 วินาที...`);
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+  }
+  if (!sent) {
+    console.error(`❌ ส่ง Telegram ไม่สำเร็จหลังลองครบ 3 รอบ: ${lastErr}`);
   }
 
   for (const imgPath of results.screenshots.slice(0, 3)) {

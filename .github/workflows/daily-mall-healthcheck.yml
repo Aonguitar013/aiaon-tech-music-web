@@ -36,6 +36,7 @@ jobs:
 
       - name: Run 4-Layer Mall Healthcheck + CEO Digest
         env:
+          NODE_OPTIONS: "--dns-result-order=ipv4first"
           SITE_URL: ${{ github.event.inputs.site_url || 'https://www.aiaon.tech' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
