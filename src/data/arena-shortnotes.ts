@@ -1,7 +1,9 @@
+import { ARENA_SHORTNOTE_VOLUMES } from "./arena-shortnotes-volumes";
+
 export type ShortNoteArenaSlug = "directorpro" | "gorporpro" | "icpro" | "krurank" | "kurupro" | "m1pro" | "m4pro" | "omsinpro" | "policepro" | "sobtongtin" | "tgatpro";
 
 export interface ArenaShortNoteConfig {
-  slug: ShortNoteArenaSlug;
+  slug: string;
   shortnoteId: string;
   arenaName: string;
   arenaUrl: string;
@@ -639,8 +641,11 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
 
 export function getShortNoteConfig(slug: string | null | undefined): ArenaShortNoteConfig | null {
   if (!slug) return null;
-  const key = slug.trim().toLowerCase() as ShortNoteArenaSlug;
-  return ARENA_SHORTNOTES[key] || null;
+  const key = slug.trim().toLowerCase();
+  if (key in ARENA_SHORTNOTES) {
+    return ARENA_SHORTNOTES[key as ShortNoteArenaSlug];
+  }
+  return ARENA_SHORTNOTE_VOLUMES[key] || null;
 }
 
 export function isShortNoteUnlockedInStats(
@@ -648,7 +653,8 @@ export function isShortNoteUnlockedInStats(
   shortnoteId: string
 ): boolean {
   if (!stats || typeof stats !== "object") return false;
-  if (stats.unlocked_shortnote === true) return true;
+  // Legacy single-volume flag only unlocks Vol.1 so Vol.2/Vol.3 remain properly gated
+  if (stats.unlocked_shortnote === true && shortnoteId.endsWith("_vol1")) return true;
   const map = stats.unlocked_shortnotes;
   if (map && typeof map === "object" && !Array.isArray(map)) {
     const entry = (map as Record<string, unknown>)[shortnoteId];

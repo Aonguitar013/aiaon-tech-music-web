@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { ArenaShortNoteConfig } from "@/data/arena-shortnotes";
+import { getRelatedShortNoteVolumes } from "@/data/arena-shortnotes-volumes";
 
 interface ShortNoteStatusPayload {
   ok: boolean;
@@ -254,6 +255,7 @@ export function ArenaShortNoteShowcase({
   });
 
   const activePage = allPages[activePreviewIdx] || allPages[0];
+  const relatedVolumes = getRelatedShortNoteVolumes(initialConfig.slug);
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#0F172A] overflow-x-hidden pb-16">
@@ -297,6 +299,45 @@ export function ArenaShortNoteShowcase({
       </header>
 
       <main className="max-w-4xl mx-auto px-4 pt-6 sm:pt-8 space-y-6">
+        {/* Multi-Volume Series Switcher (Vol.1 / Vol.2 / Vol.3) */}
+        {relatedVolumes.length > 1 && (
+          <nav
+            aria-label="เลือกเล่มชีตสรุปลายมือ"
+            className="flex flex-wrap items-center gap-2 bg-white rounded-2xl border border-[#E2E8F0] p-2 shadow-sm"
+          >
+            <span className="text-[11px] font-extrabold text-[#64748B] px-2">
+              📚 ชุด {initialConfig.arenaName} ({relatedVolumes.length} เล่ม):
+            </span>
+            {relatedVolumes.map((vol) => {
+              const isCurrent = vol.slug === initialConfig.slug.toLowerCase();
+              return (
+                <Link
+                  key={vol.slug}
+                  href={`/arenas/${vol.slug}/shortnote`}
+                  style={
+                    isCurrent
+                      ? {
+                          backgroundColor: initialConfig.accentColor,
+                          borderColor: initialConfig.accentColor,
+                        }
+                      : undefined
+                  }
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all ${
+                    isCurrent
+                      ? "text-white shadow-sm"
+                      : "bg-[#F8FAFC] border-[#E2E8F0] text-[#334155] hover:bg-[#F1F5F9]"
+                  }`}
+                >
+                  <span className="font-extrabold">{vol.volLabel}</span>
+                  <span className={isCurrent ? "text-white/90" : "text-[#64748B]"}>
+                    • {vol.shortLabel}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+        )}
+
         {/* Hero Card */}
         <section className="bg-white rounded-3xl border border-[#E2E8F0] shadow-sm p-5 sm:p-7">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 justify-between">

@@ -32,6 +32,10 @@ import {
   getShortNoteConfig,
 } from "@/data/arena-shortnotes";
 import {
+  ARENA_SHORTNOTE_VOLUMES,
+  getRelatedShortNoteVolumes,
+} from "@/data/arena-shortnotes-volumes";
+import {
   ARENA_EXAM_SCHEDULES,
   computeBangkokCountdown,
 } from "@/data/examCountdownCalendar";
@@ -68,6 +72,8 @@ export function ArenasHubClient() {
   }, []);
 
   const totalShortNotes = Object.keys(ARENA_SHORTNOTES).length;
+  const totalShortNoteVolumes =
+    totalShortNotes + Object.keys(ARENA_SHORTNOTE_VOLUMES).length;
   const totalArenas = EXAM_ARENAS_CATALOG.length;
   const totalQuestions = useMemo(
     () => EXAM_ARENAS_CATALOG.reduce((sum, a) => sum + a.questionCount, 0),
@@ -442,7 +448,7 @@ export function ArenasHubClient() {
                     <div className="min-w-0 flex-1 space-y-0.5">
                       <div className="inline-flex items-center gap-1 text-[11px] font-bold text-[#9A3412]">
                         <BookOpen className="w-3.5 h-3.5" />
-                        ชีตสรุปลายมือสมุดสันห่วง GoodNotes (มีแล้ว {totalShortNotes} สนาม!)
+                        ชีตสรุปลายมือสมุดสันห่วง GoodNotes (ครบ {totalShortNotes} สนาม • {totalShortNoteVolumes} เล่ม!)
                       </div>
                       <div className="text-xs font-bold text-[#0F172A] truncate">
                         {heroDeckShortNote
@@ -705,15 +711,20 @@ export function ArenasHubClient() {
                         <span className="px-2.5 py-1 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] font-bold text-[#1E293B]">
                           ⚔️ ดวล AI &amp; เพื่อน
                         </span>
-                        {arenaShortNote && (
-                          <button
-                            type="button"
-                            onClick={() => setPreviewArena(arena)}
-                            className="px-2.5 py-1 rounded-xl bg-[#FFF7ED] hover:bg-[#FFEDD5] border border-[#FED7AA] text-[11px] font-bold text-[#9A3412] transition-colors cursor-pointer"
-                          >
-                            📒 มีชีตสรุปลายมือ {arenaShortNote.pagesCount} หน้า
-                          </button>
-                        )}
+                        {arenaShortNote && (() => {
+                          const arenaVolumes = getRelatedShortNoteVolumes(arena.id);
+                          return (
+                            <button
+                              type="button"
+                              onClick={() => setPreviewArena(arena)}
+                              className="px-2.5 py-1 rounded-xl bg-[#FFF7ED] hover:bg-[#FFEDD5] border border-[#FED7AA] text-[11px] font-bold text-[#9A3412] transition-colors cursor-pointer"
+                            >
+                              {arenaVolumes.length > 1
+                                ? `📒 ชีตสรุปครบชุด ${arenaVolumes.length} เล่ม (Vol.1–${arenaVolumes.length})`
+                                : `📒 มีชีตสรุปลายมือ ${arenaShortNote.pagesCount} หน้า`}
+                            </button>
+                          );
+                        })()}
                       </div>
 
                       {/* 3. Pain-Point Hook */}
@@ -738,35 +749,56 @@ export function ArenasHubClient() {
                       </ul>
 
                       {/* Optional Real ShortNote Mini Strip on Cards that have ShortNotes */}
-                      {arenaShortNote && (
-                        <button
-                          type="button"
-                          onClick={() => setPreviewArena(arena)}
-                          className="w-full rounded-2xl bg-[#FFF7ED]/70 hover:bg-[#FFF7ED] border border-[#FED7AA] p-2.5 flex items-center gap-3 text-left transition-colors cursor-pointer"
-                        >
-                          <img
-                            src={arenaShortNote.previewImages[0]}
-                            alt={`ตัวอย่างชีตสรุปลายมือ ${arena.name}`}
-                            loading="lazy"
-                            className="w-10 h-14 rounded-lg object-cover object-top border border-[#FDBA74] bg-white shrink-0"
-                          />
-                          <div className="min-w-0 flex-1">
-                            <div className="text-xs font-bold text-[#9A3412] truncate">
-                              📒 {arenaShortNote.shortTitle}
-                            </div>
-                            <div className="text-[11px] text-[#475569]">
-                              GoodNotes Ready • ปกติ{" "}
-                              {arenaShortNote.standardPriceThb}฿ / PRO เหลือ{" "}
-                              <strong className="text-[#C2410C]">
-                                {arenaShortNote.proPriceThb}฿
-                              </strong>
-                            </div>
+                      {arenaShortNote && (() => {
+                        const arenaVolumes = getRelatedShortNoteVolumes(arena.id);
+                        return (
+                          <div className="space-y-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setPreviewArena(arena)}
+                              className="w-full rounded-2xl bg-[#FFF7ED]/70 hover:bg-[#FFF7ED] border border-[#FED7AA] p-2.5 flex items-center gap-3 text-left transition-colors cursor-pointer"
+                            >
+                              <img
+                                src={arenaShortNote.previewImages[0]}
+                                alt={`ตัวอย่างชีตสรุปลายมือ ${arena.name}`}
+                                loading="lazy"
+                                className="w-10 h-14 rounded-lg object-cover object-top border border-[#FDBA74] bg-white shrink-0"
+                              />
+                              <div className="min-w-0 flex-1">
+                                <div className="text-xs font-bold text-[#9A3412] truncate">
+                                  📒 {arenaShortNote.shortTitle}
+                                </div>
+                                <div className="text-[11px] text-[#475569]">
+                                  GoodNotes Ready • ปกติ{" "}
+                                  {arenaShortNote.standardPriceThb}฿ / PRO เหลือ{" "}
+                                  <strong className="text-[#C2410C]">
+                                    {arenaShortNote.proPriceThb}฿
+                                  </strong>
+                                </div>
+                              </div>
+                              <span className="text-xs font-bold text-[#9A3412] whitespace-nowrap shrink-0">
+                                ดูตัวอย่าง →
+                              </span>
+                            </button>
+                            {arenaVolumes.length > 1 && (
+                              <div className="flex flex-wrap gap-1.5">
+                                {arenaVolumes.map((vol) => (
+                                  <Link
+                                    key={vol.slug}
+                                    href={`/arenas/${vol.slug}/shortnote`}
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white hover:bg-[#FFF7ED] border border-[#FED7AA] text-[11px] font-bold text-[#9A3412] transition-colors"
+                                  >
+                                    <span>{vol.volLabel}</span>
+                                    <span className="text-[#64748B] font-medium">
+                                      • {vol.shortLabel}
+                                    </span>
+                                  </Link>
+                                ))}
+                              </div>
+                            )}
                           </div>
-                          <span className="text-xs font-bold text-[#9A3412] whitespace-nowrap shrink-0">
-                            ดูตัวอย่าง →
-                          </span>
-                        </button>
-                      )}
+                        );
+                      })()}
 
                       {/* 5. Mascot Tutor Tag */}
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
