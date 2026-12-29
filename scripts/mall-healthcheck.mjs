@@ -1,19 +1,30 @@
 #!/usr/bin/env node
 /**
- * 🏬 AiAon Tech — 05:00 AM Mall Opening Healthcheck (4-Layer Inspector)
- * ---------------------------------------------------------------------
- * Layer 1: Uptime, Latency & SSL (All Storefront Pages + 11 Exam Arenas + SongCraft + Brand Kit)
- * Layer 2: Backend & Integrations (LINE OA Webhook & Bot API, Supabase DB, Social Webhooks, Render Poller)
- * Layer 3: Real Browser Menu & Modal Audit (Playwright Desktop 1440px + Mobile 390px)
- * Layer 4: Executive Morning Report -> Telegram (@AiAonhub_bot) + Screenshot on Failure
+ * 🏬 AiAon Tech — 05:00 AM Mall Opening Healthcheck V2.0 (4-Layer Inspector + CEO Digest)
+ * --------------------------------------------------------------------------------------
+ * Layer 1: Uptime, Latency & SSL (32 Storefront Pages + 11 Exam Arenas + SongCraft + Brand Kit)
+ * Layer 2: Revenue & Integrations
+ *          - LINE OA Webhook & Bot API (/v2/bot/info) + LINE Login OAuth (/api/auth/line/start)
+ *          - SlipOK Quota API (0-credit free check + low-quota alert < 20)
+ *          - Gemini AI Key Check (0-token free models check)
+ *          - 11 Exam Arenas Questions APIs + Shortnote Delivery Status API
+ *          - Supabase DB Health + 24h CEO Digest (Paid Slips + New Users per Arena)
+ *          - 4 Social Webhooks (YT/TT/FB/IG) + Render 24/7 Poller + Y.W. Exam GAS Webhook
+ * Layer 3: Real Browser Menu, Storefront Shelf & LINE Modal Audit (Playwright Desktop + Mobile)
+ * Layer 4: Single Executive Morning Report -> Telegram (@AiAonhub_bot) + Failure Screenshots
  *
- * Environment Variables (Zero Hardcoded Secrets):
+ * Environment Variables (Zero Hardcoded Secrets — injected via GitHub Repository Secrets):
  *   SITE_URL                   (default: https://www.aiaon.tech)
- *   TELEGRAM_BOT_TOKEN         (optional locally; required in GitHub Actions for Telegram alert)
- *   TELEGRAM_CHAT_ID           (optional locally; required in GitHub Actions for Telegram alert)
- *   LINE_CHANNEL_ACCESS_TOKEN  (optional; enables live LINE Messaging API /v2/bot/info check)
- *   SKIP_BROWSER               (set "1" to run Layers 1, 2, 4 only)
- *   GITHUB_SERVER_URL / GITHUB_REPOSITORY / GITHUB_RUN_ID (auto-provided by GitHub Actions)
+ *   TELEGRAM_BOT_TOKEN         (Telegram @AiAonhub_bot token)
+ *   TELEGRAM_CHAT_ID           (Kru Aon Telegram chat ID)
+ *   LINE_CHANNEL_ACCESS_TOKEN  (LINE OA @deu6776s channel access token)
+ *   SLIPOK_BRANCH_ID           (SlipOK branch ID for free quota check)
+ *   SLIPOK_API_KEY             (SlipOK API key for free quota check)
+ *   GEMINI_API_KEY             (Gemini API key for 0-token models check)
+ *   SUPABASE_URL               (Supabase project URL for 24h CEO Digest)
+ *   SUPABASE_SERVICE_ROLE_KEY  (Supabase service role key for read-only 24h CEO Digest)
+ *   EXAM_GAS_WEBHOOK_URL       (Optional: Y.W. Classroom Google Apps Script webhook URL)
+ *   SKIP_BROWSER               (set "1" to skip Layer 3 Playwright)
  */
 
 import fs from "node:fs";
@@ -28,6 +39,12 @@ const RENDER_POLLER_URL = "https://aiaon-tech-music-web.onrender.com";
 const TELEGRAM_BOT_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || "").trim();
 const TELEGRAM_CHAT_ID = (process.env.TELEGRAM_CHAT_ID || "").trim();
 const LINE_CHANNEL_ACCESS_TOKEN = (process.env.LINE_CHANNEL_ACCESS_TOKEN || "").trim();
+const SLIPOK_BRANCH_ID = (process.env.SLIPOK_BRANCH_ID || "").trim();
+const SLIPOK_API_KEY = (process.env.SLIPOK_API_KEY || "").trim();
+const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || "").trim();
+const SUPABASE_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim().replace(/\/+$/, "");
+const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+const EXAM_GAS_WEBHOOK_URL = (process.env.EXAM_GAS_WEBHOOK_URL || "").trim();
 const SKIP_BROWSER = process.env.SKIP_BROWSER === "1";
 
 const ARTIFACT_DIR = path.resolve(process.cwd(), "healthcheck-artifacts");
@@ -35,10 +52,24 @@ fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
 
 const REQUEST_TIMEOUT_MS = 15000;
 const SLOW_THRESHOLD_MS = 4000;
+const SLIPOK_LOW_QUOTA_THRESHOLD = 20;
+
+const EXAM_ARENAS = [
+  { slug: "krurank", label: "KruRank", path: "/KruRank", table: "krurank_profiles" },
+  { slug: "tgatpro", label: "TGATPro", path: "/TGATPro", table: "tgatpro_profiles" },
+  { slug: "kurupro", label: "KuruPro", path: "/KuruPro", table: "kurupro_profiles" },
+  { slug: "directorpro", label: "DirectorPro", path: "/DirectorPro", table: "directorpro_profiles" },
+  { slug: "icpro", label: "ICPro", path: "/ICPro", table: "icpro_profiles" },
+  { slug: "omsinpro", label: "OmsinPro", path: "/OmsinPro", table: "omsinpro_profiles" },
+  { slug: "gorporpro", label: "GorPorPro", path: "/GorPorPro", table: "gorporpro_profiles" },
+  { slug: "sobtongtin", label: "SobTongtin", path: "/SobTongtin", table: "sobtongtin_profiles" },
+  { slug: "policepro", label: "PolicePro", path: "/PolicePro", table: "policepro_profiles" },
+  { slug: "m1pro", label: "M1Pro", path: "/M1Pro", table: "m1pro_profiles" },
+  { slug: "m4pro", label: "M4Pro", path: "/M4Pro", table: "m4pro_profiles" },
+];
 
 /** Layer 1: Storefront & 11 Exam Arenas */
 const LAYER1_PAGES = [
-  // Core Storefront
   { name: "หน้าแรก (Home)", url: `${SITE_URL}/` },
   { name: "Digital Vault (20 ระบบ)", url: `${SITE_URL}/digital-vault` },
   { name: "Bundles (แพ็กเกจเหมา)", url: `${SITE_URL}/bundles` },
@@ -58,21 +89,7 @@ const LAYER1_PAGES = [
   { name: "เกี่ยวกับครูอ้น", url: `${SITE_URL}/about` },
   { name: "นโยบาย & เงื่อนไข", url: `${SITE_URL}/terms` },
   { name: "หน้าเข้าสู่ระบบ", url: `${SITE_URL}/login` },
-
-  // 11 Exam Arenas
-  { name: "สนาม KruRank (ครูผู้ช่วย)", url: `${SITE_URL}/KruRank` },
-  { name: "สนาม TGATPro (TCAS)", url: `${SITE_URL}/TGATPro` },
-  { name: "สนาม KuruPro (คุรุสภา)", url: `${SITE_URL}/KuruPro` },
-  { name: "สนาม DirectorPro (ผู้บริหาร)", url: `${SITE_URL}/DirectorPro` },
-  { name: "สนาม ICPro (ก.ล.ต. P1)", url: `${SITE_URL}/ICPro` },
-  { name: "สนาม OmsinPro (ออมสิน)", url: `${SITE_URL}/OmsinPro` },
-  { name: "สนาม GorPorPro (ก.พ.)", url: `${SITE_URL}/GorPorPro` },
-  { name: "สนาม SobTongtin (ท้องถิ่น)", url: `${SITE_URL}/SobTongtin` },
-  { name: "สนาม PolicePro (ตำรวจ)", url: `${SITE_URL}/PolicePro` },
-  { name: "สนาม M1Pro (เข้า ม.1)", url: `${SITE_URL}/M1Pro` },
-  { name: "สนาม M4Pro (เข้า ม.4)", url: `${SITE_URL}/M4Pro` },
-
-  // Companion App & Static Asset
+  ...EXAM_ARENAS.map((a) => ({ name: `สนาม ${a.label}`, url: `${SITE_URL}${a.path}` })),
   { name: "SongCraft Studio", url: SONGCRAFT_URL },
   { name: "Brand Kit V2.0 (.zip)", url: `${SITE_URL}/brand/AiAon_Brand_Kit_v2.0.zip`, method: "HEAD" },
 ];
@@ -85,6 +102,13 @@ const results = {
     layer1_ssl: [],
     layer2_integrations: [],
     layer3_browser: [],
+  },
+  highlights: {
+    slipOkText: null,
+    lineText: null,
+    geminiText: null,
+    arenasApiSummary: null,
+    ceoDigest: null,
   },
   screenshots: [],
 };
@@ -105,7 +129,7 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = REQUEST_TIMEOUT_M
       redirect: "follow",
       ...options,
       headers: {
-        "User-Agent": "AiAon-Mall-Inspector/1.0 (+https://www.aiaon.tech)",
+        "User-Agent": "AiAon-Mall-Inspector/2.0 (+https://www.aiaon.tech)",
         ...(options.headers || {}),
       },
       signal: controller.signal,
@@ -156,8 +180,6 @@ function checkSslExpiry(hostname) {
 
 async function runLayer1() {
   console.log("\n=== ชั้นที่ 1: ไฟติดทุกโซน (Uptime, Latency & SSL) ===");
-
-  // Run HTTP checks in small concurrent batches (6 at a time) for speed & politeness
   const batchSize = 6;
   for (let i = 0; i < LAYER1_PAGES.length; i += batchSize) {
     const batch = LAYER1_PAGES.slice(i, i + batchSize);
@@ -167,13 +189,7 @@ async function runLayer1() {
           method: target.method || "GET",
         });
         if (error || !res) {
-          record("layer1_uptime", {
-            name: target.name,
-            url: target.url,
-            status: "fail",
-            ms,
-            detail: error || "No response",
-          });
+          record("layer1_uptime", { name: target.name, url: target.url, status: "fail", ms, detail: error || "No response" });
           return;
         }
         if (res.status >= 200 && res.status < 300) {
@@ -187,20 +203,12 @@ async function runLayer1() {
             detail: isSlow ? `HTTP ${res.status} (โหลดช้า > ${SLOW_THRESHOLD_MS}ms)` : `HTTP ${res.status}`,
           });
         } else {
-          record("layer1_uptime", {
-            name: target.name,
-            url: target.url,
-            status: "fail",
-            httpStatus: res.status,
-            ms,
-            detail: `HTTP ${res.status}`,
-          });
+          record("layer1_uptime", { name: target.name, url: target.url, status: "fail", httpStatus: res.status, ms, detail: `HTTP ${res.status}` });
         }
       })
     );
   }
 
-  // SSL Expiry Checks
   const sslHosts = [new URL(SITE_URL).hostname, new URL(SONGCRAFT_URL).hostname];
   for (const host of sslHosts) {
     const sslRes = await checkSslExpiry(host);
@@ -209,43 +217,100 @@ async function runLayer1() {
 }
 
 async function runLayer2() {
-  console.log("\n=== ชั้นที่ 2: แคชเชียร์ & การเชื่อมต่อทั้งระบบ (LINE OA, Supabase, Webhooks, Poller) ===");
+  console.log("\n=== ชั้นที่ 2: เครื่องจักรทำเงิน & การเชื่อมต่อทั้งระบบ ===");
 
-  // 2.1 LINE OA Webhook Endpoint on Vercel
+  // 2.1 SlipOK Quota Check (FREE — 0 credits used)
+  if (SLIPOK_BRANCH_ID && SLIPOK_API_KEY) {
+    const { res, ms, error } = await fetchWithTimeout(
+      `https://api.slipok.com/api/line/apikey/${encodeURIComponent(SLIPOK_BRANCH_ID)}/quota`,
+      { headers: { "x-authorization": SLIPOK_API_KEY } }
+    );
+    if (error || !res) {
+      results.highlights.slipOkText = "ติดต่อไม่ได้";
+      record("layer2_integrations", { name: "SlipOK ตรวจสลิป & โควต้า", status: "fail", ms, detail: error || "No response" });
+    } else {
+      const json = await res.json().catch(() => null);
+      const q = Number(json?.data?.quota ?? 0);
+      const sq = Number(json?.data?.specialQuota ?? 0);
+      const totalQuota = q + sq;
+      if (res.status === 200 && json?.success) {
+        if (totalQuota <= 0) {
+          results.highlights.slipOkText = "โควต้าหมด (0 ครั้ง!)";
+          record("layer2_integrations", { name: "SlipOK ตรวจสลิป & โควต้า", status: "fail", ms, detail: "โควต้า SlipOK หมดแล้ว (0 ครั้ง) — รีบเติมด่วน!" });
+        } else if (totalQuota < SLIPOK_LOW_QUOTA_THRESHOLD) {
+          results.highlights.slipOkText = `เหลือน้อย (${totalQuota} ครั้ง)`;
+          record("layer2_integrations", { name: "SlipOK ตรวจสลิป & โควต้า", status: "warn", ms, detail: `โควต้าเหลือน้อย ${totalQuota} ครั้ง (ปกติ ${q} + พิเศษ ${sq}) — ควรเติมเพิ่ม` });
+        } else {
+          results.highlights.slipOkText = `ปกติ (เหลือ ${totalQuota} ครั้ง)`;
+          record("layer2_integrations", { name: "SlipOK ตรวจสลิป & โควต้า", status: "pass", ms, detail: `ออนไลน์ปกติ • โควต้าเหลือ ${totalQuota} ครั้ง (ปกติ ${q} + พิเศษ ${sq})` });
+        }
+      } else {
+        results.highlights.slipOkText = `ผิดปกติ (HTTP ${res.status})`;
+        record("layer2_integrations", { name: "SlipOK ตรวจสลิป & โควต้า", status: "fail", ms, detail: `HTTP ${res.status} • ${json?.message || "Invalid key/branch"}` });
+      }
+    }
+  } else {
+    results.highlights.slipOkText = "รอตั้ง Secret SLIPOK";
+    record("layer2_integrations", { name: "SlipOK ตรวจสลิป & โควต้า", status: "warn", detail: "ข้ามการตรวจโควต้า (ยังไม่ได้ตั้ง Secret SLIPOK_BRANCH_ID / SLIPOK_API_KEY)" });
+  }
+
+  // 2.2 Gemini AI Key Check (FREE — 0 tokens)
+  if (GEMINI_API_KEY) {
+    const { res, ms, error } = await fetchWithTimeout(
+      `https://generativelanguage.googleapis.com/v1beta/models?pageSize=1&key=${encodeURIComponent(GEMINI_API_KEY)}`
+    );
+    if (error || !res) {
+      results.highlights.geminiText = "ติดต่อไม่ได้";
+      record("layer2_integrations", { name: "Gemini AI Key (Sales Brain & ติวเตอร์)", status: "fail", ms, detail: error || "No response" });
+    } else if (res.status === 200) {
+      results.highlights.geminiText = "ปกติพร้อมตอบแชท & ติว";
+      record("layer2_integrations", { name: "Gemini AI Key (Sales Brain & ติวเตอร์)", status: "pass", ms, detail: "HTTP 200 • API Key ใช้งานได้ปกติ" });
+    } else {
+      const json = await res.json().catch(() => null);
+      results.highlights.geminiText = `คีย์มีปัญหา (HTTP ${res.status})`;
+      record("layer2_integrations", { name: "Gemini AI Key (Sales Brain & ติวเตอร์)", status: "fail", ms, detail: `HTTP ${res.status} • ${json?.error?.message || "Key invalid/quota"}` });
+    }
+  } else {
+    results.highlights.geminiText = "รอตั้ง Secret GEMINI_API_KEY";
+    record("layer2_integrations", { name: "Gemini AI Key (Sales Brain & ติวเตอร์)", status: "warn", detail: "ข้ามการตรวจคีย์สด (ยังไม่ได้ตั้ง Secret GEMINI_API_KEY)" });
+  }
+
+  // 2.3 LINE OA Webhook + LINE Messaging API + LINE Login OAuth
+  let lineWebhookOk = false;
   {
-    const url = `${SITE_URL}/api/line-webhook`;
-    const { res, ms, error } = await fetchWithTimeout(url);
+    const { res, ms, error } = await fetchWithTimeout(`${SITE_URL}/api/line-webhook`);
     if (error || !res) {
       record("layer2_integrations", { name: "LINE OA Webhook (เว็บ)", status: "fail", ms, detail: error || "No response" });
     } else {
       const json = await res.json().catch(() => null);
-      const ok = res.status === 200 && json?.status === "ok";
+      lineWebhookOk = res.status === 200 && json?.status === "ok";
       record("layer2_integrations", {
         name: "LINE OA Webhook (เว็บ)",
-        status: ok ? "pass" : "fail",
+        status: lineWebhookOk ? "pass" : "fail",
         ms,
-        detail: ok ? `HTTP 200 • ${json.service || "ok"}` : `HTTP ${res.status} • response ไม่ถูกต้อง`,
+        detail: lineWebhookOk ? `HTTP 200 • ${json.service || "ok"}` : `HTTP ${res.status} • response ไม่ถูกต้อง`,
       });
     }
   }
 
-  // 2.2 LINE Messaging API Live Bot Info (/v2/bot/info)
+  let lineBotApiOk = null;
   if (LINE_CHANNEL_ACCESS_TOKEN) {
     const { res, ms, error } = await fetchWithTimeout("https://api.line.me/v2/bot/info", {
       headers: { Authorization: `Bearer ${LINE_CHANNEL_ACCESS_TOKEN}` },
     });
     if (error || !res) {
+      lineBotApiOk = false;
       record("layer2_integrations", { name: "LINE OA Bot API (@deu6776s)", status: "fail", ms, detail: error || "No response" });
     } else {
       const json = await res.json().catch(() => null);
-      const ok = res.status === 200 && Boolean(json?.userId);
+      lineBotApiOk = res.status === 200 && Boolean(json?.userId);
       record("layer2_integrations", {
         name: "LINE OA Bot API (@deu6776s)",
-        status: ok ? "pass" : "fail",
+        status: lineBotApiOk ? "pass" : "fail",
         ms,
-        detail: ok
+        detail: lineBotApiOk
           ? `ออนไลน์ • ${json.displayName || "Bot"} (${json.basicId || "@deu6776s"})`
-          : `HTTP ${res.status} • Token อาจหมดอายุหรือถูกยกเลิก (${json?.message || "unknown"})`,
+          : `HTTP ${res.status} • Token อาจหมดอายุ (${json?.message || "unknown"})`,
       });
     }
   } else {
@@ -256,7 +321,79 @@ async function runLayer2() {
     });
   }
 
-  // 2.3 Supabase DB Connectivity via Live Read-Only Leaderboard APIs
+  // LINE Login OAuth (/api/auth/line/start -> 302 to access.line.me)
+  let lineLoginOk = false;
+  {
+    const { res, ms, error } = await fetchWithTimeout(`${SITE_URL}/api/auth/line/start?next=/KruRank`, {
+      redirect: "manual",
+    });
+    if (error || !res) {
+      record("layer2_integrations", { name: "LINE Login OAuth", status: "fail", ms, detail: error || "No response" });
+    } else {
+      const loc = res.headers.get("location") || "";
+      lineLoginOk = (res.status === 302 || res.status === 307) && loc.startsWith("https://access.line.me/oauth2/");
+      record("layer2_integrations", {
+        name: "LINE Login OAuth",
+        status: lineLoginOk ? "pass" : "fail",
+        ms,
+        detail: lineLoginOk
+          ? `HTTP ${res.status} • เด้งไป access.line.me ปกติ`
+          : `HTTP ${res.status} • Redirect ผิดปกติ (${loc.slice(0, 80) || "ไม่มี Location"})`,
+      });
+    }
+  }
+  results.highlights.lineText =
+    lineWebhookOk && lineLoginOk && lineBotApiOk !== false
+      ? "Webhook + Login ปกติ" + (lineBotApiOk === true ? " + Bot ออนไลน์" : "")
+      : "พบจุดผิดปกติ — ดูรายละเอียดด้านล่าง";
+
+  // 2.4 All 11 Exam Arenas Questions APIs + Shortnote Delivery Status API
+  {
+    const arenaFailures = [];
+    const batchSize = 6;
+    for (let i = 0; i < EXAM_ARENAS.length; i += batchSize) {
+      const batch = EXAM_ARENAS.slice(i, i + batchSize);
+      await Promise.all(
+        batch.map(async (arena) => {
+          const { res, error } = await fetchWithTimeout(`${SITE_URL}/api/${arena.slug}/questions?countsOnly=1`);
+          if (error || !res || res.status !== 200) {
+            arenaFailures.push(`${arena.label} (${error || `HTTP ${res?.status}`})`);
+            return;
+          }
+          const json = await res.json().catch(() => null);
+          if (!json || json.ok === false) {
+            arenaFailures.push(`${arena.label} (invalid JSON)`);
+          }
+        })
+      );
+    }
+    const okCount = EXAM_ARENAS.length - arenaFailures.length;
+    results.highlights.arenasApiSummary = `${okCount}/${EXAM_ARENAS.length} สนามโหลดข้อสอบปกติ`;
+    record("layer2_integrations", {
+      name: "คลังข้อสอบ API ครบ 11 สนาม",
+      status: arenaFailures.length === 0 ? "pass" : "fail",
+      detail: arenaFailures.length === 0 ? `ผ่านครบทั้ง ${EXAM_ARENAS.length}/${EXAM_ARENAS.length} สนาม` : `ติดปัญหา: ${arenaFailures.join(", ")}`,
+    });
+  }
+
+  // Shortnote Delivery Status API
+  {
+    const shortnoteChecks = ["krurank", "gorporpro"];
+    const snFails = [];
+    for (const slug of shortnoteChecks) {
+      const { res, error } = await fetchWithTimeout(`${SITE_URL}/api/arenas/shortnote/status?slug=${slug}`);
+      if (error || !res || res.status !== 200) {
+        snFails.push(`${slug} (${error || `HTTP ${res?.status}`})`);
+      }
+    }
+    record("layer2_integrations", {
+      name: "ระบบส่งมอบชีตสรุปลายมือ (Shortnote API)",
+      status: snFails.length === 0 ? "pass" : "fail",
+      detail: snFails.length === 0 ? "HTTP 200 • พร้อมตรวจสอบสิทธิ์ & ส่งมอบ PDF" : `ติดปัญหา: ${snFails.join(", ")}`,
+    });
+  }
+
+  // 2.5 Supabase DB Connectivity via Live Read-Only Leaderboard APIs
   for (const dbCheck of [
     { name: "Supabase DB (KruRank API)", url: `${SITE_URL}/api/krurank/leaderboard` },
     { name: "Supabase DB (GorPorPro API)", url: `${SITE_URL}/api/gorporpro/leaderboard` },
@@ -271,12 +408,74 @@ async function runLayer2() {
         name: dbCheck.name,
         status: ok ? "pass" : "fail",
         ms,
-        detail: ok ? `HTTP 200 • เชื่อมต่อ Supabase ปกติ` : `HTTP ${res.status} • ${json?.error || "Invalid JSON"}`,
+        detail: ok ? "HTTP 200 • เชื่อมต่อ Supabase ปกติ" : `HTTP ${res.status} • ${json?.error || "Invalid JSON"}`,
       });
     }
   }
 
-  // 2.4 Social Webhooks (YouTube, TikTok, Facebook, Instagram)
+  // 2.6 Morning CEO Digest (24h Paid Slips + New Exam Users from Supabase)
+  if (SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY) {
+    try {
+      const sinceIso = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const sbHeaders = {
+        apikey: SUPABASE_SERVICE_ROLE_KEY,
+        Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+      };
+
+      // Paid slips in last 24h
+      let paidOrders = 0;
+      let paidRevenue = 0;
+      const slipRes = await fetchWithTimeout(
+        `${SUPABASE_URL}/rest/v1/used_slip_refs?select=amount,created_at&created_at=gte.${encodeURIComponent(sinceIso)}`,
+        { headers: sbHeaders }
+      );
+      if (slipRes.res?.ok) {
+        const rows = await slipRes.res.json().catch(() => []);
+        if (Array.isArray(rows)) {
+          paidOrders = rows.length;
+          paidRevenue = rows.reduce((sum, r) => sum + (Number(r?.amount) || 0), 0);
+        }
+      }
+
+      // New users per arena in last 24h (using Content-Range exact count)
+      const arenaCounts = await Promise.all(
+        EXAM_ARENAS.map(async (arena) => {
+          const r = await fetchWithTimeout(
+            `${SUPABASE_URL}/rest/v1/${arena.table}?select=user_id&created_at=gte.${encodeURIComponent(sinceIso)}`,
+            { headers: { ...sbHeaders, Prefer: "count=exact", Range: "0-0" } }
+          );
+          if (!r.res || !r.res.ok) return { label: arena.label, count: 0 };
+          const cr = r.res.headers.get("content-range") || "";
+          const totalMatch = cr.match(/\/(\d+)$/);
+          return { label: arena.label, count: totalMatch ? Number(totalMatch[1]) : 0 };
+        })
+      );
+
+      const totalNewUsers = arenaCounts.reduce((s, a) => s + a.count, 0);
+      const topArena = [...arenaCounts].sort((a, b) => b.count - a.count)[0];
+      results.highlights.ceoDigest = {
+        paidOrders,
+        paidRevenue,
+        totalNewUsers,
+        topArena: topArena && topArena.count > 0 ? `${topArena.label} (+${topArena.count})` : null,
+      };
+      record("layer2_integrations", {
+        name: "สรุปยอด CEO 24 ชม. (Supabase)",
+        status: "pass",
+        detail: `สลิปผ่าน ${paidOrders} ออเดอร์ (${paidRevenue.toLocaleString("th-TH")}฿) | ผู้ซ้อมใหม่ +${totalNewUsers} คน`,
+      });
+    } catch (err) {
+      record("layer2_integrations", { name: "สรุปยอด CEO 24 ชม. (Supabase)", status: "warn", detail: `อ่านยอดไม่สำเร็จ: ${err.message}` });
+    }
+  } else {
+    record("layer2_integrations", {
+      name: "สรุปยอด CEO 24 ชม. (Supabase)",
+      status: "warn",
+      detail: "ข้ามสรุปยอดเมื่อวาน (ยังไม่ได้ตั้ง Secret SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY)",
+    });
+  }
+
+  // 2.7 Social Webhooks (YouTube, TikTok, Facebook, Instagram)
   for (const wh of [
     { name: "YouTube Webhook", url: `${SITE_URL}/api/youtube-webhook`, expectStatus: [200] },
     { name: "TikTok Webhook", url: `${SITE_URL}/api/tiktok-webhook`, expectStatus: [200] },
@@ -297,7 +496,19 @@ async function runLayer2() {
     }
   }
 
-  // 2.5 Render 24/7 Omnichannel Poller (with 1 cold-start wakeup retry)
+  // 2.8 Y.W. Classroom Exam GAS Webhook (Optional Secret)
+  if (EXAM_GAS_WEBHOOK_URL) {
+    const { res, ms, error } = await fetchWithTimeout(EXAM_GAS_WEBHOOK_URL, {}, 20000);
+    if (error || !res) {
+      record("layer2_integrations", { name: "ระบบสอบ ญ.ว. (GAS Webhook)", status: "fail", ms, detail: error || "No response" });
+    } else if (res.status >= 200 && res.status < 400) {
+      record("layer2_integrations", { name: "ระบบสอบ ญ.ว. (GAS Webhook)", status: "pass", ms, detail: `HTTP ${res.status} • พร้อมรับคะแนนสอบนักเรียน ญ.ว.` });
+    } else {
+      record("layer2_integrations", { name: "ระบบสอบ ญ.ว. (GAS Webhook)", status: "fail", ms, detail: `HTTP ${res.status} • เช็กสิทธิ์ Deploy Apps Script` });
+    }
+  }
+
+  // 2.9 Render 24/7 Omnichannel Poller (with 1 cold-start wakeup retry)
   {
     let attempt = await fetchWithTimeout(RENDER_POLLER_URL, {}, 25000);
     if (attempt.error || !attempt.res || attempt.res.status >= 500) {
@@ -331,7 +542,7 @@ async function runLayer2() {
 }
 
 async function runLayer3() {
-  console.log("\n=== ชั้นที่ 3: เดินกดเมนูจริง & ทดสอบปุ่ม LINE Modal (Playwright) ===");
+  console.log("\n=== ชั้นที่ 3: เดินกดเมนูจริง ตรวจสินค้าบนเชลฟ์ & ทดสอบปุ่ม LINE Modal (Playwright) ===");
   if (SKIP_BROWSER) {
     record("layer3_browser", { name: "Playwright Browser Audit", status: "warn", detail: "ข้ามตามค่า SKIP_BROWSER=1" });
     return;
@@ -353,7 +564,6 @@ async function runLayer3() {
   try {
     browser = await playwright.chromium.launch({ headless: true });
   } catch (primaryErr) {
-    // Local fallback: use installed Microsoft Edge or Google Chrome if bundled Chromium isn't downloaded
     for (const channel of ["msedge", "chrome"]) {
       try {
         browser = await playwright.chromium.launch({ headless: true, channel });
@@ -437,7 +647,6 @@ async function runLayer3() {
       }
     }
 
-    // Direct link check: สติกเกอร์ 3D
     let directLinkOk = false;
     try {
       const stickerNav = page.locator('header a[href="/line-stickers"]').first();
@@ -461,39 +670,50 @@ async function runLayer3() {
       });
     }
 
-    // 3.3 Key Storefront Pages Render & Runtime Error Check
-    const keyRoutes = ["/digital-vault", "/arenas", "/edu", "/line-stickers", "/KruRank"];
-    const badRoutes = [];
-    for (const route of keyRoutes) {
+    // 3.3 Storefront Shelf & Price Integrity Check (5 Main Product Zones)
+    const shelfRoutes = [
+      { route: "/digital-vault", label: "Digital Vault" },
+      { route: "/bundles", label: "Bundles" },
+      { route: "/ebooks", label: "E-Books" },
+      { route: "/edu", label: "Edu-Verse" },
+      { route: "/line-stickers", label: "สติกเกอร์ 3D" },
+      { route: "/KruRank", label: "KruRank" },
+    ];
+    const badShelves = [];
+    for (const s of shelfRoutes) {
       const routeErrors = [];
       const onErr = (e) => routeErrors.push(e.message);
       page.on("pageerror", onErr);
       try {
-        const r = await page.goto(`${SITE_URL}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
-        await page.waitForTimeout(1200);
-        const info = await page.evaluate(() => ({
-          len: (document.body?.innerText || "").trim().length,
-          has404: /404\s*[-–|]\s*This page could not be found/i.test(document.body?.innerText || ""),
-        }));
-        if (!r || r.status() >= 400 || info.has404 || info.len < 80 || routeErrors.length > 0) {
-          await snap(page, `fail-route-${route.replace(/\W+/g, "")}.png`);
-          badRoutes.push(`${route} (HTTP ${r?.status() || "?"}, err=${routeErrors.length})`);
+        const r = await page.goto(`${SITE_URL}${s.route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
+        await page.waitForTimeout(1100);
+        const info = await page.evaluate(() => {
+          const txt = (document.body?.innerText || "").trim();
+          return {
+            len: txt.length,
+            has404: /404\s*[-–|]\s*This page could not be found/i.test(txt),
+            hasBrokenPrice: /\bNaN\s*฿|undefined\s*฿|\bNaN\s*บาท/i.test(txt),
+          };
+        });
+        if (!r || r.status() >= 400 || info.has404 || info.len < 80 || info.hasBrokenPrice || routeErrors.length > 0) {
+          await snap(page, `fail-shelf-${s.route.replace(/\W+/g, "")}.png`);
+          badShelves.push(`${s.label} (${info.hasBrokenPrice ? "ราคา NaN/undefined" : `HTTP ${r?.status() || "?"}, err=${routeErrors.length}`})`);
         }
       } catch (err) {
-        await snap(page, `fail-route-${route.replace(/\W+/g, "")}.png`);
-        badRoutes.push(`${route} (${err.message.split("\n")[0]})`);
+        await snap(page, `fail-shelf-${s.route.replace(/\W+/g, "")}.png`);
+        badShelves.push(`${s.label} (${err.message.split("\n")[0]})`);
       } finally {
         page.off("pageerror", onErr);
       }
     }
 
     record("layer3_browser", {
-      name: `เดินตรวจหน้าหลัก 5 โซน (${keyRoutes.join(", ")})`,
-      status: badRoutes.length === 0 ? "pass" : "fail",
-      detail: badRoutes.length === 0 ? "เปิดครบทุกโซน ไม่มีหน้าขาว/404/Runtime Error" : `พบปัญหา: ${badRoutes.join(" | ")}`,
+      name: `ตรวจเชลฟ์สินค้า & ราคาครบ ${shelfRoutes.length} โซนหลัก`,
+      status: badShelves.length === 0 ? "pass" : "fail",
+      detail: badShelves.length === 0 ? "สินค้าโหลดครบ ราคาไม่พัง ไม่มีหน้าขาว/Runtime Error" : `พบปัญหา: ${badShelves.join(" | ")}`,
     });
 
-    // 3.4 LINE OA Link Audit (@deu6776s) + Desktop Fallback Modal Test (on /ai-caretaker)
+    // 3.4 LINE OA Link Audit (@deu6776s) + Desktop Fallback Modal Test
     try {
       await page.goto(`${SITE_URL}/ai-caretaker`, { waitUntil: "domcontentloaded", timeout: 25000 });
       await page.waitForTimeout(1200);
@@ -526,7 +746,6 @@ async function runLayer3() {
         });
       }
 
-      // Click first visible LINE link on Desktop to verify Desktop LINE Fallback Modal opens
       const lineLink = page.locator('a[href*="@deu6776s"], a[href*="lin.ee/poMESoP"]').first();
       if ((await lineLink.count()) > 0 && (await lineLink.isVisible())) {
         await lineLink.click();
@@ -546,7 +765,7 @@ async function runLayer3() {
           record("layer3_browser", {
             name: "ทดสอบปุ่มสั่งซื้อ LINE (Desktop Modal)",
             status: "warn",
-            detail: "กดปุ่ม LINE แล้วไม่พบ Dialog Modal (อาจเปลี่ยนพฤติกรรมหรือเปิดแท็บใหม่)",
+            detail: "กดปุ่ม LINE แล้วไม่พบ Dialog Modal",
           });
         }
       }
@@ -577,8 +796,7 @@ async function runLayer3() {
       }));
       const hasOverflow = overflow.scrollW > overflow.clientW + 4;
 
-      // Try opening mobile menu drawer
-      const menuBtn = mPage.locator('[data-slot="sheet-trigger"], button[aria-label*="เปิดเมนูหลัก"], button[aria-label*="Open main menu"], button:has(svg)').last();
+      const menuBtn = mPage.locator('[data-slot="sheet-trigger"], button[aria-label*="เปิดเมนูหลัก"], button[aria-label*="Open main menu"]').first();
       let drawerOk = false;
       if ((await menuBtn.count()) > 0 && (await menuBtn.isVisible())) {
         await menuBtn.click();
@@ -659,7 +877,7 @@ function buildSummary() {
   if (failed.length === 0 && warned.length === 0) {
     header = `🟢 <b>ห้าง aiaon.tech พร้อมเปิดขาย 100%!</b>`;
   } else if (failed.length === 0) {
-    header = `🟡 <b>ห้าง aiaon.tech เปิดขายได้ (มีจุดเฝ้าระวัง ${warned.length} จุด)</b>`;
+    header = `🟡 <b>ห้าง aiaon.tech เปิดขายได้ (จุดเฝ้าระวัง ${warned.length} จุด)</b>`;
   } else {
     header = `🔴 <b>แจ้งเตือนด่วน! พบจุดพัง ${failed.length} จุด ในห้าง aiaon.tech</b>`;
   }
@@ -667,9 +885,25 @@ function buildSummary() {
   const lines = [
     header,
     `🗓️ ตรวจรอบ: ${escapeHtml(thaiNow)} น.`,
-    `📊 สรุปผล: <b>ผ่าน ${passed}/${all.length}</b> | เตือน ${warned.length} | พัง ${failed.length}`,
+    `📊 สุขภาพระบบ: <b>ผ่าน ${passed}/${all.length}</b> | เตือน ${warned.length} | พัง ${failed.length}`,
     `⚡ ความเร็วเฉลี่ย: ${avgMs} ms | 🔒 ${escapeHtml(sslMain?.detail || "SSL ปกติ")}`,
+    "",
+    "<b>💳 เครื่องจักรทำเงิน:</b>",
+    `• SlipOK: ${escapeHtml(results.highlights.slipOkText || "-")}`,
+    `• LINE OA & Login: ${escapeHtml(results.highlights.lineText || "-")}`,
+    `• Gemini AI: ${escapeHtml(results.highlights.geminiText || "-")}`,
+    `• คลังข้อสอบ 11 สนาม: ${escapeHtml(results.highlights.arenasApiSummary || "-")}`,
   ];
+
+  if (results.highlights.ceoDigest) {
+    const d = results.highlights.ceoDigest;
+    lines.push("");
+    lines.push("<b>📈 สรุปยอดเมื่อวาน (24 ชม.):</b>");
+    lines.push(`• สลิปผ่านอัตโนมัติ: <b>${d.paidOrders} ออเดอร์</b> (${d.paidRevenue.toLocaleString("th-TH")}฿)`);
+    lines.push(
+      `• ผู้เข้าซ้อมใหม่: <b>+${d.totalNewUsers} คน</b>${d.topArena ? ` (ฮิตสุด: ${escapeHtml(d.topArena)})` : ""}`
+    );
+  }
 
   if (failed.length > 0) {
     lines.push("");
@@ -685,11 +919,6 @@ function buildSummary() {
     for (const w of warned.slice(0, 8)) {
       lines.push(`• <b>${escapeHtml(w.name)}</b>: ${escapeHtml(w.detail)}`);
     }
-  }
-
-  if (failed.length === 0 && warned.length === 0) {
-    lines.push("");
-    lines.push("✅ ครบ 4 ชั้น: หน้าเว็บ+11 สนามสอบ, LINE OA & Supabase, กดเมนูจริง Desktop+มือถือ ปกติทุกจุดครับ!");
   }
 
   if (runUrl) {
@@ -733,7 +962,6 @@ async function sendTelegramReport(summary) {
     console.log("✅ ส่งรายงานสรุปเข้า Telegram สำเร็จ!");
   }
 
-  // Send up to 3 failure screenshots if any
   for (const imgPath of results.screenshots.slice(0, 3)) {
     try {
       const form = new FormData();
@@ -762,7 +990,24 @@ async function main() {
 
   const summary = buildSummary();
   const reportPath = path.join(ARTIFACT_DIR, "mall-healthcheck-report.json");
-  fs.writeFileSync(reportPath, JSON.stringify({ ...results, summary: { total: summary.all.length, passed: summary.passed, warned: summary.warned.length, failed: summary.failed.length, avgMs: summary.avgMs } }, null, 2), "utf8");
+  fs.writeFileSync(
+    reportPath,
+    JSON.stringify(
+      {
+        ...results,
+        summary: {
+          total: summary.all.length,
+          passed: summary.passed,
+          warned: summary.warned.length,
+          failed: summary.failed.length,
+          avgMs: summary.avgMs,
+        },
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
   console.log(`\n📝 บันทึกรายงาน JSON ที่: ${reportPath} (ใช้เวลาทั้งหมด ${results.durationSec} วินาที)`);
 
   await sendTelegramReport(summary);

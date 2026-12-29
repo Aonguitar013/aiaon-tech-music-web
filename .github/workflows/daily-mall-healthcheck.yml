@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   mall-inspection:
-    name: 4-Layer Mall Opening Inspection
+    name: 4-Layer Mall Opening Inspection + CEO Digest
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -34,12 +34,18 @@ jobs:
           npm install --no-save playwright
           npx playwright install chromium --with-deps
 
-      - name: Run 4-Layer Mall Healthcheck
+      - name: Run 4-Layer Mall Healthcheck + CEO Digest
         env:
           SITE_URL: ${{ github.event.inputs.site_url || 'https://www.aiaon.tech' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          SLIPOK_BRANCH_ID: ${{ secrets.SLIPOK_BRANCH_ID }}
+          SLIPOK_API_KEY: ${{ secrets.SLIPOK_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          EXAM_GAS_WEBHOOK_URL: ${{ secrets.EXAM_GAS_WEBHOOK_URL }}
         run: node scripts/mall-healthcheck.mjs
 
       - name: Upload Healthcheck Report & Failure Screenshots
