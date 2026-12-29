@@ -719,7 +719,7 @@ async function runLayer3() {
 
     // 3.4 LINE OA Link Audit (@deu6776s) + Desktop Fallback Modal Test
     try {
-      await page.goto(`${SITE_URL}/ai-caretaker`, { waitUntil: "domcontentloaded", timeout: 25000 });
+      await page.goto(`${SITE_URL}/about`, { waitUntil: "domcontentloaded", timeout: 25000 });
       await page.waitForTimeout(1200);
 
       const lineAudit = await page.evaluate(() => {
@@ -740,13 +740,13 @@ async function runLayer3() {
         record("layer3_browser", {
           name: "ตรวจลิงก์ LINE OA (@deu6776s)",
           status: "warn",
-          detail: "ไม่พบลิงก์ LINE OA บนหน้า /ai-caretaker",
+          detail: "ไม่พบลิงก์ LINE OA บนหน้า /about",
         });
       } else {
         record("layer3_browser", {
           name: "ตรวจลิงก์ LINE OA (@deu6776s)",
           status: "pass",
-          detail: `ลิงก์ LINE ชี้ไป @deu6776s ถูกต้องทั้งหมด (${lineAudit.validCount} จุดบน /ai-caretaker)`,
+          detail: `ลิงก์ LINE ชี้ไป @deu6776s ถูกต้องทั้งหมด (${lineAudit.validCount} จุดบน /about)`,
         });
       }
 
