@@ -59,6 +59,7 @@ interface SavedOmrSession {
   studentNumber: string;
   studentId: string;
   studentName: string;
+  examSetCode?: string;
   questions: PreparedQuestion[];
   currentIdx: number;
   answers: Record<number, ChoiceKey>;
@@ -71,10 +72,43 @@ interface SavedOmrSession {
 
 const CHOICE_KEYS: ChoiceKey[] = ["A", "B", "C", "D"];
 
-function shuffleArray<T>(items: T[]): T[] {
+/** FNV-1a 32-bit hash to create a deterministic personal seed per student & exam room */
+function hashSeedString(input: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < input.length; i += 1) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+/** Mulberry32 deterministic PRNG so each student gets a unique, reproducible exam set */
+function createSeededRng(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function buildPersonalSetCode(seedInput: string): string {
+  const hash = hashSeedString(seedInput);
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
+  let val = hash;
+  for (let i = 0; i < 4; i += 1) {
+    code += alphabet[val % alphabet.length];
+    val = Math.floor(val / alphabet.length);
+  }
+  return `#${code}`;
+}
+
+function shuffleArray<T>(items: T[], rng: () => number = Math.random): T[] {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rng() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
@@ -83,12 +117,17 @@ function shuffleArray<T>(items: T[]): T[] {
 function prepareQuestions(
   rawQuestions: PublicOmrQuestion[],
   shuffleQuestions: boolean,
-  shuffleChoices: boolean
+  shuffleChoices: boolean,
+  seedKey?: string
 ): PreparedQuestion[] {
-  const orderedQuestions = shuffleQuestions ? shuffleArray(rawQuestions) : [...rawQuestions];
+  const baseRng = seedKey ? createSeededRng(hashSeedString(seedKey)) : Math.random;
+  const orderedQuestions = shuffleQuestions ? shuffleArray(rawQuestions, baseRng) : [...rawQuestions];
 
   return orderedQuestions.map((q, idx) => {
-    const orderedChoices = shuffleChoices ? shuffleArray(q.choices) : [...q.choices];
+    const choiceRng = seedKey
+      ? createSeededRng(hashSeedString(`${seedKey}::${q.id}`))
+      : Math.random;
+    const orderedChoices = shuffleChoices ? shuffleArray(q.choices, choiceRng) : [...q.choices];
     const mappedChoices: ShuffledChoice[] = orderedChoices.map((ch, cIdx) => ({
       key: CHOICE_KEYS[cIdx],
       id: ch.id,
@@ -103,6 +142,28 @@ function prepareQuestions(
       choices: mappedChoices,
     };
   });
+}
+
+function escapeSvgText(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/** Generates a crisp diagonal SVG data-URI tile for the foreground anti-screenshot watermark */
+function buildWatermarkSvgDataUri(line1: string, line2: string): string {
+  const safe1 = escapeSvgText(line1);
+  const safe2 = escapeSvgText(line2);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="210" viewBox="0 0 320 210">
+    <g transform="rotate(-24 160 105)" fill="#0C448D" font-family="Prompt, sans-serif" text-anchor="middle">
+      <text x="160" y="96" font-size="13" font-weight="700" fill-opacity="0.115">${safe1}</text>
+      <text x="160" y="116" font-size="11" font-weight="600" fill-opacity="0.095">${safe2}</text>
+    </g>
+  </svg>`;
+  return `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
 }
 
 function formatTimer(totalSeconds: number): string {
@@ -194,6 +255,10 @@ export function OmrExamRoomClient({
   // --- Active Exam State ---
   const [phase, setPhase] = useState<ExamPhase>("lobby");
   const [questions, setQuestions] = useState<PreparedQuestion[]>([]);
+  const [examSetCode, setExamSetCode] = useState<string>("");
+  const [captureAlertMessage, setCaptureAlertMessage] = useState<string>("");
+  const [isCaptureBlurred, setIsCaptureBlurred] = useState(false);
+  const [watermarkClock, setWatermarkClock] = useState<string>("");
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<number, ChoiceKey>>({});
   const [flagged, setFlagged] = useState<Record<number, boolean>>({});
@@ -254,6 +319,12 @@ export function OmrExamRoomClient({
             setStudentNumber(saved.studentNumber || "");
             setStudentId(saved.studentId || "");
             setStudentName(saved.studentName || "");
+            setExamSetCode(
+              saved.examSetCode ||
+                buildPersonalSetCode(
+                  `${examMeta.examSlug}|${saved.roomCode || ""}|${saved.classroom || ""}|${saved.studentId || ""}|${saved.studentNumber || ""}`
+                )
+            );
             setQuestions(saved.questions);
             setCurrentIdx(Math.min(saved.currentIdx || 0, saved.questions.length - 1));
             setAnswers(saved.answers || {});
@@ -287,6 +358,12 @@ export function OmrExamRoomClient({
     setStudentNumber(savedSession.studentNumber || "");
     setStudentId(savedSession.studentId || "");
     setStudentName(savedSession.studentName || "");
+    setExamSetCode(
+      savedSession.examSetCode ||
+        buildPersonalSetCode(
+          `${examMeta.examSlug}|${savedSession.roomCode || ""}|${savedSession.classroom || ""}|${savedSession.studentId || ""}|${savedSession.studentNumber || ""}`
+        )
+    );
     setQuestions(savedSession.questions);
     setCurrentIdx(Math.min(savedSession.currentIdx || 0, savedSession.questions.length - 1));
     setAnswers(savedSession.answers || {});
@@ -321,6 +398,7 @@ export function OmrExamRoomClient({
         studentNumber,
         studentId,
         studentName,
+        examSetCode,
         questions,
         currentIdx,
         answers,
@@ -342,6 +420,7 @@ export function OmrExamRoomClient({
     studentNumber,
     studentId,
     studentName,
+    examSetCode,
     questions,
     currentIdx,
     answers,
@@ -667,6 +746,73 @@ export function OmrExamRoomClient({
     };
   }, [phase, enableFocusGuard, isLocked, recordFocusLoss]);
 
+  // --- Live Watermark Clock (updates every 30s) & Anti-Capture Keyboard Shield ---
+  useEffect(() => {
+    if (phase !== "active") {
+      setIsCaptureBlurred(false);
+      setCaptureAlertMessage("");
+      return;
+    }
+
+    const updateClock = () => {
+      setWatermarkClock(
+        new Date().toLocaleTimeString("th-TH", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        })
+      );
+    };
+    updateClock();
+    const clockInterval = window.setInterval(updateClock, 30000);
+
+    let blurTimeout: number | null = null;
+    const triggerCaptureShield = (msg: string) => {
+      setCaptureAlertMessage(msg);
+      setIsCaptureBlurred(true);
+      if (blurTimeout !== null) window.clearTimeout(blurTimeout);
+      blurTimeout = window.setTimeout(() => {
+        setIsCaptureBlurred(false);
+      }, 2400);
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const key = e.key.toLowerCase();
+      const isModifier = e.ctrlKey || e.metaKey;
+      const isPrintScreen = e.key === "PrintScreen";
+      const isBlockedShortcut =
+        isPrintScreen ||
+        e.key === "F12" ||
+        (isModifier && (key === "p" || key === "s" || key === "c" || key === "u")) ||
+        (isModifier && e.shiftKey && (key === "s" || key === "i" || key === "j" || key === "c"));
+
+      if (isBlockedShortcut) {
+        e.preventDefault();
+        triggerCaptureShield(
+          "ห้ามคัดลอก พิมพ์ หรือบันทึกภาพหน้าจอข้อสอบ — ระบบฝังลายน้ำระบุตัวตนไว้ทั่วหน้าจอแล้ว"
+        );
+      }
+    };
+
+    const handleKeyUp = (e: KeyboardEvent) => {
+      if (e.key === "PrintScreen") {
+        triggerCaptureShield(
+          "ตรวจพบการกด PrintScreen — ภาพหน้าจอมีลายน้ำระบุชื่อ-รหัสนักเรียนฝังอยู่"
+        );
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keyup", handleKeyUp);
+
+    return () => {
+      window.clearInterval(clockInterval);
+      if (blurTimeout !== null) window.clearTimeout(blurTimeout);
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keyup", handleKeyUp);
+    };
+  }, [phase]);
+
   // --- Start Exam (Zero-Trust Server Passcode Verification) ---
   const handleStartExam = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -724,7 +870,10 @@ export function OmrExamRoomClient({
         return;
       }
 
-      const prepared = prepareQuestions(data.questions, enableShuffle, enableShuffle);
+      const personalSeed = `${examMeta.examSlug}|${cleanedCode}|${classroom}|${studentId.trim()}|${studentNumber.trim()}`;
+      const personalSetCode = buildPersonalSetCode(personalSeed);
+      const prepared = prepareQuestions(data.questions, enableShuffle, enableShuffle, personalSeed);
+      setExamSetCode(personalSetCode);
       setQuestions(prepared);
       setCurrentIdx(0);
       setAnswers({});
@@ -817,7 +966,12 @@ export function OmrExamRoomClient({
     };
   }, [questions, answers, startedAt, submittedAt]);
 
-  const watermarkText = `${classroom} เลขที่ ${studentNumber} • รหัส ${studentId} • ${studentName}`;
+  const watermarkLine1 = `${classroom} เลขที่ ${studentNumber} • รหัส ${studentId} • ${studentName}`;
+  const watermarkLine2 = `${examMeta.schoolName} • ชุดสุ่ม ${examSetCode || "#OMR"} • ${watermarkClock || "LIVE"}`;
+  const watermarkBgImage = useMemo(
+    () => buildWatermarkSvgDataUri(watermarkLine1, watermarkLine2),
+    [watermarkLine1, watermarkLine2]
+  );
 
   // --- Reusable Official OMR Bubble Sheet (Porcelain Twin-Ring Style) ---
   const renderOmrSheet = (inModal = false) => (
@@ -1111,8 +1265,8 @@ export function OmrExamRoomClient({
                     </b>
                   </li>
                   <li>
-                    ลำดับข้อสอบและตัวเลือกถูก <b>สุ่มใหม่ทุกเครื่องไม่ตรงกัน</b> ให้แตะฝนวงกลม
-                    OMR 2B ให้ครบทุกข้อ (ส่งได้เพียง 1 ครั้ง)
+                    ลำดับข้อสอบและตัวเลือกถูก <b>สุ่มใหม่เฉพาะบุคคลไม่ตรงกันทุกเครื่อง</b> และระบบจะ{" "}
+                    <b>ฝังลายน้ำชื่อ–เลขที่–รหัสนักเรียนทั่วหน้าจอ</b> เพื่อป้องกันการบันทึกภาพส่งต่อ
                   </li>
                   <li>
                     <b className="text-[#D3151D]">กฎ Focus Guard กันทุจริต:</b> ห้ามสลับแท็บ ปัดออกจากหน้าจอสอบ
@@ -1306,23 +1460,48 @@ export function OmrExamRoomClient({
     const isLowTime = secondsLeft <= 120;
 
     const activeExamShell = (
-      <div
-        className="fixed inset-0 z-[9999] h-[100dvh] w-full porcelain-bg font-prompt flex flex-col select-none overflow-hidden"
-        onContextMenu={(e) => e.preventDefault()}
-        onCopy={(e) => e.preventDefault()}
-        onCut={(e) => e.preventDefault()}
-      >
-        {/* Subtle Anti-Screenshot Diagonal Watermark */}
+      <>
+        {/* Print Blocker View (only visible if student triggers Ctrl+P / Save as PDF) */}
+        <div className="omr-print-blocker hidden fixed inset-0 bg-white text-slate-900 items-center justify-center p-8 text-center font-prompt">
+          <div className="space-y-2 border-2 border-red-600 rounded-2xl p-6 max-w-md">
+            <p className="text-lg font-bold text-red-700">ห้ามพิมพ์หรือบันทึกข้อสอบเป็น PDF</p>
+            <p className="text-sm text-slate-700">
+              {examMeta.schoolName} • {examMeta.subject}
+            </p>
+            <p className="text-xs text-slate-500">{watermarkLine1}</p>
+          </div>
+        </div>
+
+        <div
+          className="omr-no-print omr-exam-shield fixed inset-0 z-[9999] h-[100dvh] w-full porcelain-bg font-prompt flex flex-col select-none overflow-hidden"
+          onContextMenu={(e) => e.preventDefault()}
+          onCopy={(e) => e.preventDefault()}
+          onCut={(e) => e.preventDefault()}
+          onDragStart={(e) => e.preventDefault()}
+        >
+        {/* Foreground Anti-Screenshot Diagonal Watermark (renders ABOVE cards, clicks pass through) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-10 overflow-hidden opacity-[0.045] flex flex-wrap items-center justify-center gap-12 -rotate-12 scale-125"
-        >
-          {Array.from({ length: 18 }).map((_, i) => (
-            <span key={i} className="text-sm font-bold text-[#0C448D] whitespace-nowrap">
-              {watermarkText}
+          className="omr-watermark-layer"
+          style={{ backgroundImage: watermarkBgImage }}
+        />
+
+        {/* Anti-Capture Toast Banner (when PrintScreen / Ctrl+C / Ctrl+P pressed on desktop) */}
+        {captureAlertMessage && (
+          <div className="fixed top-16 inset-x-3 z-[45] max-w-lg mx-auto rounded-2xl bg-[#D3151D] text-white px-4 py-2.5 shadow-lg flex items-center justify-between gap-3 text-xs font-semibold">
+            <span className="flex items-center gap-2">
+              <ShieldAlert className="w-4 h-4 shrink-0" />
+              <span>{captureAlertMessage}</span>
             </span>
-          ))}
-        </div>
+            <button
+              type="button"
+              onClick={() => setCaptureAlertMessage("")}
+              className="shrink-0 px-2 py-0.5 rounded-lg bg-white/20 hover:bg-white/30"
+            >
+              ปิด
+            </button>
+          </div>
+        )}
 
         {/* Top Exam Header Bar (Glassmorphic + Twin-Ring Ribbon) */}
         <header className="relative z-20 bg-white/90 backdrop-blur-md border-b border-[#DCEBFC] shadow-[0_6px_20px_-10px_rgba(0,116,224,0.18)]">
@@ -1405,7 +1584,11 @@ export function OmrExamRoomClient({
         )}
 
         {/* Main Workspace: Booklet (Left) + OMR Sheet (Right on Desktop/iPad) */}
-        <div className="relative z-20 flex-1 overflow-y-auto overflow-x-hidden px-3 sm:px-5 pt-3 pb-28 lg:py-5">
+        <div
+          className={`relative z-20 flex-1 overflow-y-auto overflow-x-hidden px-3 sm:px-5 pt-3 pb-28 lg:py-5 transition-[filter] duration-200 ${
+            isCaptureBlurred ? "blur-md" : ""
+          }`}
+        >
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-5 items-start">
             {/* LEFT: Exam Question Booklet (Porcelain Card) */}
             <section className="porcelain-card">
@@ -1434,6 +1617,14 @@ export function OmrExamRoomClient({
                     <span className="px-2.5 py-1 rounded-full bg-[#F6F9FE] border border-[#DCEBFC] text-[#0C448D] text-[11px] sm:text-xs font-semibold truncate max-w-[145px] sm:max-w-none">
                       {currentQuestion.topic}
                     </span>
+                    {examSetCode && (
+                      <span
+                        title="รหัสชุดสุ่มข้อสอบและตัวเลือกเฉพาะบุคคล"
+                        className="px-2 py-0.5 rounded-full bg-red-50 border border-red-200 text-[#D3151D] text-[10px] sm:text-[11px] font-bold tracking-wider"
+                      >
+                        ชุดสุ่ม {examSetCode}
+                      </span>
+                    )}
                   </div>
 
                   <button
@@ -1819,7 +2010,8 @@ export function OmrExamRoomClient({
             </div>
           </div>
         )}
-      </div>
+        </div>
+      </>
     );
 
     return isMounted ? createPortal(activeExamShell, document.body) : activeExamShell;

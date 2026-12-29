@@ -235,3 +235,32 @@ dialog.omr-dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
 }
+
+/* Anti-Copy / Anti-Long-Press Shield during Active Exam */
+.omr-exam-shield {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Foreground Anti-Screenshot Diagonal Watermark (renders ABOVE cards, never blocks clicks) */
+.omr-watermark-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  background-repeat: repeat;
+}
+
+/* Block Ctrl+P / Save-as-PDF printing of exam questions */
+@media print {
+  .omr-no-print {
+    display: none !important;
+  }
+  .omr-print-blocker {
+    display: flex !important;
+  }
+}
