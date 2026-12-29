@@ -64,17 +64,82 @@ export const pendingOrders: Map<string, PendingOrder> = g.__pendingOrders;
 export const usedSlipRefs: Set<string> = g.__usedSlipRefs;
 
 export const INSTANT_DELIVERY_LINKS: Record<string, string> = {
+  // 01_GAS_SYSTEMS (Google Drive Delivery Vault + legacy AONE02 fallback)
   AONE02:
     "https://1drv.ms/f/c/ce3ad5ba004eb0c7/IgATR6et6O-BS61MuoKMqj_GAYU-TtWQfIJanJqGekSkGbk?e=AaoHOh",
-  AONA07:
-    "https://1drv.ms/f/c/ce3ad5ba004eb0c7/IgDJlCMMPrrsT41Ts0p0_mG3ARQDzg2jFhgxYKp8p5n6gNA?e=X8Nj74",
-  AONE12:
-    "https://1drv.ms/f/c/ce3ad5ba004eb0c7/IgD_Jr6rfSsxSpAKzMlvYwa0AUZTGXnV_mi0Q5WW4ra9jKI?e=6afyzo",
+  AONE12: "https://drive.google.com/drive/folders/1e0DR1zF7eyP_tTES_WALHcJJfea49uZp",
+  AONE03: "https://drive.google.com/drive/folders/1s30lOeQWscdmYPE031wzNukEiaPLs0VK",
+  AONA07: "https://drive.google.com/drive/folders/15N6X7iJeVP1F0LAluCT6MJppLjLkpWxm",
+  AONM02: "https://drive.google.com/drive/folders/1-6zmKgiVqPDObrMVoJxpHw2UQxnquJXE",
+  AONE08: "https://drive.google.com/drive/folders/1p8t6dZNIOcmINWGuf_g62QNXzurWgOxx",
+  AONA06: "https://drive.google.com/drive/folders/1uG5QwMVuGgOfkbeKr1UNlAoYVdcoX9iL",
+  AONA04: "https://drive.google.com/drive/folders/1EB_QWF9n3SgWspogIOzdfH2DEWFWHNVF",
+
+  // 02_EBOOKS_PLAYBOOKS
+  "VPA-VOL3": "https://drive.google.com/drive/folders/1xV-Ng-vPnYnq4qi8Nuo0v59cBVRIXWgy",
+
+  // 03_EDU_VERSE_KIDS
+  "EDU-EN-MINDSET12": "https://drive.google.com/drive/folders/1aLBwCcS9pz4g1MEvNpmIPeopA2gLxOwA",
+  "EDU-EN-MATH12": "https://drive.google.com/drive/folders/10xeP94B_0L-emzimDetAEM0EhTjeZVYR",
+  "EDU-EN-ROUTINE12": "https://drive.google.com/drive/folders/1bJzysZrnK9BTqR5asyIKfXqSNWL7eFAj",
+  "EDU-EN-PHONICS12": "https://drive.google.com/drive/folders/1TmIurbJHwL6kkLVmrKzeCnbBM7Gio6jE",
+  "EDU-EN-SEL12": "https://drive.google.com/drive/folders/1UHzF6w5bULYz0KKKIvN8vLceTXs4OyDu",
+  "EDU-EN-PACK12": "https://drive.google.com/drive/folders/1rsOICqA3k1bjbRWF7qzXsT1OE6m3QfVh",
+  "EDU-PAIR-ST06": "https://drive.google.com/drive/folders/1qvK1wYa7jrzHET4XxezjQiUpgD3D_qih",
+  "EDU-PAIR-ST05": "https://drive.google.com/drive/folders/18z7lCdz72rQUcj5RLrrKoqyxzKine-L8",
+  "EDU-PAIR-ST04": "https://drive.google.com/drive/folders/1x34gvwSh8YnnRgdWu6XYP7Ff6CX4GHPa",
+  "EDU-PAIR-ST03": "https://drive.google.com/drive/folders/16CgEEDkRdztzXA3zxVf5cO_S5cCq-slU",
+  "EDU-PAIR-ST02": "https://drive.google.com/drive/folders/1l0GuuAFNgs-4IYt6RgDwBMjMvB2w1vL8",
+  "EDU-PAIR-ST01": "https://drive.google.com/drive/folders/1DH8hZYvDviHq3srcR4ZWxM4h9SMx1BnV",
+  "EDU-LIVETRIO": "https://drive.google.com/drive/folders/1E6UxpNiNTvwEx1lB6b6drftoc2GlQNjd",
+  "EDU-SEASON1": "https://drive.google.com/drive/folders/1L5dhYbXu8e80KrBUMO8Waa3f9eeDJPXI",
+  "EDU-BOXSET9-CLASS": "https://drive.google.com/drive/folders/1F2pGGKSj0WAXJ65L-7QE9mytZYgTesdR",
+  "EDU-BOXSET9-HOME": "https://drive.google.com/drive/folders/1QN5rMijqVORB36mF0A0VtgcevJ9m7E3R",
+  "EDU-ALL6": "https://drive.google.com/drive/folders/1d-9NEytTONvhuS7RbUge3EtETdaAVaNx",
+
+  // 04_ARENA_SHORTNOTES
+  "SN-IC-V2": "https://drive.google.com/drive/folders/1IgE01qtjiU3ugfR_ThxtGi5VYMwNFEeo",
+  "SN-OMSIN-V2": "https://drive.google.com/drive/folders/1e_4LF0xVcRXnqJiPmzwnNe3VgKH7NNNH",
+  "SN-DIRECTOR-V2": "https://drive.google.com/drive/folders/1vzmkxiF1BjuuGu2hEHC5nwhpZICEjXzX",
+  "SN-KURUPRO-V2": "https://drive.google.com/drive/folders/1ny-gg1-yoNwZ4o0EroHAI7XguLpzrTNi",
+  "SN-M4-V2": "https://drive.google.com/drive/folders/1tNzJl6QlTM5VnR3fSjpj9BqhigIRscEl",
+  "SN-M1-V2": "https://drive.google.com/drive/folders/1R5y1D7Gm4d1vuXCjV0Cl8WgBkXRX8Rwn",
+  "SN-TGAT-V1": "https://drive.google.com/drive/folders/1tKcEAicVh5l9Q3Iry5wvUqmp8F2qyZ-A",
+  "SN-SOBTONGTIN-V2": "https://drive.google.com/drive/folders/1eU2uqYOVfUJI8ComftYMihBlIFg_9t9X",
+  "SN-SOBTONGTIN-V1": "https://drive.google.com/drive/folders/16aSIG4sx1B1bdPOTDuU_RUFX4XkPTK1X",
+  "SN-POLICE-V2": "https://drive.google.com/drive/folders/1mnZr4RdizOxKw9lUNv-iwxREx27G5M9j",
+  "SN-POLICE-V1": "https://drive.google.com/drive/folders/11rxV_dqYZ4AxUdRQ4hwj-0drJ5I55WNP",
+  "SN-OMSIN-V1": "https://drive.google.com/drive/folders/1gjgWKQ7b68UwDLnB3bVhhyCYOv4ekWZy",
+  "SN-M4-V1": "https://drive.google.com/drive/folders/1x1GPDp_BitGE30EzN1t7cRpuqQuqaqEi",
+  "SN-M1-V1": "https://drive.google.com/drive/folders/1_Hx-TxKw61jyjARMF1GB9pXPWRJELF3k",
+  "SN-KURUPRO-V1": "https://drive.google.com/drive/folders/13f5nySO4PAVcU9_Vx39-o0PDQGXDYHGP",
+  "SN-KRURANK-V2": "https://drive.google.com/drive/folders/1sRtneI3tx6eXHOJhsyMqgirJBDjRL1N5",
+  "SN-KRURANK-V1": "https://drive.google.com/drive/folders/14p6GkLaucC-JMFhOMdM3DX-5_IaI3vpw",
+  "SN-IC-V1": "https://drive.google.com/drive/folders/1Fr6Q-tWH5fgF7vExGTd_nXaRmRl7HWSR",
+  "SN-GORPOR-V3": "https://drive.google.com/drive/folders/1e_9QFD3--dF2KCLmvqzDSISo6fwylLas",
+  "SN-GORPOR-V2": "https://drive.google.com/drive/folders/1xjJt6p5W8Rt4u1EoJkKn7MDcKQoVNqEg",
+  "SN-GORPOR-V1": "https://drive.google.com/drive/folders/10LWykaD7t2Zr1pBApVPZHoXPsrX2ZWpm",
+  "SN-DIRECTOR-V1": "https://drive.google.com/drive/folders/17_I2_JuSWd79wNQJ6VdH2Ysl3EDdYdjk",
+
+  // 05_KIDS_MUSIC
+  "MUS-RT04": "https://drive.google.com/drive/folders/14fyy_3ACVaOu7c_G01CAsU51hsTc35sS",
+  "MUS-RT03": "https://drive.google.com/drive/folders/1PoSR6NacywVNWkZddp2TCq-fNkCqctOe",
+  "MUS-RT02": "https://drive.google.com/drive/folders/1szLaGUZZLu64IsOxpJ753ZKgE325b82-",
+  "MUS-RT01": "https://drive.google.com/drive/folders/1l3gA5LYuRj_rVJ47ezbh_eqNY6j1iBvr",
+  "MUS-LL01": "https://drive.google.com/drive/folders/1Q1ugM7PYqb-s_cL_OKvhzoKGTwTyuaDt",
+  "MUS-EF02": "https://drive.google.com/drive/folders/1UZPrY2pGblpLCy9fPm8BJEHC4JOGG9YO",
+  "MUS-EF01": "https://drive.google.com/drive/folders/1tgIPtDujSulIhVtXtRaFwd_mlwcYwP6m",
+  "MUS-ED01": "https://drive.google.com/drive/folders/1VkIdyhYaRJv_0n-a0k8ZkovpvavtlH9M",
+  "MUS-AC02": "https://drive.google.com/drive/folders/1JufKdUG1qnPHzja7G0oygAzU-dnZRcBs",
+  "MUS-AC01": "https://drive.google.com/drive/folders/1BdHU6WEWipbg5o1PN9PP_l8XBNLqrSwP",
 };
 
 export function findInstantDownloadLink(title: string): string | null {
   const upper = (title || "").toUpperCase();
-  for (const [code, link] of Object.entries(INSTANT_DELIVERY_LINKS)) {
+  const entries = Object.entries(INSTANT_DELIVERY_LINKS).sort(
+    (a, b) => b[0].length - a[0].length
+  );
+  for (const [code, link] of entries) {
     if (upper.includes(code)) return link;
   }
   return null;
@@ -867,7 +932,13 @@ async function finalizeApprovedSlip(params: {
     `━━━━━━━━━━━━━━━\n` +
     `${deliveryLabel} (${unlockedCodes.join(", ")} — คลิกเปิดได้ทันที):\n` +
     `${signedDeliveryUrl}\n` +
-    (extraOneDriveLink ? `\n☁️ ลิงก์สำรอง OneDrive:\n${extraOneDriveLink}\n` : "") +
+    (extraOneDriveLink
+      ? `\n${
+          extraOneDriveLink.includes("drive.google.com")
+            ? "📁 ลิงก์ดาวน์โหลด Google Drive (คลิกเปิด/โหลดได้ทันที)"
+            : "☁️ ลิงก์สำรอง OneDrive"
+        }:\n${extraOneDriveLink}\n`
+      : "") +
     prepSection +
     onboardingSection;
 
