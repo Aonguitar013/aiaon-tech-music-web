@@ -44,3 +44,6 @@ next-env.d.ts
 .leads_vault.json
 .poller_state.json
 *.log
+
+# mall healthcheck reports & screenshots
+/healthcheck-artifacts/

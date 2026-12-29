@@ -1,0 +1,52 @@
+name: 🏬 Daily Mall Healthcheck (05:00 ICT)
+
+on:
+  schedule:
+    # 05:00 AM Asia/Bangkok (UTC+7) = 22:00 UTC every day
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: "Target Site URL"
+        required: false
+        default: "https://www.aiaon.tech"
+
+permissions:
+  contents: read
+
+jobs:
+  mall-inspection:
+    name: 4-Layer Mall Opening Inspection
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Playwright (isolated — no package.json bloat)
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium --with-deps
+
+      - name: Run 4-Layer Mall Healthcheck
+        env:
+          SITE_URL: ${{ github.event.inputs.site_url || 'https://www.aiaon.tech' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+        run: node scripts/mall-healthcheck.mjs
+
+      - name: Upload Healthcheck Report & Failure Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mall-healthcheck-report-${{ github.run_number }}
+          path: healthcheck-artifacts/
+          retention-days: 14
+          if-no-files-found: ignore
