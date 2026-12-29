@@ -1,0 +1,37 @@
+name: 📊 Weekly CEO & 3-Bucket Finance Brief (Sun 19:00 ICT)
+
+on:
+  schedule:
+    # Every Sunday 19:00 Asia/Bangkok (UTC+7) = 12:00 UTC Sunday
+    - cron: "0 12 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ceo-finance-brief:
+    name: Send Weekly CEO Sales & 3-Bucket Finance Brief
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Send Weekly CEO & Finance Brief to Telegram
+        env:
+          NODE_OPTIONS: "--dns-result-order=ipv4first"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CEO_CHAT_ID: ${{ secrets.TELEGRAM_CEO_CHAT_ID }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SLIPOK_BRANCH_ID: ${{ secrets.SLIPOK_BRANCH_ID }}
+          SLIPOK_API_KEY: ${{ secrets.SLIPOK_API_KEY }}
+        run: node scripts/weekly-ceo-finance-brief.mjs
