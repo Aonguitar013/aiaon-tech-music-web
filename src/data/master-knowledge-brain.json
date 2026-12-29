@@ -1,6 +1,6 @@
 {
   "version": "2026.12",
-  "lastUpdated": "2026-12-17T01:40:00.000Z",
+  "lastUpdated": "2026-12-29T22:20:00.000Z",
   "creator": {
     "name": "นายจิรวัฒน์ เดชเส้ง (ครูอ้น)",
     "brand": "AiAon Tech (ไอทีง่ายๆ สไตล์ iAon)",
@@ -47,7 +47,7 @@
       "rule": "สินค้ากลุ่มนี้ให้ลูกค้าเข้าเว็บไปทดลองฟรีและจ่ายเงินเปิดสิทธิ์อัตโนมัติบนหน้าเว็บได้เองภายใน 3 วินาที (ระบบตรวจสลิป PromptPay อัตโนมัติ 5 ชั้น + ทบวัน PRO Stacking) — ห้ามบังคับโอนในแชต LINE และตั้งค่า shouldAttachPromptPayQr = false (ยกเว้นลูกค้าขอซื้อแพ็กคู่หู KruRank + อัลบั้มเพลง 390฿ ที่ต้องส่งไฟล์เพลงใน LINE)",
       "products": [
         "สนามซ้อมสอบออนไลน์ทั้ง 11 สนาม (https://www.aiaon.tech/arenas และหน้าตรงของแต่ละสนาม)",
-        "ชีตสรุปลายมือ ShortNote 6 สนาม (https://www.aiaon.tech/arenas/<slug>/shortnote — 49฿ / สมาชิก PRO 39฿)",
+        "ชีตสรุปลายมือ ShortNote ครบทั้ง 11 สนาม • 22 เล่ม Vol.1–Vol.3 (https://www.aiaon.tech/arenas/<slug>/shortnote — 49฿ / สมาชิก PRO 39฿)",
         "คัมภีร์ดักหลอก TGAT 1-2-3 Living E-Book (https://www.aiaon.tech/arenas/tgatpro/book — อ่านฟรี 24 ข้อ, ปลดล็อกครบ 400 ข้อ 149฿ / PRO 99฿)"
       ]
     },
@@ -55,10 +55,12 @@
       "rule": "สินค้ากลุ่มนี้รับชำระเงินผ่าน PromptPay 098-726-2942 (ธ.ไทยพาณิชย์ 850-290019-4) และส่งสลิปในแชต LINE OA @deu6776s ได้เลย — เมื่อลูกค้าพร้อมซื้อ/ขอเลขบัญชี ให้ตั้งค่า shouldAttachPromptPayQr = true พร้อมระบุยอด suggestedAmount และชื่อสินค้า suggestedItem ให้แม่นยำ",
       "products": [
         "สื่อการสอนเด็กเล็ก & นิทานแก๊ง 6 แมว AiAon Edu-Verse (รายเล่ม 49–249฿, แพ็กเหมา 179–449฿, Boxset 9 ชุดใหญ่ HOME 349฿ / CLASS 499฿, Boxset นิทาน 6 เล่ม 349฿)",
+        "Edu-Verse EN International 6-Pack Collection (Vol.1–6 ภาษาอังกฤษ US Letter 12 หน้า/เล่ม: EDU-EN-PACK12, EDU-EN-SEL12, EDU-EN-PHONICS12, EDU-EN-ROUTINE12, EDU-EN-MATH12, EDU-EN-MINDSET12 • เล่มละ 149฿ [.99] หรือเหมาครบ 6 เล่ม 690฿ [.99])",
+        "E-Book เรือธง ว.PA Mastery Vol.3 [VPA-VOL3 / EB-VPA-31] (33 หน้า A4 พรีเมียม + 24 Super Prompts • ราคาพิเศษ 199฿ • https://www.aiaon.tech/ebooks/EB-VPA-31)",
         "คลัง 20+ ระบบโรงเรียน Google Apps Script (/digital-vault เดี่ยว 390–990฿ และ /bundles แพ็กเหมา 990 / 1,490 / 1,990 / 4,990฿) + บริการ VIP Setup (+190/+350/+690฿)",
         "คลัง 30 E-Books ครูไทย (250–390฿, เซต 6 เล่ม 1,190–1,290฿, เหมา 30 เล่ม 2,990฿) & THE AI TEACHER MASTERY SERIES Vol. 1–5 (149–199฿, Complete Boxset 5 เล่ม 590฿)",
         "สติกเกอร์ LINE 3D คาแรกเตอร์ครู (STK-08: 990฿ / STK-16: 1,490฿ / STK-24: 1,990฿)",
-        "ร้านเพลง & BGM ปลอดลิขสิทธิ์ (/music-store: เพลงช่วยจำ 199฿, BGM ว.PA 290฿, เพลงเด็ก 59฿, แต่งเพลงตามสั่ง 1,900฿)",
+        "ร้านเพลง & BGM ปลอดลิขสิทธิ์ (/music-store: เพลงช่วยจำ 199฿, BGM ว.PA 290฿, เพลงเด็ก 59–99฿, แต่งเพลงตามสั่ง 1,900฿)",
         "แพ็กคู่หูสอบครูผู้ช่วย: KruRank PRO + อัลบั้มเพลงช่วยจำกฎหมาย 10 เพลง (390฿)",
         "AI Caretaker แอดมิน AI ตรวจสลิป/ตอบแชต 24 ชม. (990฿/เดือน)"
       ]
@@ -283,7 +285,9 @@
     ]
   },
   "arenaShortNotes": {
-    "description": "ชีตสรุปลายมือฉบับสมุดสันห่วง A4 (GoodNotes Ready • จดบน iPad หรือปริ้นต์อ่านหน้าห้องสอบได้ทันที) ซื้อครั้งเดียวผูกบัญชีตลอดชีพ จ่ายและดาวน์โหลดบนหน้าเว็บได้ทันทีใน 3 วินาที!",
+    "description": "ชีตสรุปลายมือฉบับสมุดสันห่วง A4 (GoodNotes Ready • จดบน iPad หรือปริ้นต์อ่านหน้าห้องสอบได้ทันที) ครบทั้ง 11 สนามสอบ รวม 22 เล่ม (Vol.1–Vol.3) ซื้อครั้งเดียวผูกบัญชีตลอดชีพ จ่ายและดาวน์โหลดบนหน้าเว็บได้ทันทีใน 3 วินาที!",
+    "totalArenas": 11,
+    "totalVolumes": 22,
     "pricing": {
       "standardPriceThb": 49,
       "proMemberPriceThb": 39
@@ -293,74 +297,145 @@
       {
         "slug": "gorporpro",
         "arenaName": "GorPorPro",
-        "title": "ชีตสรุปลายมือ กฎหมาย ก.พ. ภาค ก ครบ 6 ฉบับ (Vol.1 • 10 หน้า)",
+        "volumes": 3,
+        "title": "ชีตสรุปลายมือ ก.พ. ภาค ก ครบไตรภาคี 3 เล่ม (Vol.1 กฎหมาย 6 ฉบับ / Vol.2 คณิต-คิดวิเคราะห์ / Vol.3 ภาษาไทย+อังกฤษ)",
         "url": "https://www.aiaon.tech/arenas/gorporpro/shortnote",
-        "pages": 10,
         "price": 49,
         "proPrice": 39,
-        "highlights": "ครบ 6 กฎหมาย ก.พ. (บริหารแผ่นดิน 34, บ้านเมืองที่ดี 46/62, วิปกครอง 39/62, ละเมิด 39, จริยธรรม 62, ป.อาญา ม.147–166) + โพย 15 จุดหลอก"
+        "skus": [
+          "SN-GORPOR-V1",
+          "SN-GORPOR-V2",
+          "SN-GORPOR-V3"
+        ]
       },
       {
         "slug": "krurank",
         "arenaName": "KruRank",
-        "title": "ชีตสรุปลายมือ กฎหมายการศึกษา & ครูผู้ช่วย ภาค ก (Vol.1 • 10 หน้า)",
+        "volumes": 2,
+        "title": "ชีตสรุปลายมือ ครูผู้ช่วย สพฐ. ครบแพ็กคู่ 2 เล่ม (Vol.1 กฎหมายการศึกษา / Vol.2 วิชาการศึกษา+จรรยาบรรณ)",
         "url": "https://www.aiaon.tech/arenas/krurank/shortnote",
-        "pages": 10,
         "price": 49,
         "proPrice": 39,
-        "highlights": "ครบ พ.ร.บ.การศึกษา 42, ระเบียบครู 47/62, วินัย 5 สถาน, ว.PA (ว9/64), คุรุสภา P-B-A, คุ้มครองเด็ก, สารบรรณ 64 + โพย 15 จุดหลอก"
+        "skus": [
+          "SN-KRURANK-V1",
+          "SN-KRURANK-V2"
+        ]
+      },
+      {
+        "slug": "directorpro",
+        "arenaName": "DirectorPro",
+        "volumes": 2,
+        "title": "ชีตสรุปลายมือ รอง ผอ./ผอ.สถานศึกษา ครบแพ็กคู่ 2 เล่ม (Vol.1 กฎหมาย-OBEC / Vol.2 บริหาร 4 ฝ่าย-กรณีศึกษา)",
+        "url": "https://www.aiaon.tech/arenas/directorpro/shortnote",
+        "price": 49,
+        "proPrice": 39,
+        "skus": [
+          "SN-DIRECTOR-V1",
+          "SN-DIRECTOR-V2"
+        ]
       },
       {
         "slug": "kurupro",
         "arenaName": "KuruPro",
-        "title": "ชีตสรุปลายมือ ใบประกอบวิชาชีพครู คุรุสภา (Vol.1 • 10 หน้า)",
+        "volumes": 2,
+        "title": "ชีตสรุปลายมือ ใบประกอบวิชาชีพครู คุรุสภา ครบแพ็กคู่ 2 เล่ม (Vol.1 มาตรฐานวิชาชีพ / Vol.2 วิชาชีพครู-วัดผล-จรรยาบรรณ)",
         "url": "https://www.aiaon.tech/arenas/kurupro/shortnote",
-        "pages": 10,
         "price": 49,
         "proPrice": 39,
-        "highlights": "สรุป พ.ร.บ.สภาครูฯ, โครงสร้าง P-B-A License, จรรยาบรรณ 5 ด้าน 9 ข้อ, จิตวิทยาครู, Active Learning & PLC, วัดผลประเมินผล"
-      },
-      {
-        "slug": "policepro",
-        "arenaName": "PolicePro",
-        "title": "ชีตสรุปลายมือ กฎหมายนายสิบตำรวจ (Vol.1 • 10 หน้า)",
-        "url": "https://www.aiaon.tech/arenas/policepro/shortnote",
-        "pages": 10,
-        "price": 49,
-        "proPrice": 39,
-        "highlights": "ครบ ป.อาญา, ป.วิ.อาญา (จับ-ค้น-ควบคุมตัว 48 ชม.), พ.ร.บ.ตำรวจ 2565, จราจร/ยาเสพติด, ตารางเทียบความผิดต่อทรัพย์"
+        "skus": [
+          "SN-KURUPRO-V1",
+          "SN-KURUPRO-V2"
+        ]
       },
       {
         "slug": "sobtongtin",
         "arenaName": "SobTongtin",
-        "title": "ชีตสรุปลายมือ กฎหมายจัดตั้ง 4 อปท. สอบท้องถิ่น (Vol.1 • 10 หน้า)",
+        "volumes": 2,
+        "title": "ชีตสรุปลายมือ ท้องถิ่น กสถ. ครบแพ็กคู่ 2 เล่ม (Vol.1 4 อปท. จบในตารางเดียว / Vol.2 คณิต-ไทย-ทั่วไป)",
         "url": "https://www.aiaon.tech/arenas/sobtongtin/shortnote",
-        "pages": 10,
         "price": 49,
         "proPrice": 39,
-        "highlights": "ตารางเทียบ อบจ. / เทศบาล / อบต. / เมืองพัทยา ครบทุกจุดหลอกตัวเลข-วาระ-จำนวนสมาชิก-ผู้กำกับดูแล & อำนาจยุบสภา"
+        "skus": [
+          "SN-SOBTONGTIN-V1",
+          "SN-SOBTONGTIN-V2"
+        ]
+      },
+      {
+        "slug": "policepro",
+        "arenaName": "PolicePro",
+        "volumes": 2,
+        "title": "ชีตสรุปลายมือ นายสิบตำรวจ นสต. ครบแพ็กคู่ 2 เล่ม (Vol.1 กฎหมาย นสต. / Vol.2 วิชาทั่วไป คณิต-ไทย-อังกฤษ-คอมฯ)",
+        "url": "https://www.aiaon.tech/arenas/policepro/shortnote",
+        "price": 49,
+        "proPrice": 39,
+        "skus": [
+          "SN-POLICE-V1",
+          "SN-POLICE-V2"
+        ]
+      },
+      {
+        "slug": "icpro",
+        "arenaName": "ICPro",
+        "volumes": 2,
+        "title": "ชีตสรุปลายมือ IC Plain P1 ก.ล.ต. ครบแพ็กคู่ 2 เล่ม (Vol.1 กฎเกณฑ์-ผลิตภัณฑ์ / Vol.2 คำนวณผลตอบแทน-จรรยาบรรณ)",
+        "url": "https://www.aiaon.tech/arenas/icpro/shortnote",
+        "price": 49,
+        "proPrice": 39,
+        "skus": [
+          "SN-IC-V1",
+          "SN-IC-V2"
+        ]
+      },
+      {
+        "slug": "omsinpro",
+        "arenaName": "OmsinPro",
+        "volumes": 2,
+        "title": "ชีตสรุปลายมือ ธนาคารออมสิน GSB ครบแพ็กคู่ 2 เล่ม (Vol.1 ความรู้ธนาคาร / Vol.2 การเงิน-สินเชื่อ-ดิจิทัล-ตรรกะ)",
+        "url": "https://www.aiaon.tech/arenas/omsinpro/shortnote",
+        "price": 49,
+        "proPrice": 39,
+        "skus": [
+          "SN-OMSIN-V1",
+          "SN-OMSIN-V2"
+        ]
+      },
+      {
+        "slug": "m1pro",
+        "arenaName": "M1Pro",
+        "volumes": 2,
+        "title": "ชีตสรุปลายมือ สอบเข้า ม.1 ครบแพ็กคู่ 2 เล่ม (Vol.1 สรุป 5 วิชา / Vol.2 สูตรลัด+จุดหลอก Gifted)",
+        "url": "https://www.aiaon.tech/arenas/m1pro/shortnote",
+        "price": 49,
+        "proPrice": 39,
+        "skus": [
+          "SN-M1-V1",
+          "SN-M1-V2"
+        ]
+      },
+      {
+        "slug": "m4pro",
+        "arenaName": "M4Pro",
+        "volumes": 2,
+        "title": "ชีตสรุปลายมือ สอบเข้า ม.4 ครบแพ็กคู่ 2 เล่ม (Vol.1 สรุป 5 วิชา / Vol.2 สูตรลัด+จุดหลอกวิทย์-คณิต เตรียมอุดม)",
+        "url": "https://www.aiaon.tech/arenas/m4pro/shortnote",
+        "price": 49,
+        "proPrice": 39,
+        "skus": [
+          "SN-M4-V1",
+          "SN-M4-V2"
+        ]
       },
       {
         "slug": "tgatpro",
         "arenaName": "TGATPro",
-        "title": "ชีตสรุปลายมือ TGAT 1-2-3 จักรวาลพี่แมว (9 หน้า)",
+        "volumes": 1,
+        "title": "ชีตสรุปลายมือ TGAT 1-2-3 Cat Universe (Vol.1)",
         "url": "https://www.aiaon.tech/arenas/tgatpro/shortnote",
-        "pages": 9,
         "price": 49,
         "proPrice": 39,
-        "highlights": "สูตรลัด + คำหลอก TGAT1 อังกฤษ, TGAT2 เหตุผล/อนุกรม/พับกล่อง 3 มิติ และ TGAT3 สมรรถนะ (หลักตอบได้ 1.0 เต็ม)"
-      }
-    ],
-    "livingBooks": [
-      {
-        "slug": "tgatpro-book",
-        "arenaName": "TGATPro",
-        "title": "คัมภีร์ดักหลอก TGAT 1-2-3 (Living E-Book • 400 ข้อ เฉลย 4 มิติ)",
-        "url": "https://www.aiaon.tech/arenas/tgatpro/book",
-        "freeSample": "อ่านฟรี 24 ข้อตัวท็อป + Top 12 จุดดักหลอก + Cheat Sheet 1 หน้า",
-        "standardPriceThb": 149,
-        "proMemberPriceThb": 99,
-        "selfServeCheckout": true
+        "skus": [
+          "SN-TGAT-V1"
+        ]
       }
     ]
   },
@@ -596,6 +671,58 @@
         "MUS-EF02 นักสืบจิ๋วส่องหาสมาธิ",
         "MUS-RT04 ตื่นเช้าจัดกระเป๋าไปโรงเรียน",
         "MUS-ED01 สงกรานต์แสนดี"
+      ]
+    },
+    "internationalEnCollection": {
+      "seriesTitle": "AiAon Edu-Verse EN — 6-Pack Complete USD Collection (72 Pages US Letter)",
+      "singlePriceTHB": 149,
+      "singlePriceUSD": 5.99,
+      "bundle6PriceTHB": 690,
+      "bundle6PriceUSD": 24.99,
+      "url": "https://www.aiaon.tech/edu#en-collection",
+      "volumes": [
+        {
+          "vol": 1,
+          "sku": "EDU-EN-PACK12",
+          "title": "Little Superstars 7-Day Habits & EF Pack (12 Pages)",
+          "priceTHB": 149,
+          "priceUSD": 5.99
+        },
+        {
+          "vol": 2,
+          "sku": "EDU-EN-SEL12",
+          "title": "Calm Down & Big Feelings SEL Toolkit (12 Pages)",
+          "priceTHB": 149,
+          "priceUSD": 5.99
+        },
+        {
+          "vol": 3,
+          "sku": "EDU-EN-PHONICS12",
+          "title": "Phonics & Sight Words Adventure Pack (12 Pages)",
+          "priceTHB": 149,
+          "priceUSD": 5.99
+        },
+        {
+          "vol": 4,
+          "sku": "EDU-EN-ROUTINE12",
+          "title": "Daily Routine & Chore Chart Superstars (12 Pages)",
+          "priceTHB": 149,
+          "priceUSD": 5.99
+        },
+        {
+          "vol": 5,
+          "sku": "EDU-EN-MATH12",
+          "title": "Kids Math & Number Sense Adventure (12 Pages)",
+          "priceTHB": 149,
+          "priceUSD": 5.99
+        },
+        {
+          "vol": 6,
+          "sku": "EDU-EN-MINDSET12",
+          "title": "Growth Mindset & Kindness Journal (12 Pages)",
+          "priceTHB": 149,
+          "priceUSD": 5.99
+        }
       ]
     }
   },
@@ -1133,6 +1260,15 @@
           "regularPrice": 490
         }
       ]
+    },
+    "flagshipNewRelease": {
+      "code": "VPA-VOL3",
+      "catalogId": "EB-VPA-31",
+      "title": "ว.PA Mastery Vol.3 — คัมภีร์ ว.PA & AI ฉบับสมบูรณ์ (33 หน้า A4 พรีเมียม + 24 Super Prompts)",
+      "price": 199,
+      "regularPrice": 390,
+      "url": "https://www.aiaon.tech/ebooks/EB-VPA-31",
+      "highlights": "ครบ 8 บท + 24 Super Prompts สร้างแผน ว.PA และประเด็นท้าทาย ค.ศ.2-ค.ศ.3 + โพยแปะโต๊ะ A4 พร้อมส่งลิงก์ Google Drive ทันทีหลังโอน"
     }
   },
   "ebooksCatalog": [

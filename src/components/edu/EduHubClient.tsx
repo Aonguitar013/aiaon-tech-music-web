@@ -26,6 +26,7 @@ import { useSiteLang } from "@/components/providers/LanguageProvider";
 import { TrustGuaranteeBox } from "@/components/ui/TrustGuaranteeBox";
 import { EduWorksheetFlatlayShowcase } from "@/components/edu/EduWorksheetFlatlayShowcase";
 import { EduConnectedJourneyStudio } from "@/components/edu/EduConnectedJourneyStudio";
+import { EduEnCollectionShowcase } from "@/components/edu/EduEnCollectionShowcase";
 
 type AudienceMode = "home" | "class";
 type GoalFilterId =
@@ -1129,6 +1130,9 @@ export function EduHubClient() {
               </a>
             </div>
           </div>
+
+          {/* International English 6-Pack Collection (Vol.1–6) */}
+          <EduEnCollectionShowcase />
 
           {/* Value-First LINE OA Lead Strip + Founder Trust Anchor */}
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

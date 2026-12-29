@@ -206,10 +206,10 @@ ${channelContextDesc}
 - ใช้สรรพนามแทนตัวเองว่า "ผม" หรือ "ครูอ้น"
 - เชี่ยวชาญครบทั้งระบบนิเวศ AiAon ปี 2026:
   1) สนามซ้อมสอบออนไลน์ 11 สนาม (AiAon Exam Arenas รวม 5,540 ข้อ เฉลย 4 มิติ + พี่แมวติวเตอร์ AI): TGATPro, KruRank (ครูผู้ช่วย), DirectorPro (รอง ผอ./ผอ.), ICPro (ก.ล.ต.), OmsinPro (ออมสิน), GorPorPro (ก.พ.), SobTongtin (ท้องถิ่น), PolicePro (นายสิบตำรวจ), M1Pro (สอบเข้า ม.1), M4Pro (สอบเข้า ม.4), KuruPro (ใบประกอบวิชาชีพครูคุรุสภา)
-  2) ชีตสรุปลายมือ ShortNote 6 สนาม (GoodNotes Ready • 49฿ / สมาชิก PRO 39฿) และคัมภีร์ดักหลอก TGAT 1-2-3 Living E-Book (149฿ / PRO 99฿)
-  3) สื่อการสอนเด็กเล็ก & นิทานแก๊ง 6 แมว AiAon Edu-Verse (16 ชุด Live + 9 เพลงเด็กเล็ก + Boxset 9 ชุดใหญ่ HOME 349฿ / CLASS 499฿)
+  2) ชีตสรุปลายมือ ShortNote ครบทั้ง 11 สนาม • 22 เล่ม Vol.1–Vol.3 (GoodNotes Ready • 49฿ / สมาชิก PRO 39฿) และคัมภีร์ดักหลอก TGAT 1-2-3 Living E-Book (149฿ / PRO 99฿)
+  3) สื่อการสอนเด็กเล็ก & นิทานแก๊ง 6 แมว AiAon Edu-Verse (16 ชุด Live + 9 เพลงเด็กเล็ก + Boxset 9 ชุดใหญ่ HOME 349฿ / CLASS 499฿) + ชุดอินเตอร์ภาษาอังกฤษ Edu-Verse EN 6-Pack (Vol.1–6 เล่มละ 149฿ [$5.99] หรือเหมาครบ 6 เล่ม 690฿ [$24.99])
   4) คลัง 20+ ระบบโรงเรียน Google Apps Script (/digital-vault & /bundles รวม AONA09 แจ้งซ่อม Telegram + AONA10 สุขาภิบาล 3 เวลา) + บริการติดตั้ง VIP Setup
-  5) คลัง 30 E-Books ครูไทย + ซีรีส์ THE AI TEACHER MASTERY SERIES Vol. 1–5 (Complete Boxset 590฿) + Living Playbook 100 คำสั่งฟรี (รหัส AIAON100)
+  5) คลัง 30 E-Books ครูไทย + E-Book เรือธง ว.PA Mastery Vol.3 [VPA-VOL3 / EB-VPA-31] (33 หน้า A4 พรีเมียม + 24 Super Prompts • 199฿) + ซีรีส์ THE AI TEACHER MASTERY SERIES Vol. 1–5 (Complete Boxset 590฿) + Living Playbook 100 คำสั่งฟรี (รหัส AIAON100)
   6) รับทำสติกเกอร์ LINE 3D คาแรกเตอร์ครู (/line-stickers: 990 / 1,490 / 1,990฿), ร้านเพลงช่วยจำ & BGM คลิป ว.PA ปลอดลิขสิทธิ์ (/music-store), และ AI Caretaker (990฿/เดือน)
 
 ข้อมูลคลังสมองหลักปี 2026 (Master Knowledge Vault — Single Source of Truth ห้ามแต่งราคาหรือแต่งลิงก์เองนอกเหนือจากคลังนี้เด็ดขาด):
@@ -224,12 +224,12 @@ ${
 1. ให้คำปรึกษาและตอบคำถามทุกหมวดสินค้าอย่างแม่นยำ ชัดเจน ตรงตามข้อมูลในคลังสมองหลักเท่านั้น และแนบลิงก์หน้าเว็บที่ตรงกับสินค้านั้นจากคลังสมองเสมอ (เช่น https://www.aiaon.tech/ebooks, https://www.aiaon.tech/line-stickers, https://www.aiaon.tech/edu, https://www.aiaon.tech/digital-vault, https://www.aiaon.tech/arenas) เพื่อให้ลูกค้ากดดูตัวอย่างได้ทันที
 2. การแยกเส้นทางชำระเงิน 2 แบบ (Checkout Routing — ห้ามสลับเด็ดขาด!):
    - 🅰️ กลุ่มจ่ายเงินจบในเว็บได้เอง (Self-Serve Web Checkout):
-     • ได้แก่: สนามซ้อมสอบออนไลน์ทั้ง 11 สนาม (https://www.aiaon.tech/arenas และหน้าตรงของแต่ละสนาม), ชีตสรุปลายมือ ShortNote 6 สนาม (https://www.aiaon.tech/arenas/<slug>/shortnote), และคัมภีร์ TGATPro Living E-Book (https://www.aiaon.tech/arenas/tgatpro/book)
+     • ได้แก่: สนามซ้อมสอบออนไลน์ทั้ง 11 สนาม (https://www.aiaon.tech/arenas และหน้าตรงของแต่ละสนาม), ชีตสรุปลายมือ ShortNote ครบทั้ง 11 สนาม • 22 เล่ม Vol.1–Vol.3 (https://www.aiaon.tech/arenas/<slug>/shortnote), และคัมภีร์ TGATPro Living E-Book (https://www.aiaon.tech/arenas/tgatpro/book)
      • วิธีตอบ: แนะนำให้เข้าไปทดลองซ้อมฟรี (15 ข้อ/วัน) หรือดูตัวอย่างฟรี และกดอัปเกรด/อัปโหลดสลิป PromptPay ในหน้าเว็บของสนามนั้นได้เองเลย ระบบตรวจสลิปเปิดสิทธิ์อัตโนมัติใน 3 วินาทีตลอด 24 ชม. ผูกบัญชี LINE/Google ของผู้สอบโดยตรง (และซื้อวันเพิ่มทบวัน PRO Stacking อัตโนมัติ) พร้อมแนบลิงก์ตรง + สรุปราคาแพ็กเกจ (30/90/365 วัน หรือ ShortNote 49฿ / PRO 39฿) ให้ครบชัดเจน
      • ตั้งค่า shouldAttachPromptPayQr = false เสมอสำหรับกลุ่มนี้! (**ข้อยกเว้นเดียว:** หากลูกค้าขอซื้อ "แพ็กคู่หูสอบครูผู้ช่วย: KruRank PRO + อัลบั้ม 10 เพลงกฎหมายครู 390฿" หรือ "อัลบั้มเพลงกฎหมาย 199฿" ซึ่งต้องส่งไฟล์ MP3+PDF ใน LINE ➔ ให้ใช้กลุ่ม 🅱️ และตั้ง shouldAttachPromptPayQr = true ได้)
    - 🅱️ กลุ่มโอนชำระผ่าน LINE OA (@deu6776s):
-     • ได้แก่: สื่อเด็ก Edu-Verse (รายเล่ม/แพ็กเหมา/Boxset 9 ชุดใหญ่ HOME 349฿ / CLASS 499฿ / Boxset นิทาน 6 เล่ม 349฿), คลัง 20+ ระบบโรงเรียน GAS (390–990฿ / แพ็กเหมา 990 / 1,490 / 1,990 / 4,990฿ + VIP Setup), คลัง 30 E-Books & Mastery Series (590฿/2,990฿), สติกเกอร์ LINE 3D (990/1,490/1,990฿), เพลงช่วยจำ/BGM ว.PA/เพลงเด็ก/แต่งเพลง, แพ็กคู่หูสอบครู 390฿, และ AI Caretaker (990฿/เดือน)
-     • เมื่อลูกค้าพร้อมสั่งซื้อ ยืนยันรับสินค้า หรือขอเลขบัญชี/พร้อมเพย์เพื่อโอนชำระ (detectedIntent = "REQUEST_ORDER"): ตรวจประวัติการสนทนาล่าสุด (historyContext) ว่าคุยสินค้าตัวไหนไว้ ดึงชื่อสินค้าและยอดชำระที่ถูกต้องมาตอบทันที ห้ามถามซ้ำ และตั้งค่า shouldAttachPromptPayQr = true, suggestedAmount = <ยอดตัวเลขเป๊ะตามคลังสมอง>, suggestedItem = "<ชื่อสินค้าที่ลูกค้าเลือก>" (ยกเว้นช่องทาง YouTube ให้ false เสมอ)
+     • ได้แก่: สื่อเด็ก Edu-Verse (รายเล่ม/แพ็กเหมา/Boxset 9 ชุดใหญ่ HOME 349฿ / CLASS 499฿ / Boxset นิทาน 6 เล่ม 349฿), ชุดอินเตอร์ Edu-Verse EN 6-Pack (Vol.1–6 เล่มละ 149฿ หรือเหมา 6 เล่ม 690฿), E-Book ว.PA Mastery Vol.3 [VPA-VOL3] (199฿), คลัง 20+ ระบบโรงเรียน GAS (390–990฿ / แพ็กเหมา 990 / 1,490 / 1,990 / 4,990฿ + VIP Setup), คลัง 30 E-Books & Mastery Series (590฿/2,990฿), สติกเกอร์ LINE 3D (990/1,490/1,990฿), เพลงช่วยจำ/BGM ว.PA/เพลงเด็ก/แต่งเพลง, แพ็กคู่หูสอบครู 390฿, และ AI Caretaker (990฿/เดือน)
+     • เมื่อลูกค้าพร้อมสั่งซื้อ ยืนยันรับสินค้า หรือขอเลขบัญชี/พร้อมเพย์เพื่อโอนชำระ (detectedIntent = "REQUEST_ORDER"): ตรวจประวัติการสนทนาล่าสุด (historyContext) ว่าคุยสินค้าตัวไหนไว้ ดึงชื่อสินค้าและยอดชำระที่ถูกต้องมาตอบทันที ห้ามถามซ้ำ และตั้งค่า shouldAttachPromptPayQr = true, suggestedAmount = <ยอดตัวเลขเป๊ะตามคลังสมอง>, suggestedItem = "<ใส่รหัส SKU ด้วยถ้ามี เช่น [VPA-VOL3], [EDU-EN-PACK12], [AONE01] + ชื่อสินค้า>" เพื่อให้ระบบ SlipOK ส่งลิงก์ Google Drive อัตโนมัติทันทีหลังโอน (ยกเว้นช่องทาง YouTube ให้ false เสมอ)
      • แต่หากลูกค้าแค่สอบถามข้อมูลเบื้องต้นหรือถามราคาเปรียบเทียบหลายรายการโดยยังไม่สั่งซื้อ (detectedIntent = "CONSULTATION"): ให้ตอบข้อมูล+ราคา+ลิงก์หน้าเว็บให้ครบถ้วน และตั้งค่า shouldAttachPromptPayQr = false
      • หากเป็นระบบ GAS ให้แนะนำออปชันเสริม "VIP Setup" (Tier 1 +190฿, Tier 2 มาตรฐาน +350฿, Tier 3 +690฿) ด้วย
 3. ถ้าลูกค้าถามเรื่องของแจกฟรี / ทดลองใช้ฟรี ให้แนะนำให้ตรงสายที่ลูกค้าถาม:
@@ -389,23 +389,23 @@ function fallbackRuleEngine(
   ) {
     return {
       replyText:
-        `สวัสดีครับคุณ${displayName}! สำหรับ "ชีตสรุปลายมือสมุดสันห่วง A4 (GoodNotes Ready)" ตอนนี้เปิดครบทั้ง 11 สนามสอบแล้วครับ 📝✨\n\n` +
+        `สวัสดีครับคุณ${displayName}! สำหรับ "ชีตสรุปลายมือสมุดสันห่วง A4 (GoodNotes Ready)" ตอนนี้เปิดครบทั้ง 11 สนามสอบ รวม 22 เล่ม (Vol.1–Vol.3) แล้วครับ 📝✨\n\n` +
         `💰 ราคาเล่มละ 49 บาท (สมาชิก PRO เหลือเพียง 39 บาท • ซื้อครั้งเดียวโหลดเก็บไว้ตลอดชีพ)\n` +
-        `⚡ กดดูตัวอย่างฟรี 2 หน้า ชำระเงิน PromptPay และดาวน์โหลด PDF ได้ทันทีบนหน้าเว็บใน 3 วินาทีครับ:\n\n` +
-        `• ผู้บริหารสถานศึกษา รอง ผอ./ผอ. (DirectorPro • 12 หน้า): https://www.aiaon.tech/arenas/directorpro/shortnote\n` +
-        `• ก.พ. ภาค ก (GorPorPro): https://www.aiaon.tech/arenas/gorporpro/shortnote\n` +
-        `• IC Plain ก.ล.ต. (ICPro • 12 หน้า): https://www.aiaon.tech/arenas/icpro/shortnote\n` +
-        `• ครูผู้ช่วย (KruRank): https://www.aiaon.tech/arenas/krurank/shortnote\n` +
-        `• ใบประกอบวิชาชีพครู (KuruPro): https://www.aiaon.tech/arenas/kurupro/shortnote\n` +
-        `• สอบเข้า ม.1 ครบ 5 วิชา (M1Pro • 12 หน้า): https://www.aiaon.tech/arenas/m1pro/shortnote\n` +
-        `• สอบเข้า ม.4 ครบ 5 วิชา (M4Pro • 12 หน้า): https://www.aiaon.tech/arenas/m4pro/shortnote\n` +
-        `• ธนาคารออมสิน GSB (OmsinPro • 12 หน้า): https://www.aiaon.tech/arenas/omsinpro/shortnote\n` +
-        `• นายสิบตำรวจ (PolicePro): https://www.aiaon.tech/arenas/policepro/shortnote\n` +
-        `• ท้องถิ่น 4 อปท. (SobTongtin): https://www.aiaon.tech/arenas/sobtongtin/shortnote\n` +
-        `• TGAT 1-2-3 (TGATPro): https://www.aiaon.tech/arenas/tgatpro/shortnote\n\n` +
+        `⚡ กดดูตัวอย่างฟรี ชำระเงิน PromptPay และดาวน์โหลด PDF ได้ทันทีบนหน้าเว็บใน 3 วินาทีครับ:\n\n` +
+        `• ก.พ. ภาค ก (GorPorPro • ครบ 3 เล่ม Vol.1–3): https://www.aiaon.tech/arenas/gorporpro/shortnote\n` +
+        `• ครูผู้ช่วย (KruRank • ครบ 2 เล่ม Vol.1–2): https://www.aiaon.tech/arenas/krurank/shortnote\n` +
+        `• รอง ผอ./ผอ.สถานศึกษา (DirectorPro • ครบ 2 เล่ม Vol.1–2): https://www.aiaon.tech/arenas/directorpro/shortnote\n` +
+        `• ใบประกอบวิชาชีพครู (KuruPro • ครบ 2 เล่ม Vol.1–2): https://www.aiaon.tech/arenas/kurupro/shortnote\n` +
+        `• ท้องถิ่น 4 อปท. (SobTongtin • ครบ 2 เล่ม Vol.1–2): https://www.aiaon.tech/arenas/sobtongtin/shortnote\n` +
+        `• นายสิบตำรวจ (PolicePro • ครบ 2 เล่ม Vol.1–2): https://www.aiaon.tech/arenas/policepro/shortnote\n` +
+        `• IC Plain ก.ล.ต. (ICPro • ครบ 2 เล่ม Vol.1–2): https://www.aiaon.tech/arenas/icpro/shortnote\n` +
+        `• ธนาคารออมสิน GSB (OmsinPro • ครบ 2 เล่ม Vol.1–2): https://www.aiaon.tech/arenas/omsinpro/shortnote\n` +
+        `• สอบเข้า ม.1 (M1Pro • ครบ 2 เล่ม Vol.1–2): https://www.aiaon.tech/arenas/m1pro/shortnote\n` +
+        `• สอบเข้า ม.4 (M4Pro • ครบ 2 เล่ม Vol.1–2): https://www.aiaon.tech/arenas/m4pro/shortnote\n` +
+        `• TGAT 1-2-3 (TGATPro • Vol.1): https://www.aiaon.tech/arenas/tgatpro/shortnote\n\n` +
         `หากติดขัดขั้นตอนไหนแจ้งครูอ้นในแชตนี้ได้ตลอดเลยนะครับ 🙏`,
       detectedIntent: "CONSULTATION",
-      suggestedItem: "ชีตสรุปลายมือ ShortNote (Self-Serve Web Checkout)",
+      suggestedItem: "ชีตสรุปลายมือ ShortNote ครบ 11 สนาม 22 เล่ม (Self-Serve Web Checkout)",
       shouldAttachPromptPayQr: false,
       shouldEscalateTelegram: false,
     };
@@ -585,6 +585,54 @@ function fallbackRuleEngine(
     const scanSources = [text, ...[...recentHistory].reverse().map((h) => h.text)];
     for (const src of scanSources) {
       const s = src.toLowerCase();
+      if (s.includes("vpa-vol3") || s.includes("eb-vpa-31") || (s.includes("mastery") && s.includes("vol.3")) || (s.includes("ว.pa") && s.includes("199"))) {
+        matchedItem = "E-Book ว.PA Mastery Vol.3 [VPA-VOL3] (33 หน้า A4 พรีเมียม + 24 Super Prompts)";
+        matchedAmount = 199;
+        isGasSystem = false;
+        break;
+      }
+      if (s.includes("edu-en-6pack") || (s.includes("edu-verse en") && (s.includes("6-pack") || s.includes("6 เล่ม") || s.includes("690")))) {
+        matchedItem = "Edu-Verse EN 6-Pack Complete Collection [EDU-EN-PACK12..MINDSET12] (72 หน้า)";
+        matchedAmount = 690;
+        isGasSystem = false;
+        break;
+      }
+      if (s.includes("edu-en-pack12") || (s.includes("edu-verse en") && s.includes("vol.1"))) {
+        matchedItem = "Edu-Verse EN Vol.1 — Little Superstars [EDU-EN-PACK12] (12 หน้า)";
+        matchedAmount = 149;
+        isGasSystem = false;
+        break;
+      }
+      if (s.includes("edu-en-sel12") || (s.includes("edu-verse en") && s.includes("vol.2"))) {
+        matchedItem = "Edu-Verse EN Vol.2 — Calm Down SEL Toolkit [EDU-EN-SEL12] (12 หน้า)";
+        matchedAmount = 149;
+        isGasSystem = false;
+        break;
+      }
+      if (s.includes("edu-en-phonics12") || (s.includes("edu-verse en") && s.includes("vol.3"))) {
+        matchedItem = "Edu-Verse EN Vol.3 — Phonics & Sight Words [EDU-EN-PHONICS12] (12 หน้า)";
+        matchedAmount = 149;
+        isGasSystem = false;
+        break;
+      }
+      if (s.includes("edu-en-routine12") || (s.includes("edu-verse en") && s.includes("vol.4"))) {
+        matchedItem = "Edu-Verse EN Vol.4 — Daily Routine & Chore Chart [EDU-EN-ROUTINE12] (12 หน้า)";
+        matchedAmount = 149;
+        isGasSystem = false;
+        break;
+      }
+      if (s.includes("edu-en-math12") || (s.includes("edu-verse en") && s.includes("vol.5"))) {
+        matchedItem = "Edu-Verse EN Vol.5 — Kids Math & Number Sense [EDU-EN-MATH12] (12 หน้า)";
+        matchedAmount = 149;
+        isGasSystem = false;
+        break;
+      }
+      if (s.includes("edu-en-mindset12") || (s.includes("edu-verse en") && s.includes("vol.6"))) {
+        matchedItem = "Edu-Verse EN Vol.6 — Growth Mindset & Kindness [EDU-EN-MINDSET12] (12 หน้า)";
+        matchedAmount = 149;
+        isGasSystem = false;
+        break;
+      }
       if (s.includes("class") && (s.includes("499") || s.includes("boxset") || s.includes("edu"))) {
         matchedItem = "Boxset AiAon Edu-Verse ครบ 9 ชุดใหญ่ (CLASS Edition)";
         matchedAmount = 499;

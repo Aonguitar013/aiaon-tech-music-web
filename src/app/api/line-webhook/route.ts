@@ -499,9 +499,9 @@ async function buildSmartAutoReply(
         userId,
         displayName: customerName,
         userText: text,
-        assistantReply: "ส่งรายการชีตสรุปลายมือ ShortNote ครบ 6 สนาม (49฿ / PRO 39฿) พร้อมลิงก์ซื้อ-โหลดในเว็บ",
+        assistantReply: "ส่งรายการชีตสรุปลายมือ ShortNote ครบ 11 สนาม 22 เล่ม (49฿ / PRO 39฿) พร้อมลิงก์ซื้อ-โหลดในเว็บ",
         status: "inquiry",
-        item: "AiAon Arena Handwritten ShortNotes (6 สนาม)",
+        item: "AiAon Arena Handwritten ShortNotes (11 สนาม • 22 เล่ม)",
         amount: 49,
       });
     }
@@ -509,22 +509,27 @@ async function buildSmartAutoReply(
     notifyKruAonTelegram(
       `📝 [ผู้ใช้พิมพ์ "${text}" สนใจชีตสรุปลายมือ ShortNote ใน LINE OA!]\n` +
         `👤 ชื่อ LINE: ${customerName}\n` +
-        `✅ บอทส่งลิงก์ซื้อ-ดาวน์โหลดอัตโนมัติครบ 6 สนาม (49฿ / PRO 39฿) ให้แล้วครับ!`
+        `✅ บอทส่งลิงก์ซื้อ-ดาวน์โหลดอัตโนมัติครบ 11 สนาม 22 เล่ม (49฿ / PRO 39฿) ให้แล้วครับ!`
     );
 
     return [
       {
         type: "text",
         text:
-          `ชีตสรุปลายมือฉบับสมุดสันห่วง A4 (GoodNotes Ready) เปิดครบ 6 สนามสอบแล้วครับ! 📝✨\n` +
+          `ชีตสรุปลายมือฉบับสมุดสันห่วง A4 (GoodNotes Ready) เปิดครบทั้ง 11 สนามสอบ รวม 22 เล่ม (Vol.1–Vol.3) แล้วครับ! 📝✨\n` +
           `💰 ราคาเล่มละ 49 บาท (สมาชิก PRO เหลือเพียง 39 บาท • ซื้อครั้งเดียวผูกบัญชีตลอดชีพ)\n` +
-          `⚡ กดดูตัวอย่างฟรี 2 หน้า ชำระ PromptPay และดาวน์โหลด PDF บนหน้าเว็บได้ทันทีใน 3 วินาที:\n\n` +
-          `• ก.พ. ภาค ก (GorPorPro • 10 หน้า):\n  https://www.aiaon.tech/arenas/gorporpro/shortnote\n` +
-          `• ครูผู้ช่วย (KruRank • 10 หน้า):\n  https://www.aiaon.tech/arenas/krurank/shortnote\n` +
-          `• ใบประกอบวิชาชีพครู (KuruPro • 10 หน้า):\n  https://www.aiaon.tech/arenas/kurupro/shortnote\n` +
-          `• นายสิบตำรวจ (PolicePro • 10 หน้า):\n  https://www.aiaon.tech/arenas/policepro/shortnote\n` +
-          `• ท้องถิ่น 4 อปท. (SobTongtin • 10 หน้า):\n  https://www.aiaon.tech/arenas/sobtongtin/shortnote\n` +
-          `• TGAT 1-2-3 (TGATPro • 9 หน้า):\n  https://www.aiaon.tech/arenas/tgatpro/shortnote\n\n` +
+          `⚡ กดดูตัวอย่างฟรี ชำระ PromptPay และดาวน์โหลด PDF บนหน้าเว็บได้ทันทีใน 3 วินาที:\n\n` +
+          `• ก.พ. ภาค ก (GorPorPro • ครบ 3 เล่ม Vol.1–3):\n  https://www.aiaon.tech/arenas/gorporpro/shortnote\n` +
+          `• ครูผู้ช่วย (KruRank • ครบ 2 เล่ม Vol.1–2):\n  https://www.aiaon.tech/arenas/krurank/shortnote\n` +
+          `• รอง ผอ./ผอ.สถานศึกษา (DirectorPro • ครบ 2 เล่ม Vol.1–2):\n  https://www.aiaon.tech/arenas/directorpro/shortnote\n` +
+          `• ใบประกอบวิชาชีพครู (KuruPro • ครบ 2 เล่ม Vol.1–2):\n  https://www.aiaon.tech/arenas/kurupro/shortnote\n` +
+          `• ท้องถิ่น 4 อปท. (SobTongtin • ครบ 2 เล่ม Vol.1–2):\n  https://www.aiaon.tech/arenas/sobtongtin/shortnote\n` +
+          `• นายสิบตำรวจ (PolicePro • ครบ 2 เล่ม Vol.1–2):\n  https://www.aiaon.tech/arenas/policepro/shortnote\n` +
+          `• IC Plain ก.ล.ต. (ICPro • ครบ 2 เล่ม Vol.1–2):\n  https://www.aiaon.tech/arenas/icpro/shortnote\n` +
+          `• ธนาคารออมสิน GSB (OmsinPro • ครบ 2 เล่ม Vol.1–2):\n  https://www.aiaon.tech/arenas/omsinpro/shortnote\n` +
+          `• สอบเข้า ม.1 (M1Pro • ครบ 2 เล่ม Vol.1–2):\n  https://www.aiaon.tech/arenas/m1pro/shortnote\n` +
+          `• สอบเข้า ม.4 (M4Pro • ครบ 2 เล่ม Vol.1–2):\n  https://www.aiaon.tech/arenas/m4pro/shortnote\n` +
+          `• TGAT 1-2-3 (TGATPro • Vol.1):\n  https://www.aiaon.tech/arenas/tgatpro/shortnote\n\n` +
           `หากติดขัดการดาวน์โหลดหรืออยากสอบถามรายละเอียดเพิ่มเติม พิมพ์บอกครูอ้นในแชตนี้ได้ตลอดเลยนะครับ 🙏`,
       },
     ];
