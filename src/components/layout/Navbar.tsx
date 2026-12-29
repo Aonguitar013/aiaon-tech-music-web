@@ -73,6 +73,12 @@ const ICON_MAP: Record<NavIconKey, React.ComponentType<{ className?: string }>> 
 const STATIC_EXAM_ROUTES = new Set([
   "/KruRank",
   "/krurank",
+  "/TGATPro",
+  "/tgatpro",
+  "/KuruPro",
+  "/kurupro",
+  "/DirectorPro",
+  "/directorpro",
   "/ICPro",
   "/icpro",
   "/OmsinPro",
@@ -311,45 +317,79 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
 
             const isOpen = activePillarId === group.id;
             const isMore = group.id === "more";
+            const isHubActive = group.hubHref
+              ? pathname === group.hubHref || pathname.startsWith(`${group.hubHref}/`)
+              : false;
             return (
               <div
                 key={group.id}
                 className="relative"
                 onMouseEnter={() => openDesktopMenu(group.id)}
               >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={`mega-menu-${group.id}`}
-                  onClick={() =>
-                    setActivePillarId(isOpen ? null : group.id)
-                  }
-                  className={cn(
-                    "inline-flex items-center gap-1 px-1.5 xl:px-2.5 py-2 rounded-xl text-[12px] xl:text-[13px] font-prompt transition-colors cursor-pointer select-none whitespace-nowrap shrink-0",
-                    isMore ? "font-medium" : "font-semibold",
-                    isOpen
-                      ? "bg-white text-[#0F172A] shadow-xs ring-1 ring-[#E2E8F0]"
-                      : isMore
-                        ? "text-[#64748B] hover:text-[#0F172A] hover:bg-white/70"
-                        : "text-[#0F172A] hover:text-[#2563EB] hover:bg-white/80"
-                  )}
-                >
-                  {group.number && (
-                    <span
-                      className="hidden 2xl:inline text-[11px] font-mono font-bold"
-                      style={{ color: group.accentHex }}
-                    >
-                      {group.number}
-                    </span>
-                  )}
-                  <span>{t(group.labelTh, group.label)}</span>
-                  <ChevronDown
+                {group.hubHref ? (
+                  <Link
+                    href={group.hubHref}
+                    aria-expanded={isOpen}
+                    aria-controls={`mega-menu-${group.id}`}
+                    onClick={() => setActivePillarId(null)}
                     className={cn(
-                      "w-3.5 h-3.5 text-[#64748B] transition-transform duration-200",
-                      isOpen && "rotate-180 text-[#0F172A]"
+                      "inline-flex items-center gap-1 px-1.5 xl:px-2.5 py-2 rounded-xl text-[12px] xl:text-[13px] font-prompt font-semibold transition-colors cursor-pointer select-none whitespace-nowrap shrink-0",
+                      isOpen || isHubActive
+                        ? "bg-white text-[#0F172A] shadow-xs ring-1 ring-[#E2E8F0]"
+                        : "text-[#0F172A] hover:text-[#2563EB] hover:bg-white/80"
                     )}
-                  />
-                </button>
+                  >
+                    {group.number && (
+                      <span
+                        className="hidden 2xl:inline text-[11px] font-mono font-bold"
+                        style={{ color: group.accentHex }}
+                      >
+                        {group.number}
+                      </span>
+                    )}
+                    <span>{t(group.labelTh, group.label)}</span>
+                    <ChevronDown
+                      className={cn(
+                        "w-3.5 h-3.5 text-[#64748B] transition-transform duration-200",
+                        isOpen && "rotate-180 text-[#0F172A]"
+                      )}
+                    />
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`mega-menu-${group.id}`}
+                    onClick={() =>
+                      setActivePillarId(isOpen ? null : group.id)
+                    }
+                    className={cn(
+                      "inline-flex items-center gap-1 px-1.5 xl:px-2.5 py-2 rounded-xl text-[12px] xl:text-[13px] font-prompt transition-colors cursor-pointer select-none whitespace-nowrap shrink-0",
+                      isMore ? "font-medium" : "font-semibold",
+                      isOpen
+                        ? "bg-white text-[#0F172A] shadow-xs ring-1 ring-[#E2E8F0]"
+                        : isMore
+                          ? "text-[#64748B] hover:text-[#0F172A] hover:bg-white/70"
+                          : "text-[#0F172A] hover:text-[#2563EB] hover:bg-white/80"
+                    )}
+                  >
+                    {group.number && (
+                      <span
+                        className="hidden 2xl:inline text-[11px] font-mono font-bold"
+                        style={{ color: group.accentHex }}
+                      >
+                        {group.number}
+                      </span>
+                    )}
+                    <span>{t(group.labelTh, group.label)}</span>
+                    <ChevronDown
+                      className={cn(
+                        "w-3.5 h-3.5 text-[#64748B] transition-transform duration-200",
+                        isOpen && "rotate-180 text-[#0F172A]"
+                      )}
+                    />
+                  </button>
+                )}
               </div>
             );
           })}
@@ -640,6 +680,33 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                               </Link>
                             );
                           })}
+
+                          {group.quickChips && group.quickChips.length > 0 && (
+                            <div className="mt-2 pt-2.5 border-t border-[#F1F5F9]">
+                              <div className="text-[11px] font-semibold text-[#64748B] mb-2 px-1">
+                                {t(
+                                  group.quickChipsTitleTh ?? "ทางลัดเพิ่มเติม:",
+                                  group.quickChipsTitleEn ?? "Quick-Jump:"
+                                )}
+                              </div>
+                              <div className="flex flex-wrap gap-1.5">
+                                {group.quickChips.map((chip) => {
+                                  const isStatic = STATIC_EXAM_ROUTES.has(chip.href);
+                                  const chipClass =
+                                    "inline-flex items-center px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#BFDBFE] text-[11px] font-semibold text-[#334155] hover:text-[#1D4ED8] transition-colors";
+                                  return isStatic ? (
+                                    <a key={chip.id} href={chip.href} className={chipClass}>
+                                      {t(chip.label, chip.labelEn)}
+                                    </a>
+                                  ) : (
+                                    <Link key={chip.id} href={chip.href} className={chipClass}>
+                                      {t(chip.label, chip.labelEn)}
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>
@@ -717,9 +784,20 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                   · {t(activeGroup.thaiLabel, activeGroup.enSubtitle)}
                 </span>
               </div>
-              <span className="text-[11px] font-prompt text-[#64748B]">
-                AiAon Creative Studio
-              </span>
+              {activeGroup.hubHref ? (
+                <Link
+                  href={activeGroup.hubHref}
+                  onClick={() => setActivePillarId(null)}
+                  className="inline-flex items-center gap-1 text-xs font-prompt font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
+                >
+                  <span>{t("เข้าหน้าหลักหมวดนี้", "Open Hub")}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              ) : (
+                <span className="text-[11px] font-prompt text-[#64748B]">
+                  AiAon Creative Studio
+                </span>
+              )}
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
@@ -785,6 +863,41 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                 );
               })}
             </div>
+
+            {activeGroup.quickChips && activeGroup.quickChips.length > 0 && (
+              <div className="mt-3.5 pt-3 border-t border-[#F1F5F9] flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-prompt font-semibold text-[#64748B] mr-1">
+                  {t(
+                    activeGroup.quickChipsTitleTh ?? "ทางลัดเพิ่มเติม:",
+                    activeGroup.quickChipsTitleEn ?? "Quick-Jump:"
+                  )}
+                </span>
+                {activeGroup.quickChips.map((chip) => {
+                  const isStatic = STATIC_EXAM_ROUTES.has(chip.href);
+                  const chipClass =
+                    "inline-flex items-center px-2.5 py-1 rounded-full bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#BFDBFE] text-[11px] font-prompt font-semibold text-[#334155] hover:text-[#1D4ED8] transition-colors";
+                  return isStatic ? (
+                    <a
+                      key={chip.id}
+                      href={chip.href}
+                      onClick={() => setActivePillarId(null)}
+                      className={chipClass}
+                    >
+                      {t(chip.label, chip.labelEn)}
+                    </a>
+                  ) : (
+                    <Link
+                      key={chip.id}
+                      href={chip.href}
+                      onClick={() => setActivePillarId(null)}
+                      className={chipClass}
+                    >
+                      {t(chip.label, chip.labelEn)}
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       )}

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   Home,
   Search,
-  Gift,
+  Trophy,
   Database,
   PawPrint,
   X,
@@ -95,6 +95,15 @@ export function MobileStickyActionBar() {
           : "สวัสดีครับครูอ้น สนใจสั่งทำสติกเกอร์ LINE 3D / LINE Emoji คาแรกเตอร์ส่วนตัวครับ รบกวนขอรายละเอียดแพ็กเกจด้วยครับ 🎨🙏",
       };
     }
+    if (pathname.startsWith("/arenas")) {
+      return {
+        label: isEn ? "Ask About 11 Exam Arenas / PRO" : "ปรึกษาสนามสอบ / สมัคร PRO",
+        badge: isEn ? "Exam Arenas · 11 Live 🏆" : "สนามซ้อมสอบ 11 สนาม 🏆",
+        message: isEn
+          ? "Hi Kru Aon! I'm interested in the 11 Exam Arenas & ShortNotes on aiaon.tech/arenas. Could you recommend the right arena? 🏆🙏"
+          : "สวัสดีครับครูอ้น สนใจสนามซ้อมสอบ 11 สนาม / ชีตสรุปลายมือจาก aiaon.tech/arenas ครับ รบกวนแนะนำด้วยครับ 🏆🙏",
+      };
+    }
     if (pathname.startsWith("/teacher-prep")) {
       return {
         label: isEn ? "Join Teacher Prep VIP" : "สมัครติวสอบครูผู้ช่วย",
@@ -134,8 +143,8 @@ export function MobileStickyActionBar() {
 
   const lineHref = getLineOrderUrl(lineConfig.message);
   const isHome = pathname === "/";
-  const isFreebies =
-    pathname.startsWith("/freebies") || pathname.startsWith("/playbook");
+  const isArenas =
+    pathname.startsWith("/arenas") || pathname.startsWith("/teacher-prep");
   const isEdu = pathname.startsWith("/edu");
   const isSystems =
     pathname.startsWith("/digital-vault") ||
@@ -174,17 +183,17 @@ export function MobileStickyActionBar() {
             <span className="mt-0.5 text-[11px]">{t("หน้าแรก", "Home")}</span>
           </Link>
 
-          {/* Tab 2: Freebies */}
+          {/* Tab 2: Exam Arenas (11) */}
           <Link
-            href="/freebies"
+            href="/arenas"
             className={`flex flex-1 flex-col items-center justify-center rounded-2xl py-1.5 transition active:scale-95 ${
-              isFreebies
+              isArenas
                 ? "bg-[#E8F2FF] text-[#165DFC] font-bold"
                 : "text-[#64748B] hover:text-[#0F172A] font-semibold"
             }`}
           >
-            <Gift className="h-5 w-5 stroke-[1.9]" />
-            <span className="mt-0.5 text-[11px]">{t("แจกฟรี", "Free")}</span>
+            <Trophy className="h-5 w-5 stroke-[1.9]" />
+            <span className="mt-0.5 text-[11px]">{t("สนามสอบ", "Arenas")}</span>
           </Link>
 
           {/* Center Pop-out Circular Real Kru Aon Avatar (Context-Aware Concierge & LINE OA Trigger) */}
@@ -314,12 +323,12 @@ export function MobileStickyActionBar() {
                   <span>{t("ระบบงานครู", "Teacher Apps")}</span>
                 </Link>
                 <Link
-                  href="/teacher-prep"
+                  href="/arenas"
                   onClick={() => setShowConcierge(false)}
                   className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#CCFBF1] bg-white px-3 py-2.5 text-[12.5px] font-bold text-[#0F172A]"
                 >
                   <Target className="h-4 w-4 text-[#0F766E]" />
-                  <span>{t("สอบครูผู้ช่วย", "Exam Prep")}</span>
+                  <span>{t("สนามสอบ (11)", "Exam Arenas")}</span>
                 </Link>
                 <Link
                   href="/edu"

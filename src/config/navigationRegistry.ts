@@ -1,12 +1,14 @@
 /**
- * 🧭 AiAon Tech — 4-Flagship Customer-First Navigation Registry (V3.0)
- * Single Source of Truth driving Desktop Mega Menu & Mobile Drawer.
- * 4 Revenue Flagships:
- *   01 ระบบงานครู (สำหรับครูบรรจุแล้ว)
- *   02 สอบครูผู้ช่วย (สนามซ้อม KruRank + เพลงจำ พ.ร.บ.)
- *   03 สื่อเด็กเล็ก (Edu-Verse สำหรับพ่อแม่ & ครูอนุบาล)
- *   04 สตูดิโอ & งานสร้างสรรค์ (สติกเกอร์ LINE 3D • ร้านเพลงช่วยจำ & BGM ว.PA • งานครีเอทีฟ)
- *   + เพิ่มเติม (รวมบริการเสริม & เกี่ยวกับครูอ้นครบทุกหน้า 0 ลิงก์หาย)
+ * 🧭 AiAon Tech — 4-Flagship Customer-First Navigation Registry (V4.0)
+ * Single Source of Truth driving Desktop Hybrid Mega Menu & Mobile Drawer.
+ * Zero duplicate links across all menus.
+ *
+ * 4 Revenue Flagships (Hybrid Click: Hover = Mega Menu, Click = Pillar Hub):
+ *   01 ระบบงานครู ➔ /digital-vault
+ *   02 สนามซ้อมสอบ (11) ➔ /arenas (6 main cards + 7 quick chips)
+ *   03 สื่อเด็กเล็ก ➔ /edu
+ *   04 สตูดิโอ & สร้างสรรค์ ➔ /line-stickers
+ *   + เพิ่มเติม (6 non-duplicated utility & service links)
  */
 import { NAVBAR_FLAGS } from "@/config/catalogVisibility";
 
@@ -44,6 +46,13 @@ export interface NavRegistryItem {
   icon: NavIconKey;
 }
 
+export interface NavQuickChip {
+  id: string;
+  label: string;
+  labelEn: string;
+  href: string;
+}
+
 export interface NavPillarGroup {
   id: string;
   number: string;
@@ -53,12 +62,18 @@ export interface NavPillarGroup {
   enSubtitle: string;
   pillar: PillarId;
   accentHex: string;
-  /** When set, renders as a 1-click direct link instead of a dropdown */
+  /** Hybrid Click: Hover opens Mega Menu, Click navigates directly to hubHref */
+  hubHref?: string;
+  /** Optional direct-only link (no Mega Menu) */
   directHref?: string;
   directBadge?: string;
   directBadgeEn?: string;
   directBadgeTone?: "blue" | "amber" | "violet" | "teal" | "rose";
   items: NavRegistryItem[];
+  /** Optional compact quick-jump chips rendered at the bottom of the Mega Menu */
+  quickChips?: NavQuickChip[];
+  quickChipsTitleTh?: string;
+  quickChipsTitleEn?: string;
 }
 
 export const NAVIGATION_PILLARS: NavPillarGroup[] = [
@@ -71,11 +86,12 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
     enSubtitle: "For Working Teachers & Schools",
     pillar: "tech",
     accentHex: "#2563EB",
+    hubHref: "/digital-vault",
     items: [
       {
         id: "digital-vault",
-        label: "Digital Vault (20 ระบบ)",
-        labelEn: "Digital Vault (20 Systems)",
+        label: "Digital Vault (20+ ระบบ)",
+        labelEn: "Digital Vault (20+ Systems)",
         description: "คลังระบบงานโรงเรียน Google Apps Script 0฿/เดือน",
         descriptionEn: "0-Baht Google Apps Script automation systems for schools",
         href: "/digital-vault",
@@ -127,34 +143,23 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
     number: "02",
     label: "Exam Arenas (11)",
     labelTh: "สนามซ้อมสอบ (11)",
-    thaiLabel: "ครบ 11 สนามซ้อม (TCAS • ราชการ • คุรุสภา • ผู้บริหาร • ก.ล.ต. • ตำรวจ • ม.1/ม.4)",
+    thaiLabel: "ครบ 11 สนามซ้อม • 5,540 ข้อสอบ 4 มิติ • OMR 2B • ชีตสรุปลายมือ",
     enSubtitle: "11 Live Exam Simulators (5,540 4D Questions)",
     pillar: "audio",
     accentHex: "#0F766E",
+    hubHref: "/arenas",
     items: [
       {
         id: "arenas-hub",
         label: "ศูนย์รวมสนามซ้อมสอบ (ครบ 11 สนาม)",
         labelEn: "Exam Arena Hub (All 11 Arenas)",
-        description: "เทียบครบ 11 สนาม 5,540 ข้อสอบ 4 มิติ • OMR 2B • ตีบอส • ดวล 1v1 • ชีตสรุปลายมือ",
+        description: "เทียบครบ 11 สนาม 5,540 ข้อสอบ 4 มิติ • OMR 2B • ตีบอส • ดวล 1v1",
         descriptionEn: "Explore all 11 exam arenas, 5,540 4D questions & free daily practice",
         href: "/arenas",
         badge: "รวม 11 สนาม",
         badgeEn: "All 11",
         badgeTone: "amber",
         icon: "sparkles",
-      },
-      {
-        id: "tgatpro",
-        label: "TGATPro — สอบ TGAT 1-2-3 (TCAS)",
-        labelEn: "TGATPro — TCAS TGAT 1-2-3",
-        description: "400 ข้อครบ 3 พาร์ท (อังกฤษ/เหตุผล/สมรรถนะ 1.0 เต็ม) + Full Mock 100 ข้อ/90 นาที",
-        descriptionEn: "400 TCAS TGAT 1-2-3 questions + 90-min Full Mock & target faculty score",
-        href: "/TGATPro",
-        badge: "ใหม่ล่าสุด",
-        badgeEn: "New",
-        badgeTone: "amber",
-        icon: "graduation-cap",
       },
       {
         id: "krurank",
@@ -169,52 +174,16 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
         icon: "crown",
       },
       {
-        id: "kurupro",
-        label: "KuruPro — ใบประกอบวิชาชีพครู (คุรุสภา)",
-        labelEn: "KuruPro — Teacher License (Kurusapa)",
-        description: "300 ข้อ 5 มาตรฐาน 5 ตัวเลือก ก–จ ตรงเกณฑ์ล่าสุดคุรุสภา คว้า B-License",
-        descriptionEn: "300 5-option Kurusapa teacher license questions with 4D explanations",
-        href: "/KuruPro",
-        badge: "ใหม่!",
+        id: "tgatpro",
+        label: "TGATPro — สอบ TGAT 1-2-3 (TCAS)",
+        labelEn: "TGATPro — TCAS TGAT 1-2-3",
+        description: "400 ข้อครบ 3 พาร์ท + Full Mock 100 ข้อ/90 นาที & เล็งคณะในฝัน",
+        descriptionEn: "400 TCAS TGAT 1-2-3 questions + 90-min Full Mock & target faculty",
+        href: "/TGATPro",
+        badge: "ใหม่ล่าสุด",
         badgeEn: "New",
-        badgeTone: "blue",
+        badgeTone: "amber",
         icon: "graduation-cap",
-      },
-      {
-        id: "directorpro",
-        label: "DirectorPro — ผู้บริหารสถานศึกษา สพฐ.",
-        labelEn: "DirectorPro — School Director (OBEC)",
-        description: "400 ข้อครบ 4 หมวด ก.ค.ศ. (กฎหมาย/4 ฝ่าย/ผู้นำ/เคส) + Adaptive iPad",
-        descriptionEn: "400 OBEC School Director & Deputy Director questions + Adaptive iPad",
-        href: "/DirectorPro",
-        badge: "มาใหม่",
-        badgeEn: "New",
-        badgeTone: "violet",
-        icon: "crown",
-      },
-      {
-        id: "icpro",
-        label: "ICPro — ใบอนุญาต ก.ล.ต. (P1)",
-        labelEn: "ICPro — SEC IC Plain (P1)",
-        description: "400 ข้อคำนวณตรวจสูตรเป๊ะ + Dual-Cutoff ก.ล.ต. (รวม ≥70% & จรรยาบรรณ ≥70%)",
-        descriptionEn: "400 SEC IC Plain P1 questions with official Dual-Cutoff check",
-        href: "/ICPro",
-        badge: "มาใหม่",
-        badgeEn: "New",
-        badgeTone: "teal",
-        icon: "shield-check",
-      },
-      {
-        id: "omsinpro",
-        label: "OmsinPro — ธนาคารออมสิน",
-        labelEn: "OmsinPro — GSB Bank Exam",
-        description: "400 ข้อ ครบ 4 สายงานออมสิน คณิตการเงิน อังกฤษแบงก์ & Service Mind",
-        descriptionEn: "400 GSB bank exam questions across all 4 career tracks",
-        href: "/OmsinPro",
-        badge: "รัฐวิสาหกิจ",
-        badgeEn: "GSB",
-        badgeTone: "rose",
-        icon: "briefcase",
       },
       {
         id: "gorporpro",
@@ -229,18 +198,6 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
         icon: "shield-check",
       },
       {
-        id: "sobtongtin",
-        label: "SobTongtin — สอบท้องถิ่น (กสถ.)",
-        labelEn: "SobTongtin — Local Gov Exam",
-        description: "400 ข้อ กฎหมายท้องถิ่นครบ 11 ฉบับ + รองรับ 3 ตำแหน่ง 10 เขต",
-        descriptionEn: "400 Local Government questions covering all 11 Thai local laws",
-        href: "/SobTongtin",
-        badge: "11 กฎหมาย",
-        badgeEn: "11 Laws",
-        badgeTone: "violet",
-        icon: "scroll-text",
-      },
-      {
         id: "policepro",
         label: "PolicePro — นายสิบตำรวจ (นสต.)",
         labelEn: "PolicePro — Police NCO Exam",
@@ -251,30 +208,6 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
         badgeEn: "NCO",
         badgeTone: "rose",
         icon: "target",
-      },
-      {
-        id: "m1pro",
-        label: "M1Pro — สอบเข้า ม.1 (ป.6)",
-        labelEn: "M1Pro — Grade 7 Entrance",
-        description: "ครบ 5 วิชาหลัก 300 ข้อ (คณิต วิทย์ อังกฤษ ไทย สังคม) + Gifted/EP",
-        descriptionEn: "300 questions across 5 core subjects for M.1 Gifted/EP prep",
-        href: "/M1Pro",
-        badge: "เข้า ม.1",
-        badgeEn: "M.1",
-        badgeTone: "blue",
-        icon: "graduation-cap",
-      },
-      {
-        id: "m4pro",
-        label: "M4Pro — สอบเข้า ม.4 (ม.3)",
-        labelEn: "M4Pro — Grade 10 Entrance",
-        description: "ครบ 5 วิชาหลัก 300 ข้อ ระดับ Gifted / เตรียมอุดมฯ / วมว.",
-        descriptionEn: "300 questions across 5 core subjects for M.4 Gifted/Prep",
-        href: "/M4Pro",
-        badge: "เข้า ม.4",
-        badgeEn: "M.4",
-        badgeTone: "teal",
-        icon: "graduation-cap",
       },
       {
         id: "teacher-prep",
@@ -289,6 +222,17 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
         icon: "scroll-text",
       },
     ],
+    quickChipsTitleTh: "ทางลัดอีก 7 สนามซ้อมสอบ:",
+    quickChipsTitleEn: "Quick-Jump 7 More Arenas:",
+    quickChips: [
+      { id: "kurupro", label: "KuruPro (คุรุสภา)", labelEn: "KuruPro (License)", href: "/KuruPro" },
+      { id: "directorpro", label: "DirectorPro (ผอ.สพฐ.)", labelEn: "DirectorPro (OBEC)", href: "/DirectorPro" },
+      { id: "icpro", label: "ICPro (ก.ล.ต. P1)", labelEn: "ICPro (SEC P1)", href: "/ICPro" },
+      { id: "omsinpro", label: "OmsinPro (ออมสิน)", labelEn: "OmsinPro (GSB)", href: "/OmsinPro" },
+      { id: "sobtongtin", label: "SobTongtin (ท้องถิ่น)", labelEn: "SobTongtin (Local)", href: "/SobTongtin" },
+      { id: "m1pro", label: "M1Pro (เข้า ม.1)", labelEn: "M1Pro (Grade 7)", href: "/M1Pro" },
+      { id: "m4pro", label: "M4Pro (เข้า ม.4)", labelEn: "M4Pro (Grade 10)", href: "/M4Pro" },
+    ],
   },
   {
     id: "kids-media",
@@ -299,13 +243,14 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
     enSubtitle: "For Parents & Preschool Teachers",
     pillar: "edu",
     accentHex: "#D97706",
+    hubHref: "/edu",
     items: [
       {
         id: "edu-verse",
         label: "AiAon Edu-Verse (ครบ 16 เล่ม)",
         labelEn: "AiAon Edu-Verse (16 Kits)",
         description: "สื่อเด็กเล็กไร้จอ Hybrid QR + นิทาน 6 แมว (โหลดฟรี 80 หน้า!)",
-        descriptionEn: "16 Hybrid QR kids books + 6 songs (80 free printable pages!)",
+        descriptionEn: "16 Hybrid QR kids books + 9 songs (80 free printable pages!)",
         href: "/edu",
         badge: "เริ่ม 49฿",
         badgeEn: "From $3.90",
@@ -337,16 +282,16 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
         icon: "sparkles",
       },
       {
-        id: "kids-music",
-        label: "เพลงเด็กเล็ก & ร้านเพลงลิขสิทธิ์",
-        labelEn: "Kids Action Songs & Music Store",
-        description: "เพลงท่าทางอนุบาล ชีตเนื้อเพลงฟรี & BGM ปลอดลิขสิทธิ์ 100%",
-        descriptionEn: "Kindergarten action songs with lyric sheets & royalty-free BGM",
-        href: "/music-store",
-        badge: "ฟังฟรี 35 วิ",
-        badgeEn: "Preview",
+        id: "edu-st01",
+        label: "นิทานภาพ 2 ภาษา แก๊ง 6 แมว (ST01)",
+        labelEn: "6-Cats Bilingual Storybook (ST01)",
+        description: "นิทานฝึกวินัย EF พร้อมเสียงอ่าน TH/EN & ทดลองอ่านฟรี 5 หน้า",
+        descriptionEn: "Bilingual EF storybook with QR audio narration & 5 free pages",
+        href: "/edu/st01",
+        badge: "ลองฟรี 5 หน้า",
+        badgeEn: "5 Free Pages",
         badgeTone: "teal",
-        icon: "music",
+        icon: "cat",
       },
     ],
   },
@@ -355,17 +300,18 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
     number: "04",
     label: "Studio & Creative",
     labelTh: "สตูดิโอ & สร้างสรรค์",
-    thaiLabel: "สติกเกอร์ LINE 3D คาแรกเตอร์ครู • ร้านเพลงช่วยจำ & BGM ว.PA • งานครีเอทีฟ",
+    thaiLabel: "สติกเกอร์ LINE 3D • ร้านเพลงช่วยจำ & BGM ว.PA • งานครีเอทีฟ",
     enSubtitle: "3D LINE Stickers • Mnemonic Songs & Royalty-Free BGM • Creative Studio",
     pillar: "studio",
     accentHex: "#7C3AED",
+    hubHref: "/line-stickers",
     items: [
       {
         id: "studio-line-stickers",
         label: "สติกเกอร์ LINE 3D คาแรกเตอร์ครู & ทุกวงการ",
         labelEn: "Custom 3D LINE Stickers (All Professions)",
-        description: "ปั้นคาแรกเตอร์ 3D จากรูปถ่ายจริง ดูแลจนขึ้น LINE STORE + แถมไฟล์ PNG พื้นใส",
-        descriptionEn: "Pixar-style 3D LINE stickers from your photo + LINE STORE approval & PNGs",
+        description: "ปั้นคาแรกเตอร์ 3D จากรูปถ่ายจริง ดูแลจนขึ้น LINE STORE + ไฟล์ PNG พื้นใส",
+        descriptionEn: "Pixar-style 3D LINE stickers from your photo + LINE STORE approval",
         href: "/line-stickers",
         badge: "เริ่ม 990฿",
         badgeEn: "From $29",
@@ -376,8 +322,8 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
         id: "studio-music-store",
         label: "ร้านเพลงช่วยจำ & BGM ว.PA ปลอดลิขสิทธิ์",
         labelEn: "Mnemonic Songs & Royalty-Free BGM Store",
-        description: "อัลบั้มเพลงจำกฎหมายครู, เพลงเด็กอนุบาล & BGM ใส่คลิป ว.PA ปลอดลิขสิทธิ์ 100%",
-        descriptionEn: "Teacher exam mnemonic songs, kids action tracks & royalty-free V.PA BGM",
+        description: "อัลบั้มเพลงจำกฎหมายครู, เพลงเด็กอนุบาล & BGM ใส่คลิป ว.PA 100%",
+        descriptionEn: "Teacher exam mnemonic songs, kids action tracks & royalty-free BGM",
         href: "/music-store",
         badge: "ปลอดลิขสิทธิ์",
         badgeEn: "Royalty-Free",
@@ -409,8 +355,8 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
     number: "",
     label: "More",
     labelTh: "เพิ่มเติม",
-    thaiLabel: "บริการเสริม, พอร์ต ม.6 & เกี่ยวกับครูอ้น",
-    enSubtitle: "Extra Services, Audio & About",
+    thaiLabel: "ห้องเรียน ญ.ว., บริการเสริม & เกี่ยวกับครูอ้น",
+    enSubtitle: "Classroom, Extra Services & About",
     pillar: "about",
     accentHex: "#64748B",
     items: [
@@ -424,18 +370,6 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
         badge: "ญ.ว.",
         badgeEn: "Y.W.",
         badgeTone: "blue",
-        icon: "music",
-      },
-      {
-        id: "music-store",
-        label: "AiAon Audio • ร้านเพลง & BGM ว.PA",
-        labelEn: "AiAon Audio • Music & BGM Store",
-        description: "BGM คลิปการสอน ว.PA ปลอดลิขสิทธิ์ 100% & เพลงเด็ก",
-        descriptionEn: "Royalty-free BGM for teaching videos & study-aid songs",
-        href: "/music-store",
-        badge: "ปลอดลิขสิทธิ์",
-        badgeEn: "Royalty-Free",
-        badgeTone: "teal",
         icon: "music",
       },
       {
@@ -471,24 +405,6 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
         href: "/services",
         icon: "briefcase",
       },
-      {
-        id: "music-templates",
-        label: "Audio & DAW Templates",
-        labelEn: "Audio & DAW Templates",
-        description: "เทมเพลตงานเสียงและซาวด์ดีไซน์สำหรับครีเอเตอร์",
-        descriptionEn: "Ready-to-use audio mixing & sound design templates",
-        href: "/music-templates",
-        icon: "sliders",
-      },
-      {
-        id: "band-grooving",
-        label: "School Band & Groove",
-        labelEn: "School Band & Groove",
-        description: "โปรเจกต์ดนตรีโรงเรียน ซาวด์ประกอบ และ AI Music",
-        descriptionEn: "School band projects, backing tracks & AI music lab",
-        href: "/band-grooving",
-        icon: "radio",
-      },
       ...(NAVBAR_FLAGS.showAcademy
         ? [
             {
@@ -513,18 +429,6 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
         descriptionEn: "Meet Kru Aon: Teacher · Musician · Maker",
         href: "/about",
         icon: "user-round",
-      },
-      {
-        id: "brand-kit",
-        label: "Brand Kit V2.0 (Press Kit)",
-        labelEn: "Brand Kit V2.0 (Press Kit)",
-        description: "ดาวน์โหลดโลโก้ Outlined SVG & PNG ทั้ง 4 เสา (.ZIP)",
-        descriptionEn: "Download official Outlined SVG & PNG logos for all 4 pillars",
-        href: "/brand/AiAon_Brand_Kit_v2.0.zip",
-        badge: "V2.0",
-        badgeEn: "V2.0",
-        badgeTone: "blue",
-        icon: "sparkles",
       },
       {
         id: "legal",

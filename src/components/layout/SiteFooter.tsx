@@ -47,7 +47,7 @@ export function SiteFooter() {
           <ul className="space-y-2 text-[#475569] text-sm font-prompt">
             <li>
               <Link href="/digital-vault" className="hover:text-[#2563EB] transition-colors">
-                {t("01 ระบบงานครู (Digital Vault 20 ระบบ)", "01 Teacher Systems (Digital Vault)")}
+                {t("01 ระบบงานครู (Digital Vault 20+ ระบบ)", "01 Teacher Systems (Digital Vault)")}
               </Link>
             </li>
             <li>
@@ -56,33 +56,13 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <a href="/krurank" className="hover:text-[#0F766E] transition-colors">
-                {t("02 สนามซ้อมสอบครูผู้ช่วย (KruRank)", "02 Teacher Exam Simulator (KruRank)")}
-              </a>
-            </li>
-            <li>
-              <a href="/GorPorPro" className="hover:text-[#1E3A8A] transition-colors">
-                {t("02 สนามซ้อมสอบ ก.พ. ภาค ก (GorPorPro)", "02 OCSC Part A Simulator (GorPorPro)")}
-              </a>
-            </li>
-            <li>
-              <a href="/PolicePro" className="hover:text-[#7F1D1D] transition-colors">
-                {t("02 สนามซ้อมสอบนายสิบตำรวจ (PolicePro)", "02 Police NCO Simulator (PolicePro)")}
-              </a>
-            </li>
-            <li>
-              <a href="/M1Pro" className="hover:text-[#0369A1] transition-colors">
-                {t("02 สนามซ้อมสอบเข้า ม.1 (M1Pro)", "02 M.1 Entrance Simulator (M1Pro)")}
-              </a>
-            </li>
-            <li>
-              <a href="/M4Pro" className="hover:text-[#0F766E] transition-colors">
-                {t("02 สนามซ้อมสอบเข้า ม.4 (M4Pro)", "02 M.4 Entrance Simulator (M4Pro)")}
-              </a>
+              <Link href="/arenas" className="hover:text-[#0F766E] transition-colors">
+                {t("02 ศูนย์รวมสนามซ้อมสอบ (11 สนาม 5,540 ข้อ)", "02 Exam Arena Hub (11 Arenas · 5,540 Qs)")}
+              </Link>
             </li>
             <li>
               <Link href="/teacher-prep" className="hover:text-[#0F766E] transition-colors">
-                {t("02 ติวสอบครูผู้ช่วย & เพลงจำ พ.ร.บ.", "02 Teacher Prep & Study Songs")}
+                {t("02 ติวสอบครูผู้ช่วย & ชีตฟรี 10 จุดหลอก", "02 Teacher Prep & Free 10-Trap PDF")}
               </Link>
             </li>
             <li>
@@ -92,12 +72,12 @@ export function SiteFooter() {
             </li>
             <li>
               <Link href="/line-stickers" className="hover:text-[#6D28D9] transition-colors">
-                {t("04 สตูดิโอ & งานสร้างสรรค์ — สติกเกอร์ LINE 3D (AiAon Studio)", "04 Studio & Creative — 3D LINE Stickers (Studio)")}
+                {t("04 สตูดิโอ & สร้างสรรค์ — สติกเกอร์ LINE 3D", "04 Studio & Creative — 3D LINE Stickers")}
               </Link>
             </li>
             <li>
               <Link href="/music-store" className="hover:text-[#0F766E] transition-colors">
-                {t("04 สตูดิโอ & งานสร้างสรรค์ — ร้านเพลงช่วยจำ & BGM ว.PA", "04 Studio & Creative — Mnemonic Songs & Royalty-Free BGM")}
+                {t("04 สตูดิโอ & สร้างสรรค์ — ร้านเพลง & BGM ว.PA", "04 Studio & Creative — Songs & Royalty-Free BGM")}
               </Link>
             </li>
           </ul>
