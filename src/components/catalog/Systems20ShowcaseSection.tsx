@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import {
+  ArrowRight,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -81,9 +83,11 @@ function ProductCard({ item }: { item: System20Product }) {
         </div>
 
         {/* Title & tagline */}
-        <h3 className="font-prompt text-lg font-extrabold leading-snug text-slate-900 transition-colors group-hover:text-cyan-700">
-          {item.title}
-        </h3>
+        <Link href={`/systems/${item.sku}`} className="block">
+          <h3 className="font-prompt text-lg font-extrabold leading-snug text-slate-900 transition-colors group-hover:text-cyan-700">
+            {item.title}
+          </h3>
+        </Link>
         <p className="mt-2 font-prompt text-sm font-semibold text-cyan-700">
           {item.tagline}
         </p>
@@ -180,6 +184,14 @@ function ProductCard({ item }: { item: System20Product }) {
             <p className="text-[10px] font-medium text-amber-800/80">ครูอ้นเซ็ตระบบพร้อมใช้ 100%</p>
           </div>
         </div>
+
+        <Link
+          href={`/systems/${item.sku}`}
+          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-cyan-300 bg-cyan-50 px-3.5 py-2 font-prompt text-xs font-bold text-cyan-900 transition-all hover:bg-cyan-100"
+        >
+          <span>ดูรายละเอียดระบบ & โครงสร้างไฟล์เต็ม ({item.filesInZip.length} ไฟล์)</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
 
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <a
@@ -310,9 +322,13 @@ export function Systems20ShowcaseSection({
               ผ่านการตรวจคลีนโค้ด Zero-Leak 100% ทุกชุด • ใช้ได้บนคอม/Google Workspace ของคุณเองตลอดชีพ
             </span>
           </div>
-          <span className="font-mono font-bold text-cyan-800">
-            LINE OA: @deu6776s • ตรวจสลิปอัตโนมัติ 24 ชม.
-          </span>
+          <Link
+            href="/systems"
+            className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300 bg-cyan-50 px-3.5 py-1.5 text-xs font-bold text-cyan-900 transition-colors hover:bg-cyan-100"
+          >
+            <span>ดูครบทั้ง 20 ระบบ</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
     </section>
