@@ -155,6 +155,7 @@ export const HIDDEN_MUSIC_STORE_CODES: string[] = ["MUS-02", "STU-01", "STU-02"]
  * 9. รหัส 10 E-Book ขายดีเรือธงสำหรับแสดงเป็น Tab แรกบนหน้า /ebooks (อีก 20 เล่มกดดูผ่าน Tab "ทั้งหมด 30 เล่ม" หรือหมวดหมู่ได้ครบ)
  */
 export const TOP_10_EBOOK_CODES: string[] = [
+  "EB-VPA-31",
   "EB-PA-01",
   "EB-AI-02",
   "EB-CAR-03",
