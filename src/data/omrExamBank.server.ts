@@ -7,7 +7,7 @@ import type { OmrQuestion } from "./omrDemoExam";
  *   - EXAM_ROOM_CODE       : Single active passcode (e.g. "YW301", default "MUS302")
  *   - EXAM_ROOM_CODES      : Optional per-classroom map (e.g. "ม.3/1:3019,ม.3/2:3025")
  *   - EXAM_LOCKED          : Set "true" to close the exam room completely between classes
- *   - EXAM_TEACHER_PIN     : Teacher unlock PIN when student hits 3/3 Focus Guard strikes (default "1234")
+ *   - EXAM_TEACHER_PIN     : Teacher unlock PIN when student hits 3/3 Focus Guard strikes (default "7492", retired "1234")
  */
 export const SERVER_OMR_QUESTIONS: OmrQuestion[] = [
   // =========================================================================
@@ -892,7 +892,11 @@ export function verifyExamPasscode(
   return { allowed: true };
 }
 
+// Teacher Focus Guard unlock PIN — rotated 2026-12-29 (retired weak default "1234")
+const DEFAULT_TEACHER_UNLOCK_PIN = "7492";
+
 export function verifyTeacherUnlockPin(inputPin: string): boolean {
-  const expectedPin = process.env.EXAM_TEACHER_PIN?.trim() || "1234";
+  const envPin = process.env.EXAM_TEACHER_PIN?.trim();
+  const expectedPin = envPin && envPin !== "1234" ? envPin : DEFAULT_TEACHER_UNLOCK_PIN;
   return inputPin.trim() === expectedPin;
 }
