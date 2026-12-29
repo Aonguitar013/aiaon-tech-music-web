@@ -58,6 +58,10 @@ export const ARENA_SHORTNOTE_SERIES: Record<string, ShortNoteVolumeTab[]> = {
     { slug: "icpro", volLabel: "Vol.1", shortLabel: "ก.ล.ต. & ตราสาร 4 หมวด" },
     { slug: "icpro-vol2", volLabel: "Vol.2", shortLabel: "คำนวณผลตอบแทน + จรรยาบรรณ" },
   ],
+  tgatpro: [
+    { slug: "tgatpro", volLabel: "Vol.1", shortLabel: "ปูพื้น TGAT 1-2-3 Cat Universe" },
+    { slug: "tgatpro-vol2", volLabel: "Vol.2", shortLabel: "สูตรลัด + จุดหลอก TGAT 1-2-3" },
+  ],
 };
 
 export function getRelatedShortNoteVolumes(slug: string): ShortNoteVolumeTab[] {
@@ -559,6 +563,51 @@ export const ARENA_SHORTNOTE_VOLUMES: Record<string, ArenaShortNoteConfig> = {
       "หน้า 8 — จรรยาบรรณ IC หมวดบังคับ ≥70% (6 ข้อห้ามร้ายแรง + 5 กฎเหล็ก Market Conduct)",
       "หน้า 9 — กฎหมาย ก.ล.ต. • ตลท. • ปปง. & บทลงโทษ 3 ระบบ (ปกครอง / แพ่ง ม.317/4 / อาญา)",
       "หน้า 10 — คัมภีร์โค้งสุดท้าย 10 สูตรลัด + 10 กับดักจรรยาบรรณ + QR สนามซ้อม ICPro",
+    ],
+  },
+  "tgatpro-vol2": {
+    slug: "tgatpro-vol2",
+    shortnoteId: "tgatpro_vol2",
+    arenaName: "TGATPro",
+    arenaUrl: "/TGATPro",
+    profileTable: "tgatpro_profiles",
+    title: "ชีตสรุปลายมือ ตะลุยสูตรลัด & จุดหลอก TGAT 1-2-3 (Vol.2 • 10 หน้า)",
+    shortTitle: "ชีตสรุปลายมือ สูตรลัด+จุดหลอก TGAT (Vol.2)",
+    subtitle:
+      "ปิดแพ็กคู่ TGATPro ครบ 11/11 สนาม! คัดเฉพาะสำนวนหลอก TGAT1, อนุกรม-พับกล่อง 3D-ตรรกะ TGAT2 และสูตรเก็บเต็ม 1.0 คะแนน TGAT3",
+    badge: "Vol.2 ปิดแพ็กคู่ TGAT 1-2-3 • 10 หน้า A4",
+    mascotName: "พี่ส้มจี๊ด",
+    mascotImage: "/tgatpro/assets/cat-tutor.webp",
+    accentColor: "#C2410C",
+    accentDark: "#9A3412",
+    accentSoftBg: "#FFF7ED",
+    accentBorder: "#FDBA74",
+    pagesCount: 10,
+    standardPriceThb: 49,
+    proPriceThb: 39,
+    promptPayNumber: PROMPTPAY_NUMBER,
+    pdfFileName: "TGATPro_Vol2_TrapsShortcuts_ShortNote_V1_10Pages.pdf",
+    downloadDisplayName: "AiAon_TGATPro_TrapsShortcuts_ShortNote_Vol2_10Pages.pdf",
+    previewImages: [
+      "/shortnotes/tgatpro-vol2/page_01.webp",
+      "/shortnotes/tgatpro-vol2/page_02.webp",
+    ],
+    lockedPreviewImages: buildBlurList("tgatpro-vol2", 10),
+    highlights: [
+      "TGAT1 English: 10 สำนวนแปลตรงตัวแล้วพัง, กฎ Register, Reading Inference/Tone & 10 Phrasal Verbs ออกซ้ำ",
+      "TGAT2 เหตุผล-ตัวเลข-มิติ: อนุกรม 6 สูตรลัด, เปรียบเทียบปริมาณ A/B, พับกล่อง 3D กฎ Z-L-T & ตรรกะ P → Q",
+      "TGAT3 สมรรถนะอนาคต: Design Thinking 5 ขั้น, SCAMPER, สูตรแยกช้อยส์เก็บเต็ม 1.00 คะแนน & ESG/PDPA/AI Ethics",
+      "หน้า 10 คัมภีร์บริหารเวลา 180 นาที (200 ข้อ = 54 วิ/ข้อ) + 10 กับดักยอดฮิตก่อนฝน OMR 2B",
+    ],
+    lockedPageTitles: [
+      "หน้า 3 — TGAT1 Reading Inference, Author's Tone, ตัวเชื่อม 4 กลุ่ม & 10 Phrasal Verbs",
+      "หน้า 4 — TGAT2 พาร์ทภาษา: อนุมาน สรุปความ เจตนา & อุปมาอุปไมย 6 ความสัมพันธ์",
+      "หน้า 5 — TGAT2 พาร์ทตัวเลข: อนุกรม 6 สูตร เปรียบเทียบ A/B & Data Sufficiency",
+      "หน้า 6 — TGAT2 มิติสัมพันธ์พับกล่อง 3D (กฎ Z-L-T) & ตารางตรรกศาสตร์ P → Q",
+      "หน้า 7 — TGAT3 การสร้างคุณค่าและนวัตกรรม (Design Thinking 5 ขั้น • SCAMPER • 5 Whys)",
+      "หน้า 8 — TGAT3 สูตรเก็บเต็ม 1.00 คะแนน แก้ปัญหาซับซ้อน & การบริหารอารมณ์ EQ",
+      "หน้า 9 — TGAT3 การเป็นพลเมืองยุคดิจิทัล (ESG • SDGs • PDPA • ลิขสิทธิ์ & AI Ethics)",
+      "หน้า 10 — คัมภีร์โค้งสุดท้าย 180 นาที + 10 กับดักยอดฮิต + QR สนามซ้อม TGATPro 400 ข้อ",
     ],
   },
 };

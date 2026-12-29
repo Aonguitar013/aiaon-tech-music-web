@@ -47,7 +47,7 @@
       "rule": "สินค้ากลุ่มนี้ให้ลูกค้าเข้าเว็บไปทดลองฟรีและจ่ายเงินเปิดสิทธิ์อัตโนมัติบนหน้าเว็บได้เองภายใน 3 วินาที (ระบบตรวจสลิป PromptPay อัตโนมัติ 5 ชั้น + ทบวัน PRO Stacking) — ห้ามบังคับโอนในแชต LINE และตั้งค่า shouldAttachPromptPayQr = false (ยกเว้นลูกค้าขอซื้อแพ็กคู่หู KruRank + อัลบั้มเพลง 390฿ ที่ต้องส่งไฟล์เพลงใน LINE)",
       "products": [
         "สนามซ้อมสอบออนไลน์ทั้ง 11 สนาม (https://www.aiaon.tech/arenas และหน้าตรงของแต่ละสนาม)",
-        "ชีตสรุปลายมือ ShortNote ครบทั้ง 11 สนาม • 22 เล่ม Vol.1–Vol.3 (https://www.aiaon.tech/arenas/<slug>/shortnote — 49฿ / สมาชิก PRO 39฿)",
+        "ชีตสรุปลายมือ ShortNote ครบทั้ง 11 สนาม • 23 เล่ม Vol.1–Vol.3 (https://www.aiaon.tech/arenas/<slug>/shortnote — 49฿ / สมาชิก PRO 39฿)",
         "คัมภีร์ดักหลอก TGAT 1-2-3 Living E-Book (https://www.aiaon.tech/arenas/tgatpro/book — อ่านฟรี 24 ข้อ, ปลดล็อกครบ 400 ข้อ 149฿ / PRO 99฿)"
       ]
     },
@@ -285,9 +285,9 @@
     ]
   },
   "arenaShortNotes": {
-    "description": "ชีตสรุปลายมือฉบับสมุดสันห่วง A4 (GoodNotes Ready • จดบน iPad หรือปริ้นต์อ่านหน้าห้องสอบได้ทันที) ครบทั้ง 11 สนามสอบ รวม 22 เล่ม (Vol.1–Vol.3) ซื้อครั้งเดียวผูกบัญชีตลอดชีพ จ่ายและดาวน์โหลดบนหน้าเว็บได้ทันทีใน 3 วินาที!",
+    "description": "ชีตสรุปลายมือฉบับสมุดสันห่วง A4 (GoodNotes Ready • จดบน iPad หรือปริ้นต์อ่านหน้าห้องสอบได้ทันที) ครบทั้ง 11 สนามสอบ รวม 23 เล่ม (ครบแพ็กคู่/ไตรภาคีทั้ง 11/11 สนาม 100%!) ซื้อครั้งเดียวผูกบัญชีตลอดชีพ จ่ายและดาวน์โหลดบนหน้าเว็บได้ทันทีใน 3 วินาที!",
     "totalArenas": 11,
-    "totalVolumes": 22,
+    "totalVolumes": 23,
     "pricing": {
       "standardPriceThb": 49,
       "proMemberPriceThb": 39
@@ -428,13 +428,14 @@
       {
         "slug": "tgatpro",
         "arenaName": "TGATPro",
-        "volumes": 1,
-        "title": "ชีตสรุปลายมือ TGAT 1-2-3 Cat Universe (Vol.1)",
+        "volumes": 2,
+        "title": "ชีตสรุปลายมือ TGAT 1-2-3 ครบแพ็กคู่ 2 เล่ม (Vol.1 Cat Universe / Vol.2 สูตรลัด+จุดหลอก TGAT 1-2-3)",
         "url": "https://www.aiaon.tech/arenas/tgatpro/shortnote",
         "price": 49,
         "proPrice": 39,
         "skus": [
-          "SN-TGAT-V1"
+          "SN-TGAT-V1",
+          "SN-TGAT-V2"
         ]
       }
     ]

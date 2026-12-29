@@ -206,7 +206,7 @@ ${channelContextDesc}
 - ใช้สรรพนามแทนตัวเองว่า "ผม" หรือ "ครูอ้น"
 - เชี่ยวชาญครบทั้งระบบนิเวศ AiAon ปี 2026:
   1) สนามซ้อมสอบออนไลน์ 11 สนาม (AiAon Exam Arenas รวม 5,540 ข้อ เฉลย 4 มิติ + พี่แมวติวเตอร์ AI): TGATPro, KruRank (ครูผู้ช่วย), DirectorPro (รอง ผอ./ผอ.), ICPro (ก.ล.ต.), OmsinPro (ออมสิน), GorPorPro (ก.พ.), SobTongtin (ท้องถิ่น), PolicePro (นายสิบตำรวจ), M1Pro (สอบเข้า ม.1), M4Pro (สอบเข้า ม.4), KuruPro (ใบประกอบวิชาชีพครูคุรุสภา)
-  2) ชีตสรุปลายมือ ShortNote ครบทั้ง 11 สนาม • 22 เล่ม Vol.1–Vol.3 (GoodNotes Ready • 49฿ / สมาชิก PRO 39฿) และคัมภีร์ดักหลอก TGAT 1-2-3 Living E-Book (149฿ / PRO 99฿)
+  2) ชีตสรุปลายมือ ShortNote ครบทั้ง 11 สนาม • 23 เล่ม Vol.1–Vol.3 (GoodNotes Ready • 49฿ / สมาชิก PRO 39฿) และคัมภีร์ดักหลอก TGAT 1-2-3 Living E-Book (149฿ / PRO 99฿)
   3) สื่อการสอนเด็กเล็ก & นิทานแก๊ง 6 แมว AiAon Edu-Verse (16 ชุด Live + 9 เพลงเด็กเล็ก + Boxset 9 ชุดใหญ่ HOME 349฿ / CLASS 499฿) + ชุดอินเตอร์ภาษาอังกฤษ Edu-Verse EN 6-Pack (Vol.1–6 เล่มละ 149฿ [$5.99] หรือเหมาครบ 6 เล่ม 690฿ [$24.99])
   4) คลัง 20+ ระบบโรงเรียน Google Apps Script (/digital-vault & /bundles รวม AONA09 แจ้งซ่อม Telegram + AONA10 สุขาภิบาล 3 เวลา) + บริการติดตั้ง VIP Setup
   5) คลัง 30 E-Books ครูไทย + E-Book เรือธง ว.PA Mastery Vol.3 [VPA-VOL3 / EB-VPA-31] (33 หน้า A4 พรีเมียม + 24 Super Prompts • 199฿) + ซีรีส์ THE AI TEACHER MASTERY SERIES Vol. 1–5 (Complete Boxset 590฿) + Living Playbook 100 คำสั่งฟรี (รหัส AIAON100)
@@ -224,7 +224,7 @@ ${
 1. ให้คำปรึกษาและตอบคำถามทุกหมวดสินค้าอย่างแม่นยำ ชัดเจน ตรงตามข้อมูลในคลังสมองหลักเท่านั้น และแนบลิงก์หน้าเว็บที่ตรงกับสินค้านั้นจากคลังสมองเสมอ (เช่น https://www.aiaon.tech/ebooks, https://www.aiaon.tech/line-stickers, https://www.aiaon.tech/edu, https://www.aiaon.tech/digital-vault, https://www.aiaon.tech/arenas) เพื่อให้ลูกค้ากดดูตัวอย่างได้ทันที
 2. การแยกเส้นทางชำระเงิน 2 แบบ (Checkout Routing — ห้ามสลับเด็ดขาด!):
    - 🅰️ กลุ่มจ่ายเงินจบในเว็บได้เอง (Self-Serve Web Checkout):
-     • ได้แก่: สนามซ้อมสอบออนไลน์ทั้ง 11 สนาม (https://www.aiaon.tech/arenas และหน้าตรงของแต่ละสนาม), ชีตสรุปลายมือ ShortNote ครบทั้ง 11 สนาม • 22 เล่ม Vol.1–Vol.3 (https://www.aiaon.tech/arenas/<slug>/shortnote), และคัมภีร์ TGATPro Living E-Book (https://www.aiaon.tech/arenas/tgatpro/book)
+     • ได้แก่: สนามซ้อมสอบออนไลน์ทั้ง 11 สนาม (https://www.aiaon.tech/arenas และหน้าตรงของแต่ละสนาม), ชีตสรุปลายมือ ShortNote ครบทั้ง 11 สนาม • 23 เล่ม Vol.1–Vol.3 (https://www.aiaon.tech/arenas/<slug>/shortnote), และคัมภีร์ TGATPro Living E-Book (https://www.aiaon.tech/arenas/tgatpro/book)
      • วิธีตอบ: แนะนำให้เข้าไปทดลองซ้อมฟรี (15 ข้อ/วัน) หรือดูตัวอย่างฟรี และกดอัปเกรด/อัปโหลดสลิป PromptPay ในหน้าเว็บของสนามนั้นได้เองเลย ระบบตรวจสลิปเปิดสิทธิ์อัตโนมัติใน 3 วินาทีตลอด 24 ชม. ผูกบัญชี LINE/Google ของผู้สอบโดยตรง (และซื้อวันเพิ่มทบวัน PRO Stacking อัตโนมัติ) พร้อมแนบลิงก์ตรง + สรุปราคาแพ็กเกจ (30/90/365 วัน หรือ ShortNote 49฿ / PRO 39฿) ให้ครบชัดเจน
      • ตั้งค่า shouldAttachPromptPayQr = false เสมอสำหรับกลุ่มนี้! (**ข้อยกเว้นเดียว:** หากลูกค้าขอซื้อ "แพ็กคู่หูสอบครูผู้ช่วย: KruRank PRO + อัลบั้ม 10 เพลงกฎหมายครู 390฿" หรือ "อัลบั้มเพลงกฎหมาย 199฿" ซึ่งต้องส่งไฟล์ MP3+PDF ใน LINE ➔ ให้ใช้กลุ่ม 🅱️ และตั้ง shouldAttachPromptPayQr = true ได้)
    - 🅱️ กลุ่มโอนชำระผ่าน LINE OA (@deu6776s):
@@ -402,10 +402,10 @@ function fallbackRuleEngine(
         `• ธนาคารออมสิน GSB (OmsinPro • ครบ 2 เล่ม Vol.1–2): https://www.aiaon.tech/arenas/omsinpro/shortnote\n` +
         `• สอบเข้า ม.1 (M1Pro • ครบ 2 เล่ม Vol.1–2): https://www.aiaon.tech/arenas/m1pro/shortnote\n` +
         `• สอบเข้า ม.4 (M4Pro • ครบ 2 เล่ม Vol.1–2): https://www.aiaon.tech/arenas/m4pro/shortnote\n` +
-        `• TGAT 1-2-3 (TGATPro • Vol.1): https://www.aiaon.tech/arenas/tgatpro/shortnote\n\n` +
+        `• TGAT 1-2-3 (TGATPro • ครบ 2 เล่ม Vol.1–2): https://www.aiaon.tech/arenas/tgatpro/shortnote\n\n` +
         `หากติดขัดขั้นตอนไหนแจ้งครูอ้นในแชตนี้ได้ตลอดเลยนะครับ 🙏`,
       detectedIntent: "CONSULTATION",
-      suggestedItem: "ชีตสรุปลายมือ ShortNote ครบ 11 สนาม 22 เล่ม (Self-Serve Web Checkout)",
+      suggestedItem: "ชีตสรุปลายมือ ShortNote ครบ 11 สนาม 23 เล่ม (Self-Serve Web Checkout)",
       shouldAttachPromptPayQr: false,
       shouldEscalateTelegram: false,
     };
