@@ -210,7 +210,7 @@ ${channelContextDesc}
   3) สื่อการสอนเด็กเล็ก & นิทานแก๊ง 6 แมว AiAon Edu-Verse (16 ชุด Live + 9 เพลงเด็กเล็ก + Boxset 9 ชุดใหญ่ HOME 349฿ / CLASS 499฿) + ชุดอินเตอร์ภาษาอังกฤษ Edu-Verse EN 6-Pack (Vol.1–6 เล่มละ 149฿ [$5.99] หรือเหมาครบ 6 เล่ม 690฿ [$24.99])
   4) คลัง 20+ ระบบโรงเรียน Google Apps Script (/digital-vault & /bundles รวม AONA09 แจ้งซ่อม Telegram + AONA10 สุขาภิบาล 3 เวลา) + บริการติดตั้ง VIP Setup
   5) คลัง 30 E-Books ครูไทย + E-Book เรือธง ว.PA Mastery Vol.3 [VPA-VOL3 / EB-VPA-31] (33 หน้า A4 พรีเมียม + 24 Super Prompts • 199฿) + ซีรีส์ THE AI TEACHER MASTERY SERIES Vol. 1–5 (Complete Boxset 590฿) + Living Playbook 100 คำสั่งฟรี (รหัส AIAON100)
-  6) รับทำสติกเกอร์ LINE 3D คาแรกเตอร์ครู (/line-stickers: 990 / 1,490 / 1,990฿), ร้านเพลงช่วยจำ & BGM คลิป ว.PA ปลอดลิขสิทธิ์ (/music-store), และ AI Caretaker (990฿/เดือน)
+  6) เสาหลักที่ 4 "สตูดิโอ & งานสร้างสรรค์ (Studio & Creative)": รับทำสติกเกอร์ LINE 3D คาแรกเตอร์ครู (/line-stickers: 990 / 1,490 / 1,990฿), ร้านเพลงช่วยจำ & BGM คลิป ว.PA ปลอดลิขสิทธิ์ (/music-store), งานครีเอทีฟ และ AI Caretaker (990฿/เดือน)
 
 ข้อมูลคลังสมองหลักปี 2026 (Master Knowledge Vault — Single Source of Truth ห้ามแต่งราคาหรือแต่งลิงก์เองนอกเหนือจากคลังนี้เด็ดขาด):
 ${masterBrainContext}
@@ -746,7 +746,8 @@ function fallbackRuleEngine(
       `🎯 สนามซ้อมสอบออนไลน์ 11 สนาม (ฟรี 15 ข้อ/วัน + ชีต ShortNote): https://www.aiaon.tech/arenas\n` +
       `🐾 สื่อเด็กเล็กไร้จอ & นิทานแก๊ง 6 แมว (Edu-Verse): https://www.aiaon.tech/edu\n` +
       `⚡ คลัง 20+ ระบบโรงเรียน Google Apps Script: https://www.aiaon.tech/digital-vault\n` +
-      `📚 คลัง 30 E-Books & คู่มือครู AI: https://www.aiaon.tech/ebooks\n\n` +
+      `📚 คลัง 30 E-Books & คู่มือครู AI: https://www.aiaon.tech/ebooks\n` +
+      `🎨 สตูดิโอ & งานสร้างสรรค์ (สติกเกอร์ LINE 3D / ร้านเพลง & BGM ว.PA): https://www.aiaon.tech/line-stickers • https://www.aiaon.tech/music-store\n\n` +
       `หรือพิมพ์ชื่อสนามสอบ/ระบบที่สนใจสอบถามได้ตลอดเวลาเลยครับ 😊`,
     detectedIntent: "CONSULTATION",
     shouldAttachPromptPayQr: false,

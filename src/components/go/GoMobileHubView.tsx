@@ -182,12 +182,12 @@ export function GoMobileHubView({
     {
       id: "stickers",
       href: "/line-stickers",
-      audience: t("04 ทุกวงการ", "04 All Styles"),
-      title: t("สติกเกอร์ LINE 3D", "3D LINE Stickers"),
-      subtitle: t("ปั้นจากรูปจริง 30+ ชุด", "Custom 3D from photos"),
+      audience: t("04 สตูดิโอ & สร้างสรรค์", "04 Studio & Creative"),
+      title: t("สตูดิโอ & งานสร้างสรรค์", "Studio & Creative"),
+      subtitle: t("สติกเกอร์ 3D • เพลง & BGM ว.PA", "3D Stickers • Songs & BGM"),
       count: t("เริ่ม 990฿", "From $29"),
       thumb: "/images/stickers/set3_khaotom/01.png",
-      thumbAlt: "รับทำสติกเกอร์ LINE 3D บุคคลทุกวงการ",
+      thumbAlt: "สตูดิโอ & งานสร้างสรรค์ สติกเกอร์ LINE 3D และร้านเพลง BGM",
       bg: "bg-[#F6F2FF]",
       pillBg: "bg-[#E9DDFD] text-[#6D28D9]",
     },
@@ -224,9 +224,9 @@ export function GoMobileHubView({
     {
       id: "cap-3d",
       href: "/line-stickers",
-      title: t("สติกเกอร์ 3D & บอท", "3D Stickers & Bots"),
-      desc: t("คาแรกเตอร์ 3D พอร์ต TCAS บอทตรวจสลิป", "3D LINE stickers, portfolios & bots"),
-      tag: t("ออกแบบเฉพาะ", "Bespoke 3D"),
+      title: t("สตูดิโอ & งานสร้างสรรค์", "Studio & Creative"),
+      desc: t("สติกเกอร์ LINE 3D • เพลง & BGM ว.PA • งานครีเอทีฟ", "3D LINE stickers, songs/BGM & creative"),
+      tag: t("ออกแบบเฉพาะ", "Creative Studio"),
       iconBg: "bg-[#E9DDFD] text-[#6D28D9]",
       Icon: Palette,
     },
@@ -915,8 +915,8 @@ export function GoMobileHubView({
             <div className="min-w-0">
               <p className="text-[13px] font-bold text-[#0F172A] leading-snug">
                 {t(
-                  "รับทำระบบ · บอท · สติกเกอร์ 3D",
-                  "Custom apps, bots & 3D stickers"
+                  "รับทำระบบ · บอท · สตูดิโอ & งานสร้างสรรค์",
+                  "Custom apps, bots & Studio & Creative"
                 )}
               </p>
               <p className="text-[11.5px] text-[#475569] leading-snug">

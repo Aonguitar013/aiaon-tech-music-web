@@ -5,7 +5,7 @@
  *   01 ระบบงานครู (สำหรับครูบรรจุแล้ว)
  *   02 สอบครูผู้ช่วย (สนามซ้อม KruRank + เพลงจำ พ.ร.บ.)
  *   03 สื่อเด็กเล็ก (Edu-Verse สำหรับพ่อแม่ & ครูอนุบาล)
- *   04 สติกเกอร์ 3D (บุคคลทุกวงการ — Direct Link 1 คลิก)
+ *   04 สตูดิโอ & งานสร้างสรรค์ (สติกเกอร์ LINE 3D • ร้านเพลงช่วยจำ & BGM ว.PA • งานครีเอทีฟ)
  *   + เพิ่มเติม (รวมบริการเสริม & เกี่ยวกับครูอ้นครบทุกหน้า 0 ลิงก์หาย)
  */
 import { NAVBAR_FLAGS } from "@/config/catalogVisibility";
@@ -353,17 +353,56 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
   {
     id: "line-stickers",
     number: "04",
-    label: "3D Stickers",
-    labelTh: "สติกเกอร์ 3D",
-    thaiLabel: "บุคคลทุกวงการ • ปั้นจากรูปจริง",
-    enSubtitle: "Custom 3D LINE Stickers (All Professions)",
+    label: "Studio & Creative",
+    labelTh: "สตูดิโอ & สร้างสรรค์",
+    thaiLabel: "สติกเกอร์ LINE 3D คาแรกเตอร์ครู • ร้านเพลงช่วยจำ & BGM ว.PA • งานครีเอทีฟ",
+    enSubtitle: "3D LINE Stickers • Mnemonic Songs & Royalty-Free BGM • Creative Studio",
     pillar: "studio",
     accentHex: "#7C3AED",
-    directHref: "/line-stickers",
-    directBadge: "เริ่ม 990฿",
-    directBadgeEn: "From $29",
-    directBadgeTone: "violet",
-    items: [],
+    items: [
+      {
+        id: "studio-line-stickers",
+        label: "สติกเกอร์ LINE 3D คาแรกเตอร์ครู & ทุกวงการ",
+        labelEn: "Custom 3D LINE Stickers (All Professions)",
+        description: "ปั้นคาแรกเตอร์ 3D จากรูปถ่ายจริง ดูแลจนขึ้น LINE STORE + แถมไฟล์ PNG พื้นใส",
+        descriptionEn: "Pixar-style 3D LINE stickers from your photo + LINE STORE approval & PNGs",
+        href: "/line-stickers",
+        badge: "เริ่ม 990฿",
+        badgeEn: "From $29",
+        badgeTone: "violet",
+        icon: "sparkles",
+      },
+      {
+        id: "studio-music-store",
+        label: "ร้านเพลงช่วยจำ & BGM ว.PA ปลอดลิขสิทธิ์",
+        labelEn: "Mnemonic Songs & Royalty-Free BGM Store",
+        description: "อัลบั้มเพลงจำกฎหมายครู, เพลงเด็กอนุบาล & BGM ใส่คลิป ว.PA ปลอดลิขสิทธิ์ 100%",
+        descriptionEn: "Teacher exam mnemonic songs, kids action tracks & royalty-free V.PA BGM",
+        href: "/music-store",
+        badge: "ปลอดลิขสิทธิ์",
+        badgeEn: "Royalty-Free",
+        badgeTone: "teal",
+        icon: "music",
+      },
+      {
+        id: "studio-music-templates",
+        label: "Audio & DAW Templates (Cubase)",
+        labelEn: "Audio & DAW Templates (Cubase)",
+        description: "เทมเพลตงานเสียงและซาวด์ดีไซน์สำหรับครีเอเตอร์และงานดนตรี",
+        descriptionEn: "Ready-to-use audio mixing & sound design templates for creators",
+        href: "/music-templates",
+        icon: "sliders",
+      },
+      {
+        id: "studio-band-grooving",
+        label: "School Band & Groove (งานครีเอทีฟดนตรี)",
+        labelEn: "School Band & Groove (Creative Audio)",
+        description: "โปรเจกต์ดนตรีโรงเรียน ซาวด์ประกอบ Backing Track และ AI Music",
+        descriptionEn: "School band projects, backing tracks & AI music lab",
+        href: "/band-grooving",
+        icon: "radio",
+      },
+    ],
   },
   {
     id: "more",

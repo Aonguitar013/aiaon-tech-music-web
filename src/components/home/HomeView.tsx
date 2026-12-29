@@ -302,14 +302,14 @@ export function HomeView() {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#E2E8F0] hover:border-teal-300 text-[#0F172A] transition-colors"
             >
               <Music className="w-3.5 h-3.5 text-[#0D9488]" />
-              <span>{t("AiAon Studio — เพลง & กีตาร์", "AiAon Studio — Music")}</span>
+              <span>{t("04 สตูดิโอ & งานสร้างสรรค์ — ร้านเพลง & BGM ว.PA", "04 Studio & Creative — Songs & BGM")}</span>
             </Link>
             <Link
               href="/line-stickers"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#E2E8F0] hover:border-violet-300 text-[#0F172A] transition-colors"
             >
               <GraduationCap className="w-3.5 h-3.5 text-[#7C3AED]" />
-              <span>{t("สติกเกอร์ LINE 3D สั่งทำ", "Custom 3D LINE Stickers")}</span>
+              <span>{t("04 สตูดิโอ & งานสร้างสรรค์ — สติกเกอร์ LINE 3D", "04 Studio & Creative — 3D LINE Stickers")}</span>
             </Link>
           </div>
         </div>

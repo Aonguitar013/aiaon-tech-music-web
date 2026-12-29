@@ -1,6 +1,6 @@
 {
   "version": "2026.12",
-  "lastUpdated": "2026-12-29T22:20:00.000Z",
+  "lastUpdated": "2026-12-29T22:55:00.000Z",
   "creator": {
     "name": "นายจิรวัฒน์ เดชเส้ง (ครูอ้น)",
     "brand": "AiAon Tech (ไอทีง่ายๆ สไตล์ iAon)",
@@ -40,6 +40,12 @@
       "lineStickers": "https://www.aiaon.tech/line-stickers",
       "aiCaretaker": "https://www.aiaon.tech/ai-caretaker",
       "freebies": "https://www.aiaon.tech/freebies"
+    },
+    "ecosystemPillars": {
+      "pillar01": "01 ระบบงานครู (Teacher Systems — /digital-vault, /bundles, /ebooks, /playbook)",
+      "pillar02": "02 สนามซ้อมสอบ (Exam Arenas 11 สนาม — /arenas, /teacher-prep)",
+      "pillar03": "03 สื่อเด็กเล็ก (Kids Media — AiAon Edu-Verse /edu)",
+      "pillar04": "04 สตูดิโอ & งานสร้างสรรค์ (Studio & Creative — สติกเกอร์ LINE 3D คาแรกเตอร์ครู /line-stickers + ร้านเพลงช่วยจำ & BGM ว.PA ปลอดลิขสิทธิ์ /music-store + งานครีเอทีฟ)"
     }
   },
   "checkoutRouting": {

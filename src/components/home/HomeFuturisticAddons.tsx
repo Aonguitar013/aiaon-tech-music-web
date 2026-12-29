@@ -497,8 +497,8 @@ const SCENARIOS: BeforeAfterScenario[] = [
   },
   {
     id: "studio",
-    tabTh: "🎨 สติกเกอร์ 3D & แบรนด์",
-    tabEn: "🎨 3D Stickers & Personal Brand",
+    tabTh: "🎨 สตูดิโอ & งานสร้างสรรค์",
+    tabEn: "🎨 Studio & Creative",
     sectionBg: "bg-[#FCFAFF]",
     kickerColor: "text-[#6D28D9]",
     borderAccent: "border-purple-200/90",

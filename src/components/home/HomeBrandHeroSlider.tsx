@@ -18,7 +18,6 @@ import {
   Gift,
   Play,
   Pause,
-  ExternalLink,
   Trophy,
   CheckCircle2,
   FileCheck2,
@@ -84,8 +83,8 @@ const SLIDES: BrandSlideMeta[] = [
     logo: "/brand/svg/aiaon-studio_lockup_horizontal_fullcolor-on-light.svg",
     logoAlt: "AiAon Studio by AiAon Tech",
     shortName: "AiAon Studio",
-    audienceTh: "04 สติกเกอร์ 3D ทุกวงการ",
-    audienceEn: "04 Custom 3D Stickers",
+    audienceTh: "04 สตูดิโอ & งานสร้างสรรค์",
+    audienceEn: "04 Studio & Creative",
     bgGradient: "from-[#FAF5FF] via-white to-[#FDF2F8]/90",
     borderTint: "border-purple-200/90",
     progressBar: "bg-linear-to-r from-[#7C3AED] to-[#EC4899]",
@@ -688,24 +687,24 @@ export function HomeBrandHeroSlider({
                         alt="AiAon Studio"
                         className="h-9 sm:h-11 w-auto"
                       />
-                      <span className="inline-flex items-center gap-1 rounded-full border border-purple-200 bg-purple-50 px-3.5 py-1 text-xs font-mono font-bold text-purple-800">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-purple-200 bg-purple-50 px-3.5 py-1 text-xs font-bold text-purple-800">
                         <Sparkles className="w-3.5 h-3.5 text-purple-600" />
-                        <span>30+ LINE STORE ON SALE</span>
+                        <span>{t("04 สตูดิโอ & งานสร้างสรรค์ • 30+ LINE STORE & BGM", "04 Studio & Creative • 30+ LINE STORE & BGM")}</span>
                       </span>
                     </div>
 
                     <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[#0F172A] leading-[1.16] tracking-tight">
-                      {t("เปลี่ยนรูปถ่ายของคุณ เป็น", "Turn Your Photo Into")}
+                      {t("สตูดิโอ & งานสร้างสรรค์", "Studio & Creative")}
                       <br className="hidden sm:block" />{" "}
                       <span className="text-transparent bg-clip-text bg-linear-to-r from-[#7C3AED] to-[#EC4899]">
-                        {t("สติกเกอร์ LINE 3D สุดน่ารัก", "Custom 3D LINE Stickers")}
+                        {t("สติกเกอร์ LINE 3D & ร้านเพลง ว.PA", "3D Stickers, Songs & BGM")}
                       </span>
                     </h1>
 
                     <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-2xl">
                       {t(
-                        "ปั้นคาแรกเตอร์ 3D จากรูปถ่ายจริง รองรับทุกสายอาชีพ ทั้ง คุณครู • ออฟฟิศ • ร้านค้า • คู่รัก • ลูกน้อย • สัตว์เลี้ยง ดูแลครบจนอนุมัติขึ้น LINE STORE พร้อมแถมไฟล์ PNG พื้นใสแต่งปกร้านฟรี!",
-                        "Pixar-style 3D character sets crafted from your real photo for teachers, brands, couples, kids & pets — handled end-to-end until approved on LINE STORE + transparent PNGs!"
+                        "ครบทุกงานครีเอทีฟโดยครูอ้น — ปั้นสติกเกอร์ LINE 3D คาแรกเตอร์ครูและทุกวงการจากรูปจริง ดูแลจนขึ้น LINE STORE พร้อมร้านเพลงช่วยจำกฎหมายครู & BGM คลิป ว.PA ปลอดลิขสิทธิ์ 100%",
+                        "Creative studio by Kru Aon — custom Pixar-style 3D LINE stickers from your photo plus mnemonic teacher-exam songs, kids tracks & 100% royalty-free BGM for teaching videos."
                       )}
                     </p>
 
@@ -731,11 +730,11 @@ export function HomeBrandHeroSlider({
                         <span>{t("กรอกบรีฟสั่งทำทันที (เริ่ม 990 ฿)", "Order Custom 3D Set ($29+)")}</span>
                       </Link>
                       <Link
-                        href="/line-stickers"
+                        href="/music-store"
                         className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-purple-50 border-2 border-purple-200 px-6 py-3.5 text-sm sm:text-base font-bold text-[#0F172A] transition-colors"
                       >
-                        <ExternalLink className="w-4 h-4 text-purple-600" />
-                        <span>{t("ดูของจริงบน LINE STORE", "View 30+ Live Sets")}</span>
+                        <Music className="w-4 h-4 text-purple-600" />
+                        <span>{t("ร้านเพลงช่วยจำ & BGM ว.PA", "Songs & Royalty-Free BGM")}</span>
                       </Link>
                     </div>
                   </div>

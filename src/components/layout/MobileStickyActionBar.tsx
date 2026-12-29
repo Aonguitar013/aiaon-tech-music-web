@@ -332,10 +332,10 @@ export function MobileStickyActionBar() {
                 <Link
                   href="/line-stickers"
                   onClick={() => setShowConcierge(false)}
-                  className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#DDD6FE] bg-white px-3 py-2.5 text-[12.5px] font-bold text-[#0F172A]"
+                  className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#DDD6FE] bg-white px-2.5 py-2.5 text-[12px] font-bold text-[#0F172A] whitespace-nowrap"
                 >
-                  <Palette className="h-4 w-4 text-[#7C3AED]" />
-                  <span>{t("สติกเกอร์ 3D", "3D Stickers")}</span>
+                  <Palette className="h-4 w-4 text-[#7C3AED] shrink-0" />
+                  <span>{t("สตูดิโอ & สร้างสรรค์", "Studio & Creative")}</span>
                 </Link>
               </div>
             </div>

@@ -293,7 +293,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                   onMouseEnter={() => setActivePillarId(null)}
                   onClick={() => setActivePillarId(null)}
                   className={cn(
-                    "inline-flex items-center gap-1 px-2 xl:px-2.5 py-2 rounded-xl text-[13px] font-prompt font-semibold transition-colors select-none whitespace-nowrap",
+                    "inline-flex items-center gap-1 px-2 xl:px-2.5 py-2 rounded-xl text-[13px] font-prompt font-semibold transition-colors select-none whitespace-nowrap shrink-0",
                     isDirectActive
                       ? "bg-[#FAF5FF] text-[#6D28D9] ring-1 ring-[#DDD6FE] shadow-2xs"
                       : "text-[#0F172A] hover:text-[#6D28D9] hover:bg-[#FAF5FF]"
@@ -325,7 +325,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
                     setActivePillarId(isOpen ? null : group.id)
                   }
                   className={cn(
-                    "inline-flex items-center gap-1 px-2 xl:px-2.5 py-2 rounded-xl text-[13px] font-prompt transition-colors cursor-pointer select-none whitespace-nowrap",
+                    "inline-flex items-center gap-1 px-2 xl:px-2.5 py-2 rounded-xl text-[13px] font-prompt transition-colors cursor-pointer select-none whitespace-nowrap shrink-0",
                     isMore ? "font-medium" : "font-semibold",
                     isOpen
                       ? "bg-white text-[#0F172A] shadow-xs ring-1 ring-[#E2E8F0]"

@@ -92,12 +92,12 @@ export function SiteFooter() {
             </li>
             <li>
               <Link href="/line-stickers" className="hover:text-[#6D28D9] transition-colors">
-                {t("04 สติกเกอร์ LINE 3D ทุกวงการ (AiAon Studio)", "04 Custom 3D LINE Stickers (Studio)")}
+                {t("04 สตูดิโอ & งานสร้างสรรค์ — สติกเกอร์ LINE 3D (AiAon Studio)", "04 Studio & Creative — 3D LINE Stickers (Studio)")}
               </Link>
             </li>
             <li>
               <Link href="/music-store" className="hover:text-[#0F766E] transition-colors">
-                {t("ร้านเพลงเด็ก & BGM คลิป ว.PA (AiAon Audio)", "Royalty-Free BGM & Kids Songs (Audio)")}
+                {t("04 สตูดิโอ & งานสร้างสรรค์ — ร้านเพลงช่วยจำ & BGM ว.PA", "04 Studio & Creative — Mnemonic Songs & Royalty-Free BGM")}
               </Link>
             </li>
           </ul>
