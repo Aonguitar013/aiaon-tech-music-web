@@ -1,0 +1,30 @@
+name: IndexNow Auto-Ping (Bing & AI Search)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/app/**"
+      - "src/data/**"
+      - "public/**"
+  workflow_dispatch:
+
+jobs:
+  ping-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Wait for Vercel Production deploy (90s)
+        if: github.event_name == 'push'
+        run: sleep 90
+
+      - name: Submit sitemap URLs to IndexNow
+        run: node scripts/ping-indexnow.mjs
