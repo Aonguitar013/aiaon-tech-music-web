@@ -1,0 +1,82 @@
+[
+  {
+    "id": "FC-01",
+    "category": "🚀 เปิดตัวสินค้าใหม่",
+    "title": "มีสินค้าใหม่? พิมพ์คำสั่งเดียวซิงก์ครบ 4 ระบบ!",
+    "body": "อ้นครับ เมื่อไหร่ที่อ้นมีสินค้าตัวใหม่ แค่เปิดแชต Antigravity แล้วพิมพ์:\n<code>/launch-product [รหัส SKU หรือชื่อสินค้าใหม่]</code>\n\nระบบจะช่วยซิงก์ให้ครบทั้ง 4 จุดอัตโนมัติ:\n• Google Drive + SlipOK + บอท LINE OA\n• แคปภาพหน้าเว็บ Playwright + อัปเดตหน้าร้าน\n• Google Sheet การตลาด (02_PRODUCT_LADDER + 6 โพสต์ลง 07_POST_DATABASE + คิว 03_LAUNCH_CALENDAR)\n• อัปเดตราคากลางและ MEMORY.md ตรงกัน 100%",
+    "actionUrl": "https://docs.google.com/spreadsheets/d/13xqEvDpB9FPGk583zl1iJ0uaCfbjl41CLCSkwjm1lJc/edit",
+    "actionLabel": "เปิดชีต AiAon_Marketing_Command_OS_2570"
+  },
+  {
+    "id": "FC-02",
+    "category": "🎬 โพสต์ขายรายวัน",
+    "title": "สูตรโพสต์ขายไม่ลายตา: ดูที่ 06 ➔ ติ๊กที่ 07",
+    "body": "อ้นครับ เวลาจะหยิบสินค้ามาโพสต์ลงเฟส/TikTok/LINE OA:\n1. เปิดแท็บ <b>06_POST_STUDIO</b> ➔ กดเลือก SKU ที่ช่อง <code>B2</code> (ครบทั้ง 58 สินค้า = 348 โพสต์) ก๊อปสเปกภาพ แคปชัน และแฮชแท็กไปลงได้เลย\n2. โพสต์เสร็จแล้วไปติ๊ก ☑️ ที่แท็บ <b>07_POST_DATABASE</b>\n3. อยากให้ AI อัปเดตสรุปขึ้นปฏิทิน แค่พิมพ์ในแชตว่า: <code>เช็ก Post Studio อัปเดตสถานะให้หน่อย</code>",
+    "actionUrl": "https://docs.google.com/spreadsheets/d/13xqEvDpB9FPGk583zl1iJ0uaCfbjl41CLCSkwjm1lJc/edit#gid=1194770554",
+    "actionLabel": "เปิดแท็บ 06_POST_STUDIO"
+  },
+  {
+    "id": "FC-03",
+    "category": "🧭 เริ่มวันใหม่ไม่หลงทาง",
+    "title": "ตื่นมางงว่าวันนี้ทำอะไรก่อนดี? พิมพ์ /go",
+    "body": "อ้นครับ ถ้านั่งหน้าคอมแล้วไม่รู้จะจับงานไหนก่อน แค่เปิดแชตแล้วพิมพ์:\n<code>/go</code>\n\nเข็มทิศ 5 มิติจะสแกนเวลา กิจวัตร งานค้าง กระดานรอผล และดาวเหนือใน MY_COMPASS แล้วฟันธงให้เลยว่าตอนนี้ควรลุย 1-2-3 อะไรต่อครับ!",
+    "actionUrl": "https://www.aiaon.tech",
+    "actionLabel": "เข้าหน้าแรก www.aiaon.tech"
+  },
+  {
+    "id": "FC-04",
+    "category": "📡 เช็กงานค้าง",
+    "title": "อยากสแกนงานค้างทั้งชีวิต vs เฉพาะโรงเรียน ญ.ว.",
+    "body": "อ้นครับ เรามีเรดาร์ 2 ตัวแยกกันชัดเจน:\n• พิมพ์ <code>/radar</code> ➔ สแกนงานค้างทุกเสาหลัก (โรงเรียน + ธุรกิจ + ดนตรี + ชีวิต)\n• พิมพ์ <code>/radarschool</code> ➔ สแกนเฉพาะงานโรงเรียน ญ.ว. ครบ 6 หมวกภารกิจ 100% ไม่ปนงานอื่น\n• ทำงานเสร็จหรือส่งเรื่องรอ ผอ.อนุมัติ ➔ พิมพ์ <code>/done [เรื่องที่ทำ]</code>",
+    "actionUrl": "",
+    "actionLabel": ""
+  },
+  {
+    "id": "FC-05",
+    "category": "📋 ก๊อปข้อความไว 1 คลิก",
+    "title": "ต้องส่งเลขพร้อมเพย์ ลิงก์เว็บ หรือโพยบ่อยๆ? พิมพ์ /copy",
+    "body": "อ้นครับ ไม่ต้องเสียเวลาลากเมาส์ก๊อปข้อความที่ใช้บ่อย (ลิงก์เว็บ, ราคาสติกเกอร์, ใบรับบรีฟ, เลขพร้อมเพย์, Prompt เริ่มแชตใหม่)\n\nแค่พิมพ์ <code>/copy</code> ในแชต AI จะคัดลอกลง Clipboard ให้เลย กด <code>Ctrl+V</code> วางส่งลูกค้าหรือไลน์กลุ่มได้ทันทีครับ!",
+    "actionUrl": "",
+    "actionLabel": ""
+  },
+  {
+    "id": "FC-06",
+    "category": "📝 ทำชีตสรุปลายมือ",
+    "title": "อยากเสกชีตสรุปลายมือสมุดสันห่วงสวยๆ? พิมพ์ /shortnote",
+    "body": "อ้นครับ ไม่ว่าจะทำอีบุ๊กสนามสอบขาย หรือทำใบงาน/ชีตสรุปสอนเด็กที่ ญ.ว. แค่พิมพ์:\n<code>/shortnote [ชื่อเรื่อง]</code>\n\nโรงงาน V2.1 จะสร้าง PDF สมุดสันห่วงลายมือฟอนต์ Mali + ตรวจ Visual QA ทุกหน้าให้อัตโนมัติครับ!",
+    "actionUrl": "https://www.aiaon.tech/arenas",
+    "actionLabel": "ดูคลัง 11 สนามสอบ & ShortNote"
+  },
+  {
+    "id": "FC-07",
+    "category": "🏛️ เอกสารราชการ 10/10",
+    "title": "ทำบันทึกข้อความ / คำสั่ง / แผน ว.PA สวยเป๊ะ? พิมพ์ /thai-official-doc",
+    "body": "อ้นครับ เวลาต้องทำเอกสารราชการไทย (บันทึกข้อความ, คำสั่งโรงเรียน, แผนงาน/PLC, รายงาน ว.PA) แค่พิมพ์:\n<code>/thai-official-doc</code>\n\nระบบจะจัดตราครุฑ, TH SarabunPSK 16 pt, กระจายแบบไทยแท้ไม่ฉีกคำ, แปลง PDF ผ่าน Word COM และตรวจภาพทุกหน้าให้เป๊ะ 10/10 ครับ!",
+    "actionUrl": "",
+    "actionLabel": ""
+  },
+  {
+    "id": "FC-08",
+    "category": "🌐 อัปเดตหน้าร้าน 20 ระบบ",
+    "title": "ลิงก์หน้าร้าน 5 เรือธง Q1 คลีนพร้อมส่งขายแล้ว!",
+    "body": "อ้นครับ เวลาโพสต์ขายระบบใหม่บนเฟส/TikTok ให้แปะลิงก์หน้าคลีนพร้อมภาพงานจริงตรงนี้ได้เลย:\n• <code>www.aiaon.tech/systems/SCH-FLEET-01</code> (ยานพาหนะ+แจ้งซ่อม 4-in-1)\n• <code>www.aiaon.tech/systems/SCH-WPA-01</code> (สไลด์ประเมิน ว.PA)\n• <code>www.aiaon.tech/systems/SCH-TEACH-01</code> (คุมการสอน 20 คาบ)\n• <code>www.aiaon.tech/systems/PRO-OMNI-01</code> (AI ขาย 24 ชม.+SlipOK)\n• <code>www.aiaon.tech/systems/AIOS-TGCOP-01</code> (เลขา Telegram 4 บอท)",
+    "actionUrl": "https://www.aiaon.tech/systems",
+    "actionLabel": "เปิดคลัง 20 ระบบบนเว็บจริง"
+  },
+  {
+    "id": "FC-09",
+    "category": "🎵 โรงงานเพลงเด็ก & สติกเกอร์",
+    "title": "อยากปั้นสินค้าสื่อสร้างสรรค์เพิ่มรายได้ Passive?",
+    "body": "อ้นครับ เรามีโรงงานอัตโนมัติพร้อมลุย 2 สาย:\n• ปั้นเพลงเด็กเล็ก + MV ซับไทยไร้สระลอย + PDF 1 หน้า ➔ พิมพ์ <code>/kids-music [ชื่อเพลง]</code>\n• ปั้นสติกเกอร์ LINE 3D + LINE Emoji 2 เด้ง ➔ พิมพ์ <code>/sticker-gpt [ชื่อธีม]</code> (พอโหลดรูปครบพิมพ์ <code>/sticker-pack</code> ต่อได้เลย!)",
+    "actionUrl": "https://www.aiaon.tech/line-stickers",
+    "actionLabel": "ดูหน้าร้านสติกเกอร์ LINE"
+  },
+  {
+    "id": "FC-10",
+    "category": "🔄 กฎประหยัดโควตา AI",
+    "title": "คุยยาว 6–8 รอบแล้ว? อย่าลืมสั่ง \"สรุปส่งต่อ\"",
+    "body": "อ้นครับ เพื่อให้ AI ทำงานเร็ว ไม่หลงบริบท และประหยัดโควตาทั้ง 5 บัญชี:\n• จบงานใหญ่ 1 รอบ หรือจะสลับบัญชี ➔ พิมพ์ <code>สรุปส่งต่อ</code>\n• AI จะบันทึก MEMORY.md และสร้างกล่อง Handoff 1 คลิกให้ก๊อปไปวางแชตใหม่ลุยต่อได้ทันทีโดยไม่ต้องทวนบริบทเดิมครับ!",
+    "actionUrl": "",
+    "actionLabel": ""
+  }
+]
