@@ -5,17 +5,24 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Bot,
   Check,
   CheckCircle2,
   ChevronDown,
+  Clock,
   Code2,
+  Cpu,
   FileCode2,
+  FileText,
   FolderArchive,
+  GraduationCap,
   Layers,
   MessageCircle,
   ShieldCheck,
+  Smartphone,
   Sparkles,
   Wrench,
+  XCircle,
   Zap,
 } from "lucide-react";
 import {
@@ -23,6 +30,11 @@ import {
   buildLineOrderUrl,
   getSystem20BySku,
 } from "@/data/systems-20-catalog";
+import {
+  CATEGORY_VISUAL_DNA,
+  PRO_ENGINE_ROI_MAP,
+  getSystemHeroVisual,
+} from "@/data/systems-20-visuals";
 import { System20VisualGallery } from "@/components/catalog/System20VisualGallery";
 
 export async function generateStaticParams() {
@@ -39,9 +51,17 @@ export async function generateMetadata({
   if (!item) {
     return { title: "ไม่พบระบบที่ต้องการ | AiAon Tech" };
   }
+  const hero = getSystemHeroVisual(item.sku);
   return {
     title: `[${item.sku}] ${item.title} | AiAon Tech`,
     description: item.tagline,
+    openGraph: hero
+      ? {
+          title: `[${item.sku}] ${item.title} | AiAon Tech`,
+          description: item.tagline,
+          images: [{ url: hero.src, width: 1280, height: 800 }],
+        }
+      : undefined,
   };
 }
 
@@ -58,64 +78,83 @@ export default async function System20DetailPage({
   const item = getSystem20BySku(sku);
   if (!item) notFound();
 
+  const dna = CATEGORY_VISUAL_DNA[item.group];
+  const roiSpec = PRO_ENGINE_ROI_MAP[item.sku.toUpperCase()];
   const diyUrl = buildLineOrderUrl(item, "DIY");
   const vipUrl = buildLineOrderUrl(item, "VIP");
   const related = SYSTEMS_20_CATALOG.filter(
     (x) => x.sku !== item.sku && (x.group === item.group || x.wave === item.wave)
   ).slice(0, 3);
 
+  const CategoryIcon =
+    item.group === "school"
+      ? GraduationCap
+      : item.group === "ai-os"
+      ? Bot
+      : Cpu;
+
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-24 pt-6 font-prompt text-slate-900 sm:px-6 lg:px-8">
       {/* Minimal Breadcrumb */}
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
         <Link
           href="/systems"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900"
+          className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>คลัง 20 ระบบทั้งหมด</span>
         </Link>
-        <span className="rounded-full bg-slate-100 px-3 py-1 font-mono text-xs font-semibold text-slate-600">
+        <span
+          className={`rounded-full border px-3 py-1 font-mono text-xs font-bold ${dna.skuBadgeCls}`}
+        >
           {item.sku}
         </span>
       </div>
 
-      {/* HERO SECTION: Clean 2-Column Apple-Style Layout */}
-      <section className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Left: Clean Value Prop + Primary CTA */}
-        <div className="lg:col-span-5">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-800">
-            <Sparkles className="h-3.5 w-3.5 text-cyan-600" />
+      {/* HERO SECTION: Visual-First on Mobile (order-first), 2-Column Editorial on Desktop */}
+      <section className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        {/* Visual Gallery: First on Mobile so buyer sees real product immediately! */}
+        <div className="order-first lg:order-last lg:col-span-7">
+          <System20VisualGallery
+            sku={item.sku}
+            title={item.title}
+            group={item.group}
+            groupLabel={item.groupLabel}
+            highlights={item.highlights}
+            fileCount={item.filesInZip.length}
+          />
+        </div>
+
+        {/* Value Prop + Category-Tuned CTA */}
+        <div className="order-last lg:order-first lg:col-span-5">
+          <div
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${dna.badgeCls}`}
+          >
+            <CategoryIcon className={`h-3.5 w-3.5 ${dna.badgeIconCls}`} />
             <span>{item.groupLabel}</span>
           </div>
 
-          <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-3.5 text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
             {item.title}
           </h1>
 
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
+          <p className="mt-3.5 text-sm leading-relaxed text-slate-600 sm:text-base">
             {item.tagline}
           </p>
 
-          {/* Clean 3-Point Trust Strip */}
-          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600">
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="h-4 w-4 text-emerald-500" />
-              จ่ายครั้งเดียวใช้ตลอดชีพ
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="h-4 w-4 text-emerald-500" />
-              คู่มือติดตั้ง 2 นาที
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="h-4 w-4 text-emerald-500" />
-              ส่งไฟล์อัตโนมัติใน 3 วิ
-            </span>
+          {/* Category-Specific 3-Point Trust Strip */}
+          <div className="mt-5 flex flex-col gap-2 text-sm text-slate-700">
+            {dna.trustPoints.map((pt, idx) => (
+              <span key={idx} className="inline-flex items-center gap-2">
+                <Check className="h-4 w-4 shrink-0 text-emerald-600" />
+                <span>{pt}</span>
+              </span>
+            ))}
           </div>
 
-          {/* Clean Price Summary + CTA */}
-          <div className="mt-8 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5">
-            <div className="flex items-baseline justify-between">
+          {/* Clean Price Summary + High-Converting CTA */}
+          <div className="mt-7 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
+            <div className="flex items-baseline justify-between gap-2">
               <div>
                 <p className="text-xs font-medium text-slate-500">
                   ราคาแพ็กเกจ DIY (ซอร์สโค้ดเต็ม)
@@ -139,41 +178,162 @@ export default async function System20DetailPage({
                 href={diyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-slate-800"
+                className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold shadow-sm transition-all ${dna.primaryBtnCls}`}
               >
-                <MessageCircle className="h-4 w-4 text-cyan-400" />
+                <MessageCircle className={`h-4 w-4 ${dna.primaryBtnIconCls}`} />
                 <span>สั่งซื้อผ่าน LINE OA</span>
               </a>
               <a
                 href="#pricing"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-100"
               >
                 <span>เทียบ DIY vs VIP</span>
               </a>
             </div>
           </div>
         </div>
-
-        {/* Right: Real UI Screenshot Gallery */}
-        <div className="lg:col-span-7">
-          <System20VisualGallery
-            sku={item.sku}
-            title={item.title}
-            groupLabel={item.groupLabel}
-            highlights={item.highlights}
-            fileCount={item.filesInZip.length}
-          />
-        </div>
       </section>
 
+      {/* =================================================================== */}
+      {/* CATEGORY-SPECIFIC SIGNATURE STRIP (Distinct Identity for 3 Tracks!) */}
+      {/* =================================================================== */}
+
+      {/* TRACK 1: SCHOOL — Institutional Trust & Budget Procurement Strip */}
+      {item.group === "school" && (
+        <section className="mt-12 rounded-3xl border border-blue-200/80 bg-gradient-to-r from-blue-50/80 via-white to-cyan-50/70 p-5 shadow-2xs sm:p-7">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-xs">
+                <ShieldCheck className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                  มาตรฐานงานโรงเรียน & หน่วยงานราชการ
+                </p>
+                <h2 className="mt-0.5 text-base font-extrabold text-slate-900 sm:text-lg">
+                  รันฟรีบน Google Workspace ไม่มีรายเดือน • ออกใบเสร็จ/ใบเสนอราคาเบิกงบโรงเรียนได้
+                </h2>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2 text-xs font-semibold">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-white px-3 py-1.5 text-blue-800">
+                <FileText className="h-3.5 w-3.5 text-blue-600" />
+                ออกเอกสารเบิกงบได้
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-200 bg-white px-3 py-1.5 text-cyan-800">
+                <Smartphone className="h-3.5 w-3.5 text-cyan-600" />
+                รองรับมือถือครู/นักเรียน
+              </span>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* TRACK 2: AI OS — Before vs After Transformation Flow */}
+      {item.group === "ai-os" && (
+        <section className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-2xs">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700">
+              <XCircle className="h-3.5 w-3.5" />
+              <span>ก่อนใช้ระบบนี้ (Before)</span>
+            </div>
+            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-600">
+              <li className="flex items-start gap-2">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400" />
+                <span>งาน โน้ต และเดดไลน์กระจัดกระจาย ต้องเปิดคอมไล่เช็กเองทุกเช้า</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400" />
+                <span>เปิดแชต AI ใหม่หรือสลับเครื่องทีไร ต้องเล่าบริบทเดิมซ้ำทุกครั้ง</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400" />
+                <span>เสียค่า SaaS รายเดือนหลายตัว ทั้งที่ใช้จริงแค่ฟีเจอร์หลักไม่กี่อย่าง</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="rounded-3xl border border-indigo-200/90 bg-gradient-to-br from-indigo-50/70 via-white to-teal-50/70 p-6 shadow-2xs">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-600 px-3 py-1 text-xs font-bold text-white">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>หลังใช้ AI OS & Bots (After)</span>
+            </div>
+            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-800">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+                <span>
+                  <strong>AI ทำงานแทน 24 ชม.:</strong> สรุปตาราง แจ้งเตือน และตรวจงานส่งตรงเข้ามือถือ/Telegram อัตโนมัติ
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+                <span>
+                  <strong>สั่งงาน 2 ทางจากมือถือ:</strong> แตะปุ่มหรือส่งเสียงพูด ข้อมูลวิ่งลง Sheets / Second Brain ใน 2 วิ
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+                <span>
+                  <strong>เป็นเจ้าของโค้ด 100%:</strong> จ่ายครั้งเดียว รันฟรีไม่มีค่ารายเดือน ต่อยอดปรับใช้ได้ไม่จำกัด
+                </span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {/* TRACK 3: AUTOMATION / PRO ENGINES — Executive ROI & Architecture Strip */}
+      {item.group === "automation" && roiSpec && (
+        <section className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-2xs">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700">
+              <Clock className="h-4 w-4 text-amber-600" />
+              <span>ผลลัพธ์ & ความคุ้มค่า (ROI)</span>
+            </div>
+            <p className="mt-2 text-lg font-extrabold text-slate-900">
+              {roiSpec.roiMetric}
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+              {roiSpec.roiDesc}
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-2xs">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-700">
+              <ShieldCheck className="h-4 w-4 text-cyan-600" />
+              <span>กลไกความปลอดภัย (Guardrail)</span>
+            </div>
+            <p className="mt-2 text-lg font-extrabold text-slate-900">
+              {roiSpec.safetyTitle}
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+              {roiSpec.safetyDesc}
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-2xs">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600">
+              <Zap className="h-4 w-4 text-amber-500" />
+              <span>การติดตั้ง & สิทธิ์การใช้งาน</span>
+            </div>
+            <p className="mt-2 text-lg font-extrabold text-slate-900">
+              {roiSpec.deployTitle}
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+              {roiSpec.deployDesc}
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* SECTION 2: Airy Bento Highlights */}
-      <section className="mt-16">
+      <section className="mt-14">
         <div className="max-w-2xl">
           <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
             ระบบนี้ช่วยลดงานคุณได้ยังไงบ้าง?
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-500 sm:text-base">
-            ออกแบบจากงานจริงหน้างาน พร้อมข้อมูลตัวอย่างให้ทดสอบใช้งานได้ทันที
+            ออกแบบจากงานจริงหน้างาน พร้อมข้อมูลตัวอย่าง (Demo Data) ให้ทดสอบใช้งานได้ทันที
           </p>
         </div>
 
@@ -181,10 +341,12 @@ export default async function System20DetailPage({
           {item.highlights.map((hl, idx) => (
             <div
               key={idx}
-              className="flex items-start gap-3.5 rounded-2xl border border-slate-200/70 bg-white p-5 shadow-2xs transition-colors hover:border-cyan-200 sm:p-6"
+              className={`flex items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs transition-colors sm:p-6 ${dna.cardHoverBorderCls}`}
             >
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700">
-                <CheckCircle2 className="h-4 w-4" />
+              <div
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${dna.highlightIconBgCls}`}
+              >
+                <CheckCircle2 className={`h-4 w-4 ${dna.highlightIconCls}`} />
               </div>
               <p className="text-sm leading-relaxed text-slate-700 sm:text-[15px]">
                 {hl}
@@ -201,7 +363,11 @@ export default async function System20DetailPage({
             เลือกแพ็กเกจที่ใช่สำหรับคุณ
           </h2>
           <p className="mt-2 text-sm text-slate-500 sm:text-base">
-            จ่ายครั้งเดียวจบ ไม่มีค่าเช่ารายเดือน ออกใบเสร็จ/ใบเสนอราคาเบิกงบหน่วยงานได้
+            {item.group === "school"
+              ? "จ่ายครั้งเดียวจบ รันฟรีบน Google Workspace ไม่มีรายเดือน ออกใบเสร็จ/ใบเสนอราคาเบิกงบโรงเรียนได้"
+              : item.group === "automation"
+              ? "เทียบชัด DIY ซอร์สโค้ดเต็ม vs VIP Done-For-You ครูอ้นติดตั้งและเชื่อมระบบให้พร้อมทำเงินทันที"
+              : "จ่ายครั้งเดียวเป็นเจ้าของโค้ด 100% ไม่มีค่าเช่ารายเดือน พร้อมคู่มือติดตั้งภาษาไทย 2 นาที"}
           </p>
         </div>
 
@@ -209,9 +375,9 @@ export default async function System20DetailPage({
           {/* DIY Card */}
           <div className="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-7 shadow-xs">
             <div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-800">
-                  <Layers className="h-4 w-4 text-cyan-600" />
+                  <Layers className={`h-4 w-4 ${dna.badgeIconCls}`} />
                   แพ็กเกจ DIY
                 </span>
                 <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
@@ -227,7 +393,9 @@ export default async function System20DetailPage({
               <ul className="mt-6 space-y-3 text-sm text-slate-700">
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                  <span>ซอร์สโค้ดเต็มสะอาด 100% ({item.filesInZip.length} ไฟล์ในแพ็ก)</span>
+                  <span>
+                    ซอร์สโค้ดเต็มสะอาด 100% ({item.filesInZip.length} ไฟล์ในแพ็ก)
+                  </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
@@ -247,9 +415,9 @@ export default async function System20DetailPage({
               href={diyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-bold text-white transition-all hover:bg-slate-800"
+              className={`mt-8 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold transition-all ${dna.primaryBtnCls}`}
             >
-              <MessageCircle className="h-4 w-4 text-cyan-400" />
+              <MessageCircle className={`h-4 w-4 ${dna.primaryBtnIconCls}`} />
               <span>สั่งซื้อ DIY ({formatTHB(item.diyPriceTHB)})</span>
             </a>
           </div>
@@ -257,7 +425,7 @@ export default async function System20DetailPage({
           {/* VIP Setup Card */}
           <div className="flex flex-col justify-between rounded-3xl border-2 border-amber-400/80 bg-gradient-to-b from-amber-50/50 to-white p-7 shadow-sm">
             <div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-900">
                   <Wrench className="h-4 w-4 text-amber-600" />
                   แพ็กเกจ VIP Setup
@@ -270,7 +438,7 @@ export default async function System20DetailPage({
                 {formatTHB(item.vipPriceTHB)}
               </div>
               <p className="mt-2 text-sm text-slate-600">
-                เหมาะสำหรับโรงเรียนและองค์กรที่อยากพร้อมใช้งานทันทีโดยไม่ต้องยุ่งกับโค้ด
+                เหมาะสำหรับโรงเรียน ทีมงาน หรือเจ้าของแบรนด์ที่อยากพร้อมใช้งานทันทีโดยไม่ต้องยุ่งกับโค้ด
               </p>
               <ul className="mt-6 space-y-3 text-sm text-slate-700">
                 <li className="flex items-start gap-2.5">
@@ -279,15 +447,17 @@ export default async function System20DetailPage({
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Zap className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
-                  <span>ครูอ้นติดตั้ง + ผูก Google Sheets / Telegram ให้พร้อมใช้จริง</span>
+                  <span>
+                    ครูอ้นติดตั้ง + ผูก Google Sheets / Telegram / Webhook ให้พร้อมใช้จริง
+                  </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Zap className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
-                  <span>ใส่ชื่อโรงเรียน โลโก้ และโทนสีประจำหน่วยงานให้เรียบร้อย</span>
+                  <span>ใส่ชื่อหน่วยงาน โลโก้ และโทนสีประจำแบรนด์ให้เรียบร้อย</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Zap className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
-                  <span>ทดสอบรันจริงจนผ่าน + สอนการใช้งานตัวต่อตัว</span>
+                  <span>ทดสอบรันจริงจนผ่าน 100% + สอนการใช้งานตัวต่อตัว</span>
                 </li>
               </ul>
             </div>
@@ -295,7 +465,7 @@ export default async function System20DetailPage({
               href={vipUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:brightness-105"
+              className="mt-8 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:brightness-105"
             >
               <Sparkles className="h-4 w-4" />
               <span>สั่ง VIP Setup ({formatTHB(item.vipPriceTHB)})</span>
@@ -304,7 +474,7 @@ export default async function System20DetailPage({
         </div>
       </section>
 
-      {/* SECTION 4: Collapsed Technical Transparency Accordions (Zero Clutter!) */}
+      {/* SECTION 4: Collapsed Technical Transparency Accordions (Zero Wall of Text!) */}
       <section className="mx-auto mt-14 max-w-4xl space-y-3">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
           <ShieldCheck className="h-4 w-4 text-slate-400" />
@@ -313,10 +483,11 @@ export default async function System20DetailPage({
 
         {/* Accordion 1: ZIP File Tree + Tech Stack */}
         <details className="group rounded-2xl border border-slate-200 bg-white open:shadow-xs">
-          <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-bold text-slate-800">
+          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-bold text-slate-800">
             <span className="flex items-center gap-2.5">
-              <FolderArchive className="h-4 w-4 text-cyan-600" />
-              โครงสร้างไฟล์จริงในแพ็กเกจ ({item.filesInZip.length} ไฟล์ • {item.zipSizeKb} KB)
+              <FolderArchive className={`h-4 w-4 ${dna.badgeIconCls}`} />
+              โครงสร้างไฟล์จริงในแพ็กเกจ ({item.filesInZip.length} ไฟล์ •{" "}
+              {item.zipSizeKb} KB)
             </span>
             <ChevronDown className="h-4 w-4 text-slate-400 transition-transform group-open:rotate-180" />
           </summary>
@@ -327,7 +498,7 @@ export default async function System20DetailPage({
                   key={tech}
                   className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700"
                 >
-                  <Code2 className="h-3 w-3 text-cyan-600" />
+                  <Code2 className={`h-3 w-3 ${dna.badgeIconCls}`} />
                   {tech}
                 </span>
               ))}
@@ -336,7 +507,7 @@ export default async function System20DetailPage({
               <ul className="space-y-1.5">
                 {item.filesInZip.map((f) => (
                   <li key={f} className="flex items-center gap-2 break-all">
-                    <FileCode2 className="h-3.5 w-3.5 shrink-0 text-cyan-600" />
+                    <FileCode2 className={`h-3.5 w-3.5 shrink-0 ${dna.badgeIconCls}`} />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -347,9 +518,9 @@ export default async function System20DetailPage({
 
         {/* Accordion 2: Quickstart Preview */}
         <details className="group rounded-2xl border border-slate-200 bg-white open:shadow-xs">
-          <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-bold text-slate-800">
+          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-bold text-slate-800">
             <span className="flex items-center gap-2.5">
-              <BookOpen className="h-4 w-4 text-cyan-600" />
+              <BookOpen className={`h-4 w-4 ${dna.badgeIconCls}`} />
               ตัวอย่างคู่มือติดตั้งฉบับ 2 นาที (Quickstart Preview)
             </span>
             <ChevronDown className="h-4 w-4 text-slate-400 transition-transform group-open:rotate-180" />
@@ -362,36 +533,53 @@ export default async function System20DetailPage({
         </details>
       </section>
 
-      {/* SECTION 5: Related Systems */}
+      {/* SECTION 5: Related Systems (with Real UI Thumbnails!) */}
       {related.length > 0 && (
         <section className="mt-16 border-t border-slate-200/80 pt-12">
           <h2 className="text-xl font-extrabold tracking-tight text-slate-900">
             ระบบอื่นในหมวดเดียวกัน
           </h2>
-          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {related.map((rel) => (
-              <Link
-                key={rel.sku}
-                href={`/systems/${rel.sku}`}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-sm"
-              >
-                <div>
-                  <span className="font-mono text-xs font-semibold text-cyan-700">
-                    {rel.sku}
-                  </span>
-                  <h3 className="mt-1.5 text-base font-bold leading-snug text-slate-900 group-hover:text-cyan-700">
-                    {rel.title}
-                  </h3>
-                  <p className="mt-2 line-clamp-2 text-sm text-slate-500">
-                    {rel.tagline}
-                  </p>
-                </div>
-                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-sm font-bold text-slate-900">
-                  <span>DIY {formatTHB(rel.diyPriceTHB)}</span>
-                  <ArrowRight className="h-4 w-4 text-cyan-600 transition-transform group-hover:translate-x-0.5" />
-                </div>
-              </Link>
-            ))}
+          <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {related.map((rel) => {
+              const relHero = getSystemHeroVisual(rel.sku);
+              const relDna = CATEGORY_VISUAL_DNA[rel.group];
+              return (
+                <Link
+                  key={rel.sku}
+                  href={`/systems/${rel.sku}`}
+                  className={`group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all hover:-translate-y-0.5 hover:shadow-md ${relDna.cardHoverBorderCls}`}
+                >
+                  <div>
+                    {relHero && (
+                      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-100 bg-slate-100">
+                        <img
+                          src={relHero.src}
+                          alt={rel.title}
+                          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                    )}
+                    <div className="p-5 pb-0">
+                      <span className={`font-mono text-xs font-bold ${relDna.accentTextCls}`}>
+                        {rel.sku}
+                      </span>
+                      <h3 className="mt-1.5 text-base font-bold leading-snug text-slate-900 group-hover:text-slate-700">
+                        {rel.title}
+                      </h3>
+                      <p className="mt-2 line-clamp-2 text-sm text-slate-500">
+                        {rel.tagline}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 px-5 py-3.5 text-sm font-bold text-slate-900">
+                    <span>DIY {formatTHB(rel.diyPriceTHB)}</span>
+                    <ArrowRight
+                      className={`h-4 w-4 transition-transform group-hover:translate-x-0.5 ${relDna.badgeIconCls}`}
+                    />
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
       )}
