@@ -30,12 +30,12 @@ export async function generateMetadata({ params }: EbookPageProps): Promise<Meta
 
   if (!ebook) {
     return {
-      title: "ไม่พบ E-Book | AiAon Tech",
+      title: "ไม่พบ E-Book",
     };
   }
 
   return {
-    title: `[${ebook.code}] ${ebook.title} | AiAon Tech 2026`,
+    title: `[${ebook.code}] ${ebook.title}`,
     description: ebook.headline + " " + ebook.subheadline,
     keywords: [
       ebook.code,

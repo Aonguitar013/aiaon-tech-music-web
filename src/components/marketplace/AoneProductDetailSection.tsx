@@ -5,11 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ShieldCheck, CheckCircle2, Zap, ArrowRight, Gift, ShoppingCart,
-  Clock, AlertTriangle, Sparkles, UserCheck, HelpCircle, FileText,
-  Lock, Laptop, RefreshCw, MessageSquare
+  AlertTriangle, Sparkles, UserCheck, HelpCircle, FileText,
+  Lock, Laptop, RefreshCw, MessageSquare, Smartphone, GraduationCap
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { DvdCaseMockup, AONE_SYSTEM_META } from "@/components/marketplace/DvdCaseMockup";
+import { AONE_SYSTEM_META } from "@/components/marketplace/DvdCaseMockup";
+import { GasSystemVisualStage } from "@/components/marketplace/GasSystemVisualStage";
 import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
 import { getLineOrderUrl } from "@/lib/line";
 
@@ -326,78 +327,69 @@ export function AoneProductDetailSection({
   };
 
   return (
-    <div className="w-full flex flex-col gap-10 font-prompt">
+    <div className="w-full flex flex-col gap-8 font-prompt">
       
       {/* ══════════════════════════════════════════════════════════
-          1. ABOVE THE FOLD: 3D DVD MOCKUP & OUTCOME HEADLINE
+          1. ABOVE THE FOLD: APPLE-STYLE VISUAL-FIRST STOREFRONT
           ══════════════════════════════════════════════════════════ */}
-      <div className="glass-card p-6 md:p-10 border-[#E2E8F0] rounded-3xl bg-white relative overflow-hidden shadow-sm">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 blur-[80px] rounded-full pointer-events-none -mr-24 -mt-24" />
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+      <div className="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-xs relative overflow-hidden">
+        <div className="flex flex-col gap-6">
           
-          {/* Left: 3D DVD Acrylic Case Mockup */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl bg-gradient-to-b from-slate-900/60 to-black/60 border border-[#E2E8F0] shadow-inner">
-            <DvdCaseMockup
+          {/* Visual Stage: Full-Width Visual-First on both Mobile & Desktop */}
+          <div>
+            <GasSystemVisualStage
               code={data.code}
               title={title}
-              tagline={meta.tagline}
-              glowColor={meta.glow}
-              heroBadge={
-                data.code === "AONA09" || data.code === "AONA10"
-                  ? "🔥 NEW FLAGSHIP"
-                  : data.code === "AONE09"
-                    ? "⭐ HERO SYSTEM"
-                    : isFree
-                      ? "FREE LEAD 🎁"
-                      : "SMART APP"
-              }
+              categoryName={meta.shortName}
+              tagline={data.subheadline}
+              mockupImageUrl={mockupImageUrl}
+              highlights={data.features.map((f) => `${f.title} — ${f.desc}`)}
+              isFree={isFree}
             />
-            <span className="text-[11px] text-sky-700 font-mono mt-3 flex items-center gap-1.5 opacity-80">
-              <span>💿</span> คลิกที่แผ่นดิสก์เพื่อดึงเข้า/ออก
-            </span>
           </div>
 
-          {/* Right: Outcome Headline & Key Highlights */}
-          <div className="lg:col-span-7 flex flex-col justify-between">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-sky-700 font-mono text-xs font-bold tracking-wider">
-                [{data.code}] {meta.shortName}
+          {/* Value Prop & Instant Action CTA */}
+          <div className="flex flex-col justify-between">
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-800 text-xs font-bold">
+                <GraduationCap className="w-3.5 h-3.5 text-blue-600" />
+                <span className="font-mono">{data.code}</span>
+                <span>• {meta.shortName}</span>
               </span>
-              <span className="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-700 text-xs font-semibold">
-                ⏱️ {data.timeSaved}
+              <span className="px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs font-semibold">
+                {data.timeSaved}
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F172A] leading-tight mb-4">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] leading-tight tracking-tight mb-3">
               {data.headline}
             </h1>
 
-            <p className="text-[#475569]/80 text-sm sm:text-base leading-relaxed mb-6">
+            <p className="text-[#475569] text-sm sm:text-base leading-relaxed mb-5">
               {data.subheadline}
             </p>
 
-            {/* Trust Badges Bar */}
-            <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#E2E8F0] text-center mb-6">
-              <div className="p-2 rounded-xl bg-[#FAF8F5] border border-[#E2E8F0] flex flex-col items-center">
+            {/* Clean 3-Point Trust Strip */}
+            <div className="grid grid-cols-3 gap-2 py-3 border-y border-slate-200/80 text-center mb-5">
+              <div className="p-2 rounded-xl bg-[#FAF8F5] border border-slate-200/70 flex flex-col items-center">
                 <ShieldCheck className="w-4 h-4 text-emerald-700 mb-1" />
-                <span className="text-[11px] font-bold text-[#0F172A]">Google Drive 100%</span>
-                <span className="text-[9px] text-[#475569]">ข้อมูลไม่รั่วไหล</span>
+                <span className="text-xs font-bold text-[#0F172A]">Google Drive</span>
+                <span className="text-[11px] text-[#475569]">ข้อมูลไม่รั่วไหล</span>
               </div>
-              <div className="p-2 rounded-xl bg-[#FAF8F5] border border-[#E2E8F0] flex flex-col items-center">
-                <RefreshCw className="w-4 h-4 text-sky-700 mb-1" />
-                <span className="text-[11px] font-bold text-[#0F172A]">ไม่มีรายเดือน</span>
-                <span className="text-[9px] text-[#475569]">จ่ายครั้งเดียวตลอดชีพ</span>
+              <div className="p-2 rounded-xl bg-[#FAF8F5] border border-slate-200/70 flex flex-col items-center">
+                <RefreshCw className="w-4 h-4 text-blue-700 mb-1" />
+                <span className="text-xs font-bold text-[#0F172A]">ไม่มีรายเดือน</span>
+                <span className="text-[11px] text-[#475569]">จ่ายครั้งเดียวจบ</span>
               </div>
-              <div className="p-2 rounded-xl bg-[#FAF8F5] border border-[#E2E8F0] flex flex-col items-center">
+              <div className="p-2 rounded-xl bg-[#FAF8F5] border border-slate-200/70 flex flex-col items-center">
                 <Sparkles className="w-4 h-4 text-amber-700 mb-1" />
-                <span className="text-[11px] font-bold text-[#0F172A]">VIP Setup พร้อมใช้</span>
-                <span className="text-[9px] text-[#475569]">ครูอ้นติดตั้งให้</span>
+                <span className="text-xs font-bold text-[#0F172A]">VIP Setup</span>
+                <span className="text-[11px] text-[#475569]">ครูอ้นติดตั้งให้</span>
               </div>
             </div>
 
             {/* Instant Action CTA */}
-            <div className="flex flex-col sm:flex-row items-center gap-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <a
                 href={lineOrderUrl}
                 target="_blank"
@@ -407,15 +399,15 @@ export function AoneProductDetailSection({
                 data-line-price={cleanPrice}
                 data-line-code={data.code}
                 className={cn(
-                  "w-full sm:flex-1 py-4 px-6 rounded-2xl font-prompt font-extrabold text-base transition-all duration-300 flex items-center justify-center gap-2 group shadow-xs cursor-pointer",
+                  "min-h-[48px] w-full sm:flex-1 py-3.5 px-5 rounded-xl font-prompt font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-2 group shadow-sm cursor-pointer",
                   isFree
-                    ? "bg-linear-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-zinc-950 shadow-[0_0_25px_rgba(16,185,129,0.35)]"
-                    : "bg-linear-to-r from-[#06C755] via-[#05b34c] to-[#06C755] hover:from-[#05b34c] hover:via-[#049b42] hover:to-[#05b34c] text-white shadow-[0_0_30px_rgba(6,199,85,0.4)] hover:shadow-[0_0_40px_rgba(6,199,85,0.6)] hover:scale-[1.01]"
+                    ? "bg-emerald-600 hover:bg-emerald-700 text-white"
+                    : "bg-[#06C755] hover:bg-[#05b34c] text-white"
                 )}
               >
-                {isFree ? <Gift className="w-5 h-5 text-zinc-950" /> : <ShoppingCart className="w-5 h-5 text-[#0F172A]" />}
-                <span>{isFree ? "รับระบบและโค้ดฟรีทาง LINE ทันที" : `สั่งซื้อรับระบบทันที ${cleanPrice} (LINE)`}</span>
-                <ArrowRight className={cn("w-4 h-4 group-hover:translate-x-1 transition-transform", isFree ? "text-zinc-950" : "text-white")} />
+                {isFree ? <Gift className="w-5 h-5 text-white shrink-0" /> : <ShoppingCart className="w-5 h-5 text-white shrink-0" />}
+                <span>{isFree ? "รับระบบและโค้ดฟรีทาง LINE" : `สั่งซื้อรับระบบทันที ${cleanPrice} (LINE)`}</span>
+                <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform shrink-0" />
               </a>
 
               {!isFree && (
@@ -427,26 +419,22 @@ export function AoneProductDetailSection({
                   data-line-title={`[${data.code}] ${title} (VIP Setup)`}
                   data-line-price={`${cleanPrice} + ${vipPrice}`}
                   data-line-code={data.code}
-                  className="w-full sm:w-auto py-4 px-5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 text-amber-700 font-bold text-sm transition-all flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer shadow-sm hover:scale-[1.01]"
+                  className="min-h-[48px] w-full sm:w-auto py-3.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-sm transition-all flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
                 >
-                  <span>🛠️ ครูอ้นติดตั้งให้ ({vipPrice})</span>
+                  <span>ครูอ้นติดตั้งให้ ({vipPrice})</span>
                 </a>
               )}
             </div>
 
             {/* Frictionless Trust Badges */}
             <div className="pt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#475569] font-prompt">
-              <span className="flex items-center gap-1.5 text-amber-700">
-                <span>⚡</span>
-                <span>ส่งมอบลิงก์อัตโนมัติใน 10 วินาทีหลังส่งสลิป (AI Slip Verification)</span>
+              <span className="flex items-center gap-1.5 text-amber-800">
+                <Zap className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                <span>ส่งมอบลิงก์อัตโนมัติหลังส่งสลิป</span>
               </span>
-              <span className="flex items-center gap-1.5 text-emerald-700">
-                <span>🛡️</span>
-                <span>ระบบมาตรฐานพร้อมใช้ ไม่ต้องเขียนโค้ดเอง</span>
-              </span>
-              <span className="flex items-center gap-1.5 text-sky-700">
-                <span>♾️</span>
-                <span>ชำระครั้งเดียว ใช้งานได้ตลอดชีพ ไม่มีค่ารายเดือน</span>
+              <span className="flex items-center gap-1.5 text-emerald-800">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <span>พร้อมใช้ ไม่ต้องเขียนโค้ดเอง</span>
               </span>
             </div>
           </div>
@@ -455,31 +443,35 @@ export function AoneProductDetailSection({
       </div>
 
       {/* ══════════════════════════════════════════════════════════
-          1.5 LIVE DEVICE MOCKUP PREVIEW (LAPTOP + MOBILE + TELEGRAM)
+          1.5 INSTITUTIONAL TRUST & SCHOOL BUDGET PROCUREMENT STRIP
           ══════════════════════════════════════════════════════════ */}
-      {mockupImageUrl && (
-        <div className="glass-card p-5 sm:p-7 border-cyan-400/30 rounded-3xl bg-white relative overflow-hidden shadow-[0_0_45px_rgba(6,182,212,0.18)]">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div className="flex items-center gap-2">
-              <Laptop className="w-5 h-5 text-sky-700 shrink-0" />
-              <h2 className="text-lg sm:text-xl font-extrabold text-[#0F172A]">
-                ภาพตัวอย่างหน้าจอระบบจริง (Desktop Dashboard + Mobile &amp; Telegram 2 ทาง)
+      <div className="rounded-3xl border border-blue-200/80 bg-gradient-to-r from-blue-50/80 via-white to-cyan-50/70 p-5 sm:p-6 shadow-2xs">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-xs">
+              <ShieldCheck className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-xs font-bold tracking-wider text-blue-700">
+                มาตรฐานงานโรงเรียน &amp; หน่วยงานราชการ
+              </p>
+              <h2 className="mt-0.5 text-base font-extrabold text-slate-900 sm:text-lg">
+                รันฟรีบน Google Workspace ไม่มีรายเดือน • ออกใบเสร็จ/ใบเสนอราคาเบิกงบโรงเรียนได้
               </h2>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-700 text-xs font-bold self-start sm:self-auto">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Responsive 100%</span>
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-white px-3 py-1.5 text-blue-800">
+              <FileText className="h-3.5 w-3.5 text-blue-600" />
+              ออกเอกสารเบิกงบได้
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-200 bg-white px-3 py-1.5 text-cyan-800">
+              <Smartphone className="h-3.5 w-3.5 text-cyan-600" />
+              รองรับมือถือครู/นักเรียน
             </span>
           </div>
-          <div className="rounded-2xl overflow-hidden border border-[#E2E8F0] bg-[#FAF8F5]">
-            <img
-              src={mockupImageUrl}
-              alt={`ภาพตัวอย่างหน้าจอระบบ ${title}`}
-              className="w-full h-auto object-cover"
-            />
-          </div>
         </div>
-      )}
+      </div>
 
       {/* ══════════════════════════════════════════════════════════
           2. BEFORE vs AFTER: THE PAIN & RELIEF COMPARISON
@@ -487,30 +479,30 @@ export function AoneProductDetailSection({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         
         {/* Pain: แบบเดิมที่ต้องทนเหนื่อย */}
-        <div className="p-6 md:p-8 rounded-3xl bg-rose-50/70 border border-red-500/30 relative overflow-hidden flex flex-col justify-between">
-          <div className="flex items-center gap-2 text-rose-700 font-bold text-base mb-4">
+        <div className="p-6 md:p-7 rounded-3xl bg-rose-50/70 border border-rose-200/80 relative overflow-hidden flex flex-col justify-between">
+          <div className="flex items-center gap-2 text-rose-700 font-bold text-base mb-3">
             <AlertTriangle className="w-5 h-5 shrink-0" />
             <span>ก่อนมีระบบ (วิธีเดิมที่เหนื่อยล้า):</span>
           </div>
           <p className="text-[#475569] text-sm leading-relaxed mb-4">
             {data.beforePain}
           </p>
-          <div className="pt-3 border-t border-red-500/20 text-xs text-rose-700 font-mono">
-            ❌ เสียเวลา &bull; ผิดพลาดง่าย &bull; เครียดสะสม
+          <div className="pt-3 border-t border-rose-200/70 text-xs text-rose-700 font-semibold">
+            เสียเวลา &bull; ผิดพลาดง่าย &bull; เครียดสะสม
           </div>
         </div>
 
         {/* Relief: แบบใหม่ด้วย iAon Tech */}
-        <div className="p-6 md:p-8 rounded-3xl bg-emerald-50/70 border border-emerald-500/40 relative overflow-hidden flex flex-col justify-between shadow-[0_0_30px_rgba(16,185,129,0.1)]">
-          <div className="flex items-center gap-2 text-emerald-700 font-bold text-base mb-4">
+        <div className="p-6 md:p-7 rounded-3xl bg-emerald-50/70 border border-emerald-200/80 relative overflow-hidden flex flex-col justify-between">
+          <div className="flex items-center gap-2 text-emerald-700 font-bold text-base mb-3">
             <CheckCircle2 className="w-5 h-5 shrink-0" />
-            <span>เมื่อใช้ระบบ iAon Tech (ทางรอดแบบอัตโนมัติ):</span>
+            <span>เมื่อใช้ระบบ AiAon Tech (ทางรอดแบบอัตโนมัติ):</span>
           </div>
           <p className="text-[#0F172A] text-sm leading-relaxed mb-4 font-medium">
             {data.afterBenefit}
           </p>
-          <div className="pt-3 border-t border-emerald-500/20 text-xs text-emerald-700 font-bold font-mono">
-            ✅ 1 คลิกเสร็จ &bull; สรุปผล Real-time &bull; ปลอดภัย 100%
+          <div className="pt-3 border-t border-emerald-200/70 text-xs text-emerald-700 font-bold">
+            1 คลิกเสร็จ &bull; สรุปผล Real-time &bull; ปลอดภัย 100%
           </div>
         </div>
 
