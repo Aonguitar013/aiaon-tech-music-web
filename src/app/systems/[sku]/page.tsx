@@ -49,11 +49,11 @@ export async function generateMetadata({
   const { sku } = await params;
   const item = getSystem20BySku(sku);
   if (!item) {
-    return { title: "ไม่พบระบบที่ต้องการ | AiAon Tech" };
+    return { title: "ไม่พบระบบที่ต้องการ" };
   }
   const hero = getSystemHeroVisual(item.sku);
   return {
-    title: `[${item.sku}] ${item.title} | AiAon Tech`,
+    title: `[${item.sku}] ${item.title}`,
     description: item.tagline,
     openGraph: hero
       ? {
