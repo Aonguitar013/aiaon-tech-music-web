@@ -24,6 +24,7 @@ import {
   CATEGORY_VISUAL_DNA,
   getSystemHeroVisual,
 } from "@/data/systems-20-visuals";
+import { B2bSchoolChampionKit } from "@/components/catalog/B2bSchoolChampionKit";
 
 const GROUP_FILTERS: { id: "ALL" | System20Group; label: string }[] = [
   { id: "ALL", label: "ทั้งหมด (20 ระบบ)" },
@@ -229,6 +230,9 @@ export function Systems20HubView() {
           );
         })}
       </div>
+
+      {/* B2B School Champion Kit (OBEC Procurement 2568-2570) */}
+      <B2bSchoolChampionKit />
     </div>
   );
 }

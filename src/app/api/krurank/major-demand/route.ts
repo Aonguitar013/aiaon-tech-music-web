@@ -4,7 +4,7 @@ import { createClient } from "@/utils/supabase/server";
 
 export const runtime = "nodejs";
 
-export const MAJOR_DEMAND_OPTIONS = [
+const MAJOR_DEMAND_OPTIONS = [
   { key: "ปฐมวัย", label: "🧸 วิชาเอกปฐมวัย" },
   { key: "ภาษาไทย", label: "📖 วิชาเอกภาษาไทย" },
   { key: "คณิตศาสตร์", label: "📐 วิชาเอกคณิตศาสตร์" },

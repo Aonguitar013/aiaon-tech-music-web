@@ -31,7 +31,7 @@ import { getSystemCoverTheme } from "@/components/marketplace/systemCoverTheme";
 import { getLineOrderUrl, buildSystemOrderMessage } from "@/lib/line";
 import { EXTRA_FLAGSHIP_VAULT_PRODUCTS } from "@/config/catalogVisibility";
 
-export function getVipSetupDetails(title: string) {
+function getVipSetupDetails(title: string) {
   const upper = title.toUpperCase();
 
   // Tier 3: High Complexity (Multi-Folders + Slides/Docs Template + Triggers + PDF Generator)

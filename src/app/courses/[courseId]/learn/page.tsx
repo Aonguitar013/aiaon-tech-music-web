@@ -3,9 +3,9 @@ import { createClient } from '@/utils/supabase/server';
 import { CourseLearnClient } from './CourseLearnClient';
 
 interface Props {
-  params: {
+  params: Promise<{
     courseId: string;
-  };
+  }>;
 }
 
 export default async function CourseLearnPage({ params }: Props) {

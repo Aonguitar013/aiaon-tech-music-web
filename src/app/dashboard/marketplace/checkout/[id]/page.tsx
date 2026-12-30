@@ -8,7 +8,7 @@ export const metadata = {
   title: "ชำระเงิน & สั่งซื้อระบบ",
 };
 
-export function getVipSetupPrice(title: string): number {
+function getVipSetupPrice(title: string): number {
   const upper = (title || "").toUpperCase();
 
   // Tier 3: Enterprise Setup (+690 ฿)
