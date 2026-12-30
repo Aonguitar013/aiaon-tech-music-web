@@ -29,7 +29,102 @@ export interface ArenaExamSchedule {
   priorityOrder: number;
 }
 
-export const EXAM_CALENDAR_UPDATED_THAI = "14 ธ.ค. 2569";
+export const EXAM_CALENDAR_UPDATED_THAI = "30 ธ.ค. 2569";
+
+export interface ExamLawChangeItem {
+  id: string;
+  number: string;
+  badge: string;
+  effectiveDate: string;
+  title: string;
+  oldTrap: string;
+  newRule: string;
+  isPendingDraft?: boolean;
+  affectedArenas: Array<{ name: string; slugPath: string }>;
+}
+
+export const LAW_CHANGES_2570: ExamLawChangeItem[] = [
+  {
+    id: "local-gov-4-acts-2569",
+    number: "01",
+    badge: "มีผลแล้ว 29 ส.ค. 69",
+    effectiveDate: "ราชกิจจาฯ 28 ส.ค. 2569",
+    title: "ชุดกฎหมายท้องถิ่น 4 ฉบับใหม่ พ.ศ. 2569 (เลือกตั้ง/อบจ./เทศบาล/อบต.)",
+    oldTrap: "ข้อสอบเก่าเฉลย: อายุสมัครนายก อปท. 35 ปี / จำกัดไม่เกิน 2 วาระติดกัน / วุฒิ ป.ตรี",
+    newRule:
+      "ลดอายุผู้สมัครนายก อปท. เหลือไม่ต่ำกว่า 25 ปี · ยกเลิกจำกัดวาระ 2 สมัย · วุฒิ อบจ./เทศบาล ปวส./อนุปริญญา, อบต. ม.ปลาย · หุ้นสื่อเฉพาะที่ยังดำเนินกิจการอยู่",
+    affectedArenas: [
+      { name: "SobTongtin", slugPath: "/SobTongtin" },
+      { name: "KruRank", slugPath: "/KruRank" },
+    ],
+  },
+  {
+    id: "marriage-equality-2567",
+    number: "02",
+    badge: "มีผลแล้ว ม.ค. 68",
+    effectiveDate: "ป.พ.พ. (ฉบับที่ 24) พ.ศ. 2567",
+    title: "กฎหมายสมรสเท่าเทียม (ป.พ.พ. มาตรา 1448)",
+    oldTrap: "ข้อสอบเก่าเฉลย: ชายและหญิงมีอายุ 17 ปีบริบูรณ์จึงทำการสมรสได้",
+    newRule:
+      "เปลี่ยนถ้อยคำเป็น “บุคคล” และปรับอายุขั้นต่ำในการสมรสจาก 17 ปี เป็น 18 ปีบริบูรณ์ทั้งสองฝ่าย (เว้นแต่ศาลอนุญาตเมื่อมีเหตุอันสมควร)",
+    affectedArenas: [{ name: "PolicePro", slugPath: "/PolicePro" }],
+  },
+  {
+    id: "ksp-no-major-2569",
+    number: "03",
+    badge: "มีผลแล้ว ม.ค. 69",
+    effectiveDate: "มติบอร์ดคุรุสภา & ข้อบังคับ 67–68",
+    title: "คุรุสภายกเลิกสอบ “วิชาเอก” ตั๋วครู เหลือเฉพาะวิชาครู",
+    oldTrap: "ตำราเก่าบอก: ต้องสอบผ่านทั้งวิชาครูและวิชาเอกจึงจะได้ใบอนุญาตฯ",
+    newRule:
+      "ยกเลิกสอบวิชาเอกแล้ว เหลือเฉพาะ “วิชาครู” + อบรม KSP 7 Module · ใบอนุญาต 3 ระดับ: P-License (2 ปี), B-License (5 ปี), A-License (7 ปี)",
+    affectedArenas: [
+      { name: "KuruPro", slugPath: "/KuruPro" },
+      { name: "KruRank", slugPath: "/KruRank" },
+    ],
+  },
+  {
+    id: "otepc-criteria-2568-2569",
+    number: "04",
+    badge: "อัปเดต 2568–2569",
+    effectiveDate: "ก.ค.ศ. ว 6/69 · ว 12/68 · ล 1222/68",
+    title: "หลักเกณฑ์ ก.ค.ศ. ชุดใหม่ (ครูผู้ช่วยกรณีพิเศษ / ผู้บริหาร / ว.PA)",
+    oldTrap: "ข้อสอบเก่าอ้าง ว 16/2557 หรือเกณฑ์คัดเลือก ผอ. เดิม",
+    newRule:
+      "ว 6/2569 ยกเลิก ว 16/2557 ปรับครูผู้ช่วยกรณีพิเศษเป็น 400 คะแนน (ก 200+ข 100+ค 100 ผ่าน ≥60%) · ว 12/2568 คัดเลือก รอง ผอ./ผอ. 7 ด้าน + 4 ขนาดสถานศึกษา · ว.PA อัปเดตถึง ล 1222/68 & ว 12/69",
+    affectedArenas: [
+      { name: "KruRank", slugPath: "/KruRank" },
+      { name: "DirectorPro", slugPath: "/DirectorPro" },
+    ],
+  },
+  {
+    id: "police-discipline-2569",
+    number: "05",
+    badge: "มีผลแล้ว ก.ย.–ต.ค. 69",
+    effectiveDate: "กฎ ก.ตร. พ.ศ. 2569",
+    title: "กฎ ก.ตร. ฉบับใหม่ พ.ศ. 2569 (วินัยตำรวจ & สั่งประจำ/สำรองราชการ)",
+    oldTrap: "ข้อสอบเก่าอ้างกฎ ก.ตร. ปี 2558 หรือแยกสืบสวน/สอบสวนวินัยร้ายแรงแบบเดิม",
+    newRule:
+      "รวมสืบสวน+สอบสวนวินัยร้ายแรงไว้ฉบับเดียว (ต.ค. 69) และยกเลิกฉบับ 2558 กำหนด 9 เหตุสั่ง “ประจำ” และ 3 เหตุสั่ง “สำรองราชการ” (มีผล 24 ก.ย. 69)",
+    affectedArenas: [{ name: "PolicePro", slugPath: "/PolicePro" }],
+  },
+  {
+    id: "draft-edu-act-2569",
+    number: "06",
+    badge: "⚠️ เฝ้าระวัง — ยังไม่บังคับใช้!",
+    effectiveDate: "ครม. อนุมัติหลักการ 22 ธ.ค. 2569",
+    title: "ร่าง พ.ร.บ.การศึกษาแห่งชาติ ฉบับใหม่ (เรียนฟรี 15 ปี · 82 มาตรา)",
+    oldTrap: "ระวังโดนหลอกตอบ “เรียนฟรี 15 ปี” ในข้อสอบตัวบทกฎหมาย พ.ร.บ.ปัจจุบัน!",
+    newRule:
+      "ยังไม่มีผลบังคับใช้ (เตรียมส่งสภาฯ มี.ค. 70) ข้อสอบตัวบทกฎหมายต้นปี 2570 ยังต้องยึด พ.ร.บ. 2542 เดิม (ขั้นพื้นฐานไม่น้อยกว่า 12 ปี) แต่อาจออกในข้อสอบเหตุการณ์ปัจจุบันหรือสัมภาษณ์ภาค ค ได้",
+    isPendingDraft: true,
+    affectedArenas: [
+      { name: "KruRank", slugPath: "/KruRank" },
+      { name: "DirectorPro", slugPath: "/DirectorPro" },
+      { name: "KuruPro", slugPath: "/KuruPro" },
+    ],
+  },
+];
 
 export const ARENA_EXAM_SCHEDULES: Record<string, ArenaExamSchedule> = {
   policepro: {
@@ -38,12 +133,13 @@ export const ARENA_EXAM_SCHEDULES: Record<string, ArenaExamSchedule> = {
     targetDate: "2027-01-17",
     targetTime: "13:30:00",
     examDateThai: "อา. 17 ม.ค. 2570",
-    countdownTitle: "สอบข้อเขียน นสต. สาย ปป. (6,000 อัตรา)",
-    highlightBadge: "🔥 โค้งสุดท้าย! พิมพ์บัตรสอบ 8 ม.ค. 70",
+    countdownTitle: "สอบข้อเขียน นสต. สาย ปป. (6,000 อัตรา • 575฿)",
+    highlightBadge: "🔥 โค้งสุดท้าย! พิมพ์บัตรสอบ 8 ม.ค. · ผังที่นั่ง 16 ม.ค. 70",
     subRounds: [
       { label: "พิมพ์บัตรประจำตัวสอบ ปป.", dateThai: "8 ม.ค. 2570", isoDate: "2027-01-08" },
-      { label: "สอบข้อเขียน นสต. สาย ปป.", dateThai: "17 ม.ค. 2570 (13.30 น.)", isoDate: "2027-01-17" },
-      { label: "ประกาศผลข้อเขียน สาย อก.", dateThai: "18 ธ.ค. 2569", isoDate: "2026-12-18" },
+      { label: "สอบข้อเขียน นสต. สาย ปป. (6,000 อัตรา)", dateThai: "17 ม.ค. 2570 (13.30 น.)", isoDate: "2027-01-17" },
+      { label: "ประกาศผลข้อเขียน ปป. / ผลสุดท้าย", dateThai: "28 ม.ค. / 6 พ.ค. 2570", isoDate: "2027-01-28" },
+      { label: "สาย อก./พฐ. รอบสอง (ตรวจร่างกาย พฐ.)", dateThai: "4 ก.พ. / สัมภาษณ์ 4 มี.ค. 70", isoDate: "2027-02-04" },
     ],
     officialSiteLabel: "policeadmission.thaijobjob.com",
     officialUrl: "https://policeadmission.thaijobjob.com",
@@ -102,12 +198,13 @@ export const ARENA_EXAM_SCHEDULES: Record<string, ArenaExamSchedule> = {
     targetDate: "2027-03-26",
     targetTime: "09:00:00",
     examDateThai: "e-Exam มี.ค.–พ.ค. / Paper 25 ก.ค. 2570",
-    countdownTitle: "สอบ ก.พ. ภาค ก. 2570 (รอบแรก e-Exam)",
-    highlightBadge: "⚡ กำลังเปิดลงทะเบียนล่วงหน้า ถึง 3 ม.ค. 70!",
+    countdownTitle: "สอบ ก.พ. ภาค ก. 2570 (e-Exam 257,980 • Paper 440,000 ที่นั่ง)",
+    highlightBadge: "⚡ สมัคร e-Exam 6–26 ม.ค. (330฿) • Paper 13 ม.ค.–2 ก.พ. 70 (280฿)",
     subRounds: [
-      { label: "ลงทะเบียนกรอกข้อมูลล่วงหน้า", dateThai: "1 ธ.ค. 69 – 3 ม.ค. 70", isoDate: "2027-01-03" },
-      { label: "รับสมัคร e-Exam / Paper", dateThai: "6 ม.ค. / 13 ม.ค. 2570", isoDate: "2027-01-06" },
-      { label: "สอบ e-Exam (15 รอบ)", dateThai: "26–28 มี.ค. / 23–25 เม.ย. / 28–30 พ.ค.", isoDate: "2027-03-26" },
+      { label: "ลงทะเบียนล่วงหน้า (ยังไม่ล็อกที่นั่ง)", dateThai: "1 ธ.ค. 69 – 3 ม.ค. 70", isoDate: "2027-01-03" },
+      { label: "รับสมัคร e-Exam / Paper (สมัครควบได้)", dateThai: "6–26 ม.ค. / 13 ม.ค.–2 ก.พ. 70", isoDate: "2027-01-06" },
+      { label: "สอบ e-Exam 15 รอบ (24 ศูนย์สอบ)", dateThai: "26–28 มี.ค. / 23–25 เม.ย. / 28–30 พ.ค.", isoDate: "2027-03-26" },
+      { label: "สอบภาค ก. พิเศษ (สมัคร 1–8 เม.ย.)", dateThai: "9 พ.ค. 2570 (e-Exam)", isoDate: "2027-05-09" },
       { label: "สอบ Paper & Pencil ทั่วประเทศ", dateThai: "อา. 25 ก.ค. 2570", isoDate: "2027-07-25" },
     ],
     officialSiteLabel: "job3.ocsc.go.th",
@@ -150,10 +247,12 @@ export const ARENA_EXAM_SCHEDULES: Record<string, ArenaExamSchedule> = {
     status: "TBA_2570",
     targetDate: null,
     targetTime: "09:00:00",
-    examDateThai: "รอประกาศรอบปี 2570 (คาดการณ์ เม.ย.–พ.ค.)",
-    countdownTitle: "รอประกาศกำหนดการ อ.ก.ค.ศ. เขตพื้นที่",
+    examDateThai: "คาดรับสมัคร มิ.ย.–ก.ย. 70 / สอบภาค ก ก.ค.–ส.ค. 70",
+    countdownTitle: "รอประกาศ สพฐ. ปี 2570 (ใช้เกณฑ์ ว 12/2568)",
+    highlightBadge: "⚖️ อัปเดตเกณฑ์ ก.ค.ศ. ว 12/2568 (7 ด้าน + 4 ขนาดสถานศึกษา)",
     subRounds: [
-      { label: "อ้างอิงรอบปี 2569", dateThai: "จัดสอบช่วง เม.ย. 2569" },
+      { label: "โครงสร้างสอบ ว 12/2568", dateThai: "ภาค ก 7 ด้าน + ภาค ข 100 + ภาค ค 100 (≥60%)" },
+      { label: "คาดการณ์ช่วงเปิดสอบปี 2570", dateThai: "รับสมัคร มิ.ย.–ก.ย. / สอบ ก.ค.–ส.ค. 70" },
     ],
     officialSiteLabel: "otepc.go.th",
     officialUrl: "https://otepc.go.th",
@@ -164,27 +263,49 @@ export const ARENA_EXAM_SCHEDULES: Record<string, ArenaExamSchedule> = {
     status: "TBA_2570",
     targetDate: null,
     targetTime: "09:00:00",
-    examDateThai: "รอประกาศรอบทั่วไป ปี 2570",
-    countdownTitle: "รอประกาศปฏิทิน สพฐ. รอบปี 2570",
+    examDateThai: "กรณีพิเศษ คาด มิ.ย. 70 • รอบทั่วไป คาดกลาง–ปลายปี 70",
+    countdownTitle: "รอประกาศปฏิทิน สพฐ. ปี 2570 (ผ่านภาคละ ≥60%)",
+    highlightBadge: "⚖️ กรณีพิเศษใช้เกณฑ์ใหม่ ว 6/2569 (400 คะแนน ก 200+ข 100+ค 100)",
     subRounds: [
-      { label: "รอบปี 2569 (สอบแล้ว)", dateThai: "14–15 พ.ย. 2569" },
+      { label: "ครูผู้ช่วยกรณีพิเศษ (ว 6/2569)", dateThai: "คาดรับสมัคร เม.ย.–พ.ค. / สอบ มิ.ย. 70" },
+      { label: "ครูผู้ช่วยรอบทั่วไป (อิงปี 69 ~1,249 อัตรา)", dateThai: "คาดกลาง–ปลายปี 2570 (ปี 69 สอบ 14–15 พ.ย.)" },
     ],
-    officialSiteLabel: "สพฐ. / ก.ค.ศ.",
+    officialSiteLabel: "personnel.obec.go.th",
+    officialUrl: "https://personnel.obec.go.th",
     priorityOrder: 9,
+  },
+  kurupro: {
+    arenaId: "kurupro",
+    status: "TBA_2570",
+    targetDate: null,
+    targetTime: "09:00:00",
+    examDateThai: "คาดครั้งที่ 1: พ.ค. 70 (e-Test) • ครั้งที่ 2: ก.ย. 70 (กระดาษ)",
+    countdownTitle: "สอบใบอนุญาตประกอบวิชาชีพครู คุรุสภา (500฿)",
+    highlightBadge: "🔥 ยกเลิกสอบวิชาเอกแล้วตั้งแต่ ม.ค. 69 เหลือเฉพาะ “วิชาครู”!",
+    subRounds: [
+      { label: "คาดรับสมัครครั้งที่ 1 / สอบ e-Test", dateThai: "สมัคร มี.ค. 70 / สอบ พ.ค. 70" },
+      { label: "คาดรับสมัครครั้งที่ 2 / สอบกระดาษ", dateThai: "สมัคร ส.ค. 70 / สอบ ก.ย. 70" },
+      { label: "อายุใบอนุญาต 3 ระดับใหม่", dateThai: "P-License 2 ปี • B-License 5 ปี • A-License 7 ปี" },
+    ],
+    officialSiteLabel: "ksp.or.th",
+    officialUrl: "https://www.ksp.or.th",
+    priorityOrder: 10,
   },
   sobtongtin: {
     arenaId: "sobtongtin",
     status: "TBA_2570",
     targetDate: null,
     targetTime: "09:00:00",
-    examDateThai: "รอประกาศ กสถ. รอบใหม่",
-    countdownTitle: "อยู่ระหว่างเรียกบรรจุบัญชีเดิม & รอกติกาใหม่",
+    examDateThai: "รอประกาศ กสถ. รอบใหม่ (กำลังระบายบัญชีปี 68 >19,000 ราย)",
+    countdownTitle: "ภาค ก ≥60% + อังกฤษ ≥50% • ภาค ข ≥60%",
+    highlightBadge: "⚖️ อัปเดต กม.ท้องถิ่น 4 ฉบับใหม่ พ.ศ. 2569 (อายุ 25 ปี / ไม่จำกัดวาระ)",
     subRounds: [
-      { label: "รอบใหญ่ 2568 (สอบแล้ว)", dateThai: "7 ธ.ค. 2568" },
+      { label: "สถานะบัญชีปี 2568 ฉบับแก้ไข", dateThai: "เรียกบรรจุแล้ว >19,000 ราย (รอบ 5 พ.ย.–ธ.ค. 69)" },
+      { label: "กฎหมายท้องถิ่น 4 ฉบับใหม่ พ.ศ. 2569", dateThai: "มีผล 29 ส.ค. 69 — ใช้สอบรอบใหม่ 100%" },
     ],
     officialSiteLabel: "dla.go.th",
     officialUrl: "https://www.dla.go.th",
-    priorityOrder: 10,
+    priorityOrder: 11,
   },
 };
 

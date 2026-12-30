@@ -125,7 +125,7 @@ export function ExamCountdownBoard() {
               id="exam-countdown-heading"
               className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] font-prompt tracking-tight"
             >
-              ปฏิทินนับถอยหลังวันสอบจริง ครบ 10 สนาม
+              ปฏิทินนับถอยหลังวันสอบจริง ครบทั้ง {orderedItems.length} สนาม
             </h2>
             <p className="text-sm sm:text-base text-[#475569]">
               เช็กวันสอบจริงของแต่ละสนามแบบเรียลไทม์ เรียงจากสนามที่ใกล้ลงสนามที่สุดก่อน เพื่อวางแผนซ้อมให้ทันวันจริง

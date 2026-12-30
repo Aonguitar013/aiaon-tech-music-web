@@ -45,6 +45,7 @@ import {
 } from "./ArenaFeatureShowcase";
 import { ArenaQuickPreviewModal } from "./ArenaQuickPreviewModal";
 import { ExamCountdownBoard } from "./ExamCountdownBoard";
+import { ExamLawChanges2570Section } from "./ExamLawChanges2570Section";
 
 const LINE_OA_URL = "https://line.me/R/ti/p/@deu6776s";
 
@@ -211,7 +212,14 @@ export function ArenasHubClient() {
                   onClick={() => scrollToSection("exam-countdown")}
                   className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FFF7ED] hover:bg-[#FFEDD5] border border-[#FED7AA] text-xs font-bold text-[#9A3412] transition-colors cursor-pointer shadow-[0_2px_8px_rgba(15,23,42,0.03)]"
                 >
-                  ⏰ นับถอยหลังวันสอบ
+                  ⏰ นับถอยหลังวันสอบ 2570
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("law-changes-2570")}
+                  className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FFF1F2] hover:bg-[#FFE4E6] border border-[#FECDD3] text-xs font-bold text-[#9F1239] transition-colors cursor-pointer shadow-[0_2px_8px_rgba(15,23,42,0.03)]"
+                >
+                  ⚖️ 6 กฎหมายเปลี่ยนใหม่ 2570
                 </button>
               </div>
 
@@ -521,9 +529,14 @@ export function ArenasHubClient() {
       />
 
       {/* =================================================================
-          ZONE 2.5: LIVE EXAM COUNTDOWN BOARD
+          ZONE 2.5: LIVE EXAM COUNTDOWN BOARD (ALL 11 ARENAS 2570)
       ================================================================= */}
       <ExamCountdownBoard />
+
+      {/* =================================================================
+          ZONE 2.6: 6 LAW & CRITERIA CHANGES RADAR (2567–2570)
+      ================================================================= */}
+      <ExamLawChanges2570Section />
 
       {/* =================================================================
           ZONE 3: INTERACTIVE ARENA FINDER & 11-ARENA SHOWCASE GRID
