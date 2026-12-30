@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Force blocking metadata in <head> for Googlebot & all AI crawlers (prevents canonical/title streaming into <body>)
+  htmlLimitedBots: /.*/,
+
   // Allow requests from local network IP (e.g. phone on same Wi-Fi at home or school)
   allowedDevOrigins: ['192.168.1.161', '10.5.7.121', '10.5.7.*', '192.168.1.*'],
 

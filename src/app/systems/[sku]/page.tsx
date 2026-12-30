@@ -36,6 +36,7 @@ import {
   getSystemHeroVisual,
 } from "@/data/systems-20-visuals";
 import { System20VisualGallery } from "@/components/catalog/System20VisualGallery";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateStaticParams() {
   return SYSTEMS_20_CATALOG.map((item) => ({ sku: item.sku }));
@@ -52,13 +53,18 @@ export async function generateMetadata({
     return { title: "ไม่พบระบบที่ต้องการ" };
   }
   const hero = getSystemHeroVisual(item.sku);
+  const canonicalUrl = `https://www.aiaon.tech/systems/${item.sku}`;
   return {
     title: `[${item.sku}] ${item.title}`,
     description: item.tagline,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: hero
       ? {
           title: `[${item.sku}] ${item.title} | AiAon Tech`,
           description: item.tagline,
+          url: canonicalUrl,
           images: [{ url: hero.src, width: 1280, height: 800 }],
         }
       : undefined,
@@ -93,8 +99,61 @@ export default async function System20DetailPage({
       ? Bot
       : Cpu;
 
+  const hero = getSystemHeroVisual(item.sku);
+  const canonicalUrl = `https://www.aiaon.tech/systems/${item.sku}`;
+  const systemJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "หน้าแรก",
+            item: "https://www.aiaon.tech",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "คลังระบบโรงเรียน & AI OS",
+            item: "https://www.aiaon.tech/systems",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: `[${item.sku}] ${item.title}`,
+            item: canonicalUrl,
+          },
+        ],
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: `[${item.sku}] ${item.title}`,
+        description: item.tagline,
+        applicationCategory: "EducationalApplication",
+        operatingSystem:
+          item.group === "school"
+            ? "Web Browser, Google Workspace (Google Sheets & Apps Script)"
+            : "Web Browser, Windows, macOS, Cloud",
+        url: canonicalUrl,
+        image: hero ? `https://www.aiaon.tech${hero.src}` : "https://www.aiaon.tech/brand/og-main.jpg",
+        author: { "@id": "https://www.aiaon.tech/#founder" },
+        provider: { "@id": "https://www.aiaon.tech/#organization" },
+        offers: {
+          "@type": "Offer",
+          price: item.diyPriceTHB,
+          priceCurrency: "THB",
+          availability: "https://schema.org/InStock",
+          url: canonicalUrl,
+        },
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-24 pt-6 font-prompt text-slate-900 sm:px-6 lg:px-8">
+      <JsonLd data={systemJsonLd} />
       {/* Minimal Breadcrumb */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
         <Link

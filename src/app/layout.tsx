@@ -15,6 +15,53 @@ import { MobileStickyActionBar } from "@/components/layout/MobileStickyActionBar
 import { LineModalProvider } from "@/components/ui/LineOrderModal";
 import Maintenance from "@/components/Maintenance";
 import { MarketingPixels } from "@/components/analytics/MarketingPixels";
+import { JsonLd } from "@/components/seo/JsonLd";
+
+const GLOBAL_ORG_JSONLD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.aiaon.tech/#organization",
+      name: "AiAon Tech (ไอทีง่ายๆ สไตล์ iAon)",
+      url: "https://www.aiaon.tech",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://www.aiaon.tech/icon.png",
+      },
+      founder: { "@id": "https://www.aiaon.tech/#founder" },
+      sameAs: [
+        "https://www.youtube.com/@aiaontech",
+        "https://www.youtube.com/@aiaonedu",
+        "https://lin.ee/poMESoP",
+      ],
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.aiaon.tech/#founder",
+      name: "จิรวัฒน์ เดชเส้ง",
+      alternateName: "ครูอ้น (iAon)",
+      jobTitle: "ครูดนตรีสากล ค.ศ.2 (ชำนาญการ) และผู้ก่อตั้ง AiAon Tech",
+      url: "https://www.aiaon.tech/about",
+      worksFor: {
+        "@type": "EducationalOrganization",
+        name: "โรงเรียนหาดใหญ่วิทยาลัย",
+      },
+      sameAs: [
+        "https://www.youtube.com/@aiaontech",
+        "https://www.youtube.com/@aiaonedu",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.aiaon.tech/#website",
+      url: "https://www.aiaon.tech",
+      name: "AiAon Tech",
+      publisher: { "@id": "https://www.aiaon.tech/#organization" },
+      inLanguage: "th-TH",
+    },
+  ],
+};
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -32,39 +79,41 @@ const prompt = Prompt({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.aiaon.tech"),
   title: {
-    default: "AiAon Tech — คลังระบบ Google Apps Script & สื่อการสอน AI โดย ครูอ้น",
+    default: "AiAon Tech — ซ้อมสอบออนไลน์ 11 สนาม & ระบบโรงเรียน Google Apps Script โดยครูอ้น",
     template: "%s | AiAon Tech",
   },
   description:
-    "แพลตฟอร์มคลัง 20 ระบบอัตโนมัติ Google Apps Script ช่วยลดภาระงานครูและโรงเรียนไทย, กลุ่ม Telegram ติวสอบครูผู้ช่วยพร้อมเพลงช่วยจำ Suno, คลังเพลงลิขสิทธิ์ และสื่อการสอน AI พัฒนาโดย ครูจิรวัฒน์ เดชเส้ง (ครูอ้น ค.ศ.2 รร.หาดใหญ่วิทยาลัย)",
+    "แพลตฟอร์ม EdTech ไทยโดย ครูอ้น จิรวัฒน์ เดชเส้ง (รร.หาดใหญ่วิทยาลัย): สนามซ้อมสอบออนไลน์ 11 สนาม 5,540+ ข้อ (ก.พ. 2570 e-Exam, ครูผู้ช่วย, นสต., TGAT TCAS70, ม.1/ม.4), ชีตสรุป ShortNote 23 เล่ม, คลัง 21 ระบบโรงเรียน Google Apps Script ซื้อขาดไม่มีรายเดือน, คู่มือ E-Book ว.PA 2570 และสื่อปฐมวัย Edu-Verse แก๊ง 6 แมว",
+  alternates: {
+    canonical: "./",
+  },
   keywords: [
     "AiAon Tech",
-    "ไอทีง่ายๆ สไตล์ไอ้อ้น",
-    "ครูอ้น",
-    "จิรวัฒน์ เดชเส้ง",
-    "Google Apps Script",
-    "ระบบเช็คชื่อนักเรียน",
-    "ระบบตรวจเครื่องแต่งกาย",
-    "ระบบบริหารยานพาหนะ",
-    "ระบบเกียรติบัตร QR",
-    "เพลงจำข้อสอบครูผู้ช่วย",
-    "ติวสอบครูผู้ช่วย",
-    "AiAon Prep",
-    "ว.PA 15 ตัวชี้วัด",
-    "เว็บพอร์ต TCAS 3D",
-    "เพลงลิขสิทธิ์",
-    "เสียงตามสายโรงเรียน",
-    "AI เพื่อการศึกษา",
+    "ไอทีง่ายๆ สไตล์ iAon",
+    "ครูอ้น จิรวัฒน์ เดชเส้ง",
+    "ซ้อมสอบ ก.พ. 2570 e-Exam",
+    "ซ้อมสอบครูผู้ช่วย 2570",
+    "ซ้อมสอบ นสต. 2570",
+    "ซ้อมสอบ TGAT TCAS70",
+    "แนวข้อสอบเข้า ม.1 ม.4 Gifted 2570",
+    "ระบบโรงเรียน Google Apps Script",
+    "ระบบแจ้งซ่อมโรงเรียน Google Apps Script",
+    "ระบบเช็กชื่อนักเรียน Google Sheets QR Code ปพ.5",
+    "ห้องสอบออนไลน์กันโกง SCH-EXAMLOCK-01",
+    "คู่มือ E-Book ว.PA 2569 2570 DPA",
+    "AiAon Edu-Verse สื่อปฐมวัย แก๊ง 6 แมว",
+    "ชุดกิจกรรมแก้ลูกติดจอ ฝึกสมอง EF",
+    "ชีตสรุปลายมือ ShortNote GoodNotes",
   ],
-  authors: [{ name: "นายจิรวัฒน์ เดชเส้ง (ครูอ้น)", url: "https://www.aiaon.tech" }],
-  creator: "นายจิรวัฒน์ เดชเส้ง (ครูอ้น ญ.ว.)",
-  publisher: "AiAon Tech Ecosystem",
+  authors: [{ name: "จิรวัฒน์ เดชเส้ง", url: "https://www.aiaon.tech/about" }],
+  creator: "จิรวัฒน์ เดชเส้ง (ครูอ้น)",
+  publisher: "AiAon Tech",
   openGraph: {
-    title: "AiAon Tech — คลังระบบ Google Apps Script & สื่อการสอน AI โดย ครูอ้น",
+    title: "AiAon Tech — ซ้อมสอบออนไลน์ 11 สนาม & ระบบโรงเรียน Google Apps Script โดยครูอ้น",
     description:
-      "เสกงานเอกสารโรงเรียน & งานเรียนให้เสร็จในคลิกเดียว ด้วย 20 ระบบ Google Apps Script สำเร็จรูป, กลุ่มติวสอบครูผู้ช่วย, คลังเพลงลิขสิทธิ์ และสื่อการสอน AI ไม่มีรายเดือน",
+      "รวม 11 สนามซ้อมสอบออนไลน์ 5,540+ ข้อ, ชีตสรุปลายมือ 23 เล่ม, คลัง 21 ระบบโรงเรียน GAS ซื้อขาดไม่มีรายเดือน, คู่มือ ว.PA 2570 และสื่อปฐมวัย Edu-Verse แก๊ง 6 แมว",
     url: "https://www.aiaon.tech",
-    siteName: "AiAon Tech Ecosystem",
+    siteName: "AiAon Tech",
     locale: "th_TH",
     type: "website",
     images: [
@@ -78,9 +127,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AiAon Tech — คลังระบบ Google Apps Script & สื่อการสอน AI โดย ครูอ้น",
+    title: "AiAon Tech — ซ้อมสอบออนไลน์ 11 สนาม & ระบบโรงเรียน Google Apps Script โดยครูอ้น",
     description:
-      "เสกงานเอกสารโรงเรียน & งานเรียนให้เสร็จในคลิกเดียว ด้วย 20 ระบบ Google Apps Script สำเร็จรูป, กลุ่มติวสอบครูผู้ช่วย และสื่อการสอน AI",
+      "รวม 11 สนามซ้อมสอบออนไลน์ 5,540+ ข้อ, คลัง 21 ระบบโรงเรียน GAS ซื้อขาด, คู่มือ ว.PA 2570 และสื่อเด็ก Edu-Verse แก๊ง 6 แมว",
     images: ["/brand/og-main.jpg"],
   },
   icons: {
@@ -115,6 +164,7 @@ export default function RootLayout({
         className={`${inter.variable} ${prompt.variable} antialiased font-prompt flex flex-col min-h-screen relative`}
         suppressHydrationWarning
       >
+        <JsonLd data={GLOBAL_ORG_JSONLD} />
         <BrandThemeProvider>
           <LanguageProvider>
           <LineModalProvider>

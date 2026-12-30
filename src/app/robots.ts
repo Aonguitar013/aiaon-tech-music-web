@@ -6,13 +6,37 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
+        userAgent: [
+          "Googlebot",
+          "Bingbot",
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "PerplexityBot",
+          "Perplexity-User",
+          "ClaudeBot",
+          "Claude-SearchBot",
+          "Applebot",
+        ],
+        allow: "/",
+        disallow: [
+          "/login",
+          "/admin/",
+          "/dashboard/admin",
+          "/dashboard/admin/*",
+          "/api/",
+          "/*?sort=*",
+          "/*?filter=*",
+        ],
+      },
+      {
         userAgent: "*",
         allow: "/",
         disallow: [
+          "/login",
+          "/admin/",
           "/dashboard/admin",
           "/dashboard/admin/*",
-          "/api/checkout/*",
-          "/api/auth/*",
+          "/api/",
         ],
       },
     ],

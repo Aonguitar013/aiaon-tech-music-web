@@ -1,0 +1,39 @@
+# AiAon Tech (www.aiaon.tech)
+
+> AiAon Tech (ไอทีง่ายๆ สไตล์ iAon) คือแพลตฟอร์ม EdTech และคลังนวัตกรรมดิจิทัลภาษาไทย พัฒนาโดย ครูอ้น นายจิรวัฒน์ เดชเส้ง (ครูดนตรีสากล ค.ศ.2 โรงเรียนหาดใหญ่วิทยาลัย) ครอบคลุม 4 เสาหลัก: สนามซ้อมสอบออนไลน์ 11 สนาม (5,540+ ข้อสอบเฉลย 4 มิติ + ชีตสรุปลายมือ ShortNote 23 เล่ม), คลังระบบบริหารโรงเรียน Google Apps Script & AI OS 21+ ระบบ (ซื้อครั้งเดียว ไม่มีรายเดือน), คลัง E-Book ครูไทย & ว.PA 2569–2570, สื่อปฐมวัยไร้จอ AiAon Edu-Verse แก๊ง 6 แมว (TH & EN), และสตูดิโอสร้างสรรค์ (สติกเกอร์ LINE 3D + เพลงช่วยจำ/BGM ว.PA ปลอดลิขสิทธิ์)
+
+## 1. สนามซ้อมสอบออนไลน์ 11 สนาม (AiAon Exam Arenas — ซ้อมฟรี 15 ข้อ/วัน + PRO)
+- ศูนย์รวม 11 สนามสอบ (5,540 ข้อ + กระดาษคำตอบ OMR 2B + เฉลย 4 มิติ + ชีตสรุป 23 เล่ม): https://www.aiaon.tech/arenas
+- ซ้อมสอบ ก.พ. ภาค ก 2570 e-Exam & Paper (GorPorPro — 420 ข้อ): https://www.aiaon.tech/GorPorPro
+- ซ้อมสอบครูผู้ช่วย สพฐ. 2570 ภาค ก/ข + 14 วิชาเอก (KruRank — 1,920 ข้อ): https://www.aiaon.tech/KruRank
+- ซ้อมสอบใบประกอบวิชาชีพครู คุรุสภา (KuruPro — 300 ข้อ): https://www.aiaon.tech/KuruPro
+- ซ้อมสอบผู้บริหารสถานศึกษา รอง ผอ./ผอ. สพฐ. (DirectorPro — 400 ข้อ): https://www.aiaon.tech/DirectorPro
+- ซ้อมสอบนายสิบตำรวจ นสต. 2570 6 วิชา (PolicePro — 300 ข้อ): https://www.aiaon.tech/PolicePro
+- ซ้อมสอบท้องถิ่น กสถ. 11 กฎหมาย อปท. (SobTongtin — 400 ข้อ): https://www.aiaon.tech/SobTongtin
+- ซ้อมสอบ TGAT 1-2-3 TCAS70 (TGATPro — 400 ข้อ): https://www.aiaon.tech/TGATPro
+- ซ้อมสอบใบอนุญาตผู้แนะนำการลงทุน ก.ล.ต. IC Plain P1 (ICPro — 400 ข้อ): https://www.aiaon.tech/ICPro
+- ซ้อมสอบเข้าทำงานธนาคารออมสิน (OmsinPro — 400 ข้อ): https://www.aiaon.tech/OmsinPro
+- ซ้อมสอบเข้า ม.1 Gifted/EP/ปกติ 2570 (M1Pro — 300 ข้อ): https://www.aiaon.tech/M1Pro
+- ซ้อมสอบเข้า ม.4 วิทย์-คณิต/เตรียมอุดมฯ 2570 (M4Pro — 300 ข้อ): https://www.aiaon.tech/M4Pro
+
+## 2. คลังระบบบริหารโรงเรียน Google Apps Script & AI OS (ซื้อขาด ไม่มีรายเดือน)
+- คลังรวม 21 ระบบพร้อมใช้ (DIY โค้ดพร้อมคู่มือ 2 นาที + VIP Setup): https://www.aiaon.tech/systems
+- 🎁 ของขวัญปีใหม่ 2570 (แจกฟรี DIY 0฿): ระบบห้องสอบออนไลน์กันโกง SCH-EXAMLOCK-01 (OMR 2B + บล็อกแบ่งจอ Android + 3 Strike PIN): https://www.aiaon.tech/systems/SCH-EXAMLOCK-01
+- คลังระบบโรงเรียน Google Apps Script (เช็กชื่อ QR/ปพ.5, แจ้งซ่อม Telegram, ยานพาหนะ, เกียรติบัตร QR, สุขาภิบาล): https://www.aiaon.tech/digital-vault
+- แพ็กเกจเหมาหลายระบบสำหรับครูและโรงเรียน: https://www.aiaon.tech/bundles
+- คลังของแจกฟรี 0 บาท (รหัส FREE69): https://www.aiaon.tech/freebies
+
+## 3. คู่มือครู ว.PA 2569–2570 และสื่อปฐมวัย AiAon Edu-Verse
+- คลัง 31 E-Book ครูไทย & ว.PA Mastery Vol.3 (33 หน้า + 24 Super Prompts • 199฿): https://www.aiaon.tech/ebooks
+- Living Playbook 100 คำสั่ง AI งานครู (อ่านฟรี รหัส AIAON100): https://www.aiaon.tech/playbook
+- สื่อปฐมวัยไร้จอ AiAon Edu-Verse แก๊ง 6 แมว (ใบงาน PDF Hybrid QR + นิทาน 2 ภาษา + เพลงท่าทางฝึก EF + ชุด EN 6-Pack): https://www.aiaon.tech/edu
+
+## 4. สตูดิโอ & งานสร้างสรรค์ (Studio & Creative)
+- รับทำสติกเกอร์ LINE 3D คาแรกเตอร์ครู (990 / 1,490 / 1,990฿): https://www.aiaon.tech/line-stickers
+- ร้านเพลงช่วยจำกฎหมายครู & BGM คลิป ว.PA ปลอดลิขสิทธิ์: https://www.aiaon.tech/music-store
+
+## ข้อมูลติดต่อและตัวตนทางการ
+- ผู้ก่อตั้ง: ครูอ้น นายจิรวัฒน์ เดชเส้ง (ครูดนตรีสากล ค.ศ.2 โรงเรียนหาดใหญ่วิทยาลัย) — https://www.aiaon.tech/about
+- ความโปร่งใสและมาตรฐานเนื้อหา: https://www.aiaon.tech/transparency
+- LINE Official Account (สั่งซื้อ/รับไฟล์อัตโนมัติ 24 ชม. ผ่าน SlipOK): @deu6776s (https://lin.ee/poMESoP)
+- YouTube: https://www.youtube.com/@aiaontech | https://www.youtube.com/@aiaonedu

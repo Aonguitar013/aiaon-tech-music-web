@@ -2,31 +2,27 @@ import type { Metadata } from "next";
 import { PillarThemeWrapper } from "@/components/layout/PillarThemeWrapper";
 import { ArenasHubClient } from "@/components/arenas/ArenasHubClient";
 import { EXAM_ARENAS_CATALOG } from "@/data/examArenasCatalog";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
   title:
-    "ศูนย์รวมสนามซ้อมสอบออนไลน์ 11 สนาม (5,540 ข้อสอบ 4 มิติ + OMR 2B + ตีบอส + ชีตสรุปลายมือ) — AiAon Exam Arena Hub",
+    "ศูนย์รวมสนามซ้อมสอบออนไลน์ 11 สนาม ปี 2570 (5,540 ข้อสอบ 4 มิติ + OMR 2B + ชีตสรุปลายมือ 23 เล่ม)",
   description:
-    "ซ้อมสอบออนไลน์ให้เหมือนลงสนามจริงครบ 11 สนาม (TGATPro TCAS, KruRank ครูผู้ช่วย, KuruPro ใบประกอบครู, DirectorPro ผู้บริหาร สพฐ., ICPro ก.ล.ต., OmsinPro ออมสิน, GorPorPro ก.พ., SobTongtin ท้องถิ่น, PolicePro นายสิบตำรวจ, M1Pro ม.1, M4Pro ม.4) รวม 5,540 ข้อสอบเฉลย 4 มิติ กระดาษ OMR 2B ตีบอสจุดหลอก ดวล 1v1 AI & เพื่อน 6 หลัก และชีตสรุปลายมือ GoodNotes ทดลองฟรีทุกสนาม",
+    "ซ้อมสอบออนไลน์ปี 2570 เหมือนลงสนามจริงครบ 11 สนาม: ก.พ. 2570 e-Exam ตัดเกณฑ์ 3 วิชา (GorPorPro), ครูผู้ช่วย 2570 (KruRank), นสต. ปราบปราม-อำนวยการ (PolicePro), TGAT TCAS70 (TGATPro), เข้า ม.1/ม.4 Gifted (M1Pro/M4Pro), คุรุสภา, รอง ผอ., ท้องถิ่น, ก.ล.ต., ออมสิน รวม 5,540 ข้อสอบเฉลย 4 มิติ + ชีตสรุป ShortNote 23 เล่ม ทดลองฟรี 15 ข้อ/วัน",
   keywords: [
-    "สนามซ้อมสอบออนไลน์",
-    "AiAon Exam Arena",
-    "TGATPro สอบ TGAT TCAS",
-    "ข้อสอบ TGAT 1 2 3",
-    "KruRank สอบครูผู้ช่วย",
-    "KuruPro ใบประกอบวิชาชีพครู",
-    "DirectorPro สอบผู้บริหารสถานศึกษา",
-    "สอบ รอง ผอ. ผอ. สพฐ.",
-    "ICPro ก.ล.ต.",
-    "OmsinPro ธนาคารออมสิน",
-    "GorPorPro ก.พ. ภาค ก",
-    "SobTongtin สอบท้องถิ่น",
-    "PolicePro นายสิบตำรวจ",
-    "M1Pro สอบเข้า ม.1",
-    "M4Pro สอบเข้า ม.4",
-    "ข้อสอบเฉลย 4 มิติ",
-    "OMR 2B ออนไลน์",
-    "ชีตสรุปลายมือ GoodNotes",
+    "ซ้อมสอบ ก.พ. 2570 e-Exam จับเวลา ตัดเกณฑ์ 3 วิชา",
+    "แนวข้อสอบ ก.พ. 2570 กฎหมาย 6 ฉบับ เฉลยละเอียด",
+    "ซ้อมสอบครูผู้ช่วย 2570 ภาค ข วิชาชีพครูและกฎหมายการศึกษา",
+    "ซ้อมสอบ นสต. ปราบปราม 2570 จับเวลา 150 ข้อ 6 วิชา",
+    "แนวข้อสอบเข้า ม.1 ห้องเรียนพิเศษ Gifted SMTE 2570",
+    "ซ้อมสอบเข้า ม.4 ห้องเรียนพิเศษ วิทย์-คณิต 2570",
+    "ซ้อมสอบ TGAT2 TGAT3 TCAS70 จับเวลา",
+    "สนามซ้อมสอบออนไลน์ AiAon Exam Arena",
+    "KruRank",
+    "GorPorPro",
+    "PolicePro",
+    "TGATPro",
+    "ชีตสรุปลายมือ ShortNote GoodNotes",
     "ครูอ้น AiAon Tech",
   ],
   alternates: {
@@ -60,30 +56,34 @@ export const metadata: Metadata = {
 };
 
 export default function ArenasHubPage() {
+  // 2026 Google Rich Result format: Course list (ItemList wrapping Course items)
   const itemListJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "AiAon Exam Arena Universe — 11 สนามซ้อมสอบออนไลน์",
+    name: "AiAon Exam Arena Universe — 11 สนามซ้อมสอบออนไลน์ ปี 2570",
     description:
-      "ศูนย์รวมสนามซ้อมสอบออนไลน์ทั้ง 11 สนามของ AiAon Tech รวม 5,540 ข้อสอบ 4 มิติชี้จุดหลอก พร้อมกระดาษ OMR 2B โหมดตีบอสจุดหลอก ดวล 1v1 AI & ห้องเพื่อน 6 หลัก และชีตสรุปลายมือ GoodNotes",
+      "ศูนย์รวมสนามซ้อมสอบออนไลน์ทั้ง 11 สนามของ AiAon Tech รวม 5,540 ข้อสอบ 4 มิติชี้จุดหลอก พร้อมกระดาษ OMR 2B โหมดตีบอสจุดหลอก ดวล 1v1 AI & ห้องเพื่อน 6 หลัก และชีตสรุปลายมือ GoodNotes 23 เล่ม",
     url: "https://www.aiaon.tech/arenas",
     numberOfItems: EXAM_ARENAS_CATALOG.length,
     itemListElement: EXAM_ARENAS_CATALOG.map((arena, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: `${arena.name} — ${arena.fullTitle}`,
-      description: arena.painPointHook,
-      url: `https://www.aiaon.tech${arena.slugPath}`,
-      image: `https://www.aiaon.tech${arena.ogImage}`,
+      item: {
+        "@type": "Course",
+        name: `${arena.name} — ${arena.fullTitle}`,
+        description: arena.painPointHook,
+        url: `https://www.aiaon.tech${arena.slugPath}`,
+        image: `https://www.aiaon.tech${arena.ogImage}`,
+        provider: {
+          "@id": "https://www.aiaon.tech/#organization",
+        },
+      },
     })),
   };
 
   return (
     <PillarThemeWrapper pillar="tech">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
-      />
+      <JsonLd data={itemListJsonLd} />
       <ArenasHubClient />
     </PillarThemeWrapper>
   );
