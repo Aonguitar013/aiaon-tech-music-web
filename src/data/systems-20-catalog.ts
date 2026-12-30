@@ -28,6 +28,10 @@ export function buildLineOrderUrl(
   tier: "DIY" | "VIP"
 ): string {
   const price = tier === "DIY" ? item.diyPriceTHB : item.vipPriceTHB;
+  if (tier === "DIY" && price === 0) {
+    const freeMsg = `🎁 ขอรับของขวัญปีใหม่ฟรี 0 บาท [${item.sku}] ${item.title} (ซอร์สโค้ด+คู่มือติดตั้ง 2 นาที) ครับ`;
+    return `https://line.me/R/oaMessage/${LINE_OA_ID}/?${encodeURIComponent(freeMsg)}`;
+  }
   const tierLabel =
     tier === "DIY"
       ? "แพ็กเกจ DIY (ซอร์สโค้ด+คู่มือ 2 นาที)"
@@ -1128,14 +1132,14 @@ export const SYSTEMS_20_CATALOG: System20Product[] = [
     "folderName": "SCH-EXAMLOCK-01_Smart_OMR_Exam_Lock_AntiCheat",
     "zipFile": "SCH-EXAMLOCK-01_RELEASE_V1.zip",
     "zipSizeKb": 21.2,
-    "diyPriceTHB": 690,
-    "vipPriceTHB": 1990,
+    "diyPriceTHB": 0,
+    "vipPriceTHB": 990,
     "targetPages": [
       "/systems",
       "/classroom"
     ],
-    "tagline": "จบปัญหาเด็กสลับแท็บเปิด Google ลอกข้อสอบ! ห้องสอบ OMR 2B ป้องกันสลับหน้าจอ + บล็อก Android Split-Screen + ส่งคะแนนเข้า Google Sheets ฟรี 0 บาท",
-    "shortDescription": "ระบบห้องสอบออนไลน์กระดาษคำตอบฝนวงกลม OMR 2B ที่ออกแบบจากประสบการณ์คุมสอบจริงในโรงเรียน มาพร้อม Anti-Cheat Engine 4 ชั้น: ตรวจคะแนนฝั่ง Server 100% (กด Inspect ไม่เจอเฉลย), สุ่มลำดับข้อและช้อยส์รายบุคคล (ชุดข้อสอบส่วนตัว #XXXX), Focus Guard จับสลับแท็บ + บล็อก Android Split-Screen / หน้าต่างลอย และล็อกหน้าจอทันทีเมื่อหลุดจอครบ 3 ครั้ง (ต้องให้ครูมากรอก PIN ปลดล็อก) พร้อมส่งคะแนนและไฮไลต์สีแดงเด็กหลุดจอเข้า Google Sheets อัตโนมัติ ฟรีค่าเซิร์ฟเวอร์ 0 บาทตลอดชีพ",
+    "tagline": "🎁 แจกฟรีของขวัญปีใหม่ 2570! ห้องสอบออนไลน์ OMR 2B ป้องกันสลับหน้าจอ + บล็อก Android Split-Screen + ส่งคะแนนเข้า Google Sheets ฟรี 0 บาท",
+    "shortDescription": "🎁 ของขวัญปีใหม่ 2570 แจกฟรีซอร์สโค้ด 0 บาทสำหรับเพื่อนครูทุกท่าน! ระบบห้องสอบออนไลน์กระดาษคำตอบฝนวงกลม OMR 2B ที่ออกแบบจากประสบการณ์คุมสอบจริงในโรงเรียน มาพร้อม Anti-Cheat Engine 4 ชั้น: ตรวจคะแนนฝั่ง Server 100% (กด Inspect ไม่เจอเฉลย), สุ่มลำดับข้อและช้อยส์รายบุคคล (ชุดข้อสอบส่วนตัว #XXXX), Focus Guard จับสลับแท็บ + บล็อก Android Split-Screen / หน้าต่างลอย และล็อกหน้าจอทันทีเมื่อหลุดจอครบ 3 ครั้ง (ต้องให้ครูมากรอก PIN ปลดล็อก) พร้อมส่งคะแนนและไฮไลต์สีแดงเด็กหลุดจอเข้า Google Sheets อัตโนมัติ ฟรีค่าเซิร์ฟเวอร์ 0 บาทตลอดชีพ (หากไม่สะดวกติดตั้งเอง สามารถเลือกบริการ VIP Setup ได้ครับ)",
     "highlights": [
       "Anti-Cheat Engine 4 ชั้น: จับสลับแท็บ/พับแอปเรียลไทม์ + บล็อกโหมดแบ่งครึ่งจอและหน้าต่างลอยบน Android + ล็อกจอครบ 3 Strike รอครูกรอก PIN ปลดล็อก",
       "Zero-Trust Server-Only Grading: เฉลยเก็บไว้ฝั่ง Google Sheets 100% ไม่ส่งไปที่เครื่องนักเรียน ป้องกันการแอบดูเฉลยจาก Inspect/F12",
