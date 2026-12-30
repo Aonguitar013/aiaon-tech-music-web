@@ -2,7 +2,7 @@ import { StudentVaultView } from "@/components/student-vault/StudentVaultView";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "คลังไอเทม & ระบบช่วยเรียนสำหรับนักเรียน Gen Z | AiAon Tech",
+  title: "คลังไอเทม & ระบบช่วยเรียนสำหรับนักเรียน Gen Z",
   description:
     "รวมเทมเพลตเว็บ Portfolio TCAS รอบ 1, ระบบเช็คการบ้านประจำห้อง และคัมภีร์ AI Prompts เสกงานเสร็จใน 3 นาที สำหรับนักเรียนยุคใหม่",
   keywords: [

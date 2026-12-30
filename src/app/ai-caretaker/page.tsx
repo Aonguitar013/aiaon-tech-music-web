@@ -3,7 +3,7 @@ import { Systems20ShowcaseSection } from "@/components/catalog/Systems20Showcase
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "รับติดตั้ง & เฝ้าดูแลระบบ AI รายเดือน (AI Caretaker) | AiAon Tech",
+  title: "รับติดตั้ง & เฝ้าดูแลระบบ AI รายเดือน (AI Caretaker)",
   description:
     "บริการติดตั้งแอดมิน AI ตอบแชท ตรวจสลิป รับจองคิว พร้อมระบบ AI Watchdog และครูอ้นคอยเฝ้าดูแลแก้ปัญหาให้ตลอด 24 ชม. สำหรับพ่อค้าแม่ค้าและร้านค้า SME เริ่มต้นเพียงวันละ 33 บาท",
   keywords: [

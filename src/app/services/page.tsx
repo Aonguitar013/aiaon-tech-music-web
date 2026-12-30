@@ -3,7 +3,7 @@ import { Systems20ShowcaseSection } from "@/components/catalog/Systems20Showcase
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "รับออกแบบ & พัฒนาระบบตามสั่งสำหรับโรงเรียน | AiAon Tech",
+  title: "รับออกแบบ & พัฒนาระบบตามสั่งสำหรับโรงเรียน",
   description:
     "บริการรับออกแบบและพัฒนาระบบ Google Apps Script & Web App ตามบริบทโรงเรียนของคุณโดยเฉพาะ รันบน Google Workspace ตัวเอง ปลอดภัย ไม่มีค่าบริการรายเดือน",
   keywords: [

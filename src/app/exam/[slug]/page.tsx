@@ -17,11 +17,11 @@ export async function generateMetadata({
   const examMeta = getOmrExamMeta(slug);
   if (!examMeta) {
     return {
-      title: "ไม่พบห้องสอบ | AiAon Tech",
+      title: "ไม่พบห้องสอบ",
     };
   }
   return {
-    title: `${examMeta.examCode} — ห้องสอบออนไลน์ OMR 2B | AiAon Tech`,
+    title: `${examMeta.examCode} — ห้องสอบออนไลน์ OMR 2B`,
     description: `${examMeta.title} ${examMeta.subject} ${examMeta.gradeLevel} ${examMeta.schoolName} พร้อมระบบ Focus Guard ตรวจจับการออกจากหน้าจอ`,
   };
 }

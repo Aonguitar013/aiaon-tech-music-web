@@ -3,7 +3,7 @@ import { Systems20ShowcaseSection } from "@/components/catalog/Systems20Showcase
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "iAon IT ง่ายๆ — ระบบจัดการงานครูและแจ้งเตือน LINE อัตโนมัติ | AiAon Tech",
+  title: "iAon IT ง่ายๆ — ระบบจัดการงานครูและแจ้งเตือน LINE อัตโนมัติ",
   description:
     "เมื่อครูดนตรีขี้เกียจทำงานเอกสาร เสกโค้ดให้คอมพิวเตอร์ทำงานแทน! รวมระบบเช็คชื่อ แจ้งเตือน LINE และบันทึกสถิติ Google Sheets อัตโนมัติ โดย ครูอ้น",
   keywords: [

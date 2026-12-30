@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { SlipUploader } from "@/components/marketplace/SlipUploader";
 
 export const metadata = {
-  title: "ชำระเงิน & สั่งซื้อระบบ | AiAon Tech",
+  title: "ชำระเงิน & สั่งซื้อระบบ",
 };
 
 export function getVipSetupPrice(title: string): number {

@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Settings | AiAon Tech",
+  title: "Settings",
 };
 
 export default async function SettingsPage() {

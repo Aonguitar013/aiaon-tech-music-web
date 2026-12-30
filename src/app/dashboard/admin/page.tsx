@@ -36,7 +36,7 @@ import { approveOrder, rejectOrder } from "./actions";
 import { DashboardChart } from "@/components/dashboard/DashboardChart";
 
 export const metadata = {
-  title: "Admin — Order Approvals & Customer CRM | AiAon Tech",
+  title: "Admin — Order Approvals & Customer CRM",
 };
 
 interface CustomerStat {

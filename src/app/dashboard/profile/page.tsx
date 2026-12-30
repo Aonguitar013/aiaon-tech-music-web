@@ -7,7 +7,7 @@ import { User } from "lucide-react";
 import type { LearningItem } from "@/components/profile/MyLearning";
 
 export const metadata = {
-  title: "Profile & Learning | AiAon Tech",
+  title: "Profile & Learning",
 };
 
 export default async function ProfilePage() {

@@ -5,7 +5,7 @@ import { CourseClientGrid } from "@/components/academy/CourseClientGrid";
 import { GraduationCap, Sparkles, BookOpen, Music, Code2, ShieldCheck, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "คลังคอร์สเรียนออนไลน์ (Academy Hub) | AiAon Tech",
+  title: "คลังคอร์สเรียนออนไลน์ (Academy Hub)",
   description:
     "ยกระดับทักษะแห่งอนาคต ทั้งเทคโนโลยี AI Automation, Google Apps Script, Fullstack Web Development และดนตรีระดับโปร สอนโดย ครูอ้น จิรวัฒน์ เดชเส้ง",
   keywords: [

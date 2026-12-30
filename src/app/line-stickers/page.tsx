@@ -3,7 +3,7 @@ import { LineStickersView } from "@/components/services/line-stickers/LineSticke
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "รับออกแบบสติกเกอร์ LINE คาแรกเตอร์ครู 3D ครบวงจร | AiAon Tech โดยครูอ้น",
+  title: "รับออกแบบสติกเกอร์ LINE คาแรกเตอร์ครู 3D ครบวงจร โดยครูอ้น",
   description:
     "บริการรับทำสติกเกอร์ LINE คาแรกเตอร์ประจำตัวครูและบุคลากร 3D/การ์ตูนพรีเมียม ครบวงจร ปั้นจากภาพถ่ายจริง เลือกชุดข้าราชการ/ชุดประจำวิชา กำหนดคำพูดได้เอง ดูแลส่งตรวจจนวางขายบน LINE STORE สำเร็จ 100%",
   keywords: [

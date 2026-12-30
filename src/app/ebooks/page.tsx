@@ -2,7 +2,7 @@ import { EbooksCatalogView } from "@/components/ebooks/EbooksCatalogView";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "คลัง 30 สุดยอด E-Book นวัตกรรม & คู่มือครูไทย 2026 | AiAon Tech",
+  title: "คลัง 30 สุดยอด E-Book นวัตกรรม & คู่มือครูไทย 2026",
   description:
     "ยกระดับวิชาชีพครูไทยด้วยคลัง 30 E-Book นวัตกรรมการสอน ว.PA ผ่านฉลุย 100%, 100 คำสั่ง AI ลับเสกงานครู, วิจัยในชั้นเรียน 3 วันเสร็จ, Google Sheets อัตโนมัติ โดย ครูอ้น (iAon Tech)",
   keywords: [

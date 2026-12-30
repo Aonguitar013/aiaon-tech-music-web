@@ -5,7 +5,7 @@ import { BookOpen } from "lucide-react";
 import { Suspense } from "react";
 
 export const metadata = {
-  title: "Academy | AiAon Tech",
+  title: "Academy",
 };
 
 export default async function AcademyPage() {

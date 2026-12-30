@@ -4,7 +4,7 @@ import { ProductClientGrid } from "@/components/marketplace/ProductClientGrid";
 import { ShoppingCart } from "lucide-react";
 
 export const metadata = {
-  title: "Marketplace | AiAon Tech",
+  title: "Marketplace",
 };
 
 export default async function MarketplacePage() {

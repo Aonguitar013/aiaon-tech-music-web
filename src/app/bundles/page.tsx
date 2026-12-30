@@ -2,7 +2,7 @@ import { BundlesView } from "@/components/bundles/BundlesView";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "แพ็กเกจเหมาสุดคุ้ม (Bundle Packages) | AiAon Tech",
+  title: "แพ็กเกจเหมาสุดคุ้ม (Bundle Packages)",
   description:
     "รวมชุดระบบ Google Apps Script สำเร็จรูป สำหรับคุณครูและสถานศึกษา คุ้มค่า ประหยัดสูงสุดกว่า 50% พร้อมใช้งานทันที",
   keywords: [

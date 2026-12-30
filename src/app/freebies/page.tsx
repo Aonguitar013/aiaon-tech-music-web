@@ -6,7 +6,7 @@ import { getLineOrderUrl } from "@/lib/line";
 import { SHOW_DB_FREEBIES } from "@/config/catalogVisibility";
 
 export const metadata: Metadata = {
-  title: "คลังของแจกฟรี — โค้ด Google Apps Script, เทมเพลต และ AI Prompts | AiAon Tech",
+  title: "คลังของแจกฟรี — โค้ด Google Apps Script, เทมเพลต และ AI Prompts",
   description:
     "ดาวน์โหลดทรัพยากรดิจิทัลฟรี 100% — ระบบ Google Apps Script, เทมเพลต Google Sheets ตัดเกรด, คัมภีร์ AI Prompts สำหรับครูและนักเรียน และ Backing Track ดนตรี",
   keywords: ["ของแจกฟรี", "Google Apps Script ฟรี", "เทมเพลตชีต", "AI Prompt ครู", "AiAon Tech", "ครูอ้น"],
