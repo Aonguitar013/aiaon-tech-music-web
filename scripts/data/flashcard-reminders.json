@@ -78,5 +78,13 @@
     "body": "อ้นครับ เพื่อให้ AI ทำงานเร็ว ไม่หลงบริบท และประหยัดโควตาทั้ง 5 บัญชี:\n• จบงานใหญ่ 1 รอบ หรือจะสลับบัญชี ➔ พิมพ์ <code>สรุปส่งต่อ</code>\n• AI จะบันทึก MEMORY.md และสร้างกล่อง Handoff 1 คลิกให้ก๊อปไปวางแชตใหม่ลุยต่อได้ทันทีโดยไม่ต้องทวนบริบทเดิมครับ!",
     "actionUrl": "",
     "actionLabel": ""
+  },
+  {
+    "id": "FC-11",
+    "category": "🌐 โครงสร้างโซเชียล 4 เสา",
+    "title": "กฎ Solo Creator: 1 แพลตฟอร์ม = 1 บัญชีหลัก (ไม่แตกเพจร้าง!)",
+    "body": "อ้นครับ จำแผนบัญชีโซเชียลที่เราล็อกไว้:\n• <b>FB Page (ไอทีง่ายๆ สไตล์ iAon)</b>: คุม 3 เสา (ครู+สอบ+สตูดิโอ) แยกเพจ Edu-Verse เฉพาะตอนพร้อมยิงแอดแม่และเด็ก\n• <b>TikTok / YouTube (iAonTech)</b>: 1 ช่องหลัก + Playlist 4 เสา (แยกช่องเด็กเฉพาะตอนมี MV 10+ เพลง)\n• <b>IG / Threads (@iaontech)</b>: 1 บัญชีเดียว (Highlight 4 วง + เล่าเบื้องหลังได้ทุกเสา)\n• <b>LINE OA (@deu6776s)</b>: 1 บัญชีเดียวเด็ดขาด! แยกกลุ่มด้วย Rich Menu 4 ปุ่ม + Tag เพื่อ Cross-sell ข้ามเสาครับ",
+    "actionUrl": "https://docs.google.com/spreadsheets/d/13xqEvDpB9FPGk583zl1iJ0uaCfbjl41CLCSkwjm1lJc/edit#gid=1931341486",
+    "actionLabel": "เปิดแท็บ 10_PLATFORMS_GUIDE"
   }
 ]
