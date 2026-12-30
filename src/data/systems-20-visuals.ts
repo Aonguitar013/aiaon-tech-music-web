@@ -107,6 +107,16 @@ export const SYSTEM_VISUALS_MAP: Record<string, SystemVisualSlide[]> = {
         "สร้างชีตสรุปบทเรียนลายมือฟอนต์ไทยสวยคมชัดระดับโรงพิมพ์ พร้อมส่งออก PDF แจกนักเรียนหรือทำอีบุ๊กขาย",
     },
   ],
+  "SCH-EXAMLOCK-01": [
+    {
+      src: "/images/systems/SCH-EXAMLOCK-01-hero.jpg",
+      label: "ห้องสอบ OMR 2B ป้องกันสลับหน้าจอ",
+      caption:
+        "กระดาษคำตอบฝนวงกลม 2B สุ่มข้อ+สุ่มช้อยส์รายบุคคล พร้อม Focus Guard ตรวจจับสลับแท็บ, บล็อก Android Split-Screen และปลดล็อกด้วย PIN ครู",
+      mobileSrc: "/images/systems/SCH-EXAMLOCK-01-mobile.jpg",
+      mobileLabel: "หน้าสอบบนมือถือนักเรียน (Anti-Cheat)",
+    },
+  ],
 
   // =========================================================
   // TRACK 2: AI AGENTS, BOTS & PERSONAL OS (7 Systems — 11 Verified Images)

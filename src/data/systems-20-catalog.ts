@@ -1117,5 +1117,50 @@ export const SYSTEMS_20_CATALOG: System20Product[] = [
       "src/zero_draw_shield.py"
     ],
     "quickstartExcerpt": "# 🚀 คู่มือติดตั้ง 2 นาที (Quickstart Guide)\n## PRO-QUANT-01: Sports Quantitative Data Analytics & Swarm Paper-Trading Engine (30 โมดูล)\n**โดย AiAon Tech** (`www.aiaon.tech` | LINE OA: `@deu6776s`)\n\n> **⚠️ ข้อสงวนสิทธิ์ด้านการศึกษาและวิจัย (Educational & Research Disclaimer):**\n> ชุดซอร์สโค้ดนี้ออกแบบมาเพื่อ **การวิเคราะห์ข้อมูลกีฬาเชิงปริมาณ (Quantitative Sports Data Analytics), วิศวกรรมข้อมูล (Data Engineering), การจำลองพอร์ตเสมือน (Paper-Trading Simulation) และการทดสอบกลยุทธ์ย้อนหลัง (Backtesting Research)** เพื่อการศึกษาและวิจัยเท่านั้น **ไม่สนับสนุนหรือส่งเสริมการพนันในทุกรูปแบบ** และไม่รับรองผลตอบแทนทางการเงินใดๆ\n\n---\n\n## 🎯 ระบบนี้ทำอะไรได้บ้าง?\nชุด Flagship Starter Kit นี้รวบรวมสถาปัตยกรรม Python แบบ Modular กว่า **36 โมดูล + Google Apps Script Hub** ที่ออกแบบมาเป็น 6 เลเยอร์หลัก:\n\n1. **Data Ingestion & Context Blueprint** (`live_tracker.py`, `odds_provider.py`, `team_intel_provider.py`, `context_blueprint.py`) — ดึงข้อมูลการแข่งขัน สถิติในสนาม (Shots on Target, Possession, Attacks, Red Cards) และความเคลื่อนไหวของตลาดแบบเรียลไทม์\n2. **Quantitative Signal & Anomaly Scanners (15+ โมดูล)** — โมดูลสแกนหาความผิดปกติทางสถิติ เช่น `odds_anomaly_scanner.py`, `late_goal_scanner.py`, `momentum_accelerator.py`, `deadlock_breaker.py`, `red_card_catalyst.py`, `early_over_scanner.py`, `handicap_drop_scanner.py`, `vip_live_scanner.py`\n3. **Federated Swarm Intelligence & Self-Optimizer** (`swarm_intelligence.py`, `ai_optimizer.py`, `historical_ai_trainer.py`) — ระบบรวมสมองหลายโหนด (Swarm Consensus) ที่ปรับจูนเกณฑ์คะแนน (Auto-Calibration) จากผล Backtest อัตโนมัติ"
+  },
+  {
+    "sku": "SCH-EXAMLOCK-01",
+    "wave": 5,
+    "group": "school",
+    "groupLabel": "School & Education Pro Systems",
+    "title": "Smart OMR Exam Lock — ห้องสอบออนไลน์ 2B ป้องกันสลับหน้าจอ & บล็อกแบ่งจอ Android",
+    "category": "06_SCHOOL_PRO_SYSTEMS",
+    "folderName": "SCH-EXAMLOCK-01_Smart_OMR_Exam_Lock_AntiCheat",
+    "zipFile": "SCH-EXAMLOCK-01_RELEASE_V1.zip",
+    "zipSizeKb": 21.2,
+    "diyPriceTHB": 690,
+    "vipPriceTHB": 1990,
+    "targetPages": [
+      "/systems",
+      "/classroom"
+    ],
+    "tagline": "จบปัญหาเด็กสลับแท็บเปิด Google ลอกข้อสอบ! ห้องสอบ OMR 2B ป้องกันสลับหน้าจอ + บล็อก Android Split-Screen + ส่งคะแนนเข้า Google Sheets ฟรี 0 บาท",
+    "shortDescription": "ระบบห้องสอบออนไลน์กระดาษคำตอบฝนวงกลม OMR 2B ที่ออกแบบจากประสบการณ์คุมสอบจริงในโรงเรียน มาพร้อม Anti-Cheat Engine 4 ชั้น: ตรวจคะแนนฝั่ง Server 100% (กด Inspect ไม่เจอเฉลย), สุ่มลำดับข้อและช้อยส์รายบุคคล (ชุดข้อสอบส่วนตัว #XXXX), Focus Guard จับสลับแท็บ + บล็อก Android Split-Screen / หน้าต่างลอย และล็อกหน้าจอทันทีเมื่อหลุดจอครบ 3 ครั้ง (ต้องให้ครูมากรอก PIN ปลดล็อก) พร้อมส่งคะแนนและไฮไลต์สีแดงเด็กหลุดจอเข้า Google Sheets อัตโนมัติ ฟรีค่าเซิร์ฟเวอร์ 0 บาทตลอดชีพ",
+    "highlights": [
+      "Anti-Cheat Engine 4 ชั้น: จับสลับแท็บ/พับแอปเรียลไทม์ + บล็อกโหมดแบ่งครึ่งจอและหน้าต่างลอยบน Android + ล็อกจอครบ 3 Strike รอครูกรอก PIN ปลดล็อก",
+      "Zero-Trust Server-Only Grading: เฉลยเก็บไว้ฝั่ง Google Sheets 100% ไม่ส่งไปที่เครื่องนักเรียน ป้องกันการแอบดูเฉลยจาก Inspect/F12",
+      "Seeded Personal Exam Set (#XXXX): สุ่มลำดับข้อสอบและสลับช้อยส์ ก-ข-ค-ง แยกตามรหัสนักเรียนแต่ละคน นั่งข้างกันโจทย์ไม่ตรงกัน",
+      "แก้ข้อสอบ เปลี่ยนรหัสห้องสอบ และตั้ง PIN ครูได้เองในแท็บ CONFIG & QUESTIONS ของ Google Sheets ไม่ต้องแก้โค้ด",
+      "ส่งคะแนนอัตโนมัติลงแท็บ RESULTS พร้อมป้องกันการส่งซ้ำ (ยึดครั้งที่ 1) และไฮไลต์สีแดงแถวที่มีการหลุดจอตั้งแต่ 2 ครั้งขึ้นไป"
+    ],
+    "techStack": [
+      "Google Apps Script (Free 0฿)",
+      "Google Sheets Database",
+      "OMR 2B Interactive UI",
+      "Focus Guard & Split-Screen Blocker",
+      "Zero-Trust Server Grading"
+    ],
+    "filesInZip": [
+      ".env.example",
+      "01_คู่มือติดตั้ง_2นาที_QUICKSTART.md",
+      "02_ตัวอย่างข้อมูล_DEMO_DATA/demo_exam_room_preview.html",
+      "02_ตัวอย่างข้อมูล_DEMO_DATA/demo_questions_template.csv",
+      "03_เงื่อนไขลิขสิทธิ์_LICENSE.txt",
+      "config.example.json",
+      "src/gas_standalone/Code.gs",
+      "src/gas_standalone/Index.html",
+      "src/gas_standalone/OmrWebhook.gs"
+    ],
+    "quickstartExcerpt": "# 🛡️ คู่มือติดตั้ง 2 นาที — Smart OMR Exam Lock (SCH-EXAMLOCK-01)\n1. สร้าง Google Sheets ใหม่ ➔ เมนู ส่วนขยาย (Extensions) ➔ Apps Script\n2. วางไฟล์ `Code.gs` และสร้างไฟล์ HTML ชื่อ `Index` แล้ววาง `Index.html` ➔ กดรันฟังก์ชัน `setupInitialSheets()` 1 ครั้ง ระบบจะสร้างแท็บ CONFIG, QUESTIONS และ RESULTS ให้อัตโนมัติ\n3. แก้ชื่อโรงเรียน รหัสเข้าห้องสอบ (`ROOM_CODE`) และรหัสครูปลดล็อก (`TEACHER_PIN`) ในแท็บ CONFIG ➔ ใส่ข้อสอบในแท็บ QUESTIONS\n4. กด Deploy ➔ เว็บแอป (ผู้มีสิทธิ์เข้าถึง: ทุกคน) ➔ นำลิงก์สร้าง QR Code ฉายขึ้นจอหน้าห้องสอบได้ทันที ฟรี 0 บาทตลอดชีพ!"
   }
 ];

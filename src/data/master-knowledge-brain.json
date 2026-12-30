@@ -1960,6 +1960,18 @@
         "tagline": "เสกไฟล์ JSON เป็นชีตสรุปลายมือสมุดสันห่วง A4 PDF ระดับมืออาชีพใน 1 คำสั่ง รองรับทุกวิชาและห้องเรียนดนตรี!"
       },
       {
+        "sku": "SCH-EXAMLOCK-01",
+        "wave": 5,
+        "title": "Smart OMR Exam Lock — ห้องสอบออนไลน์ 2B ป้องกันสลับหน้าจอ & บล็อกแบ่งจอ Android",
+        "diyPriceTHB": 690,
+        "vipPriceTHB": 1990,
+        "pages": [
+          "/systems",
+          "/classroom"
+        ],
+        "tagline": "จบปัญหาเด็กสลับแท็บเปิด Google ลอกข้อสอบ! ห้องสอบ OMR 2B ป้องกันสลับหน้าจอ + บล็อก Android Split-Screen + ล็อกจอ 3 Strike รอ PIN ครู + ส่งคะแนนเข้า Google Sheets ฟรี 0 บาท"
+      },
+      {
         "sku": "AIOS-VALLEY-01",
         "wave": 2,
         "title": "Life Valley Gamification Dashboard (เกมฟาร์มชีวิตเก็บเควสต์ HTML)",
