@@ -1214,7 +1214,14 @@ export function ArenasHubClient() {
               <span className="hidden sm:inline" aria-hidden="true">
                 •
               </span>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="/transparency"
+                  className="font-semibold text-[#1D4ED8] underline underline-offset-2 hover:text-[#1E40AF]"
+                >
+                  ความโปร่งใส &amp; ที่มาข้อสอบ
+                </Link>
+                <span aria-hidden="true">•</span>
                 <Link
                   href="/refund"
                   className="font-semibold text-[#0F172A] underline underline-offset-2 hover:text-[#2563EB]"

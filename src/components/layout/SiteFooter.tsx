@@ -110,6 +110,11 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
+              <Link href="/transparency" className="hover:text-[#0F172A] transition-colors">
+                {t("ความโปร่งใส & ที่มาข้อสอบ (Transparency)", "Transparency & Standards")}
+              </Link>
+            </li>
+            <li>
               <Link href="/terms" className="hover:text-[#0F172A] transition-colors">
                 {t("เงื่อนไขการใช้งาน (Terms)", "Terms of Service")}
               </Link>
@@ -182,7 +187,11 @@ export function SiteFooter() {
         <p suppressHydrationWarning>
           © {new Date().getFullYear()} AiAon Tech Ecosystem · One Universe, Different Worlds.
         </p>
-        <div className="flex items-center gap-5">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <Link href="/transparency" className="hover:text-[#0F172A] transition-colors font-semibold text-[#1E293B]">
+            {t("ความโปร่งใส & ที่มาข้อสอบ", "Transparency")}
+          </Link>
+          <span>•</span>
           <Link href="/terms" className="hover:text-[#0F172A] transition-colors">
             {t("เงื่อนไขการใช้งาน", "Terms")}
           </Link>
