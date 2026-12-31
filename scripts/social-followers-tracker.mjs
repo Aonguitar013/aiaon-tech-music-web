@@ -176,7 +176,7 @@ async function fetchLineOA() {
         ok: true,
         count: followers,
         extra: { targeted_reaches: targeted, blocks, insight_date: ymd },
-        subNote: `ส่งถึง ${fmtNum(targeted)} | บล็อก ${fmtNum(blocks)}`,
+        subNote: `เพื่อนที่ส่งข้อความถึงได้ ${fmtNum(targeted)}`,
       };
     }
     lastStatus = r.data?.status || r.data?.message || `HTTP ${r.status}`;
