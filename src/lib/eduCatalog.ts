@@ -76,10 +76,10 @@ export const EDU_CATALOG: EduSkuItem[] = [
     coverImage: "/edu/rt01/mockup-01-cover.webp",
     freebieThUrl: "/edu/rt01/EDU-RT01_Freebie_5Pages_TH.pdf",
     freebieEnUrl: "/edu/rt01/EDU-RT01_Freebie_5Pages_EN.pdf",
-    priceHomeThb: 99,
-    priceHomeUsd: "$4.99",
-    priceClassThb: 199,
-    priceClassUsd: "$9.99",
+    priceHomeThb: 69,
+    priceHomeUsd: "$3.99",
+    priceClassThb: 149,
+    priceClassUsd: "$7.99",
     badgeTh: "พร้อมใช้งาน • Routine Timer",
     badgeEn: "Live Now • Routine Timer",
   },
@@ -103,10 +103,10 @@ export const EDU_CATALOG: EduSkuItem[] = [
     coverImage: "/edu/bb01/mockup-01-cover.webp",
     freebieThUrl: "/edu/bb01/EDU-BB01_Freebie_5Pages_TH.pdf",
     freebieEnUrl: "/edu/bb01/EDU-BB01_Freebie_5Pages_EN.pdf",
-    priceHomeThb: 99,
-    priceHomeUsd: "$4.99",
-    priceClassThb: 199,
-    priceClassUsd: "$9.99",
+    priceHomeThb: 59,
+    priceHomeUsd: "$2.99",
+    priceClassThb: 129,
+    priceClassUsd: "$6.99",
     badgeTh: "พร้อมใช้งาน • 2-Min Brush Timer",
     badgeEn: "Live Now • 2-Min Brush Timer",
   },
@@ -505,16 +505,16 @@ export function getEduOrderLineUrl(params: {
   if (edition === "STORYBOOK_S1_BOXSET") {
     const msg =
       lang === "th"
-        ? `สวัสดีครับครูอ้น สนใจสั่งซื้อ 🏆 Season 1 Boxset นิทานภาพแก๊ง 6 แมว ครบทั้ง 6/6 เล่ม (Home Edition):\n📖 1) EDU-ST01 น้องดำ — คืนที่ก้อนเมฆสีเทาหายไป (คุมอารมณ์ก่อนนอน)\n📖 2) EDU-ST02 น้องชาบู — ภารกิจปราบแมงกินฟัน (แปรงฟัน 2 นาที)\n📖 3) EDU-ST03 แม่ใหญ่ — เช้าวันใหม่ใจเย็นของแม่ใหญ่ (กิจวัตรเช้า)\n📖 4) EDU-ST04 น้องข้าวต้ม — จังหวะหัวใจของน้องข้าวต้ม (ดนตรี 70 BPM)\n📖 5) EDU-ST05 น้องบ๊อบ — วันแรกที่โรงเรียนของน้องบ๊อบ (ความกล้าไป รร.)\n📖 6) EDU-ST06 น้องแซลมอน — นักสืบแซลมอนกับปริศนาที่หายไป (สมาธิ EF)\n💰 ราคา Boxset ครบ 6 เล่ม: 349 ฿ (จากปกติ 474 ฿ • ประหยัด 125 ฿ • 96 หน้า 12 ไฟล์ PDF สีเต็ม TH/EN + 6 เว็บเสียงเล่านิทานฟรี!)\nรบกวนขอเลขพร้อมเพย์เพื่อรับไฟล์ PDF ทันทีครับ 🙏`
-        : `Hi Teacher Aon! I'd like to order the 🏆 Complete Season 1 Storybook Boxset (Books 1–6 • Home Edition • 96 Pages / 12 Full-Color Bilingual PDFs):\n📖 ST01 + ST02 + ST03 + ST04 + ST05 + ST06 + 6 Free Ad-Free Audio Storybook Apps!\n💰 Boxset Price: 349 THB ($14.99)\nPlease share payment & download instructions!`;
+        ? `สวัสดีครับครูอ้น สนใจสั่งซื้อ 🏆 Season 1 Boxset นิทานภาพแก๊ง 6 แมว ครบทั้ง 6/6 เล่ม (Home Edition):\n📖 1) EDU-ST01 น้องดำ — คืนที่ก้อนเมฆสีเทาหายไป (คุมอารมณ์ก่อนนอน)\n📖 2) EDU-ST02 น้องชาบู — ภารกิจปราบแมงกินฟัน (แปรงฟัน 2 นาที)\n📖 3) EDU-ST03 แม่ใหญ่ — เช้าวันใหม่ใจเย็นของแม่ใหญ่ (กิจวัตรเช้า)\n📖 4) EDU-ST04 น้องข้าวต้ม — จังหวะหัวใจของน้องข้าวต้ม (ดนตรี 70 BPM)\n📖 5) EDU-ST05 น้องบ๊อบ — วันแรกที่โรงเรียนของน้องบ๊อบ (ความกล้าไป รร.)\n📖 6) EDU-ST06 น้องแซลมอน — นักสืบแซลมอนกับปริศนาที่หายไป (สมาธิ EF)\n💰 ราคา Boxset ครบ 6 เล่ม: 229 ฿ (จากปกติ 474 ฿ • ประหยัด 245 ฿ • 96 หน้า 12 ไฟล์ PDF สีเต็ม TH/EN + 6 เว็บเสียงเล่านิทานฟรี!)\nรบกวนขอเลขพร้อมเพย์เพื่อรับไฟล์ PDF ทันทีครับ 🙏`
+        : `Hi Teacher Aon! I'd like to order the 🏆 Complete Season 1 Storybook Boxset (Books 1–6 • Home Edition • 96 Pages / 12 Full-Color Bilingual PDFs):\n📖 ST01 + ST02 + ST03 + ST04 + ST05 + ST06 + 6 Free Ad-Free Audio Storybook Apps!\n💰 Boxset Price: 229 THB ($9.99)\nPlease share payment & download instructions!`;
     return getLineOrderUrl(msg);
   }
 
   if (edition === "ALL6_BUNDLE") {
     const msg =
       lang === "th"
-        ? `สวัสดีครับครูอ้น สนใจสั่งซื้อโปรเหมาครบจักรวาลแก๊ง 6 แมว 6/6 เล่ม Live iAon Edu-Verse (Home Edition):\n👑 1) EDU-EF01 น้องแซลมอน EF (32 หน้า + Focus Timer)\n👑 2) EDU-RT01 แม่ใหญ่สร้างวินัย 30 วัน (32 หน้า + Routine Timer)\n👑 3) EDU-BB01 น้องชาบู Busy Book 45 การ์ด (32 หน้า + Brush Timer)\n👑 4) EDU-MU01 น้องข้าวต้มดนตรี (32 หน้า + ห้องซ้อม 6 แทร็ก)\n👑 5) EDU-VL01 น้องบ๊อบภาษา & Phonics (32 หน้า + กระดานเสียง A–Z)\n👑 6) EDU-AC01 น้องดำศิลปะ & พลังใจ SEL (32 หน้า + ผสมสี & หายใจ 4-4-4)\n💰 ราคาโปรเหมาครบ 6 เล่ม: 449 ฿ (จากปกติ 624 ฿ • ประหยัด 175 ฿ • ครบ 192 หน้า 24 ไฟล์ TH/EN สี+ขาวดำ)\nรบกวนขอเลขพร้อมเพย์เพื่อรับไฟล์ PDF ทันทีครับ 🙏`
-        : `Hi Teacher Aon! I'd like to order the Complete 6-Book Universe Bundle (Home Edition — 192 Pages / 24 PDFs):\n👑 EF01 + RT01 + BB01 + MU01 + VL01 + AC01 (All 6 Live Hybrid QR Kits!)\n💰 Bundle Price: 449 THB ($21.99)\nPlease share payment & download instructions!`;
+        ? `สวัสดีครับครูอ้น สนใจสั่งซื้อโปรเหมาครบจักรวาลแก๊ง 6 แมว 6/6 เล่ม Live iAon Edu-Verse (Home Edition):\n👑 1) EDU-EF01 น้องแซลมอน EF (32 หน้า + Focus Timer)\n👑 2) EDU-RT01 แม่ใหญ่สร้างวินัย 30 วัน (32 หน้า + Routine Timer)\n👑 3) EDU-BB01 น้องชาบู Busy Book 45 การ์ด (32 หน้า + Brush Timer)\n👑 4) EDU-MU01 น้องข้าวต้มดนตรี (32 หน้า + ห้องซ้อม 6 แทร็ก)\n👑 5) EDU-VL01 น้องบ๊อบภาษา & Phonics (32 หน้า + กระดานเสียง A–Z)\n👑 6) EDU-AC01 น้องดำศิลปะ & พลังใจ SEL (32 หน้า + ผสมสี & หายใจ 4-4-4)\n💰 ราคาโปรเหมาครบ 6 เล่ม: 329 ฿ (จากปกติ 554 ฿ • ประหยัด 225 ฿ • ครบ 192 หน้า 24 ไฟล์ TH/EN สี+ขาวดำ)\nรบกวนขอเลขพร้อมเพย์เพื่อรับไฟล์ PDF ทันทีครับ 🙏`
+        : `Hi Teacher Aon! I'd like to order the Complete 6-Book Universe Bundle (Home Edition — 192 Pages / 24 PDFs):\n👑 EF01 + RT01 + BB01 + MU01 + VL01 + AC01 (All 6 Live Hybrid QR Kits!)\n💰 Bundle Price: 329 THB ($16.99)\nPlease share payment & download instructions!`;
     return getLineOrderUrl(msg);
   }
 
@@ -537,8 +537,8 @@ export function getEduOrderLineUrl(params: {
   if (edition === "TRIO_LIVE") {
     const msg =
       lang === "th"
-        ? `สวัสดีครับครูอ้น สนใจสั่งซื้อโปร 3 เล่มพร้อมใช้งานเว็บ QR 100% วันนี้ (Home Edition):\n⚡ 1) EDU-EF01 น้องแซลมอน EF (32 หน้า + Focus Timer)\n⚡ 2) EDU-RT01 แม่ใหญ่สร้างวินัย 30 วัน (32 หน้า + Routine Timer)\n⚡ 3) EDU-BB01 น้องชาบู Busy Book 45 การ์ด (32 หน้า + Brush Timer)\n💰 ราคาโปร 3 เล่มพร้อมใช้: 249 ฿ (จากปกติ 297 ฿ • ครบ 96 หน้า 12 ไฟล์ TH/EN สี+ขาวดำ)\nรบกวนขอเลขพร้อมเพย์เพื่อรับไฟล์ PDF ทันทีครับ 🙏`
-        : `Hi Teacher Aon! I'd like to order the 3-Book Live Trio Pack (Home Edition — 96 Pages / 12 PDFs):\n⚡ EF01 (Brain EF) + RT01 (30-Day Routine) + BB01 (Busy Book & Hygiene)\n💰 Trio Price: 249 THB ($11.99)\nPlease share payment & download instructions!`;
+        ? `สวัสดีครับครูอ้น สนใจสั่งซื้อโปร 3 เล่มพร้อมใช้งานเว็บ QR 100% วันนี้ (Home Edition):\n⚡ 1) EDU-EF01 น้องแซลมอน EF (32 หน้า + Focus Timer)\n⚡ 2) EDU-RT01 แม่ใหญ่สร้างวินัย 30 วัน (32 หน้า + Routine Timer)\n⚡ 3) EDU-BB01 น้องชาบู Busy Book 45 การ์ด (32 หน้า + Brush Timer)\n💰 ราคาโปร 3 เล่มพร้อมใช้: 199 ฿ (จากปกติ 227 ฿ • ครบ 96 หน้า 12 ไฟล์ TH/EN สี+ขาวดำ)\nรบกวนขอเลขพร้อมเพย์เพื่อรับไฟล์ PDF ทันทีครับ 🙏`
+        : `Hi Teacher Aon! I'd like to order the 3-Book Live Trio Pack (Home Edition — 96 Pages / 12 PDFs):\n⚡ EF01 (Brain EF) + RT01 (30-Day Routine) + BB01 (Busy Book & Hygiene)\n💰 Trio Price: 199 THB ($9.99)\nPlease share payment & download instructions!`;
     return getLineOrderUrl(msg);
   }
 

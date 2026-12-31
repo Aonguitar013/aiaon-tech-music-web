@@ -454,7 +454,7 @@ export function Bb01HubView() {
             a: "ไม่มีทางสับสนครับ! เราออกแบบให้การ์ดทุกใบมีป้ายเลขหน้ากำกับที่มุมขวาบนชัดเจน (เช่น [P09], [P10], [P11], [P12], [P13], [P14], [P18]) และทุกหน้าเผื่อขอบเจาะรูซ้าย 20mm เคลือบร้อนแล้วเข้าห่วงเหล็กพกไปร้านอาหารได้เลยครับ",
           },
           {
-            q: "ซื้อเล่มเต็ม 32 หน้า (99 ฿) ได้กี่ไฟล์? ปริ้นท์กระดาษอะไรได้บ้าง?",
+            q: "ซื้อเล่มเต็ม 32 หน้า (59 ฿) ได้กี่ไฟล์? ปริ้นท์กระดาษอะไรได้บ้าง?",
             a: "ได้ครบ 4 ไฟล์ PDF ความละเอียดสูง (ภาษาไทย สี/ขาวดำ + อังกฤษ สี/ขาวดำ) ปริ้นท์ได้ทั้ง A4 และ US Letter ไม่ตกขอบ เวอร์ชันขาว-ดำเส้นคมชัดให้ลูกระบายสีเองได้ด้วยครับ",
           },
         ]
@@ -994,7 +994,7 @@ export function Bb01HubView() {
                   </h3>
                   <div className="mt-2 flex items-baseline gap-2.5 flex-wrap">
                     <span className="text-4xl font-extrabold text-pink-700">
-                      {lang === "th" ? "99 ฿" : "$4.99"}
+                      {lang === "th" ? "59 ฿" : "$2.99"}
                     </span>
                     <span className="text-sm text-slate-400 line-through">
                       {lang === "th" ? "149 ฿" : "$6.99"}
@@ -1041,7 +1041,7 @@ export function Bb01HubView() {
                 <FaLine className="w-5 h-5" />
                 <span>
                   {lang === "th"
-                    ? "สั่งซื้อ Home Edition (99 ฿) ทาง LINE"
+                    ? "สั่งซื้อ Home Edition (59 ฿) ทาง LINE"
                     : "Order Home Edition ($4.99 / 99 THB) via LINE"}
                 </span>
               </a>
@@ -1070,7 +1070,7 @@ export function Bb01HubView() {
                   </h3>
                   <div className="mt-2 flex items-baseline gap-2.5 flex-wrap">
                     <span className="text-4xl font-extrabold text-sky-700">
-                      {lang === "th" ? "199 ฿" : "$9.99"}
+                      {lang === "th" ? "129 ฿" : "$6.99"}
                     </span>
                     <span className="text-sm text-slate-400 line-through">
                       {lang === "th" ? "299 ฿" : "$14.99"}
@@ -1119,7 +1119,7 @@ export function Bb01HubView() {
                 <FaLine className="w-5 h-5 text-white" />
                 <span>
                   {lang === "th"
-                    ? "สั่งซื้อ Class Edition (199 ฿) ทาง LINE"
+                    ? "สั่งซื้อ Class Edition (129 ฿) ทาง LINE"
                     : "Order Class Edition ($9.99 / 199 THB) via LINE"}
                 </span>
               </a>

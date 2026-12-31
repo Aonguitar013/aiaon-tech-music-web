@@ -952,7 +952,7 @@ export function EduHubClient() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            {/* Option 0: Season 1 Complete 6-Book Storybook Boxset (349 THB — Save 125 THB!) */}
+            {/* Option 0: Season 1 Complete 6-Book Storybook Boxset (229 THB — Save 245 THB!) */}
             <div className="rounded-2xl border-2 border-indigo-400 bg-white p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-md">
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -970,13 +970,13 @@ export function EduHubClient() {
                   </h3>
                   <div className="mt-2 flex items-baseline gap-2.5 flex-wrap">
                     <span className="text-4xl font-extrabold text-indigo-700">
-                      349 ฿
+                      229 ฿
                     </span>
                     <span className="text-sm text-slate-400 line-through">
                       474 ฿
                     </span>
                     <span className="text-xs font-semibold text-slate-600">
-                      (ประหยัด 125 ฿ • เฉลี่ยเล่มละ 58 ฿!)
+                      (ประหยัด 245 ฿ • เฉลี่ยเล่มละ 38 ฿!)
                     </span>
                   </div>
                 </div>
@@ -1007,11 +1007,11 @@ export function EduHubClient() {
                 className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 px-5 py-3.5 text-base font-bold text-white shadow-md shadow-indigo-500/20 transition-colors"
               >
                 <FaLine className="w-5 h-5 shrink-0" />
-                <span>สั่งซื้อ Boxset นิทาน 6 เล่ม (349 ฿) ทาง LINE</span>
+                <span>สั่งซื้อ Boxset นิทาน 6 เล่ม (229 ฿) ทาง LINE</span>
               </a>
             </div>
 
-            {/* Option 1: 3-Book Live Trio Pack (249 THB — 100% Live Today!) */}
+            {/* Option 1: 3-Book Live Trio Pack (199 THB — Save 28 THB!) */}
             <div className="rounded-2xl border-2 border-emerald-400 bg-white p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-md">
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -1030,13 +1030,13 @@ export function EduHubClient() {
                   </h3>
                   <div className="mt-2 flex items-baseline gap-2.5 flex-wrap">
                     <span className="text-4xl font-extrabold text-emerald-700">
-                      249 ฿
+                      199 ฿
                     </span>
                     <span className="text-sm text-slate-400 line-through">
-                      297 ฿
+                      227 ฿
                     </span>
                     <span className="text-xs font-semibold text-slate-600">
-                      (ประหยัด 48 ฿ • เฉลี่ยเล่มละ 83 ฿)
+                      (ประหยัด 28 ฿ • เฉลี่ยเล่มละ 66 ฿)
                     </span>
                   </div>
                 </div>
@@ -1067,16 +1067,16 @@ export function EduHubClient() {
                 className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] px-5 py-3.5 text-base font-bold text-white shadow-md shadow-emerald-500/20 transition-colors"
               >
                 <FaLine className="w-5 h-5 shrink-0" />
-                <span>สั่งซื้อแพ็ก 3 เล่มพร้อมใช้ (249 ฿) ทาง LINE</span>
+                <span>สั่งซื้อแพ็ก 3 เล่มพร้อมใช้ (199 ฿) ทาง LINE</span>
               </a>
             </div>
 
-            {/* Option 2: Complete 6-Book Universe Bundle (449 THB — Save 175 THB!) */}
+            {/* Option 2: Complete 6-Book Universe Bundle (329 THB — Save 225 THB!) */}
             <div className="rounded-2xl border-2 border-amber-300 bg-white p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-md">
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="rounded-full bg-amber-400 px-3 py-1 text-xs font-extrabold text-slate-950">
-                    👑 เหมาครบจักรวาล 6/6 เล่ม Live (ประหยัด 175 ฿)
+                    👑 เหมาครบจักรวาล 6/6 เล่ม Live (ประหยัด 225 ฿)
                   </span>
                   <span className="text-xs font-mono font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-full px-2.5 py-0.5">
                     192 หน้า • 24 PDF
@@ -1089,13 +1089,13 @@ export function EduHubClient() {
                   </h3>
                   <div className="mt-2 flex items-baseline gap-2.5 flex-wrap">
                     <span className="text-4xl font-extrabold text-amber-700">
-                      449 ฿
+                      329 ฿
                     </span>
                     <span className="text-sm text-slate-400 line-through">
-                      624 ฿
+                      554 ฿
                     </span>
                     <span className="text-xs font-semibold text-slate-600">
-                      (เฉลี่ยเพียงเล่มละ 74.8 ฿!)
+                      (เฉลี่ยเพียงเล่มละ 55 ฿! • ครู 590฿ / รร. 1,290฿)
                     </span>
                   </div>
                 </div>
@@ -1126,7 +1126,7 @@ export function EduHubClient() {
                 className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-amber-400 hover:bg-amber-500 px-5 py-3.5 text-base font-bold text-slate-950 shadow-sm transition-colors"
               >
                 <FaLine className="w-5 h-5 text-[#047857] shrink-0" />
-                <span>สั่งซื้อ All-6 Bundle ครบ 6 เล่ม (449 ฿) ทาง LINE</span>
+                <span>สั่งซื้อ All-6 Bundle ครบ 6 เล่ม (329 ฿) ทาง LINE</span>
               </a>
             </div>
           </div>

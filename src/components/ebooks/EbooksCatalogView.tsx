@@ -96,7 +96,7 @@ const LIVING_PREVIEW_SCENARIOS = [
     tabLabel: "🤖 เสกแผน & ข้อสอบ HOTS",
     bookCode: "EB-AI-02",
     bookName: "100 คำสั่ง AI ลับเสกงานครู",
-    price: 290,
+    price: 199,
     beforeTime: "เตรียมสอน 3–5 ชม.",
     beforePain: "แต่งโจทย์สถานการณ์แนว PISA ยาก ออกรูบริกส์ไม่ทัน แยกใบงานเด็กเก่ง-อ่อนไม่ไหว",
     afterTime: "จบใน 5 นาที",

@@ -123,7 +123,7 @@ const STICKER_PACKAGES: StickerPackage[] = [
     price: "1,990 ฿",
     priceNum: 1990,
     originalPrice: "3,490 ฿",
-    badge: "👑 จัดเต็มคละชุด • คุ้มสุดระดับ VIP / องค์กร",
+    badge: "👑 แนะนำหลัก • คละชุดคุ้มสุดระดับ VIP / องค์กร",
     badgeColor: "bg-amber-50 text-amber-800 border-amber-200",
     deliveryDays: "ผลิตภาพ 3–4 วัน (LINE ตรวจอนุมัติเฉลี่ย 1–3 วัน)",
     tagline: "คละชุดทำงาน + ชุดลำลอง + ชุดยูนิฟอร์มร้าน/องค์กร ในเซ็ตเดียว",
@@ -744,7 +744,7 @@ export function LineStickersView() {
   const [expandedPkgId, setExpandedPkgId] = useState<string | null>(null);
   const [briefStep, setBriefStep] = useState<1 | 2 | 3>(1);
   const [showOptionalDetails, setShowOptionalDetails] = useState<boolean>(false);
-  const [selectedPkgId, setSelectedPkgId] = useState<string>("pro-16");
+  const [selectedPkgId, setSelectedPkgId] = useState<string>("vip-24");
   const [selectedOutfit, setSelectedOutfit] = useState<string>("office-smart");
   const [selectedPublishMode, setSelectedPublishMode] = useState<string>("iaon-store-public");
 
@@ -771,7 +771,7 @@ export function LineStickersView() {
   const { openLineModal } = useLineModal();
 
   const selectedPkg =
-    STICKER_PACKAGES.find((p) => p.id === selectedPkgId) || STICKER_PACKAGES[1];
+    STICKER_PACKAGES.find((p) => p.id === selectedPkgId) || STICKER_PACKAGES[2];
   const selectedOutfitObj =
     OUTFIT_STYLES.find((o) => o.id === selectedOutfit) || OUTFIT_STYLES[0];
   const selectedPublishObj =
@@ -1554,8 +1554,8 @@ export function LineStickersView() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-            {STICKER_PACKAGES.map((pkg) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-5 items-stretch">
+            {STICKER_PACKAGES.filter((p) => p.code !== "STK-16").map((pkg) => {
               const isExpanded = expandedPkgId === pkg.id;
               const visibleFeatures = isExpanded ? pkg.features : pkg.features.slice(0, 3);
               return (
@@ -2035,8 +2035,8 @@ export function LineStickersView() {
                     <label className="block font-prompt text-xs font-bold text-[#334155] mb-2">
                       1. เลือกขนาดชุดสติกเกอร์:
                     </label>
-                    <div className="grid grid-cols-3 gap-2.5">
-                      {STICKER_PACKAGES.map((pkg) => {
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {STICKER_PACKAGES.filter((p) => p.code !== "STK-16").map((pkg) => {
                         const isSel = selectedPkgId === pkg.id;
                         return (
                           <button
@@ -2168,7 +2168,7 @@ export function LineStickersView() {
                         💡 จิ้มโพยสำเร็จรูปเติมครบ {selectedPkg.count} คำใน 1 คลิก (หรือพิมพ์แก้เองได้):
                       </p>
                       <div className="inline-flex items-center gap-1 rounded-xl bg-white border border-[#E2E8F0] p-0.5">
-                        {STICKER_PACKAGES.map((pkg) => (
+                        {STICKER_PACKAGES.filter((p) => p.code !== "STK-16").map((pkg) => (
                           <button
                             key={`step3-pkg-${pkg.id}`}
                             type="button"

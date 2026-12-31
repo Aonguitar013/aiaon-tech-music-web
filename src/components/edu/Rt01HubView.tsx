@@ -1070,7 +1070,7 @@ export function Rt01HubView() {
                   </h3>
                   <div className="mt-2 flex items-baseline gap-2.5 flex-wrap">
                     <span className="text-4xl font-extrabold text-rose-700">
-                      {lang === "th" ? "99 ฿" : "$4.99"}
+                      {lang === "th" ? "69 ฿" : "$3.99"}
                     </span>
                     <span className="text-sm text-slate-400 line-through">
                       {lang === "th" ? "149 ฿" : "$6.99"}
@@ -1117,7 +1117,7 @@ export function Rt01HubView() {
                 <FaLine className="w-5 h-5" />
                 <span>
                   {lang === "th"
-                    ? "สั่งซื้อ Home Edition (99 ฿) ทาง LINE"
+                    ? "สั่งซื้อ Home Edition (69 ฿) ทาง LINE"
                     : "Order Home Edition ($4.99 / 99 THB) via LINE"}
                 </span>
               </a>
@@ -1146,7 +1146,7 @@ export function Rt01HubView() {
                   </h3>
                   <div className="mt-2 flex items-baseline gap-2.5 flex-wrap">
                     <span className="text-4xl font-extrabold text-sky-700">
-                      {lang === "th" ? "199 ฿" : "$9.99"}
+                      {lang === "th" ? "149 ฿" : "$7.99"}
                     </span>
                     <span className="text-sm text-slate-400 line-through">
                       {lang === "th" ? "299 ฿" : "$14.99"}
@@ -1195,7 +1195,7 @@ export function Rt01HubView() {
                 <FaLine className="w-5 h-5 text-white" />
                 <span>
                   {lang === "th"
-                    ? "สั่งซื้อ Class Edition (199 ฿) ทาง LINE"
+                    ? "สั่งซื้อ Class Edition (149 ฿) ทาง LINE"
                     : "Order Class Edition ($9.99 / 199 THB) via LINE"}
                 </span>
               </a>

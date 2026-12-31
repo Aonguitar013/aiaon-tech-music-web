@@ -6,7 +6,7 @@
     "category": "ความก้าวหน้าทางวิชาชีพ & ว.PA",
     "earlyBirdPrice": 199,
     "regularPrice": 490,
-    "schoolPrice": 1490,
+    "schoolPrice": 990,
     "dirName": "[VPA-VOL3] - ว.PA Mastery Vol.3 คัมภีร์ ว.PA & AI (33 หน้า พรีเมียม)",
     "description": "**รหัสเล่ม:** EB-VPA-31 (VPA-VOL3) | **เล่มใหม่ล่าสุด 2570!** คัมภีร์ ว.PA ฉบับสมบูรณ์ 8 บท 33 หน้า A4 พรีเมียม พร้อม 24 Super Prompts ใช้งานจริง + โพย A4 แปะโต๊ะตรวจ DPA โดย ครูอ้น (จิรวัฒน์ เดชเส้ง)",
     "highlights": [
@@ -50,7 +50,7 @@
     "code": "EB-AI-02",
     "title": "100 คำสั่ง AI ลับ เสกงานครูเสร็จใน 5 นาที",
     "category": "นวัตกรรม AI & การศึกษาดิจิทัล",
-    "earlyBirdPrice": 290,
+    "earlyBirdPrice": 199,
     "regularPrice": 590,
     "schoolPrice": 1990,
     "dirName": "[EB02] - 100 คำสั่ง AI ลับเสกงานครูใน 5 นาที (AI-Teacher-Prompts)",
@@ -65,7 +65,7 @@
     "themeColor": "cyan",
     "iconName": "Sparkles",
     "shortCategory": "AI & Digital Ed",
-    "discountPct": 51,
+    "discountPct": 66,
     "coverImage": "/images/ebooks/eb02_ai_prompts.jpg"
   },
   {

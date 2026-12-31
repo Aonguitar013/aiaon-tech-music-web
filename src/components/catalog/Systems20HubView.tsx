@@ -26,11 +26,25 @@ import {
 } from "@/data/systems-20-visuals";
 import { B2bSchoolChampionKit } from "@/components/catalog/B2bSchoolChampionKit";
 
+const HIDDEN_FROM_FEATURED_SKUS = new Set(["SCH-SNOTE-01", "SCH-MQUEST-01"]);
+const FEATURED_SYSTEMS = SYSTEMS_20_CATALOG.filter(
+  (item) => !HIDDEN_FROM_FEATURED_SKUS.has(item.sku)
+);
+
 const GROUP_FILTERS: { id: "ALL" | System20Group; label: string }[] = [
-  { id: "ALL", label: "ทั้งหมด (20 ระบบ)" },
-  { id: "school", label: "ระบบโรงเรียน & การสอน (7)" },
-  { id: "ai-os", label: "AI Agents & Personal OS (7)" },
-  { id: "automation", label: "E-Commerce & Pro Engines (6)" },
+  { id: "ALL", label: `ทั้งหมด (${FEATURED_SYSTEMS.length} ระบบเด่น)` },
+  {
+    id: "school",
+    label: `ระบบโรงเรียน & การสอน (${FEATURED_SYSTEMS.filter((i) => i.group === "school").length})`,
+  },
+  {
+    id: "ai-os",
+    label: `AI Agents & Personal OS (${FEATURED_SYSTEMS.filter((i) => i.group === "ai-os").length})`,
+  },
+  {
+    id: "automation",
+    label: `E-Commerce & Pro Engines (${FEATURED_SYSTEMS.filter((i) => i.group === "automation").length})`,
+  },
 ];
 
 function formatTHB(amount: number): string {
@@ -43,7 +57,7 @@ export function Systems20HubView() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return SYSTEMS_20_CATALOG.filter((item) => {
+    return FEATURED_SYSTEMS.filter((item) => {
       if (group !== "ALL" && item.group !== group) return false;
       if (!q) return true;
       return (
@@ -126,7 +140,7 @@ export function Systems20HubView() {
 
       {/* Results count */}
       <p className="mt-4 text-xs font-semibold text-slate-500">
-        แสดง {filtered.length} จาก {SYSTEMS_20_CATALOG.length} ระบบ
+        แสดง {filtered.length} จาก {FEATURED_SYSTEMS.length} ระบบแนะนำ
       </p>
 
       {/* Visual Storefront Grid */}
