@@ -186,7 +186,7 @@ export function MasterySeriesShowcase() {
     if (!isMobileDevice()) {
       e.preventDefault();
       openLineModal({
-        title: "Complete Boxset 5 เล่ม (THE AI TEACHER MASTERY SERIES)",
+        title: "Boxset คู่มือครูยุค AI ครบ 5 เล่ม (เฉลี่ย 118฿/เล่ม) — สอน ออกข้อสอบ ว.PA วิจัย จบในชุดเดียว",
         price: 590,
         message: boxsetMsg,
       });
@@ -374,7 +374,7 @@ export function MasterySeriesShowcase() {
             </div>
 
             <h3 className="text-lg sm:text-2xl font-extrabold text-[#0F172A]">
-              เหมาครบชุด Boxset ทั้ง 5 เล่ม (Vol. 1 – Vol. 5) เพียง{" "}
+              Boxset คู่มือครูยุค AI ครบ 5 เล่ม (เฉลี่ย 118฿/เล่ม) — สอน ออกข้อสอบ ว.PA วิจัย จบในชุดเดียว เพียง{" "}
               <span className="text-[#B45309]">590 ฿</span>{" "}
               <span className="text-sm font-normal text-[#94A3B8] line-through">
                 1,950 ฿

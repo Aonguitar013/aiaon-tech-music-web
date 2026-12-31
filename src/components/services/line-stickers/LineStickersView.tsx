@@ -117,7 +117,7 @@ const STICKER_PACKAGES: StickerPackage[] = [
   {
     id: "vip-24",
     code: "STK-24",
-    name: "Master VIP Multi-Look 24 Pack",
+    name: "รับทำสติกเกอร์ LINE 3D ส่วนตัว 24 รูป (คละ 2–3 ชุด) — ครบพร้อมส่งตรวจ สำหรับครู/วิทยากร",
     countLabel: "สติกเกอร์ภาพนิ่ง 3D 24 รูป (คละชุดได้ 2-3 ชุด)",
     count: 24,
     price: "1,990 ฿",

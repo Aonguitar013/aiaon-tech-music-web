@@ -39,7 +39,7 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
     arenaName: "DirectorPro",
     arenaUrl: "/DirectorPro",
     profileTable: "directorpro_profiles",
-    title: "ชีตสรุปลายมือ สอบรอง ผอ./ผอ.สถานศึกษา สพฐ. ครบ 4 หมวด (Vol.1 • 12 หน้า)",
+    title: "คัมภีร์ ShortNote สอบรอง ผอ./ผอ.สถานศึกษา — ครบ 4 หมวด ก.ค.ศ. + กรณีศึกษาภาวะผู้นำ",
     shortTitle: "ชีตสรุปลายมือ รอง ผอ./ผอ. สพฐ. ครบ 4 หมวด (12 หน้า)",
     subtitle:
       "สรุปเข้มครบ 4 หมวด ก.ค.ศ. (กฎหมาย 15 ฉบับ 120 • บริหาร 4 ฝ่าย 120 • ภาวะผู้นำ/นโยบาย สพฐ. 80 • กรณีศึกษาวิกฤต 80) อิงคลัง 400 ข้อจริง",
@@ -97,7 +97,7 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
     arenaName: "GorPorPro",
     arenaUrl: "/GorPorPro",
     profileTable: "gorporpro_profiles",
-    title: "ชีตสรุปลายมือ กฎหมาย ก.พ. ภาค ก ครบ 6 ฉบับ (Vol.1 • 10 หน้า)",
+    title: "คัมภีร์ ShortNote สรุปลายมือ ก.พ. ภาค ก — ครบทุกวิชา + ชี้จุดหลอกกฎหมาย (PDF)",
     shortTitle: "ชีตสรุปลายมือ กฎหมาย ก.พ. 6 ฉบับ (10 หน้า)",
     subtitle:
       "สรุปเข้มครบ 6 ฉบับหลัก (บริหารแผ่นดิน 34 • บ้านเมืองที่ดี 46/62 • วิปกครอง 39/62 • ละเมิด 39 • จริยธรรม 62 • อาญา ม.147–166) อิงคลัง 120 ข้อจริง",
@@ -151,7 +151,7 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
     arenaName: "ICPro",
     arenaUrl: "/ICPro",
     profileTable: "icpro_profiles",
-    title: "ชีตสรุปลายมือ สอบ IC Plain (P1) ก.ล.ต. ครบ 4 หมวด (Vol.1 • 12 หน้า)",
+    title: "คัมภีร์ ShortNote สรุปลายมือ สอบใบอนุญาต IC Plain (P1) — สูตรลัดคำนวณ + จุดออกบ่อย",
     shortTitle: "ชีตสรุปลายมือ IC Plain P1 ครบ 4 หมวด (12 หน้า)",
     subtitle:
       "สรุปเข้มครบ 4 หมวด ก.ล.ต. (จรรยาบรรณ/ปปง. 120 • TVM/งบ/เศรษฐศาสตร์ 100 • หุ้น/บอนด์/กองทุน 100 • พอร์ต MPT/CAPM 80) อิงคลัง 400 ข้อจริง",
@@ -209,7 +209,7 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
     arenaName: "KruRank",
     arenaUrl: "/krurank",
     profileTable: "krurank_profiles",
-    title: "ชีตสรุปลายมือ กฎหมายการศึกษา & ครูผู้ช่วย ภาค ก (Vol.1 • 10 หน้า)",
+    title: "คัมภีร์ ShortNote สรุปลายมือ สอบครูผู้ช่วย — กฎหมายการศึกษา + ชี้จุดหลอก พ.ร.บ.",
     shortTitle: "ชีตสรุปลายมือ กฎหมายครูผู้ช่วย 10 หน้า",
     subtitle:
       "สรุปเข้มครบทุก พ.ร.บ. ครูผู้ช่วย (การศึกษา 42 • ระเบียบครู 47/62 • ว.PA ว9/64 • คุรุสภา P-B-A • คุ้มครองเด็ก • สารบรรณ 64 • กฎหมายกลาง) อิงคลัง 120 ข้อจริง",
@@ -263,7 +263,7 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
     arenaName: "KuruPro",
     arenaUrl: "/KuruPro",
     profileTable: "kurupro_profiles",
-    title: "ชีตสรุปลายมือ ใบประกอบวิชาชีพครู (Vol.1 • 10 หน้า)",
+    title: "คัมภีร์ ShortNote สรุปลายมือ สอบตั๋วครูคุรุสภา — มาตรฐานวิชาชีพ + วัดประเมินผล",
     shortTitle: "ชีตสรุปลายมือ ใบประกอบครู 10 หน้า",
     subtitle:
       "สรุปเข้ม พ.ร.บ.สภาครูฯ + จรรยาบรรณ 9 ข้อ + จิตวิทยาครู + กฎหมายการศึกษาออกบ่อย ฉบับสมุดสันห่วงลายมือ GoodNotes",
@@ -365,7 +365,7 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
     arenaName: "PolicePro",
     arenaUrl: "/PolicePro",
     profileTable: "policepro_profiles",
-    title: "ชีตสรุปลายมือ กฎหมายนายสิบตำรวจ (Vol.1 • 10 หน้า)",
+    title: "ShortNote สรุปลายมือ สอบนายสิบตำรวจ (นสต.) — รวมจุดออกบ่อย + สูตรลัดพร้อมสอบ",
     shortTitle: "ชีตสรุปลายมือ กฎหมายตำรวจ 10 หน้า",
     subtitle:
       "สรุปเข้ม ป.อาญา + ป.วิ.อาญา + พ.ร.บ.ตำรวจ 2565 + กฎหมายสายปราบปราม/อำนวยการ ฉบับสมุดสันห่วงลายมือ GoodNotes",
@@ -473,7 +473,7 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
     arenaName: "TGATPro",
     arenaUrl: "/TGATPro",
     profileTable: "tgatpro_profiles",
-    title: "ชีตสรุปลายมือ TGAT 1-2-3 จักรวาลพี่แมว (10 หน้า)",
+    title: "ShortNote สรุปลายมือ TGAT 1–2–3 (TCAS70) — สูตรลัด + ชี้ 10 กับดักทำทัน 180 นาที",
     shortTitle: "ชีตสรุปลายมือ TGAT 1-2-3 (10 หน้า)",
     subtitle:
       "รวมสูตรลัด + คำหลอก TGAT1 อังกฤษ / TGAT2 เหตุผล-อนุกรม-พับกล่อง / TGAT3 สมรรถนะ ฉบับสมุดสันห่วง GoodNotes",
@@ -527,7 +527,7 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
     arenaName: "M1Pro",
     arenaUrl: "/M1Pro",
     profileTable: "m1pro_profiles",
-    title: "ชีตสรุปลายมือ สอบเข้า ม.1 ครบ 5 วิชาหลัก (Vol.1 • 12 หน้า)",
+    title: "ShortNote สรุปลายมือ สอบเข้า ม.1 ร.ร.ดัง (ห้องพิเศษ/ทั่วไป) ภาพสีอ่านสนุก จำง่าย",
     shortTitle: "ชีตสรุปลายมือ สอบเข้า ม.1 ครบ 5 วิชา (12 หน้า)",
     subtitle:
       "สรุปเข้มครบ 5 วิชา ป.6 (คณิต 60 • วิทย์ 60 • อังกฤษ 60 • ไทย 60 • สังคม 60) อิงคลัง 300 ข้อจริง พร้อมจุดดักหลอก Gifted/EP & โพย 5 นาทีสุดท้าย",
@@ -585,7 +585,7 @@ export const ARENA_SHORTNOTES: Record<ShortNoteArenaSlug, ArenaShortNoteConfig> 
     arenaName: "M4Pro",
     arenaUrl: "/M4Pro",
     profileTable: "m4pro_profiles",
-    title: "ชีตสรุปลายมือ สอบเข้า ม.4 ครบ 5 วิชาหลัก (Vol.1 • 12 หน้า)",
+    title: "ShortNote สรุปลายมือ สอบเข้า ม.4 เตรียมอุดมฯ/ห้องพิเศษ — วิทย์-คณิต 4 สี + ชี้จุดหลอก",
     shortTitle: "ชีตสรุปลายมือ สอบเข้า ม.4 ครบ 5 วิชา (12 หน้า)",
     subtitle:
       "สรุปเข้มครบ 5 วิชา (คณิต 60 • วิทย์ 60 • อังกฤษ 60 • ไทย 60 • สังคม 60) อิงคลัง 300 ข้อจริง พร้อมกฎหมายอัปเดตล่าสุด & โพย 5 นาทีสุดท้าย",

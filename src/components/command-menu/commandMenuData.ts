@@ -108,7 +108,7 @@ export const COMMAND_MENU_ITEMS: CommandMenuItem[] = [
   },
   {
     "id": "edu-ef01",
-    "title": "EDU-EF01: นักสืบสมองไวกับน้องแซลมอน (32 หน้า + Focus Timer)",
+    "title": "EDU-EF01: ชุดกิจกรรมไร้จอ \"นักสืบสมองไว น้องแซลมอน\" — ใบงานฝึกสมอง EF + Coding (3–6 ขวบ)",
     "description": "ฝึก EF 5 ด้าน + โค้ดดิ้งไร้จอ + ซูโดกุภาพ 4x4 พร้อมนาฬิกาจับเวลาสมาธิ 5 นาที & โหลดฟรี 5 หน้า",
     "category": "pages",
     "categoryLabel": "สื่อการสอนเด็กเล็ก",
@@ -120,7 +120,7 @@ export const COMMAND_MENU_ITEMS: CommandMenuItem[] = [
   },
   {
     "id": "edu-rt01",
-    "title": "EDU-RT01: ชุดสร้างวินัย & กิจวัตร 30 วันกับแม่ใหญ่ (32 หน้า + Routine Timer)",
+    "title": "EDU-RT01: ชุดใบงานสร้างวินัยและกิจวัตร 30 วัน \"แม่ใหญ่\" — เลิกบ่นลูกด้วยภารกิจสะสมดาว (3–6 ขวบ)",
     "description": "บอร์ดเช้า-เย็น-ก่อนนอน + การ์ดตีนตุ๊กแก 24 ใบ + ขวดโหล 20 ดาว + คูปอง 8 ใบ + มุมสงบใจ SEL & โหลดฟรี 5 หน้า",
     "category": "pages",
     "categoryLabel": "สื่อการสอนเด็กเล็ก",
@@ -132,7 +132,7 @@ export const COMMAND_MENU_ITEMS: CommandMenuItem[] = [
   },
   {
     "id": "edu-bb01",
-    "title": "EDU-BB01: สมุด Busy Book ลีลามือ & สุขอนามัยกับน้องชาบู (32 หน้า + Brush Timer)",
+    "title": "EDU-BB01: สมุดกิจกรรมไร้จอ Busy Book \"น้องชาบู\" — ฝึกลีลามือ + สุขอนามัย 32 หน้า (3–6 ขวบ)",
     "description": "ลีลามือ 6 หน้า + การ์ดตีนตุ๊กแก 45 ชิ้นติดป้ายหน้า + บอร์ดแปรงฟันไวท์บอร์ด P15 + ล้างมือ 6 ขั้น WHO & โหลดฟรี 5 หน้า",
     "category": "pages",
     "categoryLabel": "สื่อการสอนเด็กเล็ก",
@@ -589,7 +589,7 @@ export const COMMAND_MENU_ITEMS: CommandMenuItem[] = [
   },
   {
     "id": "sys-aone01",
-    "title": "[AONE01] ระบบเช็คชื่อและพฤติกรรมนักเรียน ม.3 V2",
+    "title": "AONE01: ระบบเช็คชื่อเข้าแถว + บันทึกพฤติกรรมนักเรียนอัตโนมัติ บน Google Sheets (ป.1–ม.6)",
     "description": "กิจการนักเรียน & ชั้นเรียน • ส่งมอบอัตโนมัติใน 10 วินาทีพร้อมคู่มือติดตั้ง 3 สเต็ป",
     "category": "systems",
     "categoryLabel": "ระบบ GAS",
@@ -633,7 +633,7 @@ export const COMMAND_MENU_ITEMS: CommandMenuItem[] = [
   },
   {
     "id": "sys-aone03",
-    "title": "[AONE03] ระบบตรวจติดตามเครื่องแต่งกาย ม.3",
+    "title": "AONE03: ระบบตรวจระเบียบและเครื่องแต่งกายนักเรียนบนมือถือ (สรุปสถิติอัตโนมัติ)",
     "description": "วินัย & พฤติกรรม • ส่งมอบอัตโนมัติใน 10 วินาทีพร้อมคู่มือติดตั้ง 3 สเต็ป",
     "category": "systems",
     "categoryLabel": "ระบบ GAS",
@@ -765,7 +765,7 @@ export const COMMAND_MENU_ITEMS: CommandMenuItem[] = [
   },
   {
     "id": "sys-aone09",
-    "title": "[AONE09] ระบบแกนนำห้องเรียนสีขาว & Auto-Report (🌟 Hero)",
+    "title": "AONE09: ระบบห้องเรียนสีขาว 4 ฝ่าย — สรุปผลออกเล่มรายงาน 37 หน้า PDF อัตโนมัติ",
     "description": "กิจการนักเรียน & รางวัล • ส่งมอบอัตโนมัติใน 10 วินาทีพร้อมคู่มือติดตั้ง 3 สเต็ป",
     "category": "systems",
     "categoryLabel": "ระบบ GAS",
@@ -985,7 +985,7 @@ export const COMMAND_MENU_ITEMS: CommandMenuItem[] = [
   },
   {
     "id": "eb-eb-pa-01",
-    "title": "[EB-PA-01] คัมภีร์ ว.PA ผ่านฉลุย 100% ฉบับครูชำนาญการพิเศษ & เชี่ยวชาญ",
+    "title": "คัมภีร์ ว.PA ฉบับสมบูรณ์ (PA 1/ส – DPA) — คู่มือยื่นวิทยฐานะ ค.ศ.2–4 ครบทุกขั้นตอน",
     "description": "หมวด: ความก้าวหน้าทางวิชาชีพ & ว.PA • ไฟล์ PDF สื่อการสอนและ Prompt สำเร็จรูป",
     "category": "ebooks",
     "categoryLabel": "E-Books",
@@ -1005,7 +1005,7 @@ export const COMMAND_MENU_ITEMS: CommandMenuItem[] = [
   },
   {
     "id": "eb-eb-ai-02",
-    "title": "[EB-AI-02] 100 คำสั่ง AI ลับ เสกงานครูเสร็จใน 5 นาที",
+    "title": "100 คำสั่ง AI ก๊อปวางลดงานครูใน 5 นาที (E-Book อ่านบนมือถือ)",
     "description": "หมวด: นวัตกรรม AI & การศึกษาดิจิทัล • ไฟล์ PDF สื่อการสอนและ Prompt สำเร็จรูป",
     "category": "ebooks",
     "categoryLabel": "E-Books",
@@ -1025,7 +1025,7 @@ export const COMMAND_MENU_ITEMS: CommandMenuItem[] = [
   },
   {
     "id": "eb-eb-car-03",
-    "title": "[EB-CAR-03] สูตรลับวิจัยในชั้นเรียน (CAR) 5 บท ฉบับจับมือทำ 3 วันเสร็จ",
+    "title": "คู่มือทำวิจัยในชั้นเรียน 5 บทด้วย AI — จบไวพร้อมโครงร่างก๊อปวางได้ทันที",
     "description": "หมวด: งานวิจัยในชั้นเรียน & ว.PA • ไฟล์ PDF สื่อการสอนและ Prompt สำเร็จรูป",
     "category": "ebooks",
     "categoryLabel": "E-Books",

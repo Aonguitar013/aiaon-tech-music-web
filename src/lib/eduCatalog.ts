@@ -36,7 +36,7 @@ export const EDU_CATALOG: EduSkuItem[] = [
     accent: "amber",
     characterNameTh: "น้องแซลมอน",
     characterNameEn: "Detective Salmon",
-    titleTh: "นักสืบสมองไวกับน้องแซลมอน — เล่ม 1",
+    titleTh: 'ชุดกิจกรรมไร้จอ "นักสืบสมองไว น้องแซลมอน" — ใบงานฝึกสมอง EF + Coding (3–6 ขวบ)',
     titleEn: "Detective Salmon's Brain & EF Booster — Level 1",
     subtitleTh:
       "ฝึกเชาวน์ปัญญาและ EF 5 ด้าน + โค้ดดิ้งไร้จอ + ซูโดกุภาพ 4×4 (32 หน้าเต็ม + เฉลยอัตโนมัติ)",
@@ -63,7 +63,7 @@ export const EDU_CATALOG: EduSkuItem[] = [
     accent: "rose",
     characterNameTh: "แม่ใหญ่ (มามี้)",
     characterNameEn: "Mama Mami",
-    titleTh: "ชุดสร้างวินัย & กิจวัตร 30 วันกับแม่ใหญ่ — เล่ม 1",
+    titleTh: 'ชุดใบงานสร้างวินัยและกิจวัตร 30 วัน "แม่ใหญ่" — เลิกบ่นลูกด้วยภารกิจสะสมดาว (3–6 ขวบ)',
     titleEn: "Mama Mami's 30-Day Routine & Star Reward Kit — Level 1",
     subtitleTh:
       "ครบ 5-in-1: บอร์ดเช้า-เย็น-ก่อนนอน + ตีนตุ๊กแก 24 การ์ด + ขวดโหล 20 ดาว + คูปอง 8 ใบ + มุมสงบใจ SEL (ขอบ 20mm)",
@@ -90,7 +90,7 @@ export const EDU_CATALOG: EduSkuItem[] = [
     accent: "pink",
     characterNameTh: "น้องชาบู",
     characterNameEn: "Shabu",
-    titleTh: "สมุด Busy Book ลีลามือ & สุขอนามัยกับน้องชาบู — เล่ม 1",
+    titleTh: 'สมุดกิจกรรมไร้จอ Busy Book "น้องชาบู" — ฝึกลีลามือ + สุขอนามัย 32 หน้า (3–6 ขวบ)',
     titleEn: "Shabu's Busy Book: Fine Motor, Matching & Hygiene — Level 1",
     subtitleTh:
       "ลีลามือเตรียมเขียน 6 หน้า + บอร์ดตีนตุ๊กแก 45 การ์ดติดป้ายหน้า + บอร์ดแปรงฟันไวท์บอร์ด P15 + ล้างมือ 6 ขั้น WHO (ขอบ 20mm)",
@@ -117,7 +117,7 @@ export const EDU_CATALOG: EduSkuItem[] = [
     accent: "fuchsia",
     characterNameTh: "น้องข้าวต้ม",
     characterNameEn: "Khao Tom",
-    titleTh: "สนุกกับจังหวะและโน้ตดนตรีกับน้องข้าวต้ม — เล่ม 1",
+    titleTh: 'ชุดกิจกรรมดนตรีไร้จอ "น้องข้าวต้ม" — ฝึกจังหวะและโน้ตดนตรี (+สแกนฟัง 6 เพลง · 3–6 ขวบ)',
     titleEn: "Khao Tom's Music & Rhythm Adventure — Level 1",
     subtitleTh:
       "สื่อดนตรีเด็กเล็ก Hybrid QR 32 หน้าเต็ม + 6 แทร็กเสียงจริง (70/95 BPM, เกมทายเสียงเครื่องดนตรี 8 ชนิด)",
@@ -198,7 +198,7 @@ export const EDU_CATALOG: EduSkuItem[] = [
     accent: "sky",
     characterNameTh: "น้องแซลมอน × น้องบ๊อบ × แม่ใหญ่",
     characterNameEn: "Salmon, Bob & Mama Mami",
-    titleTh: "ติวเข้มสอบเข้า ป.1 กับแก๊ง 6 แมว — Level 2",
+    titleTh: "ชุดใบงานเตรียมพร้อมเข้า ป.1 แบบไม่กดดันลูก (+เสียงจำลองสอบ 20 ข้อ · 5–6 ขวบ)",
     titleEn: "Grade 1 Entrance & Readiness Exam Prep — Level 2",
     subtitleTh:
       "ครบ 4 วิชาสอบเข้า ป.1 (คณิต, เชาวน์-บล็อก 3D, ภาษา, รอบตัว) + Mock Exam 20 ข้อ & OMR + เสียงอ่านโจทย์ QR (32 หน้าเต็ม)",
@@ -441,7 +441,7 @@ export const EDU_CATALOG: EduSkuItem[] = [
     accent: "teal",
     characterNameTh: "แก๊ง 6 แมวครบทีม (Tracing 40 หน้า)",
     characterNameEn: "All 6 Cats Squad (40-Page Tracing)",
-    titleTh: "สมุดคัดลายมือเส้นประแก๊ง 6 แมว: ก–ฮ, A–Z & 0–20 — 40 หน้า",
+    titleTh: "ชุดใบงานคัดลายมือ ก–ฮ, A–Z & 0–20 ไร้จอ 40 หน้า (+กระดานฝึกเขียนนิ้ว 3–6 ขวบ)",
     titleEn: "The 6 Cats Gentle Heart Tracing & Handwriting Workbook — 40 Pages",
     subtitleTh:
       "ลากเส้นพื้นฐาน 4 หน้า + คัด ก–ฮ ครบ 44 ตัว + A–Z + เลขอารบิก & เลขไทย 0–10 + ใบประกาศฯ + กระดานฝึกเขียนนิ้วบนจอฟรี!",

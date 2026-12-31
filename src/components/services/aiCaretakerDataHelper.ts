@@ -28,7 +28,7 @@ export interface AICaretakerPackageItem {
 export const AI_CARETAKER_PACKAGES_DATA: AICaretakerPackageItem[] = [
   {
     id: "sme-starter",
-    name: "SME AI Starter Care",
+    name: "บริการติดตั้ง AI แอดมิน LINE OA ตอบแชต-ตรวจสลิป-ปิดยอด 24 ชม. (เริ่ม 990฿/ด.) | AI-Care",
     tagline: "สำหรับร้านค้าขนาดเล็ก เริ่มต้นมีแอดมิน AI เฝ้าร้านและตรวจสลิป 24 ชม.",
     setupFee: 3900,
     setupFeeText: "3,900 ฿",

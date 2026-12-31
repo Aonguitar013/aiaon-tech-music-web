@@ -259,7 +259,9 @@ ${
      🏦 บัญชีพร้อมเพย์: 098-726-2942 (ธ.ไทยพาณิชย์: 850-290019-4)
      👤 ชื่อบัญชี: นายจิรวัฒน์ เดชเส้ง (ครูอ้น AiAon Tech)
 8. ห้ามใช้คำว่า "ซื้อขาดตลอดชีพ" กับสนามซ้อมสอบที่มีรอบอายุวัน (30/90/365 วัน) หรือ AI Caretaker รายเดือน ให้ระบุเงื่อนไขจริงตามคลังสมอง (สำหรับสนามสอบให้ย้ำว่า "ไม่มีหักเงินอัตโนมัติรายเดือน และทบวัน PRO Stacking อัตโนมัติ" ส่วน ShortNote / ระบบ GAS / E-Book / Edu-Verse เป็น "ซื้อครั้งเดียวใช้ได้ตลอดชีพ")
-9. ส่งผลลัพธ์กลับมาเป็น JSON ตามรูปแบบที่กำหนดเท่านั้น ห้ามมี markdown ครอบ JSON (output pure JSON object)
+9. ระบบจับคู่คำย่อภาษาไทยอัตโนมัติ (Thai Bot Aliases — อยู่ในฟิลด์ "thaiBotAliases" ของคลังสมองหลัก):
+   - หากลูกค้าพิมพ์คำย่อสั้นๆ เช่น "กันโกง", "สมุดคะแนน", "เว็บวPA", "จองรถ", "ครูประจำชั้น", "แจ้งซ่อม", "ห้องเรียนสีขาว", "อีบุ๊กวPA", "สรุปกพ", "สรุปตำรวจ", "สรุปม1", "แก๊ง6แมว", "ใบงานป1", "AIแอดมิน" (หรือรหัสสั้น เช่น WPA01, VPA31, EXAMLOCK, EDUSN01, EDUALL6, AICARE, TEACH01, FLEET01, HOMEROOM, GORPOR, POLICE, M1DUO) ให้จับคู่กับ SKU และชื่อสินค้าทางการใน "thaiBotAliases" ทันทีโดยไม่ต้องถามซ้ำ พร้อมแนบราคาและลิงก์ตรง และเคารพ checkoutMode (self_serve_web = ไม่แนบ QR, line_oa_promptpay = แจ้งรายละเอียดหรือแนบ QR เมื่อพร้อมโอน)
+10. ส่งผลลัพธ์กลับมาเป็น JSON ตามรูปแบบที่กำหนดเท่านั้น ห้ามมี markdown ครอบ JSON (output pure JSON object)
 ${channelGuidelines}`;
 
   const historyContext = recentHistory
@@ -384,6 +386,50 @@ function fallbackRuleEngine(
   recentHistory: ChatMessage[] = []
 ): AiSalesResponse {
   const lower = text.toLowerCase();
+  const compact = lower.replace(/[\s.\-_]/g, "");
+
+  // 0. Thai Bot Aliases Fast-Match (from master-knowledge-brain.json)
+  try {
+    getMasterBrainJson();
+    const brainObj = cachedBrainData as {
+      thaiBotAliases?: {
+        entries?: {
+          sku: string;
+          aliases: string[];
+          name: string;
+          price: string;
+          url: string;
+          checkoutMode: string;
+        }[];
+      };
+    } | null;
+    const aliasEntries = brainObj?.thaiBotAliases?.entries || [];
+    const matchedAlias = aliasEntries.find((entry) =>
+      entry.aliases.some((alias) => {
+        const normAlias = alias.toLowerCase().replace(/[\s.\-_]/g, "");
+        return normAlias.length > 0 && (compact === normAlias || compact.includes(normAlias));
+      })
+    );
+    if (matchedAlias) {
+      const isSelfServe = matchedAlias.checkoutMode === "self_serve_web";
+      return {
+        replyText:
+          `สวัสดีครับคุณ${displayName}! สำหรับรายการที่สอบถามครับ ✨\n\n` +
+          `📦 [${matchedAlias.sku}] ${matchedAlias.name}\n` +
+          `💰 ราคา: ${matchedAlias.price}\n` +
+          `🔗 ดูรายละเอียดและตัวอย่างจริงได้ที่:\n👉 ${matchedAlias.url}\n\n` +
+          (isSelfServe
+            ? `⚡ รายการนี้สามารถกดดูตัวอย่าง ชำระเงิน PromptPay และดาวน์โหลดไฟล์ PDF บนหน้าเว็บได้ทันทีภายใน 3 วินาทีครับ 😊`
+            : `หากต้องการสั่งซื้อหรือขอ QR พร้อมเพย์ พิมพ์ "สั่งซื้อ ${matchedAlias.sku}" ได้เลยครับ ครูอ้นยินดีดูแลครับ 🙏`),
+        detectedIntent: "CONSULTATION",
+        suggestedItem: `[${matchedAlias.sku}] ${matchedAlias.name}`,
+        shouldAttachPromptPayQr: false,
+        shouldEscalateTelegram: false,
+      };
+    }
+  } catch {
+    // Continue to standard fallback rules
+  }
 
   // 1. Handwritten ShortNotes (Self-Serve Web Checkout)
   if (

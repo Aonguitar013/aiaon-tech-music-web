@@ -966,7 +966,7 @@ export function EduHubClient() {
 
                 <div>
                   <h3 className="text-xl font-extrabold text-[#1E293B]">
-                    Boxset นิทานภาพแก๊ง 6 แมว ครบ 6 เล่ม (ST01–ST06)
+                    Boxset นิทานภาพสีน้ำ 2 ภาษา &ldquo;แก๊ง 6 แมว&rdquo; ครบ 6 เล่ม (+สแกนฟังเสียงเล่า ไร้จอ · 3–6 ขวบ)
                   </h3>
                   <div className="mt-2 flex items-baseline gap-2.5 flex-wrap">
                     <span className="text-4xl font-extrabold text-indigo-700">
@@ -1085,7 +1085,7 @@ export function EduHubClient() {
 
                 <div>
                   <h3 className="text-xl font-extrabold text-[#1E293B]">
-                    All-6 Complete Universe Bundle (แก๊ง 6 แมวครบทุกเล่ม!)
+                    Boxset กิจกรรมไร้จอ &ldquo;แก๊ง 6 แมว&rdquo; ครบ 6 ชุด — นิทาน 2 ภาษา + เพลง + ใบงานฝึก EF (3–6 ขวบ)
                   </h3>
                   <div className="mt-2 flex items-baseline gap-2.5 flex-wrap">
                     <span className="text-4xl font-extrabold text-amber-700">

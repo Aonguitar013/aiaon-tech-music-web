@@ -82,7 +82,7 @@ const LIVING_PREVIEW_SCENARIOS = [
     id: "vpa",
     tabLabel: "🏆 ปั้นประเด็นท้าทาย ว.PA",
     bookCode: "EB-PA-01",
-    bookName: "คัมภีร์ ว.PA ผ่านฉลุย 100%",
+    bookName: "คัมภีร์ ว.PA ฉบับสมบูรณ์ (PA 1/ส – DPA) — คู่มือยื่นวิทยฐานะ ค.ศ.2–4 ครบทุกขั้นตอน",
     price: 390,
     beforeTime: "นั่งร่างเอง 4–6 ชม.",
     beforePain: "คิดหัวข้อไม่ออก ไม่แน่ใจว่าเชื่อมโยง 8 ตัวชี้วัด ก.ค.ศ. ครบไหม กลัวกรรมการทักแก้",
@@ -95,7 +95,7 @@ const LIVING_PREVIEW_SCENARIOS = [
     id: "hots",
     tabLabel: "🤖 เสกแผน & ข้อสอบ HOTS",
     bookCode: "EB-AI-02",
-    bookName: "100 คำสั่ง AI ลับเสกงานครู",
+    bookName: "100 คำสั่ง AI ก๊อปวางลดงานครูใน 5 นาที (E-Book อ่านบนมือถือ)",
     price: 199,
     beforeTime: "เตรียมสอน 3–5 ชม.",
     beforePain: "แต่งโจทย์สถานการณ์แนว PISA ยาก ออกรูบริกส์ไม่ทัน แยกใบงานเด็กเก่ง-อ่อนไม่ไหว",
@@ -108,7 +108,7 @@ const LIVING_PREVIEW_SCENARIOS = [
     id: "car",
     tabLabel: "📝 วิจัยในชั้นเรียน 5 บท",
     bookCode: "EB-CAR-03",
-    bookName: "วิจัยในชั้นเรียน CAR 5 บท 3 วันเสร็จ",
+    bookName: "คู่มือทำวิจัยในชั้นเรียน 5 บทด้วย AI — จบไวพร้อมโครงร่างก๊อปวางได้ทันที",
     price: 350,
     beforeTime: "ค้างเป็นเดือน",
     beforePain: "งงบทที่ 3–4 เขียนสถิติ Mean / SD / E1-E2 ไม่คล่อง ไม่มีเวลาจัดรูปเล่มส่งฝ่ายวิชาการ",
@@ -229,7 +229,7 @@ export function EbooksCatalogView() {
     if (!isMobileDevice()) {
       e.preventDefault();
       openLineModal({
-        title: "แพ็กเกจเหมา 30 เล่มจบ (Ultimate Master Pack)",
+        title: "เหมาคลังห้องสมุด E-Book ครูครบ 30 เล่ม (เฉลี่ย 99฿/เล่ม · ใช้ได้ตลอดชีพ)",
         price: 2990,
         message:
           "สวัสดีครับครูอ้น สนใจสั่งซื้อเหมาแพ็กเกจ 30 เล่มจบ The All-in-One Thai Teacher Vault ราคาพิเศษ 2,990 บาท ครับ",

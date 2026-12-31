@@ -1,6 +1,6 @@
 {
   "version": "2026.12",
-  "lastUpdated": "2026-12-30T03:00:00.000Z",
+  "lastUpdated": "2026-12-31T19:40:00.000Z",
   "creator": {
     "name": "นายจิรวัฒน์ เดชเส้ง (ครูอ้น)",
     "brand": "AiAon Tech (ไอทีง่ายๆ สไตล์ iAon)",
@@ -306,7 +306,7 @@
         "slug": "gorporpro",
         "arenaName": "GorPorPro",
         "volumes": 3,
-        "title": "ชีตสรุปลายมือ ก.พ. ภาค ก ครบไตรภาคี 3 เล่ม (Vol.1 กฎหมาย 6 ฉบับ / Vol.2 คณิต-คิดวิเคราะห์ / Vol.3 ภาษาไทย+อังกฤษ)",
+        "title": "คัมภีร์ ShortNote สรุปลายมือ ก.พ. ภาค ก — ครบทุกวิชา + ชี้จุดหลอกกฎหมาย (PDF)",
         "url": "https://www.aiaon.tech/arenas/gorporpro/shortnote",
         "price": 49,
         "proPrice": 39,
@@ -314,46 +314,50 @@
           "SN-GORPOR-V1",
           "SN-GORPOR-V2",
           "SN-GORPOR-V3"
-        ]
+        ],
+        "sku": "SN-GORPOR-MEGA"
       },
       {
         "slug": "krurank",
         "arenaName": "KruRank",
         "volumes": 2,
-        "title": "ชีตสรุปลายมือ ครูผู้ช่วย สพฐ. ครบแพ็กคู่ 2 เล่ม (Vol.1 กฎหมายการศึกษา / Vol.2 วิชาการศึกษา+จรรยาบรรณ)",
+        "title": "คัมภีร์ ShortNote สรุปลายมือ สอบครูผู้ช่วย — กฎหมายการศึกษา + ชี้จุดหลอก พ.ร.บ.",
         "url": "https://www.aiaon.tech/arenas/krurank/shortnote",
         "price": 49,
         "proPrice": 39,
         "skus": [
           "SN-KRURANK-V1",
           "SN-KRURANK-V2"
-        ]
+        ],
+        "sku": "SN-KRURANK-DUO"
       },
       {
         "slug": "directorpro",
         "arenaName": "DirectorPro",
         "volumes": 2,
-        "title": "ชีตสรุปลายมือ รอง ผอ./ผอ.สถานศึกษา ครบแพ็กคู่ 2 เล่ม (Vol.1 กฎหมาย-OBEC / Vol.2 บริหาร 4 ฝ่าย-กรณีศึกษา)",
+        "title": "คัมภีร์ ShortNote สอบรอง ผอ./ผอ.สถานศึกษา — ครบ 4 หมวด ก.ค.ศ. + กรณีศึกษาภาวะผู้นำ",
         "url": "https://www.aiaon.tech/arenas/directorpro/shortnote",
         "price": 199,
         "proPrice": 179,
         "skus": [
           "SN-DIRECTOR-V1",
           "SN-DIRECTOR-V2"
-        ]
+        ],
+        "sku": "SN-DIRECTOR-DUO"
       },
       {
         "slug": "kurupro",
         "arenaName": "KuruPro",
         "volumes": 2,
-        "title": "ชีตสรุปลายมือ ใบประกอบวิชาชีพครู คุรุสภา ครบแพ็กคู่ 2 เล่ม (Vol.1 มาตรฐานวิชาชีพ / Vol.2 วิชาชีพครู-วัดผล-จรรยาบรรณ)",
+        "title": "คัมภีร์ ShortNote สรุปลายมือ สอบตั๋วครูคุรุสภา — มาตรฐานวิชาชีพ + วัดประเมินผล",
         "url": "https://www.aiaon.tech/arenas/kurupro/shortnote",
         "price": 49,
         "proPrice": 39,
         "skus": [
           "SN-KURUPRO-V1",
           "SN-KURUPRO-V2"
-        ]
+        ],
+        "sku": "SN-KURU-DUO"
       },
       {
         "slug": "sobtongtin",
@@ -372,27 +376,29 @@
         "slug": "policepro",
         "arenaName": "PolicePro",
         "volumes": 2,
-        "title": "ชีตสรุปลายมือ นายสิบตำรวจ นสต. ครบแพ็กคู่ 2 เล่ม (Vol.1 กฎหมาย นสต. / Vol.2 วิชาทั่วไป คณิต-ไทย-อังกฤษ-คอมฯ)",
+        "title": "ShortNote สรุปลายมือ สอบนายสิบตำรวจ (นสต.) — รวมจุดออกบ่อย + สูตรลัดพร้อมสอบ",
         "url": "https://www.aiaon.tech/arenas/policepro/shortnote",
         "price": 49,
         "proPrice": 39,
         "skus": [
           "SN-POLICE-V1",
           "SN-POLICE-V2"
-        ]
+        ],
+        "sku": "SN-POLICE-DUO"
       },
       {
         "slug": "icpro",
         "arenaName": "ICPro",
         "volumes": 2,
-        "title": "ชีตสรุปลายมือ IC Plain P1 ก.ล.ต. ครบแพ็กคู่ 2 เล่ม (Vol.1 กฎเกณฑ์-ผลิตภัณฑ์ / Vol.2 คำนวณผลตอบแทน-จรรยาบรรณ)",
+        "title": "คัมภีร์ ShortNote สรุปลายมือ สอบใบอนุญาต IC Plain (P1) — สูตรลัดคำนวณ + จุดออกบ่อย",
         "url": "https://www.aiaon.tech/arenas/icpro/shortnote",
         "price": 149,
         "proPrice": 129,
         "skus": [
           "SN-IC-V1",
           "SN-IC-V2"
-        ]
+        ],
+        "sku": "SN-ICPRO-DUO"
       },
       {
         "slug": "omsinpro",
@@ -411,40 +417,43 @@
         "slug": "m1pro",
         "arenaName": "M1Pro",
         "volumes": 2,
-        "title": "ชีตสรุปลายมือ สอบเข้า ม.1 ครบแพ็กคู่ 2 เล่ม (Vol.1 สรุป 5 วิชา / Vol.2 สูตรลัด+จุดหลอก Gifted)",
+        "title": "ShortNote สรุปลายมือ สอบเข้า ม.1 ร.ร.ดัง (ห้องพิเศษ/ทั่วไป) ภาพสีอ่านสนุก จำง่าย",
         "url": "https://www.aiaon.tech/arenas/m1pro/shortnote",
         "price": 49,
         "proPrice": 39,
         "skus": [
           "SN-M1-V1",
           "SN-M1-V2"
-        ]
+        ],
+        "sku": "SN-M1-DUO"
       },
       {
         "slug": "m4pro",
         "arenaName": "M4Pro",
         "volumes": 2,
-        "title": "ชีตสรุปลายมือ สอบเข้า ม.4 ครบแพ็กคู่ 2 เล่ม (Vol.1 สรุป 5 วิชา / Vol.2 สูตรลัด+จุดหลอกวิทย์-คณิต เตรียมอุดม)",
+        "title": "ShortNote สรุปลายมือ สอบเข้า ม.4 เตรียมอุดมฯ/ห้องพิเศษ — วิทย์-คณิต 4 สี + ชี้จุดหลอก",
         "url": "https://www.aiaon.tech/arenas/m4pro/shortnote",
         "price": 49,
         "proPrice": 39,
         "skus": [
           "SN-M4-V1",
           "SN-M4-V2"
-        ]
+        ],
+        "sku": "SN-M4-DUO"
       },
       {
         "slug": "tgatpro",
         "arenaName": "TGATPro",
         "volumes": 2,
-        "title": "ชีตสรุปลายมือ TGAT 1-2-3 ครบแพ็กคู่ 2 เล่ม (Vol.1 Cat Universe / Vol.2 สูตรลัด+จุดหลอก TGAT 1-2-3)",
+        "title": "ShortNote สรุปลายมือ TGAT 1–2–3 (TCAS70) — สูตรลัด + ชี้ 10 กับดักทำทัน 180 นาที",
         "url": "https://www.aiaon.tech/arenas/tgatpro/shortnote",
         "price": 49,
         "proPrice": 39,
         "skus": [
           "SN-TGAT-V1",
           "SN-TGAT-V2"
-        ]
+        ],
+        "sku": "SN-TGAT-DUO"
       }
     ]
   },
@@ -472,14 +481,18 @@
         "title": "Season 1 Boxset นิทานภาพสีน้ำแก๊ง 6 แมว ครบทั้ง 6 เล่ม (EDU-ST01 ถึง EDU-ST06 • HOME)",
         "price": 229,
         "regularPrice": 474,
-        "description": "ครบ 6 เล่ม 96 หน้า 12 ไฟล์ PDF สีเต็ม TH/EN + 6 เว็บเสียงเล่านิทาน TH/EN ฟรีไร้โฆษณา"
+        "description": "ครบ 6 เล่ม 96 หน้า 12 ไฟล์ PDF สีเต็ม TH/EN + 6 เว็บเสียงเล่านิทาน TH/EN ฟรีไร้โฆษณา",
+        "sku": "EDU-ST-BOX",
+        "name": "Boxset นิทานภาพสีน้ำ 2 ภาษา \"แก๊ง 6 แมว\" ครบ 6 เล่ม (+สแกนฟังเสียงเล่า ไร้จอ · 3–6 ขวบ)"
       },
       {
         "code": "EDU-ALL6-HOME",
         "title": "โปรเหมาครบจักรวาลใบงานแก๊ง 6 แมว 6 เล่ม (EF01 + RT01 + BB01 + MU01 + VL01 + AC01 • HOME)",
         "price": 329,
         "regularPrice": 554,
-        "description": "ครบ 192 หน้า 24 ไฟล์ PDF (TH/EN สี+ขาวดำ) พร้อมเว็บ QR เครื่องมือเสริมครบทั้ง 6 ชุด (CLASS 590฿ / SCHOOL 1,290฿)"
+        "description": "ครบ 192 หน้า 24 ไฟล์ PDF (TH/EN สี+ขาวดำ) พร้อมเว็บ QR เครื่องมือเสริมครบทั้ง 6 ชุด (CLASS 590฿ / SCHOOL 1,290฿)",
+        "sku": "EDU-ALL6",
+        "name": "Boxset กิจกรรมไร้จอ \"แก๊ง 6 แมว\" ครบ 6 ชุด — นิทาน 2 ภาษา + เพลง + ใบงานฝึก EF (3–6 ขวบ)"
       },
       {
         "code": "EDU-TRIO-HOME",
@@ -506,7 +519,7 @@
     "items": [
       {
         "sku": "EDU-EF01",
-        "title": "นักสืบสมองไวกับน้องแซลมอน เล่ม 1 (EF 5 ด้าน + โค้ดดิ้งไร้จอ + ซูโดกุภาพ)",
+        "title": "ชุดกิจกรรมไร้จอ \"นักสืบสมองไว น้องแซลมอน\" — ใบงานฝึกสมอง EF + Coding (3–6 ขวบ)",
         "character": "น้องแซลมอน",
         "age": "4–6 ปี",
         "pages": 32,
@@ -516,7 +529,7 @@
       },
       {
         "sku": "EDU-RT01",
-        "title": "ชุดสร้างวินัย & กิจวัตร 30 วันกับแม่ใหญ่ (บอร์ดกิจวัตร + 24 การ์ด + ขวดโหล 20 ดาว + SEL)",
+        "title": "ชุดใบงานสร้างวินัยและกิจวัตร 30 วัน \"แม่ใหญ่\" — เลิกบ่นลูกด้วยภารกิจสะสมดาว (3–6 ขวบ)",
         "character": "แม่ใหญ่",
         "age": "3–6 ปี",
         "pages": 32,
@@ -526,7 +539,7 @@
       },
       {
         "sku": "EDU-BB01",
-        "title": "สมุด Busy Book ลีลามือ & สุขอนามัยกับน้องชาบู (45 การ์ดตีนตุ๊กแก + แปรงฟัน + ล้างมือ WHO)",
+        "title": "สมุดกิจกรรมไร้จอ Busy Book \"น้องชาบู\" — ฝึกลีลามือ + สุขอนามัย 32 หน้า (3–6 ขวบ)",
         "character": "น้องชาบู",
         "age": "3–5 ปี",
         "pages": 32,
@@ -536,7 +549,7 @@
       },
       {
         "sku": "EDU-MU01",
-        "title": "สนุกกับจังหวะและโน้ตดนตรีกับน้องข้าวต้ม (+6 แทร็กเสียงจริง QR)",
+        "title": "ชุดกิจกรรมดนตรีไร้จอ \"น้องข้าวต้ม\" — ฝึกจังหวะและโน้ตดนตรี (+สแกนฟัง 6 เพลง · 3–6 ขวบ)",
         "character": "น้องข้าวต้ม",
         "age": "4–6 ปี",
         "pages": 32,
@@ -566,7 +579,7 @@
       },
       {
         "sku": "EDU-SN01",
-        "title": "ติวเข้มสอบเข้า ป.1 กับแก๊ง 6 แมว Level 2 (4 วิชา + Mock Exam 20 ข้อ + เสียงอ่านโจทย์ QR)",
+        "title": "ชุดใบงานเตรียมพร้อมเข้า ป.1 แบบไม่กดดันลูก (+เสียงจำลองสอบ 20 ข้อ · 5–6 ขวบ)",
         "character": "แก๊ง 6 แมว",
         "age": "5–7 ปี",
         "pages": 32,
@@ -656,7 +669,7 @@
       },
       {
         "sku": "EDU-TR01",
-        "title": "สมุดคัดลายมือเส้นประแก๊ง 6 แมว ก–ฮ, A–Z & 0–20 (40 หน้า + กระดานฝึกเขียนนิ้วบนจอฟรี)",
+        "title": "ชุดใบงานคัดลายมือ ก–ฮ, A–Z & 0–20 ไร้จอ 40 หน้า (+กระดานฝึกเขียนนิ้ว 3–6 ขวบ)",
         "character": "แก๊ง 6 แมว",
         "age": "3–6 ปี",
         "pages": 40,
@@ -747,12 +760,13 @@
     },
     {
       "code": "HOMEROOM-PRO",
-      "title": "แพ็กครูที่ปรึกษาครบวงจร (Homeroom Pro Pack — 3 ระบบ)",
+      "title": "แพ็กเหมาครูประจำชั้น All-in-One — เช็คชื่อ ระเบียบ ห้องเรียนสีขาวครบจบในชุดเดียว",
       "price": 1490,
       "regularPrice": 1870,
       "url": "https://www.aiaon.tech/bundles",
       "description": "มัดรวม 3 ระบบครูประจำชั้น: AONE01 (เช็คชื่อ & พฤติกรรม) + AONE03 (ตรวจเครื่องแต่งกาย) + AONE09 (ห้องเรียนสีขาว 4 ฝ่าย + เสกเล่มรายงาน 37 หน้า PDF)",
-      "targetAudience": "ครูประจำชั้น ป.1–ม.6, หัวหน้าระดับชั้น"
+      "targetAudience": "ครูประจำชั้น ป.1–ม.6, หัวหน้าระดับชั้น",
+      "sku": "PACK-HOMEROOM"
     },
     {
       "code": "ADMIN-SUITE",
@@ -774,16 +788,17 @@
     },
     {
       "code": "AIC01",
-      "title": "AI Caretaker ยามเฝ้าระบบ ตอบแชต & ตรวจสลิป 24 ชม.",
+      "title": "บริการติดตั้ง AI แอดมิน LINE OA ตอบแชต-ตรวจสลิป-ปิดยอด 24 ชม. (เริ่ม 990฿/ด.) | AI-Care",
       "price": 990,
       "billingCycle": "รายเดือน (วันละ 33 บาท)",
       "url": "https://www.aiaon.tech/ai-caretaker",
       "description": "ระบบ AI อัจฉริยะช่วยดูแลร้านค้า LINE OA / Facebook / IG ตอบคำถามลูกค้า ตรวจสลิปโอนเงินระดับธนาคาร (SlipOK) ป้องกันสลิปปลอม/ซ้ำ 100% ใน 2 วินาที แจ้งเตือนเจ้าของร้านเข้า Telegram ทันที (เริ่มต้น 990 ฿/เดือน • ค่าติดตั้งปกติ 5,900 ฿ / โปรเปิดตัว 3,900 ฿ — ไม่รวมค่า API ตามการใช้งานจริง)",
-      "targetAudience": "ร้านค้าออนไลน์, ธุรกิจ SME, สถาบันกวดวิชา, แอดมินเพจ"
+      "targetAudience": "ร้านค้าออนไลน์, ธุรกิจ SME, สถาบันกวดวิชา, แอดมินเพจ",
+      "sku": "AI-CARE-M"
     },
     {
       "code": "STK-24",
-      "title": "บริการรับออกแบบสติกเกอร์ LINE คาแรกเตอร์ครู 3D ครบวงจร โดยครูอ้น (แนะนำ 2 แพ็กเกจ: STK-08 990 ฿ / STK-24 VIP คละชุด 1,990 ฿)",
+      "title": "รับทำสติกเกอร์ LINE 3D ส่วนตัว 24 รูป (คละ 2–3 ชุด) — ครบพร้อมส่งตรวจ สำหรับครู/วิทยากร",
       "price": 1990,
       "regularPrice": 3490,
       "url": "https://www.aiaon.tech/line-stickers",
@@ -809,13 +824,14 @@
         },
         {
           "code": "STK-24",
-          "name": "Master Multi-Costume 24 Pack (24 แอ็กชัน คละชุดได้ 2-3 ชุด)",
+          "name": "รับทำสติกเกอร์ LINE 3D ส่วนตัว 24 รูป (คละ 2–3 ชุด) — ครบพร้อมส่งตรวจ สำหรับครู/วิทยากร",
           "price": 1990,
           "regularPrice": 3490,
           "deliveryDays": "3-4 วันทำการ",
           "description": "สติกเกอร์ชุดใหญ่ 24 ท่าทาง คละชุดข้าราชการ/ชุดวิชา/ชุดลำลองได้ + ดูแลขึ้น LINE STORE + ส่ง Gift ฟรี 2 ชุด + แถมไฟล์ PNG 24 รูป"
         }
-      ]
+      ],
+      "sku": "STK-24"
     },
     {
       "code": "VIP-SETUP",
@@ -857,7 +873,8 @@
         "แจ้งเตือนช่าง/แม่บ้านกดรับงาน-ปิดงานผ่าน Telegram 2 ทางแบบ Real-time",
         "แดชบอร์ดสถิติผู้บริหารและคลังวัสดุ ออกใบเสร็จเบิกงบโรงเรียนได้"
       ],
-      "instantDelivery": true
+      "instantDelivery": true,
+      "name": "ระบบแจ้งซ่อมอาคารสถานที่ผ่าน QR + แจ้งเตือนช่างอัตโนมัติ (โรงเรียน & SME)"
     },
     {
       "code": "AONA10",
@@ -869,7 +886,8 @@
         "แจ้งเตือนจุดค้างตรวจเข้า Telegram อัตโนมัติ และพิมพ์รายงาน PDF 1 คลิก",
         "ใช้ได้ทั้งโรงเรียน & องค์กร SME ออกใบเสร็จเบิกงบได้"
       ],
-      "instantDelivery": true
+      "instantDelivery": true,
+      "name": "ระบบตรวจงานแม่บ้านและสุขาภิบาล 3 เวลา ผ่าน QR (แจ้งเตือนเรียลไทม์)"
     },
     {
       "code": "AONA01",
@@ -979,7 +997,8 @@
         "ส่งแจ้งเตือนเข้า LINE Notify ผู้ปกครองอัตโนมัติ",
         "สรุปสถิติมาเรียน ขาด ลา มาสาย ลง Google Sheets"
       ],
-      "instantDelivery": true
+      "instantDelivery": true,
+      "name": "ระบบเช็คชื่อเข้าแถว + บันทึกพฤติกรรมนักเรียนอัตโนมัติ บน Google Sheets (ป.1–ม.6)"
     },
     {
       "code": "AONE02",
@@ -1004,7 +1023,8 @@
         "ออกรายงานสรุปสถิติความประพฤติ",
         "ระบบปลดสถานะแก้ตัวอัตโนมัติ"
       ],
-      "instantDelivery": true
+      "instantDelivery": true,
+      "name": "ระบบตรวจระเบียบและเครื่องแต่งกายนักเรียนบนมือถือ (สรุปสถิติอัตโนมัติ)"
     },
     {
       "code": "AONE04",
@@ -1076,7 +1096,8 @@
         "ระบบสร้างเล่มรายงาน 37 หน้า Google Docs & PDF อัตโนมัติในคลิกเดียว",
         "ประหยัดเวลาครูที่ปรึกษามากกว่า 20 ชั่วโมง"
       ],
-      "instantDelivery": true
+      "instantDelivery": true,
+      "name": "ระบบห้องเรียนสีขาว 4 ฝ่าย — สรุปผลออกเล่มรายงาน 37 หน้า PDF อัตโนมัติ"
     },
     {
       "code": "AONE10",
@@ -1230,7 +1251,9 @@
         "title": "เหมาคลัง E-Book ครบ 30 เล่ม (ห้องสมุดดิจิทัล)",
         "price": 2990,
         "regularPrice": 9150,
-        "description": "เฉลี่ยเล่มละ 99฿ ใช้ได้ทั้งโรงเรียน ประหยัดกว่า 67%"
+        "description": "เฉลี่ยเล่มละ 99฿ ใช้ได้ทั้งโรงเรียน ประหยัดกว่า 67%",
+        "sku": "EB-ALL30",
+        "name": "เหมาคลังห้องสมุด E-Book ครูครบ 30 เล่ม (เฉลี่ย 99฿/เล่ม · ใช้ได้ตลอดชีพ)"
       }
     ],
     "masterySeries": {
@@ -1269,12 +1292,14 @@
           "price": 199,
           "regularPrice": 490
         }
-      ]
+      ],
+      "boxsetSku": "EB-TM-BOX",
+      "boxsetTitle": "Boxset คู่มือครูยุค AI ครบ 5 เล่ม (เฉลี่ย 118฿/เล่ม) — สอน ออกข้อสอบ ว.PA วิจัย จบในชุดเดียว"
     },
     "flagshipNewRelease": {
       "code": "VPA-VOL3",
       "catalogId": "EB-VPA-31",
-      "title": "ว.PA Mastery Vol.3 — คัมภีร์ ว.PA & AI ฉบับสมบูรณ์ (33 หน้า A4 พรีเมียม + 24 Super Prompts)",
+      "title": "คู่มือใช้ AI ทำ ว.PA ฉบับจับมือทำ + 24 คำสั่งก๊อปวางได้ทันที (E-Book เล่ม 3)",
       "price": 199,
       "regularPrice": 390,
       "url": "https://www.aiaon.tech/ebooks/EB-VPA-31",
@@ -1285,7 +1310,7 @@
     {
       "rank": 1,
       "code": "EB-PA-01",
-      "title": "คัมภีร์ ว.PA ผ่านฉลุย 100% ฉบับครูชำนาญการพิเศษ & เชี่ยวชาญ",
+      "title": "คัมภีร์ ว.PA ฉบับสมบูรณ์ (PA 1/ส – DPA) — คู่มือยื่นวิทยฐานะ ค.ศ.2–4 ครบทุกขั้นตอน",
       "category": "ความก้าวหน้าทางวิชาชีพ & ว.PA",
       "price": 390,
       "regularPrice": 790,
@@ -1300,7 +1325,7 @@
     {
       "rank": 2,
       "code": "EB-AI-02",
-      "title": "100 คำสั่ง AI ลับ เสกงานครูเสร็จใน 5 นาที",
+      "title": "100 คำสั่ง AI ก๊อปวางลดงานครูใน 5 นาที (E-Book อ่านบนมือถือ)",
       "category": "นวัตกรรม AI & การศึกษาดิจิทัล",
       "price": 199,
       "regularPrice": 590,
@@ -1315,7 +1340,7 @@
     {
       "rank": 3,
       "code": "EB-CAR-03",
-      "title": "สูตรลับวิจัยในชั้นเรียน (CAR) 5 บท ฉบับจับมือทำ 3 วันเสร็จ",
+      "title": "คู่มือทำวิจัยในชั้นเรียน 5 บทด้วย AI — จบไวพร้อมโครงร่างก๊อปวางได้ทันที",
       "category": "งานวิจัยในชั้นเรียน & ว.PA",
       "price": 350,
       "regularPrice": 690,
@@ -1964,7 +1989,7 @@
       {
         "sku": "SCH-WPA-01",
         "wave": 1,
-        "title": "Interactive ว.PA Web Presentation Deck (สไลด์ประเมิน ว.PA แบบเว็บโค้ด)",
+        "title": "เว็บพอร์ตนำเสนอประเมิน ว.PA สำเร็จรูป (แก้ข้อมูลง่าย ไม่ต้องเขียนโค้ด)",
         "diyPriceTHB": 490,
         "vipPriceTHB": 1590,
         "pages": [
@@ -1976,7 +2001,7 @@
       {
         "sku": "SCH-GEAR-01",
         "wave": 1,
-        "title": "ระบบยืม-คืนเครื่องดนตรี & คลังอุปกรณ์อัจฉริยะ (GAS)",
+        "title": "ระบบยืม-คืนคลังอุปกรณ์โรงเรียน (โสตฯ/วิทย์/ดนตรี/กีฬา) สแกน QR ถ่ายรูปอัตโนมัติ",
         "diyPriceTHB": 590,
         "vipPriceTHB": 1990,
         "pages": [
@@ -2000,7 +2025,7 @@
       {
         "sku": "SCH-HUB-01",
         "wave": 1,
-        "title": "School Mission Portal + Facebook Knowledge Hub + Google Sites Widgets",
+        "title": "เว็บศูนย์รวมงานโรงเรียนและคลังความรู้ครู บน Google Sites (พร้อมใช้ ไม่มีรายเดือน)",
         "diyPriceTHB": 690,
         "vipPriceTHB": 2290,
         "pages": [
@@ -2012,7 +2037,7 @@
       {
         "sku": "SCH-FLEET-01",
         "wave": 2,
-        "title": "Smart School Fleet & Maintenance Suite (ชุดยานพาหนะ+แจ้งซ่อม 4 ระบบ)",
+        "title": "ระบบจองรถส่วนกลางโรงเรียน กันคิวชน + แจ้งเตือนอัตโนมัติ | School Fleet",
         "diyPriceTHB": 1490,
         "vipPriceTHB": 4900,
         "pages": [
@@ -2024,7 +2049,7 @@
       {
         "sku": "SCH-TEACH-01",
         "wave": 2,
-        "title": "Smart Teaching OS & พอร์ทัลคุมการสอน 20 คาบ",
+        "title": "ระบบเช็คชื่อและตัดเกรดอัตโนมัติ ครบ 20 คาบ บน Google Sheets (ใช้ได้ทุกเทอม)",
         "diyPriceTHB": 790,
         "vipPriceTHB": 2490,
         "pages": [
@@ -2047,7 +2072,7 @@
       {
         "sku": "SCH-EXAMLOCK-01",
         "wave": 5,
-        "title": "Smart OMR Exam Lock — ห้องสอบออนไลน์ 2B ป้องกันสลับหน้าจอ & บล็อกแบ่งจอ Android (🎁 แจกฟรีของขวัญปีใหม่ 2570)",
+        "title": "ระบบห้องสอบออนไลน์กันโกง ล็อกจอกันสลับแท็บ ตรวจคะแนนอัตโนมัติ | Exam Lock",
         "diyPriceTHB": 0,
         "vipPriceTHB": 990,
         "pages": [
@@ -2195,6 +2220,174 @@
           "/services"
         ],
         "tagline": "ชุดเครื่องมือวิศวกรรมข้อมูลกีฬาเชิงปริมาณ 30+ โมดูล พร้อม Swarm Intelligence และพอร์ตจำลอง Paper-Trading ครบจบในแพ็กเดียว"
+      }
+    ]
+  },
+  "thaiBotAliases": {
+    "description": "ตารางคำย่อภาษาไทยและรหัสสั้น (Thai Bot Aliases) สำหรับลูกค้าพิมพ์ใน LINE OA @deu6776s — เมื่อลูกค้าพิมพ์คำใดคำหนึ่งใน aliases ให้บอทจับคู่ SKU และชื่อสินค้าทางการ High-CTR ทันทีโดยไม่ต้องถามซ้ำ",
+    "entries": [
+      {
+        "sku": "SCH-WPA-01",
+        "aliases": [
+          "เว็บวPA",
+          "เว็บว.PA",
+          "WPA01"
+        ],
+        "name": "เว็บพอร์ตนำเสนอประเมิน ว.PA สำเร็จรูป (แก้ข้อมูลง่าย ไม่ต้องเขียนโค้ด)",
+        "price": "DIY 490฿ / VIP Setup 1,590฿",
+        "url": "https://www.aiaon.tech/systems/SCH-WPA-01",
+        "checkoutMode": "line_oa_promptpay"
+      },
+      {
+        "sku": "EB-VPA-31",
+        "aliases": [
+          "อีบุ๊กวPA",
+          "อีบุ๊ควPA",
+          "VPA31",
+          "VPA-VOL3"
+        ],
+        "name": "คู่มือใช้ AI ทำ ว.PA ฉบับจับมือทำ + 24 คำสั่งก๊อปวางได้ทันที (E-Book เล่ม 3)",
+        "price": "199฿",
+        "url": "https://www.aiaon.tech/ebooks/EB-VPA-31",
+        "checkoutMode": "line_oa_promptpay"
+      },
+      {
+        "sku": "SCH-EXAMLOCK-01",
+        "aliases": [
+          "กันโกง",
+          "ห้องสอบกันโกง",
+          "EXAMLOCK"
+        ],
+        "name": "ระบบห้องสอบออนไลน์กันโกง ล็อกจอกันสลับแท็บ ตรวจคะแนนอัตโนมัติ | Exam Lock",
+        "price": "DIY ฟรี 0฿ / VIP Setup 990฿",
+        "url": "https://www.aiaon.tech/systems/SCH-EXAMLOCK-01",
+        "checkoutMode": "line_oa_promptpay"
+      },
+      {
+        "sku": "EDU-SN01",
+        "aliases": [
+          "ใบงานป1",
+          "ใบงานป.1",
+          "EDUSN01"
+        ],
+        "name": "ชุดใบงานเตรียมพร้อมเข้า ป.1 แบบไม่กดดันลูก (+เสียงจำลองสอบ 20 ข้อ · 5–6 ขวบ)",
+        "price": "HOME 129฿ / CLASS 249฿",
+        "url": "https://www.aiaon.tech/edu/sn01",
+        "checkoutMode": "line_oa_promptpay"
+      },
+      {
+        "sku": "EDU-ALL6",
+        "aliases": [
+          "แก๊ง6แมว",
+          "แก๊ง 6 แมว",
+          "EDUALL6"
+        ],
+        "name": "Boxset กิจกรรมไร้จอ \"แก๊ง 6 แมว\" ครบ 6 ชุด — นิทาน 2 ภาษา + เพลง + ใบงานฝึก EF (3–6 ขวบ)",
+        "price": "HOME 329฿ / CLASS 590฿",
+        "url": "https://www.aiaon.tech/edu",
+        "checkoutMode": "line_oa_promptpay"
+      },
+      {
+        "sku": "AI-CARE-M",
+        "aliases": [
+          "AIแอดมิน",
+          "เอไอแอดมิน",
+          "AICARE"
+        ],
+        "name": "บริการติดตั้ง AI แอดมิน LINE OA ตอบแชต-ตรวจสลิป-ปิดยอด 24 ชม. (เริ่ม 990฿/ด.) | AI-Care",
+        "price": "เริ่ม 990฿/เดือน (ค่าติดตั้ง 3,900฿)",
+        "url": "https://www.aiaon.tech/ai-caretaker",
+        "checkoutMode": "line_oa_promptpay"
+      },
+      {
+        "sku": "SCH-TEACH-01",
+        "aliases": [
+          "สมุดคะแนน",
+          "TEACH01"
+        ],
+        "name": "ระบบเช็คชื่อและตัดเกรดอัตโนมัติ ครบ 20 คาบ บน Google Sheets (ใช้ได้ทุกเทอม)",
+        "price": "DIY 790฿ / VIP Setup 2,490฿",
+        "url": "https://www.aiaon.tech/systems/SCH-TEACH-01",
+        "checkoutMode": "line_oa_promptpay"
+      },
+      {
+        "sku": "SCH-FLEET-01",
+        "aliases": [
+          "จองรถ",
+          "FLEET01"
+        ],
+        "name": "ระบบจองรถส่วนกลางโรงเรียน กันคิวชน + แจ้งเตือนอัตโนมัติ | School Fleet",
+        "price": "DIY 990฿ / VIP Setup 2,990฿",
+        "url": "https://www.aiaon.tech/systems/SCH-FLEET-01",
+        "checkoutMode": "line_oa_promptpay"
+      },
+      {
+        "sku": "PACK-HOMEROOM",
+        "aliases": [
+          "ครูประจำชั้น",
+          "HOMEROOM"
+        ],
+        "name": "แพ็กเหมาครูประจำชั้น All-in-One — เช็คชื่อ ระเบียบ ห้องเรียนสีขาวครบจบในชุดเดียว",
+        "price": "1,490฿",
+        "url": "https://www.aiaon.tech/bundles",
+        "checkoutMode": "line_oa_promptpay"
+      },
+      {
+        "sku": "AONA09",
+        "aliases": [
+          "แจ้งซ่อม",
+          "AONA09"
+        ],
+        "name": "ระบบแจ้งซ่อมอาคารสถานที่ผ่าน QR + แจ้งเตือนช่างอัตโนมัติ (โรงเรียน & SME)",
+        "price": "690฿",
+        "url": "https://www.aiaon.tech/digital-vault",
+        "checkoutMode": "line_oa_promptpay"
+      },
+      {
+        "sku": "AONE09",
+        "aliases": [
+          "ห้องเรียนสีขาว",
+          "AONE09"
+        ],
+        "name": "ระบบห้องเรียนสีขาว 4 ฝ่าย — สรุปผลออกเล่มรายงาน 37 หน้า PDF อัตโนมัติ",
+        "price": "990฿",
+        "url": "https://www.aiaon.tech/digital-vault",
+        "checkoutMode": "line_oa_promptpay"
+      },
+      {
+        "sku": "SN-GORPOR-MEGA",
+        "aliases": [
+          "สรุปกพ",
+          "สรุปก.พ.",
+          "GORPOR"
+        ],
+        "name": "คัมภีร์ ShortNote สรุปลายมือ ก.พ. ภาค ก — ครบทุกวิชา + ชี้จุดหลอกกฎหมาย (PDF)",
+        "price": "เล่มละ 49฿ (PRO 39฿) • จ่ายและโหลด PDF บนเว็บทันทีใน 3 วินาที",
+        "url": "https://www.aiaon.tech/arenas/gorporpro/shortnote",
+        "checkoutMode": "self_serve_web"
+      },
+      {
+        "sku": "SN-POLICE-DUO",
+        "aliases": [
+          "สรุปตำรวจ",
+          "POLICE"
+        ],
+        "name": "ShortNote สรุปลายมือ สอบนายสิบตำรวจ (นสต.) — รวมจุดออกบ่อย + สูตรลัดพร้อมสอบ",
+        "price": "เล่มละ 49฿ (PRO 39฿) • จ่ายและโหลด PDF บนเว็บทันทีใน 3 วินาที",
+        "url": "https://www.aiaon.tech/arenas/policepro/shortnote",
+        "checkoutMode": "self_serve_web"
+      },
+      {
+        "sku": "SN-M1-DUO",
+        "aliases": [
+          "สรุปม1",
+          "สรุปม.1",
+          "M1DUO"
+        ],
+        "name": "ShortNote สรุปลายมือ สอบเข้า ม.1 ร.ร.ดัง (ห้องพิเศษ/ทั่วไป) ภาพสีอ่านสนุก จำง่าย",
+        "price": "เล่มละ 49฿ (PRO 39฿) • จ่ายและโหลด PDF บนเว็บทันทีใน 3 วินาที",
+        "url": "https://www.aiaon.tech/arenas/m1pro/shortnote",
+        "checkoutMode": "self_serve_web"
       }
     ]
   }
