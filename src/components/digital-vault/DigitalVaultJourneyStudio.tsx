@@ -67,9 +67,9 @@ const PAIN_SCENARIOS: PainScenario[] = [
     painTitle: "แจ้งซ่อมช้า ตามช่างไม่เจอ",
     painSub: "ของพังในห้องเรียน แจ้งไลน์กลุ่มแล้วตกหล่น ไม่รู้ซ่อมหรือยัง",
     timeSaved: "ลดเวลาตามงาน 90%",
-    systemShortName: "ระบบแจ้งซ่อม & อาคารสถานที่อัจฉริยะ",
+    systemShortName: "ระบบแจ้งซ่อมอาคารสถานที่ผ่าน QR + แจ้งเตือนช่างอัตโนมัติ (โรงเรียน & SME)",
     fallbackTitle:
-      "AONA09: ระบบแจ้งซ่อม & อาคารสถานที่อัจฉริยะ (เชื่อม Telegram 2 ทาง + QR ประจำห้อง)",
+      "AONA09: ระบบแจ้งซ่อมอาคารสถานที่ผ่าน QR + แจ้งเตือนช่างอัตโนมัติ (โรงเรียน & SME) (เชื่อม Telegram 2 ทาง)",
     fallbackPrice: "690 ฿",
     vipPrice: "+350 ฿",
     mockupImage: "/images/mockups/aona09_repair_telegram_mockup.jpg",
@@ -99,9 +99,9 @@ const PAIN_SCENARIOS: PainScenario[] = [
     painTitle: "ตรวจงานแม่บ้าน-ห้องน้ำไม่ทั่วถึง",
     painSub: "ใบเซ็นกระดาษหน้าห้องน้ำเปียกน้ำ ไม่รู้จุดไหนยังไม่ตรวจ",
     timeSaved: "เช็กครบ 3 เวลา 100%",
-    systemShortName: "ระบบตรวจสุขาภิบาล & งานแม่บ้าน 3 เวลา",
+    systemShortName: "ระบบตรวจงานแม่บ้านและสุขาภิบาล 3 เวลา ผ่าน QR (แจ้งเตือนเรียลไทม์)",
     fallbackTitle:
-      "AONA10: ระบบตรวจสุขาภิบาล & รายงานงานแม่บ้าน 3 เวลา (QR Matrix + แจ้งเตือน Telegram)",
+      "AONA10: ระบบตรวจงานแม่บ้านและสุขาภิบาล 3 เวลา ผ่าน QR (แจ้งเตือนเรียลไทม์) (QR Matrix + Telegram)",
     fallbackPrice: "590 ฿",
     vipPrice: "+350 ฿",
     mockupImage: "/images/mockups/aona10_hygiene_matrix_mockup.jpg",

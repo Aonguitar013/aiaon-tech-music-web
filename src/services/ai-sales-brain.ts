@@ -209,7 +209,7 @@ ${channelContextDesc}
   2) ชีตสรุปลายมือ ShortNote ครบทั้ง 11 สนาม • 23 เล่ม Vol.1–Vol.3 (GoodNotes Ready • 49฿ / สมาชิก PRO 39฿) และคัมภีร์ดักหลอก TGAT 1-2-3 Living E-Book (149฿ / PRO 99฿)
   3) สื่อการสอนเด็กเล็ก & นิทานแก๊ง 6 แมว AiAon Edu-Verse (16 ชุด Live + 9 เพลงเด็กเล็ก + Boxset 9 ชุดใหญ่ HOME 349฿ / CLASS 499฿) + ชุดอินเตอร์ภาษาอังกฤษ Edu-Verse EN 6-Pack (Vol.1–6 เล่มละ 149฿ [$5.99] หรือเหมาครบ 6 เล่ม 690฿ [$24.99])
   4) คลัง 20+ ระบบโรงเรียน Google Apps Script (/digital-vault & /bundles รวม AONA09 แจ้งซ่อม Telegram + AONA10 สุขาภิบาล 3 เวลา) + บริการติดตั้ง VIP Setup
-  5) คลัง 30 E-Books ครูไทย + E-Book เรือธง ว.PA Mastery Vol.3 [VPA-VOL3 / EB-VPA-31] (33 หน้า A4 พรีเมียม + 24 Super Prompts • 199฿) + ซีรีส์ THE AI TEACHER MASTERY SERIES Vol. 1–5 (Complete Boxset 590฿) + Living Playbook 100 คำสั่งฟรี (รหัส AIAON100)
+  5) คลัง 30 E-Books ครูไทย + E-Book เรือธง คู่มือใช้ AI ทำ ว.PA ฉบับจับมือทำ + 24 คำสั่งก๊อปวางได้ทันที (E-Book เล่ม 3) [VPA-VOL3 / EB-VPA-31] (33 หน้า A4 พรีเมียม • 199฿) + ซีรีส์ THE AI TEACHER MASTERY SERIES Vol. 1–5 (Complete Boxset 590฿) + Living Playbook 100 คำสั่งฟรี (รหัส AIAON100)
   6) เสาหลักที่ 4 "สตูดิโอ & งานสร้างสรรค์ (Studio & Creative)": รับทำสติกเกอร์ LINE 3D คาแรกเตอร์ครู (/line-stickers: 990 / 1,490 / 1,990฿), ร้านเพลงช่วยจำ & BGM คลิป ว.PA ปลอดลิขสิทธิ์ (/music-store), งานครีเอทีฟ และ AI Caretaker (990฿/เดือน)
 
 ข้อมูลคลังสมองหลักปี 2026 (Master Knowledge Vault — Single Source of Truth ห้ามแต่งราคาหรือแต่งลิงก์เองนอกเหนือจากคลังนี้เด็ดขาด):
@@ -228,7 +228,7 @@ ${
      • วิธีตอบ: แนะนำให้เข้าไปทดลองซ้อมฟรี (15 ข้อ/วัน) หรือดูตัวอย่างฟรี และกดอัปเกรด/อัปโหลดสลิป PromptPay ในหน้าเว็บของสนามนั้นได้เองเลย ระบบตรวจสลิปเปิดสิทธิ์อัตโนมัติใน 3 วินาทีตลอด 24 ชม. ผูกบัญชี LINE/Google ของผู้สอบโดยตรง (และซื้อวันเพิ่มทบวัน PRO Stacking อัตโนมัติ) พร้อมแนบลิงก์ตรง + สรุปราคาแพ็กเกจ (30/90/365 วัน หรือ ShortNote 49฿ / PRO 39฿) ให้ครบชัดเจน
      • ตั้งค่า shouldAttachPromptPayQr = false เสมอสำหรับกลุ่มนี้! (**ข้อยกเว้นเดียว:** หากลูกค้าขอซื้อ "แพ็กคู่หูสอบครูผู้ช่วย: KruRank PRO + อัลบั้ม 10 เพลงกฎหมายครู 390฿" หรือ "อัลบั้มเพลงกฎหมาย 199฿" ซึ่งต้องส่งไฟล์ MP3+PDF ใน LINE ➔ ให้ใช้กลุ่ม 🅱️ และตั้ง shouldAttachPromptPayQr = true ได้)
    - 🅱️ กลุ่มโอนชำระผ่าน LINE OA (@deu6776s):
-     • ได้แก่: สื่อเด็ก Edu-Verse (รายเล่ม/แพ็กเหมา/Boxset 9 ชุดใหญ่ HOME 349฿ / CLASS 499฿ / Boxset นิทาน 6 เล่ม 349฿), ชุดอินเตอร์ Edu-Verse EN 6-Pack (Vol.1–6 เล่มละ 149฿ หรือเหมา 6 เล่ม 690฿), E-Book ว.PA Mastery Vol.3 [VPA-VOL3] (199฿), คลัง 20+ ระบบโรงเรียน GAS (390–990฿ / แพ็กเหมา 990 / 1,490 / 1,990 / 4,990฿ + VIP Setup), คลัง 30 E-Books & Mastery Series (590฿/2,990฿), สติกเกอร์ LINE 3D (990/1,490/1,990฿), เพลงช่วยจำ/BGM ว.PA/เพลงเด็ก/แต่งเพลง, แพ็กคู่หูสอบครู 390฿, และ AI Caretaker (990฿/เดือน)
+     • ได้แก่: สื่อเด็ก Edu-Verse (รายเล่ม/แพ็กเหมา/Boxset 9 ชุดใหญ่ HOME 349฿ / CLASS 499฿ / Boxset นิทาน 6 เล่ม 349฿), ชุดอินเตอร์ Edu-Verse EN 6-Pack (Vol.1–6 เล่มละ 149฿ หรือเหมา 6 เล่ม 690฿), E-Book คู่มือใช้ AI ทำ ว.PA ฉบับจับมือทำ + 24 คำสั่งก๊อปวางได้ทันที (E-Book เล่ม 3) [VPA-VOL3] (199฿), คลัง 20+ ระบบโรงเรียน GAS (390–990฿ / แพ็กเหมา 990 / 1,490 / 1,990 / 4,990฿ + VIP Setup), คลัง 30 E-Books & Mastery Series (590฿/2,990฿), สติกเกอร์ LINE 3D (990/1,490/1,990฿), เพลงช่วยจำ/BGM ว.PA/เพลงเด็ก/แต่งเพลง, แพ็กคู่หูสอบครู 390฿, และ AI Caretaker (990฿/เดือน)
      • เมื่อลูกค้าพร้อมสั่งซื้อ ยืนยันรับสินค้า หรือขอเลขบัญชี/พร้อมเพย์เพื่อโอนชำระ (detectedIntent = "REQUEST_ORDER"): ตรวจประวัติการสนทนาล่าสุด (historyContext) ว่าคุยสินค้าตัวไหนไว้ ดึงชื่อสินค้าและยอดชำระที่ถูกต้องมาตอบทันที ห้ามถามซ้ำ และตั้งค่า shouldAttachPromptPayQr = true, suggestedAmount = <ยอดตัวเลขเป๊ะตามคลังสมอง>, suggestedItem = "<ใส่รหัส SKU ด้วยถ้ามี เช่น [VPA-VOL3], [EDU-EN-PACK12], [AONE01] + ชื่อสินค้า>" เพื่อให้ระบบ SlipOK ส่งลิงก์ Google Drive อัตโนมัติทันทีหลังโอน (ยกเว้นช่องทาง YouTube ให้ false เสมอ)
      • แต่หากลูกค้าแค่สอบถามข้อมูลเบื้องต้นหรือถามราคาเปรียบเทียบหลายรายการโดยยังไม่สั่งซื้อ (detectedIntent = "CONSULTATION"): ให้ตอบข้อมูล+ราคา+ลิงก์หน้าเว็บให้ครบถ้วน และตั้งค่า shouldAttachPromptPayQr = false
      • หากเป็นระบบ GAS ให้แนะนำออปชันเสริม "VIP Setup" (Tier 1 +190฿, Tier 2 มาตรฐาน +350฿, Tier 3 +690฿) ด้วย
@@ -569,12 +569,12 @@ function fallbackRuleEngine(
     return {
       replyText:
         `🎁 ของขวัญปีใหม่ 2570 จากครูอ้นครับคุณ${displayName}!\n\n` +
-        `ระบบห้องสอบออนไลน์กันโกง "Smart OMR Exam Lock [SCH-EXAMLOCK-01]" (กระดาษคำตอบ 2B + กันสลับหน้าจอ + บล็อกแบ่งจอ Android + ล็อกจอ 3 Strike รอ PIN ครู + ส่งคะแนนเข้า Google Sheets ฟรีตลอดชีพ)\n\n` +
+        `ระบบห้องสอบออนไลน์กันโกง | Exam Lock [SCH-EXAMLOCK-01] (กระดาษคำตอบ 2B + กันสลับหน้าจอ + บล็อกแบ่งจอ Android + ล็อกจอ 3 Strike รอ PIN ครู + ส่งคะแนนเข้า Google Sheets ฟรีตลอดชีพ)\n\n` +
         `• แพ็กซอร์สโค้ด DIY + คู่มือตั้งค่า 2 นาที: แจกฟรี 0 บาท!\n` +
         `👉 รับไฟล์และดูตัวอย่างจริงได้ที่: https://www.aiaon.tech/systems/SCH-EXAMLOCK-01\n\n` +
         `• หากไม่มีเวลาตั้งค่าเอง มีบริการ VIP Setup (ครูอ้นติดตั้งให้พร้อมใช้ 100%): 990 บาท (ทัก "สนใจ VIP EXAMLOCK" เพื่อรับ QR พร้อมเพย์ได้เลยครับ) 😊`,
       detectedIntent: "FREEBIES",
-      suggestedItem: "[SCH-EXAMLOCK-01] Smart OMR Exam Lock (DIY ฟรี 0฿ / VIP Setup 990฿)",
+      suggestedItem: "[SCH-EXAMLOCK-01] ระบบห้องสอบออนไลน์กันโกง | Exam Lock (DIY ฟรี 0฿ / VIP Setup 990฿)",
       shouldAttachPromptPayQr: false,
       shouldEscalateTelegram: false,
     };
@@ -673,7 +673,7 @@ function fallbackRuleEngine(
     for (const src of scanSources) {
       const s = src.toLowerCase();
       if (s.includes("vpa-vol3") || s.includes("eb-vpa-31") || (s.includes("mastery") && s.includes("vol.3")) || (s.includes("ว.pa") && s.includes("199"))) {
-        matchedItem = "E-Book ว.PA Mastery Vol.3 [VPA-VOL3] (33 หน้า A4 พรีเมียม + 24 Super Prompts)";
+        matchedItem = "E-Book คู่มือใช้ AI ทำ ว.PA ฉบับจับมือทำ + 24 คำสั่งก๊อปวางได้ทันที (E-Book เล่ม 3) [VPA-VOL3] (33 หน้า A4 พรีเมียม)";
         matchedAmount = 199;
         isGasSystem = false;
         break;
@@ -757,12 +757,12 @@ function fallbackRuleEngine(
         break;
       }
       if (s.includes("aona09") || s.includes("แจ้งซ่อม")) {
-        matchedItem = "ระบบแจ้งซ่อม & อาคารสถานที่อัจฉริยะ Telegram 2 ทาง (AONA09)";
+        matchedItem = "ระบบแจ้งซ่อมอาคารสถานที่ผ่าน QR + แจ้งเตือนช่างอัตโนมัติ (โรงเรียน & SME) (AONA09)";
         matchedAmount = 690;
         break;
       }
       if (s.includes("aona10") || s.includes("สุขาภิบาล") || s.includes("แม่บ้าน")) {
-        matchedItem = "ระบบตรวจสุขาภิบาล & งานแม่บ้าน 3 เวลา (AONA10)";
+        matchedItem = "ระบบตรวจงานแม่บ้านและสุขาภิบาล 3 เวลา ผ่าน QR (แจ้งเตือนเรียลไทม์) (AONA10)";
         matchedAmount = 590;
         break;
       }

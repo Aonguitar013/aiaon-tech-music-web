@@ -63,7 +63,7 @@
       "products": [
         "สื่อการสอนเด็กเล็ก & นิทานแก๊ง 6 แมว AiAon Edu-Verse (รายเล่ม 49–249฿, แพ็กเหมา 179–449฿, Boxset 9 ชุดใหญ่ HOME 349฿ / CLASS 499฿, Boxset นิทาน 6 เล่ม 349฿)",
         "Edu-Verse EN International 6-Pack Collection (Vol.1–6 ภาษาอังกฤษ US Letter 12 หน้า/เล่ม: EDU-EN-PACK12, EDU-EN-SEL12, EDU-EN-PHONICS12, EDU-EN-ROUTINE12, EDU-EN-MATH12, EDU-EN-MINDSET12 • เล่มละ 149฿ [.99] หรือเหมาครบ 6 เล่ม 690฿ [.99])",
-        "E-Book เรือธง ว.PA Mastery Vol.3 [VPA-VOL3 / EB-VPA-31] (33 หน้า A4 พรีเมียม + 24 Super Prompts • ราคาพิเศษ 199฿ • https://www.aiaon.tech/ebooks/EB-VPA-31)",
+        "E-Book เรือธง คู่มือใช้ AI ทำ ว.PA ฉบับจับมือทำ + 24 คำสั่งก๊อปวางได้ทันที (E-Book เล่ม 3) [VPA-VOL3 / EB-VPA-31] (33 หน้า A4 พรีเมียม • ราคาพิเศษ 199฿ • https://www.aiaon.tech/ebooks/EB-VPA-31)",
         "คลัง 20+ ระบบโรงเรียน Google Apps Script (/digital-vault เดี่ยว 390–990฿ และ /bundles แพ็กเหมา 990 / 1,490 / 1,990 / 4,990฿) + บริการ VIP Setup (+190/+350/+690฿)",
         "คลัง 30 E-Books ครูไทย (250–390฿, เซต 6 เล่ม 1,190–1,290฿, เหมา 30 เล่ม 2,990฿) & THE AI TEACHER MASTERY SERIES Vol. 1–5 (149–199฿, Complete Boxset 5 เล่ม 590฿)",
         "สติกเกอร์ LINE 3D คาแรกเตอร์ครู (STK-08: 990฿ / STK-24 VIP คละ 2–3 ชุด: 1,990฿)",
@@ -864,7 +864,7 @@
   "featuredSystems": [
     {
       "code": "AONA09",
-      "title": "ระบบแจ้งซ่อม & อาคารสถานที่อัจฉริยะ (Telegram 2 ทาง + QR ประจำห้อง) (🌟 Hero)",
+      "title": "ระบบแจ้งซ่อมอาคารสถานที่ผ่าน QR + แจ้งเตือนช่างอัตโนมัติ (โรงเรียน & SME) (Telegram 2 ทาง) (🌟 Hero)",
       "price": 690,
       "vipPrice": 1990,
       "category": "บริหาร & อาคารสถานที่",
@@ -878,7 +878,7 @@
     },
     {
       "code": "AONA10",
-      "title": "ระบบตรวจสุขาภิบาล & รายงานงานแม่บ้าน 3 เวลา (QR Matrix + Telegram) (🌟 Hero)",
+      "title": "ระบบตรวจงานแม่บ้านและสุขาภิบาล 3 เวลา ผ่าน QR (แจ้งเตือนเรียลไทม์) (QR Matrix + Telegram) (🌟 Hero)",
       "price": 590,
       "category": "บริหาร & อาคารสถานที่",
       "highlights": [
@@ -1303,7 +1303,7 @@
       "price": 199,
       "regularPrice": 390,
       "url": "https://www.aiaon.tech/ebooks/EB-VPA-31",
-      "highlights": "ครบ 8 บท + 24 Super Prompts สร้างแผน ว.PA และประเด็นท้าทาย ค.ศ.2-ค.ศ.3 + โพยแปะโต๊ะ A4 พร้อมส่งลิงก์ Google Drive ทันทีหลังโอน"
+      "highlights": "ครบ 8 บท + 24 คำสั่ง AI ก๊อปวางได้ทันที สร้างแผน ว.PA และประเด็นท้าทาย ค.ศ.2-ค.ศ.3 + โพยแปะโต๊ะ A4 พร้อมส่งลิงก์ Google Drive ทันทีหลังโอน"
     }
   },
   "ebooksCatalog": [

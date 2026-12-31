@@ -354,7 +354,7 @@ export function DeepResearchFreeLibrarySection() {
               <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-4">
                 ครูอ้นเปิดแจกฟรีของขวัญปีใหม่ 2570 เพิ่มอีก 1 ชิ้น:{" "}
                 <span className="font-bold text-[#0F172A]">
-                  Smart OMR Exam Lock (SCH-EXAMLOCK-01)
+                  ระบบห้องสอบออนไลน์กันโกง | Exam Lock (SCH-EXAMLOCK-01)
                 </span>{" "}
                 ห้องสอบออนไลน์ 2B ป้องกันนักเรียนสลับหน้าจอ พร้อมโค้ดติดตั้งเองฟรี 0฿!
               </p>

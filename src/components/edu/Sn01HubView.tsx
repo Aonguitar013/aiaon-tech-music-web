@@ -760,7 +760,7 @@ export function Sn01HubView() {
               <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] leading-tight break-words">
                 {lang === "th" ? (
                   <>
-                    ติวเข้มสอบเข้า ป.1{" "}
+                    ชุดใบงานเตรียมพร้อมเข้า ป.1 แบบไม่กดดันลูก (+เสียงจำลองสอบ 20 ข้อ){" "}
                     <span className="text-sky-700">กับแก๊ง 6 แมว (Level 2)</span>
                   </>
                 ) : (
