@@ -2,14 +2,15 @@ import { EbooksCatalogView } from "@/components/ebooks/EbooksCatalogView";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "คลัง 31 E-Book คู่มือครูไทย & ว.PA 2569–2570 ครบขั้นตอน DPA",
+  title: "แจกฟรี 5 คัมภีร์ Deep Research 2570 (0฿) & คลัง 31 E-Book ครูไทย ว.PA",
   description:
-    "คลัง 31 E-Book ครูไทยโดยครูอ้น AiAon Tech: คู่มือ ว.PA Mastery Vol.3 ปี 2569–2570 ครบขั้นตอนระบบ DPA, ตัวอย่างประเด็นท้าทาย 8 กลุ่มสาระ, เช็กลิสต์ถ่ายคลิปการสอน 60 นาที, 100 คำสั่ง AI งานครู และวิจัยในชั้นเรียน โหลด PDF A4 พร้อมใช้",
+    "โหลดฟรี 0฿ ชุด 5 คัมภีร์ Deep Research 2570 (62 หน้า A4: 6 กฎหมายสอบเปลี่ยนใหม่, พัสดุโรงเรียน สพฐ., Solo Creator AI, คลิปสั้น & LINE OA, ส่งออกสื่อเด็ก TPT/KDP) พร้อมคลัง 31 E-Book คู่มือ ว.PA Mastery โดยครูอ้น AiAon Tech",
   keywords: [
+    "แจกฟรี E-Book 2570",
+    "6 กฎหมายสอบเปลี่ยนใหม่ 2570",
+    "คู่มือจัดซื้อสื่อดิจิทัลโรงเรียน สพฐ.",
     "คู่มือ E-Book ว.PA 2569 2570 ครบขั้นตอน DPA ครูชำนาญการพิเศษ",
     "ตัวอย่างประเด็นท้าทาย ว.PA 2570 แยก 8 กลุ่มสาระ",
-    "เช็กลิสต์ถ่ายคลิปการสอน 60 นาที ส่งระบบ DPA ว.PA",
-    "แบบฟอร์ม PA1 PA2 PA3 ปีงบประมาณ 2570",
     "E-book ครูไทย",
     "100 คำสั่ง AI งานครู",
     "วิจัยในชั้นเรียน CAR 5 บท",
@@ -20,9 +21,9 @@ export const metadata: Metadata = {
     canonical: "https://www.aiaon.tech/ebooks",
   },
   openGraph: {
-    title: "คลัง 31 E-Book คู่มือครูไทย & ว.PA 2569–2570 ครบขั้นตอน DPA | AiAon Tech",
+    title: "🎁 แจกฟรี 5 คัมภีร์ Deep Research 2570 (0฿) & คลัง E-Book ครูไทย | AiAon Tech",
     description:
-      "คู่มือ ว.PA Mastery Vol.3 (199฿), ประเด็นท้าทาย 8 กลุ่มสาระ, 100 คำสั่ง AI งานครู และ E-Book นวัตกรรมการสอน โหลดไฟล์ PDF A4 ได้ทันที",
+      "ของขวัญปีใหม่ 2570 โหลด PDF ฟรี 1 คลิก ครบ 5 เล่ม 62 หน้า A4 ไม่ต้องกรอกฟอร์ม พร้อมคลัง 31 E-Book คู่มือ ว.PA และ AI งานครู",
     url: "https://www.aiaon.tech/ebooks",
     type: "website",
   },

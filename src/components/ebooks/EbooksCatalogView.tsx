@@ -31,6 +31,7 @@ import rawEbooks from "@/data/ebooks-catalog.json";
 import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
 import { Book3DMockup } from "@/components/ebooks/Book3DMockup";
 import { MasterySeriesShowcase } from "@/components/ebooks/MasterySeriesShowcase";
+import { DeepResearchFreeLibrarySection } from "@/components/ebooks/DeepResearchFreeLibrarySection";
 import { findEbookByCode, EbookMetadata } from "@/components/ebooks/ebookDataHelper";
 import { EbookDetailSection } from "@/components/ebooks/EbookDetailSection";
 import { PillarThemeWrapper } from "@/components/layout/PillarThemeWrapper";
@@ -351,11 +352,18 @@ export function EbooksCatalogView() {
                 {/* Primary Hero CTAs */}
                 <div className="flex flex-wrap items-center gap-2.5 mb-5">
                   <a
+                    href="#free-deep-research-2570"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold transition shadow-xs"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>🎁 แจกฟรี 5 คัมภีร์ปี 2570 (0฿)</span>
+                  </a>
+                  <a
                     href="#mastery-series"
                     className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-sm font-bold transition shadow-xs"
                   >
                     <Sparkles className="w-4 h-4 text-amber-400" />
-                    <span>ใหม่! ซีรีส์ AI Mastery (Vol. 1–5)</span>
+                    <span>ซีรีส์ AI Mastery (Vol. 1–5)</span>
                   </a>
                   <a
                     href="#living-preview"
@@ -476,6 +484,11 @@ export function EbooksCatalogView() {
             </div>
           </div>
         </section>
+
+        {/* ══════════════════════════════════════════════════════
+            1.1 FREE NEW YEAR 2570 DEEP RESEARCH 5-BOOK LIBRARY (0฿)
+        ══════════════════════════════════════════════════════ */}
+        <DeepResearchFreeLibrarySection />
 
         {/* ══════════════════════════════════════════════════════
             1.2 INTERACTIVE LIVING BOOK PREVIEW & BEFORE/AFTER (RECIPROCITY + ENDOWMENT)

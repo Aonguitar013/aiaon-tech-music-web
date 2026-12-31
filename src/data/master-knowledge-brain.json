@@ -52,6 +52,7 @@
     "selfServeWebCheckout": {
       "rule": "สินค้ากลุ่มนี้ให้ลูกค้าเข้าเว็บไปทดลองฟรีและจ่ายเงินเปิดสิทธิ์อัตโนมัติบนหน้าเว็บได้เองภายใน 3 วินาที (ระบบตรวจสลิป PromptPay อัตโนมัติ 5 ชั้น + ทบวัน PRO Stacking) — ห้ามบังคับโอนในแชต LINE และตั้งค่า shouldAttachPromptPayQr = false (ยกเว้นลูกค้าขอซื้อแพ็กคู่หู KruRank + อัลบั้มเพลง 390฿ ที่ต้องส่งไฟล์เพลงใน LINE)",
       "products": [
+        "🎁 แจกฟรี 0฿ ชุด 5 คัมภีร์ E-Book Deep Research ปี 2570 (62 หน้า A4 โหลด PDF ฟรี 1 คลิกไม่ต้องกรอกฟอร์มที่ https://www.aiaon.tech/ebooks#free-deep-research-2570 — รหัส EB-DR2570-01 6 กฎหมายสอบเปลี่ยนใหม่ 5 สนาม, EB-DR2570-02 คู่มือจัดซื้อสื่อดิจิทัลโรงเรียน สพฐ., EB-DR2570-03 Solo Creator AI & Weekly Flywheel OS, EB-DR2570-04 คลิปสั้น EdTech & ปิดยอด LINE OA 2570, EB-DR2570-05 ส่งออกสื่อเด็กไทย TPT/Gumroad/KDP — ไม่ต้องโอนเงินและไม่ต้องส่งสลิป)",
         "สนามซ้อมสอบออนไลน์ทั้ง 11 สนาม (https://www.aiaon.tech/arenas และหน้าตรงของแต่ละสนาม)",
         "ชีตสรุปลายมือ ShortNote ครบทั้ง 11 สนาม • 23 เล่ม Vol.1–Vol.3 (https://www.aiaon.tech/arenas/<slug>/shortnote — 49฿ / สมาชิก PRO 39฿)",
         "คัมภีร์ดักหลอก TGAT 1-2-3 Living E-Book (https://www.aiaon.tech/arenas/tgatpro/book — อ่านฟรี 24 ข้อ, ปลดล็อกครบ 400 ข้อ 149฿ / PRO 99฿)"
