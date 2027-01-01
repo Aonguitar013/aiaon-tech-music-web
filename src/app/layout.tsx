@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Prompt, Geist } from "next/font/google";
+import { Prompt, IBM_Plex_Sans_Thai_Looped } from "next/font/google";
 import "./globals.css";
 import React from "react";
 import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/layout/Navbar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { MouseGlowGrid } from "@/components/layout/MouseGlowGrid";
 import { BrandThemeProvider } from "@/components/providers/BrandThemeProvider";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -33,6 +32,8 @@ const GLOBAL_ORG_JSONLD = {
       sameAs: [
         "https://www.youtube.com/@aiaontech",
         "https://www.youtube.com/@aiaonedu",
+        "https://www.youtube.com/@aiaonstudio",
+        "https://www.youtube.com/@aiaonarena",
         "https://lin.ee/poMESoP",
       ],
     },
@@ -63,17 +64,18 @@ const GLOBAL_ORG_JSONLD = {
   ],
 };
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
 const prompt = Prompt({
   variable: "--font-prompt",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin", "thai"],
+  display: "swap",
+});
+
+const ibmPlexThaiLooped = IBM_Plex_Sans_Thai_Looped({
+  variable: "--font-body-thai",
+  weight: ["400", "600"],
+  subsets: ["thai", "latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -157,11 +159,11 @@ export default function RootLayout({
   return (
     <html
       lang="th"
-      className={cn("dark", prompt.variable, geist.variable)}
+      className={cn(prompt.variable, ibmPlexThaiLooped.variable)}
       suppressHydrationWarning
     >
       <body
-        className={`${inter.variable} ${prompt.variable} antialiased font-prompt flex flex-col min-h-screen relative`}
+        className="antialiased font-sans flex flex-col min-h-screen relative bg-[#FAF8F5] text-[#1C1917]"
         suppressHydrationWarning
       >
         <JsonLd data={GLOBAL_ORG_JSONLD} />
@@ -176,24 +178,6 @@ export default function RootLayout({
             <Maintenance />
           ) : (
             <>
-              {/* ============================================================
-                  GLOBAL BACKGROUND LAYER
-                  - AnimatedGrid: CSS grid + mouse-reactive cursor glow
-                  - Ambient Lights: floating blurred orbs for ambient depth
-                  All layers are pointer-events:none so they never block clicks.
-              ============================================================ */}
-
-              {/* Animated grid background (full viewport, fixed) */}
-              <div data-bg-grid="" className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-                <MouseGlowGrid />
-
-                {/* Global Ambient Lights — gently animated */}
-                <div className="ambient-light-primary w-[600px] h-[600px] top-[-200px] left-[-150px] opacity-70" />
-                <div className="ambient-light-secondary w-[500px] h-[500px] top-[20%] right-[-120px] opacity-60" />
-                {/* Subtle third orb at bottom for depth */}
-                <div className="absolute rounded-full blur-[140px] bg-blue-600/10 pointer-events-none w-[400px] h-[400px] bottom-[-100px] left-1/2 -translate-x-1/2" />
-              </div>
-
               {/* --- Navbar --- */}
               <Navbar />
               <ThemeToggle />

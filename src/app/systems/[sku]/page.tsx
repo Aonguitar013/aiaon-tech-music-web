@@ -38,6 +38,8 @@ import {
 } from "@/data/systems-20-visuals";
 import { System20VisualGallery } from "@/components/catalog/System20VisualGallery";
 import { GasTrustFaqSection } from "@/components/catalog/GasTrustFaqSection";
+import { ThaiTrustStrip } from "@/components/trust/ThaiTrustStrip";
+import { PrePurchaseThreeQuestions } from "@/components/trust/PrePurchaseThreeQuestions";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateStaticParams() {
@@ -610,6 +612,12 @@ export default async function System20DetailPage({
         </details>
 
       </section>
+
+      {/* SECTION 4.4: 4-Step Thai Trust Ladder + 3 คำถามก่อนตัดสินใจ */}
+      <div className="mt-12 space-y-6">
+        <ThaiTrustStrip variant="systems" />
+        <PrePurchaseThreeQuestions variant="systems" productName={`[${item.sku}] ${item.title}`} />
+      </div>
 
       {/* SECTION 4.5: Visual 3-Step Red-Screen GAS Guide + Interactive VOC FAQ */}
       <GasTrustFaqSection />

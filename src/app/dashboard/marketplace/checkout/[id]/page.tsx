@@ -61,12 +61,12 @@ export default async function CheckoutPage({ params }: { params: Promise<{ id: s
 
   if (!item) {
     return (
-        <div className="w-full min-h-[50vh] flex flex-col items-center justify-center text-white/50">
-            <p className="font-prompt text-xl mb-4">ไม่พบสินค้าหรือคอร์สนี้</p>
-            <Link href="/dashboard/marketplace" className="text-blue-400 hover:text-blue-300 font-prompt underline">
-                กลับสู่หน้าหลัก
-            </Link>
-        </div>
+      <div className="w-full min-h-[50vh] flex flex-col items-center justify-center text-[#57534E]">
+        <p className="font-prompt text-xl font-bold text-[#1C1917] mb-4">ไม่พบสินค้าหรือคอร์สนี้</p>
+        <Link href="/dashboard/marketplace" className="text-[#1E40AF] hover:underline font-prompt font-semibold">
+          กลับสู่หน้าหลัก
+        </Link>
+      </div>
     );
   }
   
@@ -82,28 +82,34 @@ export default async function CheckoutPage({ params }: { params: Promise<{ id: s
   const vipSetupAmount = getVipSetupPrice(item.title);
 
   return (
-    <div className="w-full max-w-[1200px] mx-auto min-h-screen flex flex-col pb-20">
+    <div className="w-full max-w-[1100px] mx-auto min-h-screen flex flex-col pb-20">
       <div className="mb-6">
-          <Link href={backHref} className="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors font-prompt text-sm">
-             <ArrowLeft className="w-4 h-4" /> กลับหลัง
-          </Link>
+        <Link
+          href={backHref}
+          className="inline-flex min-h-[40px] items-center gap-2 text-[#57534E] hover:text-[#1C1917] transition-colors font-prompt text-sm font-semibold"
+        >
+          <ArrowLeft className="w-4 h-4" /> กลับหน้าก่อนหน้า
+        </Link>
       </div>
 
-      <div className="mb-10 text-center">
-          <h1 className="text-3xl md:text-5xl font-extrabold font-prompt text-white mb-3">ดำเนินการชำระเงิน</h1>
-          <p className="text-white/60 font-prompt max-w-lg mx-auto text-sm sm:text-base">
-             ชำระเงินสำหรับ <b>{item.title}</b> ด้วยการสแกน QR Code พร้อมเพย์ ระบบจะอัปเดตยอดอัตโนมัติ
-          </p>
+      <div className="mb-8 text-center">
+        <h1 className="text-2xl sm:text-4xl font-extrabold font-prompt text-[#1C1917] mb-2">
+          ดำเนินการชำระเงินผ่าน PromptPay
+        </h1>
+        <p className="text-[#57534E] max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+          ชำระเงินสำหรับ <strong className="text-[#1C1917]">{item.title}</strong>{" "}
+          สแกนหรือบันทึกภาพ QR พร้อมเพย์ แล้วอัปโหลดสลิปเพื่อรับไฟล์อัตโนมัติใน 1–3 วินาที
+        </p>
       </div>
 
-      <SlipUploader 
-         itemId={item.id}
-         itemType={itemType}
-         productTitle={item.title}
-         basePriceNumber={parsedBaseAmount}
-         basePriceText={item.price}
-         vipSetupPrice={vipSetupAmount}
-         userId={user.id}
+      <SlipUploader
+        itemId={item.id}
+        itemType={itemType}
+        productTitle={item.title}
+        basePriceNumber={parsedBaseAmount}
+        basePriceText={item.price}
+        vipSetupPrice={vipSetupAmount}
+        userId={user.id}
       />
     </div>
   );

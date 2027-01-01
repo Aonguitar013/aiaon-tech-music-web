@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AiArbitrageHubClient } from "@/components/ai-services/AiArbitrageHubClient";
+import { ThaiTrustStrip } from "@/components/trust/ThaiTrustStrip";
+import { PrePurchaseThreeQuestions } from "@/components/trust/PrePurchaseThreeQuestions";
 import { AI_ARBITRAGE_SERVICES, AI_SERVICES_FAQ } from "@/data/ai-arbitrage-catalog";
 
 export const metadata: Metadata = {
@@ -80,6 +82,10 @@ export default function AiServicesPage() {
     <main className="min-h-screen bg-[#FAF8F5] text-slate-900">
       <JsonLd data={AI_SERVICES_JSONLD} />
       <AiArbitrageHubClient />
+      <div className="mx-auto w-full max-w-6xl space-y-6 px-4 pb-16 sm:px-6 lg:px-8">
+        <ThaiTrustStrip variant="ai-services" />
+        <PrePurchaseThreeQuestions variant="ai-services" productName="บริการ AI Services 2570" />
+      </div>
     </main>
   );
 }

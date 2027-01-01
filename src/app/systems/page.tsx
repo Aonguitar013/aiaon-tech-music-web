@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Systems20HubView } from "@/components/catalog/Systems20HubView";
 import { SYSTEMS_20_CATALOG } from "@/data/systems-20-catalog";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ThaiTrustStrip } from "@/components/trust/ThaiTrustStrip";
+import { PrePurchaseThreeQuestions } from "@/components/trust/PrePurchaseThreeQuestions";
 
 export const metadata: Metadata = {
   title: "คลัง 21 ระบบโรงเรียน Google Apps Script, AI OS & Automation ซื้อขาด ไม่มีรายเดือน",
@@ -51,6 +53,12 @@ export default function Systems20HubPage() {
     <>
       <JsonLd data={itemListJsonLd} />
       <Systems20HubView />
+
+      {/* Phase 1.2: 4-Step Thai Trust Ladder + 3 คำถามก่อนตัดสินใจ */}
+      <div className="mx-auto w-full max-w-7xl space-y-6 px-4 pb-10 sm:px-6 lg:px-8">
+        <ThaiTrustStrip variant="systems" />
+        <PrePurchaseThreeQuestions variant="systems" productName="คลังระบบโรงเรียน Google Apps Script" />
+      </div>
 
       {/* Server-Rendered GEO Answer Capsule + Semantic HTML Comparison Table (+34% AI Citation) */}
       <section className="mx-auto w-full max-w-7xl px-4 pb-20 font-prompt sm:px-6 lg:px-8">

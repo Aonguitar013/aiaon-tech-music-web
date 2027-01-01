@@ -1,4 +1,6 @@
 import { EbooksCatalogView } from "@/components/ebooks/EbooksCatalogView";
+import { ThaiTrustStrip } from "@/components/trust/ThaiTrustStrip";
+import { PrePurchaseThreeQuestions } from "@/components/trust/PrePurchaseThreeQuestions";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -30,5 +32,15 @@ export const metadata: Metadata = {
 };
 
 export default function EbooksPage() {
-  return <EbooksCatalogView />;
+  return (
+    <>
+      <EbooksCatalogView />
+      <div className="bg-[#FAF8F5] pb-16">
+        <div className="mx-auto w-full max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
+          <ThaiTrustStrip variant="ebooks" />
+          <PrePurchaseThreeQuestions variant="ebooks" productName="คลัง E-Book ครูไทย ว.PA & คัมภีร์ 2570" />
+        </div>
+      </div>
+    </>
+  );
 }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { EduHubClient } from "@/components/edu/EduHubClient";
+import { ThaiTrustStrip } from "@/components/trust/ThaiTrustStrip";
+import { PrePurchaseThreeQuestions } from "@/components/trust/PrePurchaseThreeQuestions";
 
 export const metadata: Metadata = {
   title:
@@ -38,5 +40,15 @@ export const metadata: Metadata = {
 };
 
 export default function EduVerseHubPage() {
-  return <EduHubClient />;
+  return (
+    <>
+      <EduHubClient />
+      <div className="bg-[#FFFDF7] pb-16">
+        <div className="mx-auto w-full max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
+          <ThaiTrustStrip variant="edu" />
+          <PrePurchaseThreeQuestions variant="edu" productName="AiAon Edu-Verse แก๊ง 6 แมว" />
+        </div>
+      </div>
+    </>
+  );
 }

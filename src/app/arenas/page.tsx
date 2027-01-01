@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { PillarThemeWrapper } from "@/components/layout/PillarThemeWrapper";
 import { ArenasHubClient } from "@/components/arenas/ArenasHubClient";
+import { ThaiTrustStrip } from "@/components/trust/ThaiTrustStrip";
+import { PrePurchaseThreeQuestions } from "@/components/trust/PrePurchaseThreeQuestions";
 import { EXAM_ARENAS_CATALOG } from "@/data/examArenasCatalog";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -85,6 +87,10 @@ export default function ArenasHubPage() {
     <PillarThemeWrapper pillar="tech">
       <JsonLd data={itemListJsonLd} />
       <ArenasHubClient />
+      <div className="mx-auto w-full max-w-6xl space-y-6 px-4 pb-16 sm:px-6 lg:px-8">
+        <ThaiTrustStrip variant="arenas" />
+        <PrePurchaseThreeQuestions variant="arenas" productName="สนามซ้อมสอบออนไลน์ 11 สนาม (PRO)" />
+      </div>
     </PillarThemeWrapper>
   );
 }
