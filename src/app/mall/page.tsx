@@ -144,7 +144,8 @@ const ZONES_2D = [
 
 export default function VirtualMallPage() {
   return (
-    <main className="min-h-screen bg-[#FAF8F5] text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <main data-theme="studio" className="min-h-screen bg-[#FAF8F5] text-[#1C1917] dark:bg-slate-950 dark:text-slate-100">
+      <div className="chameleon-ribbon" aria-hidden="true" />
       <JsonLd data={MALL_JSONLD} />
 
       <VirtualMallClient />

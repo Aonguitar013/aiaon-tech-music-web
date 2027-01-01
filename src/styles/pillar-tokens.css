@@ -232,9 +232,110 @@
 
 /* Light-shell pages: page canvas follows warm paper so gaps around the shell never show the dark body */
 body:has([data-aiaon-shell]:not([data-surface="dark"])) {
-  background-color: #F8FAFC;
+  background-color: #FAF8F5;
 }
 
 body:has([data-aiaon-shell]:not([data-surface="dark"])) [data-bg-grid] {
   display: none;
+}
+
+/* ============================================================================
+   Phase 2.2: Chameleon Category Themes — 4 Pillars (Pure CSS data-theme, 0 KB JS)
+   Warm Editorial Umbrella: #FAF8F5 canvas · #FFFFFF card · #E7E2DA warm border
+   Ink: #1C1917 primary · #57534E secondary (WCAG AA/AAA)
+   ============================================================================ */
+[data-theme="systems"],
+[data-theme="arenas"],
+[data-theme="edu"],
+[data-theme="studio"] {
+  --umbrella-canvas: #FAF8F5;
+  --umbrella-card: #FFFFFF;
+  --umbrella-border: #E7E2DA;
+  --umbrella-ink: #1C1917;
+  --umbrella-muted: #57534E;
+}
+
+/* Pillar 1: Systems & AI Services (/systems, /ai-services) — Institutional Blue (No Green) */
+[data-theme="systems"] {
+  --chameleon-primary: #1E40AF;
+  --chameleon-surface: #EFF6FF;
+  --chameleon-accent: #2563EB;
+  --chameleon-border: #BFDBFE;
+  --chameleon-on-primary: #FFFFFF;
+  --aiaon-focus: #1E40AF;
+}
+
+/* Pillar 2: Exam Arenas (/arenas) — Crisp Brick Orange + Royal Blue Accent */
+[data-theme="arenas"] {
+  --chameleon-primary: #C2410C;
+  --chameleon-surface: #FFF7ED;
+  --chameleon-accent: #1D4ED8;
+  --chameleon-border: #FED7AA;
+  --chameleon-on-primary: #FFFFFF;
+  --aiaon-focus: #C2410C;
+}
+
+/* Pillar 3: Edu-Verse & E-Books (/edu, /ebooks) — Warm Butter / Terracotta + Teal Accent */
+[data-theme="edu"] {
+  --chameleon-primary: #B45309;
+  --chameleon-primary-deep: #9A3412;
+  --chameleon-surface: #FEF3E2;
+  --chameleon-accent: #0F766E;
+  --chameleon-border: #FDE68A;
+  --chameleon-on-primary: #FFFFFF;
+  --aiaon-focus: #B45309;
+}
+
+/* Pillar 4: Creative Studio (/line-stickers, /music-store, /mall) — Studio Purple + Berry Accent */
+[data-theme="studio"] {
+  --chameleon-primary: #6D28D9;
+  --chameleon-surface: #F5F0FF;
+  --chameleon-accent: #BE185D;
+  --chameleon-border: #DDD6FE;
+  --chameleon-on-primary: #FFFFFF;
+  --aiaon-focus: #6D28D9;
+}
+
+/* Pure-CSS Chameleon Helpers (Zero JS Runtime) */
+.chameleon-ribbon {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--chameleon-primary, #1E40AF), var(--chameleon-accent, #2563EB));
+}
+
+.chameleon-badge {
+  background-color: var(--chameleon-surface, #EFF6FF);
+  color: var(--chameleon-primary, #1E40AF);
+  border: 1px solid var(--chameleon-border, #BFDBFE);
+}
+
+.chameleon-btn {
+  background-color: var(--chameleon-primary, #1E40AF);
+  color: var(--chameleon-on-primary, #FFFFFF);
+}
+
+.chameleon-btn:hover {
+  filter: brightness(0.94);
+}
+
+/* Scroll-Snap Carousel & Bottom Sheet Drawer Utilities */
+.aiaon-snap-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+}
+.aiaon-snap-track::-webkit-scrollbar {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aiaon-snap-track {
+    scroll-behavior: smooth;
+  }
+}
+.aiaon-snap-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
 }

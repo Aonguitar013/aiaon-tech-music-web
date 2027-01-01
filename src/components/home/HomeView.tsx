@@ -21,6 +21,7 @@ import { useLineModal, isMobileDevice } from "@/components/ui/LineOrderModal";
 import { getLineOrderUrl } from "@/lib/line";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
 import { HomeExamCountdownStrip } from "@/components/arenas/HomeExamCountdownStrip";
+import { InstantPreviewDrawer } from "@/components/preview/InstantPreviewDrawer";
 import {
   HOME_BENTO_CATEGORIES,
   HOME_HERO_BENTO_CARDS,
@@ -29,7 +30,13 @@ import {
   type HomeBentoCategoryId,
 } from "@/data/homeFlagshipData";
 
-export function HomeView() {
+interface HomeViewProps {
+  sandboxSlot?: React.ReactNode;
+  bentoSlot?: React.ReactNode;
+  trustSlot?: React.ReactNode;
+}
+
+export function HomeView({ sandboxSlot, bentoSlot, trustSlot }: HomeViewProps = {}) {
   const { openLineModal } = useLineModal();
   const { lang } = useSiteLang();
   const t = (th: string, en: string) => (lang === "en" ? en : th);
@@ -250,6 +257,16 @@ export function HomeView() {
       </section>
 
       {/* =================================================================
+          ZONE 1.5 (PHASE 2.1): INTERACTIVE 4-PILLAR MICRO-SANDBOX (15 วิ)
+      ================================================================= */}
+      {sandboxSlot}
+
+      {/* =================================================================
+          ZONE 1.8 (PHASE 2.1): ECOSYSTEM BENTO 3-COLUMN (0 KB SERVER)
+      ================================================================= */}
+      {bentoSlot}
+
+      {/* =================================================================
           ZONE 2: FEATURED FLAGSHIPS (8 ITEMS + 5-CATEGORY FILTER TABS)
       ================================================================= */}
       <section id="featured-storefront" className="py-12 sm:py-16">
@@ -338,17 +355,33 @@ export function HomeView() {
                       )}
                     </div>
 
-                    {item.fullNav ? (
-                      <a href={item.href} className={ctaButtonClass}>
-                        <span>{t(item.ctaTh, item.ctaEn)}</span>
-                        <ArrowRight className="w-4 h-4 shrink-0" />
-                      </a>
-                    ) : (
-                      <Link href={item.href} className={ctaButtonClass}>
-                        <span>{t(item.ctaTh, item.ctaEn)}</span>
-                        <ArrowRight className="w-4 h-4 shrink-0" />
-                      </Link>
-                    )}
+                    <div className="flex items-center gap-2">
+                      {item.category === "edu" && (
+                        <InstantPreviewDrawer
+                          presetId="edu-6cats"
+                          triggerLabel="พรีวิวไว"
+                          triggerClassName="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1 rounded-xl border border-[#FDE68A] bg-[#FEF3E2] px-3 py-2 text-xs font-extrabold text-[#9A3412] transition hover:bg-[#FDE68A]/70 cursor-pointer"
+                        />
+                      )}
+                      {item.category === "tech" && (
+                        <InstantPreviewDrawer
+                          presetId="gas-systems"
+                          triggerLabel="พรีวิวไว"
+                          triggerClassName="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-2 text-xs font-extrabold text-[#1E40AF] transition hover:bg-[#DBEAFE] cursor-pointer"
+                        />
+                      )}
+                      {item.fullNav ? (
+                        <a href={item.href} className={ctaButtonClass}>
+                          <span>{t(item.ctaTh, item.ctaEn)}</span>
+                          <ArrowRight className="w-4 h-4 shrink-0" />
+                        </a>
+                      ) : (
+                        <Link href={item.href} className={ctaButtonClass}>
+                          <span>{t(item.ctaTh, item.ctaEn)}</span>
+                          <ArrowRight className="w-4 h-4 shrink-0" />
+                        </Link>
+                      )}
+                    </div>
                   </div>
                 </article>
               );
@@ -426,6 +459,7 @@ export function HomeView() {
       {/* =================================================================
           ZONE 5: FOUNDER TRUST PROOF + DIRECT LINE OA (@deu6776s)
       ================================================================= */}
+      {trustSlot}
       <section className="py-12 sm:py-16">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
           <div className="rounded-3xl border border-[#E2E8F0] bg-white shadow-[0_8px_22px_rgba(15,23,42,0.04)] overflow-hidden">

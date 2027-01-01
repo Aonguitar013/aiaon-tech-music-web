@@ -25,5 +25,10 @@ export const metadata: Metadata = {
 };
 
 export default function LineStickersServicePage() {
-  return <PillarThemeWrapper pillar="studio"><LineStickersView /></PillarThemeWrapper>;
+  return (
+    <PillarThemeWrapper pillar="studio" theme="studio">
+      <div className="chameleon-ribbon" aria-hidden="true" />
+      <LineStickersView />
+    </PillarThemeWrapper>
+  );
 }

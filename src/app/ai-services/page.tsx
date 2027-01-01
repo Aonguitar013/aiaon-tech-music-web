@@ -79,7 +79,8 @@ const AI_SERVICES_JSONLD = {
 
 export default function AiServicesPage() {
   return (
-    <main className="min-h-screen bg-[#FAF8F5] text-slate-900">
+    <main data-theme="systems" className="min-h-screen bg-[#FAF8F5] text-[#1C1917]">
+      <div className="chameleon-ribbon" aria-hidden="true" />
       <JsonLd data={AI_SERVICES_JSONLD} />
       <AiArbitrageHubClient />
       <div className="mx-auto w-full max-w-6xl space-y-6 px-4 pb-16 sm:px-6 lg:px-8">

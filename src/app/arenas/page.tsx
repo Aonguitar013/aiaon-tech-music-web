@@ -84,7 +84,8 @@ export default function ArenasHubPage() {
   };
 
   return (
-    <PillarThemeWrapper pillar="tech">
+    <PillarThemeWrapper pillar="tech" theme="arenas">
+      <div className="chameleon-ribbon" aria-hidden="true" />
       <JsonLd data={itemListJsonLd} />
       <ArenasHubClient />
       <div className="mx-auto w-full max-w-6xl space-y-6 px-4 pb-16 sm:px-6 lg:px-8">

@@ -41,7 +41,8 @@ export const metadata: Metadata = {
 
 export default function EduVerseHubPage() {
   return (
-    <>
+    <div data-theme="edu" className="min-h-screen bg-[#FFFDF7] text-[#1C1917]">
+      <div className="chameleon-ribbon" aria-hidden="true" />
       <EduHubClient />
       <div className="bg-[#FFFDF7] pb-16">
         <div className="mx-auto w-full max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
@@ -49,6 +50,6 @@ export default function EduVerseHubPage() {
           <PrePurchaseThreeQuestions variant="edu" productName="AiAon Edu-Verse แก๊ง 6 แมว" />
         </div>
       </div>
-    </>
+    </div>
   );
 }

@@ -26,7 +26,8 @@ export const metadata: Metadata = {
 
 export default function MusicStorePage() {
   return (
-    <PillarThemeWrapper pillar="audio">
+    <PillarThemeWrapper pillar="audio" theme="studio">
+      <div className="chameleon-ribbon" aria-hidden="true" />
       <MusicStoreView />
       <Systems20ShowcaseSection
         pagePath="/music-store"

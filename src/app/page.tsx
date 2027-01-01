@@ -1,4 +1,8 @@
 import { ResponsiveHomeShell } from "@/components/home/ResponsiveHomeShell";
+import { HomeView } from "@/components/home/HomeView";
+import { PillarSandboxSwitcher } from "@/components/home/PillarSandboxSwitcher";
+import { EcosystemBento } from "@/components/home/EcosystemBento";
+import { ThaiTrustStrip } from "@/components/trust/ThaiTrustStrip";
 import { PillarThemeWrapper } from "@/components/layout/PillarThemeWrapper";
 import type { Metadata } from "next";
 
@@ -42,8 +46,20 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <PillarThemeWrapper pillar="tech">
-      <ResponsiveHomeShell />
+    <PillarThemeWrapper pillar="tech" theme="systems">
+      <ResponsiveHomeShell
+        editorialHome={
+          <HomeView
+            sandboxSlot={<PillarSandboxSwitcher />}
+            bentoSlot={<EcosystemBento />}
+            trustSlot={
+              <div className="mx-auto max-w-[1240px] px-4 pb-8 sm:px-6">
+                <ThaiTrustStrip variant="systems" />
+              </div>
+            }
+          />
+        }
+      />
     </PillarThemeWrapper>
   );
 }

@@ -50,7 +50,8 @@ export default function Systems20HubPage() {
   };
 
   return (
-    <>
+    <div data-theme="systems" className="min-h-screen bg-[#FAF8F5] text-[#1C1917]">
+      <div className="chameleon-ribbon" aria-hidden="true" />
       <JsonLd data={itemListJsonLd} />
       <Systems20HubView />
 
@@ -122,6 +123,6 @@ export default function Systems20HubPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

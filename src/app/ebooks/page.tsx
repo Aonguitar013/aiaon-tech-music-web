@@ -33,7 +33,8 @@ export const metadata: Metadata = {
 
 export default function EbooksPage() {
   return (
-    <>
+    <div data-theme="edu" className="min-h-screen bg-[#FAF8F5] text-[#1C1917]">
+      <div className="chameleon-ribbon" aria-hidden="true" />
       <EbooksCatalogView />
       <div className="bg-[#FAF8F5] pb-16">
         <div className="mx-auto w-full max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
@@ -41,6 +42,6 @@ export default function EbooksPage() {
           <PrePurchaseThreeQuestions variant="ebooks" productName="คลัง E-Book ครูไทย ว.PA & คัมภีร์ 2570" />
         </div>
       </div>
-    </>
+    </div>
   );
 }
