@@ -460,13 +460,13 @@ export const SYSTEMS_20_CATALOG: System20Product[] = [
     "folderName": "AIOS-VALLEY-01_Life_Valley_Gamification_Dashboard",
     "zipFile": "AIOS-VALLEY-01_RELEASE_V1.zip",
     "zipSizeKb": 22.75,
-    "diyPriceTHB": 490,
-    "vipPriceTHB": 1490,
+    "diyPriceTHB": 199,
+    "vipPriceTHB": 590,
     "targetPages": [
       "/ai-caretaker",
       "/digital-vault"
     ],
-    "tagline": "เปลี่ยนชีวิตประจำวันให้เป็นเกมฟาร์มเก็บเควสต์ อัปเลเวลวินัยและปั้น Streak ได้ทุกวันแบบ Offline 100%",
+    "tagline": "เปลี่ยนชีวิตประจำวันให้เป็นเกมฟาร์มเก็บเควสต์ อัปเลเวลวินัยและปั้น Streak ได้ทุกวันแบบ Offline 100% (DIY 199฿ / แพ็กห้องเรียน-ครู 590฿)",
     "shortDescription": "เปลี่ยนตารางกิจวัตรและเป้าหมายชีวิตที่น่าเบื่อ ให้สนุกเหมือนเล่นเกมฟาร์มปลูกผักสไตล์ Retro Pixel! แค่ดับเบิลคลิกเปิดในเบราว์เซอร์ก็เก็บเควสต์ สะสม XP อัปเลเวลต้นไม้ รดน้ำครบเป้า และปั้น Streak ได้ทันทีแบบ Offline 100% ปรับแต่งเควสต์เองได้อิสระ พร้อมระบบ Export/Import JSON และพรีเซ็ตพร้อมใช้ 3 สไตล์",
     "highlights": [
       "ทำงานแบบ Offline 100% ในไฟล์ HTML เดียว เปิดเล่นได้ทันทีบนทุกเบราว์เซอร์ทั้งคอมและมือถือ ไม่ต้องลงโปรแกรมหรือเช่าเซิร์ฟเวอร์",
@@ -510,7 +510,7 @@ export const SYSTEMS_20_CATALOG: System20Product[] = [
       "/ai-caretaker",
       "/saas"
     ],
-    "tagline": "1 ไอเดีย ➔ 4 โรงงานสื่อ! แดชบอร์ดศูนย์บัญชาการคุมแผนผลิต เพลง-นิทาน-สติกเกอร์-E-Book ในหน้าเดียว ขับเคลื่อนด้วย JSON 100%",
+    "tagline": "[Bonus แถมในชุด AIOS-MEM3-01 • ไม่ขายเดี่ยว] แดชบอร์ดศูนย์บัญชาการคุมแผนผลิต เพลง-นิทาน-สติกเกอร์-E-Book ในหน้าเดียว ขับเคลื่อนด้วย JSON 100%",
     "shortDescription": "แดชบอร์ดศูนย์บัญชาการหน้าเดียวแบบ JSON-Driven สำหรับครีเอเตอร์ ครู และเจ้าของสตูดิโอที่ผลิตสินค้าดิจิทัลหลายสายงานพร้อมกัน (เพลง, นิทาน/สื่อการสอน, สติกเกอร์ LINE, E-Book/คลิปสั้น) รวมเช็กลิสต์รายเดือน วงล้อทำงาน 1 สัปดาห์ ตารางแคมเปญ และปุ่มก๊อปแคปชัน 1-Click เปิดใช้ได้ทันทีในเบราว์เซอร์ไม่ต้องลงโปรแกรมหรือจ่ายค่าโฮสต์รายเดือน",
     "highlights": [
       "คุมครบ 4 โรงงานสื่อในหน้าเดียว (เพลง/Audio, นิทาน/สื่อการสอน, สติกเกอร์ LINE, E-Book/วิดีโอสั้น) พร้อมปุ่มก๊อป Path โฟลเดอร์ 1 คลิก",
@@ -548,8 +548,8 @@ export const SYSTEMS_20_CATALOG: System20Product[] = [
     "folderName": "AIOS-TGCHK-01_Telegram_Freedom_Checklist_Bot",
     "zipFile": "AIOS-TGCHK-01_RELEASE_V1.zip",
     "zipSizeKb": 23.03,
-    "diyPriceTHB": 590,
-    "vipPriceTHB": 1990,
+    "diyPriceTHB": 390,
+    "vipPriceTHB": 990,
     "targetPages": [
       "/ai-caretaker"
     ],
@@ -706,8 +706,8 @@ export const SYSTEMS_20_CATALOG: System20Product[] = [
     "folderName": "AIOS-RADAR-01_YouTube_Radar_and_Web_Watchdog",
     "zipFile": "AIOS-RADAR-01_RELEASE_V1.zip",
     "zipSizeKb": 26.85,
-    "diyPriceTHB": 990,
-    "vipPriceTHB": 2990,
+    "diyPriceTHB": 590,
+    "vipPriceTHB": 1490,
     "targetPages": [
       "/ai-caretaker"
     ],
@@ -760,7 +760,7 @@ export const SYSTEMS_20_CATALOG: System20Product[] = [
     "targetPages": [
       "/ai-caretaker"
     ],
-    "tagline": "ซิงก์ AI Workspace ข้ามหลายเครื่อง + จัดระเบียบแถบซ้ายและเช็กแชทลืมเซฟในคลิกเดียว ปลอดภัย 100% ไม่ทับงานใหม่",
+    "tagline": "[Bonus แถมในชุด AIOS-MEM3-01 • ไม่ขายเดี่ยว] ซิงก์ AI Workspace ข้ามหลายเครื่อง + จัดระเบียบแถบซ้ายและเช็กแชทลืมเซฟในคลิกเดียว ปลอดภัย 100% ไม่ทับงานใหม่",
     "shortDescription": "ชุดเครื่องมือซิงก์ AI Workspace ข้ามหลายเครื่องและจัดระเบียบแถบซ้ายแบบปลอดภัย 100% (Python + PowerShell + 10 ปุ่มลัด BAT) รองรับ Auto-PULL/PUSH ไฟล์ตั้งค่า, สแกนแชทที่ลืมบันทึกลง MEMORY.md, ติดแท็กเครื่องและเรียงโปรเจกต์ล่าสุดขึ้นบนสุด พร้อมระบบสำรอง Snapshot และกู้คืนในคลิกเดียว",
     "highlights": [
       "Config-Only Safe Push/Pull Sync Engine ซิงก์ config.json และ mcp_config.json ข้ามหลายเครื่องผ่าน OneDrive/Google Drive พร้อมระบบบล็อกขณะโปรแกรมเปิดอยู่และสำรอง Snapshot อัตโนมัติทุกครั้งก่อนดึง",
@@ -837,8 +837,8 @@ export const SYSTEMS_20_CATALOG: System20Product[] = [
       "/ai-caretaker",
       "/saas"
     ],
-    "tagline": "เลิกไล่อ่านแชตกลุ่ม LINE วันละร้อยข้อความ! ปล่อยให้ผู้ช่วย Windows Read-Only คัดเฉพาะเรื่องด่วนและเดดไลน์ขึ้นจอสดๆ แบบไม่เสี่ยงโดนแบน",
-    "shortDescription": "ระบบเฝ้าดูและคัดกรองข้อความจากกลุ่ม LINE PC บน Windows แบบอัตโนมัติ (Read-Only 100%) ดักจับเฉพาะเรื่องด่วน คำสั่ง และเดดไลน์ พร้อมตัดสติกเกอร์และข้อความทักทายทิ้งอัตโนมัติ แสดงผลผ่านหน้าเว็บพอร์ทัลสรุปผลแบบเรียลไทม์ที่มีปุ่มสรุปรายงานประจำวัน ส่งออก CSV และเพิ่มลง Google Calendar ในคลิกเดียว",
+    "tagline": "เน้น Private VIP Setup (4,900฿) — ผู้ช่วยเฝ้าดูแจ้งเตือน LINE PC บน Windows แบบ Read-Only 100% คัดเฉพาะเรื่องด่วนและเดดไลน์ (หมายเหตุ: รองรับเฉพาะ Windows 10/11 และอาจต้องอัปเดตตัวดักจับหาก LINE Desktop เปลี่ยนโครงสร้าง UI)",
+    "shortDescription": "ระบบเฝ้าดูและคัดกรองข้อความจากกลุ่ม LINE PC บน Windows แบบอัตโนมัติ (Read-Only 100%) ดักจับเฉพาะเรื่องด่วน คำสั่ง และเดดไลน์ พร้อมตัดสติกเกอร์และข้อความทักทายทิ้งอัตโนมัติ แสดงผลผ่านหน้าเว็บพอร์ทัลสรุปผลแบบเรียลไทม์ที่มีปุ่มสรุปรายงานประจำวัน ส่งออก CSV และเพิ่มลง Google Calendar ในคลิกเดียว (แนะนำแพ็กเกจ Private VIP Setup 4,900฿ • หมายเหตุ: ทำงานแบบ Windows Read-Only ผ่าน Notification Listener ไม่แก้ไขแอป LINE และอาจต้องปรับตั้งค่าหาก LINE Desktop มีการอัปเดตโครงสร้าง UI)",
     "highlights": [
       "ทำงานแบบ Read-Only 100% ผ่าน Windows Notification Listener API ไม่ต้องดึงบอตเข้ากลุ่ม ไม่แก้แอป LINE และไม่เสี่ยงโดนแบนบัญชี",
       "คัดแยกข้อความอัจฉริยะ 4 หมวดหมู่ (เรื่องด่วน / ประกาศองค์กร / ทั่วไป / กรองสติกเกอร์และสวัสดีตอนเช้าทิ้งอัตโนมัติ) ลดขยะแชตได้กว่า 80%",
@@ -885,8 +885,8 @@ export const SYSTEMS_20_CATALOG: System20Product[] = [
       "/music-store",
       "/ai-caretaker"
     ],
-    "tagline": "เปลี่ยนงานก๊อปวางทำเพลง Suno ทีละเพลง เป็นระบบรันคิวยกอัลบั้มอัตโนมัติในคลิกเดียว",
-    "shortDescription": "บอทช่วยทุ่นแรงกรอกข้อมูลและสร้างเพลงบน Suno AI แบบยกชุด (Batch Music Generator) ด้วย Playwright + Chrome Profile แยกเฉพาะ อ่านคิวเนื้อเพลง สไตล์ และชื่อเพลงจาก songs.json กรอกครบทุกช่องอัตโนมัติ พร้อมโหมดยืนยันก่อนเสียเครดิตและแถมแผงเมนูลอย 1-Click สำหรับ Chrome Console เหมาะสำหรับสายทำเพลง YouTube และสตูดิโอส่วนตัว",
+    "tagline": "[พักจำหน่ายชั่วคราว — เก็บใช้ภายใน] เครื่องมือทดลอง Workflow ส่วนบุคคล (งดจำหน่ายสาธารณะตามนโยบาย Brand Safety & Compliance)",
+    "shortDescription": "[พักจำหน่ายชั่วคราว — เก็บใช้ภายในเท่านั้น] เครื่องมือ Workflow Automation ส่วนบุคคลสำหรับงานภายในสตูดิโอ งดเปิดจำหน่ายสาธารณะตามมาตรฐาน Brand Safety & Platform Terms Compliance",
     "highlights": [
       "รันคิวสร้างเพลงบน Suno AI แบบ Batch Queue อัตโนมัติจากไฟล์ songs.json ได้ทั้งทีละเพลง เลือกหลายเพลง หรือรันยกอัลบั้ม",
       "ใช้ Chrome Persistent Profile แยกเฉพาะ ล็อกอิน Suno ครั้งเดียวจำ Session ยาวๆ ไม่ต้องกรอกรหัสผ่านซ้ำ",
@@ -932,7 +932,7 @@ export const SYSTEMS_20_CATALOG: System20Product[] = [
     "zipFile": "PRO-VID-01_RELEASE_V1.zip",
     "zipSizeKb": 39.14,
     "diyPriceTHB": 1990,
-    "vipPriceTHB": 5900,
+    "vipPriceTHB": 4900,
     "targetPages": [
       "/saas",
       "/ai-caretaker"
@@ -994,8 +994,8 @@ export const SYSTEMS_20_CATALOG: System20Product[] = [
       "/ai-caretaker",
       "/services"
     ],
-    "tagline": "ปิดการขาย 24 ชม. ครบทุกแชต ตรวจสลิปตรงธนาคาร 5 ชั้น ส่งไฟล์อัตโนมัติใน 3 วินาที!",
-    "shortDescription": "ชุดสถาปัตยกรรมเรือธงระดับโปรดักชันที่รวมพนักงานขาย AI 24 ชม. (Facebook, IG, YouTube, LINE OA, TikTok) เข้ากับเครื่องยนต์ตรวจสลิปตรงธนาคาร 5 ชั้น (SlipOK + Supabase Atomic Lock) และระบบส่งมอบไฟล์ดิจิทัลลงลายเซ็น HMAC-SHA256 อัตโนมัติภายใน 3 วินาที พร้อมคู่มือ Deploy บน Next.js และ Render.com",
+    "tagline": "ปิดการขาย 24 ชม. ครบทุกแชต ตรวจสลิปตรงธนาคาร 5 ชั้น ส่งไฟล์อัตโนมัติใน 3 วินาที! (ไม่รวมค่า API ตามการใช้งานจริง — BYOK)",
+    "shortDescription": "ชุดสถาปัตยกรรมเรือธงระดับโปรดักชันที่รวมพนักงานขาย AI 24 ชม. (Facebook, IG, YouTube, LINE OA, TikTok) เข้ากับเครื่องยนต์ตรวจสลิปตรงธนาคาร 5 ชั้น (SlipOK + Supabase Atomic Lock) และระบบส่งมอบไฟล์ดิจิทัลลงลายเซ็น HMAC-SHA256 อัตโนมัติภายใน 3 วินาที พร้อมคู่มือ Deploy บน Next.js และ Render.com (หมายเหตุ: ราคาซอร์สโค้ด/ติดตั้งไม่รวมค่า API ตามการใช้งานจริง เช่น Gemini API, SlipOK, Meta/LINE — ระบบรองรับ BYOK เชื่อมบัญชีของลูกค้าเอง 100%)",
     "highlights": [
       "เฝ้ากล่องข้อความ Facebook Messenger, Instagram Direct และคอมเมนต์ YouTube ตลอด 24 ชม. พร้อม Webhook LINE OA & TikTok และ Render Keep-Alive ในตัว",
       "สมองขาย AI ขับเคลื่อนด้วย Google Gemini อ่านแคตตาล็อก JSON กลางแบบ Single Source of Truth แยกเจตนาลูกค้าและสร้าง QR พร้อมเพย์อัตโนมัติ (มี Rule Engine Fallback)",
@@ -1049,8 +1049,8 @@ export const SYSTEMS_20_CATALOG: System20Product[] = [
       "/saas",
       "/services"
     ],
-    "tagline": "ชุดเครื่องมือวิศวกรรมข้อมูลกีฬาเชิงปริมาณ 30+ โมดูล พร้อม Swarm Intelligence และพอร์ตจำลอง Paper-Trading ครบจบในแพ็กเดียว",
-    "shortDescription": "ชุดซอร์สโค้ด Flagship สำหรับงานวิศวกรรมข้อมูลและวิเคราะห์สถิติกีฬาเชิงปริมาณ (Quantitative Sports Data Analytics & Paper-Trading Engine) ครบ 36+ โมดูล Python + Google Apps Script Hub มาพร้อมระบบ Federated Swarm Intelligence, Anomaly Scanner, พอร์ตจำลอง Paper-Trading/Backtesting, แจ้งเตือน Telegram และซิงค์ Google Sheets อัตโนมัติ สำหรับการศึกษาและวิจัย Data Science เท่านั้น",
+    "tagline": "[พักจำหน่ายชั่วคราว — เก็บใช้ภายใน] โครงการวิจัยวิศวกรรมข้อมูลเชิงปริมาณภายใน (งดจำหน่ายสาธารณะตามนโยบาย Brand Safety & Compliance)",
+    "shortDescription": "[พักจำหน่ายชั่วคราว — เก็บใช้ภายในเท่านั้น] โครงการวิจัยด้าน Data Engineering & Backtesting Simulation สำหรับการใช้งานภายใน งดเปิดจำหน่ายสาธารณะตามมาตรฐาน Brand Safety & Compliance",
     "highlights": [
       "สถาปัตยกรรม Modular Python 36+ โมดูล ครอบคลุม Data Ingestion, Context Blueprint, Anomaly Scanner และ 15+ โมเดลวิเคราะห์สถิติกีฬาเชิงปริมาณ",
       "ระบบ Federated Swarm Intelligence & Auto-Optimizer ปรับจูนเกณฑ์คะแนนและกรองลีกอัตโนมัติจากผลการทดสอบย้อนหลัง (Backtesting)",

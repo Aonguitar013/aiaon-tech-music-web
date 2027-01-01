@@ -26,7 +26,14 @@ import {
 } from "@/data/systems-20-visuals";
 import { B2bSchoolChampionKit } from "@/components/catalog/B2bSchoolChampionKit";
 
-const HIDDEN_FROM_FEATURED_SKUS = new Set(["SCH-SNOTE-01", "SCH-MQUEST-01"]);
+const HIDDEN_FROM_FEATURED_SKUS = new Set([
+  "SCH-SNOTE-01",
+  "SCH-MQUEST-01",
+  "AUTO-CMD-01",
+  "AIOS-SYNC-01",
+  "PRO-SUNO-01",
+  "PRO-QUANT-01",
+]);
 const FEATURED_SYSTEMS = SYSTEMS_20_CATALOG.filter(
   (item) => !HIDDEN_FROM_FEATURED_SKUS.has(item.sku)
 );
@@ -91,11 +98,11 @@ export function Systems20HubView() {
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5">
               <Layers className="h-4 w-4 text-blue-600" />
-              DIY โค้ด+คู่มือ 490–4,900 ฿
+              DIY โค้ด+คู่มือ 0–3,900 ฿
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5">
               <Wrench className="h-4 w-4 text-amber-600" />
-              VIP Setup ติดตั้งให้ 1,490–14,900 ฿
+              VIP Setup ติดตั้งให้ 590–12,900 ฿
             </span>
           </div>
         </div>

@@ -70,7 +70,7 @@
         "ร้านเพลง & BGM ปลอดลิขสิทธิ์ (/music-store: เพลงช่วยจำ 199฿, BGM ว.PA 290฿, เพลงเด็ก 59–99฿, แต่งเพลงตามสั่ง 1,900฿)",
         "แพ็กคู่หูสอบครูผู้ช่วย: KruRank PRO + อัลบั้มเพลงช่วยจำกฎหมาย 10 เพลง (390฿)",
         "AI Caretaker แอดมิน AI ตรวจสลิป/ตอบแชต 24 ชม. (990฿/เดือน)",
-        "คลัง 20 ระบบ AI Agents, Bots, E-Commerce & School Pro Systems รุ่นใหม่ (รหัส DEV-CSS3D-01, SCH-WPA-01..FLEET-01, AIOS-VALLEY-01..SYNC-01, AUTO-CMD-01, PRO-LINEW-01..QUANT-01 • เลือกได้ 2 แพ็กเกจ: DIY โค้ด+คู่มือ 2 นาที 490–4,900฿ หรือ VIP Setup ติดตั้งให้พร้อมใช้ 1,490–14,900฿ — ต้องระบุรหัส [SKU] ใน suggestedItem เสมอเพื่อเชื่อม SlipOK ส่งลิงก์ดาวน์โหลดอัตโนมัติ)"
+        "คลังระบบ AI Agents, Bots, E-Commerce & School Pro Systems รุ่นใหม่ (รหัส DEV-CSS3D-01, SCH-WPA-01..FLEET-01, SCH-EXAMLOCK-01, AIOS-VALLEY-01, AIOS-TGCHK-01, AIOS-TGCOP-01, AIOS-MEM3-01, AIOS-RADAR-01, PRO-LINEW-01, PRO-VID-01, PRO-OMNI-01 • เลือกได้ 2 แพ็กเกจ: DIY โค้ด+คู่มือ 2 นาที 199–3,900฿ หรือ VIP Setup ติดตั้งให้พร้อมใช้ 590–12,900฿ — ต้องระบุรหัส [SKU] ใน suggestedItem เสมอเพื่อเชื่อม SlipOK ส่งลิงก์ดาวน์โหลดอัตโนมัติ)"
       ]
     }
   },
@@ -2085,32 +2085,32 @@
         "sku": "AIOS-VALLEY-01",
         "wave": 2,
         "title": "Life Valley Gamification Dashboard (เกมฟาร์มชีวิตเก็บเควสต์ HTML)",
-        "diyPriceTHB": 490,
-        "vipPriceTHB": 1490,
+        "diyPriceTHB": 199,
+        "vipPriceTHB": 590,
         "pages": [
           "/ai-caretaker",
           "/digital-vault"
         ],
-        "tagline": "เปลี่ยนชีวิตประจำวันให้เป็นเกมฟาร์มเก็บเควสต์ อัปเลเวลวินัยและปั้น Streak ได้ทุกวันแบบ Offline 100%"
+        "tagline": "เปลี่ยนชีวิตประจำวันให้เป็นเกมฟาร์มเก็บเควสต์ อัปเลเวลวินัยและปั้น Streak ได้ทุกวันแบบ Offline 100% (DIY ส่วนตัว 199฿ / แพ็กห้องเรียน-ครู 590฿)"
       },
       {
         "sku": "AUTO-CMD-01",
         "wave": 2,
-        "title": "Digital Factory Command Center (แดชบอร์ดศูนย์บัญชาการ 4 โรงงานสื่อ)",
-        "diyPriceTHB": 590,
-        "vipPriceTHB": 1990,
+        "title": "Digital Factory Command Center (Bonus แถมในชุด AIOS-MEM3-01 • ไม่ขายเดี่ยว)",
+        "diyPriceTHB": 0,
+        "vipPriceTHB": 0,
         "pages": [
           "/ai-caretaker",
           "/saas"
         ],
-        "tagline": "1 ไอเดีย ➔ 4 โรงงานสื่อ! แดชบอร์ดศูนย์บัญชาการคุมแผนผลิต เพลง-นิทาน-สติกเกอร์-E-Book ในหน้าเดียว ขับเคลื่อนด้วย JSON 100%"
+        "tagline": "โบนัสแถมฟรีในชุด AIOS-MEM3-01 (ไม่จำหน่ายเดี่ยว) — แดชบอร์ดศูนย์บัญชาการคุมแผนผลิต 4 โรงงานสื่อ ขับเคลื่อนด้วย JSON 100%"
       },
       {
         "sku": "AIOS-TGCHK-01",
         "wave": 3,
         "title": "Telegram Freedom & Finance Checklist Bot",
-        "diyPriceTHB": 590,
-        "vipPriceTHB": 1990,
+        "diyPriceTHB": 390,
+        "vipPriceTHB": 990,
         "pages": [
           "/ai-caretaker"
         ],
@@ -2136,14 +2136,14 @@
         "pages": [
           "/ai-caretaker"
         ],
-        "tagline": "เปลี่ยนโฟลเดอร์งานธรรมดาให้เป็นสมองที่สองของ AI — เลขาจอมจี้ + คลังความจำ 3 ชั้น + แดชบอร์ดแผนที่งานมีชีวิต ครบจบในชุดเดียว"
+        "tagline": "เปลี่ยนโฟลเดอร์งานธรรมดาให้เป็นสมองที่สองของ AI — เลขาจอมจี้ + คลังความจำ 3 ชั้น + แดชบอร์ดแผนที่งานมีชีวิต (แถมฟรีโบนัส AUTO-CMD-01 และ AIOS-SYNC-01)"
       },
       {
         "sku": "AIOS-RADAR-01",
         "wave": 3,
         "title": "Weekly YouTube AI Radar + Daily Web Watchdog (17-Point Monitor)",
-        "diyPriceTHB": 990,
-        "vipPriceTHB": 2990,
+        "diyPriceTHB": 590,
+        "vipPriceTHB": 1490,
         "pages": [
           "/ai-caretaker"
         ],
@@ -2152,13 +2152,13 @@
       {
         "sku": "AIOS-SYNC-01",
         "wave": 3,
-        "title": "Multi-Device AI Workspace Sync & Sidebar Organizer Engine",
-        "diyPriceTHB": 790,
-        "vipPriceTHB": 2490,
+        "title": "Multi-Device AI Workspace Sync & Sidebar Organizer Engine (Bonus แถมในชุด AIOS-MEM3-01 • ไม่ขายเดี่ยว)",
+        "diyPriceTHB": 0,
+        "vipPriceTHB": 0,
         "pages": [
           "/ai-caretaker"
         ],
-        "tagline": "ซิงก์ AI Workspace ข้ามหลายเครื่อง + จัดระเบียบแถบซ้ายและเช็กแชทลืมเซฟในคลิกเดียว ปลอดภัย 100% ไม่ทับงานใหม่"
+        "tagline": "โบนัสแถมฟรีในชุด AIOS-MEM3-01 (ไม่จำหน่ายเดี่ยว) — ซิงก์ AI Workspace ข้ามหลายเครื่อง + จัดระเบียบแถบซ้ายและเช็กแชทลืมเซฟในคลิกเดียว"
       },
       {
         "sku": "PRO-LINEW-01",
@@ -2170,26 +2170,14 @@
           "/ai-caretaker",
           "/saas"
         ],
-        "tagline": "เลิกไล่อ่านแชตกลุ่ม LINE วันละร้อยข้อความ! ปล่อยให้ผู้ช่วย Windows Read-Only คัดเฉพาะเรื่องด่วนและเดดไลน์ขึ้นจอสดๆ แบบไม่เสี่ยงโดนแบน"
-      },
-      {
-        "sku": "PRO-SUNO-01",
-        "wave": 4,
-        "title": "Suno AI Browser Automation Bot (Playwright Batch Music Generator)",
-        "diyPriceTHB": 1290,
-        "vipPriceTHB": 3900,
-        "pages": [
-          "/music-store",
-          "/ai-caretaker"
-        ],
-        "tagline": "เปลี่ยนงานก๊อปวางทำเพลง Suno ทีละเพลง เป็นระบบรันคิวยกอัลบั้มอัตโนมัติในคลิกเดียว"
+        "tagline": "เน้น Private VIP Setup (4,900฿) — ผู้ช่วย Windows Read-Only คัดเฉพาะเรื่องด่วนและเดดไลน์จากกลุ่ม LINE PC ขึ้นจอสดๆ (หมายเหตุ: รองรับเฉพาะ Windows 10/11 แบบ Read-Only ไม่แก้แอป LINE และอาจต้องปรับตั้งค่าหาก LINE Desktop อัปเดต UI)"
       },
       {
         "sku": "PRO-VID-01",
         "wave": 4,
         "title": "Automated Video & MV Studio Pipeline (FFmpeg + Playwright + HarfBuzz)",
         "diyPriceTHB": 1990,
-        "vipPriceTHB": 5900,
+        "vipPriceTHB": 4900,
         "pages": [
           "/saas",
           "/ai-caretaker"
@@ -2207,19 +2195,7 @@
           "/ai-caretaker",
           "/services"
         ],
-        "tagline": "ปิดการขาย 24 ชม. ครบทุกแชต ตรวจสลิปตรงธนาคาร 5 ชั้น ส่งไฟล์อัตโนมัติใน 3 วินาที!"
-      },
-      {
-        "sku": "PRO-QUANT-01",
-        "wave": 4,
-        "title": "Sports Quantitative Data Analytics & Swarm Paper-Trading Engine (30 โมดูล)",
-        "diyPriceTHB": 4900,
-        "vipPriceTHB": 14900,
-        "pages": [
-          "/saas",
-          "/services"
-        ],
-        "tagline": "ชุดเครื่องมือวิศวกรรมข้อมูลกีฬาเชิงปริมาณ 30+ โมดูล พร้อม Swarm Intelligence และพอร์ตจำลอง Paper-Trading ครบจบในแพ็กเดียว"
+        "tagline": "ปิดการขาย 24 ชม. ครบทุกแชต ตรวจสลิปตรงธนาคาร 5 ชั้น ส่งไฟล์อัตโนมัติใน 3 วินาที! (ไม่รวมค่า API ตามการใช้งานจริง — BYOK)"
       }
     ]
   },
