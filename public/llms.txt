@@ -32,6 +32,14 @@
 - รับทำสติกเกอร์ LINE 3D คาแรกเตอร์ครู (990 / 1,490 / 1,990฿): https://www.aiaon.tech/line-stickers
 - ร้านเพลงช่วยจำกฎหมายครู & BGM คลิป ว.PA ปลอดลิขสิทธิ์: https://www.aiaon.tech/music-store
 
+## 5. บริการ AI เฉพาะทางสำหรับครูไทย 2570 (AiAon AI Services — PDPA Auto-Delete)
+- ศูนย์รวม 4 บริการเรือธง AI สำหรับครูไทย: https://www.aiaon.tech/ai-services
+- AIS-DPA-01: ตรวจแผนการสอนและคลิป ว.PA / DPA Pre-Flight Auditor ครบ 8+4 ตัวชี้วัด + Timestamp [MM:SS] (590–990฿)
+- AIS-VOICE-01: KruRank AI Voice Interview Coach ซ้อมสอบสัมภาษณ์ ภาค ค เสียงสด Gemini Live + ประเมิน 5 มิติ (490–990฿)
+- AIS-RES5-01: AI วิจัยในชั้นเรียน 5 บทอัตโนมัติ คำนวณ t-test & E1/E2 ด้วย Python 100% + Word TH SarabunPSK (390฿)
+- AIS-VIS5-01: AI Vision ตรวจใบงานลง ปพ.5 / SGS อัตโนมัติ ส่งออก Excel & CSV SGS (590฿/เทอม · กลุ่มสาระ 2,900฿/เทอม)
+- AIS-BUNDLE-VPA: แพ็กคู่ครูวิทยฐานะ ตรวจคลิป DPA + วิจัย 5 บท (1,190฿ ประหยัด 190฿)
+
 ## ข้อมูลติดต่อและตัวตนทางการ
 - ผู้ก่อตั้ง: ครูอ้น นายจิรวัฒน์ เดชเส้ง (ครูดนตรีสากล ค.ศ.2 โรงเรียนหาดใหญ่วิทยาลัย) — https://www.aiaon.tech/about
 - ความโปร่งใสและมาตรฐานเนื้อหา: https://www.aiaon.tech/transparency

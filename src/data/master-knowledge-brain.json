@@ -2364,6 +2364,66 @@
         "price": "เล่มละ 49฿ (PRO 39฿) • จ่ายและโหลด PDF บนเว็บทันทีใน 3 วินาที",
         "url": "https://www.aiaon.tech/arenas/m1pro/shortnote",
         "checkoutMode": "self_serve_web"
+      },
+      {
+        "sku": "AIS-DPA-01",
+        "aliases": [
+          "ตรวจDPA",
+          "ตรวจวPA",
+          "ตรวจคลิปวPA",
+          "DPA"
+        ],
+        "name": "บริการตรวจแผนและคลิป ว.PA / DPA Pre-Flight Auditor (ครบ 8+4 ตัวชี้วัด ว 9/2564 + Timestamp + PDPA Auto-Delete)",
+        "price": "ตรวจแผน 590฿ / ตรวจคลิปเต็มคาบ ≤60 นาที + แผน 990฿",
+        "url": "https://www.aiaon.tech/ai-services",
+        "checkoutMode": "line_oa_promptpay"
+      },
+      {
+        "sku": "AIS-VOICE-01",
+        "aliases": [
+          "ซ้อมสัมภาษณ์AI",
+          "สัมภาษณ์ภาคค",
+          "KruRankVoice"
+        ],
+        "name": "KruRank AI Voice Interview Coach — ซ้อมสอบสัมภาษณ์ ภาค ค ครูผู้ช่วย/รอง ผอ. เสียงสด Gemini Live + ประเมิน 5 มิติ PDF 3 หน้า",
+        "price": "สายครูผู้ช่วย 490฿ / สายรอง ผอ.–ผอ. 990฿",
+        "url": "https://www.aiaon.tech/ai-services",
+        "checkoutMode": "line_oa_promptpay"
+      },
+      {
+        "sku": "AIS-RES5-01",
+        "aliases": [
+          "วิจัย5บท",
+          "วิจัยในชั้นเรียน",
+          "ทำวิจัย5บท"
+        ],
+        "name": "บริการ AI วิจัยในชั้นเรียน 5 บทอัตโนมัติ (Python คำนวณ t-test & E1/E2 เป๊ะ 100% + Word TH SarabunPSK + PDF)",
+        "price": "390฿/เรื่อง (ชุด Plus +สไลด์นำเสนอ 580฿)",
+        "url": "https://www.aiaon.tech/ai-services",
+        "checkoutMode": "line_oa_promptpay"
+      },
+      {
+        "sku": "AIS-VIS5-01",
+        "aliases": [
+          "ตรวจใบงานAI",
+          "ปพ5AI",
+          "SGS"
+        ],
+        "name": "AI Vision ตรวจใบงานลง ปพ.5 / SGS อัตโนมัติ (ส่งออก Excel ปพ.5 + CSV SGS + PDF รายงาน 2 หน้า)",
+        "price": "แพ็กครู 590฿/เทอม / แพ็กกลุ่มสาระ-โรงเรียน 2,900฿/เทอม (เบิกงบ <5,000฿ ไม่ต้องลง e-GP)",
+        "url": "https://www.aiaon.tech/ai-services",
+        "checkoutMode": "line_oa_promptpay"
+      },
+      {
+        "sku": "AIS-BUNDLE-VPA",
+        "aliases": [
+          "แพ็กคู่วิทยฐานะ",
+          "BUNDLEVPA"
+        ],
+        "name": "แพ็กคู่ครูวิทยฐานะ ค.ศ.2–4 (ตรวจคลิป+แผน DPA + วิจัยในชั้นเรียน 5 บท)",
+        "price": "1,190฿ (ปกติ 1,380฿ ประหยัด 190฿)",
+        "url": "https://www.aiaon.tech/ai-services",
+        "checkoutMode": "line_oa_promptpay"
       }
     ]
   }

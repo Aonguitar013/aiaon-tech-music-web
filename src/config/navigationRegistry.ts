@@ -101,6 +101,18 @@ export const NAVIGATION_PILLARS: NavPillarGroup[] = [
         icon: "database",
       },
       {
+        id: "ai-services",
+        label: "AI Services ครูไทย (4 เรือธง)",
+        labelEn: "AI Teacher Services (4 Flagships)",
+        description: "ตรวจคลิป DPA, สัมภาษณ์เสียงสด, วิจัย 5 บท & ตรวจใบงาน ปพ.5",
+        descriptionEn: "DPA Clip Auditor, Voice Interview Coach, 5-Ch Research & Vision Grader",
+        href: "/ai-services",
+        badge: "ใหม่ 2570",
+        badgeEn: "New 2027",
+        badgeTone: "blue",
+        icon: "zap",
+      },
+      {
         id: "bundles",
         label: "แพ็กเกจเหมาสุดคุ้ม (Bundles)",
         labelEn: "Value Bundles (Save 51%)",

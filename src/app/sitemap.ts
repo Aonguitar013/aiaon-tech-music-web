@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1.0, changeFrequency: "daily" },
     { path: "/arenas", priority: 0.95, changeFrequency: "daily" },
     { path: "/systems", priority: 0.95, changeFrequency: "daily" },
+    { path: "/ai-services", priority: 0.95, changeFrequency: "weekly" },
     { path: "/edu", priority: 0.95, changeFrequency: "daily" },
     { path: "/ebooks", priority: 0.95, changeFrequency: "weekly" },
     { path: "/mall", priority: 0.85, changeFrequency: "weekly" },
