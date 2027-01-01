@@ -1,0 +1,52 @@
+name: 💸 Payday Smart-Broadcast Engine (13/14 & 22/23 08:00 ICT)
+
+on:
+  schedule:
+    # 08:00 Asia/Bangkok (UTC+7) = 01:00 UTC on days 13, 14 (Mid-Month) and 22, 23 (End-Month)
+    - cron: "0 1 13,14,22,23 * *"
+  workflow_dispatch:
+    inputs:
+      cycle:
+        description: "Broadcast cycle to generate (auto uses current ICT date)"
+        required: true
+        type: choice
+        default: auto
+        options:
+          - auto
+          - mid_pre
+          - mid_dday
+          - end_pre
+          - end_dday
+      dry_run:
+        description: "Preview output in logs without sending to Telegram"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  payday-smart-broadcast:
+    name: Build & Send Payday Smart-Broadcast Playbook to Telegram
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Payday Smart-Broadcast Engine
+        env:
+          NODE_OPTIONS: "--dns-result-order=ipv4first"
+          DRY_RUN: ${{ inputs.dry_run == true && '1' || '0' }}
+          FORCE_CYCLE: ${{ inputs.cycle || 'auto' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CEO_CHAT_ID: ${{ secrets.TELEGRAM_CEO_CHAT_ID }}
+        run: node scripts/payday-smart-broadcast.mjs
