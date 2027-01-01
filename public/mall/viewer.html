@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AiAon 3D Virtual Flagship Mall — Live Digital Twin (www.aiaon.tech)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas-cream: #FAF8F5;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-600: #475569;
+      --border: #E2E8F0;
+      --tech-blue: #2563EB;
+      --gold: #F59E0B;
+      --amber-dark: #92400E;
+      --teal: #0F766E;
+      --violet: #7C3AED;
+      --line-green: #06C755;
+      --bg-panel: rgba(255, 255, 255, 0.94);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: 'Prompt', 'Inter', sans-serif;
+      background: var(--canvas-cream);
+      color: var(--slate-900);
+      user-select: none;
+    }
+    #canvas-wrap { position: fixed; inset: 0; z-index: 1; touch-action: none; }
+    canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+    canvas:active { cursor: grabbing; }
+    canvas.pointer { cursor: pointer !important; }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      pointer-events: none;
+    }
+    .brand-card {
+      pointer-events: auto;
+      display: flex; align-items: center; gap: 12px;
+      background: var(--bg-panel); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-left: 5px solid var(--slate-900);
+      border-radius: 16px; padding: 10px 16px; box-shadow: var(--shadow);
+      max-width: 500px;
+    }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, #0F172A, #2563EB);
+      color: #fff; font-weight: 700; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .brand-title { font-size: 14.5px; font-weight: 700; color: var(--slate-900); line-height: 1.25; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .live-pill {
+      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: #DCFCE7; color: #166534; border: 1px solid #86EFAC;
+    }
+    .brand-sub { font-size: 11.2px; color: var(--slate-600); margin-top: 2px; }
+
+    .top-actions {
+      pointer-events: auto;
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end;
+    }
+    .btn {
+      font-family: 'Prompt', sans-serif; font-size: 12px; font-weight: 500;
+      border: 1px solid var(--border); background: var(--bg-panel); color: var(--slate-900);
+      padding: 7px 12px; border-radius: 11px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; min-height: 36px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      transition: all 0.18s ease; backdrop-filter: blur(8px);
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--tech-blue); color: var(--tech-blue); }
+    .btn.active { background: var(--slate-900); color: #fff; border-color: var(--slate-900); }
+    .btn-primary { background: linear-gradient(135deg, #0F172A, #1D4ED8); color: #fff; border-color: #1E3A8A; font-weight: 600; }
+    .btn-primary:hover { color: #fff; filter: brightness(1.08); }
+    .btn-walk { background: linear-gradient(135deg, #0F766E, #0D9488); color: #fff; border-color: #0F766E; font-weight: 600; }
+    .btn-walk:hover { color: #fff; filter: brightness(1.08); }
+    .btn-gold { background: #FEF3C7; color: #78350F; border-color: #FDE68A; font-weight: 600; }
+    .btn-gold:hover { background: #FDE68A; color: #78350F; }
+    .btn-wip.active { background: #D97706; color: #fff; border-color: #B45309; }
+
+    /* Left Camera Dock */
+    .left-dock {
+      position: fixed; left: 12px; top: 84px; z-index: 15;
+      width: 232px; background: var(--bg-panel); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 18px; padding: 12px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 5px;
+      max-height: calc(100vh - 185px); overflow-y: auto;
+    }
+    .dock-label {
+      font-size: 11px; font-weight: 700; color: var(--slate-600);
+      text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; padding: 0 4px;
+    }
+    .cam-btn {
+      width: 100%; text-align: left; font-family: 'Prompt', sans-serif;
+      font-size: 12px; font-weight: 500; padding: 7px 10px; border-radius: 10px;
+      border: 1px solid transparent; background: #F8FAFC; color: var(--slate-800);
+      cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      min-height: 35px;
+    }
+    .cam-btn:hover { background: #EFF6FF; border-color: #BFDBFE; color: var(--tech-blue); }
+    .cam-btn.active { background: var(--slate-900); color: #fff; }
+    .cam-pct {
+      font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+      background: #E2E8F0; color: #334155; flex-shrink: 0;
+    }
+    .cam-btn.active .cam-pct { background: rgba(255,255,255,0.2); color: #FEF08A; }
+    .hint-box {
+      margin-top: 5px; padding: 8px 10px; border-radius: 10px;
+      background: #FEF9EF; border: 1px solid #FDE68A;
+      font-size: 10.8px; color: #78350F; line-height: 1.48;
+    }
+
+    /* Right Product Inspector Panel */
+    .inspector {
+      position: fixed; right: 12px; top: 84px; z-index: 15;
+      width: 330px; background: var(--bg-panel); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-top: 4px solid var(--tech-blue);
+      border-radius: 18px; padding: 15px; box-shadow: var(--shadow);
+      max-height: calc(100vh - 185px); overflow-y: auto;
+      transition: all 0.22s ease;
+    }
+    .inspector-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
+    }
+    .inspector-title { font-size: 14.5px; font-weight: 700; color: var(--slate-900); line-height: 1.3; }
+    .inspector-cat {
+      display: inline-block; font-size: 10.8px; font-weight: 600;
+      padding: 2px 9px; border-radius: 999px; background: #EFF6FF; color: var(--tech-blue);
+      margin-top: 5px;
+    }
+    .close-btn {
+      border: none; background: #F1F5F9; color: var(--slate-600);
+      width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 14px; flex-shrink: 0;
+    }
+    .close-btn:hover { background: #E2E8F0; color: var(--slate-900); }
+    .spec-grid { display: flex; flex-direction: column; gap: 8px; }
+    .spec-row {
+      background: #FAF8F5; border: 1px solid var(--border); border-radius: 12px; padding: 8px 11px;
+    }
+    .spec-key { font-size: 10.8px; color: var(--slate-600); font-weight: 500; }
+    .spec-val { font-size: 12.5px; color: var(--slate-900); font-weight: 600; margin-top: 2px; line-height: 1.45; }
+    .spec-val.price { color: #0F766E; font-size: 15px; font-weight: 700; }
+    .spec-val.free { color: #92400E; font-size: 15px; font-weight: 700; }
+
+    .stage-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .stage-chip {
+      font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      border: 1px solid #E2E8F0; background: #F8FAFC; color: #475569;
+    }
+    .stage-chip.done { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
+    .stage-chip.wip  { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+    .stage-chip.todo { background: #F1F5F9; color: #64748B; border-color: #CBD5E1; }
+
+    .cta-stack { display: flex; flex-direction: column; gap: 7px; margin-top: 11px; }
+    .cta-btn {
+      width: 100%; min-height: 40px; padding: 8px 14px; border-radius: 11px;
+      font-family: 'Prompt', sans-serif; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; border: none; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: all 0.16s ease;
+    }
+    .cta-web { background: var(--slate-900); color: #fff; }
+    .cta-web:hover { background: #1E293B; }
+    .cta-line { background: var(--line-green); color: #052E16; }
+    .cta-pay { background: #FEF3C7; color: #78350F; border: 1px solid #FDE68A; }
+    .zone-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; max-height: 280px; overflow-y: auto; padding-right: 2px; }
+    .zone-item-btn {
+      width: 100%; text-align: left; font-family: 'Prompt', sans-serif;
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px;
+      padding: 7px 9px; cursor: pointer; transition: all 0.14s ease;
+    }
+    .zone-item-btn:hover { border-color: #2563EB; background: #EFF6FF; }
+    .zi-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .zi-sku { font-size: 10.5px; font-weight: 700; color: #1D4ED8; font-family: 'Inter', monospace; }
+    .zi-tier { font-size: 9.8px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: #FEF3C7; color: #92400E; }
+    .zi-name { font-size: 11.8px; font-weight: 600; color: #0F172A; margin-top: 2px; line-height: 1.35; }
+    .zi-price { font-size: 11px; color: #0F766E; font-weight: 600; margin-top: 2px; }
+
+    .summary-note {
+      font-size: 10.8px; color: var(--slate-600); line-height: 1.48; margin-top: 10px;
+      padding-top: 9px; border-top: 1px dashed #CBD5E1;
+    }
+
+    /* Bottom Live Success Progress Bar (Digital Twin Reality Bar) */
+    .reality-bar {
+      position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 20;
+      background: var(--bg-panel); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 16px; padding: 10px 16px;
+      box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .reality-main { min-width: 250px; flex: 1; }
+    .reality-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
+    .reality-title { font-size: 12.8px; font-weight: 700; color: var(--slate-900); }
+    .reality-badge {
+      font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+      background: #0F172A; color: #FEF08A;
+    }
+    .progress-track {
+      width: 100%; height: 8px; border-radius: 999px; background: #E2E8F0; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #2563EB, #0F766E, #F59E0B);
+      transition: width 0.5s ease;
+    }
+    .zone-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .z-pill {
+      cursor: pointer; border: 1px solid var(--border); background: #FAF8F5;
+      border-radius: 12px; padding: 6px 11px; display: flex; flex-direction: column; gap: 2px;
+      min-width: 132px; transition: all 0.16s ease;
+    }
+    .z-pill:hover { border-color: var(--tech-blue); background: #EFF6FF; transform: translateY(-1px); }
+    .z-pill-name { font-size: 11px; font-weight: 600; color: var(--slate-800); white-space: nowrap; }
+    .z-pill-stat { font-size: 10.5px; color: var(--slate-600); display: flex; justify-content: space-between; gap: 6px; }
+    .z-pill-stat b { color: #0F766E; }
+
+    /* Tour & Street HUD */
+    .tour-banner {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      z-index: 35; background: rgba(15, 23, 42, 0.94); color: #fff;
+      padding: 10px 16px; border-radius: 16px; box-shadow: var(--shadow);
+      border: 1.5px solid #F59E0B; max-width: 520px; width: calc(100% - 600px); min-width: 300px;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .tour-banner.show { display: flex; }
+    .tour-step-badge { background: #F59E0B; color: #020617; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; display: inline-block; margin-bottom: 2px; }
+    .tour-title { font-size: 13px; font-weight: 700; color: #FEF3C7; }
+    .tour-desc { font-size: 11px; color: #E2E8F0; line-height: 1.38; margin-top: 2px; }
+    .tour-ctrl { display: flex; gap: 5px; flex-shrink: 0; }
+    .tour-ctrl button {
+      font-family: 'Prompt', sans-serif; font-size: 11px; font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14);
+      color: #fff; padding: 5px 9px; border-radius: 8px; cursor: pointer;
+    }
+
+    .street-hud {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+      z-index: 25; background: rgba(15, 23, 42, 0.90); color: #fff;
+      padding: 8px 16px; border-radius: 999px; font-size: 11.8px;
+      box-shadow: var(--shadow); display: none; align-items: center; gap: 10px;
+    }
+    .street-hud.show { display: flex; }
+    .kbd { display: inline-block; padding: 1px 6px; border-radius: 5px; background: rgba(255,255,255,0.18); font-family: 'Inter', monospace; font-weight: 700; font-size: 10.5px; }
+
+    .toast {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-10px);
+      z-index: 50; background: #0F172A; color: #fff; font-size: 12.2px; font-weight: 500;
+      padding: 9px 16px; border-radius: 12px; opacity: 0; pointer-events: none; transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1080px) {
+      .zone-pills { display: none; }
+      .left-dock { width: 185px; top: 116px; }
+      .inspector { width: 270px; top: 116px; }
+    }
+    @media (max-width: 700px) {
+      .brand-sub, .hint-box, .dock-label { display: none; }
+      .left-dock { top: auto; bottom: 72px; left: 10px; right: 10px; width: auto; flex-direction: row; overflow-x: auto; padding: 7px; }
+      .cam-btn { width: auto; white-space: nowrap; flex-shrink: 0; }
+      .inspector { top: auto; bottom: 126px; left: 10px; right: 10px; width: auto; max-height: 40vh; }
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="brand-card">
+      <div class="brand-badge">AiAon</div>
+      <div>
+        <div class="brand-title">
+          <span id="ui-store-name">AiAon Virtual Flagship Mall</span>
+          <span id="ui-live-pill" class="live-pill">🟢 LIVE SYNC</span>
+        </div>
+        <div id="ui-store-sub" class="brand-sub">กำลังโหลดชั้นวางสินค้า 3 มิติจาก www.aiaon.tech...</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-autowalk" class="btn btn-primary">▶️ เดินชมเองอัตโนมัติ</button>
+      <button id="btn-street" class="btn btn-walk">🚶 เดินในห้าง (WASD)</button>
+      <button id="btn-cutaway" class="btn active">✂️ ซ่อนหลังคา</button>
+      <button id="btn-labels" class="btn active">🏷️ ป้ายชื่อ 3D</button>
+      <button id="btn-daynight" class="btn btn-gold">☀️ โหมดกลางวัน</button>
+      <button id="btn-snap" class="btn">📷 PNG</button>
+    </div>
+  </div>
+
+  <!-- Left Camera Dock -->
+  <div class="left-dock">
+    <div class="dock-label">🗺️ โซนในห้างจริง</div>
+    <button class="cam-btn active" data-cam="iso"><span>🏠 ภาพรวม 3D</span></button>
+    <button class="cam-btn" data-cam="entrance"><span>🚪 ป้ายหน้าห้าง</span></button>
+    <button class="cam-btn" data-cam="top"><span>📐 ผังมุมสูง</span></button>
+    <button class="cam-btn" data-cam="atrium"><span>🌳 โถงกลาง</span></button>
+    <button class="cam-btn" data-cam="zone1"><span>🔵 1. Tech Lab</span><span id="pct-z1" class="cam-pct">--%</span></button>
+    <button class="cam-btn" data-cam="zone2"><span>🏆 2. Exam Arena</span><span id="pct-z2" class="cam-pct">--%</span></button>
+    <button class="cam-btn" data-cam="zone3"><span>📚 3. Library</span><span id="pct-z3" class="cam-pct">--%</span></button>
+    <button class="cam-btn" data-cam="zone4"><span>🐾 4. Cat & Music</span><span id="pct-z4" class="cam-pct">--%</span></button>
+    <div class="hint-box">
+      ✨ <b>วิธีเดินชมห้าง 3D:</b><br/>
+      • ลากนิ้ว/เมาส์เพื่อหมุนมุมมอง 360°<br/>
+      • แตะ/คลิกสินค้าบนชั้นวางเพื่อดูราคา &amp; ลิงก์สั่งซื้อ<br/>
+      • กดปุ่มโซนด้านซ้ายเพื่อวาร์ปไปยังโซนที่สนใจ
+    </div>
+  </div>
+
+  <!-- Right Product Inspector Panel -->
+  <div id="inspector" class="inspector">
+    <div class="inspector-head">
+      <div>
+        <div id="ins-title" class="inspector-title">ภาพรวมความสำเร็จห้าง AiAon</div>
+        <span id="ins-cat" class="inspector-cat">ซิงค์ตรงจากเว็บจริง 100%</span>
+      </div>
+      <button id="btn-close-ins" class="close-btn" title="กลับสรุปภาพรวม">✕</button>
+    </div>
+    <div id="ins-body" class="spec-grid"></div>
+    <div id="ins-cta" class="cta-stack"></div>
+    <div class="summary-note">
+      ✨ คลิกสินค้าบนชั้นวาง 3 มิติเพื่อดูรายละเอียดราคา จุดเด่น และเปิดหน้าสั่งซื้อจริงบน <b>www.aiaon.tech</b> หรือทัก LINE OA <b>@deu6776s</b> ได้ตลอด 24 ชม.
+    </div>
+  </div>
+
+  <!-- Bottom Live Success Progress Bar -->
+  <div class="reality-bar">
+    <div class="reality-main">
+      <div class="reality-top">
+        <div id="reality-title" class="reality-title">📊 สถานะการก่อสร้างห้างจริง (Live Sync)</div>
+        <span id="reality-badge" class="reality-badge">--%</span>
+      </div>
+      <div class="progress-track">
+        <div id="reality-fill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+    <div id="zone-pills" class="zone-pills"></div>
+  </div>
+
+  <!-- Auto-Walk Banner -->
+  <div id="tour-banner" class="tour-banner">
+    <div>
+      <span id="tour-badge" class="tour-step-badge">จุดที่ 1 / 6</span>
+      <div id="tour-title" class="tour-title">หน้าห้าง AiAon Tech</div>
+      <div id="tour-desc" class="tour-desc">กำลังเดินชมห้าง 3 มิติในระดับสายตาคนจริง...</div>
+    </div>
+    <div class="tour-ctrl">
+      <button id="btn-walk-pause">⏸ พัก</button>
+      <button id="btn-walk-speed">1×</button>
+      <button id="btn-tour-stop">หยุด ✕</button>
+    </div>
+  </div>
+
+  <div id="street-hud" class="street-hud">
+    <span>🚶 เดินในห้าง:</span>
+    <span><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> / ลูกศร</span>
+    <span>• คลิกพื้นเพื่อเดิน</span>
+    <span>• ลากเมาส์หันมอง 360°</span>
+  </div>
+
+  <div id="toast" class="toast">คัดลอกเรียบร้อย!</div>
+
+  <!-- Public Flagship Catalog Data -->
+  <script src="./mall_live_inventory.js"></script>
+  <!-- Three.js r128 UMD -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const LIVE = window.AIAON_MALL_LIVE_DATA || {
+      syncedAt: 'Offline Fallback',
+      brand: { hasStoreName: true, storeName: 'AiAon Tech', domain: 'www.aiaon.tech', totalWebRoutes: 29 },
+      summary: { totalProducts: 0, liveOnWeb: 0, inProgress: 0, livePct: 0, overallCompletionPct: 0, totalVaultPackagesInRepo: 0 },
+      zones: []
+    };
+
+    // =========================================================================
+    // 1. HYDRATE UI HUD WITH REALITY DATA
+    // =========================================================================
+    document.getElementById('ui-store-name').textContent = LIVE.brand.hasStoreName
+      ? `${LIVE.brand.storeName} (${LIVE.brand.domain})`
+      : 'ห้าง 3D (ยังไม่ได้ตั้งชื่อร้านในเว็บ)';
+    document.getElementById('ui-store-sub').textContent =
+      `ห้าง 3 มิติ 4 โซน • สินค้าพร้อมให้บริการ ${LIVE.summary.liveOnWeb} รายการ • www.aiaon.tech`;
+
+    document.getElementById('reality-title').textContent =
+      `🏛️ AiAon 3D Flagship Mall • พร้อมให้บริการ ${LIVE.summary.liveOnWeb} รายการ ครบ 4 เสาหลัก`;
+    document.getElementById('reality-badge').textContent = `4 โซน • ${LIVE.summary.liveOnWeb} ชิ้น`;
+    document.getElementById('reality-fill').style.width = `${LIVE.summary.livePct}%`;
+
+    const zonePillsEl = document.getElementById('zone-pills');
+    const zoneById = {};
+    LIVE.zones.forEach((z, idx) => {
+      zoneById[z.id] = z;
+      const pctBadge = document.getElementById(`pct-z${idx + 1}`);
+      if (pctBadge) pctBadge.textContent = `${z.liveItems}/${z.totalItems}`;
+
+      const pill = document.createElement('button');
+      pill.className = 'z-pill';
+      pill.innerHTML = `
+        <div class="z-pill-name">${z.emoji} ${z.title.split(' ')[0]} ${z.title.split(' ')[1] || ''}</div>
+        <div class="z-pill-stat"><span>พร้อมใช้ <b>${z.liveItems}</b> ชิ้น</span></div>
+      `;
+      pill.addEventListener('click', () => {
+        const btn = document.querySelector(`.cam-btn[data-cam="${z.id}"]`);
+        if (btn) btn.click();
+      });
+      zonePillsEl.appendChild(pill);
+    });
+
+    // =========================================================================
+    // 2. THREE.JS SCENE, CAMERA, RENDERER
+    // =========================================================================
+    const container = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xFAF8F5);
+    scene.fog = new THREE.Fog(0xFAF8F5, 38, 90);
+
+    const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 150);
+    camera.position.set(17.5, 16.5, 19.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI / 2 - 0.02;
+    controls.minDistance = 2.0;
+    controls.maxDistance = 44;
+    controls.target.set(0, 1.0, 0);
+
+    // Lighting
+    const hemiLight = new THREE.HemisphereLight(0xFFFDF8, 0xE6DFD5, 0.92);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xFFF8EE, 1.05);
+    sunLight.position.set(14, 24, 13);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 2048;
+    sunLight.shadow.mapSize.height = 2048;
+    sunLight.shadow.camera.near = 2;
+    sunLight.shadow.camera.far = 65;
+    const d = 17;
+    sunLight.shadow.camera.left = -d; sunLight.shadow.camera.right = d;
+    sunLight.shadow.camera.top = d; sunLight.shadow.camera.bottom = -d;
+    sunLight.shadow.bias = -0.0005;
+    scene.add(sunLight);
+
+    const fillLight = new THREE.DirectionalLight(0xE0F2FE, 0.35);
+    fillLight.position.set(-14, 12, -10);
+    scene.add(fillLight);
+
+    const eveningLights = [];
+    [[-5, 3.2, -5, 0xEFF6FF], [5, 3.2, -5, 0xFEF3C7], [-5, 3.2, 5, 0xFDE68A], [5, 3.2, 5, 0xFFEDD5], [0, 3.6, 0, 0xFFFBEB]].forEach(([x, y, z, col]) => {
+      const pl = new THREE.PointLight(col, 0.0, 15, 1.8);
+      pl.position.set(x, y, z);
+      scene.add(pl);
+      eveningLights.push(pl);
+    });
+
+    // =========================================================================
+    // 3. SHARED MATERIALS & HELPERS
+    // =========================================================================
+    function makeWoodTexture(baseHex, grainHex) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = baseHex;
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = grainHex;
+      ctx.lineWidth = 1.2;
+      for (let i = 0; i < 64; i++) {
+        const y = i * 4 + (Math.random() - 0.5) * 2;
+        ctx.globalAlpha = 0.14 + Math.random() * 0.12;
+        ctx.beginPath(); ctx.moveTo(0, y);
+        ctx.bezierCurveTo(85, y + (Math.random() - 0.5) * 3, 170, y + (Math.random() - 0.5) * 3, 256, y);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 4);
+      return tex;
+    }
+
+    function makeSignTexture(mainText, subText, bgHex = '#0F172A', fgHex = '#FEF08A') {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 220;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(0, 0, 1024, 220);
+      ctx.strokeStyle = '#F59E0B';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(10, 10, 1004, 200);
+      ctx.fillStyle = fgHex;
+      ctx.font = 'bold 64px Prompt, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(mainText, 512, 86);
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '500 32px Inter, Prompt, sans-serif';
+      ctx.fillText(subText, 512, 158);
+      return new THREE.CanvasTexture(c);
+    }
+
+    const matPlaster = new THREE.MeshStandardMaterial({ color: 0xFBF9F5, roughness: 0.85, metalness: 0.02 });
+    const matTravertine = new THREE.MeshStandardMaterial({ color: 0xE7DFD3, roughness: 0.78, metalness: 0.04 });
+    const matOak = new THREE.MeshStandardMaterial({ map: makeWoodTexture('#D9BE9B', '#B8956A'), roughness: 0.65, metalness: 0.04 });
+    const matOakDark = new THREE.MeshStandardMaterial({ color: 0xA67C52, roughness: 0.6, metalness: 0.05 });
+    const matGold = new THREE.MeshStandardMaterial({ color: 0xEAB308, roughness: 0.25, metalness: 0.78 });
+    const matNavy = new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.72, metalness: 0.05 });
+    const matCreamFabric = new THREE.MeshStandardMaterial({ color: 0xF5EFE6, roughness: 0.9 });
+    const matGlass = new THREE.MeshPhysicalMaterial({ color: 0xE0F2FE, transparent: true, opacity: 0.28, roughness: 0.1 });
+    const matWipGhost = new THREE.MeshStandardMaterial({ color: 0xF59E0B, transparent: true, opacity: 0.35, wireframe: true });
+
+    const clickableMeshes = [];
+    const labelSprites = [];
+    const walkableFloors = [];
+    const wipMeshes = [];
+
+    function registerItem(meshOrGroup, itemData, zoneInfo) {
+      meshOrGroup.traverse(ch => {
+        if (ch.isMesh) {
+          ch.userData.item = itemData;
+          ch.userData.zone = zoneInfo;
+          clickableMeshes.push(ch);
+          if (itemData.pct < 100 || itemData.status !== 'live') {
+            wipMeshes.push(ch);
+          }
+        }
+      });
+    }
+
+    function addBox(parent, w, h, d, x, y, z, mat, cast = true) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z);
+      m.castShadow = cast;
+      m.receiveShadow = true;
+      parent.add(m);
+      return m;
+    }
+
+    function makeItemMaterial(hexColor, isLive) {
+      if (!isLive) {
+        return new THREE.MeshStandardMaterial({ color: 0xF59E0B, transparent: true, opacity: 0.38, wireframe: true });
+      }
+      return new THREE.MeshStandardMaterial({ color: new THREE.Color(hexColor || '#2563EB'), roughness: 0.48, metalness: 0.08 });
+    }
+
+    function createLabel(text, x, y, z, bgHex = '#0F172A', textHex = '#FFFFFF', scale = 3.2) {
+      const c = document.createElement('canvas');
+      c.width = 720; c.height = 112;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = bgHex;
+      ctx.beginPath();
+      const r = 28;
+      ctx.moveTo(r, 12); ctx.lineTo(720 - r, 12); ctx.quadraticCurveTo(720, 12, 720, 12 + r);
+      ctx.lineTo(720, 100 - r); ctx.quadraticCurveTo(720, 100, 720 - r, 100);
+      ctx.lineTo(r, 100); ctx.quadraticCurveTo(0, 100, 0, 100 - r);
+      ctx.lineTo(0, 12 + r); ctx.quadraticCurveTo(0, 12, r, 12);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = textHex;
+      ctx.font = 'bold 28px Prompt, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(text, 360, 56);
+      const tex = new THREE.CanvasTexture(c);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
+      sp.position.set(x, y, z);
+      sp.scale.set(scale, scale * (112 / 720), 1);
+      sp.renderOrder = 10;
+      scene.add(sp);
+      labelSprites.push(sp);
+      return sp;
+    }
+
+    function addPlant(parent, x, z, h = 1.6) {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.24, 0.48, 16), matCreamFabric);
+      pot.position.y = 0.24; pot.castShadow = true; g.add(pot);
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, h * 0.65, 8), matOakDark);
+      trunk.position.y = 0.4 + h * 0.32; g.add(trunk);
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x4D7C52, roughness: 0.8 });
+      [[0, h * 0.78, 0, 0.46], [0.24, h * 0.68, 0.16, 0.32], [-0.22, h * 0.72, -0.15, 0.34]].forEach(([ox, oy, oz, rad]) => {
+        const f = new THREE.Mesh(new THREE.IcosahedronGeometry(rad, 1), leafMat);
+        f.position.set(ox, oy, oz); f.castShadow = true; g.add(f);
+      });
+      parent.add(g);
+    }
+
+    // =========================================================================
+    // 4. ARCHITECTURE SHELL + LIVE STOREFRONT ENTRANCE ARCH
+    // =========================================================================
+    const mallGroup = new THREE.Group();
+    scene.add(mallGroup);
+
+    const studioGround = new THREE.Mesh(new THREE.PlaneGeometry(130, 130), new THREE.MeshStandardMaterial({ color: 0xFAF8F5, roughness: 1 }));
+    studioGround.rotation.x = -Math.PI / 2; studioGround.position.y = -0.36; studioGround.receiveShadow = true;
+    scene.add(studioGround);
+
+    addBox(mallGroup, 19.6, 0.36, 19.6, 0, -0.18, 0, matTravertine, false);
+    const mainFloor = new THREE.Mesh(new THREE.BoxGeometry(18.8, 0.06, 18.8), matOak);
+    mainFloor.receiveShadow = true;
+    mallGroup.add(mainFloor);
+    walkableFloors.push(mainFloor);
+
+    const H = 3.4;
+    addBox(mallGroup, 18.8, H, 0.24, 0, H / 2, -9.3, matPlaster);
+    addBox(mallGroup, 0.24, H, 18.8, -9.3, H / 2, 0, matPlaster);
+    addBox(mallGroup, 0.24, H, 10.6, 9.3, H / 2, -4.1, matPlaster);
+    addBox(mallGroup, 0.24, 0.9, 5.2, 9.3, 0.45, 3.8, matPlaster);
+    addBox(mallGroup, 0.24, 0.6, 5.2, 9.3, 3.1, 3.8, matPlaster);
+    addBox(mallGroup, 0.08, 1.9, 5.2, 9.3, 1.85, 3.8, matGlass, false);
+    addBox(mallGroup, 0.24, H, 3.0, 9.3, H / 2, 7.9, matPlaster);
+    addBox(mallGroup, 6.4, 1.25, 0.24, -6.1, 0.625, 9.3, matPlaster);
+    addBox(mallGroup, 6.4, 1.25, 0.24, 6.1, 0.625, 9.3, matPlaster);
+
+    // Internal Cross Partitions
+    addBox(mallGroup, 0.22, H, 5.6, 0, H / 2, -6.4, matPlaster);
+    addBox(mallGroup, 0.22, H * 0.72, 5.4, 0, H * 0.36, 6.4, matPlaster);
+    addBox(mallGroup, 5.4, H * 0.85, 0.22, -6.5, H * 0.425, 0, matPlaster);
+    addBox(mallGroup, 5.4, H * 0.85, 0.22, 6.5, H * 0.425, 0, matPlaster);
+
+    // STOREFRONT ENTRANCE ARCH (www.aiaon.tech)
+    const archGroup = new THREE.Group();
+    archGroup.position.set(0, 0, 9.35);
+    addBox(archGroup, 0.32, 3.7, 0.32, -2.75, 1.85, 0, matTravertine);
+    addBox(archGroup, 0.32, 3.7, 0.32, 2.75, 1.85, 0, matTravertine);
+    addBox(archGroup, 5.9, 1.15, 0.36, 0, 3.65, 0, LIVE.brand.hasStoreName ? matNavy : matWipGhost);
+    const signBoard = new THREE.Mesh(
+      new THREE.PlaneGeometry(5.6, 1.0),
+      new THREE.MeshBasicMaterial({
+        map: makeSignTexture(
+          LIVE.brand.hasStoreName ? LIVE.brand.storeName.toUpperCase() : '(รอตั้งชื่อร้านในเว็บ)',
+          LIVE.brand.hasStoreName ? `${LIVE.brand.domain}  •  เปิดขายจริง ${LIVE.summary.liveOnWeb}/${LIVE.summary.totalProducts} รายการ (${LIVE.summary.livePct}%)` : 'ยังไม่ได้ตั้งชื่อเว็บไซต์',
+          LIVE.brand.hasStoreName ? '#0F172A' : '#475569',
+          '#FEF08A'
+        )
+      })
+    );
+    signBoard.position.set(0, 3.65, 0.19);
+    archGroup.add(signBoard);
+    const signBack = signBoard.clone();
+    signBack.rotation.y = Math.PI; signBack.position.z = -0.19;
+    archGroup.add(signBack);
+    mallGroup.add(archGroup);
+
+    // Cutaway Roof
+    const roofGroup = new THREE.Group();
+    const roofSlab = new THREE.Mesh(new THREE.BoxGeometry(19.2, 0.18, 19.2), new THREE.MeshStandardMaterial({ color: 0xF8F5F0, roughness: 0.8, transparent: true, opacity: 0.92 }));
+    roofSlab.position.set(0, H + 0.09, 0);
+    roofGroup.add(roofSlab);
+    roofGroup.visible = false;
+    mallGroup.add(roofGroup);
+
+    // Central Atrium
+    const atriumRing = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.1, 0.07, 48), matTravertine);
+    atriumRing.position.set(0, 0.015, 0); atriumRing.receiveShadow = true;
+    mallGroup.add(atriumRing); walkableFloors.push(atriumRing);
+    const bench = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.22, 12, 32, Math.PI * 1.45), matOak);
+    bench.rotation.x = Math.PI / 2; bench.position.set(0, 0.34, 0); bench.castShadow = true;
+    mallGroup.add(bench);
+    addPlant(mallGroup, 0, 0, 2.75);
+    createLabel(`🏛️ ${LIVE.brand.storeName} • 4 โซน • ${LIVE.summary.liveOnWeb} ชิ้น`, 0, 3.3, 0, '#0F172A', '#FEF08A', 3.2);
+
+    // =========================================================================
+    // 5. DYNAMIC ZONE 1 — TECH LAB & SCHOOL SYSTEMS (FROM REAL DATA!)
+    // =========================================================================
+    const z1Data = zoneById.zone1 || { title: 'Tech Lab', items: [], livePct: 0, liveItems: 0, totalItems: 0 };
+    const z1 = new THREE.Group(); mallGroup.add(z1);
+    const rug1 = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.02, 7.2), new THREE.MeshStandardMaterial({ color: 0xEFF6FF, roughness: 0.92 }));
+    rug1.position.set(-4.8, 0.04, -4.8); rug1.receiveShadow = true; z1.add(rug1); walkableFloors.push(rug1);
+    addPlant(z1, -8.2, -1.8, 1.85);
+
+    // Back Wall Tech Display Shelf (holds real GAS packages dynamically)
+    addBox(z1, 6.4, 2.55, 0.44, -4.6, 1.275, -8.85, matPlaster);
+    for (let r = 0; r < 3; r++) addBox(z1, 6.1, 0.05, 0.38, -4.6, 0.65 + r * 0.68, -8.78, matOak);
+
+    // Center Tech Showcase Island
+    addBox(z1, 3.6, 0.82, 1.2, -4.6, 0.41, -4.4, matOak);
+
+    z1Data.items.forEach((item, idx) => {
+      const isLive = item.status === 'live';
+      const mat = makeItemMaterial(item.color, isLive);
+      if (idx < 3) {
+        // Hero items on Center Island (e.g. SCH-EXAMLOCK-01 + top tech products)
+        const ox = -5.7 + idx * 1.1;
+        const stand = new THREE.Group();
+        stand.position.set(ox, 0.82, -4.4);
+        addBox(stand, 0.72, 0.5, 0.07, 0, 0.32, 0, mat);
+        addBox(stand, 0.1, 0.12, 0.1, 0, 0.06, 0, matNavy);
+        z1.add(stand);
+        registerItem(stand, item, z1Data);
+      } else {
+        // Grid of real GAS packages on the Back Wall Shelf (up to 24 slots: 3 rows x 8 cols)
+        const sIdx = idx - 3;
+        const row = Math.floor(sIdx / 8);
+        const col = sIdx % 8;
+        if (row < 3) {
+          const box = addBox(z1, 0.52, 0.42, 0.12, -7.2 + col * 0.74, 0.9 + row * 0.68, -8.72, mat);
+          box.rotation.x = -0.12;
+          registerItem(box, item, z1Data);
+        }
+      }
+    });
+    createLabel(`🔵 โซน 1: Tech Lab (${z1Data.liveItems}/${z1Data.totalItems} Live • ${z1Data.livePct}%)`, -4.8, 3.25, -4.8, '#1D4ED8', '#FFFFFF', 3.4);
+
+    // =========================================================================
+    // 6. DYNAMIC ZONE 2 — EXAM ARENA STADIUM
+    // =========================================================================
+    const z2Data = zoneById.zone2 || { title: 'Exam Arena', items: [], livePct: 0, liveItems: 0, totalItems: 0 };
+    const z2 = new THREE.Group(); mallGroup.add(z2);
+    const rug2 = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.02, 7.2), new THREE.MeshStandardMaterial({ color: 0xFEF9EF, roughness: 0.92 }));
+    rug2.position.set(4.8, 0.04, -4.8); rug2.receiveShadow = true; z2.add(rug2); walkableFloors.push(rug2);
+
+    // Amphitheater Steps
+    for (let t = 0; t < 2; t++) {
+      addBox(z2, 6.2 - t * 0.4, 0.36, 0.85, 5.0, 0.18 + t * 0.36, -7.7 - t * 0.72, matOak);
+      addBox(z2, 5.8 - t * 0.4, 0.1, 0.68, 5.0, 0.4 + t * 0.36, -7.68 - t * 0.72, matNavy);
+    }
+
+    // Center Golden Trophy
+    const trophyTop = new THREE.Group();
+    trophyTop.position.set(4.8, 1.48, -4.5);
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.62, 1.0, 28), matGold);
+    ped.position.set(4.8, 0.5, -4.5); ped.castShadow = true; z2.add(ped);
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.13, 0.4, 20), matGold);
+    trophyTop.add(cup);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.03, 12, 32), matGold);
+    ring.rotation.x = Math.PI / 3; trophyTop.add(ring);
+    z2.add(trophyTop);
+
+    // Spawn REAL Arena Pedestals & Shortnote Displays in semi-circle / grid around trophy!
+    z2Data.items.forEach((item, idx) => {
+      const isLive = item.status === 'live';
+      const mat = makeItemMaterial(item.color, isLive);
+      if (idx < 11) {
+        // 11 REAL Exam Arenas arranged in a grand U-shaped showcase!
+        const angle = -Math.PI * 0.88 + (idx / 10) * Math.PI * 1.76;
+        const rx = 4.8 + Math.cos(angle) * 2.55;
+        const rz = -4.5 + Math.sin(angle) * 2.25;
+        const kiosk = new THREE.Group();
+        kiosk.position.set(rx, 0, rz);
+        addBox(kiosk, 0.55, 0.75, 0.42, 0, 0.375, 0, matPlaster);
+        addBox(kiosk, 0.58, 0.42, 0.08, 0, 0.96, 0, mat);
+        kiosk.lookAt(4.8, 0, -4.5);
+        z2.add(kiosk);
+        registerItem(kiosk, item, z2Data);
+      } else {
+        // Additional Arena E-Books / Shortnotes on East Display Rack
+        const rIdx = idx - 11;
+        const row = Math.floor(rIdx / 6);
+        const col = rIdx % 6;
+        const card = addBox(z2, 0.12, 0.44, 0.36, 8.75, 0.95 + row * 0.62, -6.5 + col * 0.72, mat);
+        registerItem(card, item, z2Data);
+      }
+    });
+    createLabel(`🏆 โซน 2: Exam Arena (${z2Data.liveItems}/${z2Data.totalItems} Live • ${z2Data.livePct}%)`, 4.8, 3.25, -4.8, '#0F172A', '#FEF08A', 3.4);
+
+    // =========================================================================
+    // 7. DYNAMIC ZONE 3 — WARM EDITORIAL LIBRARY (30 REAL E-BOOKS!)
+    // =========================================================================
+    const z3Data = zoneById.zone3 || { title: 'Editorial Library', items: [], livePct: 0, liveItems: 0, totalItems: 0 };
+    const z3 = new THREE.Group(); mallGroup.add(z3);
+    const rug3 = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.02, 7.2), new THREE.MeshStandardMaterial({ color: 0xFDF8EE, roughness: 0.94 }));
+    rug3.position.set(-4.8, 0.04, 4.8); rug3.receiveShadow = true; z3.add(rug3); walkableFloors.push(rug3);
+
+    // Grand Oak Bookshelf along West Wall (4 shelves x 10 books = 40 real slots!)
+    addBox(z3, 0.55, 3.15, 6.8, -8.8, 1.575, 4.8, matOak);
+    for (let s = 0; s < 4; s++) addBox(z3, 0.58, 0.05, 6.5, -8.78, 0.45 + s * 0.66, 4.8, matOakDark);
+
+    // Spawn ALL REAL E-Books (up to 40 books across 4 shelves) with their REAL themeColor!
+    z3Data.items.forEach((item, idx) => {
+      const shelf = Math.floor(idx / 10);
+      const slot = idx % 10;
+      if (shelf < 4) {
+        const mat = makeItemMaterial(item.color, item.status === 'live');
+        const book = addBox(z3, 0.34, 0.44, 0.22, -8.66, 0.70 + shelf * 0.66, 2.0 + slot * 0.62, mat);
+        registerItem(book, item, z3Data);
+      }
+    });
+
+    // Center Featured E-Reader Table + Armchair
+    addBox(z3, 2.4, 0.84, 1.15, -4.6, 0.42, 4.8, matOak);
+    z3Data.items.slice(0, 3).forEach((item, idx) => {
+      const reader = addBox(z3, 0.46, 0.58, 0.05, -5.3 + idx * 0.7, 1.12, 4.8, makeItemMaterial(item.color, true));
+      reader.rotation.x = -0.32;
+      registerItem(reader, item, z3Data);
+    });
+    addBox(z3, 1.0, 0.44, 0.95, -2.5, 0.22, 7.0, matCreamFabric);
+    addBox(z3, 1.0, 0.75, 0.2, -2.5, 0.65, 7.4, matCreamFabric);
+
+    createLabel(`📚 โซน 3: Editorial Library (${z3Data.liveItems}/${z3Data.totalItems} เล่ม • ${z3Data.livePct}%)`, -4.8, 3.25, 4.8, '#92400E', '#FEF9EF', 3.4);
+
+    // =========================================================================
+    // 8. DYNAMIC ZONE 4 — EDU-VERSE CAT CAFÉ, AUDIO & STUDIO (FROM REAL DATA!)
+    // =========================================================================
+    const z4Data = zoneById.zone4 || { title: 'Cat Café & Music', items: [], livePct: 0, liveItems: 0, totalItems: 0 };
+    const z4 = new THREE.Group(); mallGroup.add(z4);
+    const rug4 = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.02, 7.2), new THREE.MeshStandardMaterial({ color: 0xF0FDFA, roughness: 0.92 }));
+    rug4.position.set(4.8, 0.04, 4.8); rug4.receiveShadow = true; z4.add(rug4); walkableFloors.push(rug4);
+
+    // Sunlit Cat Café Window Bench + 3 Cute 3D Cats
+    addBox(z4, 1.05, 0.52, 4.6, 8.55, 0.26, 3.8, matOak);
+    addBox(z4, 0.96, 0.12, 4.4, 8.55, 0.56, 3.8, matCreamFabric);
+    function buildCuteCat(colorHex, oz) {
+      const cat = new THREE.Group(); cat.position.set(8.55, 0.66, 3.8 + oz);
+      const m = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.72 });
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), m);
+      body.scale.set(1.0, 0.82, 1.28); body.position.y = 0.14; body.castShadow = true; cat.add(body);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 16), m);
+      head.position.set(-0.04, 0.34, 0.16); cat.add(head);
+      [-0.08, 0.08].forEach(ex => {
+        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.12, 4), m);
+        ear.position.set(-0.04 + ex, 0.49, 0.16); cat.add(ear);
+      });
+      return cat;
+    }
+    z4.add(buildCuteCat(0xF59E0B, -1.2));
+    z4.add(buildCuteCat(0xF1F5F9, 0.0));
+    z4.add(buildCuteCat(0x475569, 1.2));
+
+    // Edu-Verse Book Rack + Music Vinyl Cabinet + Studio Showcase
+    addBox(z4, 3.2, 1.15, 0.55, 3.4, 0.575, 5.4, matOak);
+    addBox(z4, 2.8, 0.78, 0.62, 6.2, 0.39, 7.6, matOak);
+
+    let eduIdx = 0, musIdx = 0, stuIdx = 0;
+    z4Data.items.forEach(item => {
+      const mat = makeItemMaterial(item.color, item.status === 'live');
+      if (item.subType === 'music') {
+        // Real Vinyl Record Sleeve on Music Cabinet
+        const rec = addBox(z4, 0.32, 0.36, 0.06, 5.05 + musIdx * 0.38, 0.98, 7.6, mat);
+        rec.rotation.x = -0.15;
+        registerItem(rec, item, z4Data);
+        musIdx++;
+      } else if (item.subType === 'studio') {
+        // Real 3D Sticker Pedestal
+        const pedS = addBox(z4, 0.56, 0.95, 0.56, 7.0, 0.475, 2.2 + stuIdx * 1.1, mat);
+        registerItem(pedS, item, z4Data);
+        stuIdx++;
+      } else {
+        // Real Edu-Verse Storybook on Picture-Book Rack (2 rows x 6 cols)
+        const row = Math.floor(eduIdx / 6);
+        const col = eduIdx % 6;
+        if (row < 2) {
+          const bk = addBox(z4, 0.42, 0.42, 0.09, 2.15 + col * 0.5, 0.42 + row * 0.48, 5.72, mat);
+          bk.rotation.x = -0.18;
+          registerItem(bk, item, z4Data);
+        }
+        eduIdx++;
+      }
+    });
+
+    // Acoustic Guitar on Stand
+    const guitar = new THREE.Group();
+    guitar.position.set(8.2, 0.58, 7.5); guitar.rotation.y = -0.55; guitar.rotation.x = -0.14;
+    const g1 = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.12, 20), matOakDark); g1.rotation.x = Math.PI / 2; guitar.add(g1);
+    const g2 = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.12, 20), matOakDark); g2.rotation.x = Math.PI / 2; g2.position.y = 0.26; guitar.add(g2);
+    addBox(guitar, 0.08, 0.62, 0.05, 0, 0.68, 0, matNavy);
+    z4.add(guitar);
+
+    createLabel(`🐾 โซน 4: Cat Café & Music (${z4Data.liveItems}/${z4Data.totalItems} Live • ${z4Data.livePct}%)`, 5.0, 3.25, 5.0, '#0F766E', '#FFFFFF', 3.4);
+
+    // =========================================================================
+    // 9. INSPECTOR PANEL (REALITY SUMMARY + CLICKED ITEM INSPECTOR)
+    // =========================================================================
+    const inspector = document.getElementById('inspector');
+    const insTitle = document.getElementById('ins-title');
+    const insCat = document.getElementById('ins-cat');
+    const insBody = document.getElementById('ins-body');
+    const insCta = document.getElementById('ins-cta');
+
+    function renderSummaryInspector() {
+      inspector.style.borderTopColor = '#0F172A';
+      insTitle.textContent = `ภาพความสำเร็จ: ${LIVE.brand.storeName}`;
+      insCat.textContent = `ห้างดิจิทัล 4 เสาหลัก • www.aiaon.tech`;
+      insBody.innerHTML = `
+        <div class="spec-row">
+          <div class="spec-key">คลังสินค้าและนวัตกรรมพร้อมให้บริการ</div>
+          <div class="spec-val price">${LIVE.summary.liveOnWeb} รายการ ครบ 4 โซนหลัก</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">ไฮไลต์ 4 เสาหลักของ AiAon Tech</div>
+          <div class="spec-val" style="font-weight:500;font-size:11.8px;">
+            รวมระบบโรงเรียน Google Apps Script, สนามซ้อมสอบฟรี 11 สนาม, คลัง E-Book ว.PA และสื่อปฐมวัย Edu-Verse ไว้ในห้างเดียว
+          </div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">คลิกปุ่มโซนด้านซ้ายเพื่อวาร์ปและเลือกดูสินค้า</div>
+          <div class="spec-val" style="font-weight:500;font-size:11.8px;">
+            ${LIVE.zones.map(z => `${z.emoji} <b>${z.title}:</b> ${z.liveItems}/${z.totalItems} Live (${z.livePct}%)`).join('<br/>')}
+          </div>
+        </div>
+      `;
+      insCta.innerHTML = `
+        <a class="cta-btn cta-web" href="https://www.aiaon.tech/systems" target="_top">🌐 เปิดหน้าร้านจริง www.aiaon.tech</a>
+        <a class="cta-btn cta-line" href="https://line.me/R/ti/p/@deu6776s" target="_blank" rel="noopener noreferrer">💬 ทัก LINE OA @deu6776s</a>
+      `;
+    }
+    renderSummaryInspector();
+
+    function openZoneDirectory(zone) {
+      if (!zone) return;
+      inspector.style.borderTopColor = zone.accent || '#2563EB';
+      insTitle.textContent = `${zone.emoji} ${zone.title}`;
+      insCat.textContent = `สินค้าในโซนนี้ ${zone.totalItems} รายการ`;
+      const listHtml = zone.items.map((it, i) => `
+        <button class="zone-item-btn" data-zidx="${i}">
+          <div class="zi-top">
+            <span class="zi-sku">${it.sku}</span>
+            <span class="zi-tier">${it.tier || 'LIVE'}</span>
+          </div>
+          <div class="zi-name">${it.name}</div>
+          <div class="zi-price">${it.price}</div>
+        </button>
+      `).join('');
+      insBody.innerHTML = `
+        <div class="spec-row">
+          <div class="spec-key">เลือกคลิกสินค้าจริงในโซนนี้ (หรือคลิกที่ชั้นวาง 3D)</div>
+          <div class="zone-list">${listHtml}</div>
+        </div>
+      `;
+      insBody.querySelectorAll('.zone-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = zone.items[Number(btn.dataset.zidx)];
+          if (item) openItemInspector(item, zone);
+        });
+      });
+      insCta.innerHTML = `
+        <button class="cta-btn cta-pay" id="btn-back-summary">🏛️ กลับสรุปภาพรวมห้าง</button>
+      `;
+      document.getElementById('btn-back-summary').addEventListener('click', renderSummaryInspector);
+    }
+
+    const STAGE_LABELS = {
+      produced: 'ผลิตเสร็จ', qa_passed: 'ผ่าน QA', web_live: 'ขึ้นเว็บจริง',
+      marketplace: 'ตลาดนอก', fb_seeding: 'โพสต์ FB', video_posted: 'ลงคลิป', ads_running: 'ยิงแอด'
+    };
+
+    function openItemInspector(item, zone) {
+      inspector.style.borderTopColor = item.color || zone.accent || '#2563EB';
+      insTitle.textContent = item.name;
+      insCat.textContent = `${zone.emoji} ${item.sku} • ${item.tier || 'LIVE'} • ${item.stockStatus || 'LIVE'}`;
+      const stEntries = Object.entries(item.stages || {}).filter(([, v]) => v !== 'na');
+      const chipsHTML = stEntries.map(([k, v]) => {
+        const icon = v === 'done' ? '✅' : v === 'wip' ? '🔨' : '⏳';
+        return `<span class="stage-chip ${v}">${icon} ${STAGE_LABELS[k] || k}</span>`;
+      }).join('');
+
+      insBody.innerHTML = `
+        <div class="spec-row">
+          <div class="spec-key">ราคาจริงจากคลัง (DIY / VIP)</div>
+          <div class="spec-val ${item.price.includes('ฟรี') ? 'free' : 'price'}">${item.price}</div>
+        </div>
+        ${item.tagline ? `<div class="spec-row"><div class="spec-key">จุดเด่นสินค้า</div><div class="spec-val" style="font-weight:400;font-size:12px;">✨ ${item.tagline}</div></div>` : ''}
+        ${item.upsell ? `<div class="spec-row"><div class="spec-key">แนะนำต่อยอดคู่กัน</div><div class="spec-val" style="font-weight:500;font-size:11.8px;color:#1D4ED8;">🪜 ${item.upsell}</div></div>` : ''}
+        <div class="spec-row">
+          <div class="spec-key">สถานะความพร้อมให้บริการ</div>
+          <div class="stage-chips">${chipsHTML || '<span class="stage-chip done">✅ Live on Web</span>'}</div>
+        </div>
+      `;
+      insCta.innerHTML = `
+        <a class="cta-btn cta-web" href="${item.url}" target="_top">🌐 เปิดหน้าสินค้านี้บนเว็บจริง</a>
+        <a class="cta-btn cta-line" href="https://line.me/R/ti/p/@deu6776s" target="_blank" rel="noopener noreferrer">💬 สั่งซื้อผ่าน LINE OA @deu6776s</a>
+        <button class="cta-btn cta-pay" id="btn-back-zone">📋 ดูรายการทั้งหมดใน${zone.title}</button>
+      `;
+      document.getElementById('btn-back-zone').addEventListener('click', () => openZoneDirectory(zone));
+    }
+
+    document.getElementById('btn-close-ins').addEventListener('click', renderSummaryInspector);
+
+    // =========================================================================
+    // 10. CAMERA PRESETS, AUTO-WALK, STREET VIEW, RAYCASTER, WIP HIGHLIGHT
+    // =========================================================================
+    const CAM_PRESETS = {
+      iso:      { pos: [17.5, 16.5, 19.5], target: [0, 1.0, 0] },
+      entrance: { pos: [0, 2.8, 17.5],     target: [0, 2.8, 9.2] },
+      top:      { pos: [0, 28.0, 0.1],     target: [0, 0, 0] },
+      atrium:   { pos: [0, 2.2, 6.2],      target: [0, 1.3, 0] },
+      zone1:    { pos: [-1.2, 3.6, -1.0],  target: [-5.2, 1.2, -6.2] },
+      zone2:    { pos: [1.2, 3.8, -0.8],   target: [5.0, 1.1, -5.0] },
+      zone3:    { pos: [-1.2, 3.4, 1.6],   target: [-6.0, 1.2, 4.8] },
+      zone4:    { pos: [1.4, 3.4, 1.6],    target: [5.6, 1.0, 5.4] }
+    };
+
+    let camAnim = null;
+    function flyTo(posArr, targetArr, duration = 850) {
+      camAnim = {
+        startPos: camera.position.clone(), endPos: new THREE.Vector3(...posArr),
+        startTarget: controls.target.clone(), endTarget: new THREE.Vector3(...targetArr),
+        t0: performance.now(), duration
+      };
+    }
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopAutoWalk(); exitStreetView();
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const camKey = btn.dataset.cam;
+        const p = CAM_PRESETS[camKey];
+        if (p) flyTo(p.pos, p.target, 850);
+        if (zoneById[camKey]) openZoneDirectory(zoneById[camKey]);
+        else renderSummaryInspector();
+      });
+    });
+
+    // Auto-Walk
+    const WALK_STOPS = [
+      { pos: [0, 1.7, 14.5],    look: [0, 2.8, 9.2],    title: `หน้าห้าง ${LIVE.brand.storeName}`, desc: `ป้ายชื่อร้านจริง ${LIVE.brand.domain} — เปิดขายจริงแล้ว ${LIVE.summary.liveOnWeb}/${LIVE.summary.totalProducts} รายการ` },
+      { pos: [0, 1.65, 5.5],    look: [0, 1.35, 0],     title: 'โถงกลาง Flagship Atrium', desc: 'จุดเชื่อมทั้ง 4 โซนสินค้าจริงของ AiAon Ecosystem' },
+      { pos: [-1.5, 1.65, -1.6],look: [-5.4, 1.2, -6.4],title: `โซน 1: Tech Lab (${z1Data.liveItems}/${z1Data.totalItems} Live)`, desc: 'คลังระบบโรงเรียน Google Apps Script & AI OS ซื้อขาดไม่มีรายเดือน' },
+      { pos: [1.5, 1.65, -1.6], look: [5.0, 1.1, -5.0], title: `โซน 2: Exam Arena (${z2Data.liveItems}/${z2Data.totalItems} Live)`, desc: 'สนามซ้อมสอบออนไลน์ฟรี 11 สนาม พร้อมเฉลย 4 มิติและชีตสรุปลายมือ' },
+      { pos: [-1.5, 1.65, 2.2], look: [-6.4, 1.2, 4.8], title: `โซน 3: Editorial Library (${z3Data.liveItems}/${z3Data.totalItems} เล่ม)`, desc: 'ห้องสมุด E-Book ครู ว.PA และสื่อดิจิทัลพร้อมใช้งานทันที' },
+      { pos: [1.8, 1.65, 2.2],  look: [5.8, 1.0, 5.4],  title: `โซน 4: Cat Café & Music (${z4Data.liveItems}/${z4Data.totalItems} Live)`, desc: 'นิทานแก๊ง 6 แมว + แผ่นเสียงไวนิล + สติกเกอร์ LINE 3D' }
+    ];
+    let autoWalkActive = false, autoWalkPaused = false, autoWalkSpeed = 1, walkIdx = 0, walkProg = 0;
+    const tourBanner = document.getElementById('tour-banner');
+
+    function startAutoWalk() {
+      exitStreetView(); camAnim = null;
+      autoWalkActive = true; autoWalkPaused = false; walkIdx = 0; walkProg = 0;
+      camera.position.set(...WALK_STOPS[0].pos); controls.target.set(...WALK_STOPS[0].look);
+      tourBanner.classList.add('show'); document.getElementById('btn-autowalk').classList.add('active');
+      updateTourBanner(0);
+    }
+    function stopAutoWalk() {
+      autoWalkActive = false; tourBanner.classList.remove('show');
+      document.getElementById('btn-autowalk').classList.remove('active');
+    }
+    function updateTourBanner(i) {
+      const s = WALK_STOPS[i];
+      document.getElementById('tour-badge').textContent = `จุดที่ ${i + 1} / ${WALK_STOPS.length}`;
+      document.getElementById('tour-title').textContent = s.title;
+      document.getElementById('tour-desc').textContent = s.desc;
+    }
+    document.getElementById('btn-autowalk').addEventListener('click', () => autoWalkActive ? stopAutoWalk() : startAutoWalk());
+    document.getElementById('btn-tour-stop').addEventListener('click', stopAutoWalk);
+    document.getElementById('btn-walk-pause').addEventListener('click', e => { autoWalkPaused = !autoWalkPaused; e.target.textContent = autoWalkPaused ? '▶ ต่อ' : '⏸ พัก'; });
+    document.getElementById('btn-walk-speed').addEventListener('click', e => { autoWalkSpeed = autoWalkSpeed === 1 ? 1.6 : autoWalkSpeed === 1.6 ? 2.4 : 1; e.target.textContent = `${autoWalkSpeed}×`; });
+
+    // Street View
+    let streetMode = false; const keys = {};
+    const streetHud = document.getElementById('street-hud');
+    function enterStreetView() {
+      stopAutoWalk(); streetMode = true;
+      document.getElementById('btn-street').classList.add('active'); streetHud.classList.add('show');
+      flyTo([0, 1.65, 7.2], [0, 1.55, 2.0], 700);
+      showToast('🚶 เข้าโหมดเดินในห้างแล้ว! กด WASD หรือคลิกพื้นเพื่อเดิน');
+    }
+    function exitStreetView() {
+      if (!streetMode) return; streetMode = false;
+      document.getElementById('btn-street').classList.remove('active'); streetHud.classList.remove('show');
+    }
+    document.getElementById('btn-street').addEventListener('click', () => {
+      if (streetMode) { exitStreetView(); flyTo(CAM_PRESETS.iso.pos, CAM_PRESETS.iso.target, 700); }
+      else enterStreetView();
+    });
+    window.addEventListener('keydown', e => { keys[e.code] = true; });
+    window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+    // WIP Highlight Mode (shows items with pct < 100 in glowing wireframe!)
+    let wipHighlight = false;
+    const _wipBtn = document.getElementById('btn-wip'); if (_wipBtn) _wipBtn.addEventListener('click', function () {
+      wipHighlight = this.classList.toggle('active');
+      wipMeshes.forEach(m => {
+        if (wipHighlight) {
+          if (!m.userData.origMat) m.userData.origMat = m.material;
+          m.material = matWipGhost;
+        } else if (m.userData.origMat) {
+          m.material = m.userData.origMat;
+        }
+      });
+      showToast(wipHighlight ? `📐 ไฮไลต์ ${wipMeshes.length} ชิ้นที่ยังมีด่านรอทำต่อ (เช่น ทำตลาด/QA)` : '✅ กลับสู่มุมมองปกติ');
+    });
+
+    // Raycaster
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    let downPos = { x: 0, y: 0 };
+    renderer.domElement.addEventListener('pointerdown', e => { downPos = { x: e.clientX, y: e.clientY }; });
+    renderer.domElement.addEventListener('pointermove', e => {
+      mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+      renderer.domElement.classList.toggle('pointer', raycaster.intersectObjects(clickableMeshes, false).length > 0);
+    });
+    renderer.domElement.addEventListener('pointerup', e => {
+      if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 6) return;
+      mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+      const hits = raycaster.intersectObjects(clickableMeshes, false);
+      if (hits.length > 0 && hits[0].object.userData.item) {
+        openItemInspector(hits[0].object.userData.item, hits[0].object.userData.zone);
+        return;
+      }
+      if (streetMode) {
+        const fh = raycaster.intersectObjects(walkableFloors, false);
+        if (fh.length > 0) {
+          const pt = fh[0].point;
+          const cx = Math.max(-8.4, Math.min(8.4, pt.x)), cz = Math.max(-8.4, Math.min(8.4, pt.z));
+          const dir = new THREE.Vector3().subVectors(controls.target, camera.position).setY(0).normalize();
+          flyTo([cx, 1.65, cz], [cx + dir.x * 2.5, 1.55, cz + dir.z * 2.5], 650);
+        }
+      }
+    });
+
+    // Cutaway, Labels, Day/Night, Snap
+    document.getElementById('btn-cutaway').addEventListener('click', function () {
+      const hidden = this.classList.toggle('active');
+      roofGroup.visible = !hidden;
+      this.textContent = hidden ? '✂️ ซ่อนหลังคา' : '🏠 ปิดหลังคา';
+    });
+    document.getElementById('btn-labels').addEventListener('click', function () {
+      const show = this.classList.toggle('active');
+      labelSprites.forEach(s => s.visible = show);
+    });
+    let eveningMode = false;
+    document.getElementById('btn-daynight').addEventListener('click', function () {
+      eveningMode = !eveningMode;
+      scene.background.set(eveningMode ? 0x1E293B : 0xFAF8F5);
+      scene.fog.color.set(eveningMode ? 0x1E293B : 0xFAF8F5);
+      hemiLight.intensity = eveningMode ? 0.35 : 0.92;
+      sunLight.intensity = eveningMode ? 0.25 : 1.05;
+      eveningLights.forEach(l => l.intensity = eveningMode ? 1.15 : 0.0);
+      this.textContent = eveningMode ? '🌙 ยามเย็น' : '☀️ โหมดกลางวัน';
+    });
+    document.getElementById('btn-snap').addEventListener('click', () => {
+      renderer.render(scene, camera);
+      const a = document.createElement('a');
+      a.download = 'AiAon_Virtual_Mall_3D_Live.png';
+      a.href = renderer.domElement.toDataURL('image/png');
+      a.click();
+      showToast('📷 บันทึกภาพห้าง 3 มิติแล้ว!');
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // Animation Loop
+    let lastTime = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      trophyTop.rotation.y += dt * 0.85;
+
+      if (camAnim) {
+        const u = Math.min(1, (now - camAnim.t0) / camAnim.duration);
+        const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
+        controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
+        if (u >= 1) camAnim = null;
+      }
+      if (autoWalkActive && !autoWalkPaused) {
+        walkProg += dt * 0.22 * autoWalkSpeed;
+        if (walkProg >= 1) {
+          walkProg = 0; walkIdx = (walkIdx + 1) % WALK_STOPS.length; updateTourBanner(walkIdx);
+        }
+        const cur = WALK_STOPS[walkIdx], nxt = WALK_STOPS[(walkIdx + 1) % WALK_STOPS.length];
+        const ease = walkProg < 0.5 ? 2 * walkProg * walkProg : 1 - Math.pow(-2 * walkProg + 2, 2) / 2;
+        camera.position.lerpVectors(new THREE.Vector3(...cur.pos), new THREE.Vector3(...nxt.pos), ease);
+        controls.target.lerpVectors(new THREE.Vector3(...cur.look), new THREE.Vector3(...nxt.look), ease);
+      }
+      if (streetMode && !camAnim) {
+        const speed = 4.2 * dt;
+        const forward = new THREE.Vector3().subVectors(controls.target, camera.position).setY(0).normalize();
+        const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
+        const move = new THREE.Vector3();
+        if (keys['KeyW'] || keys['ArrowUp']) move.add(forward);
+        if (keys['KeyS'] || keys['ArrowDown']) move.sub(forward);
+        if (keys['KeyD'] || keys['ArrowRight']) move.add(right);
+        if (keys['KeyA'] || keys['ArrowLeft']) move.sub(right);
+        if (move.lengthSq() > 0) {
+          move.normalize().multiplyScalar(speed);
+          const nx = Math.max(-8.5, Math.min(8.5, camera.position.x + move.x));
+          const nz = Math.max(-8.5, Math.min(8.5, camera.position.z + move.z));
+          const dx = nx - camera.position.x, dz = nz - camera.position.z;
+          camera.position.set(nx, 1.65, nz);
+          controls.target.x += dx; controls.target.z += dz;
+        }
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate(performance.now());
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  })();
+  </script>
+</body>
+</html>
