@@ -37,6 +37,7 @@ import {
   getSystemHeroVisual,
 } from "@/data/systems-20-visuals";
 import { System20VisualGallery } from "@/components/catalog/System20VisualGallery";
+import { GasTrustFaqSection } from "@/components/catalog/GasTrustFaqSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateStaticParams() {
@@ -608,37 +609,10 @@ export default async function System20DetailPage({
           </div>
         </details>
 
-        {/* Accordion 3: Success-in-3-Minutes Pre-Install Trust Guide (Growth03 Objections #1-#3) */}
-        <details className="group rounded-2xl border border-emerald-200/80 bg-emerald-50/40 open:bg-white open:shadow-xs">
-          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-bold text-slate-800">
-            <span className="flex items-center gap-2.5">
-              <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              เช็กลิสต์ก่อนติดตั้ง 3 ข้อ (วิธีผ่านจอแดง Google Apps Script &amp; เปิดลิงก์นอก LINE)
-            </span>
-            <ChevronDown className="h-4 w-4 text-slate-400 transition-transform group-open:rotate-180" />
-          </summary>
-          <div className="grid grid-cols-1 gap-3 border-t border-slate-100 px-5 pb-5 pt-4 md:grid-cols-3">
-            <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-4">
-              <p className="text-xs font-extrabold text-slate-900">1. ใช้ @gmail.com ส่วนตัว</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                แนะนำใช้บัญชี Gmail ส่วนตัวในการคัดลอกไฟล์ครั้งแรก เพื่อไม่ให้ติดข้อจำกัดของแอดมินอีเมลโรงเรียน (@school.ac.th)
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-4">
-              <p className="text-xs font-extrabold text-slate-900">2. เปิดลิงก์ด้วย Chrome / Safari</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                หากกดลิงก์จากในแชต LINE แล้วหน้าจอขาวหรือโหลดค้าง ให้แตะปุ่มมุมขวาล่างเลือก &quot;เปิดด้วยเบราว์เซอร์เริ่มต้น&quot; จะใช้งานได้ทันทีครับ
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-4">
-              <p className="text-xs font-extrabold text-slate-900">3. ผ่านจอแดง Google ใน 3 คลิก</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                หน้าจอ &quot;Google ยังไม่ได้ตรวจสอบแอปนี้&quot; เป็นเรื่องปกติของสคริปต์ใช้เอง (ไม่ใช่ไวรัส) กด <strong>ขั้นสูง → ไปที่ระบบ → อนุญาต</strong> ข้อมูลเก็บใน Google Drive ของคุณครู 100% ครับ
-              </p>
-            </div>
-          </div>
-        </details>
       </section>
+
+      {/* SECTION 4.5: Visual 3-Step Red-Screen GAS Guide + Interactive VOC FAQ */}
+      <GasTrustFaqSection />
 
       {/* SECTION 5: Related Systems (with Real UI Thumbnails!) */}
       {related.length > 0 && (
