@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
 import { KIDS_PLAYLIST_TRACKS } from "@/data/kidsPlaylistData";
+import { ZeroBandwidthWaveformPlayer } from "@/components/audio/ZeroBandwidthWaveformPlayer";
 
 function formatAudioTime(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return "0:00";
@@ -51,11 +52,9 @@ export function EduConnectedJourneyStudio() {
   const pdfCardRef = useRef<HTMLDivElement | null>(null);
   const currentTrack = KIDS_PLAYLIST_TRACKS[currentTrackIdx];
 
+  // Zero-Bandwidth: Do NOT assign audio src on mount — only load when user presses Play or seeks
   useEffect(() => {
     const el = audioElRef.current;
-    if (el && !el.getAttribute("src")) {
-      el.setAttribute("src", KIDS_PLAYLIST_TRACKS[0].audioSrc);
-    }
     return () => {
       if (el) {
         el.pause();
@@ -126,12 +125,24 @@ export function EduConnectedJourneyStudio() {
     }
   };
 
-  const handleSeekAudio = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const nextTime = Number(e.target.value);
+  const handleSeekByRatio = (ratio: number) => {
     const el = audioElRef.current;
-    if (el && Number.isFinite(nextTime)) {
+    if (!el) return;
+    if (!el.getAttribute("src")) {
+      el.setAttribute("src", currentTrack.audioSrc);
+      el.load();
+    }
+    const targetDuration = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : audioDuration;
+    const nextTime = Math.max(0, Math.min(targetDuration, ratio * targetDuration));
+    if (Number.isFinite(nextTime)) {
       el.currentTime = nextTime;
       setAudioCurrentTime(nextTime);
+    }
+    setUnlockedStep((prev) => (prev < 2 ? 2 : prev));
+    if (el.paused) {
+      el.play()
+        .then(() => setIsPlayingAudio(true))
+        .catch(() => {});
     }
   };
 
@@ -164,7 +175,7 @@ export function EduConnectedJourneyStudio() {
     >
       <audio
         ref={audioElRef}
-        preload="metadata"
+        preload="none"
         onPlay={() => setIsPlayingAudio(true)}
         onPause={() => setIsPlayingAudio(false)}
         onTimeUpdate={(e) => setAudioCurrentTime(e.currentTarget.currentTime)}
@@ -332,22 +343,23 @@ export function EduConnectedJourneyStudio() {
                 </div>
               </div>
 
-              {/* Scrub Bar */}
+              {/* Zero-Bandwidth Interactive Waveform Scrubber (0 KB audio loaded until Play) */}
               <div className="mt-2.5">
-                <input
-                  type="range"
-                  min={0}
-                  max={Math.max(1, Math.floor(audioDuration))}
-                  value={Math.min(
-                    Math.floor(audioDuration),
-                    Math.floor(audioCurrentTime)
-                  )}
-                  onChange={handleSeekAudio}
-                  aria-label={t("เลื่อนเวลาเพลง", "Seek audio")}
-                  className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[#CCFBF1] accent-[#0F766E]"
-                  style={{
-                    background: `linear-gradient(to right, #0F766E ${audioProgressPercent}%, #CCFBF1 ${audioProgressPercent}%)`,
-                  }}
+                <ZeroBandwidthWaveformPlayer
+                  seed={`edu-journey-${currentTrack.code}-${currentTrack.id}`}
+                  progressPercent={audioProgressPercent}
+                  isPlaying={isPlayingAudio}
+                  activeColor="#0F766E"
+                  inactiveColor="#99F6E4"
+                  barCount={36}
+                  height={30}
+                  onSeekRatio={handleSeekByRatio}
+                  ariaLabel={t("เลื่อนเวลาเพลงบนคลื่นเสียง", "Seek audio waveform")}
+                  zeroBandwidthBadge={
+                    !isPlayingAudio && audioCurrentTime === 0
+                      ? t("คลื่นเสียง 0 KB · โหลดเสียงเมื่อกดเล่น", "0 KB waveform · Loads on Play")
+                      : undefined
+                  }
                 />
               </div>
             </div>
