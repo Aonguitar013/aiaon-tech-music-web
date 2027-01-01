@@ -5,14 +5,27 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search, X, Laptop, BookOpen, Gift, Layers, Compass,
-  ArrowRight, CornerDownLeft, Sparkles, Tag, ArrowUp, ArrowDown
+  ArrowRight, CornerDownLeft, Sparkles, Clock, Zap, Trash2
 } from "lucide-react";
 import { COMMAND_MENU_ITEMS, CommandMenuItem } from "./commandMenuData";
+import { TEACHER_QUICK_ACTIONS, type TeacherQuickAction } from "./teacherQuickActions";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
+
+const RECENTS_STORAGE_KEY = "aiaon_cmd_recents_v1";
+const MAX_RECENTS = 5;
+
+interface RecentEntry {
+  id: string;
+  title: string;
+  url: string;
+  categoryLabel: string;
+  visitedAt: number;
+}
 
 interface CommandMenuContextType {
   isOpen: boolean;
   open: () => void;
+  openWithQuery: (initialQuery: string) => void;
   close: () => void;
   toggle: () => void;
 }
@@ -20,6 +33,7 @@ interface CommandMenuContextType {
 const CommandMenuContext = createContext<CommandMenuContextType>({
   isOpen: false,
   open: () => {},
+  openWithQuery: () => {},
   close: () => {},
   toggle: () => {},
 });
@@ -42,12 +56,54 @@ export function CommandMenuProvider({ children }: { children: React.ReactNode })
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [recents, setRecents] = useState<RecentEntry[]>([]);
 
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
+  // Hydrate Recents from localStorage
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(RECENTS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as RecentEntry[];
+        if (Array.isArray(parsed)) setRecents(parsed.slice(0, MAX_RECENTS));
+      }
+    } catch {
+      // Ignore private mode errors
+    }
+  }, []);
+
+  const recordRecent = useCallback((entry: Omit<RecentEntry, "visitedAt">) => {
+    setRecents((prev) => {
+      const next: RecentEntry[] = [
+        { ...entry, visitedAt: Date.now() },
+        ...prev.filter((item) => item.url !== entry.url),
+      ].slice(0, MAX_RECENTS);
+      try {
+        window.localStorage.setItem(RECENTS_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore quota errors
+      }
+      return next;
+    });
+  }, []);
+
+  const clearRecents = useCallback(() => {
+    setRecents([]);
+    try {
+      window.localStorage.removeItem(RECENTS_STORAGE_KEY);
+    } catch {
+      // Ignore
+    }
+  }, []);
+
   const open = useCallback(() => setIsOpen(true), []);
+  const openWithQuery = useCallback((initialQuery: string) => {
+    setQuery(initialQuery);
+    setIsOpen(true);
+  }, []);
   const close = useCallback(() => {
     setIsOpen(false);
     setQuery("");
@@ -79,6 +135,19 @@ export function CommandMenuProvider({ children }: { children: React.ReactNode })
       setTimeout(() => inputRef.current?.focus(), 50);
     }
   }, [isOpen]);
+
+  // Filter Teacher Quick Actions by query
+  const matchingQuickActions = useMemo(() => {
+    const cleanQ = query.trim().toLowerCase();
+    if (!cleanQ) return TEACHER_QUICK_ACTIONS;
+    return TEACHER_QUICK_ACTIONS.filter(
+      (qa) =>
+        qa.labelTh.toLowerCase().includes(cleanQ) ||
+        qa.labelEn.toLowerCase().includes(cleanQ) ||
+        qa.descriptionTh.toLowerCase().includes(cleanQ) ||
+        qa.keywords.some((k) => k.toLowerCase().includes(cleanQ))
+    );
+  }, [query]);
 
   // Filter items
   const filteredItems = useMemo(() => {
@@ -139,9 +208,9 @@ export function CommandMenuProvider({ children }: { children: React.ReactNode })
     }
   }, [selectedIndex]);
 
-  const handleSelectItem = (item: CommandMenuItem) => {
-    close();
+  const navigateToUrl = (url: string) => {
     const staticExamUrls = new Set([
+      "/KruRank",
       "/krurank",
       "/GorPorPro",
       "/gorporpro",
@@ -151,12 +220,51 @@ export function CommandMenuProvider({ children }: { children: React.ReactNode })
       "/m1pro",
       "/M4Pro",
       "/m4pro",
+      "/TGATPro",
+      "/tgatpro",
+      "/KuruPro",
+      "/kurupro",
+      "/DirectorPro",
+      "/directorpro",
+      "/ICPro",
+      "/icpro",
+      "/OmsinPro",
+      "/omsinpro",
+      "/SobTongtin",
+      "/sobtongtin",
     ]);
-    if (staticExamUrls.has(item.url)) {
-      window.location.assign(item.url);
+    if (staticExamUrls.has(url)) {
+      window.location.assign(url);
       return;
     }
-    router.push(item.url);
+    router.push(url);
+  };
+
+  const handleSelectItem = (item: CommandMenuItem) => {
+    recordRecent({
+      id: item.id,
+      title: item.title,
+      url: item.url,
+      categoryLabel: item.categoryLabel,
+    });
+    close();
+    navigateToUrl(item.url);
+  };
+
+  const handleSelectQuickAction = (qa: TeacherQuickAction) => {
+    recordRecent({
+      id: qa.id,
+      title: qa.labelTh,
+      url: qa.url,
+      categoryLabel: qa.badge,
+    });
+    close();
+    navigateToUrl(qa.url);
+  };
+
+  const handleSelectRecent = (entry: RecentEntry) => {
+    close();
+    navigateToUrl(entry.url);
   };
 
   const getCategoryIcon = (category: string) => {
@@ -170,7 +278,7 @@ export function CommandMenuProvider({ children }: { children: React.ReactNode })
   };
 
   return (
-    <CommandMenuContext.Provider value={{ isOpen, open, close, toggle }}>
+    <CommandMenuContext.Provider value={{ isOpen, open, openWithQuery, close, toggle }}>
       {children}
 
       <AnimatePresence>
@@ -253,9 +361,79 @@ export function CommandMenuProvider({ children }: { children: React.ReactNode })
               {/* Search Results List */}
               <div
                 ref={listRef}
-                className="max-h-[380px] sm:max-h-[440px] overflow-y-auto p-2 space-y-1 custom-scrollbar bg-[#FFFDF7]"
+                className="max-h-[420px] sm:max-h-[480px] overflow-y-auto p-2 space-y-2 custom-scrollbar bg-[#FFFDF7]"
               >
-                {filteredItems.length === 0 ? (
+                {/* Recents Section (when query is empty & user has history) */}
+                {!query.trim() && activeCategory === "all" && recents.length > 0 && (
+                  <div className="px-1 pt-0.5 pb-1">
+                    <div className="flex items-center justify-between px-2 pb-1.5">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#57534E]">
+                        <Clock className="w-3.5 h-3.5 text-[#1E40AF]" />
+                        <span>{t("เพิ่งเปิดล่าสุด", "Recent")}</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={clearRecents}
+                        className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-slate-400 hover:text-rose-600 transition cursor-pointer"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                        <span>{t("ล้างประวัติ", "Clear")}</span>
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 px-1">
+                      {recents.map((r) => (
+                        <button
+                          key={r.url}
+                          type="button"
+                          onClick={() => handleSelectRecent(r)}
+                          className="inline-flex items-center gap-1.5 max-w-full rounded-xl border border-[#E7E2DA] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#1C1917] hover:border-[#1E40AF] hover:bg-[#EFF6FF] transition cursor-pointer"
+                        >
+                          <Clock className="w-3 h-3 text-slate-400 shrink-0" />
+                          <span className="truncate max-w-[200px]">{r.title}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Teacher-Language Quick Actions */}
+                {activeCategory === "all" && matchingQuickActions.length > 0 && (
+                  <div className="px-1 pb-1">
+                    <div className="flex items-center justify-between px-2 pb-1.5">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#1E40AF]">
+                        <Zap className="w-3.5 h-3.5" />
+                        <span>{t("ทางลัดภาษาครู (1 คลิกถึงทันที)", "Teacher Quick Actions")}</span>
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 px-1">
+                      {matchingQuickActions.map((qa) => (
+                        <button
+                          key={qa.id}
+                          type="button"
+                          onClick={() => handleSelectQuickAction(qa)}
+                          className="group flex items-start gap-2.5 rounded-2xl border border-[#E7E2DA] bg-white p-2.5 text-left hover:border-[#1E40AF] hover:bg-[#EFF6FF]/60 transition cursor-pointer"
+                        >
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] text-base">
+                            {qa.emoji}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <span className="truncate text-xs font-bold text-[#1C1917] group-hover:text-[#1E40AF]">
+                                {t(qa.labelTh, qa.labelEn)}
+                              </span>
+                            </div>
+                            <p className="mt-0.5 line-clamp-1 text-[11px] text-[#57534E]">
+                              {t(qa.descriptionTh, qa.descriptionEn)}
+                            </p>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="space-y-1">
+                {filteredItems.length === 0 && matchingQuickActions.length === 0 ? (
                   <div className="py-12 text-center text-slate-500 space-y-2">
                     <Search className="w-8 h-8 mx-auto opacity-30" />
                     <p className="text-sm font-medium text-slate-700">
@@ -328,6 +506,7 @@ export function CommandMenuProvider({ children }: { children: React.ReactNode })
                     );
                   })
                 )}
+                </div>
               </div>
 
               {/* Keyboard Navigation Footer */}

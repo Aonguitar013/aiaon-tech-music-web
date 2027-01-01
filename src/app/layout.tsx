@@ -178,6 +178,8 @@ export default function RootLayout({
             <Maintenance />
           ) : (
             <>
+              {/* --- Phase 3.4: 0 KB JS CSS Scroll Progress Ribbon --- */}
+              <div className="aiaon-scroll-progress" aria-hidden="true" />
               {/* --- Navbar --- */}
               <Navbar />
               <ThemeToggle />

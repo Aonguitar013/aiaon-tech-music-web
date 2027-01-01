@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Phase 3.4: Enable Native View Transitions API (Next.js 16)
+  experimental: {
+    viewTransition: true,
+  },
+
   // Force blocking metadata in <head> for Googlebot & all AI crawlers (prevents canonical/title streaming into <body>)
   htmlLimitedBots: /.*/,
 

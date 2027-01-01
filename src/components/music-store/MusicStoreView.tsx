@@ -36,6 +36,7 @@ import { MusicDetailSection } from "@/components/music-store/MusicDetailSection"
 import { HIDDEN_MUSIC_STORE_CODES } from "@/config/catalogVisibility";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
 import { KidsMusicSpotifyPlayer } from "@/components/edu/KidsMusicSpotifyPlayer";
+import { ZeroBandwidthWaveformPlayer } from "@/components/audio/ZeroBandwidthWaveformPlayer";
 
 type MusicCategory = "ALL" | "MNEMONIC" | "BGM_PA" | "BACKING_STUDIO" | "CUSTOM";
 
@@ -60,6 +61,7 @@ export function MusicStoreView() {
   const [selectedCategory, setSelectedCategory] = useState<MusicCategory>("ALL");
   const [playingTrack, setPlayingTrack] = useState<MusicStoreProductItem | null>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [synthProgress, setSynthProgress] = useState<number>(0);
   const [cart, setCart] = useState<MusicStoreProductItem[]>([]);
   const [selectedProduct, setSelectedProduct] = useState<MusicStoreProductItem | null>(null);
 
@@ -80,6 +82,7 @@ export function MusicStoreView() {
       intervalRef.current = null;
     }
     setIsPlaying(false);
+    setSynthProgress(0);
   };
 
   useEffect(() => {
@@ -130,6 +133,7 @@ export function MusicStoreView() {
         osc.stop(now + (track.tempoMs / 1000) * 1.4);
 
         step++;
+        setSynthProgress(Math.min(100, Math.round((step / 16) * 100)));
         if (step >= 16) {
           stopAudioPreview();
         }
@@ -417,6 +421,33 @@ export function MusicStoreView() {
                       size="md"
                       isInteractive={true}
                       onPlayClick={() => handleTogglePlay(featuredDeckTrack)}
+                    />
+                  </div>
+
+                  {/* Zero-Bandwidth Studio Waveform Preview */}
+                  <div className="rounded-2xl border border-[#E2E8F0] bg-[#FAF8F5] px-3.5 py-2.5">
+                    <ZeroBandwidthWaveformPlayer
+                      seed={`studio-${featuredDeckTrack.code}-${featuredDeckTrack.id}`}
+                      progressPercent={
+                        playingTrack?.id === featuredDeckTrack.id ? synthProgress : 0
+                      }
+                      isPlaying={isPlaying && playingTrack?.id === featuredDeckTrack.id}
+                      currentTimeLabel={
+                        isPlaying && playingTrack?.id === featuredDeckTrack.id
+                          ? `${Math.round((synthProgress / 100) * 12)}s`
+                          : "0:00"
+                      }
+                      durationLabel={featuredDeckTrack.duration}
+                      activeColor="#EA580C"
+                      inactiveColor="#FED7AA"
+                      barCount={42}
+                      height={34}
+                      onSeekRatio={() => handleTogglePlay(featuredDeckTrack)}
+                      ariaLabel={t("คลื่นเสียงตัวอย่างเพลง", "Track waveform preview")}
+                      zeroBandwidthBadge={t(
+                        "คลื่นเสียง 0 KB · โหลดเสียงเมื่อกดเล่น",
+                        "0 KB waveform · Loads on Play"
+                      )}
                     />
                   </div>
 

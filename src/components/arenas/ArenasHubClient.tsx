@@ -46,6 +46,7 @@ import {
 import { ArenaQuickPreviewModal } from "./ArenaQuickPreviewModal";
 import { ExamCountdownBoard } from "./ExamCountdownBoard";
 import { ExamLawChanges2570Section } from "./ExamLawChanges2570Section";
+import { MiniArenaRadarLab } from "./MiniArenaRadarLab";
 
 const LINE_OA_URL = "https://line.me/R/ti/p/@deu6776s";
 
@@ -516,6 +517,12 @@ export function ArenasHubClient() {
           </div>
         </div>
       </section>
+
+      {/* =================================================================
+          ZONE 1.5: MINI-ARENA 3 ข้อ + เรดาร์จุดอ่อน + การ์ดแชร์สตอรี (Phase 3.1)
+          (localStorage-only • zero impact on 11 standalone arenas)
+      ================================================================= */}
+      <MiniArenaRadarLab />
 
       {/* =================================================================
           ZONE 2: FLAGSHIP INTERACTIVE 6-MODE FEATURE STAGE

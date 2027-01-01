@@ -265,7 +265,7 @@ export function Navbar({ user: initialUser = null }: NavbarProps) {
       ref={navRef}
       data-aiaon-shell=""
       className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-200 border-b border-[#E2E8F0] bg-[#F8FAFC]/95 backdrop-blur-md text-[#0F172A]",
+        "aiaon-smart-sticky-bar sticky top-0 z-50 w-full transition-all duration-200 border-b border-[#E2E8F0] bg-[#F8FAFC]/95 backdrop-blur-md text-[#0F172A]",
         isScrolled && "shadow-[0_8px_24px_rgba(15,23,42,0.07)] bg-[#F8FAFC]/98"
       )}
     >

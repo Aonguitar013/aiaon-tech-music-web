@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { FaLine } from "react-icons/fa6";
 import { useCommandMenu } from "@/components/command-menu/CommandMenuProvider";
+import { TEACHER_QUICK_ACTIONS } from "@/components/command-menu/teacherQuickActions";
 import { useSiteLang } from "@/components/providers/LanguageProvider";
 import { getLineOrderUrl } from "@/lib/line";
 
@@ -308,10 +309,25 @@ export function MobileStickyActionBar() {
               >
                 <span className="flex items-center gap-2.5">
                   <Search className="h-4 w-4" />
-                  {t("ค้นหาด่วนทุกสินค้าทั้งเว็บ (75+ รายการ)", "Quick Search All Products (75+ items)")}
+                  {t("ค้นหาด่วน ⌘K & ทางลัดภาษาครู", "Quick Search ⌘K & Teacher Shortcuts")}
                 </span>
                 <ChevronRight className="h-4 w-4" />
               </button>
+
+              {/* Mobile Teacher-Language Intent Trigger Chips (Phase 3.3) */}
+              <div className="flex flex-wrap gap-1.5 pt-0.5">
+                {TEACHER_QUICK_ACTIONS.slice(0, 4).map((qa) => (
+                  <Link
+                    key={qa.id}
+                    href={qa.url}
+                    onClick={() => setShowConcierge(false)}
+                    className="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-[#E7E2DA] bg-white px-3 py-1 text-[11.5px] font-bold text-[#1C1917] shadow-2xs active:scale-95"
+                  >
+                    <span>{qa.emoji}</span>
+                    <span>{qa.shortLabelTh}</span>
+                  </Link>
+                ))}
+              </div>
 
               <div className="grid grid-cols-2 gap-2 pt-0.5">
                 <Link
