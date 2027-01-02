@@ -3,7 +3,7 @@ name: 📈 Daily Social & Web Followers Tracker (06:30 ICT)
 on:
   schedule:
     # Every day 06:30 Asia/Bangkok (UTC+7) = 23:30 UTC previous day
-    - cron: "30 23 * * *"
+    - cron: "17 23 * * *" # 06:17 ICT (off-peak)
   workflow_dispatch:
 
 permissions:

@@ -3,7 +3,7 @@ name: 💸 Payday Smart-Broadcast Engine (13/14 & 22/23 08:00 ICT)
 on:
   schedule:
     # 08:00 Asia/Bangkok (UTC+7) = 01:00 UTC on days 13, 14 (Mid-Month) and 22, 23 (End-Month)
-    - cron: "0 1 13,14,22,23 * *"
+    - cron: "56 0 13,14,22,23 * *" # 07:56 ICT (off-peak)
   workflow_dispatch:
     inputs:
       cycle:

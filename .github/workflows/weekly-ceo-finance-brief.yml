@@ -3,7 +3,7 @@ name: 📊 Weekly CEO & 3-Bucket Finance Brief (Sun 19:00 ICT)
 on:
   schedule:
     # Every Sunday 19:00 Asia/Bangkok (UTC+7) = 12:00 UTC Sunday
-    - cron: "0 12 * * 0"
+    - cron: "57 11 * * 0" # Sun 18:57 ICT (off-peak)
   workflow_dispatch:
 
 permissions:

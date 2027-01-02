@@ -3,7 +3,7 @@ name: 🗺️ Weekly System Map Refresher (Sun 08:00 ICT)
 on:
   schedule:
     # Every Sunday 08:00 AM Asia/Bangkok (UTC+7) = 01:00 UTC Sunday
-    - cron: "0 1 * * 0"
+    - cron: "49 0 * * 0" # Sun 07:49 ICT (off-peak)
   workflow_dispatch:
 
 permissions:
