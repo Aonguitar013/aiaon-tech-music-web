@@ -17,8 +17,14 @@
  */
 
 import dns from "node:dns";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 dns.setDefaultResultOrder("ipv4first");
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CALENDAR_JSON_PATH = path.join(__dirname, "data", "content-launch-calendar.json");
 
 // ── Config (strictly from env — zero hardcoded secrets) ─────────────────────
 const SUPABASE_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "")
@@ -28,6 +34,8 @@ const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").
 
 const TELEGRAM_BOT_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || "").trim();
 const TELEGRAM_CHAT_ID = (process.env.TELEGRAM_CEO_CHAT_ID || process.env.TELEGRAM_CHAT_ID || "").trim();
+const SLIPOK_BRANCH_ID = (process.env.SLIPOK_BRANCH_ID || "").trim();
+const SLIPOK_API_KEY = (process.env.SLIPOK_API_KEY || "").trim();
 
 const DRY_RUN =
   process.argv.includes("--dry-run") ||
@@ -35,6 +43,7 @@ const DRY_RUN =
   process.env.DRY_RUN === "true";
 
 const Q1_BASE_TARGET_THB = 126300;
+const MONTHLY_FIXED_COST_THB = 3740; // AI Subscriptions monthly baseline (01_AI_SUBSCRIPTION_TRACKER.csv)
 
 const SOCIAL_PLATFORMS = [
   { key: "facebook", icon: "📘", label: "Facebook" },
@@ -353,10 +362,16 @@ async function fetchOrdersAndRevenue() {
   const todayBkk = getBangkokDateParts(0);
   const q1StartIso = `${todayBkk.year}-01-01T00:00:00+07:00`;
   const q1EndIso = `${todayBkk.year}-04-01T00:00:00+07:00`;
+  const monthStartIso = `${todayBkk.year}-${String(todayBkk.month).padStart(2, "0")}-01T00:00:00+07:00`;
   const iso7d = new Date(Date.now() - 7 * 86400000).toISOString();
   const iso14d = new Date(Date.now() - 14 * 86400000).toISOString();
 
-  const earliestIso = new Date(iso14d).getTime() < new Date(q1StartIso).getTime() ? iso14d : q1StartIso;
+  const earliestTs = Math.min(
+    new Date(iso14d).getTime(),
+    new Date(q1StartIso).getTime(),
+    new Date(monthStartIso).getTime()
+  );
+  const earliestIso = new Date(earliestTs).toISOString();
 
   const slipRes = await fetchJson(
     `${SUPABASE_URL}/rest/v1/used_slip_refs?select=amount,created_at,product_title,channel&created_at=gte.${encodeURIComponent(earliestIso)}&limit=5000`,
@@ -373,6 +388,8 @@ async function fetchOrdersAndRevenue() {
       rev7d: 0,
       ordersPrev7d: 0,
       revPrev7d: 0,
+      ordersMTD: 0,
+      revMTD: 0,
       ordersQ1: 0,
       revQ1: 0,
       topProduct7d: null,
@@ -382,6 +399,7 @@ async function fetchOrdersAndRevenue() {
   const rows = Array.isArray(slipRes.data) ? slipRes.data : [];
   const t7d = new Date(iso7d).getTime();
   const t14d = new Date(iso14d).getTime();
+  const tMonthStart = new Date(monthStartIso).getTime();
   const tQ1Start = new Date(q1StartIso).getTime();
   const tQ1End = new Date(q1EndIso).getTime();
 
@@ -389,6 +407,8 @@ async function fetchOrdersAndRevenue() {
   let rev7d = 0;
   let ordersPrev7d = 0;
   let revPrev7d = 0;
+  let ordersMTD = 0;
+  let revMTD = 0;
   let ordersQ1 = 0;
   let revQ1 = 0;
   const productCounts7d = new Map();
@@ -406,6 +426,11 @@ async function fetchOrdersAndRevenue() {
     } else if (ts >= t14d) {
       ordersPrev7d++;
       revPrev7d += amt;
+    }
+
+    if (ts >= tMonthStart) {
+      ordersMTD++;
+      revMTD += amt;
     }
 
     if (ts >= tQ1Start && ts < tQ1End) {
@@ -428,10 +453,89 @@ async function fetchOrdersAndRevenue() {
     rev7d,
     ordersPrev7d,
     revPrev7d,
+    ordersMTD,
+    revMTD,
     ordersQ1,
     revQ1,
     topProduct7d,
   };
+}
+
+// ── 3b. 7-Day Site Traffic & Conversion Funnel (`public.site_funnel_events`) ─
+async function fetchTrafficFunnel7d() {
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+    return { ok: false };
+  }
+  const iso7d = new Date(Date.now() - 7 * 86400000).toISOString();
+  const res = await fetchJson(
+    `${SUPABASE_URL}/rest/v1/site_funnel_events?select=event_type,path,referrer_host&created_at=gte.${encodeURIComponent(iso7d)}&limit=10000`,
+    { headers: getSupabaseHeaders() }
+  );
+  if (!res.ok || !Array.isArray(res.data)) {
+    return { ok: false };
+  }
+
+  let views = 0;
+  let ctaClicks = 0;
+  const pageCounts = new Map();
+  const refCounts = new Map();
+
+  for (const ev of res.data) {
+    if (ev?.event_type === "page_view") {
+      views++;
+      const p = String(ev?.path || "/");
+      pageCounts.set(p, (pageCounts.get(p) || 0) + 1);
+      if (ev?.referrer_host) {
+        const host = String(ev.referrer_host);
+        refCounts.set(host, (refCounts.get(host) || 0) + 1);
+      }
+    } else if (ev?.event_type === "line_cta" || ev?.event_type === "checkout_click") {
+      ctaClicks++;
+    }
+  }
+
+  const topPages = [...pageCounts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([p, c]) => ({ path: p, count: c }));
+
+  const topRefs = [...refCounts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([h, c]) => ({ host: h, count: c }));
+
+  return { ok: true, views, ctaClicks, topPages, topRefs };
+}
+
+// ── 3c. Content Queue Runway & SlipOK Quota Guard ───────────────────────────
+function getContentRunway() {
+  try {
+    if (!fs.existsSync(CALENDAR_JSON_PATH)) return null;
+    const cal = JSON.parse(fs.readFileSync(CALENDAR_JSON_PATH, "utf8"));
+    const todayIso = getDateStrInTz("Asia/Bangkok", 0);
+    const futurePosts = (cal.posts || [])
+      .filter((p) => p.date >= todayIso)
+      .sort((a, b) => a.date.localeCompare(b.date));
+    if (futurePosts.length === 0) return { days: 0, count: 0 };
+    const lastDate = futurePosts[futurePosts.length - 1].date;
+    const days = Math.max(
+      0,
+      Math.round((new Date(`${lastDate}T00:00:00+07:00`).getTime() - new Date(`${todayIso}T00:00:00+07:00`).getTime()) / 86400000)
+    );
+    return { days, count: futurePosts.length };
+  } catch {
+    return null;
+  }
+}
+
+async function fetchSlipOkQuota() {
+  if (!SLIPOK_BRANCH_ID || !SLIPOK_API_KEY) return null;
+  const r = await fetchJson(
+    `https://api.slipok.com/api/line/apikey/${encodeURIComponent(SLIPOK_BRANCH_ID)}/quota`,
+    { headers: { "x-authorization": SLIPOK_API_KEY } }
+  );
+  if (!r.ok || !r.data?.success) return null;
+  return Number(r.data?.data?.quota ?? 0) + Number(r.data?.data?.specialQuota ?? 0);
 }
 
 // ── 4. Actionable Monday Reminder & Payday Window Radar (14–16 / 23–27) ────
@@ -518,11 +622,14 @@ async function main() {
   const yearBE = todayBkk.year + 543;
   const weekRangeStr = `${formatThaiShortDate(-6)} – ${formatThaiShortDate(0)} ${yearBE}`;
 
-  const [social, web, sales] = await Promise.all([
+  const [social, web, sales, funnel, slipOkQuota] = await Promise.all([
     fetchSocialFollowers7d(),
     fetchWebSignupsAndArenas7d(),
     fetchOrdersAndRevenue(),
+    fetchTrafficFunnel7d(),
+    fetchSlipOkQuota(),
   ]);
+  const contentRunway = getContentRunway();
 
   const lines = [];
   lines.push(`📊 <b>AiAon Weekly CEO Brief (รอบสัปดาห์ ${escapeHtml(weekRangeStr)})</b>`);
@@ -567,10 +674,23 @@ async function main() {
   } else {
     lines.push(`⚠️ <i>${escapeHtml(web.reason || "ยังไม่สามารถดึงข้อมูลสมาชิกเว็บได้")}</i>`);
   }
+  if (funnel.ok) {
+    lines.push(`• ทราฟฟิกเว็บ (7d): <b>${fmtNum(funnel.views)} วิว</b> → คลิกสั่งซื้อ/LINE <b>${fmtNum(funnel.ctaClicks)} ครั้ง</b>`);
+    if (funnel.topPages.length > 0) {
+      lines.push(`• หน้าฮิต 7d: ${funnel.topPages.map((p) => `<code>${escapeHtml(p.path)}</code> (${p.count})`).join(" · ")}`);
+    }
+    if (funnel.topRefs.length > 0) {
+      lines.push(`• แหล่งที่มาหลัก: ${funnel.topRefs.map((r) => `${escapeHtml(r.host)} (${r.count})`).join(" · ")}`);
+    }
+  }
+  if (contentRunway) {
+    const rwIcon = contentRunway.days <= 3 ? "🚨" : "📅";
+    lines.push(`${rwIcon} สต็อกคิวโพสต์ล่วงหน้า: <b>เหลือ ${contentRunway.days} วัน</b> (${contentRunway.count} คิว)`);
+  }
   lines.push(``);
 
-  // Section 3: 7-Day & Q1 Paid Orders / Revenue vs Q1 Base Target (126,300 THB)
-  lines.push(`<b>3) 💰 ยอดขาย SlipOK &amp; เป้า Q1 ${sales.q1YearBE || yearBE}</b>`);
+  // Section 3: 7-Day & Q1 Paid Orders / Revenue + Monthly Break-Even Meter
+  lines.push(`<b>3) 💰 ยอดขาย SlipOK, จุดคุ้มทุนรายเดือน &amp; เป้า Q1 ${sales.q1YearBE || yearBE}</b>`);
   if (sales.ok) {
     const revDelta = sales.rev7d - sales.revPrev7d;
     const revDeltaStr = sales.ordersPrev7d > 0 || sales.revPrev7d > 0 ? ` (${fmtDelta(revDelta)}฿ vs สัปดาห์ก่อน)` : "";
@@ -578,6 +698,15 @@ async function main() {
     if (sales.topProduct7d) {
       lines.push(`• ขายดีสุด 7d: ${escapeHtml(sales.topProduct7d.title.slice(0, 48))} (${sales.topProduct7d.count} ออเดอร์)`);
     }
+    // Monthly Break-Even vs Fixed Cost (3,740 THB)
+    const netMTD = sales.revMTD - MONTHLY_FIXED_COST_THB;
+    const { bar: beBar, pct: bePct } = buildProgressBar(sales.revMTD, MONTHLY_FIXED_COST_THB, 8);
+    const beStatus =
+      netMTD >= 0
+        ? `🎉 กำไรสุทธิ <b>+${fmtBaht(netMTD)}</b>`
+        : `อีก <b>${fmtBaht(Math.abs(netMTD))}</b> ถึงจุดคุ้มทุน`;
+    lines.push(`• จุดคุ้มทุนเดือนนี้ (${fmtBaht(sales.revMTD)} / ${fmtBaht(MONTHLY_FIXED_COST_THB)}): ${beBar} ${bePct}% (${beStatus})`);
+
     const { bar, pct } = buildProgressBar(sales.revQ1, Q1_BASE_TARGET_THB, 10);
     const remaining = Math.max(0, Q1_BASE_TARGET_THB - sales.revQ1);
     lines.push(`• สะสม Q1: <b>${fmtBaht(sales.revQ1)} / ${fmtBaht(Q1_BASE_TARGET_THB)}</b> (${fmtNum(sales.ordersQ1)} ออเดอร์)`);
@@ -586,6 +715,9 @@ async function main() {
     const { bar, pct } = buildProgressBar(0, Q1_BASE_TARGET_THB, 10);
     lines.push(`⚠️ <i>${escapeHtml(sales.reason)}</i>`);
     lines.push(`• เป้า Base Q1: ${bar} ${pct}% (0฿ / ${fmtBaht(Q1_BASE_TARGET_THB)})`);
+  }
+  if (slipOkQuota !== null && slipOkQuota < 20) {
+    lines.push(`🚨 <b>SlipOK เหลือน้อย: ${slipOkQuota} ครั้ง</b> — รีบเติมโควตาก่อนระบบตรวจสลิปสะดุด!`);
   }
   lines.push(``);
 

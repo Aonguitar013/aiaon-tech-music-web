@@ -1,0 +1,125 @@
+{
+  "updatedAt": "2027-01-02",
+  "evergreenStreams": [
+    {
+      "name": "Pinterest 90 Pins (Edu-Verse 6 Cats EN)",
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-31",
+      "cadence": "3 พิน/วัน เวลาทอง US (CSV พร้อมตั้งเวลา)"
+    }
+  ],
+  "posts": [
+    {
+      "date": "2027-01-02",
+      "time": "09:00",
+      "code": "POL-01",
+      "title": "D-3 ยั่ว นสต. 6,000 อัตรา (SN-POLICE-DUO)",
+      "platforms": ["FB", "IG", "TikTok"],
+      "folder": "04_READY_TO_POST/2570_COMMAND_OS/POL-01"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "19:30",
+      "code": "GL-01",
+      "title": "แจกฟรี! E-Book Deep Research 5 เล่ม (62 หน้า A4 · 0฿)",
+      "platforms": ["FB", "IG", "LINE OA"],
+      "folder": "04_READY_TO_POST/2570_COMMAND_OS/GL-01"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "19:30",
+      "code": "GL-02",
+      "title": "ของขวัญเปิดเทอมครูไทย 0฿! ห้องสอบกันสลับหน้าจอ (SCH-EXAMLOCK-01)",
+      "platforms": ["FB", "IG", "TikTok", "Shorts"],
+      "folder": "04_READY_TO_POST/2570_COMMAND_OS/GL-02"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "19:30",
+      "code": "POL-02",
+      "title": "D-1 ขยี้ Flip-Through ชีต PolicePro (SN-POLICE-DUO)",
+      "platforms": ["FB", "IG", "TikTok"],
+      "folder": "04_READY_TO_POST/2570_COMMAND_OS/POL-02"
+    },
+    {
+      "date": "2027-01-05",
+      "time": "12:05 / 19:45",
+      "code": "POL-03",
+      "title": "D-Day ปิดยอดแพ็กคู่ นสต. 2 เล่ม 89฿ (SN-POLICE-DUO)",
+      "platforms": ["FB", "IG", "LINE OA"],
+      "folder": "04_READY_TO_POST/2570_COMMAND_OS/POL-03"
+    },
+    {
+      "date": "2027-01-06",
+      "time": "08:30",
+      "code": "GL-03",
+      "title": "สมัคร ก.พ. e-Exam วันแรก + เช็ก 6 กฎหมายเปลี่ยนใหม่ 2570",
+      "platforms": ["FB", "IG", "TikTok"],
+      "folder": "04_READY_TO_POST/2570_COMMAND_OS/GL-03"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "19:30",
+      "code": "GP-01",
+      "title": "D-3 ยั่ว คัมภีร์ ShortNote ก.พ. ครบ 3 เล่ม 129฿ (SN-GORPOR-MEGA)",
+      "platforms": ["FB", "IG", "TikTok"],
+      "folder": "04_READY_TO_POST/2570_COMMAND_OS/GP-01"
+    },
+    {
+      "date": "2027-01-08",
+      "time": "12:00 / 18:09",
+      "code": "GL-04",
+      "title": "GRAND LAUNCH เปิดบ้านใหม่ www.aiaon.tech V2.0 (Carousel 3 สไลด์)",
+      "platforms": ["FB", "IG", "LINE OA", "Threads"],
+      "folder": "04_READY_TO_POST/2570_COMMAND_OS/GL-04"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "19:30",
+      "code": "CAR-01",
+      "title": "Authority Carousel: วิธีเบิกงบ สพฐ. < 5,000฿ ซื้อระบบโรงเรียนให้ถูกต้อง",
+      "platforms": ["FB", "IG", "LINE OA"],
+      "folder": "04_READY_TO_POST/2570_AUTHORITY_CAROUSELS"
+    },
+    {
+      "date": "2027-01-12",
+      "time": "19:30",
+      "code": "CAR-02",
+      "title": "Authority Carousel: 6 กฎหมายสอบราชการเปลี่ยนใหม่ 2570 ต้องรู้ก่อนเข้าห้องสอบ",
+      "platforms": ["FB", "IG", "TikTok"],
+      "folder": "04_READY_TO_POST/2570_AUTHORITY_CAROUSELS"
+    },
+    {
+      "date": "2027-01-14",
+      "time": "19:00",
+      "code": "PAYDAY-01",
+      "title": "รอบเงินเดือน 14–16: โปรแพ็กคู่ ว.PA Vol.3 + ระบบ GAS + AI Arbitrage",
+      "platforms": ["LINE OA", "FB"],
+      "folder": "04_READY_TO_POST/vpa-vol3-2570_9x16.mp4"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "19:30",
+      "code": "CAR-03",
+      "title": "Authority Carousel: เบื้องหลังระบบตรวจสลิป SlipOK 3 วิ ส่งไฟล์อัตโนมัติ 24 ชม.",
+      "platforms": ["FB", "IG", "Threads"],
+      "folder": "04_READY_TO_POST/2570_AUTHORITY_CAROUSELS"
+    },
+    {
+      "date": "2027-01-19",
+      "time": "19:30",
+      "code": "CAR-04",
+      "title": "Authority Carousel: 3 ขั้นเคลียร์จอแดง Google Apps Script ใน 10 วิ",
+      "platforms": ["FB", "IG", "LINE OA"],
+      "folder": "04_READY_TO_POST/2570_AUTHORITY_CAROUSELS"
+    },
+    {
+      "date": "2027-01-24",
+      "time": "19:00",
+      "code": "PAYDAY-02",
+      "title": "รอบเงินเดือน 23–27: แพ็กแก๊ง 6 แมว Edu-Verse + โปร ShortNote 11 สนาม",
+      "platforms": ["LINE OA", "FB", "TikTok"],
+      "folder": "04_READY_TO_POST/eduverse-6cats-2570_9x16.mp4"
+    }
+  ]
+}

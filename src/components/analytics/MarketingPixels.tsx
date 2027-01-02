@@ -27,13 +27,44 @@ export function MarketingPixels() {
 
   const pathname = usePathname();
   const isFirstRender = useRef(true);
+  const lastTrackedPath = useRef<string>("");
+
+  const sendTelemetry = (eventType: "page_view" | "line_cta" | "checkout_click", path: string) => {
+    try {
+      const payload = JSON.stringify({
+        event_type: eventType,
+        path,
+        referrer: typeof document !== "undefined" ? document.referrer : "",
+      });
+      if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+        const blob = new Blob([payload], { type: "application/json" });
+        navigator.sendBeacon("/api/telemetry/track", blob);
+      } else {
+        fetch("/api/telemetry/track", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+          keepalive: true,
+        }).catch(() => {});
+      }
+    } catch {
+      // Never block UI on telemetry
+    }
+  };
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    // Zero-PII first-party pageview beacon for AiAon CEO Radar
+    if (pathname && lastTrackedPath.current !== pathname) {
+      lastTrackedPath.current = pathname;
+      sendTelemetry("page_view", pathname);
+    }
+
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
-    if (typeof window === "undefined") return;
 
     if (metaPixelId && typeof window.fbq === "function") {
       window.fbq("track", "PageView");
@@ -45,6 +76,24 @@ export function MarketingPixels() {
       window.gtag("config", gaId, { page_path: pathname });
     }
   }, [pathname, metaPixelId, tiktokPixelId, gaId]);
+
+  // Passive delegated listener for LINE OA & Checkout intent clicks
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const href = anchor.getAttribute("href") || "";
+      if (href.includes("line.me") || href.includes("lin.ee")) {
+        sendTelemetry("line_cta", window.location.pathname || "/");
+      } else if (href.includes("/checkout")) {
+        sendTelemetry("checkout_click", window.location.pathname || "/");
+      }
+    };
+    document.addEventListener("click", onClick, { passive: true, capture: true });
+    return () => document.removeEventListener("click", onClick, { capture: true });
+  }, []);
 
   return (
     <>

@@ -1,0 +1,42 @@
+name: ☀️ Daily Action Brief Bot (08:00 ICT)
+
+on:
+  schedule:
+    # Every day 08:00 Asia/Bangkok (UTC+7) = 01:00 UTC
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview output in logs without sending to Telegram"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  daily-action-brief:
+    name: Build & Send 08:00 AM Daily Action Brief to Telegram
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run 08:00 AM Daily Action Brief
+        env:
+          NODE_OPTIONS: "--dns-result-order=ipv4first"
+          DRY_RUN: ${{ inputs.dry_run == true && '1' || '0' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CEO_CHAT_ID: ${{ secrets.TELEGRAM_CEO_CHAT_ID }}
+          GOOGLE_SHEET_CHAT_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_CHAT_WEBHOOK_URL }}
+          CONTENT_CALENDAR_SHEET_CSV_URL: ${{ secrets.CONTENT_CALENDAR_SHEET_CSV_URL }}
+        run: node scripts/daily-action-brief.mjs

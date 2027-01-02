@@ -49,6 +49,10 @@ const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || "").trim();
 const SUPABASE_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim().replace(/\/+$/, "");
 const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
 const EXAM_GAS_WEBHOOK_URL = (process.env.EXAM_GAS_WEBHOOK_URL || "").trim();
+const GOOGLE_SHEET_CHAT_WEBHOOK_URL = (
+  process.env.GOOGLE_SHEET_CHAT_WEBHOOK_URL ||
+  "https://script.google.com/macros/s/AKfycbyPRw7GjvTv24XFfCsX73QMvPh4e9AFxxc6bfZZubdck7d1MIILECDHMudDAkhE7bj4TQ/exec"
+).trim();
 const SKIP_BROWSER = process.env.SKIP_BROWSER === "1";
 
 const ARTIFACT_DIR = path.resolve(process.cwd(), "healthcheck-artifacts");
@@ -426,18 +430,105 @@ async function runLayer2() {
         Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
       };
 
-      // Paid slips in last 24h
+      // Paid slips in last 24h + Month-to-Date (Bangkok timezone)
       let paidOrders = 0;
       let paidRevenue = 0;
+      let mtdOrders = 0;
+      let mtdRevenue = 0;
+      const bkkParts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Bangkok",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).formatToParts(new Date());
+      const bkkMap = Object.fromEntries(bkkParts.map((p) => [p.type, p.value]));
+      const monthStartIso = `${bkkMap.year}-${bkkMap.month}-01T00:00:00+07:00`;
+      const earliestSlipIso = new Date(sinceIso).getTime() < new Date(monthStartIso).getTime() ? sinceIso : monthStartIso;
+      const sinceMs = new Date(sinceIso).getTime();
+      const monthStartMs = new Date(monthStartIso).getTime();
+
       const slipRes = await fetchWithTimeout(
-        `${SUPABASE_URL}/rest/v1/used_slip_refs?select=amount,created_at&created_at=gte.${encodeURIComponent(sinceIso)}`,
+        `${SUPABASE_URL}/rest/v1/used_slip_refs?select=amount,created_at&created_at=gte.${encodeURIComponent(earliestSlipIso)}&limit=5000`,
         { headers: sbHeaders }
       );
       if (slipRes.res?.ok) {
         const rows = await slipRes.res.json().catch(() => []);
         if (Array.isArray(rows)) {
-          paidOrders = rows.length;
-          paidRevenue = rows.reduce((sum, r) => sum + (Number(r?.amount) || 0), 0);
+          for (const r of rows) {
+            const amt = Number(r?.amount) || 0;
+            const ts = new Date(r?.created_at || 0).getTime();
+            if (!Number.isFinite(ts)) continue;
+            if (ts >= sinceMs) {
+              paidOrders++;
+              paidRevenue += amt;
+            }
+            if (ts >= monthStartMs) {
+              mtdOrders++;
+              mtdRevenue += amt;
+            }
+          }
+        }
+      }
+
+      // 24h Site Traffic & Funnel (`public.site_funnel_events` — graceful fallback if table not yet created)
+      let pageViews24h = null;
+      let ctaClicks24h = null;
+      let topPage24h = null;
+      const evRes = await fetchWithTimeout(
+        `${SUPABASE_URL}/rest/v1/site_funnel_events?select=event_type,path&created_at=gte.${encodeURIComponent(sinceIso)}&limit=5000`,
+        { headers: sbHeaders }
+      );
+      if (evRes.res?.ok) {
+        const evRows = await evRes.res.json().catch(() => []);
+        if (Array.isArray(evRows)) {
+          pageViews24h = 0;
+          ctaClicks24h = 0;
+          const pathCounts = new Map();
+          for (const ev of evRows) {
+            if (ev?.event_type === "page_view") {
+              pageViews24h++;
+              const p = String(ev?.path || "/");
+              pathCounts.set(p, (pathCounts.get(p) || 0) + 1);
+            } else if (ev?.event_type === "line_cta" || ev?.event_type === "checkout_click") {
+              ctaClicks24h++;
+            }
+          }
+          let bestPath = null;
+          let bestCount = 0;
+          for (const [p, c] of pathCounts.entries()) {
+            if (c > bestCount) {
+              bestPath = p;
+              bestCount = c;
+            }
+          }
+          if (bestPath) topPage24h = `${bestPath} (${bestCount})`;
+        }
+      }
+
+      // 24h LINE OA Leads & Escalated Chats (from GAS Cloud Lead Tracker — graceful fallback)
+      let lineChats24h = null;
+      let escalatedChats = 0;
+      if (GOOGLE_SHEET_CHAT_WEBHOOK_URL) {
+        const sep = GOOGLE_SHEET_CHAT_WEBHOOK_URL.includes("?") ? "&" : "?";
+        const leadRes = await fetchWithTimeout(
+          `${GOOGLE_SHEET_CHAT_WEBHOOK_URL}${sep}action=export_leads`,
+          {},
+          8000
+        );
+        if (leadRes.res?.ok) {
+          const leadJson = await leadRes.res.json().catch(() => null);
+          if (Array.isArray(leadJson?.leads)) {
+            lineChats24h = 0;
+            for (const lead of leadJson.leads) {
+              const lastTs = new Date(lead?.lastSeenAt || 0).getTime();
+              if (Number.isFinite(lastTs) && lastTs >= sinceMs) {
+                lineChats24h++;
+              }
+              if (lead?.isEscalated === true && lead?.status !== "paid") {
+                escalatedChats++;
+              }
+            }
+          }
         }
       }
 
@@ -460,13 +551,20 @@ async function runLayer2() {
       results.highlights.ceoDigest = {
         paidOrders,
         paidRevenue,
+        mtdOrders,
+        mtdRevenue,
+        pageViews24h,
+        ctaClicks24h,
+        topPage24h,
+        lineChats24h,
+        escalatedChats,
         totalNewUsers,
         topArena: topArena && topArena.count > 0 ? `${topArena.label} (+${topArena.count})` : null,
       };
       record("layer2_integrations", {
         name: "สรุปยอด CEO 24 ชม. (Supabase)",
         status: "pass",
-        detail: `สลิปผ่าน ${paidOrders} ออเดอร์ (${paidRevenue.toLocaleString("th-TH")}฿) | ผู้ซ้อมใหม่ +${totalNewUsers} คน`,
+        detail: `สลิปผ่าน ${paidOrders} ออเดอร์ (${paidRevenue.toLocaleString("th-TH")}฿) | สะสมเดือนนี้ ${mtdRevenue.toLocaleString("th-TH")}฿ | ผู้ซ้อมใหม่ +${totalNewUsers} คน`,
       });
     } catch (err) {
       record("layer2_integrations", { name: "สรุปยอด CEO 24 ชม. (Supabase)", status: "warn", detail: `อ่านยอดไม่สำเร็จ: ${err.message}` });
@@ -726,7 +824,9 @@ async function runLayer3() {
         const links = Array.from(document.querySelectorAll('a[href*="line.me"], a[href*="lin.ee"]'));
         const hrefs = links.map((a) => a.getAttribute("href") || "");
         const bad = hrefs.filter((h) => /@aiaon|R\/share/i.test(h));
-        const valid = hrefs.filter((h) => h.includes("@deu6776s") || h.includes("lin.ee/poMESoP"));
+        const valid = hrefs.filter(
+          (h) => h.includes("@deu6776s") || h.toLowerCase().includes("%40deu6776s") || h.includes("lin.ee/poMESoP")
+        );
         return { total: hrefs.length, validCount: valid.length, bad };
       });
 
@@ -750,7 +850,7 @@ async function runLayer3() {
         });
       }
 
-      const lineLink = page.locator('a[href*="@deu6776s"], a[href*="lin.ee/poMESoP"]').first();
+      const lineLink = page.locator('a[href*="@deu6776s"], a[href*="%40deu6776s"], a[href*="lin.ee/poMESoP"]').first();
       if ((await lineLink.count()) > 0 && (await lineLink.isVisible())) {
         await lineLink.click();
         await page.waitForTimeout(700);
@@ -902,11 +1002,22 @@ function buildSummary() {
   if (results.highlights.ceoDigest) {
     const d = results.highlights.ceoDigest;
     lines.push("");
-    lines.push("<b>📈 สรุปยอดเมื่อวาน (24 ชม.):</b>");
-    lines.push(`• สลิปผ่านอัตโนมัติ: <b>${d.paidOrders} ออเดอร์</b> (${d.paidRevenue.toLocaleString("th-TH")}฿)`);
+    lines.push("<b>📈 สรุปยอด &amp; ทราฟฟิกเมื่อวาน (24 ชม.):</b>");
+    lines.push(
+      `• สลิปผ่านอัตโนมัติ: <b>${d.paidOrders} ออเดอร์</b> (${d.paidRevenue.toLocaleString("th-TH")}฿) | สะสมเดือนนี้: <b>${(d.mtdRevenue || 0).toLocaleString("th-TH")}฿</b> (${d.mtdOrders || 0} ออเดอร์)`
+    );
     lines.push(
       `• ผู้เข้าซ้อมใหม่: <b>+${d.totalNewUsers} คน</b>${d.topArena ? ` (ฮิตสุด: ${escapeHtml(d.topArena)})` : ""}`
     );
+    if (d.pageViews24h !== null) {
+      lines.push(
+        `• คนเข้าเว็บ (24 ชม.): <b>${d.pageViews24h.toLocaleString("th-TH")} วิว</b> | คลิกสั่งซื้อ/LINE: <b>${(d.ctaClicks24h || 0).toLocaleString("th-TH")} ครั้ง</b>${d.topPage24h ? ` | ฮิตสุด: <code>${escapeHtml(d.topPage24h)}</code>` : ""}`
+      );
+    }
+    if (d.lineChats24h !== null) {
+      const escTag = d.escalatedChats > 0 ? ` | 🚨 รอครูอ้นช่วย: <b>${d.escalatedChats} เคส</b>` : " | ✅ บอทปิดจบทุกเคส";
+      lines.push(`• แชท LINE OA (24 ชม.): <b>${d.lineChats24h} คน</b>${escTag}`);
+    }
   }
 
   if (failed.length > 0) {
